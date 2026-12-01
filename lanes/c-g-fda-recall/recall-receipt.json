@@ -1,0 +1,132 @@
+{
+  "schema_version": "0.1",
+  "reviewed_on": "2026-12-01",
+  "scope_limit": "Dated FDA recall record and source event-id grouping only. No approval, causality, portfolio, ownership, current recall status or trade inference.",
+  "projection": {
+    "cohort": {
+      "recalling_firm_fei": "2245451",
+      "firm_initiated_from": "2025-01-01",
+      "firm_initiated_through": "2025-12-31"
+    },
+    "official_api": {
+      "url": "https://api.fda.gov/device/recall.json?search=firm_fei_number%3A%222245451%22+AND+event_date_initiated%3A%5B2025-01-01+TO+2025-12-31%5D&limit=100&sort=event_date_initiated%3Aasc",
+      "bytes": 43575,
+      "sha256": "feb560019dd3bcc99ae92e057f1d98f166e4a42b7252c4d35c3676e942d874f6",
+      "last_updated": "2026-11-28",
+      "total_results": 7
+    },
+    "upstream_discovery": {
+      "commit": "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf",
+      "path": "data/stago/published/recall.json",
+      "sha256": "6e8f69be0cb8f6039528c12458260d562b77b93c06163e7df21a30bd451e76de",
+      "total_inventory_rows": 43,
+      "candidate_rows_in_scope": 7,
+      "compared_fields": [
+        "firm_fei_number",
+        "recalling_firm",
+        "product_res_number",
+        "res_event_number",
+        "event_date_initiated",
+        "event_date_posted"
+      ],
+      "exact_rows_agree": 7,
+      "role": "discovery and scoped reconciliation only"
+    },
+    "direct_fda_controls": [
+      {
+        "cfres_id": "215095",
+        "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=215095",
+        "bytes": 41668,
+        "sha256": "9ba9478aada48b78dcd1f5a2c6b96f347eb2e78525a147c5047d93f888ae17ac",
+        "table_scope": "identity and dates only"
+      },
+      {
+        "cfres_id": "217753",
+        "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=217753",
+        "bytes": 41357,
+        "sha256": "073e23aa4bcb34a8365aac21de0bf5feae4ec4b98a6fcb8c45211b2ec50678f6",
+        "table_scope": "identity and dates only"
+      }
+    ],
+    "product_recall_record_count": 7,
+    "distinct_source_event_ids": 4,
+    "product_records_per_source_event_id": {
+      "96937": 1,
+      "97287": 4,
+      "97596": 1,
+      "98163": 1
+    },
+    "rows": [
+      {
+        "firm_fei_number": "2245451",
+        "recalling_firm": "Diagnostica Stago, Inc.",
+        "product_res_number": "Z-1993-2025",
+        "res_event_number": "96937",
+        "event_date_initiated": "2025-05-21",
+        "event_date_posted": "2025-06-18",
+        "cfres_id": "214063",
+        "api_result_index": 0
+      },
+      {
+        "firm_fei_number": "2245451",
+        "recalling_firm": "Diagnostica Stago, Inc.",
+        "product_res_number": "Z-2473-2025",
+        "res_event_number": "97287",
+        "event_date_initiated": "2025-07-21",
+        "event_date_posted": "2025-08-28",
+        "cfres_id": "215095",
+        "api_result_index": 1
+      },
+      {
+        "firm_fei_number": "2245451",
+        "recalling_firm": "Diagnostica Stago, Inc.",
+        "product_res_number": "Z-2474-2025",
+        "res_event_number": "97287",
+        "event_date_initiated": "2025-07-21",
+        "event_date_posted": "2025-08-28",
+        "cfres_id": "215096",
+        "api_result_index": 2
+      },
+      {
+        "firm_fei_number": "2245451",
+        "recalling_firm": "Diagnostica Stago, Inc.",
+        "product_res_number": "Z-2475-2025",
+        "res_event_number": "97287",
+        "event_date_initiated": "2025-07-21",
+        "event_date_posted": "2025-08-28",
+        "cfres_id": "215097",
+        "api_result_index": 3
+      },
+      {
+        "firm_fei_number": "2245451",
+        "recalling_firm": "Diagnostica Stago, Inc.",
+        "product_res_number": "Z-2476-2025",
+        "res_event_number": "97287",
+        "event_date_initiated": "2025-07-21",
+        "event_date_posted": "2025-08-28",
+        "cfres_id": "215098",
+        "api_result_index": 4
+      },
+      {
+        "firm_fei_number": "2245451",
+        "recalling_firm": "Diagnostica Stago, Inc.",
+        "product_res_number": "Z-0205-2026",
+        "res_event_number": "97596",
+        "event_date_initiated": "2025-09-12",
+        "event_date_posted": "2025-10-16",
+        "cfres_id": "216040",
+        "api_result_index": 5
+      },
+      {
+        "firm_fei_number": "2245451",
+        "recalling_firm": "Diagnostica Stago, Inc.",
+        "product_res_number": "Z-1084-2026",
+        "res_event_number": "98163",
+        "event_date_initiated": "2025-12-15",
+        "event_date_posted": "2026-01-14",
+        "cfres_id": "217753",
+        "api_result_index": 6
+      }
+    ]
+  }
+}
