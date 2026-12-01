@@ -1,0 +1,863 @@
+{
+  "schema_version": "de-pilot-v0.1",
+  "release_id": "stago-de-pilot-2026-12-01",
+  "organization_id": "org:stago",
+  "creation_date": "2026-12-01",
+  "upstream_commits": [],
+  "table_counts": {
+    "product_families": 3,
+    "products": 7,
+    "product_variants": 17,
+    "product_registrations": 6,
+    "product_components": 3,
+    "materials": 1,
+    "product_material_evidence": 3,
+    "source_documents": 10,
+    "evidence_claims": 20,
+    "source_coverage": 5,
+    "ingestion_runs": 1
+  },
+  "tables": {
+    "product_families": [
+      {
+        "id": "family:stago:sta-reducer",
+        "name": "STA reagent-vial reducers",
+        "classification": "editorial_group"
+      },
+      {
+        "id": "family:stago:ta-platelet-aggregometers",
+        "name": "TA platelet aggregometers",
+        "classification": "editorial_group"
+      },
+      {
+        "id": "family:stago:sta-coagulation-analyzers",
+        "name": "STA coagulation analyzers",
+        "classification": "editorial_group"
+      }
+    ],
+    "products": [
+      {
+        "id": "product:stago:sta-micro-reducer",
+        "name": "STA-Micro Reducer",
+        "family_id": "family:stago:sta-reducer"
+      },
+      {
+        "id": "product:stago:sta-mini-reducer",
+        "name": "STA-Mini Reducer",
+        "family_id": "family:stago:sta-reducer"
+      },
+      {
+        "id": "product:stago:sta-maxi-reducer",
+        "name": "STA-Maxi Reducer",
+        "family_id": "family:stago:sta-reducer"
+      },
+      {
+        "id": "product:stago:ta-8v",
+        "name": "TA-8V",
+        "family_id": "family:stago:ta-platelet-aggregometers"
+      },
+      {
+        "id": "product:stago:ta-4v",
+        "name": "TA-4V",
+        "family_id": "family:stago:ta-platelet-aggregometers"
+      },
+      {
+        "id": "product:stago:sta-original",
+        "name": "STA Automated Multi-Parametric Analyzer",
+        "family_id": "family:stago:sta-coagulation-analyzers"
+      },
+      {
+        "id": "product:stago:sta-compact-max",
+        "name": "STA Compact Max",
+        "family_id": "family:stago:sta-coagulation-analyzers"
+      }
+    ],
+    "product_variants": [
+      {
+        "id": "variant:stago:na:00760",
+        "product_id": "product:stago:sta-micro-reducer",
+        "ref": "00760",
+        "market": "North America",
+        "edition": "2025",
+        "scope": "catalogue_observation",
+        "evidence_id": "claim:de:na:00760",
+        "document_id": "doc:de:na",
+        "pdf_pages": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": "variant:stago:na:00797",
+        "product_id": "product:stago:sta-mini-reducer",
+        "ref": "00797",
+        "market": "North America",
+        "edition": "2025",
+        "scope": "catalogue_observation",
+        "evidence_id": "claim:de:na:00797",
+        "document_id": "doc:de:na",
+        "pdf_pages": [
+          5,
+          10,
+          13
+        ]
+      },
+      {
+        "id": "variant:stago:na:00801",
+        "product_id": "product:stago:sta-maxi-reducer",
+        "ref": "00801",
+        "market": "North America",
+        "edition": "2025",
+        "scope": "catalogue_observation",
+        "evidence_id": "claim:de:na:00801",
+        "document_id": "doc:de:na",
+        "pdf_pages": [
+          5,
+          10,
+          13
+        ]
+      },
+      {
+        "id": "variant:stago:br:00760",
+        "product_id": "product:stago:sta-micro-reducer",
+        "ref": "00760",
+        "market": "BR",
+        "edition": "2024",
+        "scope": "catalogue_observation",
+        "evidence_id": "claim:de:br:00760",
+        "document_id": "doc:de:br",
+        "pdf_pages": [
+          7,
+          12
+        ]
+      },
+      {
+        "id": "variant:stago:br:00797",
+        "product_id": "product:stago:sta-mini-reducer",
+        "ref": "00797",
+        "market": "BR",
+        "edition": "2024",
+        "scope": "catalogue_observation",
+        "evidence_id": "claim:de:br:00797",
+        "document_id": "doc:de:br",
+        "pdf_pages": [
+          7,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "variant:stago:br:00801",
+        "product_id": "product:stago:sta-maxi-reducer",
+        "ref": "00801",
+        "market": "BR",
+        "edition": "2024",
+        "scope": "catalogue_observation",
+        "evidence_id": "claim:de:br:00801",
+        "document_id": "doc:de:br",
+        "pdf_pages": [
+          7,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "variant:stago:br:58832",
+        "product_id": "product:stago:ta-8v",
+        "ref": "58832",
+        "market": "BR",
+        "edition": "2024",
+        "scope": "catalogue_observation",
+        "evidence_id": "claim:de:br:58832",
+        "document_id": "doc:de:br",
+        "pdf_pages": [
+          21
+        ]
+      },
+      {
+        "id": "variant:stago:br:58833",
+        "product_id": "product:stago:ta-4v",
+        "ref": "58833",
+        "market": "BR",
+        "edition": "2024",
+        "scope": "catalogue_observation",
+        "evidence_id": "claim:de:br:58833",
+        "document_id": "doc:de:br",
+        "pdf_pages": [
+          21
+        ]
+      },
+      {
+        "id": "variant:stago:en:00760",
+        "product_id": "product:stago:sta-micro-reducer",
+        "ref": "00760",
+        "market": null,
+        "edition": "2022",
+        "scope": "catalogue_observation",
+        "evidence_id": "claim:de:en:00760",
+        "document_id": "doc:de:en",
+        "pdf_pages": [
+          7,
+          12
+        ]
+      },
+      {
+        "id": "variant:stago:en:00797",
+        "product_id": "product:stago:sta-mini-reducer",
+        "ref": "00797",
+        "market": null,
+        "edition": "2022",
+        "scope": "catalogue_observation",
+        "evidence_id": "claim:de:en:00797",
+        "document_id": "doc:de:en",
+        "pdf_pages": [
+          7,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "variant:stago:en:00801",
+        "product_id": "product:stago:sta-maxi-reducer",
+        "ref": "00801",
+        "market": null,
+        "edition": "2022",
+        "scope": "catalogue_observation",
+        "evidence_id": "claim:de:en:00801",
+        "document_id": "doc:de:en",
+        "pdf_pages": [
+          7,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "variant:stago:en:58832",
+        "product_id": "product:stago:ta-8v",
+        "ref": "58832",
+        "market": null,
+        "edition": "2022",
+        "scope": "catalogue_observation",
+        "evidence_id": "claim:de:en:58832",
+        "document_id": "doc:de:en",
+        "pdf_pages": [
+          21
+        ]
+      },
+      {
+        "id": "variant:stago:en:58833",
+        "product_id": "product:stago:ta-4v",
+        "ref": "58833",
+        "market": null,
+        "edition": "2022",
+        "scope": "catalogue_observation",
+        "evidence_id": "claim:de:en:58833",
+        "document_id": "doc:de:en",
+        "pdf_pages": [
+          21
+        ]
+      },
+      {
+        "id": "variant:stago:us:model:58990",
+        "product_id": "product:stago:sta-compact-max",
+        "ref": null,
+        "model": "58990",
+        "market": "US",
+        "edition": null,
+        "scope": "udi_device_model",
+        "evidence_id": "claim:de:gudid-03607450589900",
+        "document_id": "doc:de:gudid-03607450589900"
+      },
+      {
+        "id": "variant:stago:vn:00801",
+        "product_id": "product:stago:sta-maxi-reducer",
+        "market": "VN",
+        "ref": "00801",
+        "edition": null,
+        "scope": "market_declaration_reference",
+        "evidence_id": "claim:de:vn-632785",
+        "document_id": "doc:de:vn-632785"
+      },
+      {
+        "id": "variant:stago:vn:58832",
+        "product_id": "product:stago:ta-8v",
+        "market": "VN",
+        "ref": "58832",
+        "edition": null,
+        "scope": "market_declaration_reference",
+        "evidence_id": "claim:de:vn-651213",
+        "document_id": "doc:de:vn-651213"
+      },
+      {
+        "id": "variant:stago:vn:58833",
+        "product_id": "product:stago:ta-4v",
+        "market": "VN",
+        "ref": "58833",
+        "edition": null,
+        "scope": "market_declaration_reference",
+        "evidence_id": "claim:de:vn-651212",
+        "document_id": "doc:de:vn-651212"
+      }
+    ],
+    "product_registrations": [
+      {
+        "id": "reg:us:fda:510k:K942117",
+        "product_id": "product:stago:sta-original",
+        "variant_id": null,
+        "market": "US",
+        "identifier": "K942117",
+        "record_type": "510k_clearance",
+        "scope": "named_device",
+        "decision_date": "1995-02-01",
+        "product_code": "GKP",
+        "reported_applicant": "American Bioproducts Co.",
+        "evidence_id": "claim:de:k942117"
+      },
+      {
+        "id": "reg:us:fda:510k:K130090",
+        "product_id": "product:stago:sta-compact-max",
+        "variant_id": null,
+        "market": "US",
+        "identifier": "K130090",
+        "record_type": "510k_clearance",
+        "scope": "named_device",
+        "decision_date": "2013-02-12",
+        "product_code": "JPA",
+        "reported_applicant": "Diagnostica Stago, Incorporated",
+        "evidence_id": "claim:de:k130090"
+      },
+      {
+        "id": "reg:us:gudid:03607450589900",
+        "product_id": "product:stago:sta-compact-max",
+        "variant_id": "variant:stago:us:model:58990",
+        "market": "US",
+        "identifier": "03607450589900",
+        "record_type": "udi_di",
+        "scope": "model",
+        "evidence_id": "claim:de:gudid-03607450589900"
+      },
+      {
+        "id": "reg:vn:declaration:632785",
+        "product_id": "product:stago:sta-maxi-reducer",
+        "variant_id": "variant:stago:vn:00801",
+        "identifier": "632785",
+        "record_type": "published_device_declaration",
+        "market": "VN",
+        "scope": "exact_reference",
+        "dossier": "707825",
+        "declaration_date": "2026-04-29",
+        "publication_date": "2026-05-15",
+        "reported_class": "A",
+        "evidence_id": "claim:de:vn-632785"
+      },
+      {
+        "id": "reg:vn:declaration:651213",
+        "product_id": "product:stago:ta-8v",
+        "variant_id": "variant:stago:vn:58832",
+        "identifier": "651213",
+        "record_type": "published_device_declaration",
+        "market": "VN",
+        "scope": "exact_reference",
+        "dossier": "721082",
+        "declaration_date": "2026-05-26",
+        "publication_date": "2026-06-17",
+        "reported_class": "B",
+        "evidence_id": "claim:de:vn-651213"
+      },
+      {
+        "id": "reg:vn:declaration:651212",
+        "product_id": "product:stago:ta-4v",
+        "variant_id": "variant:stago:vn:58833",
+        "identifier": "651212",
+        "record_type": "published_device_declaration",
+        "market": "VN",
+        "scope": "exact_reference",
+        "dossier": "721083",
+        "declaration_date": "2026-05-26",
+        "publication_date": "2026-06-17",
+        "reported_class": "B",
+        "evidence_id": "claim:de:vn-651212"
+      }
+    ],
+    "product_components": [
+      {
+        "id": "component:de:na:00760:vial-insert",
+        "variant_id": "variant:stago:na:00760",
+        "product_id": "product:stago:sta-micro-reducer",
+        "name": "Vial insert",
+        "role": "physical_component",
+        "evidence_id": "claim:de:na:00760"
+      },
+      {
+        "id": "component:de:na:00797:vial-insert",
+        "variant_id": "variant:stago:na:00797",
+        "product_id": "product:stago:sta-mini-reducer",
+        "name": "Vial insert",
+        "role": "physical_component",
+        "evidence_id": "claim:de:na:00797"
+      },
+      {
+        "id": "component:de:na:00801:vial-insert",
+        "variant_id": "variant:stago:na:00801",
+        "product_id": "product:stago:sta-maxi-reducer",
+        "name": "Vial insert",
+        "role": "physical_component",
+        "evidence_id": "claim:de:na:00801"
+      }
+    ],
+    "materials": [
+      {
+        "id": "material:de:plastic-unspecified",
+        "name": "Plastic (polymer unspecified)",
+        "specificity": "generic_material_class",
+        "identifiers": []
+      }
+    ],
+    "product_material_evidence": [
+      {
+        "id": "material-evidence:de:na:00760",
+        "component_id": "component:de:na:00760:vial-insert",
+        "variant_id": "variant:stago:na:00760",
+        "material_id": "material:de:plastic-unspecified",
+        "relationship": "component_material",
+        "scope": "exact_reference_catalogue_edition",
+        "evidence_id": "claim:de:na:00760",
+        "specification": null,
+        "limitations": "Catalogue descriptor only; no polymer, additive, SDS, IFU, or lot identification."
+      },
+      {
+        "id": "material-evidence:de:na:00797",
+        "component_id": "component:de:na:00797:vial-insert",
+        "variant_id": "variant:stago:na:00797",
+        "material_id": "material:de:plastic-unspecified",
+        "relationship": "component_material",
+        "scope": "exact_reference_catalogue_edition",
+        "evidence_id": "claim:de:na:00797",
+        "specification": null,
+        "limitations": "Catalogue descriptor only; no polymer, additive, SDS, IFU, or lot identification."
+      },
+      {
+        "id": "material-evidence:de:na:00801",
+        "component_id": "component:de:na:00801:vial-insert",
+        "variant_id": "variant:stago:na:00801",
+        "material_id": "material:de:plastic-unspecified",
+        "relationship": "component_material",
+        "scope": "exact_reference_catalogue_edition",
+        "evidence_id": "claim:de:na:00801",
+        "specification": null,
+        "limitations": "Catalogue descriptor only; no polymer, additive, SDS, IFU, or lot identification."
+      }
+    ],
+    "source_documents": [
+      {
+        "id": "doc:de:na",
+        "title": "Stago North American product catalogue",
+        "url": "https://www.stago-us.com/sites/stago_us/files/2025-03/2025%20DSI%20Product%20Catalog%20-%20NA_PROM_24_0112.pdf",
+        "publisher": "Stago U.S.",
+        "vintage": "2025",
+        "retrieval_date": "2026-12-01",
+        "sha256": "6b434f5e9ada1a7a95243ae4ad00962a1ac7168a90a6a279c4d4416ff8d0478b",
+        "bytes_downloaded": 14511099,
+        "access_method": "original_bytes_verified",
+        "rights_status": "link_and_factual_summary_only",
+        "public": true
+      },
+      {
+        "id": "doc:de:br",
+        "title": "Stago Brazil product catalogue",
+        "url": "https://www.stago-br.com/sites/stago_br/files/2024-08/Catalogue%20Stago%20EN%20New%20Charte%20Web_Anvisa_PTBR_2024.pdf",
+        "publisher": "Stago Brazil",
+        "vintage": "2024",
+        "retrieval_date": "2026-12-01",
+        "sha256": "38be7f6984fc750ec3a747412239e7cfa408843fb0536467b4c4237a63a52818",
+        "bytes_downloaded": 7052993,
+        "access_method": "original_bytes_verified",
+        "rights_status": "link_and_factual_summary_only",
+        "public": true
+      },
+      {
+        "id": "doc:de:en",
+        "title": "Stago English-language product catalogue",
+        "url": "https://www.stago.fr/sites/stago_fr/files/2023-01/Catalogue-Stago-EN-2022.pdf",
+        "publisher": "Stago France",
+        "vintage": "2022",
+        "retrieval_date": "2026-12-01",
+        "sha256": "074bc6e9fa05a72e2b71c3e402cc933f19a67bde5d655466a9835b4fc1d36fb1",
+        "bytes_downloaded": 5562626,
+        "access_method": "original_bytes_verified",
+        "rights_status": "link_and_factual_summary_only",
+        "public": true
+      },
+      {
+        "id": "doc:de:k942117",
+        "title": "FDA 510(k) K942117",
+        "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K942117",
+        "publisher": "FDA",
+        "vintage": "1995-02-01",
+        "retrieval_date": "2026-12-01",
+        "sha256": "76dcb02f297db3e3bca625b51458bab5213e088d78a65255830f44f36cb68212",
+        "bytes_downloaded": 38410,
+        "access_method": "original_bytes_verified",
+        "rights_status": "link_and_factual_summary_only",
+        "public": true
+      },
+      {
+        "id": "doc:de:k130090",
+        "title": "FDA 510(k) K130090",
+        "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K130090",
+        "publisher": "FDA",
+        "vintage": "2013-02-12",
+        "retrieval_date": "2026-12-01",
+        "sha256": "ae917c74c0fe9611d838e34973f00c1a1256c065cccff302c6804ee612fe5d4e",
+        "bytes_downloaded": 39218,
+        "access_method": "original_bytes_verified",
+        "rights_status": "link_and_factual_summary_only",
+        "public": true
+      },
+      {
+        "id": "doc:de:k130090-summary",
+        "title": "FDA-hosted STA Compact Max 510(k) summary",
+        "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf13/K130090.pdf",
+        "publisher": "FDA-hosted applicant submission",
+        "vintage": "2013",
+        "retrieval_date": "2026-12-01",
+        "sha256": "43a24b7dd2bdc6280dd17e5acd677eb6fafb347d4df9e4250df18592cdfbffe2",
+        "bytes_downloaded": 896162,
+        "access_method": "original_bytes_verified",
+        "rights_status": "link_and_factual_summary_only",
+        "public": true
+      },
+      {
+        "id": "doc:de:gudid-03607450589900",
+        "title": "AccessGUDID STA Compact Max device record",
+        "url": "https://accessgudid.nlm.nih.gov/devices/03607450589900",
+        "publisher": "NLM / FDA AccessGUDID",
+        "vintage": null,
+        "retrieval_date": "2026-12-01",
+        "sha256": "3519f3cd7fcced2aae0be13168988447304bf84a2c8dca01f42a9e90e128bd2e",
+        "bytes_downloaded": 50002,
+        "access_method": "original_bytes_verified",
+        "rights_status": "link_and_factual_summary_only",
+        "public": true
+      },
+      {
+        "id": "doc:de:vn-632785",
+        "title": "Vietnam device declaration 35.26-STG/MG",
+        "url": "https://vimda.moh.gov.vn/web/guest/van-ban-cong-bo?_vanbancongbo_WAR_trangthietbiyteportlet_hoSoId=707825&_vanbancongbo_WAR_trangthietbiyteportlet_vanBanId=632785&_vanbancongbo_WAR_trangthietbiyteportlet_jspPage=%2Fhtml%2Fttbyte%2Fportlet%2Fvanbancongbo%2Fxemhoso_tuybien.jsp&p_p_id=vanbancongbo_WAR_trangthietbiyteportlet&p_p_lifecycle=0",
+        "publisher": "Vietnam Ministry of Health medical device portal",
+        "vintage": "2026-05-15",
+        "retrieval_date": "2026-12-01",
+        "sha256": null,
+        "bytes_downloaded": null,
+        "access_method": "official_indexed_record_only",
+        "rights_status": "link_and_factual_summary_only",
+        "public": true
+      },
+      {
+        "id": "doc:de:vn-651213",
+        "title": "Vietnam device declaration 27.26-STG/MG",
+        "url": "https://vimda.moh.gov.vn/web/guest/van-ban-cong-bo?_vanbancongbo_WAR_trangthietbiyteportlet_hoSoId=721082&_vanbancongbo_WAR_trangthietbiyteportlet_vanBanId=651213&_vanbancongbo_WAR_trangthietbiyteportlet_jspPage=%2Fhtml%2Fttbyte%2Fportlet%2Fvanbancongbo%2Fxemhoso_tuybien.jsp&p_p_id=vanbancongbo_WAR_trangthietbiyteportlet&p_p_lifecycle=0",
+        "publisher": "Vietnam Ministry of Health medical device portal",
+        "vintage": "2026-06-17",
+        "retrieval_date": "2026-12-01",
+        "sha256": null,
+        "bytes_downloaded": null,
+        "access_method": "official_indexed_record_only",
+        "rights_status": "link_and_factual_summary_only",
+        "public": true
+      },
+      {
+        "id": "doc:de:vn-651212",
+        "title": "Vietnam device declaration 28.26-STG/MG",
+        "url": "https://vimda.moh.gov.vn/web/guest/van-ban-cong-bo?_vanbancongbo_WAR_trangthietbiyteportlet_hoSoId=721083&_vanbancongbo_WAR_trangthietbiyteportlet_vanBanId=651212&_vanbancongbo_WAR_trangthietbiyteportlet_jspPage=%2Fhtml%2Fttbyte%2Fportlet%2Fvanbancongbo%2Fxemhoso_tuybien.jsp&p_p_id=vanbancongbo_WAR_trangthietbiyteportlet&p_p_lifecycle=0",
+        "publisher": "Vietnam Ministry of Health medical device portal",
+        "vintage": "2026-06-17",
+        "retrieval_date": "2026-12-01",
+        "sha256": null,
+        "bytes_downloaded": null,
+        "access_method": "official_indexed_record_only",
+        "rights_status": "link_and_factual_summary_only",
+        "public": true
+      }
+    ],
+    "evidence_claims": [
+      {
+        "id": "claim:de:na:00760",
+        "subject_id": "variant:stago:na:00760",
+        "document_id": "doc:de:na",
+        "locator": "PDF page(s) 5, 10",
+        "fact": "STA-Micro Reducer appears as catalogue reference 00760. The catalogue describes a plastic vial insert, in a box of 100.",
+        "limitations": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+        "scope": "exact_reference",
+        "observation_date": null,
+        "status": "directly_documented"
+      },
+      {
+        "id": "claim:de:na:00797",
+        "subject_id": "variant:stago:na:00797",
+        "document_id": "doc:de:na",
+        "locator": "PDF page(s) 5, 10, 13",
+        "fact": "STA-Mini Reducer appears as catalogue reference 00797. The catalogue describes a plastic vial insert, in a box of 100.",
+        "limitations": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+        "scope": "exact_reference",
+        "observation_date": null,
+        "status": "directly_documented"
+      },
+      {
+        "id": "claim:de:na:00801",
+        "subject_id": "variant:stago:na:00801",
+        "document_id": "doc:de:na",
+        "locator": "PDF page(s) 5, 10, 13",
+        "fact": "STA-Maxi Reducer appears as catalogue reference 00801. The catalogue describes a plastic vial insert, in a box of 100.",
+        "limitations": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+        "scope": "exact_reference",
+        "observation_date": null,
+        "status": "directly_documented"
+      },
+      {
+        "id": "claim:de:br:00760",
+        "subject_id": "variant:stago:br:00760",
+        "document_id": "doc:de:br",
+        "locator": "PDF page(s) 7, 12",
+        "fact": "STA-Micro Reducer appears as catalogue reference 00760. The catalogue describes a plastic vial insert, in a box of 100.",
+        "limitations": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+        "scope": "exact_reference",
+        "observation_date": null,
+        "status": "directly_documented"
+      },
+      {
+        "id": "claim:de:br:00797",
+        "subject_id": "variant:stago:br:00797",
+        "document_id": "doc:de:br",
+        "locator": "PDF page(s) 7, 12, 15",
+        "fact": "STA-Mini Reducer appears as catalogue reference 00797. The catalogue describes a plastic vial insert, in a box of 100.",
+        "limitations": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+        "scope": "exact_reference",
+        "observation_date": null,
+        "status": "directly_documented"
+      },
+      {
+        "id": "claim:de:br:00801",
+        "subject_id": "variant:stago:br:00801",
+        "document_id": "doc:de:br",
+        "locator": "PDF page(s) 7, 12, 15",
+        "fact": "STA-Maxi Reducer appears as catalogue reference 00801. The catalogue describes a plastic vial insert, in a box of 100.",
+        "limitations": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+        "scope": "exact_reference",
+        "observation_date": null,
+        "status": "directly_documented"
+      },
+      {
+        "id": "claim:de:br:58832",
+        "subject_id": "variant:stago:br:58832",
+        "document_id": "doc:de:br",
+        "locator": "PDF page(s) 21",
+        "fact": "TA-8V appears as catalogue reference 58832.",
+        "limitations": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+        "scope": "exact_reference",
+        "observation_date": null,
+        "status": "directly_documented"
+      },
+      {
+        "id": "claim:de:br:58833",
+        "subject_id": "variant:stago:br:58833",
+        "document_id": "doc:de:br",
+        "locator": "PDF page(s) 21",
+        "fact": "TA-4V appears as catalogue reference 58833.",
+        "limitations": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+        "scope": "exact_reference",
+        "observation_date": null,
+        "status": "directly_documented"
+      },
+      {
+        "id": "claim:de:en:00760",
+        "subject_id": "variant:stago:en:00760",
+        "document_id": "doc:de:en",
+        "locator": "PDF page(s) 7, 12",
+        "fact": "STA-Micro Reducer appears as catalogue reference 00760. The catalogue describes a plastic vial insert, in a box of 100.",
+        "limitations": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+        "scope": "exact_reference",
+        "observation_date": null,
+        "status": "directly_documented"
+      },
+      {
+        "id": "claim:de:en:00797",
+        "subject_id": "variant:stago:en:00797",
+        "document_id": "doc:de:en",
+        "locator": "PDF page(s) 7, 12, 15",
+        "fact": "STA-Mini Reducer appears as catalogue reference 00797. The catalogue describes a plastic vial insert, in a box of 100.",
+        "limitations": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+        "scope": "exact_reference",
+        "observation_date": null,
+        "status": "directly_documented"
+      },
+      {
+        "id": "claim:de:en:00801",
+        "subject_id": "variant:stago:en:00801",
+        "document_id": "doc:de:en",
+        "locator": "PDF page(s) 7, 12, 15",
+        "fact": "STA-Maxi Reducer appears as catalogue reference 00801. The catalogue describes a plastic vial insert, in a box of 100.",
+        "limitations": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+        "scope": "exact_reference",
+        "observation_date": null,
+        "status": "directly_documented"
+      },
+      {
+        "id": "claim:de:en:58832",
+        "subject_id": "variant:stago:en:58832",
+        "document_id": "doc:de:en",
+        "locator": "PDF page(s) 21",
+        "fact": "TA-8V appears as catalogue reference 58832.",
+        "limitations": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+        "scope": "exact_reference",
+        "observation_date": null,
+        "status": "directly_documented"
+      },
+      {
+        "id": "claim:de:en:58833",
+        "subject_id": "variant:stago:en:58833",
+        "document_id": "doc:de:en",
+        "locator": "PDF page(s) 21",
+        "fact": "TA-4V appears as catalogue reference 58833.",
+        "limitations": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+        "scope": "exact_reference",
+        "observation_date": null,
+        "status": "directly_documented"
+      },
+      {
+        "id": "claim:de:k942117",
+        "subject_id": "reg:us:fda:510k:K942117",
+        "document_id": "doc:de:k942117",
+        "locator": "Device / Applicant / Decision fields",
+        "fact": "FDA records a substantial-equivalence decision for STA Automated Multi-Parametric Analyzer with applicant American Bioproducts Co..",
+        "limitations": "Historical premarket decision on the named device, not every model, current authorization elsewhere, or shipment.",
+        "scope": "named_device",
+        "observation_date": "1995-02-01",
+        "status": "directly_documented"
+      },
+      {
+        "id": "claim:de:k130090",
+        "subject_id": "reg:us:fda:510k:K130090",
+        "document_id": "doc:de:k130090",
+        "locator": "Device / Applicant / Decision fields",
+        "fact": "FDA records a substantial-equivalence decision for STA Compact Max with applicant Diagnostica Stago, Incorporated.",
+        "limitations": "Historical premarket decision on the named device, not every model, current authorization elsewhere, or shipment.",
+        "scope": "named_device",
+        "observation_date": "2013-02-12",
+        "status": "directly_documented"
+      },
+      {
+        "id": "claim:de:k130090-summary",
+        "subject_id": "product:stago:sta-compact-max",
+        "document_id": "doc:de:k130090-summary",
+        "locator": "PDF pages 2 and 5, sections B–C and G",
+        "fact": "The applicant identifies STA Compact Max as the subject device and STA Compact K093167 as its predicate.",
+        "limitations": "Predicate is not the same model; no exact REF, UDI-to-510(k) bridge, formulation or trade inference.",
+        "scope": "named_device",
+        "observation_date": null,
+        "status": "directly_documented"
+      },
+      {
+        "id": "claim:de:gudid-03607450589900",
+        "subject_id": "reg:us:gudid:03607450589900",
+        "document_id": "doc:de:gudid-03607450589900",
+        "locator": "Device Identifier Information / FDA Premarket Submission",
+        "fact": "The record identifies model 58990 and primary device identifier 03607450589900. The catalogue number is blank.",
+        "limitations": "No direct premarket submission number is displayed; no authorization or shipment is inferred from UDI.",
+        "scope": "model",
+        "observation_date": null,
+        "status": "directly_documented"
+      },
+      {
+        "id": "claim:de:vn-632785",
+        "subject_id": "reg:vn:declaration:632785",
+        "document_id": "doc:de:vn-632785",
+        "locator": "Published declaration / product reference and manufacturing establishment",
+        "fact": "The published declaration lists STA-Maxi Reducer REF 00801 as class A and names TCoag Deutschland GmbH at Lehbrinksweg 59, 32657 Lemgo, Germany as manufacturing establishment.",
+        "limitations": "Vietnam declaration only. The portal was inspected via its indexed official text; raw HTML and attachments were not retrieved. No FEI, U.S. manufacturing/lot or trade determination.",
+        "scope": "exact_reference",
+        "observation_date": "2026-05-15",
+        "status": "directly_documented",
+        "reported_manufacturer": "TCoag Deutschland GmbH",
+        "reported_manufacturing_address": "Lehbrinksweg 59, 32657 Lemgo, Germany",
+        "reported_device_owner": null
+      },
+      {
+        "id": "claim:de:vn-651213",
+        "subject_id": "reg:vn:declaration:651213",
+        "document_id": "doc:de:vn-651213",
+        "locator": "Published declaration / product reference and manufacturing establishment",
+        "fact": "The published declaration lists TA-8V REF 58832 as class B and names SD Innovation SAS at Site Eiffel Energie – ZAC Ban La Dame, 48 Square Eugène Herzog, 54390 Frouard, France as manufacturing establishment.",
+        "limitations": "Vietnam declaration only. The portal was inspected via its indexed official text; raw HTML and attachments were not retrieved. No FEI, U.S. manufacturing/lot or trade determination.",
+        "scope": "exact_reference",
+        "observation_date": "2026-06-17",
+        "status": "directly_documented",
+        "reported_manufacturer": "SD Innovation SAS",
+        "reported_manufacturing_address": "Site Eiffel Energie – ZAC Ban La Dame, 48 Square Eugène Herzog, 54390 Frouard, France",
+        "reported_device_owner": "SD Innovation SAS"
+      },
+      {
+        "id": "claim:de:vn-651212",
+        "subject_id": "reg:vn:declaration:651212",
+        "document_id": "doc:de:vn-651212",
+        "locator": "Published declaration / product reference and manufacturing establishment",
+        "fact": "The published declaration lists TA-4V REF 58833 as class B and names SD Innovation SAS at Site Eiffel Energie – ZAC Ban La Dame, 48 Square Eugène Herzog, 54390 Frouard, France as manufacturing establishment.",
+        "limitations": "Vietnam declaration only. The portal was inspected via its indexed official text; raw HTML and attachments were not retrieved. No FEI, U.S. manufacturing/lot or trade determination.",
+        "scope": "exact_reference",
+        "observation_date": "2026-06-17",
+        "status": "directly_documented",
+        "reported_manufacturer": "SD Innovation SAS",
+        "reported_manufacturing_address": "Site Eiffel Energie – ZAC Ban La Dame, 48 Square Eugène Herzog, 54390 Frouard, France",
+        "reported_device_owner": "SD Innovation SAS"
+      }
+    ],
+    "source_coverage": [
+      {
+        "id": "coverage:de:catalogue",
+        "name": "Commercial catalogues",
+        "status": "validated",
+        "scope": "Three source editions; five allowlisted references, no completeness claim."
+      },
+      {
+        "id": "coverage:de:fda",
+        "name": "United States premarket and device identifier records",
+        "status": "validated",
+        "scope": "Two 510(k) rows and one UDI-DI; UDI is not directly linked to a 510(k)."
+      },
+      {
+        "id": "coverage:de:vn",
+        "name": "Vietnam published declarations",
+        "status": "accessed",
+        "scope": "Three official indexed records; direct original HTML returned HTTP 503."
+      },
+      {
+        "id": "coverage:de:ifu",
+        "name": "Instructions for use and safety data sheets",
+        "status": "blocked",
+        "scope": "No verified original IFU or SDS in pilot. Dossier 721083 is not evidence for REF 58832, despite the file title listed on its page."
+      },
+      {
+        "id": "coverage:de:material",
+        "name": "Chemical and species identities",
+        "status": "not_evaluated",
+        "scope": "Only generic plastic is sourced. No polymer, additive, taxon, or analyte-as-ingredient rows."
+      }
+    ],
+    "ingestion_runs": [
+      {
+        "id": "run:de:pilot:2026-12-01",
+        "input_count": 10,
+        "source_downloaded": 7,
+        "source_indexed_only": 3,
+        "source_rejected": 0,
+        "source_accepted": 10,
+        "catalogue_occurrences": 28,
+        "catalogue_deduped": 15,
+        "catalogue_accepted": 13,
+        "catalogue_rejected": 0,
+        "scope": "Allowlisted pilot only",
+        "command": "python lanes/d-e/build.py --source-dir /tmp/ti-de-sources --fetch"
+      }
+    ]
+  }
+}

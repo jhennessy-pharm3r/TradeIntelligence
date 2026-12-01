@@ -1,0 +1,26 @@
+{
+  "retrieval_date": "2026-12-01",
+  "catalogues": [
+    {"key":"na","file":"na.pdf","url":"https://www.stago-us.com/sites/stago_us/files/2025-03/2025%20DSI%20Product%20Catalog%20-%20NA_PROM_24_0112.pdf","title":"Stago North American product catalogue","publisher":"Stago U.S.","edition":"2025","market":"North America","refs":["00760","00797","00801"]},
+    {"key":"br","file":"br.pdf","url":"https://www.stago-br.com/sites/stago_br/files/2024-08/Catalogue%20Stago%20EN%20New%20Charte%20Web_Anvisa_PTBR_2024.pdf","title":"Stago Brazil product catalogue","publisher":"Stago Brazil","edition":"2024","market":"BR","refs":["00760","00797","00801","58832","58833"]},
+    {"key":"en","file":"eu.pdf","url":"https://www.stago.fr/sites/stago_fr/files/2023-01/Catalogue-Stago-EN-2022.pdf","title":"Stago English-language product catalogue","publisher":"Stago France","edition":"2022","market":null,"refs":["00760","00797","00801","58832","58833"]}
+  ],
+  "products": [
+    {"key":"sta-micro-reducer","name":"STA-Micro Reducer","family":"sta-reducer","ref":"00760"},
+    {"key":"sta-mini-reducer","name":"STA-Mini Reducer","family":"sta-reducer","ref":"00797"},
+    {"key":"sta-maxi-reducer","name":"STA-Maxi Reducer","family":"sta-reducer","ref":"00801"},
+    {"key":"ta-8v","name":"TA-8V","family":"ta-platelet-aggregometers","ref":"58832"},
+    {"key":"ta-4v","name":"TA-4V","family":"ta-platelet-aggregometers","ref":"58833"},
+    {"key":"sta-original","name":"STA Automated Multi-Parametric Analyzer","family":"sta-coagulation-analyzers","ref":null},
+    {"key":"sta-compact-max","name":"STA Compact Max","family":"sta-coagulation-analyzers","ref":null}
+  ],
+  "fda": [
+    {"id":"K942117","file":"fda.html","product":"sta-original","reported_applicant":"American Bioproducts Co.","decision_date":"1995-02-01","product_code":"GKP"},
+    {"id":"K130090","file":"fda13.html","product":"sta-compact-max","reported_applicant":"Diagnostica Stago, Incorporated","decision_date":"2013-02-12","product_code":"JPA"}
+  ],
+  "vietnam": [
+    {"dossier":"707825","declaration":"632785","letter":"35.26-STG/MG","declaration_date":"2026-04-29","publication_date":"2026-05-15","class":"A","ref":"00801","manufacturer":"TCoag Deutschland GmbH","reported_manufacturing_address":"Lehbrinksweg 59, 32657 Lemgo, Germany"},
+    {"dossier":"721082","declaration":"651213","letter":"27.26-STG/MG","declaration_date":"2026-05-26","publication_date":"2026-06-17","class":"B","ref":"58832","manufacturer":"SD Innovation SAS","reported_manufacturing_address":"Site Eiffel Energie – ZAC Ban La Dame, 48 Square Eugène Herzog, 54390 Frouard, France","reported_device_owner":"SD Innovation SAS"},
+    {"dossier":"721083","declaration":"651212","letter":"28.26-STG/MG","declaration_date":"2026-05-26","publication_date":"2026-06-17","class":"B","ref":"58833","manufacturer":"SD Innovation SAS","reported_manufacturing_address":"Site Eiffel Energie – ZAC Ban La Dame, 48 Square Eugène Herzog, 54390 Frouard, France","reported_device_owner":"SD Innovation SAS"}
+  ]
+}
