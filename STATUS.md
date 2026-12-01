@@ -16,7 +16,9 @@
 ## Data and logic parity work
 - [ImportDemo parity inventory](docs/lanes/importdemo-parity.md) (#23) independently verified 34 unique data dependencies of the two upstream Stago entry points against `d9f53ce`. The ledger tracks gaps, source scope and upstream logic; this is not full migration.
 - [Türkiye/Saudi evidence](docs/lanes/bh-market-evidence.md) (#24) is merged to main. The Saudi notices are two distinct, dated observations of a combined role, not evidence of ownership or an external trading partner.
-- Four official AccessGUDID identities (#25) are covered by the combined candidate #27. USITC tariff references (#26) remain separate from company observations and are held for correction of parent-vs-child rate provenance.
+- Four official AccessGUDID identities (#25) and the Türkiye/Saudi scope are integrated together in #27. New official 510(k) evidence (#30) adds eight exact device decision records. Latest main app data release `integrated-2026-12-01-9bffe0df52fc` has 52 findings, 27 sources and 15 original-byte receipts.
+- FDA refusal charge references are independently verified (#29) and readable within the two existing refusal records on main (#32). Four exact numeric IDs, with packaging vintage distinct from refusal date; no additional refusal lines, outcomes, physical shipments, or rates.
+- USITC historical reference data (#26) is merged as reference only: 470 observations across five dated editions; separate printed parent fields and statistical child locators. K app reader (#31) passed independent QA after blocking stale results on invalid lookup; exact CI and merge remain separate.
 
 ## Next actions
 1. Review the latest exact branches and CI from issue #1 before making new changes.
@@ -24,4 +26,4 @@
 3. Continue P0 evidence, identity and archive work. Verify reviewed demo updates through the existing manually dispatched Pages workflow and live asset checks.
 
 ## Known blockers
-Full global product, material, trade and partner scope remains incomplete. Public source access and reuse rights may limit evidence display. Pages updates still require reviewed immutable artifacts and a manual workflow dispatch. Do not close issue #1 until all applicable launch gates are met or owner explicitly accepts scoped blockers.
+Full global product, material, trade and partner scope remains incomplete. FDA Shipment Details official manifest and representative ZIP links return HTTP 403; the 67 of 130 upstream monthly receipts do not establish independently replayed lines. The remaining 63 months are unknown. See [blocker and access checks](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7325537019). Public source access and reuse rights may limit evidence display. Pages updates still require reviewed immutable artifacts and a manual workflow dispatch. Do not close issue #1 until all applicable launch gates are met or owner explicitly accepts scoped blockers.
