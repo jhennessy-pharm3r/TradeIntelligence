@@ -9,4 +9,6 @@
 | 2026-12-01 | Public evidence gaps, no compliance score | Unknown is not noncompliance; preserve uncertainty |
 | 2026-12-01 | Dot as project coordinator, GitHub as authoritative memory | User requests ongoing takeover across chats; no autonomous task activation from this chat |
 
+| 2026-12-01 | Default to in-app source evidence | Jeremy asked that users be able to investigate from inside the app. Ingest useful, verified public facts with provenance and rights-aware display; retain original links as optional audit links. |
+
 Future decisions append date, author/PR, reason and affected scope. Changes to user-approved scope require owner approval.
