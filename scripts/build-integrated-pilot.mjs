@@ -1,6 +1,7 @@
 import {orderCatalogueClaims,orderCatalogueSource2024,orderCatalogueSource2025} from '../src/catalogue-order-policy.ts';
 import {decisionSource,decisionRows,decisionClaim} from '../src/decision-policy.ts';
 import {marketSources,marketClaims} from '../src/market-evidence.ts';
+import {ownershipSources,ownershipClaims} from '../src/ownership-history.ts';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {readFileSync,writeFileSync} from 'node:fs';
@@ -162,6 +163,14 @@ for (const [id,policy] of Object.entries(corporatePolicy)){
    c.corporateProfile.date!==policy.date||c.corporateProfile.through!==policy.through||
    ('locator' in policy&&(c.locator!==policy.locator||c.jurisdiction!==policy.jurisdiction)))throw Error('Corporate profile does not match reviewed dates/type '+id);
 }
+for(const s of ownershipSources){
+ if(sourceMap.has(s.id))throw Error('Duplicate ownership source '+s.id);
+ sourceMap.set(s.id,s);
+}
+for(const c of ownershipClaims){
+ if(claims.some(x=>x.id===c.id)||!ownershipSources.some(s=>s.id===c.sourceId))throw Error('Unreviewed ownership evidence '+c.id);
+ claims.push(c);
+}
 for(const s of marketSources){
  if(sourceMap.has(s.id)||s.accessMethod!=='original-bytes'||s.rights!=='link-only'||!s.sha256.match(/^[a-f0-9]{64}$/))throw Error('Ineligible market source '+s.id);
  sourceMap.set(s.id,s);
@@ -213,7 +222,7 @@ const coverage=baseline.coverage.map(x=>({
  ...x,
  status:claims.some(c=>c.topic===x.topic)?'pilot':'not_assessed',
  scope:({
-  organization:'Pilot evidence: selected group affiliations, subsidiaries, acquisitions, a merger, a former name, market history and product-specific group roles. Not a full ownership, corporate or facility registry.',
+  organization:'Pilot evidence: dated Stago Group ownership milestones, selected group affiliations, subsidiaries, acquisitions, a merger, a former name, market history and product-specific group roles. Not a full ownership, corporate or facility registry.',
   products:'Pilot evidence: 30 distinct references in 57 selected observations across four catalogue files plus four selected U.S. AccessGUDID identity records across two different catalogue numbers and nine dated U.S. FDA decision records (one historical pilot and eight reviewed JPA records). Publication regions are not regulatory jurisdictions or evidence of local sale or authorization.',
   trade:'Two FDA refusal lines independently replayed from original archives. No Shipment Details observations or refusal rates are published.',
   partners:'No verified external partners are admitted yet. A role in a filing or distribution listing does not establish group affiliation or independence. Group roles are in Organization; roles with unverified affiliation remain in Product Passports or the Evidence Library.'

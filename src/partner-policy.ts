@@ -1,4 +1,5 @@
 export const corporateKinds = {
+  'ownership-history':'Stago Group ownership milestones',
   acquisition:'Acquisitions',
   merger:'Mergers',
   subsidiary:'Subsidiaries',

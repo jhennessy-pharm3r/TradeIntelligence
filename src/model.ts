@@ -5,6 +5,7 @@ import {sourcePolicy} from './source-policy.ts';
 import {catalogueDesignations,catalogueEditions, type CatalogueScope} from './catalogue-policy.ts';
 import {corporatePolicy,roleActors,rolePolicy,roleTopic,type RoleProfile,type CorporateProfile} from './partner-policy.ts';
 import {marketClaims,marketSources,marketClaimIds,sameProjection,type MarketEvidence} from './market-evidence.ts';
+import {ownershipClaims,ownershipSources,ownershipSourceIds,ownershipClaimIds,ownershipPrefix} from './ownership-history.ts';
 export const topics = ['organization','products','trade','partners','regulation','evidence'] as const;
 export type Topic = typeof topics[number];
 export type Route = { page: 'overview' | Topic; q: string; jurisdiction: string; record: string };
@@ -33,7 +34,13 @@ export function validateRelease(value: unknown): Release {
   if(marketSources.some(s=>!r.sources.some(actual=>actual.id===s.id&&sameProjection(s,actual)))||
      marketClaims.some(c=>!r.claims.some(actual=>actual.id===c.id&&sameProjection(c,actual))))
      throw Error('Market evidence or source differs from reviewed projection');
+  const ownershipRows=r.claims.filter(c=>c.id.startsWith(ownershipPrefix)||ownershipSourceIds.has(c.sourceId)||c.corporateProfile?.kind==='ownership-history');
+  if(ownershipRows.length!==ownershipClaims.length||
+     ownershipClaims.some(row=>!ownershipRows.some(actual=>actual.id===row.id&&sameProjection(row,actual)))||
+     ownershipSources.some(s=>!r.sources.some(actual=>actual.id===s.id&&sameProjection(s,actual))))
+     throw Error('Invalid Stago Group ownership evidence or source');
   if(r.claims.some(c=>{
+    if(ownershipClaimIds.has(c.id))return false; // complete reviewed source + claim compared above
     if(marketClaimIds.has(c.id))return false; // complete row was compared above
     if(c.marketEvidence!==undefined)return true;
     const policy=rolePolicy[c.id as keyof typeof rolePolicy];

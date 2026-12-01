@@ -14,7 +14,7 @@ export function OrganizationStructure({claims,renderLink}:{claims:Claim[];render
     <header className="passport-header"><div><p className="kicker">CORPORATE STRUCTURE</p><h2 id="organization-structure-title">Group structure and history</h2>
     <p>Acquisitions, mergers, subsidiaries and historical names are separate evidence types. A historical event is not proof of today’s ownership.</p></div></header>
     <div className="passport-grid">{categories.filter(c=>c.rows.length).map(category=><article className="passport" key={category.kind} aria-label={category.label}>
-      <h3>{category.label}</h3><ul>{category.rows.map(c=><li key={c.id}>{renderLink(c)}<small>{c.corporateProfile?.date??'Date not stated'}{c.corporateProfile?.through?' to '+c.corporateProfile.through:''}</small></li>)}</ul>
+      <h3>{category.label}</h3>{category.kind==='ownership-history'&&<p>Negotiation, competition authorization, and a reported purchase are different milestones. None establishes the exact legal closing date or immediate parent.</p>}<ul>{category.rows.map(c=><li key={c.id}>{renderLink(c)}<small>{c.corporateProfile?.date??'Date not stated'}{c.corporateProfile?.through?' to '+c.corporateProfile.through:''}</small></li>)}</ul>
     </article>)}
     {!!roles.length&&<article className="passport" aria-label="Group product roles"><h3>Group product roles</h3><ul>{roles.map(c=><li key={c.id}>{renderLink(c)}<small>{c.grain} · REF {c.relatedKey}</small></li>)}</ul></article>}
     </div>

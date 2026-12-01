@@ -1,6 +1,6 @@
 {
   "schemaVersion": "0.9",
-  "releaseId": "integrated-2026-12-01-0d645a07546f",
+  "releaseId": "integrated-2026-12-01-50ac989ff8d0",
   "organizationId": "stago-group",
   "asOf": "2026-12-01",
   "sources": [
@@ -181,6 +181,46 @@
       "url": "https://www.accessdata.fda.gov/scripts/importrefusals/downloads/Import_Refusal_2024-present.zip",
       "retrievedAt": "2026-12-01",
       "sha256": "3600b9473c27352272a1abb58593331681cda5f3bf6260fdd5438212e33b164a",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "stago-ownership-2025-negotiations",
+      "title": "Stago announcement of exclusive negotiations (11 December 2025)",
+      "publisher": "Stago",
+      "url": "https://www.stago.com/news/focus-on-haemostasis/detail/article/stago-enters-into-exclusive-negotiations-with-archimed-and/",
+      "retrievedAt": "2026-12-01",
+      "sha256": "d339fa48a733414a543d19a6bf43dc77065315a1c37c730ceb54d55f3106a39d",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "adc-26-dcc-54",
+      "title": "Decision 26-DCC-54 on proposed control of Stago Group (11 February 2026)",
+      "publisher": "Autorité de la concurrence",
+      "url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2026-02/25-363%20-%20Publique%20-%20D%C3%A9cision%20simplifi%C3%A9e%2026DCC54.pdf",
+      "retrievedAt": "2026-12-01",
+      "sha256": "b88e9393727ef12de466daf866e6e245db489baabf322074516460abbd1d3103",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "archimed-ownership-2026-announcement",
+      "title": "ARCHIMED reports the Stago acquisition (29 April 2026)",
+      "publisher": "ARCHIMED",
+      "url": "https://www.archimed.group/news/archimed-diagnostics-acquires-stago-a-global-leader-in-blood-coagulation-analysis/",
+      "retrievedAt": "2026-12-01",
+      "sha256": "5f4c2b637f1edb5467be5cbe852cefdd839b982d78fa867b595d1f38debf9408",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "stago-ownership-2026-shareholder-history",
+      "title": "Stago French corporate timeline: 2026 shareholder change",
+      "publisher": "Stago",
+      "url": "https://www.stago.com/fr/chiffres-cles/",
+      "retrievedAt": "2026-12-01",
+      "sha256": "dc5a4886662b8d6bbbf5011c58627daffe68578a2fb3e445fe9780bb07457b05",
       "rights": "link-only",
       "accessMethod": "original-bytes"
     },
@@ -1103,6 +1143,90 @@
       "originalId": "3009022753",
       "relatedKey": "",
       "facilityClaimId": ""
+    },
+    {
+      "id": "org-stago-ownership-negotiations-2025",
+      "title": "Stago announces exclusive negotiations",
+      "topic": "organization",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Negotiation announcement",
+      "finding": "Stago announced exclusive talks over a proposed majority investment by an ARCHIMED-led consortium, with La Caisse as a proposed minority investor. At announcement, timing was expected in the second quarter of 2026 and remained subject to employee-representative consultation and prior regulatory approvals.",
+      "limit": "This is the negotiation announcement date, not signing, closing, or a date on which shareholder rights took effect. No exact percentage or direct parent is stated.",
+      "sourceId": "stago-ownership-2025-negotiations",
+      "locator": "Press release, opening paragraph and final transaction paragraph",
+      "originalId": "Stago announcement, 11 December 2025",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "corporateProfile": {
+        "kind": "ownership-history",
+        "date": "2025-12-11",
+        "through": null
+      }
+    },
+    {
+      "id": "org-stago-ownership-authorization-2026",
+      "title": "France authorizes ARCHIMED’s proposed control of Stago Group",
+      "topic": "organization",
+      "jurisdiction": "FR",
+      "date": null,
+      "status": "documented",
+      "grain": "Competition authorization",
+      "finding": "The French competition authority authorized the notified acquisition of sole control of Stago Group by société Archimed through Med Platform II S.L.P., Archimed – Med Platform II-B FPCI and MPII-COI-Stago. The decision records transaction instruments signed 5 December 2025 and a complete notification submitted 20 January 2026.",
+      "limit": "11 February dates the French competition authorization only. Sole control is a competition-law description, not 100% share ownership. The named funds are the notified vehicles, not a verified immediate legal parent, and authorization does not establish completion or a group-wide legal ownership chain.",
+      "sourceId": "adc-26-dcc-54",
+      "locator": "Decision 26-DCC-54, PDF p. 1 preamble and §1; p. 2 sole operative article",
+      "originalId": "26-DCC-54 / notification 25-363",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "corporateProfile": {
+        "kind": "ownership-history",
+        "date": "2026-02-11",
+        "through": null
+      }
+    },
+    {
+      "id": "org-stago-ownership-purchase-reported-2026",
+      "title": "ARCHIMED reports the completed Stago purchase",
+      "topic": "organization",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Party-reported purchase",
+      "finding": "ARCHIMED reported that its diagnostics team and minority investor La Caisse had purchased Stago from the founding Viret family. ARCHIMED says Stago was held through its MED Platform II fund. La Caisse issued a matching purchase announcement; Stago also described the transfer and named La Caisse as a minority shareholder.",
+      "limit": "29 April is the publication date, not a verified legal closing date. ARCHIMED Diagnostics is the name of a team, not an established legal acquirer here. The immediate legal parent, exact share percentages and downstream subsidiary ownership are not established. The transaction does not establish a trading role, shipment, or trade obligation.",
+      "sourceId": "archimed-ownership-2026-announcement",
+      "locator": "ARCHIMED news release, opening transaction and financing paragraphs",
+      "originalId": "ARCHIMED announcement, 29 April 2026",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "corporateProfile": {
+        "kind": "ownership-history",
+        "date": "2026-04-29",
+        "through": null
+      }
+    },
+    {
+      "id": "org-stago-ownership-shareholders-2026",
+      "title": "Stago identifies majority and minority shareholders",
+      "topic": "organization",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Company-reported shareholder history",
+      "finding": "Stago’s corporate timeline identifies ARCHIMED as the majority shareholder and La Caisse as a minority shareholder in the 2026 group ownership change.",
+      "limit": "The timeline supplies the year only, not legal closing, ownership effective dates, exact percentages, direct corporate parent, or downstream legal ownership. It is not a live shareholder register.",
+      "sourceId": "stago-ownership-2026-shareholder-history",
+      "locator": "French corporate timeline, 2026 shareholder-change entry",
+      "originalId": "Stago corporate timeline, 2026 entry",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "corporateProfile": {
+        "kind": "ownership-history",
+        "date": "2026",
+        "through": null
+      }
     },
     {
       "id": "org-tr-albio-prior-distribution",
@@ -2664,7 +2788,7 @@
     {
       "topic": "organization",
       "status": "pilot",
-      "scope": "Pilot evidence: selected group affiliations, subsidiaries, acquisitions, a merger, a former name, market history and product-specific group roles. Not a full ownership, corporate or facility registry."
+      "scope": "Pilot evidence: dated Stago Group ownership milestones, selected group affiliations, subsidiaries, acquisitions, a merger, a former name, market history and product-specific group roles. Not a full ownership, corporate or facility registry."
     },
     {
       "topic": "products",
@@ -2688,11 +2812,11 @@
     }
   ],
   "receipt": {
-    "sourceRecords": 28,
-    "downloaded": 16,
-    "parsed": 96,
+    "sourceRecords": 32,
+    "downloaded": 20,
+    "parsed": 100,
     "rejected": 0,
-    "published": 96,
+    "published": 100,
     "command": "node scripts/build-integrated-pilot.mjs"
   },
   "tradeCoverage": {
