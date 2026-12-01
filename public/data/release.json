@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "0.1",
-  "releaseId": "pilot-2026-12-01-74c834acdfbe",
+  "schemaVersion": "0.2",
+  "releaseId": "integrated-2026-12-01-28dfc5c52f62",
   "organizationId": "stago-group",
   "asOf": "2026-12-01",
   "sources": [
@@ -11,7 +11,78 @@
       "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K852848",
       "retrievedAt": "2026-12-01T19:00:08.957Z",
       "sha256": "74c834acdfbecdefa2202b467c551daa80460b5664f740ba7605a6c4aab9fc43",
-      "rights": "link-only"
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "stago-history-us",
+      "title": "Stago U.S. corporate history",
+      "publisher": "Stago",
+      "url": "https://www.stago-us.com/about-stago/stago-the-coagulation-company/stago-history/",
+      "retrievedAt": "2026-12-01",
+      "sha256": null,
+      "rights": "link-only",
+      "accessMethod": "first-party-record"
+    },
+    {
+      "id": "stago-rd",
+      "title": "Stago research and development centres",
+      "publisher": "Stago",
+      "url": "https://www.stago.com/stago-group/stago-worldwide/research-development-centers/",
+      "retrievedAt": "2026-12-01",
+      "sha256": null,
+      "rights": "link-only",
+      "accessMethod": "first-party-record"
+    },
+    {
+      "id": "doc-de-na",
+      "title": "Stago North American product catalogue",
+      "publisher": "Stago U.S.",
+      "url": "https://www.stago-us.com/sites/stago_us/files/2025-03/2025%20DSI%20Product%20Catalog%20-%20NA_PROM_24_0112.pdf",
+      "retrievedAt": "2026-12-01",
+      "sha256": "6b434f5e9ada1a7a95243ae4ad00962a1ac7168a90a6a279c4d4416ff8d0478b",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "vn-declaration-632785",
+      "title": "Vietnam device declaration 35.26-STG/MG, REF 00801",
+      "publisher": "Medigroup Vietnam via Vietnam Ministry of Health",
+      "url": "https://vimda.moh.gov.vn/van-ban-cong-bo?_vanbancongbo_WAR_trangthietbiyteportlet_hoSoId=707825&_vanbancongbo_WAR_trangthietbiyteportlet_vanBanId=632785&_vanbancongbo_WAR_trangthietbiyteportlet_jspPage=%2Fhtml%2Fttbyte%2Fportlet%2Fvanbancongbo%2Fxemhoso_tuybien.jsp&p_p_id=vanbancongbo_WAR_trangthietbiyteportlet&p_p_lifecycle=0",
+      "retrievedAt": "2026-12-01",
+      "sha256": null,
+      "rights": "link-only",
+      "accessMethod": "official-index"
+    },
+    {
+      "id": "doc-de-en",
+      "title": "Stago English-language product catalogue",
+      "publisher": "Stago France",
+      "url": "https://www.stago.fr/sites/stago_fr/files/2023-01/Catalogue-Stago-EN-2022.pdf",
+      "retrievedAt": "2026-12-01",
+      "sha256": "074bc6e9fa05a72e2b71c3e402cc933f19a67bde5d655466a9835b4fc1d36fb1",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "vn-declaration-651213",
+      "title": "Vietnam device declaration 27.26-STG/MG, REF 58832",
+      "publisher": "Medigroup Vietnam via Vietnam Ministry of Health",
+      "url": "https://vimda.moh.gov.vn/van-ban-cong-bo?_vanbancongbo_WAR_trangthietbiyteportlet_hoSoId=721082&_vanbancongbo_WAR_trangthietbiyteportlet_vanBanId=651213&_vanbancongbo_WAR_trangthietbiyteportlet_jspPage=%2Fhtml%2Fttbyte%2Fportlet%2Fvanbancongbo%2Fxemhoso_tuybien.jsp&p_p_id=vanbancongbo_WAR_trangthietbiyteportlet&p_p_lifecycle=0",
+      "retrievedAt": "2026-12-01",
+      "sha256": null,
+      "rights": "link-only",
+      "accessMethod": "official-index"
+    },
+    {
+      "id": "sd-aggregometer",
+      "title": "SD Innovation thrombo-aggregometer and distribution",
+      "publisher": "SD Innovation",
+      "url": "https://en.sd-innovation.fr/product_Agregometer.php",
+      "retrievedAt": "2026-12-01",
+      "sha256": null,
+      "rights": "link-only",
+      "accessMethod": "first-party-record"
     }
   ],
   "claims": [
@@ -27,19 +98,140 @@
       "limit": "A premarket decision does not establish the manufacturing site, present market availability, product composition or any shipment. The name is the reported applicant, not a synthesized ownership link.",
       "sourceId": "fda-k852848",
       "locator": "Premarket notification: applicant, device name and decision fields",
-      "originalId": "K852848"
+      "originalId": "K852848",
+      "relatedKey": ""
+    },
+    {
+      "id": "stago-former-us-name",
+      "title": "Stago’s former U.S. name",
+      "topic": "organization",
+      "jurisdiction": "US",
+      "date": null,
+      "status": "documented",
+      "grain": "Corporate name history",
+      "finding": "Stago says the American Bioproducts business became Diagnostica Stago, Inc. in 2000.",
+      "limit": "Preserve the FDA's historical name; 2000 is not an exact legal effective date.",
+      "sourceId": "stago-history-us",
+      "locator": "1985 and 2000 milestones",
+      "originalId": "Stago U.S. milestones",
+      "relatedKey": ""
+    },
+    {
+      "id": "stago-lemgo-site",
+      "title": "Lemgo instruments and consumables site",
+      "topic": "organization",
+      "jurisdiction": "DE",
+      "date": null,
+      "status": "documented",
+      "grain": "Company-reported site",
+      "finding": "Lemgo instruments and consumables is documented at the stated street address.",
+      "limit": "No geocoded point, import route, product-level role or date interval inferred.",
+      "sourceId": "stago-rd",
+      "locator": "Tcoag Deutschland GmbH",
+      "originalId": "Lemgo facility directory",
+      "relatedKey": ""
+    },
+    {
+      "id": "product-sta-maxi-reducer",
+      "title": "STA-Maxi Reducer",
+      "topic": "products",
+      "jurisdiction": "US",
+      "date": null,
+      "status": "documented",
+      "grain": "North American catalogue observation",
+      "finding": "STA-Maxi Reducer appears as catalogue reference 00801. The catalogue describes a plastic vial insert, in a box of 100.",
+      "limit": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+      "sourceId": "doc-de-na",
+      "locator": "PDF page(s) 5, 10, 13",
+      "originalId": "00801",
+      "relatedKey": "00801"
+    },
+    {
+      "id": "partner-tcoag-makes-00801",
+      "title": "Tcoag Deutschland GmbH: manufacturing establishment",
+      "topic": "partners",
+      "jurisdiction": "VN",
+      "date": "2026-04-29",
+      "status": "documented",
+      "grain": "Manufacturing establishment named in device declaration",
+      "finding": "The Vietnam declaration identifies Tcoag Deutschland GmbH at the stated Lemgo address for REF 00801.",
+      "limit": "Vietnam filing; not evidence of any specific shipment, U.S. lot, or FDA facility identifier.",
+      "sourceId": "vn-declaration-632785",
+      "locator": "Manufacturing establishment and product fields",
+      "originalId": "632785",
+      "relatedKey": "00801"
+    },
+    {
+      "id": "partner-stago-owns-device-00801",
+      "title": "Diagnostica Stago S.A.S.: device owner",
+      "topic": "partners",
+      "jurisdiction": "VN",
+      "date": "2026-04-29",
+      "status": "documented",
+      "grain": "Device owner named in device declaration",
+      "finding": "The filing names Diagnostica Stago S.A.S. as device owner for REF 00801.",
+      "limit": "Device ownership is not facility ownership, a shipment, or a customs role.",
+      "sourceId": "vn-declaration-632785",
+      "locator": "Device owner and product fields",
+      "originalId": "632785",
+      "relatedKey": "00801"
+    },
+    {
+      "id": "product-ta-8v",
+      "title": "TA-8V platelet aggregometer",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "English-language catalogue observation",
+      "finding": "TA-8V appears as catalogue reference 58832.",
+      "limit": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+      "sourceId": "doc-de-en",
+      "locator": "PDF page(s) 21",
+      "originalId": "58832",
+      "relatedKey": "58832"
+    },
+    {
+      "id": "partner-sd-makes-58832",
+      "title": "SD Innovation SAS: manufacturing establishment",
+      "topic": "partners",
+      "jurisdiction": "VN",
+      "date": "2026-05-26",
+      "status": "documented",
+      "grain": "Manufacturing establishment named in device declaration",
+      "finding": "The declaration names SD Innovation SAS as manufacturing establishment for TA-8V, REF 58832, at Frouard.",
+      "limit": "No ownership by Stago, U.S. marketing or shipment inferred.",
+      "sourceId": "vn-declaration-651213",
+      "locator": "Manufacturing establishment and product fields",
+      "originalId": "651213",
+      "relatedKey": "58832"
+    },
+    {
+      "id": "partner-stago-distributes-aggregometer",
+      "title": "Diagnostica Stago S.A.S.: aggregometer distributor",
+      "topic": "partners",
+      "jurisdiction": null,
+      "date": "2019-08-01",
+      "status": "documented",
+      "grain": "Manufacturer-described distributor, product family only",
+      "finding": "SD Innovation describes Diagnostica Stago S.A.S. as an international distributor of the aggregometer.",
+      "limit": "Distribution territory details and current agreement not verified; this page does not name SKUs.",
+      "sourceId": "sd-aggregometer",
+      "locator": "Network of distributors",
+      "originalId": "Distributor listing",
+      "relatedKey": ""
     }
   ],
   "coverage": [
     {
       "topic": "organization",
-      "status": "not_assessed",
-      "scope": "Corporate ownership and site roles are not loaded in this pilot."
+      "status": "pilot",
+      "scope": "Pilot evidence: a U.S. name change and one identified German site, not a complete group or facility registry."
     },
     {
       "topic": "products",
       "status": "pilot",
-      "scope": "One historical FDA premarket decision is available. This is not a catalogue or a complete U.S. series."
+      "scope": "Pilot evidence: two catalogue references and one historical U.S. premarket decision. Catalogue regions are not verified market authorizations."
     },
     {
       "topic": "trade",
@@ -48,8 +240,8 @@
     },
     {
       "topic": "partners",
-      "status": "not_assessed",
-      "scope": "No trading role is established by this pilot."
+      "status": "pilot",
+      "scope": "Pilot evidence: selected manufacturing, device-owner and distributor declarations. These do not identify a customs importer or any shipment."
     },
     {
       "topic": "regulation",
@@ -58,10 +250,23 @@
     }
   ],
   "receipt": {
-    "downloaded": 1,
-    "parsed": 1,
+    "sourceRecords": 8,
+    "downloaded": 3,
+    "parsed": 9,
     "rejected": 0,
-    "published": 1,
-    "command": "npm run ingest:pilot -- [optional saved FDA HTML receipt]"
-  }
+    "published": 9,
+    "command": "node scripts/build-integrated-pilot.mjs"
+  },
+  "inputs": [
+    {
+      "commit": "23747a24d403d60e8e916efb00c7ee6e06a39111",
+      "path": "lanes/b-c-h/observations.json",
+      "sha256": "39ea2f4e148896326c0d86ed3705e16ae9cadfd7208adf9f6d756acff609625b"
+    },
+    {
+      "commit": "d9c5c0a7f253b86583f000b513bd9edea1b79fe9",
+      "path": "lanes/d-e/release.json",
+      "sha256": "7b8f2d534e39a65d0c44cb79cc5bd5e6a1770fc2acb816b1d55b016ccb5d84bb"
+    }
+  ]
 }

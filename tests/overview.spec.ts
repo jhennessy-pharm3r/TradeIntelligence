@@ -33,3 +33,17 @@ test('malformed release is not rendered',async({page})=>{
   await expect(page.getByRole('alert')).toContainText('could not be loaded');
   await expect(page.getByText('FDP Assay-20 Test Kit')).toHaveCount(0);
 });
+
+test('catalogue reference drills into distinct documented roles, not shipments',async({page})=>{
+  await page.goto('/#/products?q=00801');
+  await page.getByRole('link',{name:/STA-Maxi Reducer/}).click();
+  await expect(page.getByRole('heading',{name:'Same catalogue reference: 00801'})).toBeVisible();
+  await page.getByRole('link',{name:'Tcoag Deutschland GmbH: manufacturing establishment',exact:true}).click();
+  await expect(page).toHaveURL(/#\/partners\?q=00801&record=partner-tcoag-makes-00801/);
+  await expect(page.getByText('Official indexed record; direct-file download not verified')).toBeVisible();
+  await expect(page.getByText(/not evidence of any specific shipment/)).toBeVisible();
+  await page.getByRole('link',{name:'Diagnostica Stago S.A.S.: device owner',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Diagnostica Stago S.A.S.: device owner'})).toBeVisible();
+  await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:/Global trade/}).click();
+  await expect(page.getByText(/No published records match these filters/)).toBeVisible();
+});
