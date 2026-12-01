@@ -1,0 +1,33 @@
+{
+  "indexes": [
+    {
+      "id": "stago_2025",
+      "title": "Stago SDS index",
+      "date": "2025-12-16",
+      "language": "English",
+      "fileScope": "Europe (filename label only)",
+      "jurisdiction": null,
+      "pages": 2,
+      "sha256": "897b18c9770c28064f4f87dcfbcce4d1348d9d0037c210c864707f9e085dd1bc",
+      "url": "https://ifu.stago.com/fileadmin/user_upload/10-Stago_Corporate/IFU___SDS/LIST1_FDS_MSDS_EUROPE_EN_20251216.pdf"
+    },
+    {
+      "id": "biocytex_2023",
+      "title": "BioCytex SDS index",
+      "date": "2023-04-27",
+      "language": "English",
+      "fileScope": "Europe (filename label only)",
+      "jurisdiction": null,
+      "pages": 2,
+      "sha256": "804c0cd6285b6bb27492f7d58650d22363d436c0bfa2788ab70f0122e17823d5",
+      "url": "https://ifu.stago.com/fileadmin/user_upload/10-Stago_Corporate/IFU___SDS/LIST1_FDS_MSDS_EUROPE_EN_20230427.pdf"
+    }
+  ],
+  "pointerRows": 118,
+  "uniqueRefStrings": 73,
+  "directIndividualUrls": 0,
+  "observedOn": "2026-12-01",
+  "lookupAttempts": 6,
+  "http503Observed": 6,
+  "individualOriginalsVerified": 0
+}

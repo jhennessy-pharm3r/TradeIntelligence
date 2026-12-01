@@ -1,0 +1,97 @@
+{
+  "upstream": {
+    "commit": "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf",
+    "path": "data/stago/sds/index.json",
+    "sha256": "92bbf41c5ae7f61a143d8211902b87692243db8b3c4da44289a9d826788e5117",
+    "pointerRows": 118,
+    "uniqueRefStrings": 73,
+    "directIndividualUrls": 0
+  },
+  "observedOn": "2026-12-01",
+  "indexes": [
+    {
+      "id": "stago_2025",
+      "title": "Stago SDS index",
+      "date": "2025-12-16",
+      "language": "English",
+      "fileScope": "Europe (filename label only)",
+      "jurisdiction": null,
+      "pages": 2,
+      "file": "stago-2025.pdf",
+      "sha256": "897b18c9770c28064f4f87dcfbcce4d1348d9d0037c210c864707f9e085dd1bc",
+      "bytes": 137324,
+      "url": "https://ifu.stago.com/fileadmin/user_upload/10-Stago_Corporate/IFU___SDS/LIST1_FDS_MSDS_EUROPE_EN_20251216.pdf",
+      "rights": "link-and-bibliographic-facts-only",
+      "access": "original-pdf-verified",
+      "legacyPointerRows": 63
+    },
+    {
+      "id": "biocytex_2023",
+      "title": "BioCytex SDS index",
+      "date": "2023-04-27",
+      "language": "English",
+      "fileScope": "Europe (filename label only)",
+      "jurisdiction": null,
+      "pages": 2,
+      "file": "biocytex-2023.pdf",
+      "sha256": "804c0cd6285b6bb27492f7d58650d22363d436c0bfa2788ab70f0122e17823d5",
+      "bytes": 1126984,
+      "url": "https://ifu.stago.com/fileadmin/user_upload/10-Stago_Corporate/IFU___SDS/LIST1_FDS_MSDS_EUROPE_EN_20230427.pdf",
+      "rights": "link-and-bibliographic-facts-only",
+      "access": "original-pdf-verified",
+      "legacyPointerRows": 55
+    }
+  ],
+  "lookup": {
+    "url": "https://ifu.stago.com/detail/",
+    "actionUrl": "https://mypersonal.stago.com/",
+    "method": "POST",
+    "portalStatus": 200,
+    "portalSha256": "f53cc2f10ed736d07cc2272c1063a0cdb8bef7fa0aa4f818ed598ce89bb090af",
+    "probes": [
+      {
+        "countrySelection": "FR",
+        "ref": "00741",
+        "http": 503,
+        "result": "service-unavailable",
+        "individualOriginalVerified": false
+      },
+      {
+        "countrySelection": "FR",
+        "ref": "00973",
+        "http": 503,
+        "result": "service-unavailable",
+        "individualOriginalVerified": false
+      },
+      {
+        "countrySelection": "FR",
+        "ref": "00975",
+        "http": 503,
+        "result": "service-unavailable",
+        "individualOriginalVerified": false
+      },
+      {
+        "countrySelection": "US",
+        "ref": "00741",
+        "http": 503,
+        "result": "service-unavailable",
+        "individualOriginalVerified": false
+      },
+      {
+        "countrySelection": "US",
+        "ref": "00973",
+        "http": 503,
+        "result": "service-unavailable",
+        "individualOriginalVerified": false
+      },
+      {
+        "countrySelection": "US",
+        "ref": "00975",
+        "http": 503,
+        "result": "service-unavailable",
+        "individualOriginalVerified": false
+      }
+    ],
+    "individualOriginalsVerified": 0
+  }
+}
