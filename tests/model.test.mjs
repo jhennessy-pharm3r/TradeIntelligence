@@ -138,3 +138,21 @@ test('corporate event categories preserve date precision and reject invented ext
     r=>{delete byId(r,'partner-tcoag-makes-00801').roleProfile;},
   ]){const changed=load();corrupt(changed);assert.throws(()=>validateRelease(changed));}
 });
+
+test('AccessGUDID identities preserve leading zero, version and grain, not commercial catalogue rows',()=>{
+  const r=validateRelease(load());
+  const ids=selectClaims(r,parseRoute('#/products?q=87111&country=US'));
+  assert.equal(ids.length,2);
+  assert.deepEqual(ids.map(c=>c.udiScope.model).sort(),['V7','V8']);
+  assert.deepEqual(ids.map(c=>c.originalId).sort(),['03607450000030','03607450871111']);
+  assert.ok(ids.every(c=>c.udiScope.catalogNumber==='87111'&&!c.catalogueScope&&!c.facilityClaimId));
+  assert.equal(selectClaims(r,parseRoute('#/trade?q=87111')).length,0);
+  assert.equal(selectClaims(r,parseRoute('#/products?q=87111&country=FR')).length,0);
+  const mutate=(fn)=>{const copy=structuredClone(r);fn(copy.claims.find(c=>c.originalId==='03607450000030'),copy);assert.throws(()=>validateRelease(copy));};
+  mutate(c=>c.udiScope.model='V7');
+  mutate(c=>c.udiScope.manufacturingSite='unknown');
+  mutate(c=>c.originalId='3607450000030');
+  mutate(c=>c.relatedKey='86765');
+  mutate(c=>c.udiScope=undefined);
+  mutate((c,a)=>a.sources.find(s=>s.id===c.sourceId).sha256='0'.repeat(64));
+});
