@@ -1,0 +1,11 @@
+.passport-section{margin:1.1rem 0 1.4rem;padding:1.1rem;background:#fff;border:1px solid #dce6df;border-radius:.65rem}
+.passport-header{display:block;padding:0 0 .75rem;background:transparent;border:0;font-weight:inherit;letter-spacing:normal;font-size:inherit}
+.passport-header h2,.passport h3{margin:0;color:var(--ink);line-height:1.2;letter-spacing:-.025em}
+.passport-header h2{font-size:1.3rem}.passport-header p:last-child,.passport-scope,.passport-empty{font-size:.875rem;color:var(--soft);margin:.55rem 0 0}
+.passport-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.passport{background:#f5f8f4;border:1px solid #dce6df;padding:.9rem;border-radius:.5rem;min-width:0}
+.passport h3{font-size:1.05rem}
+.passport ul{list-style:none;padding:0;margin:.7rem 0 0}
+.passport li{display:grid;gap:.16rem;padding:.5rem 0;border-top:1px solid #dce6df;overflow-wrap:anywhere}
+.passport li>span,.passport li>small{font-size:.75rem;color:var(--soft)}.passport li a{font-size:.875rem;font-weight:700}
+@media(max-width:650px){.passport-grid{grid-template-columns:1fr}}
