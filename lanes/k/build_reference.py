@@ -20,6 +20,7 @@ PATHS = {
     "data/regulated/hts_reference.json":"e127f018d63cc7ff57f45d66080181c47415f897148728112fadece12fc57e2d",
     "data/regulated/hts_normalized_history.json":"0edcfdf668f73123901cf375a60215db14d894928f6ae78a7a880559721a92c4",
     "scripts/normalize_stago_hts_history.py":"92606ab0352f3687630ff9c63bcbe58a7fc2d4f37cd1dcbf704a8a05cf217296",
+    "reports/regulated/hts-normalized-history-audit.json":"15b6ad3584b887eb367a8b141cd5eeb67dc7f4a4dcb4ba6aab9de73af1710b44",
 }
 DATED_JSON = {
     "2025HTSRev32":("aa2056b68dc18a815fb8f467453dbdf457d73f2b495d3cb2499b3028527743d3",36148),
@@ -76,7 +77,7 @@ def verify_current(ref, official):
                 "official JSON duty column mismatch")
     require(seen==set(rr),"incomplete JSON comparison")
 
-def verify_pdfs(root, ref, history):
+def verify_pdfs(root, ref, history, audit):
     path="scripts/normalize_stago_hts_history.py"
     pinned(root,path)
     src=root/path
@@ -89,6 +90,8 @@ def verify_pdfs(root, ref, history):
     require(len(reports)==10,"archive count drift")
     for report in reports:
         require(not report["unresolved_parent_rows"],"unresolved official PDF row")
+        recorded=next(a for a in audit["records"] if (a["release"],a["chapter"])==(report["release"],report["chapter"]))
+        require(json.loads(json.dumps(report["parents"]))==recorded["parents"],"official PDF parent-cell locator replay mismatch")
         for row in report["records"]:
             k=report["release"],row["digits"]
             require(k in expect and k not in seen,"unexpected or duplicate PDF code")
@@ -137,28 +140,36 @@ def adjudicate_slots(published,code,scope,doc,notes_cache):
     mismatches=[]
     for col in COLUMNS:
         p=published[col]
-        i,source=(row_index,row) if row.get(col) or not parent.get(col) else (parent_index,parent)
+        from_parent=bool(not row.get(col) and parent.get(col))
+        i,source=(parent_index,parent) if from_parent else (row_index,row)
         j=source.get(col) or None
-        output[col]=dict(text=j,json_row_index=i)
+        output[col]=dict(text=j,row_index=i,source_code=source["htsno"],
+                         origin="parent" if from_parent else ("child" if j is not None else "blank"))
         if norm(p)==norm(j): continue
         pattern=r"(?<!\S)(\d{1,2})/(?!\S)"
         markers=re.findall(pattern,p or "")
-        candidates=[n["value"].strip() for n in (source.get("footnotes") or [])
+        candidates=[n["value"] for n in (source.get("footnotes") or [])
                     if col in n.get("columns",[]) and n.get("type")=="endnote"]
         if len(markers)!=1 or norm(re.sub(pattern,"",p or ""))!=norm(j) or not candidates:
             mismatches.append(dict(column=col,pdf_text=p,json_text=j,reason="unexplained_source_difference"))
             continue
         if doc["id"] not in notes_cache: notes_cache[doc["id"]]=pdf_endnotes(doc)
         note=notes_cache[doc["id"]].get(markers[0])
-        if not note or norm(note["text"]) not in {norm(n) for n in candidates}:
+        structured_endnote=next((n for n in candidates if note and norm(note["text"])==norm(n)),None)
+        if not note or structured_endnote is None:
             mismatches.append(dict(column=col,pdf_text=p,json_text=j,reason="printed_marker_not_corroborated"))
             continue
-        annotated.append(dict(column=col,pdf_note_marker=note["marker"],pdf_note_page=note["page"],json_endnote=note["text"]))
+        annotated.append(dict(column=col,pdf_note_marker=note["marker"],pdf_note_page=note["page"],
+                              printed_pdf_endnote_text=note["text"],structured_endnote_text=structured_endnote,
+                              structured_source_code=source["htsno"],structured_row_index=i))
     return output,annotated,mismatches
 
 def build(root,verify_originals=False):
     ref=json.loads(pinned(root,"data/regulated/hts_reference.json"))
     hist=json.loads(pinned(root,"data/regulated/hts_normalized_history.json"))
+    audit=json.loads(pinned(root,"reports/regulated/hts-normalized-history-audit.json"))
+    parent_lookup={(r["release"],r["chapter"],p["hts8"]):p for r in audit["records"] for p in r["parents"]}
+    require(len(audit["records"])==10 and len(parent_lookup)==sum(len(r["parents"]) for r in audit["records"]),"ambiguous PDF parent locator")
     require(ref["release_metadata"]["name"]==HEAD,"unexpected structured edition")
     current={r["digits"]:r for r in ref["records"]}
     current10={k:r for k,r in current.items() if len(k)==10}
@@ -166,7 +177,7 @@ def build(root,verify_originals=False):
     source=ref["export_diagnostic"]
     if verify_originals:
         verify_current(ref,json.loads(original(source["url"],source["source_sha256"])))
-        verify_pdfs(root,ref,hist)
+        verify_pdfs(root,ref,hist,audit)
     docs=[]
     editions=[]
     n_checked=0
@@ -195,7 +206,8 @@ def build(root,verify_originals=False):
             require(len(code)==10 and code[:4]==heading and heading in HEADINGS,"out-of-scope code")
             require(r["product_assignment_verified"] is False and r["applicable_duty_verified"] is False,
                     "product or duty attribution not admissible")
-            doc=ids["38" if heading=="3822" else "90"]
+            chapter="38" if heading=="3822" else "90"
+            doc=ids[chapter]
             require(doc["sha256"]==r["source_pdf_sha256"] and doc["url"]==r["source_url"]
                     and r["source_pdf_page"] in doc["page_scope"],"unresolved PDF scope or digest")
             cols=field_columns(r["published_duty_columns"])
@@ -207,18 +219,27 @@ def build(root,verify_originals=False):
                 require(all(norm(cols[k])==norm(cols_own[k] or cols_parent[k]) for k in COLUMNS),
                         "structured versus printed source columns disagree")
                 n_checked+=3
+            pdf_parent=parent_lookup[(edition,chapter,r["hts8"])]
+            require(pdf_parent["published_duty_columns"]==cols and pdf_parent["source_page"] in doc["page_scope"],
+                    "statistical context diverges from printed PDF parent-rate row")
+            own_index,own=dated_scope[code]
+            parent_pair=dated_scope.get(code[:8])
+            def as_json_row(index,data):
+                return dict(htsus=data["htsno"],row_index=index,
+                            own_columns={k:data.get(k) or None for k in COLUMNS},raw_own_columns=field_columns(data))
             row=dict(htsus=r["htsus"],digits=code,heading=heading,hts8=r["hts8"],
                      description_excerpt=r["description_excerpt"],unit_excerpt=r["unit_excerpt"],
-                     published_columns=cols,pdf_source_id=doc["id"],pdf_page=r["source_pdf_page"],
-                     verified_against_structured_edition=(edition==HEAD))
-            if edition==HEAD:
-                row.update(json_row_index=o["source_row_index"],json_printed_columns=cols_own,
-                           json_parent_hts8=o["parent_rate_hts8"],json_parent_columns=cols_parent)
+                     pdf_statistical_row=dict(htsus=r["htsus"],source_id=doc["id"],page=r["source_pdf_page"],
+                                              row_y=r["source_code_row_y"]),
+                     pdf_parent_rate_row=dict(htsus=pdf_parent["hts8"],source_id=doc["id"],page=pdf_parent["source_page"],
+                                             cell_locator=pdf_parent["source_coordinates"],published_columns=cols),
+                     structured_child_row=as_json_row(own_index,own),
+                     structured_parent_row=as_json_row(*parent_pair) if parent_pair else None)
             record,explained_notes,issues=adjudicate_slots(cols,code,dated_scope,doc,note_maps)
             raw_differences+=len(explained_notes)+len(issues)
             explained+=len(explained_notes)
             remaining.extend(dict(digits=code,**issue) for issue in issues)
-            row.update(structured_columns=record)
+            row.update(structured_comparison_columns=record)
             if explained_notes:
                 row.update(print_annotations=explained_notes)
             if issues:
@@ -232,7 +253,7 @@ def build(root,verify_originals=False):
     require(len(editions)==5 and len(docs)==10 and n_checked==282,"release scope or comparison count drift")
     require(not any(x["unresolved_differences"] for x in source_check),"dated source differences unresolved; stop for review")
     require(len({e["id"] for e in editions})==5 and len({d["id"] for d in docs})==10,"duplicate edition or source")
-    return dict(schema_version="0.1",upstream_commit=PIN,
+    return dict(schema_version="0.2",upstream_commit=PIN,
                 upstream_inputs=[dict(path=k,sha256=v,url=f"{UPSTREAM}/blob/{PIN}/{k}") for k,v in PATHS.items()],
                 scope=dict(jurisdiction="US",headings=sorted(HEADINGS),grain="USITC edition × ten-digit statistical code",
                            reference_only=True,limitations=DISCLAIMER),
