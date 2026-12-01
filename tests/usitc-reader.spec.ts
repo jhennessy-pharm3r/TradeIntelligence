@@ -67,3 +67,36 @@ test('out-of-scope code and unavailable decoder don’t show reference rates',as
   await page.getByRole('link',{name:'Back to Global trade'}).click();
   await expect(page.getByText(/4 of 6 attempted archive groups/)).toBeVisible();
 });
+
+
+test('replacing a valid lookup suppresses every old source cell on invalid and unsupported submissions',async({page})=>{
+  await page.goto('/#/trade?q=Tcoag&country=US');
+  await page.getByRole('link',{name:'Open historical USITC reference'}).click();
+  const edition=page.getByLabel('Historical edition');
+  const code=page.getByLabel('Exact 10-digit HTSUS statistical code');
+  const submit=page.getByRole('button',{name:'Read source record'});
+  const record=page.getByRole('article',{name:/3822\.19\.00\.30 · Revision 32/});
+  await edition.selectOption('2025HTSRev32');
+  await code.fill('3822190030');
+  await submit.click();
+  await expect(record).toBeVisible();
+  await expect(record.getByRole('region',{name:'Printed PDF parent schedule text'}).getByText('25%',{exact:true})).toBeVisible();
+  const exactUrl=page.url();
+  for(const [bad,message] of [['00801',/Enter an exact 10-digit/],['3822999999',/outside the selected edition’s reference scope/]] as const){
+    await code.fill(bad);
+    await expect(record).toHaveCount(0);
+    await submit.click();
+    await expect(page.getByRole('alert')).toContainText(message);
+    await expect(page.getByRole('region',{name:'Printed PDF parent schedule text'})).toHaveCount(0);
+    await expect(page.getByRole('region',{name:'Dated structured source cells'})).toHaveCount(0);
+    await expect(page.getByRole('region',{name:'Printed endnote comparisons'})).toHaveCount(0);
+    await expect(page).toHaveURL(exactUrl);
+    await code.fill('3822190030');
+    await submit.click();
+    await expect(record).toBeVisible();
+  }
+  await page.goBack();
+  await expect(record).toHaveCount(0);
+  await page.getByRole('link',{name:'Back to Global trade'}).click();
+  await expect(page).toHaveURL(/#\/trade\?q=Tcoag&country=US$/);
+});

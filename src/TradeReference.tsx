@@ -41,6 +41,7 @@ function ReferencePage({current}:{current:string}){
   const [problem,setProblem]=useState('');
   const header=useRef<HTMLHeadingElement>(null);
   const finding=useRef<HTMLHeadingElement>(null);
+  const focusPending=useRef(true);
   useEffect(()=>{document.title='Historical USITC reference · Pharm3r Trade Intelligence';header.current?.focus();},[]);
   useEffect(()=>{setEdition(route.edition);setCode(route.code);setProblem('');},[route.edition,route.code]);
   useEffect(()=>{
@@ -50,8 +51,12 @@ function ReferencePage({current}:{current:string}){
     return ()=>{active=false;};
   },[attempt]);
   const selected=data?.editions.find(e=>e.id===route.edition);
-  const row=data&&selected?selectReference(data,selected.id,route.code):undefined;
-  useEffect(()=>{if(row)finding.current?.focus();},[row]);
+  const linkedRow=data&&selected?selectReference(data,selected.id,route.code):undefined;
+  // A historical value must not remain visible while the user edits or submits a different lookup.
+  const row=linkedRow&&!problem&&edition===route.edition&&normalizeCode(code)===linkedRow.digits?linkedRow:undefined;
+  // Focus committed navigation or initial data load, not edits that happen to re-enter the last code.
+  useEffect(()=>{focusPending.current=true;},[current]);
+  useEffect(()=>{if(row&&focusPending.current){finding.current?.focus();focusPending.current=false;}},[current,row]);
   const formEdition=data?.editions.find(e=>e.id===edition);
   const submit=(event:FormEvent)=>{
     event.preventDefault();
@@ -92,7 +97,7 @@ function ReferencePage({current}:{current:string}){
         <button type="submit">Read source record</button>
       </form>
       {problem&&<p role="alert" className="notice">{problem}</p>}
-      {!row&&(route.edition||route.code)&&<p role="status" className="notice">No exact match for this reference link. Select a supported edition and code. No schedule text is shown.</p>}
+      {!linkedRow&&!problem&&(route.edition||route.code)&&<p role="status" className="notice">No exact match for this reference link. Select a supported edition and code. No schedule text is shown.</p>}
       {row&&selected&&<ReferenceRecord db={data} edition={selected} row={row} headingRef={finding}/>}
       <footer><a href={archive} target="_blank" rel="noreferrer">Browse the official USITC historical archive (new tab)</a></footer>
     </>}
