@@ -1,3 +1,4 @@
+import {decisionSource,decisionRows,decisionClaim} from '../src/decision-policy.ts';
 import {marketSources,marketClaims} from '../src/market-evidence.ts';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
@@ -178,6 +179,13 @@ for (const row of Object.values(accessGudiD)){
    limit:'A labeler-submitted U.S. identifier record is not a purchase, a shipment, a manufacturing site, a material or formulation claim, a premarket decision, or proof of current availability.',
    sourceId:id,locator:udiLocator,originalId:row.di,relatedKey:row.catalog,facilityClaimId:'',udiScope:udiScope(row)});
 }
+if(sourceMap.has(decisionSource.id)||decisionSource.accessMethod!=='original-bytes'||decisionSource.rights!=='link-only'||!/^[a-f0-9]{64}$/.test(decisionSource.sha256))throw Error('Ineligible FDA decision source');
+sourceMap.set(decisionSource.id,decisionSource);
+for(const row of decisionRows){
+ const claim=decisionClaim(row);
+ if(claims.some(c=>c.id===claim.id||c.originalId===claim.originalId))throw Error('Duplicate FDA decision '+claim.id);
+ claims.push(claim);
+}
 const sources=[...sourceMap.values()];
 const refusalArchives=g.import_refusals.archives;
 const shipmentPeriods=g.shipment_details.periods;
@@ -195,12 +203,12 @@ const coverage=baseline.coverage.map(x=>({
  status:claims.some(c=>c.topic===x.topic)?'pilot':'not_assessed',
  scope:({
   organization:'Pilot evidence: selected group affiliations, subsidiaries, acquisitions, a merger, a former name, market history and product-specific group roles. Not a full ownership, corporate or facility registry.',
-  products:'Pilot evidence: five distinct references across three selected catalogue editions plus four selected U.S. AccessGUDID identity records across two different catalogue numbers and one historical U.S. premarket decision. Publication regions are not regulatory jurisdictions or evidence of local sale or authorization.',
+  products:'Pilot evidence: five distinct references across three selected catalogue editions plus four selected U.S. AccessGUDID identity records across two different catalogue numbers and nine dated U.S. FDA decision records (one historical pilot and eight reviewed JPA records). Publication regions are not regulatory jurisdictions or evidence of local sale or authorization.',
   trade:'Two FDA refusal lines independently replayed from original archives. No Shipment Details observations or refusal rates are published.',
   partners:'No verified external partners are admitted yet. A role in a filing or distribution listing does not establish group affiliation or independence. Group roles are in Organization; roles with unverified affiliation remain in Product Passports or the Evidence Library.'
  })[x.topic]??x.scope
 }));
-const release={...baseline,schemaVersion:'0.8',tradeCoverage,sources,claims,coverage,receipt:{sourceRecords:sources.length,downloaded:sources.filter(s=>s.accessMethod==='original-bytes').length,parsed:claims.length,rejected:0,published:claims.length,command:'node scripts/build-integrated-pilot.mjs'},inputs:Object.values(manifest)};
+const release={...baseline,schemaVersion:'0.9',tradeCoverage,sources,claims,coverage,receipt:{sourceRecords:sources.length,downloaded:sources.filter(s=>s.accessMethod==='original-bytes').length,parsed:claims.length,rejected:0,published:claims.length,command:'node scripts/build-integrated-pilot.mjs'},inputs:Object.values(manifest)};
 release.releaseId='integrated-'+release.asOf+'-'+h(JSON.stringify(release)).slice(0,12);
 writeFileSync(ref,JSON.stringify(release,null,2)+'\n');
 console.log(release.releaseId,release.receipt);

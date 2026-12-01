@@ -333,3 +333,28 @@ test('market and device-identity panels coexist in one release without leaking a
   await expect(page.getByRole('region',{name:'AccessGUDID device identity'})).toBeVisible();
   await expect(page.getByRole('region',{name:'Source facts in app'})).toHaveCount(0);
 });
+
+test('read exact FDA decision and source archive locator in-app at 320px without outbound',async({page})=>{
+  const outbound:string[]=[];
+  await page.setViewportSize({width:320,height:820});
+  await page.route('**/*',route=>{
+    if(new URL(route.request().url()).hostname==='127.0.0.1')return route.continue();
+    outbound.push(route.request().url());return route.abort();
+  });
+  await page.goto('/#/products?country=US&q=K212183');
+  await page.getByRole('link',{name:/STA R Max 3, STA Compact Max 3/}).click();
+  const record=page.getByRole('region',{name:'FDA decision facts in app'});
+  for(const value of ['K212183','2023-06-07','Substantially Equivalent (SESE)','JPA','Diagnostica Stago S.A.S']){
+    await expect(record.getByText(value,{exact:true})).toBeVisible();
+  }
+  await expect(page.getByText(/pmn96cur.txt, record 68441/)).toBeVisible();
+  await expect(page.getByText(/not premarket approval \(PMA\)/)).toBeVisible();
+  await record.getByText('Show source archive fingerprint',{exact:true}).click();
+  await expect(record.getByText('3c2819d5eb34fab0ac349e9816e4dcbc6f1a4b2533aae5d30c484bf358749db7',{exact:true})).toBeVisible();
+  await expect(record.getByRole('link',{name:/Open FDA record for K212183/})).toHaveAttribute('href',/ID=K212183$/);
+  await expect(page.getByRole('region',{name:'AccessGUDID device identity'})).toHaveCount(0);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.goBack();
+  await expect(record).toHaveCount(0);
+  expect(outbound).toEqual([]);
+});
