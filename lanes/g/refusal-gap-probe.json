@@ -1,0 +1,5189 @@
+{
+  "archive_observations": [],
+  "controls": [
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 32,
+          "matched": 1,
+          "rows_scanned": 32,
+          "selection": {
+            "bytes_read": 12891,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "06626d80309da556ff32fb6348fb1316ed4459f61b0f147a0755551a974fbe54",
+            "status": 200
+          },
+          "source_observations": [
+            {
+              "date": "2012-07-13",
+              "id": "fda-refusal-line-ee838b169652dd678ca0",
+              "judging_jurisdiction": "US",
+              "locator": "FDA legacy Import Refusal Report, country France, 2012-07, exact FEI and refusal date",
+              "observation_kind": "fda_refusal_line",
+              "reported_fda_product_code": "81GGN",
+              "reported_manufacturer_country": "FR",
+              "reported_manufacturer_fei": "3003565434",
+              "reported_manufacturer_name": "Diagnostica Stago - Taverny Site",
+              "source_url": "https://www.accessdata.fda.gov/scripts/ImportRefusals/index.cfm",
+              "status": "exact_reported_manufacturer_fei_and_name"
+            }
+          ],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 3,
+          "matched": 0,
+          "rows_scanned": 3,
+          "selection": {
+            "bytes_read": 1992,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "48c47a7e563aa1a3cff0ec4e76f36fb6e9e041b88cdf1dbd93d8832c19f4de85",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "expected_id": "fda-refusal-line-ee838b169652dd678ca0",
+      "period": "2012-07",
+      "reconciled_original_id": true,
+      "summary": {
+        "bytes_read": 1619,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "02d6cc54a34b759f05aee64049c8777721c0cd99f60ce66008be6aae0711cd69",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 43,
+          "matched": 0,
+          "rows_scanned": 43,
+          "selection": {
+            "bytes_read": 17923,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "ad418291a11b280ec4ddd18cc9ddaf1a9228507c1826f1c357a42c85ddcab5f6",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 5,
+          "matched": 1,
+          "rows_scanned": 5,
+          "selection": {
+            "bytes_read": 2907,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "526d3dd33dccd40eaacb14eb898422b86d140d2ff026da742aed9c2198c3cf32",
+            "status": 200
+          },
+          "source_observations": [
+            {
+              "date": "2026-04-21",
+              "id": "fda-refusal-line-ca5a98fe036e92e7ea23",
+              "judging_jurisdiction": "US",
+              "locator": "FDA legacy Import Refusal Report, country Ireland, 2026-04, exact FEI and refusal date",
+              "observation_kind": "fda_refusal_line",
+              "reported_fda_product_code": "81GFO",
+              "reported_manufacturer_country": "IE",
+              "reported_manufacturer_fei": "3009022753",
+              "reported_manufacturer_name": "Tcoag Ireland Limited",
+              "source_url": "https://www.accessdata.fda.gov/scripts/ImportRefusals/index.cfm",
+              "status": "exact_reported_manufacturer_fei_and_name"
+            }
+          ],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "expected_id": "fda-refusal-line-ca5a98fe036e92e7ea23",
+      "period": "2026-04",
+      "reconciled_original_id": true,
+      "summary": {
+        "bytes_read": 1621,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "2b1bc09e3486770e2cbe77405828ac3ae292827bdf889e932c232515d756a539",
+        "status": 200
+      }
+    }
+  ],
+  "limitations": [
+    "France and Ireland monthly legacy report scope only, screening only two exact publicly documented FEI/name pairs.",
+    "A successful no-results outcome is only for the queried FDA country/month report; inaccessible or unreconciled results remain unknown.",
+    "Neither the missing ZIP national totals nor company-wide refusals or rates can be inferred from the scoped UI screen.",
+    "An FDA refusal source line does not establish a physical shipment, legal product origin, importer of record, exact SKU or broader compliance.",
+    "No raw report payloads or unrelated manufacturers are redistributed."
+  ],
+  "national_group_totals_proven": null,
+  "official_zip_recoveries": [],
+  "periods": [
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 79,
+          "matched": 0,
+          "rows_scanned": 79,
+          "selection": {
+            "bytes_read": 31253,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "ba9182ad1099050ebbd483627907f6f553496b99051cf078e6e47828f9fc8ea8",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 5,
+          "matched": 0,
+          "rows_scanned": 5,
+          "selection": {
+            "bytes_read": 2721,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "138f1b721d2b97a779cdfb60d16f9693cb12f18d40e0b7c8b7d2f72c86f78247",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2014-01",
+      "summary": {
+        "bytes_read": 1608,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "02e1ec517d58c56e4dc4a67e97673f5d1aec76669ae7bc30904663fe7d3dc691",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 43,
+          "matched": 0,
+          "rows_scanned": 43,
+          "selection": {
+            "bytes_read": 16959,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "a75599671d745da64111d946e59097ff7b97305cbe9d4c2f245b1620ac8e3446",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 2,
+          "matched": 0,
+          "rows_scanned": 2,
+          "selection": {
+            "bytes_read": 1629,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "233282a98e8103105f5fc6d4721671701d10606373a3d28812c032153e50a9d6",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2014-02",
+      "summary": {
+        "bytes_read": 1557,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "bf57b299348a15a5e6f7862817847d195b67bc35ced4dc6d8099600d4df11fc7",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 43,
+          "matched": 0,
+          "rows_scanned": 43,
+          "selection": {
+            "bytes_read": 17053,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "744791604c0ccfc3cd14c2775063697131936249f1bc40c55b3df8983453d6f9",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 2,
+          "matched": 0,
+          "rows_scanned": 2,
+          "selection": {
+            "bytes_read": 1631,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "46f4301a52a906fbac790cef68da2f549b90cc7bdb2af8ce763251cc30bafbf1",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2014-03",
+      "summary": {
+        "bytes_read": 1556,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "a24c1b400167d505895c370de1e221a4f8ec53384d9da25fdd0bc456ae49d630",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 118,
+          "matched": 0,
+          "rows_scanned": 118,
+          "selection": {
+            "bytes_read": 44102,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "9565b83eb04a552fde9cfe389fe58ef915e76cb5fbc6b83a0b2fae6466de1173",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 5,
+          "matched": 0,
+          "rows_scanned": 5,
+          "selection": {
+            "bytes_read": 2784,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "f22045d6f6fa17f7ea2149049553a2a2b368bfe7816ea80b8d69bfcd86ca97fe",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2014-04",
+      "summary": {
+        "bytes_read": 1405,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "86e25d2eb737ede766356c26a65ba64b0af68233dae5b97f58633dadc0c135a8",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 91,
+          "matched": 0,
+          "rows_scanned": 91,
+          "selection": {
+            "bytes_read": 35663,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "d35928f092a024cdb6f9b03c27c6f837eeec3b414d269f4dd9e85cb5a56f5f4b",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 1,
+          "matched": 0,
+          "rows_scanned": 1,
+          "selection": {
+            "bytes_read": 1254,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "3048a2a6a218f755cce6659a67465a52a228e79eddae6a2fe3ffea5ee1f71abb",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2014-05",
+      "summary": {
+        "bytes_read": 1535,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "c3b8ac8b03a4ea98e64f6f53e2300c5632fafa8465ae204faeeba9b7719f2bb9",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 29,
+          "matched": 0,
+          "rows_scanned": 29,
+          "selection": {
+            "bytes_read": 11842,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "ab1865d57b1d3b1044cb015cae2315ccfe3498f4cbf7227f272e55da34bbbe22",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 8,
+          "matched": 0,
+          "rows_scanned": 8,
+          "selection": {
+            "bytes_read": 3925,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "a35169e481aa770be98d729998829b9ecd336ee445f0f13e33144e1e22d0dfb2",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2014-06",
+      "summary": {
+        "bytes_read": 1488,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "f332886dee7f0ccd9ac575d3524b80a042dfed5a46fd9c6fadb20a37f6a40b9d",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 37,
+          "matched": 0,
+          "rows_scanned": 37,
+          "selection": {
+            "bytes_read": 15039,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "f72375d1ec89a757bf32a3da5c026eae7565e9d5eceb1e540140ca08c2c5c177",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 122,
+          "matched": 0,
+          "rows_scanned": 122,
+          "selection": {
+            "bytes_read": 49968,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "0fc139bd65c0f708fb96d9b0cf62d170364ffe48cc085c082dfddeba956cb69c",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2014-07",
+      "summary": {
+        "bytes_read": 1347,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "0c32300c3f950128c284fdeac10f1db69251af32998cef51745b7ff62d9e3d5d",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 44,
+          "matched": 0,
+          "rows_scanned": 44,
+          "selection": {
+            "bytes_read": 17667,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "bbe4699dfaf71adbb4845ffd5913d01b31d5fded385e799f2e7247bb2f2d1169",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 10,
+          "matched": 0,
+          "rows_scanned": 10,
+          "selection": {
+            "bytes_read": 4806,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "b6796d4d9bfaf2a6022c9afa821d92ade03d01edd54c7b67be1264dacfc575ab",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2014-08",
+      "summary": {
+        "bytes_read": 1458,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "566d02a401311355e696eb9d8edb0f449a228ddc25f13d45b1fc93f692a532ac",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 85,
+          "matched": 0,
+          "rows_scanned": 85,
+          "selection": {
+            "bytes_read": 33140,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "23252209e553fc45ae784f3d3ead8274409a250e8b4e4ff46f3becb73b7a513d",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 3,
+          "matched": 0,
+          "rows_scanned": 3,
+          "selection": {
+            "bytes_read": 2006,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "ac5980dfbd9e594b172b69be3d0821fe9a90e55a480a4c315b35b3a88eae923d",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2014-09",
+      "summary": {
+        "bytes_read": 1433,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "23fe037ebdf53dad8fcc1e0ca08b9cc4984f1658a188c9bca868f0011a83d1ff",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 62,
+          "matched": 0,
+          "rows_scanned": 62,
+          "selection": {
+            "bytes_read": 24540,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "a05f3ce6461a3152da4c63d99e5b4a3d105b042511954d05b44bb57e01f9d163",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 1,
+          "matched": 0,
+          "rows_scanned": 1,
+          "selection": {
+            "bytes_read": 1266,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "989b34b9f655b7589c1234ab6ae6d23568a6f713c8db5e4bc18618b88cd9e9fa",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2014-10",
+      "summary": {
+        "bytes_read": 1385,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "3c247cd0a346d4202ba1d279d8d4651ef45d80ed09e4c395970d91dc817fded2",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 26,
+          "matched": 0,
+          "rows_scanned": 26,
+          "selection": {
+            "bytes_read": 10641,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "40c21fed98d736f17862ae6cb687d4ffd752a0b52a44da3a6133768bb1442848",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 8,
+          "matched": 0,
+          "rows_scanned": 8,
+          "selection": {
+            "bytes_read": 3924,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "67a3b71888ed97b5040278479604a0ad319bab19fa479005d86e022ef0600637",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2014-11",
+      "summary": {
+        "bytes_read": 1541,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "6b73c6360ccad1e093f68b3fd1dee70d42c67d986619bdccc004325ab9d4e2d1",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 14,
+          "matched": 0,
+          "rows_scanned": 14,
+          "selection": {
+            "bytes_read": 6112,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "e8146de0956cb0525fc7fc4dc6a91323c635d3b3ada8c98922b44b4c983d85bf",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 8,
+          "matched": 0,
+          "rows_scanned": 8,
+          "selection": {
+            "bytes_read": 3880,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "577f55a71226ad551b9e21ec61d042594ea0cc42b9ebdcd3dc1032a6f509a18c",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2014-12",
+      "summary": {
+        "bytes_read": 1489,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "4dd07909bc512357a2e4a67718f1e82b8d3481cb733baac58cbdf2585d42dda0",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 30,
+          "matched": 0,
+          "rows_scanned": 30,
+          "selection": {
+            "bytes_read": 12081,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "8fd0eb905fe9272dbb2ba0671b28453b32aff0a7686a7913501fbfea80aff1ef",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 8,
+          "matched": 0,
+          "rows_scanned": 8,
+          "selection": {
+            "bytes_read": 3906,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "093a08936d608fde0d13192c6c8907aab0896816a7aabcc38b4e4c0019ce67b3",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2015-01",
+      "summary": {
+        "bytes_read": 1453,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "0b25b37a7b099304626a5d36ea4ac009a343fb80ef1cd7d47c49b5b08797db5a",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 67,
+          "matched": 0,
+          "rows_scanned": 67,
+          "selection": {
+            "bytes_read": 26367,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "2eabf8820a6a90b286dc520d45a7f1c35e17827a6e49ac6a1079a547c89ed1a1",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 3,
+          "matched": 0,
+          "rows_scanned": 3,
+          "selection": {
+            "bytes_read": 1966,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "29c8c204a2bd50f23a9d09fe18e4eef80f0fc87659b67f09994ea6a184a0a7c1",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2015-02",
+      "summary": {
+        "bytes_read": 1457,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "4fa3afd787ace59526f665a15dfb52dbecbdf6170f88093df3ebfd08b58c71e4",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 34,
+          "matched": 0,
+          "rows_scanned": 34,
+          "selection": {
+            "bytes_read": 13660,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "e524be6fd6ccd2335061208d614478814e676f901ee5dccf4ce2723e567d0240",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "matched": 0,
+          "rows_scanned": 0,
+          "state": "report_no_results"
+        }
+      ],
+      "period": "2015-03",
+      "summary": {
+        "bytes_read": 1431,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "da1f7e2bd27a3c8f11c45a58be6404f8fb3f48354ea6cccf3c9a8d1af4a84732",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 67,
+          "matched": 0,
+          "rows_scanned": 67,
+          "selection": {
+            "bytes_read": 26117,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "c256a4f706bdccd32f5a2e5db3522792fed966f714486678b82f7223c99d6f48",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 8,
+          "matched": 0,
+          "rows_scanned": 8,
+          "selection": {
+            "bytes_read": 3901,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "005ced5c4938ac77242a7df87126705e11b23d59162962c239f8960af019baca",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2015-04",
+      "summary": {
+        "bytes_read": 1457,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "98eddabc3ff372c420a5faf61d77a13959eedbcb621990a9ffbeb6c80dfd8b43",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 34,
+          "matched": 0,
+          "rows_scanned": 34,
+          "selection": {
+            "bytes_read": 13616,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "a0d4ddbe6c84f822f348824eca0eccd22c22d59524ab84293ad1eca36f0ee27c",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 5,
+          "matched": 0,
+          "rows_scanned": 5,
+          "selection": {
+            "bytes_read": 2753,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "bdf0d6ea08e69cd247307cc0749d7b708f72cd189945ae6f40dcc4a261707efc",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2015-05",
+      "summary": {
+        "bytes_read": 1687,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "81d2b7c51f6fdb8b45dfb579fa565a158459a600d6ceedb716188d5e37218d88",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 63,
+          "matched": 0,
+          "rows_scanned": 63,
+          "selection": {
+            "bytes_read": 24340,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "46c69b83bb612f784090dc43c5a917d2ad5a9842bd89fcb9a97e069f9da62ca1",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 12,
+          "matched": 0,
+          "rows_scanned": 12,
+          "selection": {
+            "bytes_read": 5520,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "9d3989f7685c18e6119a2b3b3815256e313dd37cb6c4336985e6bf7a6544f063",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2015-06",
+      "summary": {
+        "bytes_read": 1599,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "99324139ee04e33babf9eeedecf67d1545e9d362f5f70ff7d44363f4eae5c365",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 42,
+          "matched": 0,
+          "rows_scanned": 42,
+          "selection": {
+            "bytes_read": 16648,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "24a9585532e262a7142a3a1352b9288f5db50f3b1b4f56ecebe66181b6ba3e5e",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 5,
+          "matched": 0,
+          "rows_scanned": 5,
+          "selection": {
+            "bytes_read": 2741,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "816d75cfc07f76addd93cb33e6aa0643abe763a677d16db4c83525d238ca190e",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2015-07",
+      "summary": {
+        "bytes_read": 1502,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "6394861bdf2c83a6cb264af2c9554544b14844448792d50e120f222bf870f768",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 51,
+          "matched": 0,
+          "rows_scanned": 51,
+          "selection": {
+            "bytes_read": 19897,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "5c507b403cc6c8fa66d146b1a0c40ef1ef60fcf641ca570a76d3b07c63497e43",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 3,
+          "matched": 0,
+          "rows_scanned": 3,
+          "selection": {
+            "bytes_read": 2015,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "d9e6b2a44e1bce6989824ac6984a2cb18a8bce9815366d5eb697cf24930f246e",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2015-08",
+      "summary": {
+        "bytes_read": 1495,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "c1775f91add47159bab4e493b1571ab6c34522cf932b2607406cb445732f4db6",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 34,
+          "matched": 0,
+          "rows_scanned": 34,
+          "selection": {
+            "bytes_read": 13685,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "59a1cd3bc709738098122d45b469e957fdf22ea592637f981e8c989a57a45f5c",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 3,
+          "matched": 0,
+          "rows_scanned": 3,
+          "selection": {
+            "bytes_read": 2007,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "210ccad3ea8f5e37bed7d3061e6ee83ad6630bc267c9f4b8a5fa89bb47e768e5",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2015-09",
+      "summary": {
+        "bytes_read": 1614,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "69cca7011ee6e3ec07e85f20c2fa153df0225d6f66414cb9b2bc8abbd6abb46b",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 27,
+          "matched": 0,
+          "rows_scanned": 27,
+          "selection": {
+            "bytes_read": 10925,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "98a032ea2707abb0b8a1f366b268c91b319062156c818f97f56bc44cf3093117",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 7,
+          "matched": 0,
+          "rows_scanned": 7,
+          "selection": {
+            "bytes_read": 3601,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "3b14ac14a1f7715d60c7a0465918a88b511f94b09407cd371982ee2040ef3697",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2015-10",
+      "summary": {
+        "bytes_read": 1462,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "c5bb9932bff4dbd059f72d37224ceec057576dce4ff00adc443a6a79f3ea2a7d",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 36,
+          "matched": 0,
+          "rows_scanned": 36,
+          "selection": {
+            "bytes_read": 14515,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "4066463c101f7c1af4d20085c0617d5adb42f199ddf9525efb5040fb4e8c9259",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 6,
+          "matched": 0,
+          "rows_scanned": 6,
+          "selection": {
+            "bytes_read": 3199,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "80c81bd263e854362eb3d7a41704e8e065d431f3fc856d6f1cf1d2776985da37",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2015-11",
+      "summary": {
+        "bytes_read": 1523,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "fa784e988f8aa452122ddbd5ee7e7ed3c0ec6bd28e6cee72fd54a3c8e0512c81",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 73,
+          "matched": 0,
+          "rows_scanned": 73,
+          "selection": {
+            "bytes_read": 28579,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "c3375ddc8f8d0906ba58faa06cef7c7020944bdd7afdd2a9d61c96090a67117c",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 1,
+          "matched": 0,
+          "rows_scanned": 1,
+          "selection": {
+            "bytes_read": 1248,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "b604bab74692f84807cb1c48aa61e46de5cc02a16e09ad75f59117dd8699fcc5",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2015-12",
+      "summary": {
+        "bytes_read": 1485,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "3d2bda2df2453352648e9cd4b1d3847c45bd805cce868d60fe5908b067d0d960",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 36,
+          "matched": 0,
+          "rows_scanned": 36,
+          "selection": {
+            "bytes_read": 14355,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "2bedeb62b62519eb7c37fda47ee6f714bbc8d03dd21e10ae446883b5dd5e2bf2",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 4,
+          "matched": 0,
+          "rows_scanned": 4,
+          "selection": {
+            "bytes_read": 2374,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "da23f7d0492c72d8bc78fafe66d544c81f41f616402c51a8a562c734dc763f9c",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2016-01",
+      "summary": {
+        "bytes_read": 1548,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "b71ac38be850cab166e8591b7790fc025c08464b89c6bf5b0493f11337528d3f",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 25,
+          "matched": 0,
+          "rows_scanned": 25,
+          "selection": {
+            "bytes_read": 10192,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "cad014f531d27157e95a90234203a6a8eaa0b1ca6511147b2be45c283f5fec55",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 4,
+          "matched": 0,
+          "rows_scanned": 4,
+          "selection": {
+            "bytes_read": 2366,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "125743cef8cad456192d772141040cfde32accb320a22790174ef50435093380",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2016-02",
+      "summary": {
+        "bytes_read": 1503,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "80ae8f36bd787114c8e5fa8330307bf4cac51cebcfcd2c4858210491ca32e523",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 60,
+          "matched": 0,
+          "rows_scanned": 60,
+          "selection": {
+            "bytes_read": 23191,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "574df81905af485ae9e2952364cab6d7cc56e8fc94d297c79e33ecb66a5faa32",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 5,
+          "matched": 0,
+          "rows_scanned": 5,
+          "selection": {
+            "bytes_read": 2790,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "84b483ce0e54bcb71f3e6fd76b012a08be5c7d388b7a5f490e75d01b76912845",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2016-03",
+      "summary": {
+        "bytes_read": 1739,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "f11d6542c79b523c0086a159eec2034e0d7fca463999b4a103505c7f1d67cfde",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 29,
+          "matched": 0,
+          "rows_scanned": 29,
+          "selection": {
+            "bytes_read": 11579,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "573c224031852bad27233538a2369c09171f749e27e8aca37c6cbe10b364698a",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 5,
+          "matched": 0,
+          "rows_scanned": 5,
+          "selection": {
+            "bytes_read": 2757,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "fe209e54e539c8311f6c94eed38dd9344062e0af6363bd811ee90950e16027bf",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2016-04",
+      "summary": {
+        "bytes_read": 1516,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "1d228edcbbfb68dd67fa6e338c6d9d59aadab549ea364dad8a4f7340558e400a",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 39,
+          "matched": 0,
+          "rows_scanned": 39,
+          "selection": {
+            "bytes_read": 15380,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "f92e7eeb710e37fc087a94911a0a384c2ae055c465cb4d761143d39b70b6d13a",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 14,
+          "matched": 0,
+          "rows_scanned": 14,
+          "selection": {
+            "bytes_read": 6090,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "62a467b06c5158a4aeda4dda8f08fb3fc368697d7e3c27126cd4e4875a7942a3",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2016-05",
+      "summary": {
+        "bytes_read": 1725,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "daf2e3652d26f099d138bafcc04d61467d9a08ef516b46d52d0ea51d6406b94f",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 34,
+          "matched": 0,
+          "rows_scanned": 34,
+          "selection": {
+            "bytes_read": 13349,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "1e8f6948031287323861e7855d952c6c24566aff1bf71e45e1c9b0025612e2ca",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 4,
+          "matched": 0,
+          "rows_scanned": 4,
+          "selection": {
+            "bytes_read": 2400,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "ed65919f13dc95874431a27312285e8b4d5c1f4013d7a5f4da2db2bfe76769b9",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2016-06",
+      "summary": {
+        "bytes_read": 1697,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "feb180012745d7585569a872f053920f7de7d9d305e18a9ed5c5f6af2fb5f68f",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 31,
+          "matched": 0,
+          "rows_scanned": 31,
+          "selection": {
+            "bytes_read": 12753,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "6c333e8c13af974251b815a1bf71338957126557fbe18ae7424543dd23e3ea79",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 2,
+          "matched": 0,
+          "rows_scanned": 2,
+          "selection": {
+            "bytes_read": 1611,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "969d277910697294082ec29f2531ee56358ece2231619c0bd4bd4a19be04f0c5",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2016-07",
+      "summary": {
+        "bytes_read": 1526,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "f2b9e0a9c6edfba01b1e12f6340efa7b86e0325fc467de9e6b5da56c3da5a643",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 44,
+          "matched": 0,
+          "rows_scanned": 44,
+          "selection": {
+            "bytes_read": 17141,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "58e22680f640ee82d7289a5bb9ed705f0d9930535a3293448568396f258a1798",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 4,
+          "matched": 0,
+          "rows_scanned": 4,
+          "selection": {
+            "bytes_read": 2381,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "378f2d09973b4e879e184ea363129ae24a9b60f70880c8102fae7fd1f23f04c5",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2016-08",
+      "summary": {
+        "bytes_read": 1556,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "883680b259cf8c865c3aef787fd02984fe2321c766fb0ad1bc8a2562d3a7e6b9",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 30,
+          "matched": 0,
+          "rows_scanned": 30,
+          "selection": {
+            "bytes_read": 12062,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "12a930e045ab8a4b79d74a051eeaa52c9626c6e8bddfa01ee9dd6ac011f4bca0",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 6,
+          "matched": 0,
+          "rows_scanned": 6,
+          "selection": {
+            "bytes_read": 3156,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "32e37e98f90228968ff9d1b1ed5bf315d1e8fee5b8e2acb9a85b48151df83766",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2016-09",
+      "summary": {
+        "bytes_read": 1430,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "2e4661fe605c83f39841e6267c0ff231697fc25daa92bb7695db2868201200f7",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 36,
+          "matched": 0,
+          "rows_scanned": 36,
+          "selection": {
+            "bytes_read": 14410,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "08687644cfdb8f8589f471bcc76367f28233d31e6a5750642199c21181f188f9",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 3,
+          "matched": 0,
+          "rows_scanned": 3,
+          "selection": {
+            "bytes_read": 2020,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "4782f43143ebb7b96c3fb5e4c604b9dd0fe75e44634912454bdda57f4b3343b0",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2016-10",
+      "summary": {
+        "bytes_read": 1566,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "778a33c8762b42cde44f067ca49e14bdab4b4540ee9d25ee0e60464ff51bb838",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 26,
+          "matched": 0,
+          "rows_scanned": 26,
+          "selection": {
+            "bytes_read": 10897,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "326f792fb71a3d53a65c855aad63c396be4791880fec4126a334f3733939c173",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 25,
+          "matched": 0,
+          "rows_scanned": 25,
+          "selection": {
+            "bytes_read": 10333,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "ea03c5349af86ee8c748992536359221f068b88825953140e0cc2893bb46590e",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2016-11",
+      "summary": {
+        "bytes_read": 1580,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "92b28e47873aa97936f4915cf30231d395845a3d989042c4063150159fe49f00",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 18,
+          "matched": 0,
+          "rows_scanned": 18,
+          "selection": {
+            "bytes_read": 7747,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "0af6a56c367b4a4b9e8eb3ef803a7d5b0f0c78476068841447c891bbea724742",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 2,
+          "matched": 0,
+          "rows_scanned": 2,
+          "selection": {
+            "bytes_read": 1605,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "d495c480a0b72c5189f75eaeac7404084455ae1ff88e0c594d44d015fc057cf5",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2016-12",
+      "summary": {
+        "bytes_read": 1432,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "59d5fe15b7a752356f93221d0bb6b4a9d3c73a67e49374b0aeacff02ec4a420a",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 19,
+          "matched": 0,
+          "rows_scanned": 19,
+          "selection": {
+            "bytes_read": 8058,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "8c24f27ecc380684b076e11824ae5b326dd0a7eda73036766fd95d7b9686588a",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 11,
+          "matched": 0,
+          "rows_scanned": 11,
+          "selection": {
+            "bytes_read": 5091,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "fbd41d5afe6d689a357429575b8ac6b1c7bb230641d5991de12118f73cb611a0",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2017-01",
+      "summary": {
+        "bytes_read": 1517,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "6653697fb3b32dc8647aa20b229902a4ce9ddabb75a58ba046aa289389977e94",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 31,
+          "matched": 0,
+          "rows_scanned": 31,
+          "selection": {
+            "bytes_read": 12582,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "d8834dad5d6b0ab7562970c8e2139f837be66f9432001c858a158d46acd181bc",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 1,
+          "matched": 0,
+          "rows_scanned": 1,
+          "selection": {
+            "bytes_read": 1230,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "909844f788aa680c597c2a74772a5ac4b8bba3f8d57b6c271ee83deb5f466165",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2017-02",
+      "summary": {
+        "bytes_read": 1364,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "f0f86fd1a546b1d2aed8e27c2d76010f22fb62a3c48eeb5596e071ee65d0d1bf",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 52,
+          "matched": 0,
+          "rows_scanned": 52,
+          "selection": {
+            "bytes_read": 20653,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "0853a789ce007ab529037507263ae6fa839cc3d3da4be68b94a3018bca0582d6",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 23,
+          "matched": 0,
+          "rows_scanned": 23,
+          "selection": {
+            "bytes_read": 9817,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "a20502c60a3e9430141d7e2326b772e2d70f9f5563f419f37514ea24b090a05e",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2017-03",
+      "summary": {
+        "bytes_read": 1690,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "7ecd30f29245d8eb7502fa8e82854cf20a27c1bdfe57fda6d039164bbe9781e0",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 38,
+          "matched": 0,
+          "rows_scanned": 38,
+          "selection": {
+            "bytes_read": 15304,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "1e67f51b62b4797b0c8647d3d04df563329b9ad69870670ca378c9dea91c02d3",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 1,
+          "matched": 0,
+          "rows_scanned": 1,
+          "selection": {
+            "bytes_read": 1244,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "678252a237252fe457123ad93a788c7715f925e72b181269df995e3666c4b099",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2017-04",
+      "summary": {
+        "bytes_read": 1483,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "5d225ca4585d39fc26034207551431a7cf278f023159e267e0944ff7d0c776de",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 20,
+          "matched": 0,
+          "rows_scanned": 20,
+          "selection": {
+            "bytes_read": 8528,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "ced15d8af1c2d550fae914dfb53599b3b97fdd9eec113c4cfdb1ca2beea89bde",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 4,
+          "matched": 0,
+          "rows_scanned": 4,
+          "selection": {
+            "bytes_read": 2441,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "6e90a4cef86ce9dc816dcaa993d25363ff871c7b143aa91fef0be90accc84b5b",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2017-05",
+      "summary": {
+        "bytes_read": 1675,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "b837d16f7943319cb4b2deafd713d02ae2332cd8decfa79ab988f1a4afc65c40",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 13,
+          "matched": 0,
+          "rows_scanned": 13,
+          "selection": {
+            "bytes_read": 5847,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "698529e99f4fb22b9dfb2fa4056f219526fb96a70e4cd3afa635e22619d47f3a",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 1,
+          "matched": 0,
+          "rows_scanned": 1,
+          "selection": {
+            "bytes_read": 1258,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "9c60d3112e6325c5b308f2809f91cb99b23587978d8fa040790cfe140cfd61b2",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2017-06",
+      "summary": {
+        "bytes_read": 1590,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "6910867a11f10095922b1d4421abe9dc8a71ff0dc3a1884351c74cd80e2dac2c",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 34,
+          "matched": 0,
+          "rows_scanned": 34,
+          "selection": {
+            "bytes_read": 14197,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "0069b24d166a0c26ad85ce491106c86c1a7a635100c8a9881df3d2bb064d4022",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 2,
+          "matched": 0,
+          "rows_scanned": 2,
+          "selection": {
+            "bytes_read": 1651,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "5c0a0e83d4720ccf361b0264f0a398257e552bb059f218367d2ac6290488c440",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2017-07",
+      "summary": {
+        "bytes_read": 1601,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "f2fd8d9a5ae372c0defab66d0de4a59518e539aff714e5df3d287b339a755403",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 54,
+          "matched": 0,
+          "rows_scanned": 54,
+          "selection": {
+            "bytes_read": 21528,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "b517a07d2b2c864790679dd0a6a590a3fd764583c9313f3197ec38de414a2bf6",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 3,
+          "matched": 0,
+          "rows_scanned": 3,
+          "selection": {
+            "bytes_read": 2034,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "78c7bc240c3748df0d49852f9e25d733677e693a946c264a0bc7fd68c55ef0da",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2017-08",
+      "summary": {
+        "bytes_read": 1695,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "a2c83532109c8f2ada1f1c0e6883a8507a5c630f72f3f9eb2bd18a5a0ea9de0c",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 6,
+          "matched": 0,
+          "rows_scanned": 6,
+          "selection": {
+            "bytes_read": 3151,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "87ddf26fd298336a7334790c6cd1cc83b453e3840b66a0e04996de2ea6d64723",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "matched": 0,
+          "rows_scanned": 0,
+          "state": "report_no_results"
+        }
+      ],
+      "period": "2017-09",
+      "summary": {
+        "bytes_read": 1488,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "cb569c359efbd8edfd53ee7fa7221c1c09c5cbbd354eebaa65e8d5560aaa8320",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 9,
+          "matched": 0,
+          "rows_scanned": 9,
+          "selection": {
+            "bytes_read": 4305,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "0da010fdd7afc0aca5795a2b05647a1ba7405cd99415b160b7002b8f9a8ea28f",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 1,
+          "matched": 0,
+          "rows_scanned": 1,
+          "selection": {
+            "bytes_read": 1245,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "45af0f90153bca5fc5a711e1a38c50873bf710b3013a6f3bda3a40165846a821",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2017-10",
+      "summary": {
+        "bytes_read": 1475,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "729f25263f8d0f3e5378782c4e32d03a4476ba9f43d713c4f1dabc5778845f13",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 10,
+          "matched": 0,
+          "rows_scanned": 10,
+          "selection": {
+            "bytes_read": 4612,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "165cc8fcee08bbc43bd681569b67eb1ecaa2b9097637f9906788c695be48f3d1",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 2,
+          "matched": 0,
+          "rows_scanned": 2,
+          "selection": {
+            "bytes_read": 1639,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "8fdc4cef7060924c519305e0a568373bd806770fc941831b2d49e7e202bb4bdf",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2017-11",
+      "summary": {
+        "bytes_read": 1364,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "0b09ebcf73f64d755953b802d70b9a20a463e24849000cf0c5a97a8b42e1ace8",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 23,
+          "matched": 0,
+          "rows_scanned": 23,
+          "selection": {
+            "bytes_read": 9815,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "cc76ed37c41284d0e9205dbc9a001eed3fc1597a9c3da842675596af37926a3c",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 2,
+          "matched": 0,
+          "rows_scanned": 2,
+          "selection": {
+            "bytes_read": 1630,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "4de714d505a790d2230da1a6a4ec5cdb95f47c066e23934fae32efecc9893d9f",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2017-12",
+      "summary": {
+        "bytes_read": 1514,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "598776d2e702822b02fc1aa26e677e14cc2f94fd04e8297c155e2e8d14203b9c",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 65,
+          "matched": 0,
+          "rows_scanned": 65,
+          "selection": {
+            "bytes_read": 25391,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "1cda3a94d282e95ccdf464e087de0ce47ed545545ff5e5b56eab73389c7e9bff",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 5,
+          "matched": 0,
+          "rows_scanned": 5,
+          "selection": {
+            "bytes_read": 2798,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "27d7b2e0f24577ee26b39c402a20384eabf60ff6507cf0556242d953ad1e6e97",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2018-01",
+      "summary": {
+        "bytes_read": 1422,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "af4756645fc024f80be7eac74516f0490d4d061db06189941f399f4fcb74cfc6",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 15,
+          "matched": 0,
+          "rows_scanned": 15,
+          "selection": {
+            "bytes_read": 6509,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "ea53360bb986c467a995950d9c331f461f2787fa2ddb20eca02e23b0f53b5ac9",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 6,
+          "matched": 0,
+          "rows_scanned": 6,
+          "selection": {
+            "bytes_read": 3200,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "3f5269e0c2ad534b699ec3a82d890e9d5199204be23ebfa2d1395e9f7ff14d3e",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2018-02",
+      "summary": {
+        "bytes_read": 1445,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "49e17c8a65a7c52a1e1b690858e9ce9d4957cf3c15b8058c5ca2166ac3bc4805",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 24,
+          "matched": 0,
+          "rows_scanned": 24,
+          "selection": {
+            "bytes_read": 10082,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "03825a78fe249320c44d287d07500a8cc5cc8662d32ce29f895f9b8e9596f3e6",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 12,
+          "matched": 0,
+          "rows_scanned": 12,
+          "selection": {
+            "bytes_read": 5609,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "42c2fd63b45447ce2b2326a5915f277fda69f2d1d36d108c73584e15c22fc4a6",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2018-03",
+      "summary": {
+        "bytes_read": 1486,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "93cbf4d403700cd9db0c74a52cd45328102027c851c9ff2df4caf1f609233309",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 16,
+          "matched": 0,
+          "rows_scanned": 16,
+          "selection": {
+            "bytes_read": 6908,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "2585bb73900abf350effdc67f616c7378bcedfd820b5be0cb06ee6c8345ba384",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 6,
+          "matched": 0,
+          "rows_scanned": 6,
+          "selection": {
+            "bytes_read": 3182,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "980c016fd81d7b714628590d01701d57e2e3dd6731355cdb5cc1a2a506bc8e3f",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2018-04",
+      "summary": {
+        "bytes_read": 1462,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "88ad2d97db6aca5c76b274375591b15dbdb804f10e93b56efee56f159cf97b7d",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 53,
+          "matched": 0,
+          "rows_scanned": 53,
+          "selection": {
+            "bytes_read": 20986,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "38725e60dddd89d1c9fec7f6cb7066151d652b2b33e6219773edb98cdba17e51",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 4,
+          "matched": 0,
+          "rows_scanned": 4,
+          "selection": {
+            "bytes_read": 2406,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "23095e142d928859ef6ddfdfa0d8207a706c4fa5bc1c4e66b8f4357fa7b74eda",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2018-05",
+      "summary": {
+        "bytes_read": 1482,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "3f818f7ea0a9b56686a1c69a1f4468b96bae12d975c65872cc40cb93b22a3364",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 31,
+          "matched": 0,
+          "rows_scanned": 31,
+          "selection": {
+            "bytes_read": 12645,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "289e5e85fca31efe9c2427d18d7e6242abf6ae27c854599f87a7d65d1c68c302",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "matched": 0,
+          "rows_scanned": 0,
+          "state": "report_no_results"
+        }
+      ],
+      "period": "2018-06",
+      "summary": {
+        "bytes_read": 1591,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "a462a140299812269304011c8250171a0824a7fc20b387894be30ca40aeeec7c",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 20,
+          "matched": 0,
+          "rows_scanned": 20,
+          "selection": {
+            "bytes_read": 8464,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "9a0b0795c50d7396c27cde29a92e93e8ff506a98c935e4f6be52c50bc830a16f",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 9,
+          "matched": 0,
+          "rows_scanned": 9,
+          "selection": {
+            "bytes_read": 4274,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "63bbf8bc1102e7d3958c75086c99c84ad8e0b2d5b4b57060a73670a3f3f8aa00",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2018-07",
+      "summary": {
+        "bytes_read": 1553,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "55581540dd27677c870cd6ae0d7d5cc5708874ed09f45c3fda5f5ca8ab6af225",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 17,
+          "matched": 0,
+          "rows_scanned": 17,
+          "selection": {
+            "bytes_read": 7327,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "942524de64e23c2e5b193bc37fe40d7e5bf10f2c24cb2026dde7912c43a7ca75",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 4,
+          "matched": 0,
+          "rows_scanned": 4,
+          "selection": {
+            "bytes_read": 2425,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "10e58ecd6f241e1671e0ae99e0b748047b60b744b85e80797ad6d3d41898e7c0",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2018-08",
+      "summary": {
+        "bytes_read": 1450,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "aa621148908b94b2d58a5591165c33f64f6ad2a95702f7d81ccff38672d7c27a",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 19,
+          "matched": 0,
+          "rows_scanned": 19,
+          "selection": {
+            "bytes_read": 8098,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "022fcca18274a8fce8b74ac9a49a66acad842360672d808255d9e7951efcd59b",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 3,
+          "matched": 0,
+          "rows_scanned": 3,
+          "selection": {
+            "bytes_read": 2014,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "321494f5513b4a14bdae25d4431923bbbcdaf2dbfd275c9207d557ac0a8ff33d",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2018-09",
+      "summary": {
+        "bytes_read": 1559,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "83b14e2dbbb7a8b02feb787f5824e22667be16ac45aa83457852af33e23f2a8f",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 5,
+          "matched": 0,
+          "rows_scanned": 5,
+          "selection": {
+            "bytes_read": 2766,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "6724e25ba888095d4146d9db6e9b7cdde440f26d8d5f511c757d2c6bc809e7ad",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 2,
+          "matched": 0,
+          "rows_scanned": 2,
+          "selection": {
+            "bytes_read": 1620,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "8ff33f27de5e3b1c2a2a3a0535a6f78b495e653f82936935fc857480ac02e5c9",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2018-10",
+      "summary": {
+        "bytes_read": 1364,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "ec15e94aec271845e9262b74007b59d3a24b67a0f0a8fecef1082c8853f8fe11",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 17,
+          "matched": 0,
+          "rows_scanned": 17,
+          "selection": {
+            "bytes_read": 7399,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "65472bab0590bc769d7b926668e87464d0c9996d6b484fa0dc91cd7dcc34a0e0",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "matched": 0,
+          "rows_scanned": 0,
+          "state": "report_no_results"
+        }
+      ],
+      "period": "2018-11",
+      "summary": {
+        "bytes_read": 1444,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "c76665da4a62098d18bb293fbc405f49dcbcc973d46948d6b6ef579522053432",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 10,
+          "matched": 0,
+          "rows_scanned": 10,
+          "selection": {
+            "bytes_read": 4627,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "21fcf2701f576a1044ec91b938b1058a78fea9c2c030e2c76953229f4a868576",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 4,
+          "matched": 0,
+          "rows_scanned": 4,
+          "selection": {
+            "bytes_read": 2416,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "23fbed9b8babbb4aae2cd919a04cc63359c8e822a53791f45466b665760d202f",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2018-12",
+      "summary": {
+        "bytes_read": 1174,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "17b73e80da0fcf13bc9e75c4154a8a5890c7e07caf58764642f5c3fa345b1aec",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 11,
+          "matched": 0,
+          "rows_scanned": 11,
+          "selection": {
+            "bytes_read": 5075,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "c3e699316d0d286f4e2c022eaf32f6ad22340ee207ffa71fe93e4bbbf6a1fd4e",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 9,
+          "matched": 0,
+          "rows_scanned": 9,
+          "selection": {
+            "bytes_read": 4452,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "2342a962564a732d937ab8c0b215c6fdbda4b9233d1b47304eab444019d08765",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2019-01",
+      "summary": {
+        "bytes_read": 1181,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "f07fee37da101422608b3e2dd1260a00d48e12ad9fe06239059ad65760f8ff47",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 3,
+          "matched": 0,
+          "rows_scanned": 3,
+          "selection": {
+            "bytes_read": 1997,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "2f3aa3d2b480a7a6b9d39ef2bbc709b09ca5f652244efdbb31429ec09ac41daf",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 1,
+          "matched": 0,
+          "rows_scanned": 1,
+          "selection": {
+            "bytes_read": 1252,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "e0b694a3cefea17da881473933cfddf1abdc8dd6c85067fd2fc978bb0c07c550",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2019-02",
+      "summary": {
+        "bytes_read": 1325,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "8e68aab3e3fedae670aa6d4b5e8c917b4735cd8b4b841211a057f6bdfd0d1c21",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 14,
+          "matched": 0,
+          "rows_scanned": 14,
+          "selection": {
+            "bytes_read": 6142,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "72de9eb1b24fcf543329d7669c20f4d068f8cd9b9d3d26558eba7eec42ee3180",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 3,
+          "matched": 0,
+          "rows_scanned": 3,
+          "selection": {
+            "bytes_read": 2046,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "3c9bad23822b75c377fc3cf23a93ab8910daab53e3e7588d9914fdb5934fdae3",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2019-03",
+      "summary": {
+        "bytes_read": 1550,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "480762b142e6ad43c5086c37c93e281d32be853f3125c82edb52489d6dd49388",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 5,
+          "matched": 0,
+          "rows_scanned": 5,
+          "selection": {
+            "bytes_read": 2729,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "9325c6ae0d5481b738a5a4b2ad32f9a6d9e9a1aae6ffc2007148afcb06b05540",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 5,
+          "matched": 0,
+          "rows_scanned": 5,
+          "selection": {
+            "bytes_read": 2798,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "5a3e8204c8fb827825ebe68b66dca958ceb049c156ff55ec23576ad0d509508b",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2019-04",
+      "summary": {
+        "bytes_read": 1489,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "7edffb15b78b48c0066fac4eb69f66ecc5db779621b0d1d7c6d0db5d49867bd0",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 30,
+          "matched": 0,
+          "rows_scanned": 30,
+          "selection": {
+            "bytes_read": 12251,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "ca1a508fce22e03799017ef450b14a6b596282be171d47f214d0ceb7c2d03aca",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 3,
+          "matched": 0,
+          "rows_scanned": 3,
+          "selection": {
+            "bytes_read": 1995,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "f181c47558de1662e52cf7217e4b4f5b9c63971ccd20f5a131d1281ac29cbc30",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2019-05",
+      "summary": {
+        "bytes_read": 1604,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "22b8e3d55a3f57f2496369d2a21a44337c3e627b191b11be34eaa9ff795353e3",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 20,
+          "matched": 0,
+          "rows_scanned": 20,
+          "selection": {
+            "bytes_read": 8400,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "8d257951b3fc31ab404e66b59b40fe77b1c26b2a796c8282fbf1682b4452d1b1",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 22,
+          "matched": 0,
+          "rows_scanned": 22,
+          "selection": {
+            "bytes_read": 9392,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "6f197dc63b48a70c9ef0d6fbffa3695f147113dad07c23f6fbd4ad059e7ba4e3",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2019-06",
+      "summary": {
+        "bytes_read": 1506,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "412c25489e3f554451d5a363b6fd669e16126dc6b8c0d2b917c7c97c4b16ae9a",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 12,
+          "matched": 0,
+          "rows_scanned": 12,
+          "selection": {
+            "bytes_read": 5394,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "73bdac5ea0a4faba0fcc6819930bcd03620c41557c8a0b91306010118067ad0e",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 139,
+          "matched": 0,
+          "rows_scanned": 139,
+          "selection": {
+            "bytes_read": 56367,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "90c771ca09b3c0c8eb1a4940e8c9e0a95677985919c9b0a56819fcc8bb81b1bf",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2019-07",
+      "summary": {
+        "bytes_read": 1493,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "82c0d2fb5a618ab88e8ccb97b64c2845955fba5d64d67c82b01d161af49315ac",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 15,
+          "matched": 0,
+          "rows_scanned": 15,
+          "selection": {
+            "bytes_read": 6699,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "51dc42e83bceebbc281e5eb07b443c39d1d2a83252f69674f6abdd632da88b45",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 4,
+          "matched": 0,
+          "rows_scanned": 4,
+          "selection": {
+            "bytes_read": 2415,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "9c3a9ba9b7bb7b9412fcc33b6d976ff70ce21022e59bd4324321bfb7e6cb5927",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2019-08",
+      "summary": {
+        "bytes_read": 1460,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "1b83745f2e72a7222fd85b0a216bc9b5defc059521f8700998bb104fb6e8f513",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 6,
+          "matched": 0,
+          "rows_scanned": 6,
+          "selection": {
+            "bytes_read": 3147,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "fa181274022c3602af804650ffe83600722ac04761d4398629efe0c2fcd10cd4",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 5,
+          "matched": 0,
+          "rows_scanned": 5,
+          "selection": {
+            "bytes_read": 2781,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "4643b4fc2d867dd53f680ccf764ca95e4661ce10e8fc77ba3be2e1f2b2dee2f2",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2019-09",
+      "summary": {
+        "bytes_read": 1415,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "87a670e823e2f88069d55e090ab4a5f21df5ee92e4b3708260122d6f2ad3c691",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 26,
+          "matched": 0,
+          "rows_scanned": 26,
+          "selection": {
+            "bytes_read": 10637,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "c68f59a70b2c546fadc6d3f22f9d52d9bc5ee28afc7e029bc582766cae92f14e",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 4,
+          "matched": 0,
+          "rows_scanned": 4,
+          "selection": {
+            "bytes_read": 2422,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "58607376ce02e8901361b21d238fa5867009e4430bcebf55ecead0f3f5ff076a",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2019-10",
+      "summary": {
+        "bytes_read": 1464,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "f468e86e70a974448d57ccc9c997c05a4d4c79e26e4e5f4c3a60632485698435",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 8,
+          "matched": 0,
+          "rows_scanned": 8,
+          "selection": {
+            "bytes_read": 3843,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "9468c9e0e70719876e23b98637386bed93c854990605da90221c349738a5d22e",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 5,
+          "matched": 0,
+          "rows_scanned": 5,
+          "selection": {
+            "bytes_read": 2808,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "82051d58acb85ea138b2dc62e39a2798246ea35f97b4e25f33cf23445fed569c",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2019-11",
+      "summary": {
+        "bytes_read": 1308,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "b4aaf1c042484a6623ede5fbb61b0b9741ea8ca446d620d93f6896e1f791d9b3",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 18,
+          "matched": 0,
+          "rows_scanned": 18,
+          "selection": {
+            "bytes_read": 7741,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "f9e165ca22fc15103d8ed0cfd1cb9762f11dbf27bf4d2c80f6e5d9d06dfdd996",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 6,
+          "matched": 0,
+          "rows_scanned": 6,
+          "selection": {
+            "bytes_read": 3172,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "88c43ee7b511c3d0e4fb2873726be265bb8f69f4b3595c898b0159ef5019075b",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2019-12",
+      "summary": {
+        "bytes_read": 1500,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "f30683cc789d8e72b399b133316823b5974a37af5cfb8c9a3a1fd72e539339ea",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 25,
+          "matched": 0,
+          "rows_scanned": 25,
+          "selection": {
+            "bytes_read": 10389,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "de911f3e9121dbc358826c5481d0a51130ed737d2ffe8ae8eb468a519245ff60",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 3,
+          "matched": 0,
+          "rows_scanned": 3,
+          "selection": {
+            "bytes_read": 2050,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "f33e95d3ccba8cf7bd63c77133c4fc121835ac6a4d43462b3622a509f85a4eb9",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2020-01",
+      "summary": {
+        "bytes_read": 1521,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "f49a6c2c34cc23d76dbbd248aaffd6e3a1859823fd1ac9a2b3c2b1e74c894ffd",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 17,
+          "matched": 0,
+          "rows_scanned": 17,
+          "selection": {
+            "bytes_read": 7371,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "abe8abc9c12daa10c4cfa877686a96b134e35be5dc7e6415c8058eade632b775",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 2,
+          "matched": 0,
+          "rows_scanned": 2,
+          "selection": {
+            "bytes_read": 1655,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "0284316f39227525035b09be07f1644ab864baf5c122328043940c0372857ec4",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2020-02",
+      "summary": {
+        "bytes_read": 1376,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "e54205e599b8dd01924ebb1352841fcd2a328ca7d0970ccf340a18b6ce07dfc9",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 48,
+          "matched": 0,
+          "rows_scanned": 48,
+          "selection": {
+            "bytes_read": 19218,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "8b400fc9fa04d9d0306155330a11c6e86aeb8f26fb48a687afa7713a82d27fed",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 2,
+          "matched": 0,
+          "rows_scanned": 2,
+          "selection": {
+            "bytes_read": 1631,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "a26208069a36f5d6d4204b92192a1d99fbb6236d432c882c287b497ade4f129b",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2020-03",
+      "summary": {
+        "bytes_read": 1537,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "d445e501156b68e318c70cf0b34691771f20b926beac9f8e369e0eda38de9774",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 3,
+          "matched": 0,
+          "rows_scanned": 3,
+          "selection": {
+            "bytes_read": 2028,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "979f852c0321116b5eaa50d02d87c1bc827189114faef260ca189d82ce6e0f3e",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 14,
+          "matched": 0,
+          "rows_scanned": 14,
+          "selection": {
+            "bytes_read": 6281,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "e7ca731122028cefb5ca3ea1fd9594b7d5b9163fe7b208a9ccd9f66c841d883d",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2020-04",
+      "summary": {
+        "bytes_read": 1671,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "bbe668ba34ac562be31d44b1506ae25c96aeb695e2fe4c48f601cae2b281a184",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 16,
+          "matched": 0,
+          "rows_scanned": 16,
+          "selection": {
+            "bytes_read": 6995,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "e5a86b1f10e82b4fb247b4597b3cd41a10e2aa208b085fcc48eb534a39b65d71",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 3,
+          "matched": 0,
+          "rows_scanned": 3,
+          "selection": {
+            "bytes_read": 2026,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "fd892212ced2944034641fa542b04e645dc19c14cacd4cb119e6b1267a95aa3d",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2020-05",
+      "summary": {
+        "bytes_read": 1478,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "f8091efd2511d5fd4b36fc0ef5830d9180078b1064c7d877cd02885016216876",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 8,
+          "matched": 0,
+          "rows_scanned": 8,
+          "selection": {
+            "bytes_read": 3886,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "004ac1f9c3da627416437819293dd48d1b26c7fd3882350ae705c6fee2b71063",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 7,
+          "matched": 0,
+          "rows_scanned": 7,
+          "selection": {
+            "bytes_read": 3488,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "96467e1ebf240a954f2eb0ef39eef316574569516d7d57b07a12d392ce7447fc",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2020-06",
+      "summary": {
+        "bytes_read": 1554,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "b411fd22d4d7fbde037837a681f79f1f96ef53d33c7d49f64298d4f7966fb424",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 28,
+          "matched": 0,
+          "rows_scanned": 28,
+          "selection": {
+            "bytes_read": 11437,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "801325aa1a4375ce4e341918cbd47cbc377be09f9e71ee1c4ac48075a685e788",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 6,
+          "matched": 0,
+          "rows_scanned": 6,
+          "selection": {
+            "bytes_read": 3198,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "b1c01b06511f5a1958584da4c03862719bcbc4d6ebd9ad2c19c45757c6a0a122",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2020-07",
+      "summary": {
+        "bytes_read": 1499,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "e559fa1b41c2bdd61e9a16376071f6cb2bee29c1b1e5746116c41ca92aa79c43",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 9,
+          "matched": 0,
+          "rows_scanned": 9,
+          "selection": {
+            "bytes_read": 4347,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "85278ddb49e5c59120c3059681c093e40931ebac44752e5805334733727a56c8",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 2,
+          "matched": 0,
+          "rows_scanned": 2,
+          "selection": {
+            "bytes_read": 1609,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "e5b7fb375939315facac3ec648e1c2e08fba89652d0c3da02510f0699eb8b872",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2020-08",
+      "summary": {
+        "bytes_read": 1470,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "491dc853defee8fe59f3fa840fbd3301f258a09e8a8e67e0b793e5058360fcc3",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 8,
+          "matched": 0,
+          "rows_scanned": 8,
+          "selection": {
+            "bytes_read": 3997,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "33671696b40516d9920a26ea01350d319eb185b84bd276cadfabc2c07780328e",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 26,
+          "matched": 0,
+          "rows_scanned": 26,
+          "selection": {
+            "bytes_read": 10918,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "ab77a16fbfdc4fab25bc4236df7e5547b112bf73fd0a83190cc4693ce80ca272",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2020-09",
+      "summary": {
+        "bytes_read": 1451,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "66605948c7efa1e2c0d3d983fc8fe01b54aafc03a697d9784dadc21677858c6f",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 15,
+          "matched": 0,
+          "rows_scanned": 15,
+          "selection": {
+            "bytes_read": 6522,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "45e58004ccb8f25cf16390af9f399640b1855845255a7be1df124f8f02e97980",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 3,
+          "matched": 0,
+          "rows_scanned": 3,
+          "selection": {
+            "bytes_read": 2046,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "576da078898f4a18da0e40af8cc3cf3065cd963cdcabac6bca8ed6d3de92d35c",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2020-10",
+      "summary": {
+        "bytes_read": 1325,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "fa8327642ac81150d03d910712c1976bf0e677f6603aac89f0a64e29d900eb3a",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 35,
+          "matched": 0,
+          "rows_scanned": 35,
+          "selection": {
+            "bytes_read": 14183,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "9fbde64226389cd0095a99a3d64a8dcbad7fe12f88734803610f4ac1fc81a4f0",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 6,
+          "matched": 0,
+          "rows_scanned": 6,
+          "selection": {
+            "bytes_read": 3179,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "50c0f24fb98d59c005cd0461d7379603bd977cfd29f4a006b8e22186fb97146e",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2020-11",
+      "summary": {
+        "bytes_read": 1279,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "c35213babe3b866e39ef434cffc262fc88c53bb0d21bc658fa6022c8f3a28dcd",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 27,
+          "matched": 0,
+          "rows_scanned": 27,
+          "selection": {
+            "bytes_read": 11189,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "78c0a72761dba78cd967b9efbecd6b17e9ae49ac328de6caa255d220bf004866",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 8,
+          "matched": 0,
+          "rows_scanned": 8,
+          "selection": {
+            "bytes_read": 3961,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "14e3bda646d8cd8396ec2aee58521fc57a5704aec4ca4944f849978ee8329a3c",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2020-12",
+      "summary": {
+        "bytes_read": 1555,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "0057206aaa64d7dba843a4d2d8459c8307992fc45c72f09cf451569c155c2450",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 17,
+          "matched": 0,
+          "rows_scanned": 17,
+          "selection": {
+            "bytes_read": 7340,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "1f38df4e4b2ea22d1f06644dc78ec6c28794c0bbcabc550192d474865e28e33f",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 10,
+          "matched": 0,
+          "rows_scanned": 10,
+          "selection": {
+            "bytes_read": 4700,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "1f2373f230282b894eea336fbda58c8bc63b00bfa6844c6d6fb04a52c48c154f",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2021-01",
+      "summary": {
+        "bytes_read": 1426,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "9cfdff83444f1bb83fefcd26fad943d5c6690e0efa1ae8f50ecea93b456a6c58",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 10,
+          "matched": 0,
+          "rows_scanned": 10,
+          "selection": {
+            "bytes_read": 4609,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "109312161cf06ae7fd87071811e16350ac1018be6de11c075b29254c14dd6a7d",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 2,
+          "matched": 0,
+          "rows_scanned": 2,
+          "selection": {
+            "bytes_read": 1651,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "fbe03b2beb577dc28253f7fb6db98d3376d82156746db7c3a8bef609e96b7f8a",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2021-02",
+      "summary": {
+        "bytes_read": 1478,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "4e970bff5fcf7648065bbfd068f93128972f1c144576446b96bc5a00acac4cca",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 25,
+          "matched": 0,
+          "rows_scanned": 25,
+          "selection": {
+            "bytes_read": 10405,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "6f67fbbec9aeded9a3f3d3fa7641e3253710fbf938669f993c74193ea95b2146",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 6,
+          "matched": 0,
+          "rows_scanned": 6,
+          "selection": {
+            "bytes_read": 3150,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "bfc4d59c6c6eba966464d39b94d76e38ad7643650e86d55a833d6d0dfef96ccb",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2021-03",
+      "summary": {
+        "bytes_read": 1592,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "9b074d0e59fefa1b667a4087afcbdf8cbca7b42005f5c59f70ec14b0a7686d2d",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 4,
+          "matched": 0,
+          "rows_scanned": 4,
+          "selection": {
+            "bytes_read": 2343,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "ec56cafc3f00737c4eadc2b2fb324af42d4551f9e93ddc7218e16cdaa2b3a6bb",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "matched": 0,
+          "rows_scanned": 0,
+          "state": "report_no_results"
+        }
+      ],
+      "period": "2021-04",
+      "summary": {
+        "bytes_read": 1419,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "3da3896fa6f6d2b1d94605dab859c4acb6d9b1de8ed8882d3e2b3be77a5fd29d",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 3,
+          "matched": 0,
+          "rows_scanned": 3,
+          "selection": {
+            "bytes_read": 2001,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "4dfb4a12299f351684d01941fc7bd470680a87a8797b92e79575c9979b5457ff",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 1,
+          "matched": 0,
+          "rows_scanned": 1,
+          "selection": {
+            "bytes_read": 1258,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "c9125aab116c38f30c707b18aefcb81558f3f8144d4efd71cb3b2525eac4d476",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2021-05",
+      "summary": {
+        "bytes_read": 1428,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "4c738fce1e801000257c8670445da43d57391ea599d263de42702095e498ffa0",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 10,
+          "matched": 0,
+          "rows_scanned": 10,
+          "selection": {
+            "bytes_read": 4660,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "d7d02f02e1cfb34dfbb48d926175c730e4c3ebc37fa60103bc9cfe8d16ca0861",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 3,
+          "matched": 0,
+          "rows_scanned": 3,
+          "selection": {
+            "bytes_read": 2020,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "e948952b44b7de9941aa1e962e5173921857e23883d076214d10c3fe288273b6",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2021-06",
+      "summary": {
+        "bytes_read": 1536,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "a873a8dc30b5151a53d3c7dc8c9c62625ca380e1c5f37396c39faee3b59cd70c",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 6,
+          "matched": 0,
+          "rows_scanned": 6,
+          "selection": {
+            "bytes_read": 3112,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "6da97b4f443306397e534b0d3d50ef7801f5adabbb87824dec7a79cf3e6e37ca",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 8,
+          "matched": 0,
+          "rows_scanned": 8,
+          "selection": {
+            "bytes_read": 4015,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "caad696171967ca1b70c1021c0f27aaa273da668fcf79dac0808176a8faec2c9",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2021-07",
+      "summary": {
+        "bytes_read": 1420,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "aa5c49fd8154a7057e3ca01840932e7a744e64f3f027c7317a5c5a061824457b",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 11,
+          "matched": 0,
+          "rows_scanned": 11,
+          "selection": {
+            "bytes_read": 5014,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "991ce4505e087a5b47c35d60a6c26406d5b0b5b92a8eca43d23c302228f66db8",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 7,
+          "matched": 0,
+          "rows_scanned": 7,
+          "selection": {
+            "bytes_read": 3633,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "0c74d816961d73f3fdf30a65e7cd12176c1afcb4f54c0cf8ef19832e6af10dcf",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2021-08",
+      "summary": {
+        "bytes_read": 1461,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "bbfffd6e8aab212e67a41faa52e8368a2f91e9c7969722dc88e2fc85e264c1f3",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 6,
+          "matched": 0,
+          "rows_scanned": 6,
+          "selection": {
+            "bytes_read": 3145,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "cbf15f0205f623724f3012293864322e6948ee0efebb10ab45e648f702f22288",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 5,
+          "matched": 0,
+          "rows_scanned": 5,
+          "selection": {
+            "bytes_read": 2780,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "645ba78699f198858ebe3c1b5fb6acae949601dc3e37fe6c9f06581d6026b1a7",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2021-09",
+      "summary": {
+        "bytes_read": 1354,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "990e5f884241f4d61eb1624ea6f9d186c2d7a4fde28ea9fcfc9f731871c140c0",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 4,
+          "matched": 0,
+          "rows_scanned": 4,
+          "selection": {
+            "bytes_read": 2372,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "179e67fbce68fa4b64159864a5279df66ec8605f36d0cbb56ce5a1d250be89cd",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "matched": 0,
+          "rows_scanned": 0,
+          "state": "report_no_results"
+        }
+      ],
+      "period": "2021-10",
+      "summary": {
+        "bytes_read": 1515,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "d6975802265e93e57dd3ce78553ae41d89efa427b9bd41f318b162b66df65f65",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 4,
+          "matched": 0,
+          "rows_scanned": 4,
+          "selection": {
+            "bytes_read": 2362,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "bd013e86d0d653983045725758ca922490ba6f2bef7fd6e65aa66a562e0a95fd",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 1,
+          "matched": 0,
+          "rows_scanned": 1,
+          "selection": {
+            "bytes_read": 1239,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "3be04f915a9b0491caf84bac691d3e629b9af2e8d39c3b6955e804723f7b44d6",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2021-11",
+      "summary": {
+        "bytes_read": 1415,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "3e8cb931fb3a344dddc292204a89698d6971aa02eba8a31080edf770dc85a721",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 12,
+          "matched": 0,
+          "rows_scanned": 12,
+          "selection": {
+            "bytes_read": 5456,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "98c52706281ee15dc3c4715453a66b222b4213f405f535dff1bf789f337a4765",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 1,
+          "matched": 0,
+          "rows_scanned": 1,
+          "selection": {
+            "bytes_read": 1244,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "6e94f0ee62a0dc082e34e4a2efffab62535059fd96928b71b7be6bc083cecd4e",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2021-12",
+      "summary": {
+        "bytes_read": 1528,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "2fc14f4e3f3f5f8527d5debb4dce324d9aa0eeec827c5ce7143b89d7254ccd0f",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 16,
+          "matched": 0,
+          "rows_scanned": 16,
+          "selection": {
+            "bytes_read": 6890,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "c45eeb131d338cc24ad9da4b876ee0b287e88ffef97279c05d1c6e499e2c7d72",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 3,
+          "matched": 0,
+          "rows_scanned": 3,
+          "selection": {
+            "bytes_read": 2052,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "0aef05ba303d55b369fae52fb02b179bbb3d6b27ed2a3a1bb512494f95fb308b",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2022-01",
+      "summary": {
+        "bytes_read": 1458,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "31deaa29cfe54983422b13d51610d8f0d6687625d7abe60385cba1b95059d206",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 11,
+          "matched": 0,
+          "rows_scanned": 11,
+          "selection": {
+            "bytes_read": 4989,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "054b70e06afbd7691f376acd89fa620a3278924c84ba777dc5393a325ec74adf",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 4,
+          "matched": 0,
+          "rows_scanned": 4,
+          "selection": {
+            "bytes_read": 2365,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "62a48a0fb701efc256d98b72edbe333ff96a075e2b2571b0745c9ef3205c1c8d",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2022-02",
+      "summary": {
+        "bytes_read": 1338,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "27819f01dd13e892139b99f9cdf63427a86d4bd17525d90234ca87ec56beaa25",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 8,
+          "matched": 0,
+          "rows_scanned": 8,
+          "selection": {
+            "bytes_read": 3859,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "a8caa4c7f323daba5f1a2f5a6e5ca8e82ce50b118107f3363f42aec0d5e0fa94",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 2,
+          "matched": 0,
+          "rows_scanned": 2,
+          "selection": {
+            "bytes_read": 1624,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "d4e64c0633de09b5ccccae299557ce6280bf88e552f4c60a3e9f6ccfff3fc7a8",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2022-03",
+      "summary": {
+        "bytes_read": 1395,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "7f5be6a7c594091e141c591570ab3d1aeeae79aa73def79a8cce69c6f031ca72",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 21,
+          "matched": 0,
+          "rows_scanned": 21,
+          "selection": {
+            "bytes_read": 8867,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "eb145574b5e49b9ba7a78d66ef4d2aedf228ef7d89b4a85f31919c0fae5b0c88",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 7,
+          "matched": 0,
+          "rows_scanned": 7,
+          "selection": {
+            "bytes_read": 3643,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "084466f88bb92a0706a780ebc6454fe31f6a1b3444ca49b3bfce9b128c7cd58b",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2022-04",
+      "summary": {
+        "bytes_read": 1382,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "0f0b1d538d6b3d2906df0cc1e131c4709e16494ab317f58299945e07df8c6089",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 13,
+          "matched": 0,
+          "rows_scanned": 13,
+          "selection": {
+            "bytes_read": 5887,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "3336ac9b9be439458e60c371476727bd57fd70b097b6e4b773632f511b3d8ed6",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 6,
+          "matched": 0,
+          "rows_scanned": 6,
+          "selection": {
+            "bytes_read": 3224,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "1c5f745d75395f6ed8eec06d7576967400adc79890ea9e1f87e4425d506525d9",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2022-05",
+      "summary": {
+        "bytes_read": 1453,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "96664eac098fa01ff3baa4266ef76d4b802d1f2c21285e8412943b9f0d19e2c1",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 6,
+          "matched": 0,
+          "rows_scanned": 6,
+          "selection": {
+            "bytes_read": 3134,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "84baae2487b923bfc15b6e8a0a3beed67e955cf5d856c04ea95e5aa3954847bb",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 6,
+          "matched": 0,
+          "rows_scanned": 6,
+          "selection": {
+            "bytes_read": 3238,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "8145809b4922ff47a73c1b05c730b41d92b9d465ed749a27f1c5049314711f2b",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2022-06",
+      "summary": {
+        "bytes_read": 1495,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "4cbde8ab161635d262ae2eb91775097927f466612a17986919058897dcbbfee8",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 23,
+          "matched": 0,
+          "rows_scanned": 23,
+          "selection": {
+            "bytes_read": 9481,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "3b55c913873b56ec9b37f3b3886715dd819495f715f0364a1e870c36eacd0e33",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 44,
+          "matched": 0,
+          "rows_scanned": 44,
+          "selection": {
+            "bytes_read": 18094,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "0a24c55d44d0ddb3aba4bd2d91e47936886f942a966f5ed8bfb0375d9a66bd10",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2022-07",
+      "summary": {
+        "bytes_read": 1450,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "90c48cf09ba77e0524bc99be882344021825c47c922618bc988bc2cc3c3d66cb",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 13,
+          "matched": 0,
+          "rows_scanned": 13,
+          "selection": {
+            "bytes_read": 5853,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "9bcda7a8818015ff3ccd9c6808d4cad8197cc4f5475f5c2a4fd14063e8cd1845",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 2,
+          "matched": 0,
+          "rows_scanned": 2,
+          "selection": {
+            "bytes_read": 1655,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "450ee19fe22c957c2b9a80842b3c4d7995533797bee563a64d734f436eede322",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2022-08",
+      "summary": {
+        "bytes_read": 1405,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "5a33a60d92a8730e71318e33209827daa698c06b898c19aeac150f1ec57db938",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 36,
+          "matched": 0,
+          "rows_scanned": 36,
+          "selection": {
+            "bytes_read": 14687,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "3b1a27218cd31d09a1c1a4fe450ef4007a46a8f47afdd53fbd0fb41a9eac8825",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 3,
+          "matched": 0,
+          "rows_scanned": 3,
+          "selection": {
+            "bytes_read": 2052,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "1b4a99342765a74d97d4626d4dc4cfc0a3cb375f6679d3ba86f882a4b389dd82",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2022-09",
+      "summary": {
+        "bytes_read": 1597,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "d5caa96658c4359a76f3f40320d5b539cf955e7a6978a44f45c79e7c890be561",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 10,
+          "matched": 0,
+          "rows_scanned": 10,
+          "selection": {
+            "bytes_read": 4663,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "32b61c34e999c72821effac3c5f2a179965c8ea19f8e2c1672c2f44caac88302",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 11,
+          "matched": 0,
+          "rows_scanned": 11,
+          "selection": {
+            "bytes_read": 5167,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "d29401b74b0f22c36cc60e3ab1449a6440f39fc29618fa3f8798d5d9d5de9e06",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2022-10",
+      "summary": {
+        "bytes_read": 1261,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "0b531e5498a1ce9e092e0a9b1fa41a83d87b0e3015c4b211b1098ce550525535",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 9,
+          "matched": 0,
+          "rows_scanned": 9,
+          "selection": {
+            "bytes_read": 4320,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "83ce0136c6e2bb71cfe01338b0f94be2a6a48f9b01794f538b1f3ac1ccbaf6ac",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 6,
+          "matched": 0,
+          "rows_scanned": 6,
+          "selection": {
+            "bytes_read": 3225,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "328ae9e6c0b60fbacbb652e12df1455d739e81e88fc2cca354cf8971f45dbe49",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2022-11",
+      "summary": {
+        "bytes_read": 1519,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "9116fd6970fd3872065ac61b900b9f9ec5d905c5d22f0c969aeeaed18142f458",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 14,
+          "matched": 0,
+          "rows_scanned": 14,
+          "selection": {
+            "bytes_read": 6095,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "13a746d2daee5e297cfe525edb2ad272de81554d30880808bcb610673e63c1d4",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 5,
+          "matched": 0,
+          "rows_scanned": 5,
+          "selection": {
+            "bytes_read": 2867,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "b713f20f9a63a40570fb3c24c0f63630c55976e3cf9f67b02a0d22256563d475",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2022-12",
+      "summary": {
+        "bytes_read": 1441,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "f94401e622b05e56f4bd8594d04ebca788ef341542af9d826e5a4b24ff074a3f",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 9,
+          "matched": 0,
+          "rows_scanned": 9,
+          "selection": {
+            "bytes_read": 4287,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "e4fecebd0bd76cf104c74e7bab379a78414006cd9c58709673c4c5c73249f66f",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 5,
+          "matched": 0,
+          "rows_scanned": 5,
+          "selection": {
+            "bytes_read": 2755,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "f3347fa362ab1bae78d87ddebc4be3262d8b9ddb99fc0446caa148e04456bf52",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2023-01",
+      "summary": {
+        "bytes_read": 1490,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "805fd2a7de6b8bb6dcc5fcced764487e48f7f403304b2c6a1c208c9e4cdc9e27",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 17,
+          "matched": 0,
+          "rows_scanned": 17,
+          "selection": {
+            "bytes_read": 7317,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "b49daf7692c96da2dceae411158fadc92cbe3f7b147fad003cdf365baed44f5d",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 2,
+          "matched": 0,
+          "rows_scanned": 2,
+          "selection": {
+            "bytes_read": 1644,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "f89e5f23e3ebe84f95f4a5a44505ca97053cbc611bd488e8fec6a1b08cdc26bb",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2023-02",
+      "summary": {
+        "bytes_read": 1327,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "bb669e1c09a61186d0bdb751dc62a050e4583feee53bde79472158dc0c702e3c",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 15,
+          "matched": 0,
+          "rows_scanned": 15,
+          "selection": {
+            "bytes_read": 6618,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "5487fafa358449f49dc1f6207f3cb4be69e221df0e4f0a226035c0cce04d8c90",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 4,
+          "matched": 0,
+          "rows_scanned": 4,
+          "selection": {
+            "bytes_read": 2405,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "87a36306746cba986e9c2dc33e92955e7aec6e68028d41e6aed5dab225c6154f",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2023-03",
+      "summary": {
+        "bytes_read": 1535,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "c27490424f30eafe5a107e4a35ae50918f2e4529593781a379c95e7d290fc6f0",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 11,
+          "matched": 0,
+          "rows_scanned": 11,
+          "selection": {
+            "bytes_read": 5115,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "b9f67d32497fd9e8491b43f8d049927ba8fc10bbb6bc464e5442dc0ae2e78669",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 3,
+          "matched": 0,
+          "rows_scanned": 3,
+          "selection": {
+            "bytes_read": 2043,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "0ee4ee0294e30b1654e681312c9cbf354c394cd9bae8354e13bbba2b85196592",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2023-04",
+      "summary": {
+        "bytes_read": 1480,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "aa87ac8a7b044b5a107e62b3d0d04269a23c785e95578bac09a34afd872093bc",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 12,
+          "matched": 0,
+          "rows_scanned": 12,
+          "selection": {
+            "bytes_read": 5398,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "95e7056496676e01e226f7f9f8607cb433264eb0c107ff2675a6fee33513546e",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 4,
+          "matched": 0,
+          "rows_scanned": 4,
+          "selection": {
+            "bytes_read": 2389,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "4249bf256f8562cc64b236084f2767bc794ab9b2a22652d21d97398b5a202e6b",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2023-05",
+      "summary": {
+        "bytes_read": 1557,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "0bf451b5988a74ebde1f5781ea2c6b897a48392998bf8f7998370493556937c2",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 22,
+          "matched": 0,
+          "rows_scanned": 22,
+          "selection": {
+            "bytes_read": 9303,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "7c6c27c0f6df71e1be1c584fa6ae4f6a957a7541b72de272558e5ac2d3168e5b",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 2,
+          "matched": 0,
+          "rows_scanned": 2,
+          "selection": {
+            "bytes_read": 1616,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "14985b263ff5e2476dbc7f7302f59b136e6b33fa134522ffc2234d208d0d0a5d",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2023-06",
+      "summary": {
+        "bytes_read": 1519,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "f03693ee713e678547b960b79e910de0958acdd91a31695269a3a5b1025866a9",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 9,
+          "matched": 0,
+          "rows_scanned": 9,
+          "selection": {
+            "bytes_read": 4278,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "bd3385b9f5698eb719747db7c3efe36f25d38e4a232f06d700dd8ce22d670499",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 8,
+          "matched": 0,
+          "rows_scanned": 8,
+          "selection": {
+            "bytes_read": 4054,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "2ba19e5f729f52dfde19d70fe3626433c65f7af89727e9b29568959b1e971e31",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2023-07",
+      "summary": {
+        "bytes_read": 1507,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "e1b125ae557e01d8397bd913120b93cfe66becb281cbd35c5b5c18812d931acc",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 24,
+          "matched": 0,
+          "rows_scanned": 24,
+          "selection": {
+            "bytes_read": 9955,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "4b441950f470b3fb068bd72ab8b4d36fdf439666ebe745ca3fed647cdb7fa4f0",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 4,
+          "matched": 0,
+          "rows_scanned": 4,
+          "selection": {
+            "bytes_read": 2447,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "4903d4f0feb3d166e0cea76a743cd9535fe7a16b6f43d65bb8d0c3558a951109",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2023-08",
+      "summary": {
+        "bytes_read": 1622,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "263aa81e1ff8f04f37ee1cb0500a28e70dd74ad046dfce225bcf6d5aabcda4b6",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 21,
+          "matched": 0,
+          "rows_scanned": 21,
+          "selection": {
+            "bytes_read": 8866,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "c6e0589e509b6d0fbd964f8ead2ce8ccc601884e275a5064722f5df62edcabfb",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 8,
+          "matched": 0,
+          "rows_scanned": 8,
+          "selection": {
+            "bytes_read": 3944,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "c7ba2d49ecb414c165705a998d4806a453cfeebf4a5edd4049d00889cf2e1424",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2023-09",
+      "summary": {
+        "bytes_read": 1389,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "872af034fcb9518630a82999fadc0f9e2e5a6e53fc17a8eafeb685986c58528a",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 12,
+          "matched": 0,
+          "rows_scanned": 12,
+          "selection": {
+            "bytes_read": 5403,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "c695157f306e859c484f50dfe6ecd2d4794a2c9da493ebe07a8f628430c266a3",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 6,
+          "matched": 0,
+          "rows_scanned": 6,
+          "selection": {
+            "bytes_read": 3208,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "a0bb548412ec59927c63947f4e66e2901fe4296c3249c6cb118df11ac6cd8687",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2023-10",
+      "summary": {
+        "bytes_read": 1394,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "40216c61a15873e231073550f44b00e9238a4f93f736dd507c94fced941afa8f",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 14,
+          "matched": 0,
+          "rows_scanned": 14,
+          "selection": {
+            "bytes_read": 6156,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "b94b37352f2243a28ddbfc91d908d777c1b1937aad8b456e4a1b88914d8930de",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 2,
+          "matched": 0,
+          "rows_scanned": 2,
+          "selection": {
+            "bytes_read": 1687,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "2328b8a69f350cade95dd55a9de8d79c53437fa5d24b4df6b6559726a53fb43c",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2023-11",
+      "summary": {
+        "bytes_read": 1445,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "08d11955a610239fb214d0c629a0fd200035453c7ca8b5267a284acc373f31b0",
+        "status": 200
+      }
+    },
+    {
+      "countries": [
+        {
+          "country": "FR",
+          "expected_from_summary": 11,
+          "matched": 0,
+          "rows_scanned": 11,
+          "selection": {
+            "bytes_read": 5129,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "c3c3fb9e874516a7408bb77898d9e0dfeca26207c475530c2da08906efd99c5d",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        },
+        {
+          "country": "IE",
+          "expected_from_summary": 1,
+          "matched": 0,
+          "rows_scanned": 1,
+          "selection": {
+            "bytes_read": 1239,
+            "content_type": "text/html",
+            "method": "POST",
+            "sha256": "44de41fde5834d427e72bdc13a640c73ab353a83fffd25d6328f61466a957d0c",
+            "status": 200
+          },
+          "source_observations": [],
+          "state": "country_month_reconciled"
+        }
+      ],
+      "period": "2023-12",
+      "summary": {
+        "bytes_read": 1402,
+        "content_type": "text/html",
+        "method": "POST",
+        "sha256": "76e9dd696dae6a820abfc68d1fb8996aebd4bef1804ae62ee015efc7d48c9cab",
+        "status": 200
+      }
+    }
+  ],
+  "published_dashboard_ui_observation": {
+    "api_credentials_required": true,
+    "observation_date": "2026-12-01",
+    "offered_controls": [
+      "Entire Dataset",
+      "Filtered Data"
+    ],
+    "refusal_date_floor": "2016-10-01",
+    "source_method": "official page indexed text",
+    "status": "documented_controls_not_exported",
+    "url": "https://datadashboard.fda.gov/oii/cd/imprefusals.htm",
+    "verified_export_bytes": false
+  },
+  "recorded_at": "2026-12-01T19:28:07+00:00",
+  "refusal_rate": null,
+  "schema_version": "0.1",
+  "sources": {
+    "2014-2018": {
+      "bytes_read": null,
+      "content_type": "text/html",
+      "method": "GET",
+      "sha256": null,
+      "status": 404,
+      "url": "https://www.accessdata.fda.gov/scripts/ImportRefusals/downloads/Import_Refusal_2014-2018.zip"
+    },
+    "2019-2023": {
+      "bytes_read": null,
+      "content_type": "text/html",
+      "method": "GET",
+      "sha256": null,
+      "status": 404,
+      "url": "https://www.accessdata.fda.gov/scripts/ImportRefusals/downloads/Import_Refusal_2019-2023.zip"
+    },
+    "legacy_controls": {
+      "bytes_read": 5700,
+      "content_type": "application/javascript",
+      "download_and_search_handlers_visible": true,
+      "method": "GET",
+      "sha256": "feac126fc047d50e6aa1e349172b93881dca34313eda726b6bdc8708bf3421dc",
+      "status": 200,
+      "url": "https://www.accessdata.fda.gov/scripts/ImportRefusals/JS/pageJS/intro.js"
+    },
+    "legacy_intro": {
+      "both_missing_groups_listed": true,
+      "bytes_read": 9558,
+      "content_type": "text/html",
+      "method": "GET",
+      "month_and_year_selectors": true,
+      "sha256": "91900604a118806102356e740404fbae0ea5bff21fc3f08ee345e64f894c3024",
+      "status": 200,
+      "url": "https://www.accessdata.fda.gov/scripts/ImportRefusals/index.cfm?action=facades.intro"
+    },
+    "modern_dashboard": {
+      "bytes_read": null,
+      "content_type": "text/html",
+      "method": "GET",
+      "sha256": null,
+      "status": 403,
+      "url": "https://datadashboard.fda.gov/oii/cd/imprefusals.htm"
+    }
+  },
+  "totals": {
+    "attempted_country_months": 240,
+    "exact_unique_id_observations": 0,
+    "observed_refusal_lines": 4014,
+    "positive_controls_reconciled": 2,
+    "reconciled_country_months": 240,
+    "report_no_results_country_months": 6,
+    "unknown_country_months": 0
+  },
+  "trade_observations": []
+}
