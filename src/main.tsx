@@ -2,6 +2,7 @@ import React, {useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {parseRoute,routeHref,selectClaims,validateRelease,summarizeEvidence,catalogueFileClaims,topics, type Route,type Release,type Topic} from './model';
 import './style.css';
+import {TradeReferenceEntry,TradeReferenceSwitch} from './TradeReference';
 import {FdaRoleScreen} from './FdaRoleScreen';
 import {ProductPassports} from './ProductPassports';
 import {catalogueLabel} from './catalogue-policy';
@@ -105,6 +106,7 @@ function App(){
             {route.page==='organization'&&!route.record&&<OrganizationStructure claims={visible} renderLink={relatedLink}/>}
             {route.page==='products'&&!route.record&&<ProductPassports release={release} route={route} renderLink={relatedLink}/>}
             {route.page==='regulation'&&<FdaRoleScreen/>}
+            {route.page==='trade'&&<TradeReferenceEntry returnHref={routeHref(route)}/>}
             <section className="ledger" aria-labelledby="findings"><div className="ledger-title"><div><p className="kicker">TRACEABLE FINDINGS</p><h2 id="findings">{route.page==='evidence'?'Public evidence records':'Findings you can verify'}</h2></div><span aria-live="polite">{visible.length} {visible.length===1?'record':'records'} in view</span></div>
             {visible.length?<ul className="records">{visible.map(c=><li key={c.id}><a href={layoutLink(route.page,c.id)} aria-current={c.id===route.record?'true':undefined}><div><small>{c.grain} · {c.catalogueScope?catalogueLabel(c.catalogueScope):(c.jurisdiction||'No specific jurisdiction asserted')}</small><strong>{c.title}</strong></div><span>{c.originalId} ↗</span></a></li>)}</ul>:<p className="empty">{filtering?(route.page==='products'?'No standalone product records match these filters.':'No published records match these filters.'):'No evidence for this topic has been published in the pilot.'} This is not evidence of absence.</p>}
             {detail&&source&&<article key={detail.id} ref={detailNode} tabIndex={-1} className="detail" aria-labelledby="detail-title"><a className="close" href={layoutLink(route.page)}>Close detail</a><p className="kicker">{detail.grain==='FDA refusal line'?'REPORTED MANUFACTURER FEI':'SOURCE RECORD'} · {detail.originalId}</p><h3 id="detail-title">{detail.title}</h3>{detail.catalogueScope?<CatalogueSourceReader claim={detail} scope={detail.catalogueScope} source={source} editionRows={catalogueFileClaims(release,source.id)} renderLink={relatedLink}/>:<><p>{detail.finding}</p><p><strong>What it does not show:</strong> {detail.limit}</p><dl>{!detail.roleProfile&&!detail.corporateProfile&&!detail.marketEvidence&&!detail.decisionScope&&<><dt>Record date</dt><dd>{detail.date??'No exact date reported'}</dd></>}{detail.corporateProfile&&<><dt>Corporate category</dt><dd>{corporateKinds[detail.corporateProfile.kind]}</dd><dt>Documented date</dt><dd>{detail.corporateProfile.date??'Not stated'}</dd>{detail.corporateProfile.through&&<><dt>Through</dt><dd>{detail.corporateProfile.through}</dd></>}</>}<dt>Evidence jurisdiction</dt><dd>{detail.jurisdiction?countryName(detail.jurisdiction):'Not asserted'}</dd><dt>Publisher</dt><dd>{source.publisher}</dd><dt>Source location</dt><dd>{detail.locator}</dd><dt>Reviewed / retrieved</dt><dd>{source.retrievedAt}</dd><dt>Source access</dt><dd>{source.accessMethod==='official-index'?'Official indexed record; direct-file download not verified':source.accessMethod==='original-bytes'?'Original bytes checked and hashed':'First-party record; no original byte hash in this release'}</dd></dl><a href={source.url} target="_blank" rel="noreferrer">Open original source (new tab)</a></>}{detail.marketEvidence&&<MarketEvidenceDetails claim={detail} source={source}/>}
@@ -133,4 +135,4 @@ function App(){
     </div>
   </>;
 }
-createRoot(document.getElementById('root')!).render(<App/>);
+createRoot(document.getElementById('root')!).render(<TradeReferenceSwitch><App/></TradeReferenceSwitch>);

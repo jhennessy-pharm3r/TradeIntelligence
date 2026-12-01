@@ -1,0 +1,22 @@
+.trade-reference{width:min(100%,64rem);margin:auto;padding:1.25rem clamp(.85rem,4vw,2.25rem);min-width:0;overflow-wrap:anywhere}
+.trade-reference-hero{margin:1.25rem 0 .8rem}
+.trade-reference .notice p{margin:.4rem 0 0}
+.trade-reference .reference-coverage{margin:.9rem 0 .45rem;color:var(--soft)}
+.trade-reference .reference-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) auto;align-items:end;gap:.65rem}
+.trade-reference .reference-filters label,.trade-reference .reference-filters input,.trade-reference .reference-filters select{min-width:0;width:100%}
+.trade-reference .reference-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.trade-reference .reference-grid>section,.trade-reference .reference-panel{border:1px solid var(--line);padding:.75rem .85rem;border-radius:.45rem;min-width:0}
+.trade-reference .reference-panel{margin-top:.75rem}
+.trade-reference .reference-panel h3,.trade-reference .reference-grid h3,.trade-reference .reference-grid h4{margin:.05rem 0 .45rem}
+.trade-reference dl,.trade-reference .reference-cell{display:grid;grid-template-columns:minmax(5rem,.7fr) minmax(0,1fr);gap:.35rem .65rem}
+.trade-reference .reference-cell{grid-column:1/-1}
+.trade-reference dt{font-weight:650}.trade-reference dd{margin:0;min-width:0}
+.trade-reference details{margin-bottom:.55rem}
+.trade-reference summary{cursor:pointer;color:var(--teal)}
+.trade-reference .reference-endnotes{padding-left:1.15rem}
+.trade-reference .reference-endnotes li+li{margin-top:.8rem}
+.trade-reference footer{margin-top:1rem}
+@media(max-width:700px){.trade-reference .reference-grid,.trade-reference .reference-filters{grid-template-columns:minmax(0,1fr)}}
+.trade-reference .trade-reference-hero{display:block;padding:0;background:transparent;border:0;font-size:inherit;font-weight:inherit;letter-spacing:normal}
+.trade-reference .trade-reference-hero h1{margin:.2rem 0;font-size:clamp(1.75rem,5vw,2.65rem);line-height:1.15}
+.trade-reference h1:focus-visible,.trade-reference h2:focus-visible,.trade-reference summary:focus-visible{outline:3px solid #af592b;outline-offset:3px}
