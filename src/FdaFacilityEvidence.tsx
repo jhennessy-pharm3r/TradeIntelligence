@@ -1,6 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {FdaListingEvidence} from './FdaListingEvidence';
 import {FdaRecallEvidence} from './FdaRecallEvidence';
+import {FdaDeclaredPairEvidence} from './FdaDeclaredPairEvidence';
 import {FacilityCountryCoverage} from './FacilityCountryCoverage';
 import {facilityRecordsByFiledCountry,type FiledCountrySelection} from './facility-country-coverage';
 import {routeHref,type Route} from './model';
@@ -41,8 +42,9 @@ export function FdaFacilityEvidence({route,record}:{route:Route;record?:Facility
         <p>The as-filed expiry year is not a registration date or proof of current registration status. One returned device-listing record in openFDA (dataset date {record.corroborationDate}) corroborated the selected identity and address fields. This address cross-check did not verify product listings or roles.</p>
         <FdaListingEvidence fei={record.fei}/>
         <FdaRecallEvidence record={record}/>
+        <FdaDeclaredPairEvidence key={record.id} record={record} route={route}/>
       </>:<p>No exact facility address row was found in the weekly file, and the matching openFDA query returned no record. This does not show that the facility is unregistered, inactive, or nonexistent.</p>}
-      <p>These records do not establish legal ownership, group affiliation, an activity or regulatory role, approval, or trade.</p>
+      <p>The facility-address file by itself does not establish legal ownership, group affiliation, an activity or regulatory role, approval, or trade.</p>
       <dl>
         <dt>ZIP member date</dt><dd><time dateTime={facilityArchive.memberDate}>{facilityArchive.memberDate}</time> (packaging date, no time zone)</dd>
         <dt>Retrieved on</dt><dd><time dateTime={facilityArchive.retrievedOn}>{facilityArchive.retrievedOn}</time></dd>
