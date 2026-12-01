@@ -20,3 +20,9 @@ Admission checklist:
 - Show useful factual fields or a provenance-linked paraphrase inline by default. Retain the original URL as a secondary audit link. Do not publish full copies, figures, or verbatim excerpts unless their reuse basis and attribution are documented.
 - When local display or source access is unavailable, distinguish missing evidence, source-access failure, restricted reuse, and incomplete coverage. Do not imply commercial availability, product composition, shipment, or authorization from a catalogue match.
 - Validate pinned release integrity and run a same-tab evidence traversal test through admitted evidence. Preserve selected filters, keyboard access and return path. Do not fetch third-party documents at runtime for normal evidence use.
+
+## Organization and trading partner classification
+
+Record affiliation separately from commercial, manufacturing, regulatory, and device-owner roles. Store reporting entity, subject legal entity, source locator, validity interval or unknown, and an evidence status. The external partner list/count includes only relationships whose counterparties are documented as outside the subject group for the applicable period. Do not infer external status from absence in a registry, role labels, or a different legal name. Preserve group and unknown-affiliation role evidence in the product and evidence views without admitting it into the external list.
+
+Corporate history remains under Organization. Model acquisition, merger, divestiture, legal rename and ownership relationship as distinct events or intervals. Preserve transaction object (entity, asset or business), announcement versus closing, historical names/IDs and surviving entity only when supported. Do not carry today's ownership backward or equate brand aliases, sites, catalogues or FDA identifiers with legal ownership. Tests must exercise group-member, verified external and unknown cases, including direct links and counts.

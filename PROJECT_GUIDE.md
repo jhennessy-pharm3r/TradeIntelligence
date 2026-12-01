@@ -20,10 +20,10 @@ Give a CEO a one-minute understanding of the group's publicly observable global 
 
 ## Information architecture
 1. Overview: six executive questions, actionable findings, footprint and coverage.
-2. Organization: legal entities/brands, ownership history, sites and activities.
+2. Organization: legal entities, subsidiaries, affiliates, brands, sites and activities. Separate dated ownership/name history, acquisitions (entity versus assets), mergers (including surviving entity when documented), and divestitures. An announcement is not a closing.
 3. Products & Materials: global catalogue, families, variants, materials, Product Passports, original SDS/IFU/510(k) evidence.
 4. Global Trade: countries, market evidence, observed trade lines, separate commodity statistics, tariff references.
-5. Trading Partners: documented suppliers, manufacturers, distributors, importers, authorized representatives and other roles; dated evidence.
+5. Trading Partners: documented roles held by **external legal entities only**. Show functional roles (e.g. manufacturer, device owner, distributor) in product source evidence separately from affiliation. Omit confirmed group members and unknown affiliations from external partner counts and lists.
 6. Regulatory Exposure: product/material/country conditional screening and events; US first, then EU/UK/CA and other markets.
 7. Evidence Library: browsable public-source detail pages with extracted facts, supporting records, scope and limits, source locators, dates, provenance, data coverage, glossary and methodology. Original links remain available for independent verification.
 Universal search, persistent contextual filters, detail drawers, full profiles and document viewer. Use light neutral surfaces, deep/muted teal and terracotta, accessible typography and restrained warning colors. Desktop and mobile.
