@@ -1,0 +1,230 @@
+{
+  "schemaVersion": "fda-role-screen-0.1",
+  "snapshotDate": "2026-11-27",
+  "verifiedOn": "2026-12-01",
+  "use": "Source-backed screening for one reported establishment activity. No entity finding, legal conclusion, or general claim of exemption.",
+  "source_documents": [
+    {
+      "id": "f-cfr-807-3",
+      "title": "21 CFR § 807.3, Definitions",
+      "publisher": "Office of the Federal Register / GPO",
+      "url": "https://www.ecfr.gov/on/2026-11-27/title-21/chapter-I/subchapter-H/part-807/subpart-A/section-807.3",
+      "vintage": "2026-11-27",
+      "filename": "ecfr807-3.html",
+      "sha256": "3a40cded2cb475ab902d66fe6d30bfadf182f150858968412ee16d7be8891326",
+      "rights": "link-and-factual-summary-only",
+      "canonical_html_sha256": "5140176c5601be80015b1280975e3123060c0e9886f5c60b601cd1f57793cc01"
+    },
+    {
+      "id": "f-cfr-807-20",
+      "title": "21 CFR § 807.20, Who must register and submit a device list?",
+      "publisher": "Office of the Federal Register / GPO",
+      "url": "https://www.ecfr.gov/on/2026-11-27/title-21/chapter-I/subchapter-H/part-807/subpart-B/section-807.20",
+      "vintage": "2026-11-27",
+      "filename": "ecfr807-20.html",
+      "sha256": "06ccd3e4ceac594c07cc8bbecca033142d26470ae2673566a354c6462a437e01",
+      "rights": "link-and-factual-summary-only",
+      "canonical_html_sha256": "719b12ef06a4096b5abea0f12c9dbceea9349ab88e4575a2bcafd03502fb6493"
+    },
+    {
+      "id": "f-cfr-807-39",
+      "title": "21 CFR § 807.39, Registration does not denote FDA approval",
+      "publisher": "Office of the Federal Register / GPO",
+      "url": "https://www.ecfr.gov/on/2026-11-27/title-21/chapter-I/subchapter-H/part-807/subpart-B/section-807.39",
+      "vintage": "2026-11-27",
+      "filename": "ecfr807-39.html",
+      "sha256": "3d269a56bba45ef8321867eb73f1e214a60cd7011fac8b5fede0512845e78f7f",
+      "rights": "link-and-factual-summary-only",
+      "canonical_html_sha256": "c17404dce514160bb8cba1e2e1d174faea26de035b98a23ce43a81860a4e702d"
+    },
+    {
+      "id": "f-fda-roles",
+      "title": "FDA device establishment registration and listing activity chart",
+      "publisher": "FDA",
+      "url": "https://www.fda.gov/medical-devices/medical-device-establishment-registration-device-registration-and-listing/medical-device-establishment-registration-who-must-register-list-and-pay-fee",
+      "vintage": "2026-11-19",
+      "filename": "fda-roles.html",
+      "sha256": "c25510c137557aaa3dbd90c1c75d351cb22ae653d1f7df602553a81cbdb51c67",
+      "rights": "link-and-factual-summary-only",
+      "canonical_html_sha256": "c25510c137557aaa3dbd90c1c75d351cb22ae653d1f7df602553a81cbdb51c67"
+    },
+    {
+      "id": "f-fr-2012",
+      "title": "77 FR 45927, device registration and listing final rule",
+      "publisher": "FDA / Federal Register",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2012-08-02/html/2012-18764.htm",
+      "vintage": "2012-08-02",
+      "filename": "final-2012.html",
+      "sha256": "89513b4c2a0dc0125c638a922e624af5f9d8fbc50757e97ce18042ab2da60ed2",
+      "rights": "link-and-factual-summary-only",
+      "canonical_html_sha256": "87fc59990f333a6310393be0fc667cb6d54da4875786b5a17b3138634ccaa55d"
+    }
+  ],
+  "authority_history": {
+    "id": "2012-18764",
+    "rule_effective_from": "2012-10-01",
+    "source_id": "f-fr-2012",
+    "note": "Effective date of the cited amendment, not a verified screening interval."
+  },
+  "regulatory_rules": [
+    {
+      "id": "f-us-807-initial-importer",
+      "jurisdiction": "US",
+      "authority": "FDA",
+      "role": "initial_importer",
+      "conditions": {
+        "foreignManufacturer": true,
+        "usOwnerConsigneeOrRecipient": true,
+        "furthersMarketingToFinalSeller": true,
+        "repackagesOrChangesContainerWrapperLabel": false,
+        "initiatesOrDevelopsSpecifications": false
+      },
+      "citations": [
+        {
+          "source_id": "f-cfr-807-3",
+          "locator": "§ 807.3(g), (x)"
+        },
+        {
+          "source_id": "f-cfr-807-20",
+          "locator": "§ 807.20(a), (a)(5)"
+        },
+        {
+          "source_id": "f-fda-roles",
+          "locator": "Domestic establishments: Initial Importer"
+        }
+      ],
+      "checks": [
+        {
+          "key": "establishment_registration",
+          "signal": "potential_requirement",
+          "explanation": "Registration is generally required for the modeled initial importer role if the establishment is not exempt."
+        },
+        {
+          "key": "listing_information",
+          "signal": "manufacturer_information_path",
+          "explanation": "For a device whose specifications the importer did not initiate or develop and that it did not repackage or relabel, this provision permits manufacturer name and address in place of standard device listing information."
+        },
+        {
+          "key": "device_names_on_request",
+          "signal": "potential_requirement",
+          "explanation": "The initial importer must be prepared to provide the proprietary name, if any, and common or usual device name on FDA request."
+        }
+      ]
+    },
+    {
+      "id": "f-us-807-facilitator-only",
+      "jurisdiction": "US",
+      "authority": "FDA",
+      "role": "import_facilitator_only",
+      "conditions": {
+        "foreignManufacturer": true,
+        "usedByForeignEstablishmentToFacilitateImport": true,
+        "isCarrier": false,
+        "furthersMarketingToFinalSeller": false,
+        "repackagesOrChangesContainerWrapperLabel": false
+      },
+      "citations": [
+        {
+          "source_id": "f-cfr-807-3",
+          "locator": "§ 807.3(g), (y)"
+        },
+        {
+          "source_id": "f-cfr-807-20",
+          "locator": "§ 807.20(a)(5)"
+        },
+        {
+          "source_id": "f-fda-roles",
+          "locator": "Domestic establishments: Person Who Imports or Offers for Import"
+        }
+      ],
+      "checks": [
+        {
+          "key": "establishment_registration",
+          "signal": "not_triggered_by_modeled_role_alone",
+          "explanation": "FDA's activity chart does not identify a registration requirement for a party that only facilitates import and does not further device marketing."
+        },
+        {
+          "key": "listing_information",
+          "signal": "not_triggered_by_modeled_role_alone",
+          "explanation": "The activity chart does not identify a listing requirement solely for this facilitating activity."
+        }
+      ]
+    },
+    {
+      "id": "f-us-807-wholesale-only",
+      "jurisdiction": "US",
+      "authority": "FDA",
+      "role": "wholesale_distributor_only",
+      "conditions": {
+        "distributesFromOriginalPlaceOfManufacture": true,
+        "distributesToFinalSeller": true,
+        "actsAsInitialImporter": false,
+        "manufacturesDevice": false,
+        "processesDevice": false,
+        "repackagesOrChangesContainerWrapperLabel": false
+      },
+      "citations": [
+        {
+          "source_id": "f-cfr-807-3",
+          "locator": "§ 807.3(t)"
+        },
+        {
+          "source_id": "f-cfr-807-20",
+          "locator": "§ 807.20(c)"
+        },
+        {
+          "source_id": "f-fda-roles",
+          "locator": "Domestic establishments: Wholesale Distributor"
+        }
+      ],
+      "checks": [
+        {
+          "key": "establishment_registration",
+          "signal": "not_triggered_by_modeled_role_alone",
+          "explanation": "The modeled wholesale distribution activity alone is outside the registration requirement in § 807.20."
+        },
+        {
+          "key": "listing_information",
+          "signal": "not_triggered_by_modeled_role_alone",
+          "explanation": "The modeled wholesale distribution activity alone is outside the listing requirement in § 807.20."
+        }
+      ]
+    },
+    {
+      "id": "f-us-807-repack-relabel",
+      "jurisdiction": "US",
+      "authority": "FDA",
+      "role": "repackager_or_relabeler",
+      "conditions": {
+        "repackagesOrRelabels": true,
+        "forFurtherDistribution": true
+      },
+      "citations": [
+        {
+          "source_id": "f-cfr-807-3",
+          "locator": "§ 807.3(d)(1)"
+        },
+        {
+          "source_id": "f-cfr-807-20",
+          "locator": "§ 807.20(a), (a)(3)"
+        },
+        {
+          "source_id": "f-fda-roles",
+          "locator": "Domestic establishments: Repackager; Relabeler"
+        }
+      ],
+      "checks": [
+        {
+          "key": "establishment_registration",
+          "signal": "potential_requirement",
+          "explanation": "Registration is generally required for an establishment that actually repackages or relabels a human-use device and is not exempt."
+        },
+        {
+          "key": "listing_information",
+          "signal": "potential_requirement",
+          "explanation": "Device listing generally applies to the modeled repackaging or relabeling role; the special initial importer pathway is not evaluated for this activity."
+        }
+      ]
+    }
+  ]
+}
