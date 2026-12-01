@@ -9,7 +9,7 @@ export function ProductPassports({release,route,renderLink}:{release:Release;rou
   const groups=[...new Set(catalogue.map(c=>c.relatedKey))].sort().map(ref=>({
     ref,
     title:catalogue.find(c=>c.relatedKey===ref)!.title,
-    rows:inView.filter(c=>c.relatedKey===ref&&(!!c.catalogueScope||!!c.roleProfile))
+    rows:inView.filter(c=>c.relatedKey===ref&&(!!c.catalogueScope||!!c.roleProfile||!!c.insertScope))
   })).filter(group=>group.rows.length);
   return <section className="passport-section" aria-labelledby="passports-title">
     <header className="passport-header"><div><p className="kicker">PRODUCT PASSPORTS</p><h2 id="passports-title">Explore catalogue references</h2><p>Find the source behind each product or trading role. The evidence shown respects your search and jurisdiction filters.</p></div></header>

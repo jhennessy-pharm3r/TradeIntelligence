@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "0.9",
-  "releaseId": "integrated-2026-12-01-50ac989ff8d0",
+  "schemaVersion": "0.10",
+  "releaseId": "integrated-2026-12-01-d16077fff5d9",
   "organizationId": "stago-group",
   "asOf": "2026-12-01",
   "sources": [
@@ -323,6 +323,16 @@
       "sha256": "6b2079265ebff5ceaef6741ab74faf0dfe61de5500335997db29673dbbd70126",
       "rights": "link-only",
       "accessMethod": "original-bytes"
+    },
+    {
+      "id": "vn-indexed-equipment-insert-36680061",
+      "title": "Vietnam MOH-indexed Stago equipment product inserts",
+      "publisher": "Vietnam Ministry of Health medical device portal",
+      "url": "https://vimda.moh.gov.vn/documents/10182/36549104/upload_00035957_1667459934140.pdf?fileId=36680061&version=1.0",
+      "retrievedAt": "2026-12-01",
+      "sha256": null,
+      "rights": "link-only",
+      "accessMethod": "official-index"
     }
   ],
   "claims": [
@@ -2782,6 +2792,81 @@
           7
         ]
       }
+    },
+    {
+      "id": "product-vn-indexed-insert-39430",
+      "title": "STA Satellite Cuvettes — indexed insert",
+      "topic": "products",
+      "jurisdiction": "VN",
+      "status": "documented",
+      "date": null,
+      "grain": "Indexed product insert",
+      "finding": "The indexed English insert describes the component and packaging for exact REF 39430.",
+      "limit": "Vietnam identifies the filing source, not a place of manufacture or sale. This indexed insert is not a current declaration, UDI match, full material specification, approval, shipment, or assessment of regulatory obligations.",
+      "sourceId": "vn-indexed-equipment-insert-36680061",
+      "locator": "Indexed English PDF page 6",
+      "originalId": "36680061",
+      "relatedKey": "39430",
+      "facilityClaimId": "",
+      "insertScope": {
+        "ref": "39430",
+        "designation": "STA Satellite Cuvettes",
+        "page": 6,
+        "language": "English",
+        "component": "Plastic cuvette with a steel ball inside.",
+        "pack": "6 rolls per box; 220 cuvettes per roll.",
+        "visibleSignatureDate": "2022-11-02"
+      }
+    },
+    {
+      "id": "product-vn-indexed-insert-00797",
+      "title": "STA Mini Reducer — indexed insert",
+      "topic": "products",
+      "jurisdiction": "VN",
+      "status": "documented",
+      "date": null,
+      "grain": "Indexed product insert",
+      "finding": "The indexed English insert describes the component and packaging for exact REF 00797.",
+      "limit": "Vietnam identifies the filing source, not a place of manufacture or sale. This indexed insert is not a current declaration, UDI match, full material specification, approval, shipment, or assessment of regulatory obligations.",
+      "sourceId": "vn-indexed-equipment-insert-36680061",
+      "locator": "Indexed English PDF page 8",
+      "originalId": "36680061",
+      "relatedKey": "00797",
+      "facilityClaimId": "",
+      "insertScope": {
+        "ref": "00797",
+        "designation": "STA Mini Reducer",
+        "page": 8,
+        "language": "English",
+        "component": "Single-use plastic cylinder.",
+        "pack": "100 pieces per box.",
+        "visibleSignatureDate": null
+      }
+    },
+    {
+      "id": "product-vn-indexed-insert-00801",
+      "title": "STA Maxi Reducer — indexed insert",
+      "topic": "products",
+      "jurisdiction": "VN",
+      "status": "documented",
+      "date": null,
+      "grain": "Indexed product insert",
+      "finding": "The indexed English insert describes the component and packaging for exact REF 00801.",
+      "limit": "Vietnam identifies the filing source, not a place of manufacture or sale. This indexed insert is not a current declaration, UDI match, full material specification, approval, shipment, or assessment of regulatory obligations.",
+      "sourceId": "vn-indexed-equipment-insert-36680061",
+      "locator": "Indexed English PDF page 10",
+      "originalId": "36680061",
+      "relatedKey": "00801",
+      "facilityClaimId": "",
+      "insertScope": {
+        "ref": "00801",
+        "designation": "STA Maxi Reducer",
+        "page": 10,
+        "language": "English",
+        "component": "Single-use plastic cylinder.",
+        "pack": "100 pieces per box.",
+        "visibleSignatureDate": null
+      }
     }
   ],
   "coverage": [
@@ -2793,7 +2878,7 @@
     {
       "topic": "products",
       "status": "pilot",
-      "scope": "Pilot evidence: 30 distinct references in 57 selected observations across four catalogue files plus four selected U.S. AccessGUDID identity records across two different catalogue numbers and nine dated U.S. FDA decision records (one historical pilot and eight reviewed JPA records). Publication regions are not regulatory jurisdictions or evidence of local sale or authorization."
+      "scope": "Pilot evidence: 30 distinct references in 57 selected observations across four catalogue files plus four selected U.S. AccessGUDID identity records across two different catalogue numbers and nine dated U.S. FDA decision records (one historical pilot and eight reviewed JPA records), and three indexed Vietnam product inserts. Publication regions are not regulatory jurisdictions or evidence of local sale or authorization."
     },
     {
       "topic": "trade",
@@ -2812,11 +2897,11 @@
     }
   ],
   "receipt": {
-    "sourceRecords": 32,
+    "sourceRecords": 33,
     "downloaded": 20,
-    "parsed": 100,
+    "parsed": 103,
     "rejected": 0,
-    "published": 100,
+    "published": 103,
     "command": "node scripts/build-integrated-pilot.mjs"
   },
   "tradeCoverage": {

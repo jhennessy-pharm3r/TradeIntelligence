@@ -1,0 +1,13 @@
+{
+  "portal": "Vietnam Ministry of Health medical device portal",
+  "packetId": "36680061",
+  "observedOn": "2026-12-01",
+  "url": "https://vimda.moh.gov.vn/documents/10182/36549104/upload_00035957_1667459934140.pdf?fileId=36680061&version=1.0",
+  "directGet": {"attempted": 2, "observedHttp": [503, 503], "bytes": [98, 98], "originalPdfVerified": false, "sha256": null},
+  "indexedEnglishPages": [
+    {"ref": "39430", "page": 6},
+    {"ref": "00797", "page": 8},
+    {"ref": "00801", "page": 10}
+  ],
+  "separateDeclaration": {"number":"531774","dossier":"609802","scope":"not used or admitted by this lane"}
+}
