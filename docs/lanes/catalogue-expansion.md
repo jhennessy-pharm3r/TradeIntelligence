@@ -2,7 +2,7 @@
 
 Draft branch `dot/catalogue-expansion` stacks on [product passports #15 at bc5155f](https://github.com/jhennessy-pharm3r/TradeIntelligence/tree/bc5155ff421dd86112ad68e4272ff73b2d64be56). The builder takes only original-byte-verified commercial catalogue observations from [D/E #3 at d9c5c0a](https://github.com/jhennessy-pharm3r/TradeIntelligence/tree/d9c5c0a7f253b86583f000b513bd9edea1b79fe9/lanes/d-e). The pinned D/E artifact SHA-256 is `7b8f2d534e39a65d0c44cb79cc5bd5e6a1770fc2acb816b1d55b016ccb5d84bb`. See the same commit’s `docs/lanes/d-e.md` for original download/access rights and receipt details. No new original-source fetch or whole-group catalogue reconstruction is claimed here.
 
-| Printed-source edition | Language | Publication region label | REF-edition observations |
+| Catalogue file edition | Language | Publication region label | REF-edition observations |
 | --- | --- | --- | ---: |
 | 2025 Stago U.S. catalogue | English | North America | 3 |
 | 2022 English-language catalogue hosted by Stago France | English | No region specified | 5 |

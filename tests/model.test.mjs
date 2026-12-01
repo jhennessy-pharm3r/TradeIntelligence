@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {parseRoute,routeHref,selectClaims,validateRelease} from '../src/model.ts';
+import {parseRoute,routeHref,selectClaims,validateRelease,catalogueFileClaims} from '../src/model.ts';
 const load=()=>JSON.parse(readFileSync('public/data/release.json','utf8'));
 test('integrated release retains the reconciled and source-backed FDA decision',()=>{
   const r=validateRelease(load());
@@ -28,6 +28,10 @@ test('fail closed on missing evidence, unsafe source URL, inconsistent counts or
     r=>r.claims.find(c=>c.id==='product-catalogue-br-58833').jurisdiction='BR',
     r=>r.claims.find(c=>c.id==='product-catalogue-br-58833').catalogueScope.language='English',
     r=>r.claims.find(c=>c.id==='product-catalogue-br-58833').locator='No page',
+    r=>r.claims.find(c=>c.id==='product-catalogue-br-58833').catalogueScope.pdfPages=[99,21],
+    r=>r.claims.find(c=>c.id==='product-catalogue-br-58833').catalogueScope.pdfPages=[21,21],
+    r=>r.claims.find(c=>c.id==='product-catalogue-br-58833').catalogueScope.designation='TA-8V',
+    r=>r.claims.find(c=>c.id==='product-catalogue-br-58833').catalogueScope.documentBody='unreviewed excerpt',
     r=>r.claims.find(c=>c.id==='product-catalogue-br-58833').relatedKey='58832',
     r=>r.claims.find(c=>c.id==='partner-sd-makes-58832').catalogueScope={edition:'2024',language:'Portuguese',publicationRegion:'Brazil'},
     r=>r.coverage[0].status='not_assessed',
@@ -75,4 +79,19 @@ test('catalogue release admits exactly the supported edition observations withou
   assert.equal(selectClaims(r,parseRoute('#/products?q=Brazil&country=BR')).length,0);
   assert.equal(selectClaims(r,parseRoute('#/products?q=58833')).length,2);
   assert.equal(selectClaims(r,parseRoute('#/partners?q=58833')).length,0);
+});
+
+test('in-app catalogue file reader derives only admitted rows from one edition source',()=>{
+  const r=validateRelease(load());
+  const rows=catalogueFileClaims(r,'doc-de-br');
+  assert.deepEqual(rows.map(c=>c.relatedKey),['00760','00797','00801','58832','58833']);
+  const row=rows.find(c=>c.relatedKey==='58833');
+  assert.equal(row.catalogueScope.designation,'TA-4V');
+  assert.deepEqual(row.catalogueScope.pdfPages,[21]);
+  assert.equal(row.locator,'PDF page(s) 21');
+  assert.equal(row.catalogueScope.publicationRegion,'Brazil');
+  assert.equal(row.jurisdiction,null);
+  assert.ok(rows.every(c=>c.sourceId==='doc-de-br'&&c.topic==='products'));
+  assert.deepEqual(catalogueFileClaims(r,'vn-declaration-651213'),[]);
+  assert.deepEqual(catalogueFileClaims(r,'unknown-file'),[]);
 });

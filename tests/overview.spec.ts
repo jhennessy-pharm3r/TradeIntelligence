@@ -126,10 +126,11 @@ test('five catalogue passports retain leading-zero refs and separate edition sco
   await product.getByRole('link',{name:/2024 · Portuguese · Brazil/}).click();
   await expect(page).toHaveURL(/record=product-catalogue-br-58833/);
   const detail=page.getByRole('article',{name:'TA-4V platelet aggregometer'});
-  await expect(detail.getByText('Catalogue edition',{exact:true})).toBeVisible();
-  for(const item of ['2024','Portuguese','Brazil','Not asserted','PDF page(s) 21']) {
-    await expect(detail.getByText(item,{exact:true})).toBeVisible();
+  await expect(detail.getByText('Catalogue file edition',{exact:true})).toBeVisible();
+  for(const item of ['2024','Portuguese','Brazil','Not asserted']) {
+    await expect(detail.getByRole('region',{name:'File and review details'}).getByText(item,{exact:true})).toBeVisible();
   }
+  await expect(detail.getByRole('region',{name:'Facts recorded for this reference'}).getByText('PDF page(s) 21',{exact:true})).toBeVisible();
   await expect(detail.getByText(/no local authorization, lot, shipment/)).toBeVisible();
   await expect(detail.getByRole('link',{name:/open original source/i})).toHaveAttribute('href',/^https:\/\/www\.stago-br\.com\//);
   await expect(page.getByLabel('Evidence jurisdiction').locator('option[value="BR"]')).toHaveCount(0);
@@ -137,4 +138,44 @@ test('five catalogue passports retain leading-zero refs and separate edition sco
   await page.goBack();
   await expect(pass.getByRole('article',{name:'Catalogue reference 58833'})).toBeVisible();
   await page.screenshot({path:'test-results/mobile-catalogue-expansion.png',fullPage:true});
+});
+
+test('catalogue facts, file scope and related REF stay readable when all outbound requests are blocked',async({page,context})=>{
+  const attempted:string[]=[];
+  await context.route('**/*',r=>{
+    const url=new URL(r.request().url());
+    if(url.hostname==='127.0.0.1')return r.continue();
+    attempted.push(url.href);
+    return r.abort();
+  });
+  await page.goto('/#/products?q=58833');
+  const card=page.getByRole('article',{name:'Catalogue reference 58833'});
+  await card.getByRole('link',{name:/Open catalogue evidence · REF 58833 · 2024 · Portuguese · Brazil/}).click();
+  const reader=page.getByRole('region',{name:'Catalogue source reader'});
+  const facts=reader.getByRole('region',{name:'Facts recorded for this reference'});
+  for(const value of ['58833','TA-4V','PDF page(s) 21'])await expect(facts.getByText(value,{exact:true})).toBeVisible();
+  const file=reader.getByRole('region',{name:'File and review details'});
+  for(const value of ['2024','Portuguese','Brazil','Not asserted','Original PDF checked and hashed']){
+    await expect(file.getByText(value,{exact:true})).toBeVisible();
+  }
+  await expect(reader.getByText(/not the complete catalogue or a reproduction/)).toBeVisible();
+  await expect(reader.getByText(/not a country of sale or regulatory jurisdiction/)).toBeVisible();
+  await expect(reader.getByRole('link',{name:/Open original source/})).toHaveAttribute('target','_blank');
+  await file.getByText('Show file fingerprint',{exact:true}).click();
+  await expect(file.locator('code')).toHaveText(/^[0-9a-f]{64}$/);
+  await page.getByRole('link',{name:/TA-4V platelet aggregometer · REF 58833 · 2022/}).click();
+  await expect(page).toHaveURL(/record=product-catalogue-en-58833/);
+  await expect(reader.getByText('No region specified',{exact:true})).toBeVisible();
+  await page.goBack();
+  await expect(reader.getByText('Brazil',{exact:true})).toBeVisible();
+  const fileIndex=reader.getByRole('region',{name:'Other parsed references in this file'});
+  await expect(fileIndex.getByRole('link')).toHaveCount(4);
+  await fileIndex.getByRole('link',{name:/Read REF 00760/}).click();
+  await expect(page).toHaveURL(/q=00760&record=product-catalogue-br-00760/);
+  await expect(facts.getByText('STA-Micro Reducer',{exact:true})).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL(/q=58833&record=product-catalogue-br-58833/);
+  expect(context.pages()).toHaveLength(1);
+  expect(attempted).toEqual([]);
+  await page.screenshot({path:'test-results/catalogue-no-outbound-reader.png',fullPage:true});
 });

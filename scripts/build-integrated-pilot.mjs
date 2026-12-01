@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {readFileSync,writeFileSync} from 'node:fs';
-import {catalogueEditions} from '../src/catalogue-policy.ts';
+import {catalogueDesignations,catalogueEditions} from '../src/catalogue-policy.ts';
 const h=x=>createHash('sha256').update(x).digest('hex');
 const manifest=JSON.parse(readFileSync('scripts/integration-inputs.json'));
 function pinned(x) {
@@ -59,14 +59,14 @@ for(const [key,scope] of Object.entries(catalogueEditions)){
    const c=d.evidence_claims.find(x=>x.id===v.evidence_id);
    const p=d.products.find(x=>x.id===v.product_id);
    if(v.scope!=='catalogue_observation'||v.edition!==scope.edition||v.market!==scope.sourceMarket||
-      !Array.isArray(v.pdf_pages)||!v.pdf_pages.length||v.pdf_pages.some(n=>!Number.isSafeInteger(n)||n<1)||
+      !Array.isArray(v.pdf_pages)||!v.pdf_pages.length||v.pdf_pages.some((n,i)=>!Number.isSafeInteger(n)||n<1||(i>0&&n<=v.pdf_pages[i-1]))||
       c?.scope!=='exact_reference'||c?.subject_id!==v.id||c.document_id!==docId||
-      c.locator!=='PDF page(s) '+v.pdf_pages.join(', ')||!c.fact.includes('catalogue reference '+ref)||!p?.name)
+      c.locator!=='PDF page(s) '+v.pdf_pages.join(', ')||!c.fact.includes('catalogue reference '+ref)||p?.name!==catalogueDesignations[ref])
       throw Error('Scope/REF/source mismatch for '+key+':'+ref);
    const id=key==='na'&&ref==='00801'?'product-sta-maxi-reducer':key==='en'&&ref==='58832'?'product-ta-8v':'product-catalogue-'+key+'-'+ref;
    const title=p.family_id==='family:stago:ta-platelet-aggregometers'?p.name+' platelet aggregometer':p.name;
    entries.push([d,c.id,id,title,'products',null,'Catalogue observation',ref,ref,'original-bytes']);
-   catalogueScopes.set(id,{edition:scope.edition,language:scope.language,publicationRegion:scope.publicationRegion});
+   catalogueScopes.set(id,{edition:scope.edition,language:scope.language,publicationRegion:scope.publicationRegion,designation:p.name,pdfPages:v.pdf_pages});
  }
 }
 const sourceMap=new Map(baseline.sources.map(s=>[s.id,{...s,accessMethod:'original-bytes'}]));
@@ -117,7 +117,7 @@ const coverage=baseline.coverage.map(x=>({
   partners:'Pilot evidence: selected manufacturing, device-owner and distributor declarations. These do not identify a customs importer or any shipment.'
  })[x.topic]??x.scope
 }));
-const release={...baseline,schemaVersion:'0.5',tradeCoverage,sources,claims,coverage,receipt:{sourceRecords:sources.length,downloaded:sources.filter(s=>s.accessMethod==='original-bytes').length,parsed:claims.length,rejected:0,published:claims.length,command:'node scripts/build-integrated-pilot.mjs'},inputs:Object.values(manifest)};
+const release={...baseline,schemaVersion:'0.6',tradeCoverage,sources,claims,coverage,receipt:{sourceRecords:sources.length,downloaded:sources.filter(s=>s.accessMethod==='original-bytes').length,parsed:claims.length,rejected:0,published:claims.length,command:'node scripts/build-integrated-pilot.mjs'},inputs:Object.values(manifest)};
 release.releaseId='integrated-'+release.asOf+'-'+h(JSON.stringify(release)).slice(0,12);
 writeFileSync(ref,JSON.stringify(release,null,2)+'\n');
 console.log(release.releaseId,release.receipt);
