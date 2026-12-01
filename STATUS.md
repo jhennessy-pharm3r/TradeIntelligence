@@ -22,6 +22,14 @@
 - FDA refusal charge references are independently verified (#29) and readable within the two existing refusal records on main (#32). Four exact numeric IDs, with packaging vintage distinct from refusal date; no additional refusal lines, outcomes, physical shipments, or rates.
 - USITC historical reference data (#26) is merged as reference only: 470 observations across five dated editions; separate printed parent fields and statistical child locators. The K app reader (#31) is merged and only provides historical reference, with stale results suppressed on invalid queries.
 
+## Main after the pinned Pages candidate
+- Current main data `integrated-2026-12-01-d16077fff5d9` has 103 findings from 33 sources (20 original-byte receipts). It includes four distinct milestones for one reported Stago ownership transaction (#39) and three exact Vietnam equipment insert observations (#40); checked indexed facts do not imply original insert bytes, full formulation, a new filing/role or dated legal closing.
+- #37 provides seven exact FDA as-filed facility address observations and two unresolved weekly FEIs; #43 adds 12 selected equipment device listings under one exact FEI, with listing grain distinct from ownership, current status, approval or shipments. These readers do not add to company finding counts.
+- #38 provides only two manufacturer SDS index bibliographies and aggregate access coverage. No individual SDS original was verified during the limited check.
+- #41 adds a source-only historical address from the existing 2026 Irish refusal row; no new refusal or change to weekly registration status. Its scoped in-app reader (#44) is separately in review.
+- #42 improves executive source-vs-unmeasured communication and keeps tariff reference data separate. Browser QA passed; the human 60-second comprehension gate is still open.
+- None of these main-branch increments changed the pinned cumulative Pages artifact or the public site.
+
 ## Next actions
 1. Review the latest exact branches and CI from issue #1 before making new changes.
 2. Publish the presently pinned demo via its manual workflow, then verify exact live assets and the in-app views. Keep publishing status separate from the newer main-branch source.
