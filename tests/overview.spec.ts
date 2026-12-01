@@ -104,6 +104,7 @@ test('product passports keep catalogue and trading-role evidence separate under 
   await expect(page.getByRole('article',{name:'Catalogue reference 58832'})).toHaveCount(0);
   await page.getByLabel('Evidence jurisdiction').selectOption('VN');
   await expect(passport.getByRole('link',{name:'Open catalogue evidence'})).toHaveCount(0);
+  await expect(page.getByText('No standalone product records match these filters.',{exact:false})).toBeVisible();
   await passport.getByRole('link',{name:/manufacturing establishment/}).click();
   await expect(page).toHaveURL(/partners\?q=00801&country=VN/);
   await expect(page.getByText(/Lehbrinksweg 59/)).toBeVisible();
