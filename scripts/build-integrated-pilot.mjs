@@ -5,6 +5,7 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {catalogueDesignations,catalogueEditions} from '../src/catalogue-policy.ts';
 import {corporateKinds,corporatePolicy,roleActors,rolePolicy,roleTopic} from '../src/partner-policy.ts';
 import {corporateSources,corporateSupplement} from './corporate-supplement.mjs';
+import {accessGudiD,udiId,udiUrl,udiLocator,udiScope} from '../src/udi-policy.ts';
 const h=x=>createHash('sha256').update(x).digest('hex');
 const manifest=JSON.parse(readFileSync('scripts/integration-inputs.json'));
 function pinned(x) {
@@ -168,6 +169,15 @@ for(const c of marketClaims){
    throw Error('Invalid market projection '+c.id);
  claims.push(c);
 }
+for (const row of Object.values(accessGudiD)){
+ const id=udiId(row.di);
+ sourceMap.set(id,{id,title:'AccessGUDID primary DI '+row.di,publisher:'NLM AccessGUDID (FDA GUDID)',url:udiUrl(row.di),
+   retrievedAt:'2026-12-01',sha256:row.sha256,rights:'link-only',accessMethod:'original-bytes'});
+ claims.push({id,title:row.b+' '+row.model,topic:'products',jurisdiction:'US',date:row.recordPublished,status:'documented',
+   grain:'AccessGUDID primary DI',finding:row.labeler+' reported catalogue number '+row.catalog+' for '+row.b+' '+row.model+' with primary DI '+row.di+'.',
+   limit:'A labeler-submitted U.S. identifier record is not a purchase, a shipment, a manufacturing site, a material or formulation claim, a premarket decision, or proof of current availability.',
+   sourceId:id,locator:udiLocator,originalId:row.di,relatedKey:row.catalog,facilityClaimId:'',udiScope:udiScope(row)});
+}
 const sources=[...sourceMap.values()];
 const refusalArchives=g.import_refusals.archives;
 const shipmentPeriods=g.shipment_details.periods;
@@ -185,7 +195,7 @@ const coverage=baseline.coverage.map(x=>({
  status:claims.some(c=>c.topic===x.topic)?'pilot':'not_assessed',
  scope:({
   organization:'Pilot evidence: selected group affiliations, subsidiaries, acquisitions, a merger, a former name, market history and product-specific group roles. Not a full ownership, corporate or facility registry.',
-  products:'Pilot evidence: five distinct references across three selected catalogue editions and one separate historical U.S. premarket decision. Publication regions are not regulatory jurisdictions or evidence of local sale or authorization.',
+  products:'Pilot evidence: five distinct references across three selected catalogue editions plus four selected U.S. AccessGUDID identity records across two different catalogue numbers and one historical U.S. premarket decision. Publication regions are not regulatory jurisdictions or evidence of local sale or authorization.',
   trade:'Two FDA refusal lines independently replayed from original archives. No Shipment Details observations or refusal rates are published.',
   partners:'No verified external partners are admitted yet. A role in a filing or distribution listing does not establish group affiliation or independence. Group roles are in Organization; roles with unverified affiliation remain in Product Passports or the Evidence Library.'
  })[x.topic]??x.scope

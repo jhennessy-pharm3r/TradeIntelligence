@@ -1,3 +1,4 @@
+import {accessGudiD,udiId,udiUrl} from './udi-policy.ts';
 import {marketSources} from './market-evidence.ts';
 // Exact source URLs curated for this candidate. Adding a source requires review.
 export const sourcePolicy = new Map(Object.entries({
@@ -22,3 +23,5 @@ export const sourcePolicy = new Map(Object.entries({
 }));
 
 for(const s of marketSources){if(sourcePolicy.has(s.id))throw Error('Duplicate reviewed market source: '+s.id);sourcePolicy.set(s.id,s.url);}
+
+for (const di of Object.keys(accessGudiD)) sourcePolicy.set(udiId(di),udiUrl(di));

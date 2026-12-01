@@ -1,6 +1,6 @@
 {
   "schemaVersion": "0.8",
-  "releaseId": "integrated-2026-12-01-5a316c8c48ee",
+  "releaseId": "integrated-2026-12-01-8a1e16b6b22e",
   "organizationId": "stago-group",
   "asOf": "2026-12-01",
   "sources": [
@@ -221,6 +221,46 @@
       "url": "https://www.sfda.gov.sa/sites/default/files/2026-02/%28WU2608%29%20NCMDR.pdf#page=2",
       "sha256": "c45c2be50d995ef47a3e3a6f5e94764c7418effb474d427a4f8b7532115abd7a",
       "retrievedAt": "2026-12-01",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "gudid-03607450000030",
+      "title": "AccessGUDID primary DI 03607450000030",
+      "publisher": "NLM AccessGUDID (FDA GUDID)",
+      "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=03607450000030",
+      "retrievedAt": "2026-12-01",
+      "sha256": "4992c828bce7d148ed95b02f336ebe62a9c17d498d076937b8da8d6851cd7c48",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "gudid-03607450000047",
+      "title": "AccessGUDID primary DI 03607450000047",
+      "publisher": "NLM AccessGUDID (FDA GUDID)",
+      "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=03607450000047",
+      "retrievedAt": "2026-12-01",
+      "sha256": "1fa75632a14f7be3b3997e4bbecbda196d68a9e2a7ffeeb005aa0a835a7ee674",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "gudid-03607450867657",
+      "title": "AccessGUDID primary DI 03607450867657",
+      "publisher": "NLM AccessGUDID (FDA GUDID)",
+      "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=03607450867657",
+      "retrievedAt": "2026-12-01",
+      "sha256": "cf78c5567183327fe3ac6b3b5ccff904a7d6c64ed91390c96d07f0a1a1ae264c",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "gudid-03607450871111",
+      "title": "AccessGUDID primary DI 03607450871111",
+      "publisher": "NLM AccessGUDID (FDA GUDID)",
+      "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=03607450871111",
+      "retrievedAt": "2026-12-01",
+      "sha256": "35ccf2578027b4ccc59675ba8155563e919411801d39c55f194a86b3ed4013ea",
       "rights": "link-only",
       "accessMethod": "original-bytes"
     }
@@ -1178,6 +1218,106 @@
         "combinedRole": "Authorized Representative / Importer",
         "affiliation": "unverified"
       }
+    },
+    {
+      "id": "gudid-03607450000030",
+      "title": "STA Coag Expert® V8",
+      "topic": "products",
+      "jurisdiction": "US",
+      "date": "2022-12-09",
+      "status": "documented",
+      "grain": "AccessGUDID primary DI",
+      "finding": "DIAGNOSTICA STAGO reported catalogue number 87111 for STA Coag Expert® V8 with primary DI 03607450000030.",
+      "limit": "A labeler-submitted U.S. identifier record is not a purchase, a shipment, a manufacturing site, a material or formulation claim, a premarket decision, or proof of current availability.",
+      "sourceId": "gudid-03607450000030",
+      "locator": "Lookup API: gudid.device, Primary identifier and public record fields",
+      "originalId": "03607450000030",
+      "relatedKey": "87111",
+      "facilityClaimId": "",
+      "udiScope": {
+        "brand": "STA Coag Expert®",
+        "model": "V8",
+        "catalogNumber": "87111",
+        "labeler": "DIAGNOSTICA STAGO",
+        "issuingAgency": "GS1",
+        "publicRecordKey": "57e84874-be8c-49d2-95c0-5a167427e574",
+        "publicVersionDate": "2022-12-19"
+      }
+    },
+    {
+      "id": "gudid-03607450000047",
+      "title": "Coag.One server license V8",
+      "topic": "products",
+      "jurisdiction": "US",
+      "date": "2022-12-09",
+      "status": "documented",
+      "grain": "AccessGUDID primary DI",
+      "finding": "DIAGNOSTICA STAGO reported catalogue number 86765 for Coag.One server license V8 with primary DI 03607450000047.",
+      "limit": "A labeler-submitted U.S. identifier record is not a purchase, a shipment, a manufacturing site, a material or formulation claim, a premarket decision, or proof of current availability.",
+      "sourceId": "gudid-03607450000047",
+      "locator": "Lookup API: gudid.device, Primary identifier and public record fields",
+      "originalId": "03607450000047",
+      "relatedKey": "86765",
+      "facilityClaimId": "",
+      "udiScope": {
+        "brand": "Coag.One server license",
+        "model": "V8",
+        "catalogNumber": "86765",
+        "labeler": "DIAGNOSTICA STAGO",
+        "issuingAgency": "GS1",
+        "publicRecordKey": "25671578-699e-491f-8bb0-0eddaa3688eb",
+        "publicVersionDate": "2022-12-19"
+      }
+    },
+    {
+      "id": "gudid-03607450867657",
+      "title": "Coag.One server license V7",
+      "topic": "products",
+      "jurisdiction": "US",
+      "date": "2022-12-09",
+      "status": "documented",
+      "grain": "AccessGUDID primary DI",
+      "finding": "DIAGNOSTICA STAGO reported catalogue number 86765 for Coag.One server license V7 with primary DI 03607450867657.",
+      "limit": "A labeler-submitted U.S. identifier record is not a purchase, a shipment, a manufacturing site, a material or formulation claim, a premarket decision, or proof of current availability.",
+      "sourceId": "gudid-03607450867657",
+      "locator": "Lookup API: gudid.device, Primary identifier and public record fields",
+      "originalId": "03607450867657",
+      "relatedKey": "86765",
+      "facilityClaimId": "",
+      "udiScope": {
+        "brand": "Coag.One server license",
+        "model": "V7",
+        "catalogNumber": "86765",
+        "labeler": "DIAGNOSTICA STAGO",
+        "issuingAgency": "GS1",
+        "publicRecordKey": "9426bea3-7492-48c8-9f9d-a37a78e03b49",
+        "publicVersionDate": "2022-12-19"
+      }
+    },
+    {
+      "id": "gudid-03607450871111",
+      "title": "STA Coag Expert® V7",
+      "topic": "products",
+      "jurisdiction": "US",
+      "date": "2022-12-09",
+      "status": "documented",
+      "grain": "AccessGUDID primary DI",
+      "finding": "DIAGNOSTICA STAGO reported catalogue number 87111 for STA Coag Expert® V7 with primary DI 03607450871111.",
+      "limit": "A labeler-submitted U.S. identifier record is not a purchase, a shipment, a manufacturing site, a material or formulation claim, a premarket decision, or proof of current availability.",
+      "sourceId": "gudid-03607450871111",
+      "locator": "Lookup API: gudid.device, Primary identifier and public record fields",
+      "originalId": "03607450871111",
+      "relatedKey": "87111",
+      "facilityClaimId": "",
+      "udiScope": {
+        "brand": "STA Coag Expert®",
+        "model": "V7",
+        "catalogNumber": "87111",
+        "labeler": "DIAGNOSTICA STAGO",
+        "issuingAgency": "GS1",
+        "publicRecordKey": "aa92c69b-52aa-48df-a33b-7fd4db4000b3",
+        "publicVersionDate": "2022-12-19"
+      }
     }
   ],
   "coverage": [
@@ -1189,7 +1329,7 @@
     {
       "topic": "products",
       "status": "pilot",
-      "scope": "Pilot evidence: five distinct references across three selected catalogue editions and one separate historical U.S. premarket decision. Publication regions are not regulatory jurisdictions or evidence of local sale or authorization."
+      "scope": "Pilot evidence: five distinct references across three selected catalogue editions plus four selected U.S. AccessGUDID identity records across two different catalogue numbers and one historical U.S. premarket decision. Publication regions are not regulatory jurisdictions or evidence of local sale or authorization."
     },
     {
       "topic": "trade",
@@ -1208,11 +1348,11 @@
     }
   ],
   "receipt": {
-    "sourceRecords": 22,
-    "downloaded": 10,
-    "parsed": 40,
+    "sourceRecords": 26,
+    "downloaded": 14,
+    "parsed": 44,
     "rejected": 0,
-    "published": 40,
+    "published": 44,
     "command": "node scripts/build-integrated-pilot.mjs"
   },
   "tradeCoverage": {

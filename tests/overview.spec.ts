@@ -296,3 +296,40 @@ test('Saudi notice observations show each entity and combined column without lea
   await expect(page.getByRole('region',{name:'Findings you can verify'}).getByRole('link')).toHaveCount(0);
   expect(outbound).toEqual([]);
 });
+
+test('exact U.S. device identifier opens local evidence and links to the other version without conflating the two',async({page})=>{
+  const outbound:string[]=[];
+  await page.setViewportSize({width:320,height:780});
+  await page.route('**/*',route=>{
+    if(new URL(route.request().url()).hostname==='127.0.0.1')return route.continue();
+    outbound.push(route.request().url());return route.abort();
+  });
+  await page.goto('/#/products?q=87111&country=US&record=gudid-03607450000030');
+  const identity=page.getByRole('region',{name:'AccessGUDID device identity'});
+  await expect(identity.getByText('03607450000030',{exact:true})).toBeVisible();
+  await expect(identity.getByText('V8',{exact:true})).toBeVisible();
+  await expect(identity.getByText('87111',{exact:true})).toBeVisible();
+  await expect(page.getByText(/not a purchase, a shipment, a manufacturing site/)).toBeVisible();
+  const related=page.getByRole('article',{name:'STA Coag Expert® V8'}).getByRole('link',{name:'STA Coag Expert® V7'});
+  await related.click();
+  await expect(identity.getByText('03607450871111',{exact:true})).toBeVisible();
+  await expect(identity.getByText('V7',{exact:true})).toBeVisible();
+  await page.goBack();
+  await expect(identity.getByText('V8',{exact:true})).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  expect(outbound).toEqual([]);
+});
+
+test('market and device-identity panels coexist in one release without leaking across scopes',async({page})=>{
+  await page.goto('/#/evidence?country=SA&record=evidence-sfda-sa-09-02-26-1249');
+  await expect(page.getByRole('region',{name:'Source facts in app'})).toBeVisible();
+  await expect(page.getByRole('region',{name:'AccessGUDID device identity'})).toHaveCount(0);
+  await page.getByRole('navigation').getByRole('link',{name:/Products & materials/}).click();
+  await expect(page.getByText(/No standalone product records match these filters/)).toBeVisible();
+  await page.getByLabel('Evidence jurisdiction').selectOption('US');
+  await page.getByLabel('Search published evidence').fill('03607450000030');
+  await page.getByRole('button',{name:'Search',exact:true}).click();
+  await page.getByRole('link',{name:/STA Coag Expert® V8/}).click();
+  await expect(page.getByRole('region',{name:'AccessGUDID device identity'})).toBeVisible();
+  await expect(page.getByRole('region',{name:'Source facts in app'})).toHaveCount(0);
+});
