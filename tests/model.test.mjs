@@ -15,6 +15,8 @@ test('fail closed on missing evidence, unsafe source URL, inconsistent counts or
     r=>r.claims[0].sourceId='unverified',
     r=>r.sources[0].url='javascript:alert(1)',
     r=>r.sources[0].url='https://other.example@www.accessdata.fda.gov',
+    r=>r.sources[0].url='https://unsupported.example/record',
+    r=>r.sources[0].contact_name='unexpected',
     r=>r.receipt.published++,
     r=>r.claims[0].date='1985-02-30',
     r=>r.coverage[0].status='pilot',

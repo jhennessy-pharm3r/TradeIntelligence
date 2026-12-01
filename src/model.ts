@@ -8,18 +8,21 @@ export type Release = { schemaVersion: '0.1'; releaseId: string; organizationId:
 const safeHttps = (u: unknown) => typeof u === 'string' && /^https:\/\//.test(u) && (()=>{try {const x=new URL(u);return !x.username&&!x.password&&!!x.hostname;}catch{return false;}})();
 const date = (v: unknown) => typeof v==='string' && /^\d{4}-\d\d-\d\d$/.test(v) && Number.isFinite(Date.parse(v)) && new Date(v).toISOString().slice(0,10)===v;
 const filled = (...values: unknown[]) => values.every(v=>typeof v==='string'&&v.trim().length>0);
+const onlyKeys = (v: object, keys: string[]) => Object.keys(v).every(k => keys.includes(k));
+const pilotSources = new Map([['fda-k852848','https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K852848']]);
 const slug = (s: unknown) => typeof s === 'string' && /^[a-z0-9][a-z0-9-]*$/.test(s);
 export function validateRelease(value: unknown): Release {
   if (!value || typeof value !== 'object') throw Error('Missing public release');
   const r=value as Release;
+  if (!onlyKeys(r,['schemaVersion','releaseId','organizationId','asOf','claims','sources','coverage','receipt'])) throw Error('Unexpected fields in public release');
   if(r.schemaVersion!=='0.1'||!slug(r.releaseId)||!slug(r.organizationId)||!date(r.asOf)||!Array.isArray(r.claims)||!Array.isArray(r.sources)||!Array.isArray(r.coverage)||!r.receipt) throw Error('Unsupported or incomplete public release');
   const sourceIds=new Set(r.sources.map(s=>s.id));
-  if(sourceIds.size!==r.sources.length||r.sources.some(s=>!slug(s.id)||!filled(s.title,s.publisher)||!safeHttps(s.url)||s.rights!=='link-only'||!/^[0-9a-f]{64}$/.test(s.sha256)||!Number.isFinite(Date.parse(s.retrievedAt))||s.retrievedAt.slice(0,10)>r.asOf)) throw Error('Invalid or duplicate public source');
-  if(new Set(r.claims.map(c=>c.id)).size!==r.claims.length||r.claims.some(c=>!slug(c.id)||!sourceIds.has(c.sourceId)||c.status!=='documented'||!date(c.date)||c.date>r.asOf||!['organization','products','trade','partners','regulation'].includes(c.topic)||!(/^[A-Z]{2}$/.test(c.jurisdiction))||!filled(c.title,c.grain,c.finding,c.limit,c.locator,c.originalId))) throw Error('Invalid, duplicate or unsupported claim');
+  if(sourceIds.size!==r.sources.length||r.sources.some(s=>!onlyKeys(s,['id','title','publisher','url','retrievedAt','sha256','rights'])||pilotSources.get(s.id)!==s.url||!slug(s.id)||!filled(s.title,s.publisher)||!safeHttps(s.url)||s.rights!=='link-only'||!/^[0-9a-f]{64}$/.test(s.sha256)||!Number.isFinite(Date.parse(s.retrievedAt))||s.retrievedAt.slice(0,10)>r.asOf)) throw Error('Invalid or duplicate public source');
+  if(new Set(r.claims.map(c=>c.id)).size!==r.claims.length||r.claims.some(c=>!onlyKeys(c,['id','title','topic','jurisdiction','date','status','grain','finding','limit','sourceId','locator','originalId'])||!slug(c.id)||!sourceIds.has(c.sourceId)||c.status!=='documented'||!date(c.date)||c.date>r.asOf||!['organization','products','trade','partners','regulation'].includes(c.topic)||!(/^[A-Z]{2}$/.test(c.jurisdiction))||!filled(c.title,c.grain,c.finding,c.limit,c.locator,c.originalId))) throw Error('Invalid, duplicate or unsupported claim');
   const coverage=r.coverage;
-  if(coverage.length!==5||topics.slice(0,5).some(t=>coverage.filter(c=>c.topic===t).length!==1)||coverage.some(c=>!filled(c.scope)||!['pilot','not_assessed'].includes(c.status)||((c.status==='pilot')!==r.claims.some(x=>x.topic===c.topic)))) throw Error('Invalid coverage ledger');
+  if(coverage.length!==5||topics.slice(0,5).some(t=>coverage.filter(c=>c.topic===t).length!==1)||coverage.some(c=>!onlyKeys(c,['topic','status','scope'])||!filled(c.scope)||!['pilot','not_assessed'].includes(c.status)||((c.status==='pilot')!==r.claims.some(x=>x.topic===c.topic)))) throw Error('Invalid coverage ledger');
   const x=r.receipt;
-  if(![x.downloaded,x.parsed,x.rejected,x.published].every(n=>Number.isSafeInteger(n)&&n>=0)||x.downloaded!==r.sources.length||x.parsed!==x.rejected+x.published||x.published!==r.claims.length||!filled(x.command)) throw Error('Release counts do not reconcile');
+  if(!onlyKeys(x,['downloaded','parsed','rejected','published','command'])||![x.downloaded,x.parsed,x.rejected,x.published].every(n=>Number.isSafeInteger(n)&&n>=0)||x.downloaded!==r.sources.length||x.parsed!==x.rejected+x.published||x.published!==r.claims.length||!filled(x.command)) throw Error('Release counts do not reconcile');
   return r;
 }
 export function parseRoute(hash: string): Route {

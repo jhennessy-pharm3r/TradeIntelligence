@@ -1,4 +1,4 @@
-import React, {useEffect,useState} from 'react';
+import React, {useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {parseRoute,routeHref,selectClaims,validateRelease,topics, type Route,type Release,type Topic} from './model';
 import './style.css';
@@ -23,6 +23,8 @@ function App(){
   const go=(next:Partial<Route>)=>{location.hash=routeHref({...route,record:'',...next});};
   const visible=release?selectClaims(release,route):[];
   const detail=route.record?visible.find(x=>x.id===route.record):undefined;
+  const detailNode=useRef<HTMLElement>(null);
+  useEffect(()=>{if(detail)detailNode.current?.focus();},[detail]);
   const source=detail&&release?.sources.find(s=>s.id===detail.sourceId);
   const filtering=!!(route.q||route.jurisdiction);
   const layoutLink=(page:Route['page'],record='')=>routeHref({...route,page,record});
@@ -54,7 +56,7 @@ function App(){
             {route.page!=='overview'&&route.page!=='evidence'&&<div className="notice">{release.coverage.find(c=>c.topic===route.page)?.scope}</div>}
             <section className="ledger" aria-labelledby="findings"><div className="ledger-title"><div><p className="kicker">TRACEABLE FINDINGS</p><h2 id="findings">{route.page==='evidence'?'Public evidence records':'Findings you can verify'}</h2></div><span aria-live="polite">{visible.length} {visible.length===1?'record':'records'} in view</span></div>
             {visible.length?<ul className="records">{visible.map(c=><li key={c.id}><a href={layoutLink(route.page,c.id)} aria-current={c.id===route.record?'true':undefined}><div><small>{c.grain} · {c.jurisdiction}</small><strong>{c.title}</strong></div><span>{c.originalId} ↗</span></a></li>)}</ul>:<p className="empty">{filtering?'No published records match these filters.':'No evidence for this topic has been published in the pilot.'} This is not evidence of absence.</p>}
-            {detail&&source&&<article key={detail.id} className="detail" aria-labelledby="detail-title"><a className="close" href={layoutLink(route.page)}>Close detail</a><p className="kicker">SOURCE RECORD · {detail.originalId}</p><h3 id="detail-title">{detail.title}</h3><p>{detail.finding}</p><p><strong>What it does not show:</strong> {detail.limit}</p><dl><dt>Record date</dt><dd>{detail.date}</dd><dt>Evidence jurisdiction</dt><dd>{countryName(detail.jurisdiction)}</dd><dt>Publisher</dt><dd>{source.publisher}</dd><dt>Source location</dt><dd>{detail.locator}</dd><dt>Retrieved</dt><dd>{source.retrievedAt}</dd></dl><a href={source.url} target="_blank" rel="noreferrer">Open original source (new tab)</a></article>}
+            {detail&&source&&<article key={detail.id} ref={detailNode} tabIndex={-1} className="detail" aria-labelledby="detail-title"><a className="close" href={layoutLink(route.page)}>Close detail</a><p className="kicker">SOURCE RECORD · {detail.originalId}</p><h3 id="detail-title">{detail.title}</h3><p>{detail.finding}</p><p><strong>What it does not show:</strong> {detail.limit}</p><dl><dt>Record date</dt><dd>{detail.date}</dd><dt>Evidence jurisdiction</dt><dd>{countryName(detail.jurisdiction)}</dd><dt>Publisher</dt><dd>{source.publisher}</dd><dt>Source location</dt><dd>{detail.locator}</dd><dt>Retrieved</dt><dd>{source.retrievedAt}</dd></dl><a href={source.url} target="_blank" rel="noreferrer">Open original source (new tab)</a></article>}
             {route.record&&!detail&&<div role="status" className="notice">This evidence record is unavailable in the current view. <a href={layoutLink(route.page)}>Clear record selection</a></div>}
             </section>
             {route.page==='evidence'&&<section className="ledger"><h2>How to read the data</h2><dl><dt>Documented</dt><dd>The linked source states the finding. It does not establish facts the source does not address.</dd><dt>Not assessed</dt><dd>That subject is not covered in this release. It is not a zero or a compliance determination.</dd><dt>510(k) decision</dt><dd>A U.S. FDA premarket decision. It does not prove an import, physical production or current availability.</dd></dl></section>}

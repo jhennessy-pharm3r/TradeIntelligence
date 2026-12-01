@@ -5,6 +5,7 @@ test('desktop executive questions drill to original evidence and preserve browse
   await page.getByRole('link',{name:/What does the group make and sell/}).click();
   await page.getByRole('link',{name:/FDP Assay-20 Test Kit/}).click();
   await expect(page.getByRole('heading',{name:'FDP Assay-20 Test Kit'})).toBeVisible();
+  await expect(page.getByRole('article',{name:'FDP Assay-20 Test Kit'})).toBeFocused();
   await expect(page.getByRole('link',{name:/open original source/i})).toHaveAttribute('href',/ID=K852848$/);
   await page.reload();
   await expect(page.getByRole('heading',{name:'FDP Assay-20 Test Kit'})).toBeVisible();
