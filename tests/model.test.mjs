@@ -105,6 +105,7 @@ test('external view excludes Stago group and unresolved entities while preservin
   assert.equal(claim('partner-tcoag-makes-00801').roleProfile.affiliationClaimId,'org-tcoag-de');
   assert.equal(claim('partner-stago-owns-device-00801').topic,'organization');
   assert.equal(claim('partner-sd-makes-58832').topic,'evidence');
+  assert.equal(claim('partner-stago-distributes-aggregometer').roleProfile.affiliationSubject,'SD Innovation S.A.S.');
   assert.equal(claim('partner-stago-distributes-aggregometer').roleProfile.counterparty,'SD Innovation S.A.S.');
   assert.equal(claim('partner-stago-distributes-aggregometer').roleProfile.observedAs,'source-update');
   assert.equal(claim('partner-stago-distributes-aggregometer').relatedKey,'');
@@ -118,16 +119,20 @@ test('corporate event categories preserve date precision and reject invented ext
   const byId=(release,id)=>release.claims.find(c=>c.id===id);
   assert.deepEqual(byId(r,'org-stago-instruments-merger').corporateProfile,{kind:'merger',date:'2007-04-30',through:null});
   assert.deepEqual(byId(r,'org-trinity-coagulation-assets').corporateProfile,{kind:'acquisition',date:'2010-04',through:null});
+  assert.equal(byId(r,'org-trinity-coagulation-assets').jurisdiction,null);
+  assert.match(byId(r,'org-trinity-coagulation-assets').locator,/Item 10, p\. 49/);
   assert.equal(byId(r,'org-tcoag-de').corporateProfile.date,null);
   assert.equal(byId(r,'stago-former-us-name').corporateProfile.through,'2000');
   for(const corrupt of [
     r=>{const c=byId(r,'partner-sd-makes-58832');c.topic='partners';c.roleProfile.affiliation='external-verified';r.coverage.find(x=>x.topic==='partners').status='pilot';},
     r=>{const c=byId(r,'partner-tcoag-makes-00801');c.topic='partners';c.roleProfile.affiliation='external-verified';c.roleProfile.affiliationClaimId=null;},
+    r=>{byId(r,'partner-stago-distributes-aggregometer').roleProfile.affiliationSubject='Diagnostica Stago S.A.S.';},
     r=>{byId(r,'partner-stago-owns-device-00801').roleProfile.actor='SD Innovation S.A.S.';},
     r=>{byId(r,'role-medigroup-submits-00801').roleProfile.validUntil='2028-12-31';},
     r=>{byId(r,'role-medigroup-authorization-2024').roleProfile.validFrom='2024-10-25';},
     r=>{byId(r,'org-trinity-coagulation-assets').corporateProfile.kind='merger';},
     r=>{byId(r,'org-trinity-coagulation-assets').corporateProfile.date='2010-04-01';},
+    r=>{byId(r,'org-trinity-coagulation-assets').jurisdiction='US';},
     r=>{byId(r,'org-tcoag-de').corporateProfile.date='2012';},
     r=>{byId(r,'org-tcoag-de').sourceId='stago-group';},
     r=>{delete byId(r,'partner-tcoag-makes-00801').roleProfile;},

@@ -206,6 +206,8 @@ test('trading partners exclude both group firms and unverified affiliations on m
   await expect(role.getByText(/External affiliation not verified/)).toBeVisible();
   await expect(role.getByText('2026-05-26',{exact:true})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.goto('/#/evidence?record=partner-stago-distributes-aggregometer');
+  await expect(role.getByText(/SD Innovation S.A.S.: External affiliation not verified/)).toBeVisible();
 });
 
 test('organization separates dated acquisitions, mergers, subsidiaries and historical names',async({page})=>{
@@ -225,7 +227,11 @@ test('organization separates dated acquisitions, mergers, subsidiaries and histo
   await page.goBack();
   await section.getByRole('link',{name:/Trinity Biotech’s coagulation-business sale/}).click();
   await expect(page.getByText('2010-04',{exact:true})).toBeVisible();
-  await expect(page.getByText(/coagulation assets only from Biopool US Inc/)).toBeVisible();
+  const sale=page.getByRole('article',{name:/Trinity Biotech’s coagulation-business sale/});
+  await expect(sale.getByText(/worldwide coagulation-business sale to Diagnostica Stago S.A.S./)).toBeVisible();
+  await expect(sale.getByText(/coagulation assets only from Biopool US Inc/)).toBeVisible();
+  await expect(sale.getByText(/Form 20-F, Item 10, p\. 49/)).toBeVisible();
+  await expect(sale.getByText('Not asserted',{exact:true})).toBeVisible();
 });
 
 test('expired device authorization and later filing stay distinct, not an importer of record',async({page})=>{

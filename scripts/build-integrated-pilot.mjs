@@ -52,7 +52,7 @@ const entries=[
  [b,'evidence-group-hemosonics','org-hemosonics','Stago acquires HemoSonics','organization',null,'Reported acquisition','2017','', 'first-party-record'],
  [b,'evidence-group-dsrv','org-dsrv','DSRV Inc.: group-listed entity','organization',null,'Reported group affiliation','DSRV Inc.','', 'first-party-record'],
  [b,'evidence-group-agro-bio','org-agro-bio','Agro-Bio: group-listed name','organization',null,'Reported group affiliation','Agro-Bio','', 'first-party-record'],
- [b,'evidence-trinity-coagulation-asset-sale','org-trinity-coagulation-assets','Trinity Biotech’s coagulation-business sale','organization','US','Scoped business acquisition','0001193125-14-136374','', 'official-index'],
+ [b,'evidence-trinity-coagulation-asset-sale','org-trinity-coagulation-assets','Trinity Biotech’s coagulation-business sale','organization',null,'Scoped business acquisition','0001193125-14-136374','', 'official-index'],
 ];
 
 const bCorporateKinds = {
@@ -108,7 +108,7 @@ for(const [dataset,cid,id,title,topic,jurisdiction,grain,originalId,relatedKey,a
    const counterparty=b.organizations.find(x=>x.id===role.counterparty_organization_id)?.name??null;
    if(actor!==roleActors[roleRule.actorId]||counterparty!==(roleRule.counterpartyId?roleActors[roleRule.counterpartyId]:null)||
       c.observed_on!==roleRule.observedOn||role.valid_from!==roleRule.validFrom||role.valid_until!==roleRule.validUntil||jurisdiction!==roleRule.jurisdiction)throw Error('Unsupported actor, date or scope '+id);
-   roleProfile={actor,counterparty,affiliation:roleRule.affiliation,affiliationClaimId:roleRule.affiliationClaimId,
+   roleProfile={actor,counterparty,affiliation:roleRule.affiliation,affiliationSubject:roleActors[roleRule.affiliationEntityId],affiliationClaimId:roleRule.affiliationClaimId,
      observedOn:c.observed_on??null,observedAs:roleRule.observedAs,
      validFrom:role.valid_from,validUntil:role.valid_until};
  } else if(topic==='partners')throw Error('Unclassified role '+id);
@@ -122,6 +122,8 @@ for(const [dataset,cid,id,title,topic,jurisdiction,grain,originalId,relatedKey,a
  }
  const siteLink=!!role&&role.relationship_role==='declared_manufacturing_establishment'&&role.facility_id===facility?.id&&role.product_reference===relatedKey&&role.actor_organization_id===facility?.organization_id;
  const catalogueScope=catalogueScopes.get(id);
+ let locator=c.section??c.locator;
+ let limit=c.limitation??c.limitations;
  let finding=catalogueScope?title+' appears as catalogue reference '+relatedKey+' in this publication.':c.summary??c.fact;
  if(id==='stago-lemgo-site'){
    if(!facility?.street||!facility.postal_code||!facility.city||facility.country!=='DE') throw Error('No documented Lemgo address');
@@ -129,10 +131,13 @@ for(const [dataset,cid,id,title,topic,jurisdiction,grain,originalId,relatedKey,a
  }
  if(id==='org-trinity-coagulation-assets'){
    const scope=b.organization_relationships.find(x=>x.id===c.subject_id)?.scope;
-   finding='Trinity reported the sale of three companies’ share capital ('+scope.acquired_share_capital.join('; ')+
-     '), coagulation assets only from '+scope.coagulation_assets_only.join(' and ')+', and assigned premises in '+scope.assigned_lease_area+'.';
+   finding='Trinity reported a worldwide coagulation-business sale to Diagnostica Stago S.A.S. that covered three companies’ share capital ('+
+     scope.acquired_share_capital.join('; ')+'), coagulation assets only from '+scope.coagulation_assets_only.join(' and ')+
+     ', and an assignment of leasing arrangements in '+scope.assigned_lease_area+'.';
+   locator='Form 20-F, Item 10, p. 49, coagulation product line divestiture';
+   limit='Buyer identity and transaction scope are seller-reported. This is not a purchase of all of Trinity Biotech or the two asset sellers, or evidence of a current ownership or trading relationship.';
  }
- claims.push({id,title,topic:roleProfile?roleTopic(roleProfile.affiliation):topic,jurisdiction,date:c.observed_on??c.observation_date??null,status:'documented',grain,finding,limit:c.limitation??c.limitations,sourceId,locator:c.section??c.locator,originalId,relatedKey,facilityClaimId:siteLink?'stago-lemgo-site':'',...(catalogueScope?{catalogueScope}:{}),...(roleProfile?{roleProfile}:{}),...(corporateProfile?{corporateProfile}:{})});
+ claims.push({id,title,topic:roleProfile?roleTopic(roleProfile.affiliation):topic,jurisdiction,date:c.observed_on??c.observation_date??null,status:'documented',grain,finding,limit,sourceId,locator,originalId,relatedKey,facilityClaimId:siteLink?'stago-lemgo-site':'',...(catalogueScope?{catalogueScope}:{}),...(roleProfile?{roleProfile}:{}),...(corporateProfile?{corporateProfile}:{})});
 }
 for(const [id,title,kind,jurisdiction,date,sourceId,locator,originalId,finding,limit] of corporateSupplement){
  const source=corporateSources[sourceId]??b.source_documents.find(s=>s.id===sourceId&&s.access==='public'&&s.rights==='link_and_facts_only');
@@ -150,7 +155,8 @@ for(const c of g.trade_observations){
 for (const [id,policy] of Object.entries(corporatePolicy)){
  const c=claims.find(row=>row.id===id);
  if(c?.sourceId!==policy.sourceId||c.corporateProfile?.kind!==policy.kind||
-   c.corporateProfile.date!==policy.date||c.corporateProfile.through!==policy.through)throw Error('Corporate profile does not match reviewed dates/type '+id);
+   c.corporateProfile.date!==policy.date||c.corporateProfile.through!==policy.through||
+   ('locator' in policy&&(c.locator!==policy.locator||c.jurisdiction!==policy.jurisdiction)))throw Error('Corporate profile does not match reviewed dates/type '+id);
 }
 const sources=[...sourceMap.values()];
 const refusalArchives=g.import_refusals.archives;

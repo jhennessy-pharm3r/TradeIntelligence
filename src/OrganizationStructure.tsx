@@ -31,7 +31,7 @@ export function FunctionalRoleDetails({claim,affiliationLink,asOf}:{claim:Claim;
     <dt>{observedLabel}</dt><dd>{role.observedOn??'Not stated'}</dd>
     <dt>Term starts</dt><dd>{role.validFrom??'Not established'}</dd>
     <dt>Term ends</dt><dd>{role.validUntil??'Not established'}{role.validUntil&&role.validUntil<asOf?' (past term)':''}</dd>
-    <dt>Trading Partners classification</dt><dd>{role.affiliation==='stago-group'?'Stago group entity, not an external partner':role.affiliation==='external-verified'?'Verified external entity':'External affiliation not verified; evidence retained without a partner listing'}</dd></dl>
+    <dt>Trading Partners classification</dt><dd><strong>{role.affiliationSubject}:</strong> {role.affiliation==='stago-group'?'Stago group entity, not an external partner':role.affiliation==='external-verified'?'Verified external entity':'External affiliation not verified; evidence retained without a partner listing'}</dd></dl>
     {affiliationLink&&<p>See the separate affiliation evidence: {affiliationLink}</p>}
     <p>A product role or named counterparty does not establish a shipment, customs importer or a current contract.</p>
   </section>;

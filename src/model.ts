@@ -29,14 +29,15 @@ export function validateRelease(value: unknown): Release {
     const cp=c.corporateProfile;
     if(corporateRule){
       if(!cp||!onlyKeys(cp,['kind','date','through'])||c.topic!=='organization'||c.date!==null||rp||
-         c.sourceId!==corporateRule.sourceId||cp.kind!==corporateRule.kind||cp.date!==corporateRule.date||cp.through!==corporateRule.through||
+         c.sourceId!==corporateRule.sourceId||('locator' in corporateRule&&(c.locator!==corporateRule.locator||c.jurisdiction!==corporateRule.jurisdiction))||
+         cp.kind!==corporateRule.kind||cp.date!==corporateRule.date||cp.through!==corporateRule.through||
          [cp.date,cp.through].some(d=>d!==null&&d>r.asOf)) return true;
     }else if(cp!==undefined)return true;
     if(c.catalogueScope&&(cp||rp))return true;
     if(!policy)return rp!==undefined||c.topic==='partners'||c.topic==='evidence';
-    return !rp||!onlyKeys(rp,['actor','counterparty','affiliation','affiliationClaimId','observedOn','observedAs','validFrom','validUntil'])||
+    return !rp||!onlyKeys(rp,['actor','counterparty','affiliation','affiliationSubject','affiliationClaimId','observedOn','observedAs','validFrom','validUntil'])||
       rp.actor!==roleActors[policy.actorId]||rp.counterparty!==(policy.counterpartyId?roleActors[policy.counterpartyId]:null)||
-      rp.affiliation!==policy.affiliation||rp.affiliationClaimId!==policy.affiliationClaimId||c.topic!==roleTopic(rp.affiliation)||
+      rp.affiliation!==policy.affiliation||rp.affiliationSubject!==roleActors[policy.affiliationEntityId]||rp.affiliationClaimId!==policy.affiliationClaimId||c.topic!==roleTopic(rp.affiliation)||
       c.sourceId!==policy.sourceId||c.relatedKey!==policy.ref||c.jurisdiction!==policy.jurisdiction||
       rp.observedOn!==c.date||rp.observedOn!==policy.observedOn||rp.observedAs!==policy.observedAs||
       rp.validFrom!==policy.validFrom||rp.validUntil!==policy.validUntil||

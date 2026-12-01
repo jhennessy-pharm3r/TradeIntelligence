@@ -15,32 +15,32 @@ export const roleActors = {
 export const rolePolicy = {
   'partner-tcoag-makes-00801': {
     relationshipId:'lemgo-makes-00801', actorId:'tcoag-de', counterpartyId:null,
-    affiliation:'stago-group', affiliationClaimId:'org-tcoag-de', sourceId:'vn-declaration-632785', ref:'00801', jurisdiction:'VN', observedAs:'filing', observedOn:'2026-04-29', validFrom:null, validUntil:null,
+    affiliation:'stago-group', affiliationEntityId:'tcoag-de', affiliationClaimId:'org-tcoag-de', sourceId:'vn-declaration-632785', ref:'00801', jurisdiction:'VN', observedAs:'filing', observedOn:'2026-04-29', validFrom:null, validUntil:null,
   },
   'partner-stago-owns-device-00801': {
     relationshipId:'stago-device-owner-00801', actorId:'stago-fr', counterpartyId:null,
-    affiliation:'stago-group', affiliationClaimId:'org-stago-fr', sourceId:'vn-declaration-632785', ref:'00801', jurisdiction:'VN', observedAs:'filing', observedOn:'2026-04-29', validFrom:null, validUntil:null,
+    affiliation:'stago-group', affiliationEntityId:'stago-fr', affiliationClaimId:'org-stago-fr', sourceId:'vn-declaration-632785', ref:'00801', jurisdiction:'VN', observedAs:'filing', observedOn:'2026-04-29', validFrom:null, validUntil:null,
   },
   'partner-sd-makes-58832': {
     relationshipId:'frouard-makes-58832', actorId:'sd-innovation', counterpartyId:null,
-    affiliation:'unverified', affiliationClaimId:null, sourceId:'vn-declaration-651213', ref:'58832', jurisdiction:'VN', observedAs:'filing', observedOn:'2026-05-26', validFrom:null, validUntil:null,
+    affiliation:'unverified', affiliationEntityId:'sd-innovation', affiliationClaimId:null, sourceId:'vn-declaration-651213', ref:'58832', jurisdiction:'VN', observedAs:'filing', observedOn:'2026-05-26', validFrom:null, validUntil:null,
   },
   'partner-stago-distributes-aggregometer': {
     relationshipId:'stago-distributes-sd-aggregometer', actorId:'stago-fr', counterpartyId:'sd-innovation',
-    affiliation:'unverified', affiliationClaimId:null, sourceId:'sd-aggregometer', ref:'', jurisdiction:null, observedAs:'source-update', observedOn:'2019-08-01', validFrom:null, validUntil:null,
+    affiliation:'unverified', affiliationEntityId:'sd-innovation', affiliationClaimId:null, sourceId:'sd-aggregometer', ref:'', jurisdiction:null, observedAs:'source-update', observedOn:'2019-08-01', validFrom:null, validUntil:null,
   },
   'role-medigroup-authorization-2024': {
     relationshipId:'medigroup-authorization-2024', actorId:'medigroup-vn', counterpartyId:'stago-fr',
-    affiliation:'unverified', affiliationClaimId:null, sourceId:'vn-annex-70516871', ref:'', jurisdiction:'VN', observedAs:'letter', observedOn:'2024-10-25', validFrom:null, validUntil:'2025-12-31',
+    affiliation:'unverified', affiliationEntityId:'medigroup-vn', affiliationClaimId:null, sourceId:'vn-annex-70516871', ref:'', jurisdiction:'VN', observedAs:'letter', observedOn:'2024-10-25', validFrom:null, validUntil:'2025-12-31',
   },
   'role-medigroup-submits-00801': {
     relationshipId:'medigroup-00801-2026', actorId:'medigroup-vn', counterpartyId:null,
-    affiliation:'unverified', affiliationClaimId:null, sourceId:'vn-declaration-632785', ref:'00801', jurisdiction:'VN', observedAs:'filing', observedOn:'2026-04-29', validFrom:null, validUntil:null,
+    affiliation:'unverified', affiliationEntityId:'medigroup-vn', affiliationClaimId:null, sourceId:'vn-declaration-632785', ref:'00801', jurisdiction:'VN', observedAs:'filing', observedOn:'2026-04-29', validFrom:null, validUntil:null,
   },
 } as const;
 export type Affiliation = 'stago-group'|'unverified'|'external-verified';
 export type RoleProfile = {
-  actor:string; counterparty:string|null; affiliation:Affiliation; affiliationClaimId:string|null;
+  actor:string; counterparty:string|null; affiliation:Affiliation; affiliationSubject:string; affiliationClaimId:string|null;
   observedOn:string|null; observedAs:'filing'|'source-update'|'letter'; validFrom:string|null; validUntil:string|null;
 };
 // An external listing needs separately reviewed, positively documented non-group status.
@@ -56,7 +56,7 @@ export const corporatePolicy = {
   'org-hemosonics':{kind:'acquisition',date:'2017',through:null,sourceId:'stago-ato'},
   'org-dsrv':{kind:'group-affiliation',date:null,through:null,sourceId:'stago-group'},
   'org-agro-bio':{kind:'group-affiliation',date:null,through:null,sourceId:'stago-group'},
-  'org-trinity-coagulation-assets':{kind:'acquisition',date:'2010-04',through:null,sourceId:'sec-trinity-2013'},
+  'org-trinity-coagulation-assets':{kind:'acquisition',date:'2010-04',through:null,sourceId:'sec-trinity-2013',jurisdiction:null,locator:'Form 20-F, Item 10, p. 49, coagulation product line divestiture'},
   'org-stago-fr':{kind:'group-affiliation',date:null,through:null,sourceId:'stago-group'},
   'org-tcoag-de':{kind:'subsidiary',date:null,through:null,sourceId:'tcoag-subsidiaries'},
   'org-tcoag-ie':{kind:'group-affiliation',date:'2010',through:null,sourceId:'stago-milestones'},
