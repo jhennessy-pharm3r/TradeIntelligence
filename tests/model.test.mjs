@@ -20,6 +20,10 @@ test('fail closed on missing evidence, unsafe source URL, inconsistent counts or
     r=>r.receipt.published++,
     r=>r.tradeCoverage.shipmentRowsInRelease++,
     r=>r.tradeCoverage.refusalGroupsReplayed++,
+    r=>r.tradeCoverage.scopedRefusalReport.identities[0].fei='1111111111',
+    r=>r.tradeCoverage.scopedRefusalReport.reconciled--,
+    r=>r.tradeCoverage.scopedRefusalReport.identities[0].country='IE',
+    r=>r.tradeCoverage.scopedRefusalReport.exactMatches++,
     r=>r.claims[0].date='1985-02-30',
     r=>r.coverage[0].status='not_assessed',
     r=>r.claims.push(r.claims[0]),
@@ -46,6 +50,9 @@ test('refusal lines and receipt coverage are not shipment data',()=>{
   assert.equal(r.tradeCoverage.shipmentMonthsWithUpstreamReceipts,67);
   assert.equal(r.tradeCoverage.shipmentRowsInRelease,0);
   assert.deepEqual(r.tradeCoverage.refusalMissing,['2014-2018','2019-2023']);
+  const g=r.tradeCoverage.scopedRefusalReport;
+  assert.equal(g.attempted,240); assert.equal(g.reconciled,240); assert.equal(g.linesScreened,4014);
+  assert.deepEqual(g.identities.map(i=>i.fei),['3003565434','3009022753']);
 });
 test('shareable state round-trips punctuation and explicit record selection',()=>{
   const r={page:'products',q:'ABC & Co. #1',jurisdiction:'US',record:'fda-k852848-decision'};

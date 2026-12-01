@@ -11,6 +11,27 @@ function pinned(x) {
 const b=pinned(manifest.identity);
 const d=pinned(manifest.products);
 const g=pinned(manifest.trade);
+const gap=pinned(manifest.refusalGap);
+const expectedMonths=Array.from({length:120},(_,i)=>2014+Math.floor(i/12)+'-'+String(i%12+1).padStart(2,'0'));
+const bins=gap.periods.flatMap(p=>p.countries);
+const controls=gap.controls.flatMap(c=>c.countries.flatMap(p=>p.source_observations));
+const recordIds=new Set(g.trade_observations.map(r=>r.id));
+const coverageFromReport={
+  firstMonth:expectedMonths[0],lastMonth:expectedMonths.at(-1),countries:['FR','IE'],
+  attempted:bins.length,
+  reconciled:bins.filter(b=>['country_month_reconciled','report_no_results'].includes(b.state)).length,
+  linesScreened:bins.reduce((n,b)=>n+b.rows_scanned,0),
+  exactMatches:gap.trade_observations.length,
+  controls:controls.length,
+  identities:controls.map(c=>({fei:c.reported_manufacturer_fei,name:c.reported_manufacturer_name,country:c.reported_manufacturer_country,linesScreened:bins.filter(b=>b.country===c.reported_manufacturer_country).reduce((n,b)=>n+b.rows_scanned,0)})),
+};
+if(!expectedMonths.every((m,i)=>gap.periods[i]?.period===m)||gap.periods.length!==expectedMonths.length||
+  !gap.periods.every(p=>p.countries.map(c=>c.country).sort().join(',')==='FR,IE')||
+  !bins.every(b=>b.matched===0&&(b.state==='report_no_results'?b.rows_scanned===0:Number.isSafeInteger(b.rows_scanned)&&b.rows_scanned===b.expected_from_summary&&b.source_observations.length===0))||
+  coverageFromReport.attempted!==gap.totals.attempted_country_months||coverageFromReport.linesScreened!==gap.totals.observed_refusal_lines||
+  coverageFromReport.reconciled!==gap.totals.reconciled_country_months||coverageFromReport.reconciled!==bins.length||
+  coverageFromReport.exactMatches!==0||coverageFromReport.identities.map(i=>i.country).join(',')!=='FR,IE'||coverageFromReport.controls!==2||!controls.every(c=>recordIds.has(c.id))||
+  !gap.controls.every(c=>c.reconciled_original_id)||gap.national_group_totals_proven!==null||gap.refusal_rate!==null)throw Error('Scoped FDA report receipt does not reconcile');
 const ref='public/data/release.json';
 const baseline=JSON.parse(execFileSync('git',['show','08454d8e93761ca49b013fdb7f6e89cb7a424068:'+ref]));
 const entries=[
@@ -57,7 +78,8 @@ const tradeCoverage={
  refusalMissing:refusalArchives.filter(a=>a.status!=='independent_original_replay').map(a=>a.period),
  shipmentMonthsListed:shipmentPeriods.length,
  shipmentMonthsWithUpstreamReceipts:shipmentPeriods.filter(a=>a.status==='upstream_receipt_schema_checked').length,
- shipmentRowsInRelease:0
+ shipmentRowsInRelease:0,
+ scopedRefusalReport:coverageFromReport
 };
 const coverage=baseline.coverage.map(x=>({
  ...x,
@@ -69,7 +91,7 @@ const coverage=baseline.coverage.map(x=>({
   partners:'Pilot evidence: selected manufacturing, device-owner and distributor declarations. These do not identify a customs importer or any shipment.'
  })[x.topic]??x.scope
 }));
-const release={...baseline,schemaVersion:'0.3',tradeCoverage,sources,claims,coverage,receipt:{sourceRecords:sources.length,downloaded:sources.filter(s=>s.accessMethod==='original-bytes').length,parsed:claims.length,rejected:0,published:claims.length,command:'node scripts/build-integrated-pilot.mjs'},inputs:Object.values(manifest)};
+const release={...baseline,schemaVersion:'0.4',tradeCoverage,sources,claims,coverage,receipt:{sourceRecords:sources.length,downloaded:sources.filter(s=>s.accessMethod==='original-bytes').length,parsed:claims.length,rejected:0,published:claims.length,command:'node scripts/build-integrated-pilot.mjs'},inputs:Object.values(manifest)};
 release.releaseId='integrated-'+release.asOf+'-'+h(JSON.stringify(release)).slice(0,12);
 writeFileSync(ref,JSON.stringify(release,null,2)+'\n');
 console.log(release.releaseId,release.receipt);

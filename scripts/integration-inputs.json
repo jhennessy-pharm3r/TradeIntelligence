@@ -13,5 +13,10 @@
     "commit": "9bbfb44c5735c6523f52647215c1f96e558b1d2c",
     "path": "lanes/g/release.json",
     "sha256": "5b20a51219f01aea1bf77ebd5d66ec79141519665b3fb46cbc32f94273609465"
+  },
+  "refusalGap": {
+    "commit": "2c5990cea0750d5f9ceccb327bebf0a314b5c895",
+    "path": "lanes/g/refusal-gap-probe.json",
+    "sha256": "f164442826b06f6684a9c761835009c19934700565f7b7d3ed76afc624601882"
   }
 }
