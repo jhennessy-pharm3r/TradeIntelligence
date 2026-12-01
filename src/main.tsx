@@ -16,6 +16,7 @@ import {SdsIndexCoverage} from './SdsIndexCoverage';
 import {MarketEvidenceDetails} from './MarketEvidence';
 import {RefusalChargeEvidence} from './RefusalChargeEvidence';
 import {corporateKinds} from './partner-policy';
+import {ExecutiveCoverage} from './ExecutiveCoverage';
 
 const sections: Record<'overview'|Topic,string>={overview:'Executive brief',organization:'Organization',products:'Products & materials',trade:'Global trade',partners:'Trading partners',regulation:'Regulatory exposure',evidence:'Evidence library'};
 const questions: Record<Topic,string>={organization:'Who is in the group, and where do they operate?',products:'What does the group make and sell?',trade:'Where is trade publicly observable?',partners:'Which external partners are verified?',regulation:'Which obligations may apply?',evidence:'How much of the picture can we verify?'};
@@ -96,6 +97,7 @@ function App(){
                 <a href={layoutLink('trade')}><strong>{visibleMetrics.refusalLines}</strong><span>FDA refusal lines</span><small>Not shipment or rate data</small></a>
               </div>
             </section>}
+            {route.page==='overview'&&<ExecutiveCoverage release={release} route={route} visible={visible}/>}
             {route.page==='overview'&&<section aria-label="Executive questions" className="questions">
              {topics.map((t,i)=>{const bucket=t==='evidence'?visible:visible.filter(x=>x.topic===t);const scope=release.coverage.find(c=>c.topic===t);return <a className="question" key={t} href={layoutLink(t)}><div className="question-top"><span>{String(i+1).padStart(2,'0')} · {sections[t]}</span><span aria-hidden="true">↗</span></div><h2>{questions[t]}</h2><p>{t==='evidence'?'Inspect source dates, reported facts and the limits of public coverage.':scope?.status==='not_assessed'?scope.scope:bucket.length?bucket[0].finding:filtering?'No documented records match these filters.':scope?.scope??'Source coverage is not yet established.'}</p><span className="status">{scope?.status==='not_assessed'?'Not assessed':bucket.length===1?'1 documented record':bucket.length+' documented records'}</span></a>;})}
             </section>}
