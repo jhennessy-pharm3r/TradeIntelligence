@@ -1,4 +1,5 @@
 import {useEffect,useRef} from 'react';
+import {FdaListingEvidence} from './FdaListingEvidence';
 import {routeHref,type Route} from './model';
 import {facilityArchive,selectFacilityEvidence,type FacilityEvidenceRecord} from './fda-facility-evidence';
 
@@ -29,7 +30,8 @@ export function FdaFacilityEvidence({route,record}:{route:Route;record?:Facility
           <dt>Expiry year as filed</dt><dd>{record.expiryYear}</dd>
           <dt>Source location</dt><dd>{record.locator}</dd>
         </dl>
-        <p>The as-filed expiry year is not a registration date or proof of current registration status. One returned device-listing record in openFDA (dataset date {record.corroborationDate}) corroborated the selected identity and address fields. No other listings or roles were checked.</p>
+        <p>The as-filed expiry year is not a registration date or proof of current registration status. One returned device-listing record in openFDA (dataset date {record.corroborationDate}) corroborated the selected identity and address fields. This address cross-check did not verify product listings or roles.</p>
+        <FdaListingEvidence fei={record.fei}/>
       </>:<p>No exact facility address row was found in the weekly file, and the matching openFDA query returned no record. This does not show that the facility is unregistered, inactive, or nonexistent.</p>}
       <p>These records do not establish legal ownership, group affiliation, an activity or regulatory role, approval, or trade.</p>
       <dl>

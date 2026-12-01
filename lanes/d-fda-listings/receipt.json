@@ -1,0 +1,348 @@
+{
+  "schema_version": "1.0",
+  "retrieved_on": "2026-12-01",
+  "jurisdiction": "US FDA",
+  "layout_url": "https://www.fda.gov/medical-devices/medical-device-establishment-registration-device-registration-and-listing/establishment-registration-and-medical-device-listing-files-download",
+  "scope": {
+    "fei": "2245451",
+    "registration_key": "12815",
+    "product_code": "JPA",
+    "establishment_name_as_filed": "DIAGNOSTICA STAGO, INC.",
+    "facility_address_record": 71
+  },
+  "coverage": {
+    "facility_listing_links": 117,
+    "exact_code_joins": 117,
+    "unresolved_code_joins": 0,
+    "fda_product_code_rows": 129,
+    "listings_with_multiple_codes": 7,
+    "listings_with_selected_code": 14,
+    "other_code_out_of_scope": 103,
+    "same_code_out_of_scope": 2,
+    "published_listing_records": 12,
+    "published_proprietary_name_observations": 23,
+    "distinct_proprietary_name_strings": 15
+  },
+  "sources": [
+    {
+      "kind": "registration",
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Registration.zip",
+      "sha256": "6b6f3f62e4cbb101bf6d52a90087dbeb6314138e4de4dd7a58c75dbde5976cfd",
+      "archive_bytes": 2094568,
+      "member": "Registration.txt",
+      "member_bytes": 5340701,
+      "member_crc32": "d854d109",
+      "member_packaging_timestamp_unzoned": [
+        2026,
+        11,
+        30,
+        0,
+        47,
+        20
+      ],
+      "data_records": 45129
+    },
+    {
+      "kind": "listing",
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/registration_listing.zip",
+      "sha256": "a1f858ff7b5d155c2cf1d5182f83a6d23b906a616f933aa1142e9688c2c12a2d",
+      "archive_bytes": 3140317,
+      "member": "registration_listing.txt",
+      "member_bytes": 9965612,
+      "member_crc32": "024f27c8",
+      "member_packaging_timestamp_unzoned": [
+        2026,
+        11,
+        30,
+        1,
+        25,
+        46
+      ],
+      "data_records": 339783
+    },
+    {
+      "kind": "code",
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Listing_PCD.zip",
+      "sha256": "ddce2cca4931cd576a113b1c99f5a0b730dba89c7d62879d369ec2c2479fdbff",
+      "archive_bytes": 3652993,
+      "member": "Listing_PCD.txt",
+      "member_bytes": 12095263,
+      "member_crc32": "4de24581",
+      "member_packaging_timestamp_unzoned": [
+        2026,
+        11,
+        30,
+        4,
+        57,
+        6
+      ],
+      "data_records": 331020
+    },
+    {
+      "kind": "name",
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Listing_Proprietary_Name.zip",
+      "sha256": "c0d406095edf807d4891f2e635ed1fad4b71ec31d65a9bf1a5930def65536d0e",
+      "archive_bytes": 10234307,
+      "member": "Listing_Proprietary_Name.txt",
+      "member_bytes": 38396827,
+      "member_crc32": "486bd26f",
+      "member_packaging_timestamp_unzoned": [
+        2026,
+        11,
+        30,
+        4,
+        22,
+        28
+      ],
+      "data_records": 739644
+    }
+  ],
+  "listings": [
+    {
+      "listing_id": "721892",
+      "file_id": "1292817362",
+      "listing_record": 155535,
+      "product_code": "JPA",
+      "code_record": 311886,
+      "proprietary_names": [
+        {
+          "proprietary_name_id": "3032807",
+          "raw_file_id": "1292817362.0",
+          "name_as_filed": "STA Satellite",
+          "record": 272395
+        }
+      ]
+    },
+    {
+      "listing_id": "722075",
+      "file_id": "1945733023",
+      "listing_record": 155637,
+      "product_code": "JPA",
+      "code_record": 63776,
+      "proprietary_names": [
+        {
+          "proprietary_name_id": "3033505",
+          "raw_file_id": "1945733023.0",
+          "name_as_filed": "STA-R Evolution/Expert Series(XP)/E5",
+          "record": 272487
+        },
+        {
+          "proprietary_name_id": "3033506",
+          "raw_file_id": "1945733023.0",
+          "name_as_filed": "STA R Max + cap piercing",
+          "record": 272488
+        }
+      ]
+    },
+    {
+      "listing_id": "722082",
+      "file_id": "1847527271",
+      "listing_record": 155640,
+      "product_code": "JPA",
+      "code_record": 229434,
+      "proprietary_names": [
+        {
+          "proprietary_name_id": "3033528",
+          "raw_file_id": "1847527271.0",
+          "name_as_filed": "STA R Max",
+          "record": 272490
+        }
+      ]
+    },
+    {
+      "listing_id": "722091",
+      "file_id": "1305651916",
+      "listing_record": 155642,
+      "product_code": "JPA",
+      "code_record": 229435,
+      "proprietary_names": [
+        {
+          "proprietary_name_id": "3033538",
+          "raw_file_id": "1305651916.0",
+          "name_as_filed": "STA R Max",
+          "record": 272492
+        },
+        {
+          "proprietary_name_id": "3033539",
+          "raw_file_id": "1305651916.0",
+          "name_as_filed": "STA-R Evolution/Expert Series(XP)/E5 + cap piercing",
+          "record": 272493
+        },
+        {
+          "proprietary_name_id": "3033540",
+          "raw_file_id": "1305651916.0",
+          "name_as_filed": "STA-R Evolution/Expert Series(XP)/E5",
+          "record": 272494
+        },
+        {
+          "proprietary_name_id": "3033541",
+          "raw_file_id": "1305651916.0",
+          "name_as_filed": "STA R Max + cap piercing",
+          "record": 272495
+        }
+      ]
+    },
+    {
+      "listing_id": "722093",
+      "file_id": "1756846294",
+      "listing_record": 155644,
+      "product_code": "JPA",
+      "code_record": 22407,
+      "proprietary_names": [
+        {
+          "proprietary_name_id": "3033547",
+          "raw_file_id": "1756846294.0",
+          "name_as_filed": "STA-R Evolution/Expert Series(XP)/E5",
+          "record": 272497
+        },
+        {
+          "proprietary_name_id": "3033548",
+          "raw_file_id": "1756846294.0",
+          "name_as_filed": "STA-R Evolution/Expert Series(XP)/E5 + cap piercing",
+          "record": 272498
+        },
+        {
+          "proprietary_name_id": "3033549",
+          "raw_file_id": "1756846294.0",
+          "name_as_filed": "STA R Max + cap piercing",
+          "record": 272499
+        },
+        {
+          "proprietary_name_id": "3033550",
+          "raw_file_id": "1756846294.0",
+          "name_as_filed": "STA R Max",
+          "record": 272500
+        }
+      ]
+    },
+    {
+      "listing_id": "722097",
+      "file_id": "1299103529",
+      "listing_record": 155646,
+      "product_code": "JPA",
+      "code_record": 63780,
+      "proprietary_names": [
+        {
+          "proprietary_name_id": "3033574",
+          "raw_file_id": "1299103529.0",
+          "name_as_filed": "STA Compact Max",
+          "record": 272502
+        },
+        {
+          "proprietary_name_id": "3033575",
+          "raw_file_id": "1299103529.0",
+          "name_as_filed": "STA Compact Max + cap piercing",
+          "record": 272503
+        }
+      ]
+    },
+    {
+      "listing_id": "722142",
+      "file_id": "1689674266",
+      "listing_record": 155654,
+      "product_code": "JPA",
+      "code_record": 22409,
+      "proprietary_names": [
+        {
+          "proprietary_name_id": "3033642",
+          "raw_file_id": "1689674266.0",
+          "name_as_filed": "Destiny Max",
+          "record": 272513
+        }
+      ]
+    },
+    {
+      "listing_id": "722148",
+      "file_id": "1976151758",
+      "listing_record": 155658,
+      "product_code": "JPA",
+      "code_record": 22410,
+      "proprietary_names": [
+        {
+          "proprietary_name_id": "3033666",
+          "raw_file_id": "1976151758.0",
+          "name_as_filed": "KC1",
+          "record": 272516
+        }
+      ]
+    },
+    {
+      "listing_id": "722149",
+      "file_id": "1665585574",
+      "listing_record": 155659,
+      "product_code": "JPA",
+      "code_record": 22411,
+      "proprietary_names": [
+        {
+          "proprietary_name_id": "3033670",
+          "raw_file_id": "1665585574.0",
+          "name_as_filed": "KC4",
+          "record": 272517
+        }
+      ]
+    },
+    {
+      "listing_id": "722151",
+      "file_id": "1350392470",
+      "listing_record": 155660,
+      "product_code": "JPA",
+      "code_record": 146478,
+      "proprietary_names": [
+        {
+          "proprietary_name_id": "3033673",
+          "raw_file_id": "1350392470.0",
+          "name_as_filed": "Destiny Plus",
+          "record": 272518
+        }
+      ]
+    },
+    {
+      "listing_id": "847001",
+      "file_id": "1755983944",
+      "listing_record": 206954,
+      "product_code": "JPA",
+      "code_record": 318807,
+      "proprietary_names": [
+        {
+          "proprietary_name_id": "4428686",
+          "raw_file_id": "1755983944.0",
+          "name_as_filed": "STA R Max 3",
+          "record": 420469
+        },
+        {
+          "proprietary_name_id": "4428687",
+          "raw_file_id": "1755983944.0",
+          "name_as_filed": "STA Compact MAX 3",
+          "record": 420470
+        }
+      ]
+    },
+    {
+      "listing_id": "1023619",
+      "file_id": "1072051842",
+      "listing_record": 327330,
+      "product_code": "JPA",
+      "code_record": 100445,
+      "proprietary_names": [
+        {
+          "proprietary_name_id": "5757903",
+          "raw_file_id": "1072051842.0",
+          "name_as_filed": "STA R Max 3",
+          "record": 694708
+        },
+        {
+          "proprietary_name_id": "5757904",
+          "raw_file_id": "1072051842.0",
+          "name_as_filed": "STA Satellite Max",
+          "record": 694709
+        },
+        {
+          "proprietary_name_id": "5757905",
+          "raw_file_id": "1072051842.0",
+          "name_as_filed": "STA R Max 3 + cap piercing",
+          "record": 694710
+        }
+      ]
+    }
+  ]
+}
