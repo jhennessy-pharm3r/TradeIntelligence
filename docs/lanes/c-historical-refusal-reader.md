@@ -1,0 +1,7 @@
+# C: Reported refusal address in app
+
+Global trade → the existing [Irish FDA refusal](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/trade?country=US&record=fda-refusal-line-ca5a98fe036e92e7ea23) has a supplemental address detail. It projects the original [#41 source receipt](../../lanes/c-historical-refusal/historical-refusal-address-receipt.json), not a company directory field. The UI requires the exact opaque refusal ID, source name, manufacturer FEI, refusal date and CSV locator; the source group, member, ZIP SHA-256 and official URL must all match the same receipt. The four archive groups and their counts remain documented in the [source replay](c-historical-refusal-address.md). The positive is the FDA-reported manufacturer address **Southern Cross Road, Bray, Co. WICKLOW, IE**, April 21, 2026, `REFUSAL_ENTRY_2024-Oct2026.csv` data row 50318.
+
+The address supplements one existing record only, outside charge-reference interpretation. It does not establish an FDA-registered or current operating site, ownership, importer of record, or physical shipment. The weekly FDA registration reader for FEI 3009022753 stays unresolved; no address is added there and no other FEI inherits the address. No release evidence data, metrics, unrelated reader, workflow, pins or staging update.
+
+Verify with `npm run validate && npm test && npm run build` and `npx playwright test tests/historical-refusal-address.spec.ts`. The 320px test checks both refusal records, keyboard focus, direct-link reload, Back, no outbound calls, and distinct weekly facility status.
