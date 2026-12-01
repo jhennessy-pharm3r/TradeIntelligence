@@ -1,0 +1,84 @@
+{
+  "source": {
+    "url": "https://api.fda.gov/device/recall.json?search=firm_fei_number%3A%222245451%22+AND+event_date_initiated%3A%5B2025-01-01+TO+2025-12-31%5D&limit=100&sort=event_date_initiated%3Aasc",
+    "sha256": "feb560019dd3bcc99ae92e057f1d98f166e4a42b7252c4d35c3676e942d874f6",
+    "vintage": "2026-11-28"
+  },
+  "cohort": {
+    "fei": "2245451",
+    "from": "2025-01-01",
+    "through": "2025-12-31"
+  },
+  "records": [
+    {
+      "fei": "2245451",
+      "recallingFirm": "Diagnostica Stago, Inc.",
+      "recallNumber": "Z-1993-2025",
+      "eventId": "96937",
+      "initiated": "2025-05-21",
+      "posted": "2025-06-18",
+      "cfresId": "214063",
+      "resultIndex": 0
+    },
+    {
+      "fei": "2245451",
+      "recallingFirm": "Diagnostica Stago, Inc.",
+      "recallNumber": "Z-2473-2025",
+      "eventId": "97287",
+      "initiated": "2025-07-21",
+      "posted": "2025-08-28",
+      "cfresId": "215095",
+      "resultIndex": 1
+    },
+    {
+      "fei": "2245451",
+      "recallingFirm": "Diagnostica Stago, Inc.",
+      "recallNumber": "Z-2474-2025",
+      "eventId": "97287",
+      "initiated": "2025-07-21",
+      "posted": "2025-08-28",
+      "cfresId": "215096",
+      "resultIndex": 2
+    },
+    {
+      "fei": "2245451",
+      "recallingFirm": "Diagnostica Stago, Inc.",
+      "recallNumber": "Z-2475-2025",
+      "eventId": "97287",
+      "initiated": "2025-07-21",
+      "posted": "2025-08-28",
+      "cfresId": "215097",
+      "resultIndex": 3
+    },
+    {
+      "fei": "2245451",
+      "recallingFirm": "Diagnostica Stago, Inc.",
+      "recallNumber": "Z-2476-2025",
+      "eventId": "97287",
+      "initiated": "2025-07-21",
+      "posted": "2025-08-28",
+      "cfresId": "215098",
+      "resultIndex": 4
+    },
+    {
+      "fei": "2245451",
+      "recallingFirm": "Diagnostica Stago, Inc.",
+      "recallNumber": "Z-0205-2026",
+      "eventId": "97596",
+      "initiated": "2025-09-12",
+      "posted": "2025-10-16",
+      "cfresId": "216040",
+      "resultIndex": 5
+    },
+    {
+      "fei": "2245451",
+      "recallingFirm": "Diagnostica Stago, Inc.",
+      "recallNumber": "Z-1084-2026",
+      "eventId": "98163",
+      "initiated": "2025-12-15",
+      "posted": "2026-01-14",
+      "cfresId": "217753",
+      "resultIndex": 6
+    }
+  ]
+}
