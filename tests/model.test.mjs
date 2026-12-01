@@ -47,8 +47,8 @@ test('search, jurisdiction and route are intersected; unsupported pages preserve
   const partners = selectClaims(r,parseRoute('#/partners?q=00801'));
   assert.equal(product.length,3);
   assert.ok(product.every(c=>c.jurisdiction===null&&c.catalogueScope));
-  assert.equal(partners.length,2);
-  assert.ok(partners.every(x=>x.relatedKey==='00801'&&x.jurisdiction==='VN'));
+  assert.equal(partners.length,0);
+  assert.equal(selectClaims(r,parseRoute('#/organization?q=00801&country=VN')).length,2);
   assert.equal(selectClaims(r,parseRoute('#/trade?q=00801')).length,0);
   assert.equal(r.claims.find(x=>x.id==='partner-stago-distributes-aggregometer').relatedKey,'');
   assert.deepEqual(parseRoute('#/bogus?q=K852848&country=invalid&record=%20'),{page:'overview',q:'K852848',jurisdiction:'',record:''});
@@ -94,4 +94,47 @@ test('in-app catalogue file reader derives only admitted rows from one edition s
   assert.ok(rows.every(c=>c.sourceId==='doc-de-br'&&c.topic==='products'));
   assert.deepEqual(catalogueFileClaims(r,'vn-declaration-651213'),[]);
   assert.deepEqual(catalogueFileClaims(r,'unknown-file'),[]);
+});
+
+
+test('external view excludes Stago group and unresolved entities while preserving scoped role facts',()=>{
+  const r=validateRelease(load());
+  const claim=id=>r.claims.find(c=>c.id===id);
+  assert.deepEqual(selectClaims(r,parseRoute('#/partners')),[]);
+  assert.equal(r.coverage.find(c=>c.topic==='partners').status,'not_assessed');
+  assert.equal(claim('partner-tcoag-makes-00801').roleProfile.affiliationClaimId,'org-tcoag-de');
+  assert.equal(claim('partner-stago-owns-device-00801').topic,'organization');
+  assert.equal(claim('partner-sd-makes-58832').topic,'evidence');
+  assert.equal(claim('partner-stago-distributes-aggregometer').roleProfile.affiliationSubject,'SD Innovation S.A.S.');
+  assert.equal(claim('partner-stago-distributes-aggregometer').roleProfile.counterparty,'SD Innovation S.A.S.');
+  assert.equal(claim('partner-stago-distributes-aggregometer').roleProfile.observedAs,'source-update');
+  assert.equal(claim('partner-stago-distributes-aggregometer').relatedKey,'');
+  assert.equal(claim('role-medigroup-authorization-2024').roleProfile.validUntil,'2025-12-31');
+  assert.equal(claim('role-medigroup-submits-00801').roleProfile.validUntil,null);
+  assert.equal(selectClaims(r,parseRoute('#/evidence?q=00801&country=VN')).length,3);
+});
+
+test('corporate event categories preserve date precision and reject invented externality or terms',()=>{
+  const r=validateRelease(load());
+  const byId=(release,id)=>release.claims.find(c=>c.id===id);
+  assert.deepEqual(byId(r,'org-stago-instruments-merger').corporateProfile,{kind:'merger',date:'2007-04-30',through:null});
+  assert.deepEqual(byId(r,'org-trinity-coagulation-assets').corporateProfile,{kind:'acquisition',date:'2010-04',through:null});
+  assert.equal(byId(r,'org-trinity-coagulation-assets').jurisdiction,null);
+  assert.match(byId(r,'org-trinity-coagulation-assets').locator,/Item 10, p\. 49/);
+  assert.equal(byId(r,'org-tcoag-de').corporateProfile.date,null);
+  assert.equal(byId(r,'stago-former-us-name').corporateProfile.through,'2000');
+  for(const corrupt of [
+    r=>{const c=byId(r,'partner-sd-makes-58832');c.topic='partners';c.roleProfile.affiliation='external-verified';r.coverage.find(x=>x.topic==='partners').status='pilot';},
+    r=>{const c=byId(r,'partner-tcoag-makes-00801');c.topic='partners';c.roleProfile.affiliation='external-verified';c.roleProfile.affiliationClaimId=null;},
+    r=>{byId(r,'partner-stago-distributes-aggregometer').roleProfile.affiliationSubject='Diagnostica Stago S.A.S.';},
+    r=>{byId(r,'partner-stago-owns-device-00801').roleProfile.actor='SD Innovation S.A.S.';},
+    r=>{byId(r,'role-medigroup-submits-00801').roleProfile.validUntil='2028-12-31';},
+    r=>{byId(r,'role-medigroup-authorization-2024').roleProfile.validFrom='2024-10-25';},
+    r=>{byId(r,'org-trinity-coagulation-assets').corporateProfile.kind='merger';},
+    r=>{byId(r,'org-trinity-coagulation-assets').corporateProfile.date='2010-04-01';},
+    r=>{byId(r,'org-trinity-coagulation-assets').jurisdiction='US';},
+    r=>{byId(r,'org-tcoag-de').corporateProfile.date='2012';},
+    r=>{byId(r,'org-tcoag-de').sourceId='stago-group';},
+    r=>{delete byId(r,'partner-tcoag-makes-00801').roleProfile;},
+  ]){const changed=load();corrupt(changed);assert.throws(()=>validateRelease(changed));}
 });

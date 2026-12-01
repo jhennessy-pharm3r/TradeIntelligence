@@ -1,5 +1,12 @@
 // Exact source URLs curated for this candidate. Adding a source requires review.
 export const sourcePolicy = new Map(Object.entries({
+  "stago-group": "https://www.stago-uk.com/about-stago/stago-group/",
+  "stago-ato": "https://www.stago.com/sites/default/files/2023-07/Stago-ATO-Press-Release.pdf#page=2",
+  "stago-milestones": "https://www.stago.com/stago-group/key-figures/",
+  "tcoag-subsidiaries": "https://www.tcoag.com/about-tcoag/location/subsidiaries/",
+  "legifrance-17ve00250": "https://www.legifrance.gouv.fr/ceta/id/CETATEXT000036660243",
+  "sec-trinity-2013": "https://www.sec.gov/Archives/edgar/data/888721/000119312514136374/d710080d20f.htm",
+  "vn-annex-70516871": "https://vimda.moh.gov.vn/documents/10182/70498688/upload_00046786_1752121524173.pdf?fileId=70516871&version=1.0",
   "fda-k852848": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K852848",
   "stago-history-us": "https://www.stago-us.com/about-stago/stago-the-coagulation-company/stago-history/",
   "stago-rd": "https://www.stago.com/stago-group/stago-worldwide/research-development-centers/",

@@ -39,7 +39,7 @@ test('catalogue reference drills into distinct documented roles, not shipments',
   await page.getByRole('article',{name:'Catalogue reference 00801'}).getByRole('link',{name:/Open catalogue evidence.*North America/}).click();
   await expect(page.getByRole('heading',{name:'Same catalogue reference: 00801'})).toBeVisible();
   await page.getByRole('link',{name:'Tcoag Deutschland GmbH: manufacturing establishment',exact:true}).click();
-  await expect(page).toHaveURL(/#\/partners\?q=00801&record=partner-tcoag-makes-00801/);
+  await expect(page).toHaveURL(/#\/organization\?q=00801&record=partner-tcoag-makes-00801/);
   await expect(page.getByText('Official indexed record; direct-file download not verified')).toBeVisible();
   await expect(page.getByText(/not evidence of any specific shipment/)).toBeVisible();
   await expect(page.getByText(/Lehbrinksweg 59/)).toBeVisible();
@@ -73,14 +73,14 @@ test('out-of-filter related link changes scope deliberately, with browser Back',
 test('executive metrics reconcile with filtered findings and distinct source register',async({page})=>{
   await page.goto('/#/overview?q=00801');
   const summary=page.getByRole('region',{name:'Evidence at a glance'});
-  await expect(summary.getByRole('link',{name:/5 Documented findings/})).toBeVisible();
+  await expect(summary.getByRole('link',{name:/6 Documented findings/})).toBeVisible();
   await expect(summary.getByRole('link',{name:/4 Public source records/})).toBeVisible();
   await expect(summary.getByRole('link',{name:/0 FDA refusal lines/})).toBeVisible();
   await summary.getByRole('link',{name:/Public source records/}).click();
   await expect(page).toHaveURL(/evidence\?q=00801/);
   const sources=page.getByRole('region',{name:'Public sources in view'});
   await expect(sources.getByRole('link')).toHaveCount(4);
-  await expect(sources.getByRole('link',{name:/Vietnam device declaration/})).toContainText('2 findings');
+  await expect(sources.getByRole('link',{name:/Vietnam device declaration/})).toContainText('3 findings');
 });
 test('scoped refusal report stays separate from filtered trade findings',async({page})=>{
   await page.goto('/#/trade?q=00801');
@@ -106,7 +106,7 @@ test('product passports keep catalogue and trading-role evidence separate under 
   await expect(passport.getByRole('link',{name:/Open catalogue evidence/})).toHaveCount(0);
   await expect(page.getByText('No standalone product records match these filters.',{exact:false})).toBeVisible();
   await passport.getByRole('link',{name:/manufacturing establishment/}).click();
-  await expect(page).toHaveURL(/partners\?q=00801&country=VN/);
+  await expect(page).toHaveURL(/organization\?q=00801&country=VN/);
   await expect(page.getByText(/Lehbrinksweg 59/)).toBeVisible();
   await page.goBack();
   await expect(passport).toBeVisible();
@@ -178,4 +178,70 @@ test('catalogue facts, file scope and related REF stay readable when all outboun
   expect(context.pages()).toHaveLength(1);
   expect(attempted).toEqual([]);
   await page.screenshot({path:'test-results/catalogue-no-outbound-reader.png',fullPage:true});
+});
+
+
+test('trading partners exclude both group firms and unverified affiliations on mobile and keep old deep links usable',async({page})=>{
+  await page.setViewportSize({width:320,height:840});
+  await page.goto('/#/partners');
+  await expect(page.getByRole('heading',{name:'Trading partners'})).toBeVisible();
+  await expect(page.getByText(/No verified external partners are admitted yet/)).toBeVisible();
+  await expect(page.getByRole('region',{name:'Findings you can verify'}).getByRole('link')).toHaveCount(0);
+  for(const name of ['Tcoag Deutschland GmbH','Diagnostica Stago S.A.S.','SD Innovation','Medigroup Vietnam']){
+    await expect(page.getByText(name,{exact:false})).toHaveCount(0);
+  }
+  await page.goto('/#/partners?q=00801&country=VN&record=partner-tcoag-makes-00801');
+  await expect(page).toHaveURL(/organization\?q=00801&country=VN&record=partner-tcoag-makes-00801/);
+  await expect(page.getByRole('article',{name:'Tcoag Deutschland GmbH: manufacturing establishment'})).toBeFocused();
+  let role=page.getByRole('region',{name:'Documented role and affiliation'});
+  await expect(role.getByText('Stago group entity, not an external partner')).toBeVisible();
+  await expect(role.getByText('2026-04-29',{exact:true})).toBeVisible();
+  await role.getByRole('link',{name:'Tcoag Deutschland GmbH: listed subsidiary'}).click();
+  await expect(page.getByRole('heading',{name:'Tcoag Deutschland GmbH: listed subsidiary'})).toBeVisible();
+  await page.goBack();
+  await expect(role.getByText('2026-04-29',{exact:true})).toBeVisible();
+  await page.goto('/#/partners?q=58832&country=VN&record=partner-sd-makes-58832');
+  await expect(page).toHaveURL(/evidence\?q=58832&country=VN&record=partner-sd-makes-58832/);
+  role=page.getByRole('region',{name:'Documented role and affiliation'});
+  await expect(role.getByText(/External affiliation not verified/)).toBeVisible();
+  await expect(role.getByText('2026-05-26',{exact:true})).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.goto('/#/evidence?record=partner-stago-distributes-aggregometer');
+  await expect(role.getByText(/SD Innovation S.A.S.: External affiliation not verified/)).toBeVisible();
+});
+
+test('organization separates dated acquisitions, mergers, subsidiaries and historical names',async({page})=>{
+  await page.goto('/#/organization');
+  const section=page.getByRole('region',{name:'Group structure and history'});
+  for(const [name,count] of [['Acquisitions',4],['Mergers',1],['Subsidiaries',2],['Historical names',1],['Other group affiliations',4],['Group product roles',2]] as const){
+    await expect(section.getByRole('article',{name,exact:true}).getByRole('link')).toHaveCount(count);
+  }
+  const subs=section.getByRole('article',{name:'Subsidiaries',exact:true});
+  await expect(subs.getByText('1985',{exact:true})).toBeVisible();
+  await expect(subs.getByText('Date not stated',{exact:true})).toBeVisible();
+  await section.getByRole('link',{name:/Stago Instruments absorbed/}).click();
+  const merger=page.getByRole('article',{name:/Stago Instruments absorbed/});
+  await expect(merger.getByText('2007-04-30',{exact:true})).toBeVisible();
+  await expect(merger.getByText(/retroactive effect from January 1, 2007/)).toBeVisible();
+  await expect(merger.getByRole('link',{name:/open original source/i})).toHaveAttribute('href',/CETATEXT000036660243$/);
+  await page.goBack();
+  await section.getByRole('link',{name:/Trinity Biotech’s coagulation-business sale/}).click();
+  await expect(page.getByText('2010-04',{exact:true})).toBeVisible();
+  const sale=page.getByRole('article',{name:/Trinity Biotech’s coagulation-business sale/});
+  await expect(sale.getByText(/worldwide coagulation-business sale to Diagnostica Stago S.A.S./)).toBeVisible();
+  await expect(sale.getByText(/coagulation assets only from Biopool US Inc/)).toBeVisible();
+  await expect(sale.getByText(/Form 20-F, Item 10, p\. 49/)).toBeVisible();
+  await expect(sale.getByText('Not asserted',{exact:true})).toBeVisible();
+});
+
+test('expired device authorization and later filing stay distinct, not an importer of record',async({page})=>{
+  await page.goto('/#/evidence?q=Medigroup&record=role-medigroup-authorization-2024');
+  const role=page.getByRole('region',{name:'Documented role and affiliation'});
+  await expect(role.getByText('2024-10-25',{exact:true})).toBeVisible();
+  await expect(role.getByText('2025-12-31 (past term)',{exact:true})).toBeVisible();
+  await expect(role.getByText(/External affiliation not verified/)).toBeVisible();
+  await page.getByRole('link',{name:/Medigroup Vietnam Co., Ltd.: regulatory submitter/}).click();
+  await expect(role.getByText('2026-04-29',{exact:true})).toBeVisible();
+  await expect(role.getByText('Not established',{exact:true})).toHaveCount(2);
+  await expect(page.getByText(/not a blanket renewal/)).toBeVisible();
 });

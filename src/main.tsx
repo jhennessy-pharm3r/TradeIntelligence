@@ -6,9 +6,11 @@ import {FdaRoleScreen} from './FdaRoleScreen';
 import {ProductPassports} from './ProductPassports';
 import {catalogueLabel} from './catalogue-policy';
 import {CatalogueSourceReader} from './CatalogueSourceReader';
+import {OrganizationStructure,FunctionalRoleDetails} from './OrganizationStructure';
+import {corporateKinds} from './partner-policy';
 
 const sections: Record<'overview'|Topic,string>={overview:'Executive brief',organization:'Organization',products:'Products & materials',trade:'Global trade',partners:'Trading partners',regulation:'Regulatory exposure',evidence:'Evidence library'};
-const questions: Record<Topic,string>={organization:'Who is in the group, and where do they operate?',products:'What does the group make and sell?',trade:'Where is trade publicly observable?',partners:'Which relationships are documented?',regulation:'Which obligations may apply?',evidence:'How much of the picture can we verify?'};
+const questions: Record<Topic,string>={organization:'Who is in the group, and where do they operate?',products:'What does the group make and sell?',trade:'Where is trade publicly observable?',partners:'Which external partners are verified?',regulation:'Which obligations may apply?',evidence:'How much of the picture can we verify?'};
 const countryName=(id:string)=>new Intl.DisplayNames(['en'],{type:'region'}).of(id)||id;
 function App(){
   const [route,setRoute]=useState(()=>parseRoute(location.hash));
@@ -23,6 +25,13 @@ function App(){
     .then(raw=>setRelease(validateRelease(raw)))
     .catch(()=>{if(!controller.signal.aborted)setProblem(true);});
     return()=>controller.abort();},[attempt]);
+  useEffect(()=>{
+    if(route.page!=='partners'||!route.record)return;
+    const moved=release?.claims.find(c=>c.id===route.record&&c.roleProfile&&c.topic!=='partners');
+    if(!moved)return;
+    const target={...route,page:moved.topic};
+    window.history.replaceState(window.history.state,'',routeHref(target));setRoute(target);
+  },[route,release]);
   useEffect(()=>{document.title=sections[route.page]+' · Pharm3r Trade Intelligence';},[route.page]);
   const go=(next:Partial<Route>)=>{location.hash=routeHref({...route,record:'',...next});};
   const visible=release?selectClaims(release,route):[];
@@ -45,6 +54,7 @@ function App(){
     const broadened={...route,page:c.topic,record:c.id,q:c.relatedKey,jurisdiction:route.jurisdiction===c.jurisdiction?route.jurisdiction:''};
     return <><a href={allowed?layoutLink(c.topic,c.id):routeHref(broadened)}>{label??(c.catalogueScope?c.title+' · REF '+c.relatedKey+' · '+catalogueLabel(c.catalogueScope):c.title)}</a>{!allowed&&<small> · Outside your filters; opens in its documented scope</small>}</>;
   };
+  const affiliation=detail?.roleProfile?.affiliationClaimId?release?.claims.find(c=>c.id===detail.roleProfile?.affiliationClaimId):undefined;
   const site=detail?.facilityClaimId?release?.claims.find(c=>c.id===detail.facilityClaimId):undefined;
   const countries=[...new Set((release?.claims.map(c=>c.jurisdiction)??[]).filter((c):c is string=>c!==null))].sort();
   return <>
@@ -90,11 +100,13 @@ function App(){
               <p>Both known control records were reproduced. This does not establish zero company-wide refusals, complete national coverage, shipment counts, or a refusal rate. The national ZIP gaps above remain open.</p>
               <a href="https://github.com/jhennessy-pharm3r/TradeIntelligence/blob/2c5990cea0750d5f9ceccb327bebf0a314b5c895/lanes/g/refusal-gap-probe.json" target="_blank" rel="noreferrer">Inspect the pinned FDA report reconciliation (new tab)</a>
             </section>}
+            {route.page==='organization'&&!route.record&&<OrganizationStructure claims={visible} renderLink={relatedLink}/>}
             {route.page==='products'&&!route.record&&<ProductPassports release={release} route={route} renderLink={relatedLink}/>}
             {route.page==='regulation'&&<FdaRoleScreen/>}
             <section className="ledger" aria-labelledby="findings"><div className="ledger-title"><div><p className="kicker">TRACEABLE FINDINGS</p><h2 id="findings">{route.page==='evidence'?'Public evidence records':'Findings you can verify'}</h2></div><span aria-live="polite">{visible.length} {visible.length===1?'record':'records'} in view</span></div>
             {visible.length?<ul className="records">{visible.map(c=><li key={c.id}><a href={layoutLink(route.page,c.id)} aria-current={c.id===route.record?'true':undefined}><div><small>{c.grain} · {c.catalogueScope?catalogueLabel(c.catalogueScope):(c.jurisdiction||'No specific jurisdiction asserted')}</small><strong>{c.title}</strong></div><span>{c.originalId} ↗</span></a></li>)}</ul>:<p className="empty">{filtering?(route.page==='products'?'No standalone product records match these filters.':'No published records match these filters.'):'No evidence for this topic has been published in the pilot.'} This is not evidence of absence.</p>}
-            {detail&&source&&<article key={detail.id} ref={detailNode} tabIndex={-1} className="detail" aria-labelledby="detail-title"><a className="close" href={layoutLink(route.page)}>Close detail</a><p className="kicker">{detail.grain==='FDA refusal line'?'REPORTED MANUFACTURER FEI':'SOURCE RECORD'} · {detail.originalId}</p><h3 id="detail-title">{detail.title}</h3>{detail.catalogueScope?<CatalogueSourceReader claim={detail} scope={detail.catalogueScope} source={source} editionRows={catalogueFileClaims(release,source.id)} renderLink={relatedLink}/>:<><p>{detail.finding}</p><p><strong>What it does not show:</strong> {detail.limit}</p><dl><dt>Record date</dt><dd>{detail.date??'No exact date reported'}</dd><dt>Evidence jurisdiction</dt><dd>{detail.jurisdiction?countryName(detail.jurisdiction):'Not asserted'}</dd><dt>Publisher</dt><dd>{source.publisher}</dd><dt>Source location</dt><dd>{detail.locator}</dd><dt>Reviewed / retrieved</dt><dd>{source.retrievedAt}</dd><dt>Source access</dt><dd>{source.accessMethod==='official-index'?'Official indexed record; direct-file download not verified':source.accessMethod==='original-bytes'?'Original bytes checked and hashed':'First-party record; no original byte hash in this release'}</dd></dl><a href={source.url} target="_blank" rel="noreferrer">Open original source (new tab)</a></>}{site&&<div><h4>Documented manufacturing site</h4><p>{site.finding}</p>{relatedLink(site)}</div>}{detail.relatedKey&&<div><h4>Same catalogue reference: {detail.relatedKey}</h4><ul>{release.claims.filter(c=>c.relatedKey===detail.relatedKey&&c.id!==detail.id).map(c=><li key={c.id}>{relatedLink(c)}</li>)}</ul><p>Related records preserve your filters when they match. Links marked outside your filters switch to the relevant reference and scope.</p></div>}</article>}
+            {detail&&source&&<article key={detail.id} ref={detailNode} tabIndex={-1} className="detail" aria-labelledby="detail-title"><a className="close" href={layoutLink(route.page)}>Close detail</a><p className="kicker">{detail.grain==='FDA refusal line'?'REPORTED MANUFACTURER FEI':'SOURCE RECORD'} · {detail.originalId}</p><h3 id="detail-title">{detail.title}</h3>{detail.catalogueScope?<CatalogueSourceReader claim={detail} scope={detail.catalogueScope} source={source} editionRows={catalogueFileClaims(release,source.id)} renderLink={relatedLink}/>:<><p>{detail.finding}</p><p><strong>What it does not show:</strong> {detail.limit}</p><dl>{!detail.roleProfile&&!detail.corporateProfile&&<><dt>Record date</dt><dd>{detail.date??'No exact date reported'}</dd></>}{detail.corporateProfile&&<><dt>Corporate category</dt><dd>{corporateKinds[detail.corporateProfile.kind]}</dd><dt>Documented date</dt><dd>{detail.corporateProfile.date??'Not stated'}</dd>{detail.corporateProfile.through&&<><dt>Through</dt><dd>{detail.corporateProfile.through}</dd></>}</>}<dt>Evidence jurisdiction</dt><dd>{detail.jurisdiction?countryName(detail.jurisdiction):'Not asserted'}</dd><dt>Publisher</dt><dd>{source.publisher}</dd><dt>Source location</dt><dd>{detail.locator}</dd><dt>Reviewed / retrieved</dt><dd>{source.retrievedAt}</dd><dt>Source access</dt><dd>{source.accessMethod==='official-index'?'Official indexed record; direct-file download not verified':source.accessMethod==='original-bytes'?'Original bytes checked and hashed':'First-party record; no original byte hash in this release'}</dd></dl><a href={source.url} target="_blank" rel="noreferrer">Open original source (new tab)</a></>}{detail.roleProfile&&<FunctionalRoleDetails claim={detail} affiliationLink={affiliation?relatedLink(affiliation):undefined} asOf={release.asOf}/>}
+            {site&&<div><h4>Documented manufacturing site</h4><p>{site.finding}</p>{relatedLink(site)}</div>}{detail.relatedKey&&<div><h4>Same catalogue reference: {detail.relatedKey}</h4><ul>{release.claims.filter(c=>c.relatedKey===detail.relatedKey&&c.id!==detail.id).map(c=><li key={c.id}>{relatedLink(c)}</li>)}</ul><p>Related records preserve your filters when they match. Links marked outside your filters switch to the relevant reference and scope.</p></div>}</article>}
             {route.record&&!detail&&<div role="status" className="notice">This evidence record is unavailable in the current view. <a href={layoutLink(route.page)}>Clear record selection</a></div>}
             </section>
 
