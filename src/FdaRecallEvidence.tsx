@@ -1,9 +1,11 @@
 import type {FacilityEvidenceRecord} from './fda-facility-evidence';
 import {recallEvidenceForFacility} from './fda-recall-evidence';
+import {enforcementReportsForRecall} from './fda-enforcement-evidence';
 
 export function FdaRecallEvidence({record}:{record:FacilityEvidenceRecord}){
   const evidence=recallEvidenceForFacility(record);
   if(!evidence)return null;
+  const reports=enforcementReportsForRecall(evidence.records);
   return <section className="catalogue-reader" aria-labelledby="fda-recall-title">
     <h4 id="fda-recall-title">FDA device recall records for this FEI</h4>
     <p>FDA identifies <strong>{evidence.records[0].recallingFirm}</strong> as the recalling firm (FEI {evidence.cohort.fei}). The FEI matches this directory record, but does not identify an affected physical site or establish who manufactured a product.</p>
@@ -12,15 +14,30 @@ export function FdaRecallEvidence({record}:{record:FacilityEvidenceRecord}){
     {evidence.groups.map(group=><details key={group.id}>
       <summary>FDA event {group.id} · {group.records.length} product {group.records.length===1?'record':'records'}</summary>
       <ul aria-label={'Product recall records for event '+group.id}>
-        {group.records.map(r=><li key={r.cfresId}>
-          <dl>
-            <dt>FDA recall number</dt><dd>{r.recallNumber}</dd>
-            <dt>Firm initiation</dt><dd><time dateTime={r.initiated}>{r.initiated}</time></dd>
-            <dt>FDA posting</dt><dd><time dateTime={r.posted}>{r.posted}</time></dd>
-            <dt>Source location</dt><dd>{r.locator} · CDRH {r.cfresId}</dd>
-          </dl>
-          <a href={r.officialUrl} target="_blank" rel="noreferrer">Open FDA record {r.cfresId} (new tab)</a>
-        </li>)}
+        {group.records.map(r=>{
+          const report=reports?.get(r.recallNumber);
+          return <li key={r.cfresId}>
+            <dl>
+              <dt>FDA recall number</dt><dd>{r.recallNumber}</dd>
+              <dt>Firm initiation</dt><dd><time dateTime={r.initiated}>{r.initiated}</time></dd>
+              <dt>FDA posting</dt><dd><time dateTime={r.posted}>{r.posted}</time></dd>
+              <dt>Source location</dt><dd>{r.locator} · CDRH {r.cfresId}</dd>
+            </dl>
+            <a href={r.officialUrl} target="_blank" rel="noreferrer">Open FDA record {r.cfresId} (new tab)</a>
+            {report&&<details>
+              <summary>FDA Enforcement Report for {r.recallNumber}</summary>
+              <p>This is a companion for the same product recall number, not a new event. The report does not publish an FEI; the FEI above belongs to the separate CDRH recalling-firm record.</p>
+              <dl>
+                <dt>CDRH recall posting</dt><dd><time dateTime={report.cdrhPosted}>{report.cdrhPosted}</time></dd>
+                <dt>FDA center classification date (as reported)</dt><dd><time dateTime={report.centerDate}>{report.centerDate}</time></dd>
+                <dt>FDA Enforcement Report issued</dt><dd><time dateTime={report.issued}>{report.issued}</time></dd>
+                <dt>Enforcement Report source</dt><dd>{report.locator} · API vintage <time dateTime={report.vintage}>{report.vintage}</time></dd>
+                <dt>Enforcement Report SHA-256</dt><dd><code>{report.sha256}</code></dd>
+              </dl>
+              <a href={report.officialUrl} target="_blank" rel="noreferrer">Open exact FDA Enforcement Report query for {r.recallNumber} (live, new tab)</a>
+            </details>}
+          </li>;
+        })}
       </ul>
     </details>)}
     <details><summary>Show FDA recall source fingerprint</summary>
