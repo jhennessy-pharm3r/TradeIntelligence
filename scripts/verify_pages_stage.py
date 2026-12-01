@@ -1,13 +1,13 @@
-"""Fail-closed verifier for the first reviewed Pages demo artifact."""
+"""Fail-closed verifier for the reviewed Pages demo artifact."""
 import hashlib
 import json
 import re
 import sys
 from pathlib import Path
 
-SOURCE = '3ce989da9dd456fad9166d8b9d5f89568ed6b38f'
-RELEASE = 'integrated-2026-12-01-142fb2ff0651'
-MANIFEST = '37035168457739ec9336c7a05d562fcba788d62d611b357a6e950428a36d6c85'
+SOURCE = 'c09eed0dec166d159f85eac573c93b95a3c82f00'
+RELEASE = 'integrated-2026-12-01-944bd78fdbbc'
+MANIFEST = 'f838d9b0354b63762d99f18a4b510f22b873d31ffc643fd417787fd63ec264c4'
 BASE_ASSETS = {'index.html', 'data/release.json'}
 AUX = {'deployment.json', 'build-manifest.json', '.nojekyll'}
 ASSET_NAME = re.compile(r'assets/index-[A-Za-z0-9_-]+\.(?:css|js)')
