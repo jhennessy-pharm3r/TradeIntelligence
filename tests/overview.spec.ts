@@ -82,3 +82,15 @@ test('executive metrics reconcile with filtered findings and distinct source reg
   await expect(sources.getByRole('link')).toHaveCount(2);
   await expect(sources.getByRole('link',{name:/Vietnam device declaration/})).toContainText('2 findings');
 });
+test('scoped refusal report stays separate from filtered trade findings',async({page})=>{
+  await page.goto('/#/trade?q=00801');
+  const scope=page.getByRole('region',{name:/two manufacturer identities checked/});
+  await expect(scope.getByText(/4,014 refusal lines across 240 reconciled/)).toBeVisible();
+  await expect(scope.getByText(/does not establish zero company-wide refusals/)).toBeVisible();
+  await expect(scope.getByText(/3003565434/)).toBeVisible();
+  await expect(scope.getByText(/3009022753/)).toBeVisible();
+  await expect(page.getByText(/4 of 6 attempted archive groups/)).toBeVisible();
+  await expect(page.getByText(/No published records match these filters/)).toBeVisible();
+  await page.getByRole('link',{name:'Clear filters'}).click();
+  await expect(page.getByRole('region',{name:'Findings you can verify'}).getByRole('link')).toHaveCount(2);
+});
