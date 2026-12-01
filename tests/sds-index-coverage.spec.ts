@@ -8,7 +8,7 @@ test('SDS bibliography is offline and never presented as an individual document 
   const scope=page.getByRole('region',{name:'Safety Data Sheet source coverage'});
   await expect(scope.getByText(/118 pointer rows across 73 unique reference strings/)).toBeVisible();
   await expect(scope.getByText(/0 individual SDS originals verified/)).toBeVisible();
-  await expect(scope.getByText(/6 public lookup attempts returned HTTP 503/)).toBeVisible();
+  await expect(scope.getByText(/Observed HTTP 503 for 6 of 6 public lookup attempts from this environment/)).toBeVisible();
   await expect(scope.getByText(/outside the company findings count/)).toBeVisible();
   const stago=scope.getByRole('article',{name:'Stago SDS index',exact:true});
   const biocytex=scope.getByRole('article',{name:'BioCytex SDS index',exact:true});
@@ -25,4 +25,18 @@ test('SDS bibliography is offline and never presented as an individual document 
   await page.goBack();
   await expect(scope).toBeVisible();
   expect(external).toEqual([]);
+});
+
+
+test('the packaged SDS reader omits repository-only portal probes and lookup identifiers',async({page})=>{
+  await page.goto('/#/evidence');
+  await expect(page.getByRole('region',{name:'Safety Data Sheet source coverage'})).toBeVisible();
+  const script=await page.locator('script[type="module"][src]').getAttribute('src');
+  if(!script)throw Error('Built script not found');
+  const response=await page.request.get(new URL(script,page.url()).href);
+  expect(response.ok()).toBe(true);
+  const js=await response.text();
+  for(const marker of ['countrySelection','portalSha256','individualOriginalVerified','tx_sanotices_pi1','mypersonal.stago.com','service-unavailable','00973','00975']){
+    expect(js).not.toContain(marker);
+  }
 });

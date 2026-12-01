@@ -44,7 +44,7 @@ def verify_portal(html, action):
 
 def header_status(value):
     results=re.findall(r"(?m)^HTTP/\S+\s+(\d{3})\b",value)
-    check(results,"no origin response")
+    check(results,"no final HTTP response status")
     return int(results[-1])
 
 
@@ -77,12 +77,26 @@ def replay(dirname, upstream, plan):
     return {"originalIndexes":len(plan["indexes"]),"legacyPointerRows":len(rows),"publicForm503":len(lookup["probes"]),"individualOriginalsVerified":0}
 
 
+def public_projection(plan):
+    allowed=("id","title","date","language","fileScope","jurisdiction","pages","sha256","url")
+    return {"indexes":[{k:d[k] for k in allowed} for d in plan["indexes"]],
+            "pointerRows":plan["upstream"]["pointerRows"],"uniqueRefStrings":plan["upstream"]["uniqueRefStrings"],
+            "directIndividualUrls":plan["upstream"]["directIndividualUrls"],"observedOn":plan["observedOn"],
+            "lookupAttempts":len(plan["lookup"]["probes"]),
+            "http503Observed":sum(p["http"]==503 for p in plan["lookup"]["probes"]),
+            "individualOriginalsVerified":plan["lookup"]["individualOriginalsVerified"]}
+
+
 def main():
     p=ArgumentParser(description=__doc__)
     p.add_argument("--originals",type=Path,required=True)
     p.add_argument("--upstream",required=True)
     a=p.parse_args()
-    print(json.dumps(replay(a.originals,a.upstream,json.loads(RECEIPT.read_text())),indent=2))
+    plan=json.loads(RECEIPT.read_text())
+    count=replay(a.originals,a.upstream,plan)
+    public=RECEIPT.parents[2]/"src/sds-coverage-public.json"
+    check(json.loads(public.read_text())==public_projection(plan),"public bibliography/aggregates changed")
+    print(json.dumps(count,indent=2))
 
 
 if __name__=="__main__":

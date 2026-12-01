@@ -1,5 +1,6 @@
 import unittest
-from replay import header_status, verify_portal
+from replay import RECEIPT, header_status, verify_portal, public_projection
+import json
 
 
 class SdsCoverageTest(unittest.TestCase):
@@ -16,3 +17,12 @@ class SdsCoverageTest(unittest.TestCase):
         for changed in (allowed.replace("post","get"),allowed.replace("pickARegion","country"),allowed.replace(origin,"https://example.com/")):
             with self.assertRaises(ValueError):
                 verify_portal(changed,origin)
+
+
+    def test_runtime_projection_contains_only_approved_bibliography_and_aggregates(self):
+        receipt=json.loads(RECEIPT.read_text())
+        expected=json.loads((RECEIPT.parents[2]/"src/sds-coverage-public.json").read_text())
+        self.assertEqual(public_projection(receipt),expected)
+        string=json.dumps(expected)
+        for key in ("probes", "countrySelection", "portalSha256", "individualOriginalVerified", "00741", "00973", "00975"):
+            self.assertNotIn(key,string)
