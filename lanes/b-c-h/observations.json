@@ -1,0 +1,1777 @@
+{
+  "organizations": [
+    {
+      "id": "stago-group",
+      "evidence_ids": [
+        "evidence-stago-group"
+      ],
+      "name": "Stago Group",
+      "country": "FR",
+      "kind": "group_label"
+    },
+    {
+      "id": "stago-fr",
+      "evidence_ids": [
+        "evidence-stago-fr"
+      ],
+      "name": "Diagnostica Stago S.A.S.",
+      "country": "FR",
+      "kind": "legal_entity"
+    },
+    {
+      "id": "stago-us",
+      "evidence_ids": [
+        "evidence-stago-us"
+      ],
+      "name": "Diagnostica Stago, Inc.",
+      "country": "US",
+      "kind": "legal_entity"
+    },
+    {
+      "id": "tcoag-de",
+      "evidence_ids": [
+        "evidence-tcoag-de"
+      ],
+      "name": "Tcoag Deutschland GmbH",
+      "country": "DE",
+      "kind": "legal_entity"
+    },
+    {
+      "id": "tcoag-ie",
+      "evidence_ids": [
+        "evidence-tcoag-ie"
+      ],
+      "name": "Tcoag Ireland Limited",
+      "country": "IE",
+      "kind": "legal_entity"
+    },
+    {
+      "id": "dsrv-us",
+      "evidence_ids": [
+        "evidence-dsrv-us"
+      ],
+      "name": "DSRV Inc.",
+      "country": "US",
+      "kind": "legal_entity"
+    },
+    {
+      "id": "stago-tianjin",
+      "evidence_ids": [
+        "evidence-stago-tianjin"
+      ],
+      "name": "Stago Diagnosis Technology (Tianjin) Co., Ltd.",
+      "country": "CN",
+      "kind": "legal_entity"
+    },
+    {
+      "id": "agro-bio",
+      "evidence_ids": [
+        "evidence-agro-bio"
+      ],
+      "name": "Agro-Bio",
+      "country": "FR",
+      "kind": "reported_name"
+    },
+    {
+      "id": "biocytex",
+      "evidence_ids": [
+        "evidence-biocytex"
+      ],
+      "name": "BioCytex",
+      "country": "FR",
+      "kind": "reported_name"
+    },
+    {
+      "id": "synapse",
+      "evidence_ids": [
+        "evidence-synapse"
+      ],
+      "name": "Synapse",
+      "country": "NL",
+      "kind": "reported_name"
+    },
+    {
+      "id": "hemosonics",
+      "evidence_ids": [
+        "evidence-hemosonics"
+      ],
+      "name": "HemoSonics",
+      "country": "US",
+      "kind": "reported_name"
+    },
+    {
+      "id": "trinity-biotech",
+      "evidence_ids": [
+        "evidence-trinity-biotech"
+      ],
+      "name": "Trinity Biotech plc",
+      "country": "IE",
+      "kind": "legal_entity"
+    },
+    {
+      "id": "medigroup-vn",
+      "evidence_ids": [
+        "evidence-medigroup-vn"
+      ],
+      "name": "Medigroup Vietnam Co., Ltd.",
+      "country": "VN",
+      "kind": "legal_entity"
+    },
+    {
+      "id": "sd-innovation",
+      "evidence_ids": [
+        "evidence-sd-innovation"
+      ],
+      "name": "SD Innovation S.A.S.",
+      "country": "FR",
+      "kind": "legal_entity"
+    }
+  ],
+  "organization_relationships": [
+    {
+      "id": "group-stago-us",
+      "evidence_ids": [
+        "evidence-group-stago-us"
+      ],
+      "from_organization_id": "stago-group",
+      "to_organization_id": "stago-us",
+      "relationship_type": "reported_group_affiliation",
+      "valid_from": "1985",
+      "valid_until": null
+    },
+    {
+      "id": "group-biocytex",
+      "evidence_ids": [
+        "evidence-group-biocytex"
+      ],
+      "from_organization_id": "stago-group",
+      "to_organization_id": "biocytex",
+      "relationship_type": "reported_acquisition",
+      "valid_from": "1994",
+      "valid_until": null
+    },
+    {
+      "id": "group-synapse",
+      "evidence_ids": [
+        "evidence-group-synapse"
+      ],
+      "from_organization_id": "stago-group",
+      "to_organization_id": "synapse",
+      "relationship_type": "reported_acquisition",
+      "valid_from": "2009",
+      "valid_until": null
+    },
+    {
+      "id": "group-hemosonics",
+      "evidence_ids": [
+        "evidence-group-hemosonics"
+      ],
+      "from_organization_id": "stago-group",
+      "to_organization_id": "hemosonics",
+      "relationship_type": "reported_acquisition",
+      "valid_from": "2017",
+      "valid_until": null
+    },
+    {
+      "id": "group-dsrv",
+      "evidence_ids": [
+        "evidence-group-dsrv"
+      ],
+      "from_organization_id": "stago-group",
+      "to_organization_id": "dsrv-us",
+      "relationship_type": "reported_group_affiliation",
+      "valid_from": null,
+      "valid_until": null
+    },
+    {
+      "id": "group-agro-bio",
+      "evidence_ids": [
+        "evidence-group-agro-bio"
+      ],
+      "from_organization_id": "stago-group",
+      "to_organization_id": "agro-bio",
+      "relationship_type": "reported_group_affiliation",
+      "valid_from": null,
+      "valid_until": null
+    },
+    {
+      "id": "trinity-coagulation-asset-sale",
+      "evidence_ids": [
+        "evidence-trinity-coagulation-asset-sale"
+      ],
+      "from_organization_id": "trinity-biotech",
+      "to_organization_id": "stago-group",
+      "relationship_type": "reported_scoped_transaction",
+      "transaction_date": "2010-04",
+      "valid_from": null,
+      "valid_until": null,
+      "scope": {
+        "acquired_share_capital": [
+          "Trinity Biotech (UK Sales) Limited",
+          "Trinity Biotech GmbH",
+          "Trinity Biotech S.à r.l."
+        ],
+        "coagulation_assets_only": [
+          "Biopool US Inc.",
+          "Trinity Biotech Manufacturing Limited"
+        ],
+        "assigned_lease_area": "Bray, Ireland"
+      }
+    }
+  ],
+  "organization_aliases": [
+    {
+      "id": "stago-us-american-bioproducts",
+      "evidence_ids": [
+        "evidence-stago-us-american-bioproducts"
+      ],
+      "organization_id": "stago-us",
+      "name": "American Bioproducts Co.",
+      "alias_type": "former_legal_name",
+      "valid_from": "1985",
+      "valid_until": "2000",
+      "date_precision": "year"
+    }
+  ],
+  "facilities": [
+    {
+      "id": "asnieres-theresa",
+      "evidence_ids": [
+        "evidence-asnieres-theresa"
+      ],
+      "name": "Asnières-sur-Seine headquarters",
+      "organization_id": "stago-fr",
+      "country": "FR",
+      "city": "Asnières-sur-Seine",
+      "street": "3 allée Thérésa",
+      "postal_code": "92600",
+      "coordinate_precision": "not_geocoded",
+      "latitude": null,
+      "longitude": null
+    },
+    {
+      "id": "parsippany-century",
+      "evidence_ids": [
+        "evidence-parsippany-century"
+      ],
+      "name": "Parsippany / 5 Century Drive",
+      "organization_id": "stago-us",
+      "country": "US",
+      "city": "Parsippany, NJ",
+      "street": "5 Century Drive",
+      "postal_code": "07054-4607",
+      "coordinate_precision": "not_geocoded",
+      "latitude": null,
+      "longitude": null
+    },
+    {
+      "id": "taverny-pecqueur",
+      "evidence_ids": [
+        "evidence-taverny-pecqueur"
+      ],
+      "name": "Taverny reagent manufacturing",
+      "organization_id": "stago-fr",
+      "country": "FR",
+      "city": "Taverny",
+      "street": "23–29 Rue Constantin Pecqueur",
+      "postal_code": "95150",
+      "coordinate_precision": "not_geocoded",
+      "latitude": null,
+      "longitude": null
+    },
+    {
+      "id": "gennevilliers-roche",
+      "evidence_ids": [
+        "evidence-gennevilliers-roche"
+      ],
+      "name": "Gennevilliers instruments",
+      "organization_id": "stago-fr",
+      "country": "FR",
+      "city": "Gennevilliers",
+      "street": "125 Avenue Louis Roche",
+      "postal_code": "92230",
+      "coordinate_precision": "not_geocoded",
+      "latitude": null,
+      "longitude": null
+    },
+    {
+      "id": "saint-ouen-bethunes",
+      "evidence_ids": [
+        "evidence-saint-ouen-bethunes"
+      ],
+      "name": "Saint-Ouen-l'Aumône logistics",
+      "organization_id": "stago-fr",
+      "country": "FR",
+      "city": "Saint-Ouen-l'Aumône",
+      "street": "14–16 Avenue des Béthunes",
+      "postal_code": "95310",
+      "coordinate_precision": "not_geocoded",
+      "latitude": null,
+      "longitude": null
+    },
+    {
+      "id": "mount-olive-waterloo",
+      "evidence_ids": [
+        "evidence-mount-olive-waterloo"
+      ],
+      "name": "Mount Olive distribution",
+      "organization_id": "stago-us",
+      "country": "US",
+      "city": "Mount Olive, NJ",
+      "street": "330 Waterloo Valley Road",
+      "postal_code": "07828",
+      "coordinate_precision": "not_geocoded",
+      "latitude": null,
+      "longitude": null
+    },
+    {
+      "id": "lemgo-lehbrinksweg",
+      "evidence_ids": [
+        "evidence-lemgo-lehbrinksweg"
+      ],
+      "name": "Lemgo instruments and consumables",
+      "organization_id": "tcoag-de",
+      "country": "DE",
+      "city": "Lemgo",
+      "street": "Lehbrinksweg 59",
+      "postal_code": "32657",
+      "coordinate_precision": "not_geocoded",
+      "latitude": null,
+      "longitude": null
+    },
+    {
+      "id": "bray-southern-cross",
+      "evidence_ids": [
+        "evidence-bray-southern-cross"
+      ],
+      "name": "Bray reagents and instruments",
+      "organization_id": "tcoag-ie",
+      "country": "IE",
+      "city": "Bray, Co. Wicklow",
+      "street": "IDA Business Park, Southern Cross Road",
+      "postal_code": null,
+      "coordinate_precision": "not_geocoded",
+      "latitude": null,
+      "longitude": null
+    },
+    {
+      "id": "clarkston-park-north",
+      "evidence_ids": [
+        "evidence-clarkston-park-north"
+      ],
+      "name": "Clarkston reagents and raw materials",
+      "organization_id": "dsrv-us",
+      "country": "US",
+      "city": "Clarkston, GA",
+      "street": "780 Park North Boulevard, Suite 100",
+      "postal_code": "30021",
+      "coordinate_precision": "not_geocoded",
+      "latitude": null,
+      "longitude": null
+    },
+    {
+      "id": "tianjin-jing-si",
+      "evidence_ids": [
+        "evidence-tianjin-jing-si"
+      ],
+      "name": "Tianjin instruments and disposables",
+      "organization_id": "stago-tianjin",
+      "country": "CN",
+      "city": "Tianjin",
+      "street": "208 Jing Si Road, Tianjin Airport Economic Area",
+      "postal_code": "300308",
+      "coordinate_precision": "not_geocoded",
+      "latitude": null,
+      "longitude": null
+    },
+    {
+      "id": "ferte-aubin-chavannerie",
+      "evidence_ids": [
+        "evidence-ferte-aubin-chavannerie"
+      ],
+      "name": "La Ferté Saint Aubin raw materials",
+      "organization_id": "agro-bio",
+      "country": "FR",
+      "city": "La Ferté Saint Aubin",
+      "street": "2 Allée de La Chavannerie",
+      "postal_code": "45240",
+      "coordinate_precision": "not_geocoded",
+      "latitude": null,
+      "longitude": null
+    },
+    {
+      "id": "marseille-armee-afrique",
+      "evidence_ids": [
+        "evidence-marseille-armee-afrique"
+      ],
+      "name": "Marseille flow cytometry",
+      "organization_id": "biocytex",
+      "country": "FR",
+      "city": "Marseille",
+      "street": "140 Chemin de l’Armée d’Afrique",
+      "postal_code": "13010",
+      "coordinate_precision": "not_geocoded",
+      "latitude": null,
+      "longitude": null
+    },
+    {
+      "id": "maastricht-oxfordlaan",
+      "evidence_ids": [
+        "evidence-maastricht-oxfordlaan"
+      ],
+      "name": "Maastricht thrombin-generation research",
+      "organization_id": "synapse",
+      "country": "NL",
+      "city": "Maastricht",
+      "street": "Oxfordlaan 70, University Maastricht",
+      "postal_code": "6229 EV",
+      "coordinate_precision": "not_geocoded",
+      "latitude": null,
+      "longitude": null
+    },
+    {
+      "id": "frouard-eiffel-energie",
+      "evidence_ids": [
+        "evidence-frouard-eiffel-energie"
+      ],
+      "name": "Frouard / SD Innovation",
+      "organization_id": "sd-innovation",
+      "country": "FR",
+      "city": "Frouard",
+      "street": "Site Eiffel Energie, ZAC Ban La Dame, 48 Square Eugène Herzog",
+      "postal_code": "54390",
+      "coordinate_precision": "not_geocoded",
+      "latitude": null,
+      "longitude": null
+    }
+  ],
+  "facility_identifiers": [
+    {
+      "id": "parsippany-fda-fei-2245451",
+      "evidence_ids": [
+        "evidence-parsippany-fda-fei-2245451"
+      ],
+      "facility_id": "parsippany-century",
+      "identifier_type": "FDA_FEI",
+      "value": "2245451",
+      "jurisdiction": "US"
+    },
+    {
+      "id": "taverny-siret-30515140900078",
+      "evidence_ids": [
+        "evidence-taverny-siret-30515140900078"
+      ],
+      "facility_id": "taverny-pecqueur",
+      "identifier_type": "FR_SIRET",
+      "value": "30515140900078",
+      "jurisdiction": "FR"
+    }
+  ],
+  "facility_activities": [
+    {
+      "id": "asnieres-theresa-activity",
+      "evidence_ids": [
+        "evidence-asnieres-theresa-activity"
+      ],
+      "facility_id": "asnieres-theresa",
+      "activity_type": "headquarters",
+      "valid_from": null,
+      "valid_until": null
+    },
+    {
+      "id": "parsippany-century-activity",
+      "evidence_ids": [
+        "evidence-parsippany-century-activity"
+      ],
+      "facility_id": "parsippany-century",
+      "activity_type": "recalling_firm_address",
+      "valid_from": null,
+      "valid_until": null
+    },
+    {
+      "id": "taverny-pecqueur-activity",
+      "evidence_ids": [
+        "evidence-taverny-pecqueur-activity"
+      ],
+      "facility_id": "taverny-pecqueur",
+      "activity_type": "reagent_manufacturing",
+      "valid_from": null,
+      "valid_until": null
+    },
+    {
+      "id": "gennevilliers-roche-activity",
+      "evidence_ids": [
+        "evidence-gennevilliers-roche-activity"
+      ],
+      "facility_id": "gennevilliers-roche",
+      "activity_type": "instruments_and_disposables_manufacturing",
+      "valid_from": null,
+      "valid_until": null
+    },
+    {
+      "id": "saint-ouen-bethunes-activity",
+      "evidence_ids": [
+        "evidence-saint-ouen-bethunes-activity"
+      ],
+      "facility_id": "saint-ouen-bethunes",
+      "activity_type": "logistics",
+      "valid_from": null,
+      "valid_until": null
+    },
+    {
+      "id": "mount-olive-waterloo-activity",
+      "evidence_ids": [
+        "evidence-mount-olive-waterloo-activity"
+      ],
+      "facility_id": "mount-olive-waterloo",
+      "activity_type": "distribution",
+      "valid_from": null,
+      "valid_until": null
+    },
+    {
+      "id": "lemgo-lehbrinksweg-activity",
+      "evidence_ids": [
+        "evidence-lemgo-lehbrinksweg-activity"
+      ],
+      "facility_id": "lemgo-lehbrinksweg",
+      "activity_type": "research_and_development",
+      "valid_from": null,
+      "valid_until": null
+    },
+    {
+      "id": "bray-southern-cross-activity",
+      "evidence_ids": [
+        "evidence-bray-southern-cross-activity"
+      ],
+      "facility_id": "bray-southern-cross",
+      "activity_type": "research_and_development",
+      "valid_from": null,
+      "valid_until": null
+    },
+    {
+      "id": "clarkston-park-north-activity",
+      "evidence_ids": [
+        "evidence-clarkston-park-north-activity"
+      ],
+      "facility_id": "clarkston-park-north",
+      "activity_type": "reagents_and_raw_materials_manufacturing",
+      "valid_from": null,
+      "valid_until": null
+    },
+    {
+      "id": "tianjin-jing-si-activity",
+      "evidence_ids": [
+        "evidence-tianjin-jing-si-activity"
+      ],
+      "facility_id": "tianjin-jing-si",
+      "activity_type": "instruments_and_disposables_manufacturing",
+      "valid_from": null,
+      "valid_until": null
+    },
+    {
+      "id": "ferte-aubin-chavannerie-activity",
+      "evidence_ids": [
+        "evidence-ferte-aubin-chavannerie-activity"
+      ],
+      "facility_id": "ferte-aubin-chavannerie",
+      "activity_type": "raw_materials_manufacturing",
+      "valid_from": null,
+      "valid_until": null
+    },
+    {
+      "id": "marseille-armee-afrique-activity",
+      "evidence_ids": [
+        "evidence-marseille-armee-afrique-activity"
+      ],
+      "facility_id": "marseille-armee-afrique",
+      "activity_type": "research_and_development",
+      "valid_from": null,
+      "valid_until": null
+    },
+    {
+      "id": "maastricht-oxfordlaan-activity",
+      "evidence_ids": [
+        "evidence-maastricht-oxfordlaan-activity"
+      ],
+      "facility_id": "maastricht-oxfordlaan",
+      "activity_type": "research_and_development",
+      "valid_from": null,
+      "valid_until": null
+    },
+    {
+      "id": "frouard-aggregometer-manufacturing",
+      "evidence_ids": [
+        "evidence-frouard-aggregometer-manufacturing"
+      ],
+      "facility_id": "frouard-eiffel-energie",
+      "activity_type": "declared_product_manufacturing",
+      "valid_from": null,
+      "valid_until": null
+    }
+  ],
+  "address_observations": [
+    {
+      "id": "parsippany-jefferson-1985",
+      "evidence_ids": [
+        "evidence-parsippany-jefferson-1985"
+      ],
+      "organization_id": "stago-us",
+      "source_record_id": "K852848",
+      "reported_name": "American Bioproducts Co.",
+      "reported_address": "601 N. Jefferson Rd., Parsippany, NJ 07054",
+      "country": "US",
+      "address_role": "510k_applicant",
+      "facility_id": null
+    },
+    {
+      "id": "parsippany-century-1995",
+      "evidence_ids": [
+        "evidence-parsippany-century-1995"
+      ],
+      "organization_id": "stago-us",
+      "source_record_id": "K942117",
+      "reported_name": "American Bioproducts Co.",
+      "reported_address": "5 Century Dr., Parisppany, NJ 07054",
+      "country": "US",
+      "address_role": "510k_applicant",
+      "facility_id": "parsippany-century"
+    }
+  ],
+  "trading_relationships": [
+    {
+      "id": "medigroup-authorization-2024",
+      "evidence_ids": [
+        "evidence-medigroup-authorization-2024"
+      ],
+      "actor_organization_id": "medigroup-vn",
+      "counterparty_organization_id": "stago-fr",
+      "relationship_role": "authorized_market_placement_or_registration",
+      "market": "VN",
+      "valid_from": null,
+      "valid_until": "2025-12-31",
+      "product_reference": null,
+      "facility_id": null,
+      "is_transaction_evidence": false
+    },
+    {
+      "id": "medigroup-00801-2026",
+      "evidence_ids": [
+        "evidence-medigroup-00801-2026"
+      ],
+      "actor_organization_id": "medigroup-vn",
+      "counterparty_organization_id": null,
+      "relationship_role": "regulatory_submitter",
+      "market": "VN",
+      "valid_from": null,
+      "valid_until": null,
+      "product_reference": "00801",
+      "facility_id": null,
+      "is_transaction_evidence": false
+    },
+    {
+      "id": "lemgo-makes-00801",
+      "evidence_ids": [
+        "evidence-lemgo-makes-00801"
+      ],
+      "actor_organization_id": "tcoag-de",
+      "counterparty_organization_id": null,
+      "relationship_role": "declared_manufacturing_establishment",
+      "market": "VN",
+      "valid_from": null,
+      "valid_until": null,
+      "product_reference": "00801",
+      "facility_id": "lemgo-lehbrinksweg",
+      "is_transaction_evidence": false
+    },
+    {
+      "id": "sd-innovation-manufactures-58832",
+      "evidence_ids": [
+        "evidence-sd-innovation-manufactures-58832"
+      ],
+      "actor_organization_id": "sd-innovation",
+      "counterparty_organization_id": "stago-fr",
+      "relationship_role": "declared_manufacturer",
+      "market": "VN",
+      "valid_from": null,
+      "valid_until": null,
+      "product_reference": "58832",
+      "facility_id": null,
+      "is_transaction_evidence": false
+    },
+    {
+      "id": "stago-distributes-sd-aggregometer",
+      "evidence_ids": [
+        "evidence-stago-distributes-sd-aggregometer"
+      ],
+      "actor_organization_id": "stago-fr",
+      "counterparty_organization_id": "sd-innovation",
+      "relationship_role": "reported_distributor",
+      "market": "international",
+      "valid_from": null,
+      "valid_until": null,
+      "product_reference": null,
+      "facility_id": null,
+      "is_transaction_evidence": false
+    },
+    {
+      "id": "stago-device-owner-00801",
+      "evidence_ids": [
+        "evidence-stago-device-owner-00801"
+      ],
+      "actor_organization_id": "stago-fr",
+      "counterparty_organization_id": null,
+      "relationship_role": "declared_device_owner",
+      "market": "VN",
+      "valid_from": null,
+      "valid_until": null,
+      "product_reference": "00801",
+      "facility_id": null,
+      "is_transaction_evidence": false
+    },
+    {
+      "id": "frouard-makes-58832",
+      "evidence_ids": [
+        "evidence-frouard-makes-58832"
+      ],
+      "actor_organization_id": "sd-innovation",
+      "counterparty_organization_id": null,
+      "relationship_role": "declared_manufacturing_establishment",
+      "market": "VN",
+      "valid_from": null,
+      "valid_until": null,
+      "product_reference": "58832",
+      "facility_id": "frouard-eiffel-energie",
+      "is_transaction_evidence": false
+    },
+    {
+      "id": "sd-device-owner-58832",
+      "evidence_ids": [
+        "evidence-sd-device-owner-58832"
+      ],
+      "actor_organization_id": "sd-innovation",
+      "counterparty_organization_id": null,
+      "relationship_role": "declared_device_owner",
+      "market": "VN",
+      "valid_from": null,
+      "valid_until": null,
+      "product_reference": "58832",
+      "facility_id": null,
+      "is_transaction_evidence": false
+    },
+    {
+      "id": "medigroup-declarant-58832",
+      "evidence_ids": [
+        "evidence-medigroup-declarant-58832"
+      ],
+      "actor_organization_id": "medigroup-vn",
+      "counterparty_organization_id": null,
+      "relationship_role": "regulatory_submitter",
+      "market": "VN",
+      "valid_from": null,
+      "valid_until": null,
+      "product_reference": "58832",
+      "facility_id": null,
+      "is_transaction_evidence": false
+    },
+    {
+      "id": "frouard-makes-58833",
+      "evidence_ids": [
+        "evidence-frouard-makes-58833"
+      ],
+      "actor_organization_id": "sd-innovation",
+      "counterparty_organization_id": null,
+      "relationship_role": "declared_manufacturing_establishment",
+      "market": "VN",
+      "valid_from": null,
+      "valid_until": null,
+      "product_reference": "58833",
+      "facility_id": "frouard-eiffel-energie",
+      "is_transaction_evidence": false
+    },
+    {
+      "id": "sd-device-owner-58833",
+      "evidence_ids": [
+        "evidence-sd-device-owner-58833"
+      ],
+      "actor_organization_id": "sd-innovation",
+      "counterparty_organization_id": null,
+      "relationship_role": "declared_device_owner",
+      "market": "VN",
+      "valid_from": null,
+      "valid_until": null,
+      "product_reference": "58833",
+      "facility_id": null,
+      "is_transaction_evidence": false
+    },
+    {
+      "id": "medigroup-declarant-58833",
+      "evidence_ids": [
+        "evidence-medigroup-declarant-58833"
+      ],
+      "actor_organization_id": "medigroup-vn",
+      "counterparty_organization_id": null,
+      "relationship_role": "regulatory_submitter",
+      "market": "VN",
+      "valid_from": null,
+      "valid_until": null,
+      "product_reference": "58833",
+      "facility_id": null,
+      "is_transaction_evidence": false
+    }
+  ],
+  "source_documents": [
+    {
+      "id": "stago-history-us",
+      "title": "Stago U.S. corporate history",
+      "url": "https://www.stago-us.com/about-stago/stago-the-coagulation-company/stago-history/",
+      "publisher": "Stago",
+      "vintage": null,
+      "original_source_id": null,
+      "access": "public",
+      "rights": "link_and_facts_only",
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "stago-group",
+      "title": "Stago Group presentation",
+      "url": "https://www.stago-uk.com/about-stago/stago-group/",
+      "publisher": "Stago",
+      "vintage": null,
+      "original_source_id": null,
+      "access": "public",
+      "rights": "link_and_facts_only",
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "stago-ato",
+      "title": "Stago company development and transactions",
+      "url": "https://www.stago.com/sites/default/files/2023-07/Stago-ATO-Press-Release.pdf#page=2",
+      "publisher": "Stago",
+      "vintage": "2023-07",
+      "original_source_id": null,
+      "access": "public",
+      "rights": "link_and_facts_only",
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "stago-french-legal",
+      "title": "Diagnostica Stago legal notices",
+      "url": "https://www.stago.fr/rubriques-complementaires/mentions-legales/",
+      "publisher": "Stago",
+      "vintage": null,
+      "original_source_id": null,
+      "access": "public",
+      "rights": "link_and_facts_only",
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "fda-k852848",
+      "title": "FDA 510(k) K852848",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K852848",
+      "publisher": "U.S. FDA",
+      "vintage": "1985-10-10",
+      "original_source_id": "K852848",
+      "access": "public",
+      "rights": "link_and_facts_only",
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "fda-k942117",
+      "title": "FDA 510(k) K942117",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K942117",
+      "publisher": "U.S. FDA",
+      "vintage": "1995-02-01",
+      "original_source_id": "K942117",
+      "access": "public",
+      "rights": "link_and_facts_only",
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "fda-z2473-2025",
+      "title": "FDA STA Satellite recall record",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRes/res.cfm?id=215095",
+      "publisher": "U.S. FDA",
+      "vintage": "2025-08-28",
+      "original_source_id": "Z-2473-2025",
+      "access": "public",
+      "rights": "link_and_facts_only",
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "stago-rd",
+      "title": "Stago research and development centres",
+      "url": "https://www.stago.com/stago-group/stago-worldwide/research-development-centers/",
+      "publisher": "Stago",
+      "vintage": null,
+      "original_source_id": null,
+      "access": "public",
+      "rights": "link_and_facts_only",
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "stago-manufacturing",
+      "title": "Stago manufacturing sites",
+      "url": "https://www.stago.com/stago-group/stago-worldwide/manufacturing-plant/",
+      "publisher": "Stago",
+      "vintage": null,
+      "original_source_id": null,
+      "access": "public",
+      "rights": "link_and_facts_only",
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "stago-logistics",
+      "title": "Stago logistics centres",
+      "url": "https://www.stago.com/stago-group/stago-worldwide/logistics-center/",
+      "publisher": "Stago",
+      "vintage": null,
+      "original_source_id": null,
+      "access": "public",
+      "rights": "link_and_facts_only",
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "fr-taverny-00078",
+      "title": "French business register: Taverny secondary establishment",
+      "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/30515140900078",
+      "publisher": "French government / INSEE",
+      "vintage": "2026-11-25",
+      "original_source_id": "30515140900078",
+      "access": "public",
+      "rights": "link_and_facts_only",
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "sec-trinity-2013",
+      "title": "Trinity Biotech Form 20-F for fiscal 2013",
+      "url": "https://www.sec.gov/Archives/edgar/data/888721/000119312514136374/d710080d20f.htm",
+      "publisher": "Trinity Biotech via U.S. SEC",
+      "vintage": "2014",
+      "original_source_id": "0001193125-14-136374",
+      "access": "public",
+      "rights": "link_and_facts_only",
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "sd-aggregometer",
+      "title": "SD Innovation thrombo-aggregometer and distribution",
+      "url": "https://en.sd-innovation.fr/product_Agregometer.php",
+      "publisher": "SD Innovation",
+      "vintage": "2019-08-01",
+      "original_source_id": null,
+      "access": "public",
+      "rights": "link_and_facts_only",
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "vn-annex-70516871",
+      "title": "Stago product annex filed with the Vietnam medical-device portal",
+      "url": "https://vimda.moh.gov.vn/documents/10182/70498688/upload_00046786_1752121524173.pdf?fileId=70516871&version=1.0",
+      "publisher": "Stago via Vietnam Ministry of Health",
+      "vintage": "2024-10-25",
+      "original_source_id": "70516871",
+      "access": "public",
+      "rights": "link_and_facts_only",
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "vn-declaration-632785",
+      "title": "Vietnam device declaration 35.26-STG/MG, REF 00801",
+      "url": "https://vimda.moh.gov.vn/van-ban-cong-bo?_vanbancongbo_WAR_trangthietbiyteportlet_hoSoId=707825&_vanbancongbo_WAR_trangthietbiyteportlet_vanBanId=632785&_vanbancongbo_WAR_trangthietbiyteportlet_jspPage=%2Fhtml%2Fttbyte%2Fportlet%2Fvanbancongbo%2Fxemhoso_tuybien.jsp&p_p_id=vanbancongbo_WAR_trangthietbiyteportlet&p_p_lifecycle=0",
+      "publisher": "Medigroup Vietnam via Vietnam Ministry of Health",
+      "vintage": "2026-05-15",
+      "original_source_id": "632785",
+      "access": "public",
+      "rights": "link_and_facts_only",
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "vn-declaration-651213",
+      "title": "Vietnam device declaration 27.26-STG/MG, REF 58832",
+      "url": "https://vimda.moh.gov.vn/van-ban-cong-bo?_vanbancongbo_WAR_trangthietbiyteportlet_hoSoId=721082&_vanbancongbo_WAR_trangthietbiyteportlet_vanBanId=651213&_vanbancongbo_WAR_trangthietbiyteportlet_jspPage=%2Fhtml%2Fttbyte%2Fportlet%2Fvanbancongbo%2Fxemhoso_tuybien.jsp&p_p_id=vanbancongbo_WAR_trangthietbiyteportlet&p_p_lifecycle=0",
+      "publisher": "Medigroup Vietnam via Vietnam Ministry of Health",
+      "vintage": "2026-06-17",
+      "original_source_id": "651213",
+      "access": "public",
+      "rights": "link_and_facts_only",
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "vn-declaration-651212",
+      "title": "Vietnam device declaration 28.26-STG/MG, REF 58833",
+      "url": "https://vimda.moh.gov.vn/van-ban-cong-bo?_vanbancongbo_WAR_trangthietbiyteportlet_hoSoId=721083&_vanbancongbo_WAR_trangthietbiyteportlet_vanBanId=651212&_vanbancongbo_WAR_trangthietbiyteportlet_jspPage=%2Fhtml%2Fttbyte%2Fportlet%2Fvanbancongbo%2Fxemhoso_tuybien.jsp&p_p_id=vanbancongbo_WAR_trangthietbiyteportlet&p_p_lifecycle=0",
+      "publisher": "Medigroup Vietnam via Vietnam Ministry of Health",
+      "vintage": "2026-06-17",
+      "original_source_id": "651212",
+      "access": "public",
+      "rights": "link_and_facts_only",
+      "reviewed_on": "2026-12-01"
+    }
+  ],
+  "evidence_claims": [
+    {
+      "id": "evidence-stago-group",
+      "subject_table": "organizations",
+      "subject_id": "stago-group",
+      "document_id": "stago-group",
+      "section": "Company profile",
+      "summary": "Stago describes a group of companies.",
+      "limitation": "Not itself an assertion of a legal parent or equity ownership percentage.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-stago-fr",
+      "subject_table": "organizations",
+      "subject_id": "stago-fr",
+      "document_id": "stago-french-legal",
+      "section": "Legal notices",
+      "summary": "French legal notices give the SAS name and Nanterre registration number 305 151 409.",
+      "limitation": "Registration identification does not establish a product or shipment role.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-stago-us",
+      "subject_table": "organizations",
+      "subject_id": "stago-us",
+      "document_id": "stago-history-us",
+      "section": "1985 and 2000 milestones",
+      "summary": "Stago describes the founding and later name change of its U.S. business.",
+      "limitation": "The name-change date is known only to year precision.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-tcoag-de",
+      "subject_table": "organizations",
+      "subject_id": "tcoag-de",
+      "document_id": "stago-rd",
+      "section": "Tcoag Deutschland GmbH",
+      "summary": "Stago lists the named German operator and its Lemgo address.",
+      "limitation": "Directory is not a legal register or an FDA listing.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-tcoag-ie",
+      "subject_table": "organizations",
+      "subject_id": "tcoag-ie",
+      "document_id": "stago-rd",
+      "section": "Tcoag Ireland Limited",
+      "summary": "Stago lists the named Irish operator and its Bray address.",
+      "limitation": "Directory does not establish predecessor identity or transfer.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-dsrv-us",
+      "subject_table": "organizations",
+      "subject_id": "dsrv-us",
+      "document_id": "stago-manufacturing",
+      "section": "Reagents / Raw materials",
+      "summary": "Stago lists DSRV Inc. at Clarkston, Georgia.",
+      "limitation": "Do not join to a separate New Jersey address or FEI without exact evidence.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-stago-tianjin",
+      "subject_table": "organizations",
+      "subject_id": "stago-tianjin",
+      "document_id": "stago-manufacturing",
+      "section": "Instruments & Disposables",
+      "summary": "Stago lists the named Tianjin operator and address.",
+      "limitation": "Legal registry and parent shareholding have not been checked.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-agro-bio",
+      "subject_table": "organizations",
+      "subject_id": "agro-bio",
+      "document_id": "stago-manufacturing",
+      "section": "Raw materials",
+      "summary": "Stago lists Agro-Bio at La Ferté Saint Aubin.",
+      "limitation": "Directory name is not normalized to a specific legal registry identifier.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-biocytex",
+      "subject_table": "organizations",
+      "subject_id": "biocytex",
+      "document_id": "stago-rd",
+      "section": "Flow Cytometry",
+      "summary": "Stago lists BioCytex in Marseille.",
+      "limitation": "Directory name is not normalized to a specific legal registry identifier.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-synapse",
+      "subject_table": "organizations",
+      "subject_id": "synapse",
+      "document_id": "stago-rd",
+      "section": "Thrombin Generation",
+      "summary": "Stago lists Synapse in Maastricht.",
+      "limitation": "Directory name is not a verified legal identifier.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-hemosonics",
+      "subject_table": "organizations",
+      "subject_id": "hemosonics",
+      "document_id": "stago-ato",
+      "section": "Page 2: acquisitions",
+      "summary": "Stago identifies HemoSonics in its acquisitions history.",
+      "limitation": "Do not treat all regulatory name variations as the same location.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-trinity-biotech",
+      "subject_table": "organizations",
+      "subject_id": "trinity-biotech",
+      "document_id": "sec-trinity-2013",
+      "section": "Item 4 / History and Development",
+      "summary": "Trinity Biotech is the reporting group for the divestiture.",
+      "limitation": "Historical seller, not a member of Stago.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-medigroup-vn",
+      "subject_table": "organizations",
+      "subject_id": "medigroup-vn",
+      "document_id": "vn-annex-70516871",
+      "section": "PDF pages 1–2: authorization letter",
+      "summary": "Stago identifies a Vietnamese organization for placing or registering listed devices.",
+      "limitation": "This is not an importer-of-record determination.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-sd-innovation",
+      "subject_table": "organizations",
+      "subject_id": "sd-innovation",
+      "document_id": "sd-aggregometer",
+      "section": "Company footer and distribution network",
+      "summary": "SD Innovation identifies itself and distinguishes its international distributor.",
+      "limitation": "No equity affiliation is established.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-stago-us-american-bioproducts",
+      "subject_table": "organization_aliases",
+      "subject_id": "stago-us-american-bioproducts",
+      "document_id": "stago-history-us",
+      "section": "1985 and 2000 milestones",
+      "summary": "Stago says the American Bioproducts business became Diagnostica Stago, Inc. in 2000.",
+      "limitation": "Preserve the FDA's historical name; 2000 is not an exact legal effective date.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-group-stago-us",
+      "subject_table": "organization_relationships",
+      "subject_id": "group-stago-us",
+      "document_id": "stago-history-us",
+      "section": "Corporate milestones",
+      "summary": "Stago describes its U.S. business as formed in 1985.",
+      "limitation": "Direct legal parent and percentage unverified.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-group-biocytex",
+      "subject_table": "organization_relationships",
+      "subject_id": "group-biocytex",
+      "document_id": "stago-ato",
+      "section": "Page 2: acquisitions",
+      "summary": "Stago dates the BioCytex acquisition/integration to 1994.",
+      "limitation": "Exact effective day, buyer vehicle and current chain not independently verified.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-group-synapse",
+      "subject_table": "organization_relationships",
+      "subject_id": "group-synapse",
+      "document_id": "stago-ato",
+      "section": "Page 2: acquisitions",
+      "summary": "Stago dates the Synapse acquisition/integration to 2009.",
+      "limitation": "Exact effective day, buyer vehicle and current chain not independently verified.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-group-hemosonics",
+      "subject_table": "organization_relationships",
+      "subject_id": "group-hemosonics",
+      "document_id": "stago-ato",
+      "section": "Page 2: acquisitions",
+      "summary": "Stago dates its HemoSonics acquisition/integration to 2017.",
+      "limitation": "Exact effective day, buyer vehicle and current chain not independently verified.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-group-dsrv",
+      "subject_table": "organization_relationships",
+      "subject_id": "group-dsrv",
+      "document_id": "stago-group",
+      "section": "Group companies",
+      "summary": "Stago includes DSRV in its group company list.",
+      "limitation": "Date, legal parent and percentage unverified.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-group-agro-bio",
+      "subject_table": "organization_relationships",
+      "subject_id": "group-agro-bio",
+      "document_id": "stago-group",
+      "section": "Group companies",
+      "summary": "Stago includes Agro-Bio in its group company list.",
+      "limitation": "Date, legal parent and percentage unverified.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-trinity-coagulation-asset-sale",
+      "subject_table": "organization_relationships",
+      "subject_id": "trinity-coagulation-asset-sale",
+      "document_id": "sec-trinity-2013",
+      "section": "Item 5 / Gain on divestiture",
+      "summary": "Trinity reported an April 2010 sale covering specific subsidiaries and coagulation assets and an assignment of Bray leasing arrangements.",
+      "limitation": "Does not establish Stago ownership of Trinity, Biopool US or all their products; does not assert the buyer legal vehicle.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-asnieres-theresa",
+      "subject_table": "facilities",
+      "subject_id": "asnieres-theresa",
+      "document_id": "stago-french-legal",
+      "section": "Legal notices",
+      "summary": "Asnières-sur-Seine headquarters is documented at the stated street address.",
+      "limitation": "No geocoded point, import route, product-level role or date interval inferred.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-asnieres-theresa-activity",
+      "subject_table": "facility_activities",
+      "subject_id": "asnieres-theresa-activity",
+      "document_id": "stago-french-legal",
+      "section": "Legal notices",
+      "summary": "Source categorizes this address as headquarters.",
+      "limitation": "This is a reported address activity, not an inference about every Stago product.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-parsippany-century",
+      "subject_table": "facilities",
+      "subject_id": "parsippany-century",
+      "document_id": "fda-z2473-2025",
+      "section": "Recalling firm and FEI",
+      "summary": "Parsippany / 5 Century Drive is documented at the stated street address.",
+      "limitation": "No geocoded point, import route, product-level role or date interval inferred.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-parsippany-century-activity",
+      "subject_table": "facility_activities",
+      "subject_id": "parsippany-century-activity",
+      "document_id": "fda-z2473-2025",
+      "section": "Recalling firm and FEI",
+      "summary": "Source categorizes this address as recalling firm address.",
+      "limitation": "This is a reported address activity, not an inference about every Stago product.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-taverny-pecqueur",
+      "subject_table": "facilities",
+      "subject_id": "taverny-pecqueur",
+      "document_id": "stago-manufacturing",
+      "section": "Reagents",
+      "summary": "Taverny reagent manufacturing is documented at the stated street address.",
+      "limitation": "No geocoded point, import route, product-level role or date interval inferred.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-taverny-pecqueur-activity",
+      "subject_table": "facility_activities",
+      "subject_id": "taverny-pecqueur-activity",
+      "document_id": "stago-manufacturing",
+      "section": "Reagents",
+      "summary": "Source categorizes this address as reagent manufacturing.",
+      "limitation": "This is a reported address activity, not an inference about every Stago product.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-gennevilliers-roche",
+      "subject_table": "facilities",
+      "subject_id": "gennevilliers-roche",
+      "document_id": "stago-manufacturing",
+      "section": "Instruments & Disposables",
+      "summary": "Gennevilliers instruments is documented at the stated street address.",
+      "limitation": "No geocoded point, import route, product-level role or date interval inferred.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-gennevilliers-roche-activity",
+      "subject_table": "facility_activities",
+      "subject_id": "gennevilliers-roche-activity",
+      "document_id": "stago-manufacturing",
+      "section": "Instruments & Disposables",
+      "summary": "Source categorizes this address as instruments and disposables manufacturing.",
+      "limitation": "This is a reported address activity, not an inference about every Stago product.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-saint-ouen-bethunes",
+      "subject_table": "facilities",
+      "subject_id": "saint-ouen-bethunes",
+      "document_id": "stago-logistics",
+      "section": "Diagnostica Stago",
+      "summary": "Saint-Ouen-l'Aumône logistics is documented at the stated street address.",
+      "limitation": "No geocoded point, import route, product-level role or date interval inferred.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-saint-ouen-bethunes-activity",
+      "subject_table": "facility_activities",
+      "subject_id": "saint-ouen-bethunes-activity",
+      "document_id": "stago-logistics",
+      "section": "Diagnostica Stago",
+      "summary": "Source categorizes this address as logistics.",
+      "limitation": "This is a reported address activity, not an inference about every Stago product.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-mount-olive-waterloo",
+      "subject_table": "facilities",
+      "subject_id": "mount-olive-waterloo",
+      "document_id": "stago-logistics",
+      "section": "Diagnostica Stago Inc. Distribution",
+      "summary": "Mount Olive distribution is documented at the stated street address.",
+      "limitation": "No geocoded point, import route, product-level role or date interval inferred.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-mount-olive-waterloo-activity",
+      "subject_table": "facility_activities",
+      "subject_id": "mount-olive-waterloo-activity",
+      "document_id": "stago-logistics",
+      "section": "Diagnostica Stago Inc. Distribution",
+      "summary": "Source categorizes this address as distribution.",
+      "limitation": "This is a reported address activity, not an inference about every Stago product.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-lemgo-lehbrinksweg",
+      "subject_table": "facilities",
+      "subject_id": "lemgo-lehbrinksweg",
+      "document_id": "stago-rd",
+      "section": "Tcoag Deutschland GmbH",
+      "summary": "Lemgo instruments and consumables is documented at the stated street address.",
+      "limitation": "No geocoded point, import route, product-level role or date interval inferred.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-lemgo-lehbrinksweg-activity",
+      "subject_table": "facility_activities",
+      "subject_id": "lemgo-lehbrinksweg-activity",
+      "document_id": "stago-rd",
+      "section": "Tcoag Deutschland GmbH",
+      "summary": "Source categorizes this address as research and development.",
+      "limitation": "This is a reported address activity, not an inference about every Stago product.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-bray-southern-cross",
+      "subject_table": "facilities",
+      "subject_id": "bray-southern-cross",
+      "document_id": "stago-rd",
+      "section": "Tcoag Ireland Limited",
+      "summary": "Bray reagents and instruments is documented at the stated street address.",
+      "limitation": "No geocoded point, import route, product-level role or date interval inferred.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-bray-southern-cross-activity",
+      "subject_table": "facility_activities",
+      "subject_id": "bray-southern-cross-activity",
+      "document_id": "stago-rd",
+      "section": "Tcoag Ireland Limited",
+      "summary": "Source categorizes this address as research and development.",
+      "limitation": "This is a reported address activity, not an inference about every Stago product.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-clarkston-park-north",
+      "subject_table": "facilities",
+      "subject_id": "clarkston-park-north",
+      "document_id": "stago-manufacturing",
+      "section": "Reagents / Raw materials",
+      "summary": "Clarkston reagents and raw materials is documented at the stated street address.",
+      "limitation": "No geocoded point, import route, product-level role or date interval inferred.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-clarkston-park-north-activity",
+      "subject_table": "facility_activities",
+      "subject_id": "clarkston-park-north-activity",
+      "document_id": "stago-manufacturing",
+      "section": "Reagents / Raw materials",
+      "summary": "Source categorizes this address as reagents and raw materials manufacturing.",
+      "limitation": "This is a reported address activity, not an inference about every Stago product.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-tianjin-jing-si",
+      "subject_table": "facilities",
+      "subject_id": "tianjin-jing-si",
+      "document_id": "stago-manufacturing",
+      "section": "Instruments & Disposables",
+      "summary": "Tianjin instruments and disposables is documented at the stated street address.",
+      "limitation": "No geocoded point, import route, product-level role or date interval inferred.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-tianjin-jing-si-activity",
+      "subject_table": "facility_activities",
+      "subject_id": "tianjin-jing-si-activity",
+      "document_id": "stago-manufacturing",
+      "section": "Instruments & Disposables",
+      "summary": "Source categorizes this address as instruments and disposables manufacturing.",
+      "limitation": "This is a reported address activity, not an inference about every Stago product.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-ferte-aubin-chavannerie",
+      "subject_table": "facilities",
+      "subject_id": "ferte-aubin-chavannerie",
+      "document_id": "stago-manufacturing",
+      "section": "Raw materials",
+      "summary": "La Ferté Saint Aubin raw materials is documented at the stated street address.",
+      "limitation": "No geocoded point, import route, product-level role or date interval inferred.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-ferte-aubin-chavannerie-activity",
+      "subject_table": "facility_activities",
+      "subject_id": "ferte-aubin-chavannerie-activity",
+      "document_id": "stago-manufacturing",
+      "section": "Raw materials",
+      "summary": "Source categorizes this address as raw materials manufacturing.",
+      "limitation": "This is a reported address activity, not an inference about every Stago product.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-marseille-armee-afrique",
+      "subject_table": "facilities",
+      "subject_id": "marseille-armee-afrique",
+      "document_id": "stago-rd",
+      "section": "Flow Cytometry",
+      "summary": "Marseille flow cytometry is documented at the stated street address.",
+      "limitation": "No geocoded point, import route, product-level role or date interval inferred.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-marseille-armee-afrique-activity",
+      "subject_table": "facility_activities",
+      "subject_id": "marseille-armee-afrique-activity",
+      "document_id": "stago-rd",
+      "section": "Flow Cytometry",
+      "summary": "Source categorizes this address as research and development.",
+      "limitation": "This is a reported address activity, not an inference about every Stago product.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-maastricht-oxfordlaan",
+      "subject_table": "facilities",
+      "subject_id": "maastricht-oxfordlaan",
+      "document_id": "stago-rd",
+      "section": "Thrombin Generation",
+      "summary": "Maastricht thrombin-generation research is documented at the stated street address.",
+      "limitation": "No geocoded point, import route, product-level role or date interval inferred.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-maastricht-oxfordlaan-activity",
+      "subject_table": "facility_activities",
+      "subject_id": "maastricht-oxfordlaan-activity",
+      "document_id": "stago-rd",
+      "section": "Thrombin Generation",
+      "summary": "Source categorizes this address as research and development.",
+      "limitation": "This is a reported address activity, not an inference about every Stago product.",
+      "observed_on": null,
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-parsippany-fda-fei-2245451",
+      "subject_table": "facility_identifiers",
+      "subject_id": "parsippany-fda-fei-2245451",
+      "document_id": "fda-z2473-2025",
+      "section": "FEI and Recalling Firm, record Z-2473-2025",
+      "summary": "FDA's recall record associates FEI 2245451 with Diagnostica Stago, Inc. at 5 Century Drive.",
+      "limitation": "The identifier is tied to the reported recalling firm; no specific physical manufacturing or customs role inferred.",
+      "observed_on": "2025-08-28",
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-taverny-siret-30515140900078",
+      "subject_table": "facility_identifiers",
+      "subject_id": "taverny-siret-30515140900078",
+      "document_id": "fr-taverny-00078",
+      "section": "Legal facts of secondary establishment",
+      "summary": "French register links active SIRET 30515140900078 to Diagnostica Stago at Rue Constantin Pecqueur in the Les Châtaigniers industrial area.",
+      "limitation": "Public register reports the industrial zone and street; separate SIRET 30515140900144 in Taverny is not cross-matched.",
+      "observed_on": "2026-11-25",
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-parsippany-jefferson-1985",
+      "subject_table": "address_observations",
+      "subject_id": "parsippany-jefferson-1985",
+      "document_id": "fda-k852848",
+      "section": "Applicant and decision date",
+      "summary": "The K852848 clearance identifies American Bioproducts Co. at 601 N. Jefferson Road on October 10, 1985.",
+      "limitation": "No link to a physical facility, FEI, manufacture or importer is established.",
+      "observed_on": "1985-10-10",
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-parsippany-century-1995",
+      "subject_table": "address_observations",
+      "subject_id": "parsippany-century-1995",
+      "document_id": "fda-k942117",
+      "section": "Applicant and decision date",
+      "summary": "K942117 lists American Bioproducts Co. at 5 Century Drive in the FDA decision dated February 1, 1995.",
+      "limitation": "The source spells the city Parisppany. Address match does not backdate the later FEI or prove a manufacturing activity.",
+      "observed_on": "1995-02-01",
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-medigroup-authorization-2024",
+      "subject_table": "trading_relationships",
+      "subject_id": "medigroup-authorization-2024",
+      "document_id": "vn-annex-70516871",
+      "section": "PDF pages 1–2",
+      "summary": "Stago authorized Medigroup Vietnam for placement/registration of devices in the annex.",
+      "limitation": "Authorization is limited to the listed devices and expires as stated; not a shipment or customs role.",
+      "observed_on": "2024-10-25",
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-medigroup-00801-2026",
+      "subject_table": "trading_relationships",
+      "subject_id": "medigroup-00801-2026",
+      "document_id": "vn-declaration-632785",
+      "section": "Submitter and product fields",
+      "summary": "Medigroup Vietnam submitted the declaration dated April 29, 2026 for STA Maxi Reducer, REF 00801, published May 15.",
+      "limitation": "This product-specific filing is not a blanket renewal of the 2024 letter; not importer of record.",
+      "observed_on": "2026-04-29",
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-lemgo-makes-00801",
+      "subject_table": "trading_relationships",
+      "subject_id": "lemgo-makes-00801",
+      "document_id": "vn-declaration-632785",
+      "section": "Manufacturing establishment and product fields",
+      "summary": "The Vietnam declaration identifies Tcoag Deutschland GmbH at the stated Lemgo address for REF 00801.",
+      "limitation": "Vietnam filing; not evidence of any specific shipment, U.S. lot, or FDA facility identifier.",
+      "observed_on": "2026-04-29",
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-sd-innovation-manufactures-58832",
+      "subject_table": "trading_relationships",
+      "subject_id": "sd-innovation-manufactures-58832",
+      "document_id": "vn-annex-70516871",
+      "section": "PDF page 14: Attached product list No. 2",
+      "summary": "Stago's annex lists SD Innovation as maker of TA-8V under Stago catalogue reference 58832.",
+      "limitation": "Do not infer Stago ownership, a particular production facility or U.S. marketing/shipments.",
+      "observed_on": "2024-10-25",
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-stago-distributes-sd-aggregometer",
+      "subject_table": "trading_relationships",
+      "subject_id": "stago-distributes-sd-aggregometer",
+      "document_id": "sd-aggregometer",
+      "section": "Network of distributors",
+      "summary": "SD Innovation describes Diagnostica Stago S.A.S. as an international distributor of the aggregometer.",
+      "limitation": "Distribution territory details and current agreement not verified; this page does not name SKUs.",
+      "observed_on": "2019-08-01",
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-frouard-eiffel-energie",
+      "subject_table": "facilities",
+      "subject_id": "frouard-eiffel-energie",
+      "document_id": "vn-declaration-651212",
+      "section": "Manufacturing establishment",
+      "summary": "The declaration identifies SD Innovation SAS and the Frouard manufacturing address for TA-4V.",
+      "limitation": "External manufacturer site, not a Stago-owned facility or customs shipment observation.",
+      "observed_on": "2026-05-26",
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-frouard-aggregometer-manufacturing",
+      "subject_table": "facility_activities",
+      "subject_id": "frouard-aggregometer-manufacturing",
+      "document_id": "vn-declaration-651212",
+      "section": "Manufacturing establishment",
+      "summary": "Vietnam declaration records a product-specific manufacturing activity for TA-4V at this address.",
+      "limitation": "Not evidence that other product lines are made at this site.",
+      "observed_on": "2026-05-26",
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-stago-device-owner-00801",
+      "subject_table": "trading_relationships",
+      "subject_id": "stago-device-owner-00801",
+      "document_id": "vn-declaration-632785",
+      "section": "Device owner and product fields",
+      "summary": "The filing names Diagnostica Stago S.A.S. as device owner for REF 00801.",
+      "limitation": "Device ownership is not facility ownership, a shipment, or a customs role.",
+      "observed_on": "2026-04-29",
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-frouard-makes-58832",
+      "subject_table": "trading_relationships",
+      "subject_id": "frouard-makes-58832",
+      "document_id": "vn-declaration-651213",
+      "section": "Manufacturing establishment and product fields",
+      "summary": "The declaration names SD Innovation SAS as manufacturing establishment for TA-8V, REF 58832, at Frouard.",
+      "limitation": "No ownership by Stago, U.S. marketing or shipment inferred.",
+      "observed_on": "2026-05-26",
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-sd-device-owner-58832",
+      "subject_table": "trading_relationships",
+      "subject_id": "sd-device-owner-58832",
+      "document_id": "vn-declaration-651213",
+      "section": "Device owner and product fields",
+      "summary": "The declaration names SD Innovation SAS as device owner for REF 58832.",
+      "limitation": "Do not infer ownership of the manufacturer by a distributor.",
+      "observed_on": "2026-05-26",
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-medigroup-declarant-58832",
+      "subject_table": "trading_relationships",
+      "subject_id": "medigroup-declarant-58832",
+      "document_id": "vn-declaration-651213",
+      "section": "Submitter and product fields",
+      "summary": "Medigroup Vietnam submitted the declaration for REF 58832.",
+      "limitation": "Regulatory submitter, not customs importer of record.",
+      "observed_on": "2026-05-26",
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-frouard-makes-58833",
+      "subject_table": "trading_relationships",
+      "subject_id": "frouard-makes-58833",
+      "document_id": "vn-declaration-651212",
+      "section": "Manufacturing establishment and product fields",
+      "summary": "The declaration names SD Innovation SAS as manufacturing establishment for TA-4V, REF 58833, at Frouard.",
+      "limitation": "No ownership by Stago, U.S. marketing or shipment inferred.",
+      "observed_on": "2026-05-26",
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-sd-device-owner-58833",
+      "subject_table": "trading_relationships",
+      "subject_id": "sd-device-owner-58833",
+      "document_id": "vn-declaration-651212",
+      "section": "Device owner and product fields",
+      "summary": "The declaration names SD Innovation SAS as device owner for REF 58833.",
+      "limitation": "Do not infer ownership of the manufacturer by a distributor.",
+      "observed_on": "2026-05-26",
+      "status": "directly_documented"
+    },
+    {
+      "id": "evidence-medigroup-declarant-58833",
+      "subject_table": "trading_relationships",
+      "subject_id": "medigroup-declarant-58833",
+      "document_id": "vn-declaration-651212",
+      "section": "Submitter and product fields",
+      "summary": "Medigroup Vietnam submitted the declaration for REF 58833.",
+      "limitation": "Regulatory submitter, not customs importer of record.",
+      "observed_on": "2026-05-26",
+      "status": "directly_documented"
+    }
+  ],
+  "source_coverage": [
+    {
+      "id": "corporate-consolidation",
+      "scope": "Legal ownership and beneficial ownership",
+      "status": "partial",
+      "limitation": "Dated corporate facts do not establish direct equity chains or current ownership percentages."
+    },
+    {
+      "id": "facility-global",
+      "scope": "Global sites and site IDs",
+      "status": "partial",
+      "limitation": "Only street locations from selected published sources included; no coordinates, no census, independently confirm additional FDA and foreign IDs."
+    },
+    {
+      "id": "past-applicant",
+      "scope": "Historical U.S. applicant addresses",
+      "status": "partial",
+      "limitation": "Two selected FDA decisions, not a complete 510(k) history or FEI crosswalk."
+    },
+    {
+      "id": "partner-case-reports",
+      "scope": "Product-specific partner and manufacturing roles",
+      "status": "partial",
+      "limitation": "Selected Vietnam and company disclosures; no shipment, importer of record, or supply contract established."
+    },
+    {
+      "id": "lemgo-fei",
+      "scope": "Lemgo FDA establishment identifier",
+      "status": "not_evaluated",
+      "limitation": "No independently verified FDA FEI in this cut; identifier omitted."
+    },
+    {
+      "id": "trade-partner-importer",
+      "scope": "Customs importer of record and supplier census",
+      "status": "not_evaluated",
+      "limitation": "Not observed in this pilot; unknown is not zero."
+    }
+  ]
+}
