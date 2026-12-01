@@ -1,0 +1,21 @@
+{
+  "observation": {
+    "id": "fda-refusal-line-ca5a98fe036e92e7ea23",
+    "fei": "3009022753",
+    "name": "Tcoag Ireland Limited",
+    "date": "2026-04-21",
+    "dataRecord": 50318,
+    "physicalLine": 50319,
+    "line1": "Southern Cross Road",
+    "line2": "",
+    "locality": "Bray",
+    "province": "Co. WICKLOW",
+    "country": "IE"
+  },
+  "source": {
+    "group": "2024-present",
+    "member": "REFUSAL_ENTRY_2024-Oct2026.csv",
+    "url": "https://www.accessdata.fda.gov/scripts/ImportRefusals/downloads/Import_Refusal_2024-present.zip",
+    "sha256": "3600b9473c27352272a1abb58593331681cda5f3bf6260fdd5438212e33b164a"
+  }
+}
