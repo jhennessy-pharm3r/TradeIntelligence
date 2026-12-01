@@ -1,0 +1,59 @@
+{
+  "packagingDate": "2026-11-30",
+  "retrievedOn": "2026-12-01",
+  "jurisdiction": "US",
+  "publisher": "U.S. Food and Drug Administration",
+  "layoutUrl": "https://www.fda.gov/medical-devices/medical-device-establishment-registration-device-registration-and-listing/establishment-registration-and-medical-device-listing-files-download",
+  "fileId": "1597742044",
+  "manufacturer": {
+    "fei": "3001573851",
+    "name": "Diagnostica Stago - Gennevilliers",
+    "registrationKey": "79431",
+    "registrationNumber": "8043723",
+    "filedCountry": "FR",
+    "record": 29207
+  },
+  "importer": {
+    "fei": "2245451",
+    "name": "DIAGNOSTICA STAGO, INC.",
+    "registrationKey": "12815",
+    "registrationNumber": "2245451",
+    "filedCountry": "US",
+    "record": 71
+  },
+  "effectiveStart": null,
+  "effectiveEnd": null,
+  "sources": [
+    {
+      "kind": "registration",
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Registration.zip",
+      "sha256": "6b6f3f62e4cbb101bf6d52a90087dbeb6314138e4de4dd7a58c75dbde5976cfd",
+      "member": "Registration.txt"
+    },
+    {
+      "kind": "manufacturer_report",
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Reg_Imp_ID_by_Manu.zip",
+      "sha256": "b21bcab768593b6023213613e4dc13ed8a6ece564b443641d16cc9cf7b1e4480",
+      "member": "Reg_Imp_ID_by_Manu.txt"
+    },
+    {
+      "kind": "importer_report",
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Manu_ID_by_Imp.zip",
+      "sha256": "0c8fd2bc3c892bc48c638d75e88dbae8a41205e135596c2827f519af0f1615c7",
+      "member": "Manu_ID_by_Imp.txt"
+    }
+  ],
+  "reports": [
+    {
+      "kind": "manufacturer_report",
+      "title": "Registered Importers Identified by Manufacturer",
+      "record": 115070
+    },
+    {
+      "kind": "importer_report",
+      "title": "Manufacturers Identified by Importers",
+      "record": 90355,
+      "rowId": "72271"
+    }
+  ]
+}

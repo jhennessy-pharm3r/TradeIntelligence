@@ -1,0 +1,70 @@
+import {expect,test} from '@playwright/test';
+import {readdirSync,readFileSync} from 'node:fs';
+import {join} from 'node:path';
+
+test('offline 320px FDA role observation is shared only by the two exact facility records, independent of listings and recalls',async({page,context},testInfo)=>{
+  const outbound:string[]=[];
+  await context.route('**/*',r=>{
+    const u=new URL(r.request().url());
+    if(u.hostname==='127.0.0.1')return r.continue();
+    outbound.push(u.href);return r.abort();
+  });
+  await page.setViewportSize({width:320,height:820});
+  await page.goto('/#/organization?q=Gennevilliers&country=US');
+  const reader=page.getByRole('region',{name:'FDA facility address records'});
+  const detail=reader.getByRole('article',{name:'Diagnostica Stago - Gennevilliers'});
+  const section=reader.getByRole('region',{name:'FDA-reported manufacturer and importer'});
+  const list=reader.getByRole('list',{name:'FDA establishment IDs in view'});
+  await list.getByRole('link',{name:/3001573851/}).press('Enter');
+  await expect(detail).toBeFocused();
+  await expect(page).toHaveURL(/#\/organization\?q=Gennevilliers&country=US&record=fda-facility-3001573851$/);
+  await section.getByText('Read the archived FDA role observation',{exact:true}).press('Enter');
+  for(const label of ['Manufacturer identified by importer','Importer identified by manufacturer','2026-11-30','2026-12-01','Not reported']){
+    await expect(section.getByText(label,{exact:true})).toBeVisible();
+  }
+  await expect(section).toContainText('FDA registration key 79431; filed country FR');
+  await expect(section).toContainText('FDA registration key 12815; filed country US');
+  await expect(section).toContainText('1597742044 (internal FDA file key, not a product REF, UDI, or customs identifier)');
+  await expect(section).toContainText('Reg_Imp_ID_by_Manu.txt, logical record 115070');
+  await expect(section).toContainText('Manu_ID_by_Imp.txt, logical record 90355');
+  await expect(section).toContainText('customs importer-of-record status, or any shipment');
+  await section.getByText('Show FDA archive fingerprints and original links',{exact:true}).click();
+  await expect(section.getByRole('link',{name:/FDA .*\.txt ZIP/})).toHaveCount(3);
+  await expect(section).toContainText('b21bcab768593b6023213613e4dc13ed8a6ece564b443641d16cc9cf7b1e4480');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await section.screenshot({path:testInfo.outputPath('reported-fda-manufacturer-importer-320px.png')});
+  await expect(section).toContainText('outside your current search; clears search only');
+  await section.getByRole('link',{name:'Open companion FDA facility record for FEI 2245451'}).click();
+  await expect(page).toHaveURL(/#\/organization\?country=US&record=fda-facility-2245451$/);
+  await expect(reader.getByRole('heading',{name:'FDA device listings: selected equipment'})).toBeVisible();
+  await expect(reader.getByRole('heading',{name:'FDA device recall records for this FEI'})).toBeVisible();
+  await expect(section.getByText('2026-11-30',{exact:true})).toBeHidden();
+  await section.getByText('Read the archived FDA role observation',{exact:true}).click();
+  await expect(section).toContainText('FDA registration key 79431; filed country FR');
+  await page.goBack();
+  await expect(detail).toBeVisible();
+  await expect(page.getByLabel('Evidence jurisdiction')).toHaveValue('US');
+  await expect(page.getByRole('search').getByLabel('Search published evidence')).toHaveValue('Gennevilliers');
+  await page.goBack();
+  await expect(list.getByRole('link',{name:/3001573851/})).toBeVisible();
+  await page.goto('/#/organization?country=US&record=fda-facility-3003565434');
+  await expect(reader.getByRole('article',{name:'Diagnostica Stago - Taverny'})).toBeVisible();
+  await expect(section).toHaveCount(0);
+  await page.goto('/#/organization?country=US&record=fda-facility-3009022753');
+  await expect(reader.getByRole('article',{name:'Unresolved in this snapshot'})).toBeVisible();
+  await expect(section).toHaveCount(0);
+  expect(outbound).toEqual([]);
+});
+
+test('built assets exclude the importer proof inventory, probe counts and unadmitted keys',()=>{
+  const js=readdirSync('dist',{recursive:true}).filter(p=>String(p).endsWith('.js'))
+    .map(p=>readFileSync(join('dist',String(p)),'utf8')).join('\n');
+  expect(js).toContain('1597742044');
+  expect(js).toContain('115070');
+  for(const marker of [
+    'other_exact_pair_source_rows_not_admitted','other_pairs_unassessed','candidate_pairs','importer_report_only_file_ids',
+    'manufacturer_report_only_file_ids','admitted_role_source_rows','distinct_pair_file_ids',
+    'data/stago/importer_relationships/normalized.json','d7cb94ac5d234b56e173d4d4fc3f4aae6c9c0f319d509e2ddae338b8e9370522',
+    '2019578742','1816693842'
+  ])expect(js).not.toContain(marker);
+});

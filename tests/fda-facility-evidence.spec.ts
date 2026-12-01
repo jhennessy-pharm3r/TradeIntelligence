@@ -18,12 +18,13 @@ test('read the exact FDA facility snapshot and unresolved keys at 320px without 
   const detail=reader.getByRole('article',{name:'Diagnostica Stago - Gennevilliers'});
   await expect(detail).toBeFocused();
   await expect(page).toHaveURL(/record=fda-facility-3001573851/);
-  for(const text of ['8043723','125 avenue Louis Roche','2027','2026-11-30','Registration.txt, record 29207 (header included)']){
+  for(const text of ['8043723','125 avenue Louis Roche','2027','Registration.txt, record 29207 (header included)']){
     await expect(detail.getByText(text,{exact:true})).toBeVisible();
   }
+  await expect(detail.locator(':scope > dl').getByText('2026-11-30',{exact:true})).toBeVisible();
   await expect(detail.getByText(/One returned device-listing record/)).toBeVisible();
   await detail.getByText('Show FDA source archive fingerprint',{exact:true}).click();
-  await expect(detail.getByText('6b6f3f62e4cbb101bf6d52a90087dbeb6314138e4de4dd7a58c75dbde5976cfd',{exact:true})).toBeVisible();
+  await expect(detail.locator(':scope > details').getByText('6b6f3f62e4cbb101bf6d52a90087dbeb6314138e4de4dd7a58c75dbde5976cfd',{exact:true})).toBeVisible();
   await expect(detail.getByRole('link',{name:/Open FDA registration ZIP/})).toHaveAttribute('href',/premarket\/ftparea\/Registration\.zip$/);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await page.reload();
