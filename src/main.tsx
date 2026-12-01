@@ -9,6 +9,7 @@ import {catalogueLabel} from './catalogue-policy';
 import {CatalogueSourceReader} from './CatalogueSourceReader';
 import {OrganizationStructure,FunctionalRoleDetails} from './OrganizationStructure';
 import {DecisionEvidence} from './DecisionEvidence';
+import {SdsIndexCoverage} from './SdsIndexCoverage';
 import {MarketEvidenceDetails} from './MarketEvidence';
 import {RefusalChargeEvidence} from './RefusalChargeEvidence';
 import {corporateKinds} from './partner-policy';
@@ -125,6 +126,7 @@ function App(){
             {route.record&&!detail&&<div role="status" className="notice">This evidence record is unavailable in the current view. <a href={layoutLink(route.page)}>Clear record selection</a></div>}
             </section>
 
+            {route.page==='evidence'&&!filtering&&!route.record&&<SdsIndexCoverage/>}
             {route.page==='evidence'&&<section className="ledger" aria-labelledby="source-coverage"><div className="ledger-title"><div><p className="kicker">SOURCE REGISTER</p><h2 id="source-coverage">Public sources in view</h2></div><span>{visibleMetrics.sources} {visibleMetrics.sources===1?'source':'sources'}</span></div>{sourceRecords.length?<ul className="records">{sourceRecords.map(s=>{
               const records=recordsBySource.get(s.id)!;
               return <li key={s.id}><a href={layoutLink('evidence',records[0].id)} aria-label={records[0].catalogueScope?s.title+' · Read REF '+records[0].relatedKey+' in app':undefined}><div><small>{s.publisher} · {s.accessMethod==='original-bytes'?'Original bytes verified':s.accessMethod==='official-index'?'Official indexed record':'First-party record'}</small><strong>{s.title}</strong></div><span>{records.length} {records.length===1?'finding':'findings'} ↗</span></a></li>;
