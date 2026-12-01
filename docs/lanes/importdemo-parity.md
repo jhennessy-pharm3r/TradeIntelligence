@@ -19,6 +19,10 @@ Scope: both owner-requested public entry points, [Stago](https://jhennessy-pharm
 | HTS and tariff history (K) | 125 current reference rows, 5 normalized dated releases; archives and benchmarks are separate source evidence | Not integrated in the bounded demo. Replay official edition/code/rate columns as standalone reference only, with effective dates and legal scope. No automatic FDA-code-to-HTS mapping, Stago/SKU attribution, or duty calculation without the requisite independent evidence. |
 | Interface behavior and verification (A/I/M) | Inline Stago views; Regulated Materials routes, URL/filter behavior, evidence details, source gates, scoped export; relationship logic in a separate JS module | Preserve meaning in TradeIntelligence’s own components. Test responsive drill-through, browser Back, record links and no outbound requirement for in-app evidence. Exports, geography, coverage counts and status must use the current scoped release and not conflate unavailable with zero. |
 
+## Exact path dispositions
+
+Use the [34-path acceptance ledger](../parity/importdemo-path-disposition.md) for the later Git baseline, method/row scope, verified projections, and remaining logic and data gates. The earlier #22 comparison above remains a historical milestone.
+
 ## Reproduce and close
 
 From TradeIntelligence run: `node scripts/audit-importdemo-parity.mjs <local ImportDemo checkout> docs/parity/importdemo-runtime-lock.json --check`. The audit reads the pinned Git objects, not the working tree. `node --test tests/importdemo-parity.test.mjs` checks inventory shape, distinct source grain and pinned scope. Neither command imports rows to the published application.
