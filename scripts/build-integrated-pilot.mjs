@@ -1,3 +1,4 @@
+import {insertSource,insertRows,insertClaim} from '../src/vn-equipment-insert-policy.ts';
 import {orderCatalogueClaims,orderCatalogueSource2024,orderCatalogueSource2025} from '../src/catalogue-order-policy.ts';
 import {decisionSource,decisionRows,decisionClaim} from '../src/decision-policy.ts';
 import {marketSources,marketClaims} from '../src/market-evidence.ts';
@@ -206,6 +207,14 @@ for(const row of orderCatalogueClaims){
     throw Error('Duplicate catalogue edition/REF '+row.id);
   claims.push(row);
 }
+if(sourceMap.has(insertSource.id))throw Error('Duplicate Vietnam insert source');
+sourceMap.set(insertSource.id,insertSource);
+for(const row of insertRows){
+  const claim=insertClaim(row);
+  if(claims.some(c=>c.id===claim.id)||!claims.some(c=>c.catalogueScope&&c.relatedKey===row.ref))
+    throw Error('No distinct matched catalogue identifier for indexed insert '+row.ref);
+  claims.push(claim);
+}
 const sources=[...sourceMap.values()];
 const refusalArchives=g.import_refusals.archives;
 const shipmentPeriods=g.shipment_details.periods;
@@ -223,12 +232,12 @@ const coverage=baseline.coverage.map(x=>({
  status:claims.some(c=>c.topic===x.topic)?'pilot':'not_assessed',
  scope:({
   organization:'Pilot evidence: dated Stago Group ownership milestones, selected group affiliations, subsidiaries, acquisitions, a merger, a former name, market history and product-specific group roles. Not a full ownership, corporate or facility registry.',
-  products:'Pilot evidence: 30 distinct references in 57 selected observations across four catalogue files plus four selected U.S. AccessGUDID identity records across two different catalogue numbers and nine dated U.S. FDA decision records (one historical pilot and eight reviewed JPA records). Publication regions are not regulatory jurisdictions or evidence of local sale or authorization.',
+  products:'Pilot evidence: 30 distinct references in 57 selected observations across four catalogue files plus four selected U.S. AccessGUDID identity records across two different catalogue numbers and nine dated U.S. FDA decision records (one historical pilot and eight reviewed JPA records), and three indexed Vietnam product inserts. Publication regions are not regulatory jurisdictions or evidence of local sale or authorization.',
   trade:'Two FDA refusal lines independently replayed from original archives. No Shipment Details observations or refusal rates are published.',
   partners:'No verified external partners are admitted yet. A role in a filing or distribution listing does not establish group affiliation or independence. Group roles are in Organization; roles with unverified affiliation remain in Product Passports or the Evidence Library.'
  })[x.topic]??x.scope
 }));
-const release={...baseline,schemaVersion:'0.9',tradeCoverage,sources,claims,coverage,receipt:{sourceRecords:sources.length,downloaded:sources.filter(s=>s.accessMethod==='original-bytes').length,parsed:claims.length,rejected:0,published:claims.length,command:'node scripts/build-integrated-pilot.mjs'},inputs:Object.values(manifest)};
+const release={...baseline,schemaVersion:'0.10',tradeCoverage,sources,claims,coverage,receipt:{sourceRecords:sources.length,downloaded:sources.filter(s=>s.accessMethod==='original-bytes').length,parsed:claims.length,rejected:0,published:claims.length,command:'node scripts/build-integrated-pilot.mjs'},inputs:Object.values(manifest)};
 release.releaseId='integrated-'+release.asOf+'-'+h(JSON.stringify(release)).slice(0,12);
 writeFileSync(ref,JSON.stringify(release,null,2)+'\n');
 console.log(release.releaseId,release.receipt);

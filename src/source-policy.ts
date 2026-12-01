@@ -1,3 +1,4 @@
+import {insertSource} from './vn-equipment-insert-policy.ts';
 import {orderCatalogueSource2024} from './catalogue-order-policy.ts';
 import {decisionSource} from './decision-policy.ts';
 import {accessGudiD,udiId,udiUrl} from './udi-policy.ts';
@@ -34,3 +35,5 @@ for (const di of Object.keys(accessGudiD)) sourcePolicy.set(udiId(di),udiUrl(di)
 sourcePolicy.set(decisionSource.id,decisionSource.url);
 
 sourcePolicy.set(orderCatalogueSource2024.id,orderCatalogueSource2024.url);
+
+sourcePolicy.set(insertSource.id,insertSource.url);

@@ -73,13 +73,13 @@ test('out-of-filter related link changes scope deliberately, with browser Back',
 test('executive metrics reconcile with filtered findings and distinct source register',async({page})=>{
   await page.goto('/#/overview?q=00801');
   const summary=page.getByRole('region',{name:'Evidence at a glance'});
-  await expect(summary.getByRole('link',{name:/6 Documented findings/})).toBeVisible();
-  await expect(summary.getByRole('link',{name:/4 Public source records/})).toBeVisible();
+  await expect(summary.getByRole('link',{name:/7 Documented findings/})).toBeVisible();
+  await expect(summary.getByRole('link',{name:/5 Public source records/})).toBeVisible();
   await expect(summary.getByRole('link',{name:/0 FDA refusal lines/})).toBeVisible();
   await summary.getByRole('link',{name:/Public source records/}).click();
   await expect(page).toHaveURL(/evidence\?q=00801/);
   const sources=page.getByRole('region',{name:'Public sources in view'});
-  await expect(sources.getByRole('link')).toHaveCount(4);
+  await expect(sources.getByRole('link')).toHaveCount(5);
   await expect(sources.getByRole('link',{name:/Vietnam device declaration/})).toContainText('3 findings');
 });
 test('scoped refusal report stays separate from filtered trade findings',async({page})=>{
@@ -104,7 +104,7 @@ test('product passports keep catalogue and trading-role evidence separate under 
   await expect(page.getByRole('article',{name:'Catalogue reference 58832'})).toHaveCount(0);
   await page.getByLabel('Evidence jurisdiction').selectOption('VN');
   await expect(passport.getByRole('link',{name:/Open catalogue evidence/})).toHaveCount(0);
-  await expect(page.getByText('No standalone product records match these filters.',{exact:false})).toBeVisible();
+  await expect(passport.getByRole('link',{name:/indexed insert/})).toBeVisible();
   await passport.getByRole('link',{name:/manufacturing establishment/}).click();
   await expect(page).toHaveURL(/organization\?q=00801&country=VN/);
   await expect(page.getByText(/Lehbrinksweg 59/)).toBeVisible();

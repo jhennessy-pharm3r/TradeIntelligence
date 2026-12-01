@@ -45,8 +45,9 @@ test('search, jurisdiction and route are intersected; unsupported pages preserve
   assert.equal(selectClaims(r,parseRoute('#/evidence?q=american&country=CA')).length,0);
   const product = selectClaims(r,parseRoute('#/products?q=00801'));
   const partners = selectClaims(r,parseRoute('#/partners?q=00801'));
-  assert.equal(product.length,3);
-  assert.ok(product.every(c=>c.jurisdiction===null&&c.catalogueScope));
+  assert.equal(product.length,4);
+  assert.equal(product.filter(c=>c.insertScope&&c.jurisdiction==='VN').length,1);
+  assert.ok(product.filter(c=>!c.insertScope).every(c=>c.jurisdiction===null&&c.catalogueScope));
   assert.equal(partners.length,0);
   assert.equal(selectClaims(r,parseRoute('#/organization?q=00801&country=VN')).length,2);
   assert.equal(selectClaims(r,parseRoute('#/trade?q=00801')).length,0);
@@ -112,7 +113,7 @@ test('external view excludes Stago group and unresolved entities while preservin
   assert.equal(claim('partner-stago-distributes-aggregometer').relatedKey,'');
   assert.equal(claim('role-medigroup-authorization-2024').roleProfile.validUntil,'2025-12-31');
   assert.equal(claim('role-medigroup-submits-00801').roleProfile.validUntil,null);
-  assert.equal(selectClaims(r,parseRoute('#/evidence?q=00801&country=VN')).length,3);
+  assert.equal(selectClaims(r,parseRoute('#/evidence?q=00801&country=VN')).length,4);
 });
 
 test('corporate event categories preserve date precision and reject invented externality or terms',()=>{
@@ -195,7 +196,7 @@ test('combined source lanes retain separate identity, market role, corporate and
   const di=lookup('#/products?q=87111&country=US');
   const sa=lookup('#/evidence?q=STA+Liatest+D-Di+Plus&country=SA');
   const tr=lookup('#/organization?country=TR');
-  const catalogue=lookup('#/products?q=00801');
+  const catalogue=lookup('#/products?q=00801').filter(c=>c.catalogueScope);
   assert.equal(di.length,2);
   assert.ok(di.every(c=>c.udiScope&&!c.marketEvidence&&!c.catalogueScope));
   assert.equal(sa.length,2);
@@ -247,5 +248,31 @@ test('catalogue order references retain edition, exact page and trade/regulatory
   assert.equal(rows.filter(c=>c.relatedKey==='59022').length,1);
   for(const corrupt of [c=>c.catalogueScope.pdfPages=[4],c=>c.jurisdiction='US',c=>c.limit='Currently authorized.',c=>{delete c.catalogueScope;}]) {
     const copy=load();corrupt(copy.claims.find(c=>c.id===micro.id));assert.throws(()=>validateRelease(copy));
+  }
+});
+
+test('Vietnam insert evidence is exact indexed-only and cannot become a role, declaration or shipment',()=>{
+  const r=validateRelease(load());
+  const source=r.sources.find(s=>s.id==='vn-indexed-equipment-insert-36680061');
+  assert.equal(source.sha256,null);
+  assert.equal(source.accessMethod,'official-index');
+  const rows=r.claims.filter(c=>c.insertScope);
+  assert.deepEqual(rows.map(c=>[c.relatedKey,c.insertScope.page,c.insertScope.visibleSignatureDate]),[['39430',6,'2022-11-02'],['00797',8,null],['00801',10,null]]);
+  for(const row of rows){
+    assert.equal(row.jurisdiction,'VN');
+    assert.equal(row.date,null);
+    assert.ok(!row.udiScope&&!row.catalogueScope&&!row.roleProfile&&!row.facilityClaimId);
+    assert.ok(r.claims.some(c=>c.catalogueScope&&c.relatedKey===row.relatedKey));
+  }
+  assert.equal(selectClaims(r,parseRoute('#/products?q=39430&country=VN')).length,1);
+  assert.equal(selectClaims(r,parseRoute('#/trade?q=39430')).length,0);
+  for(const modify of [
+    c=>c.insertScope.page=8,c=>c.insertScope.component='Different material',c=>c.date='2015-01-01',
+    c=>c.originalId='531774',c=>c.topic='partners',
+    (_,s)=>{s.accessMethod='original-bytes';s.sha256='a'.repeat(64);}
+  ]){
+    const copy=load();
+    modify(copy.claims.find(c=>c.id==='product-vn-indexed-insert-39430'),copy.sources.find(s=>s.id===source.id));
+    assert.throws(()=>validateRelease(copy));
   }
 });
