@@ -18,6 +18,7 @@ import {RefusalChargeEvidence} from './RefusalChargeEvidence';
 import {corporateKinds} from './partner-policy';
 import {ExecutiveCoverage} from './ExecutiveCoverage';
 import {EvidenceGlossary} from './EvidenceGlossary';
+import {UdiLabelerScreen} from './UdiLabelerScreen';
 
 const sections: Record<'overview'|Topic,string>={overview:'Executive brief',organization:'Organization',products:'Products & materials',trade:'Global trade',partners:'Trading partners',regulation:'Regulatory exposure',evidence:'Evidence library'};
 const questions: Record<Topic,string>={organization:'Who is in the group, and where do they operate?',products:'What does the group make and sell?',trade:'Where is trade publicly observable?',partners:'Which external partners are verified?',regulation:'Which obligations may apply?',evidence:'How much of the picture can we verify?'};
@@ -131,7 +132,7 @@ function App(){
                 <dt>Labeler name as reported</dt><dd>{detail.udiScope.labeler}</dd><dt>DI issuing agency</dt><dd>{detail.udiScope.issuingAgency}</dd>
                 <dt>Public record key</dt><dd>{detail.udiScope.publicRecordKey}</dd><dt>Public version date</dt><dd>{detail.udiScope.publicVersionDate}</dd></dl>
               <p>A catalogue number can identify multiple DI records. These are not duplicated or combined across models.</p>
-            </section>}{detail.roleProfile&&<FunctionalRoleDetails claim={detail} affiliationLink={affiliation?relatedLink(affiliation):undefined} asOf={release.asOf}/>}
+            </section>}{detail.udiScope&&<UdiLabelerScreen/>}{detail.roleProfile&&<FunctionalRoleDetails claim={detail} affiliationLink={affiliation?relatedLink(affiliation):undefined} asOf={release.asOf}/>}
             {site&&<div><h4>Documented manufacturing site</h4><p>{site.finding}</p>{relatedLink(site)}</div>}{detail.relatedKey&&<div><h4>{detail.udiScope?'Same catalogue number in AccessGUDID':'Same catalogue reference'}: {detail.relatedKey}</h4><ul>{release.claims.filter(c=>c.relatedKey===detail.relatedKey&&c.id!==detail.id&&(!detail.udiScope||!!c.udiScope)).map(c=><li key={c.id}>{relatedLink(c)}</li>)}</ul><p>Related records preserve your filters when they match. Links marked outside your filters switch to the relevant reference and scope.</p></div>}</article>}
             {route.record&&!detail&&!facilityRecord&&<div role="status" className="notice">This evidence record is unavailable in the current view. <a href={layoutLink(route.page)}>Clear record selection</a></div>}
             </section>
