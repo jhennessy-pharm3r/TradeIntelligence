@@ -70,3 +70,15 @@ test('out-of-filter related link changes scope deliberately, with browser Back',
   await page.goBack();
   await expect(page.getByLabel('Search published evidence')).toHaveValue('STA-Maxi Reducer');
 });
+test('executive metrics reconcile with filtered findings and distinct source register',async({page})=>{
+  await page.goto('/#/overview?q=00801');
+  const summary=page.getByRole('region',{name:'Evidence at a glance'});
+  await expect(summary.getByRole('link',{name:/3 Documented findings/})).toBeVisible();
+  await expect(summary.getByRole('link',{name:/2 Public source records/})).toBeVisible();
+  await expect(summary.getByRole('link',{name:/0 FDA refusal lines/})).toBeVisible();
+  await summary.getByRole('link',{name:/Public source records/}).click();
+  await expect(page).toHaveURL(/evidence\?q=00801/);
+  const sources=page.getByRole('region',{name:'Public sources in view'});
+  await expect(sources.getByRole('link')).toHaveCount(2);
+  await expect(sources.getByRole('link',{name:/Vietnam device declaration/})).toContainText('2 findings');
+});
