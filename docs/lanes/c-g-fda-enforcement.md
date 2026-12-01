@@ -1,0 +1,15 @@
+# C/G: FDA device Enforcement Reports as companion evidence
+
+The [FDA device Enforcement Reports API](https://open.fda.gov/apis/device/enforcement/) contains selected FDA Recall Enterprise System (RES) data. It is a companion to, not an independent new recall event beyond, the [separate recall cohort](c-g-fda-recall.md). The checked scope is seven single-key requests, one for each known product recall number from the already verified 2025-initiation cohort. Every official response returned precisely one record. Admission requires exact official product recall number, event ID, reported recalling firm **Diagnostica Stago, Inc.**, and source initiation date matching the existing official CDRH companion. The pinned ImportDemo `data/stago/published/enforcement.json` contributes 27 discovery candidates, of which seven overlap these exact keys; all seven compared sets of six fields reconcile. The remaining 20 were not assessed.
+
+**FEI limit:** None of the seven Enforcement Report results publishes a direct or harmonized FEI. This is not an enforcement observation keyed to a facility or an address. The exact numbered CDRH recall entry is the eligible companion; separately reported FEI is not copied to the Enforcement Report or used to fill any ownership, physical-site, or manufacturer field. No name-only admission. Seven issued report records point to seven existing product recall numbers and four already-known source event IDs; **zero additional recall events**. No aggregate should sum these reports with the earlier product records or event-ID count.
+
+The source receipt preserves separate fields rather than making one generic “FDA action date.” For Z-2473-2025, the reported initiation is 2025-07-21, CDRH posted 2025-08-28, the Enforcement Report records center classification date 2025-08-29, and FDA issued the Enforcement Report 2025-09-03. The other three source event IDs have matching posted/center dates in this sample; even equal values do not make the fields equivalent. The [FDA field reference](https://open.fda.gov/fields/deviceenforcement_reference.pdf) defines the report date as the date FDA issued the report. No classification severity, status, action/reason narrative, contact, product composition, lot/distribution data, underlying documents, or other raw fields are published. This does not establish current compliance, lifecycle, approval, site, hazard/causality, trade or company coverage.
+
+Each [receipt](../../lanes/c-g-fda-enforcement/enforcement-report-receipt.json) query contains its exact public URL, bytes, digest and API last-updated date (2026-11-25), with result locator `results[0]`. The API is mutable; changed digests require new review. No shared app or deployment changes.
+
+```sh
+python -B lanes/c-g-fda-enforcement/replay.py --upstream <ImportDemo checkout> --fetch-official
+python -B lanes/c-g-fda-enforcement/replay.py --upstream <ImportDemo checkout> --originals <folder of seven recall-number.json files>
+python -B -m unittest discover -s lanes/c-g-fda-enforcement -v
+```
