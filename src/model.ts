@@ -52,3 +52,11 @@ export function selectClaims(r: Release, route: Route): Claim[] {
   const q=route.q.toLowerCase();
   return r.claims.filter(c=>(route.page==='overview'||route.page==='evidence'||route.page===c.topic)&&(!route.jurisdiction||route.jurisdiction===c.jurisdiction)&&(!q || [c.title,c.finding,c.originalId,c.grain,c.relatedKey].some(s=>s.toLowerCase().includes(q))));
 }
+
+export function summarizeEvidence(claims: Claim[]) {
+  return {
+    claims: claims.length,
+    sources: new Set(claims.map(c=>c.sourceId)).size,
+    refusalLines: claims.filter(c=>c.grain==='FDA refusal line').length,
+  };
+}

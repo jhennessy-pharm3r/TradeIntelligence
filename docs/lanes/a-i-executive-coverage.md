@@ -1,0 +1,5 @@
+# Executive evidence summary and source register
+
+Branch `dot/a-i-executive-coverage` builds on PR #7. This change does not admit new source records or change the data release. It adds three clickable metrics calculated from the same filtered findings: documented findings, deduplicated source documents, and FDA refusal lines. The scope note explains why these are not totals for the enterprise or shipments. Evidence Library now lists each contributing public source with access method and count, and links into the evidence detail under the same filters. Refusal detail explicitly labels the original displayed identifier as the reported manufacturer FEI; the underlying row locator remains separate.
+
+Local build, five unit tests and seven Chromium tests passed. New browser check reconciles REF 00801: three findings from two distinct public sources, two findings from a single official indexed declaration, and zero matching FDA refusal lines. Deep links retain filter context. CI pins and validates the same lane inputs as PR #7. Independent review and exact-head CI are still required. No Pages assets are changed by this draft.
