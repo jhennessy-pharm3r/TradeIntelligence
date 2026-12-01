@@ -1,0 +1,96 @@
+{
+  "schema_version": "0.1",
+  "retrieved_on": "2026-12-01",
+  "reviewed": [
+    {
+      "filename": "december.html",
+      "byteLength": 60006,
+      "releaseSource": {
+        "id": "stago-ownership-2025-negotiations",
+        "title": "Stago announcement of exclusive negotiations (11 December 2025)",
+        "publisher": "Stago",
+        "url": "https://www.stago.com/news/focus-on-haemostasis/detail/article/stago-enters-into-exclusive-negotiations-with-archimed-and/",
+        "retrievedAt": "2026-12-01",
+        "sha256": "d339fa48a733414a543d19a6bf43dc77065315a1c37c730ceb54d55f3106a39d",
+        "rights": "link-only",
+        "accessMethod": "original-bytes"
+      },
+      "admission": "release-source"
+    },
+    {
+      "filename": "decision.pdf",
+      "byteLength": 124066,
+      "releaseSource": {
+        "id": "adc-26-dcc-54",
+        "title": "Decision 26-DCC-54 on proposed control of Stago Group (11 February 2026)",
+        "publisher": "Autorité de la concurrence",
+        "url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2026-02/25-363%20-%20Publique%20-%20D%C3%A9cision%20simplifi%C3%A9e%2026DCC54.pdf",
+        "retrievedAt": "2026-12-01",
+        "sha256": "b88e9393727ef12de466daf866e6e245db489baabf322074516460abbd1d3103",
+        "rights": "link-only",
+        "accessMethod": "original-bytes"
+      },
+      "admission": "release-source"
+    },
+    {
+      "filename": "archimed.html",
+      "byteLength": 38934,
+      "releaseSource": {
+        "id": "archimed-ownership-2026-announcement",
+        "title": "ARCHIMED reports the Stago acquisition (29 April 2026)",
+        "publisher": "ARCHIMED",
+        "url": "https://www.archimed.group/news/archimed-diagnostics-acquires-stago-a-global-leader-in-blood-coagulation-analysis/",
+        "retrievedAt": "2026-12-01",
+        "sha256": "5f4c2b637f1edb5467be5cbe852cefdd839b982d78fa867b595d1f38debf9408",
+        "rights": "link-only",
+        "accessMethod": "original-bytes"
+      },
+      "admission": "release-source"
+    },
+    {
+      "filename": "stago-milestones-fr.html",
+      "byteLength": 66500,
+      "releaseSource": {
+        "id": "stago-ownership-2026-shareholder-history",
+        "title": "Stago French corporate timeline: 2026 shareholder change",
+        "publisher": "Stago",
+        "url": "https://www.stago.com/fr/chiffres-cles/",
+        "retrievedAt": "2026-12-01",
+        "sha256": "dc5a4886662b8d6bbbf5011c58627daffe68578a2fb3e445fe9780bb07457b05",
+        "rights": "link-only",
+        "accessMethod": "original-bytes"
+      },
+      "admission": "release-source"
+    },
+    {
+      "filename": "caisse.html",
+      "byteLength": 82615,
+      "releaseSource": {
+        "id": "caisse-ownership-2026-announcement",
+        "title": "La Caisse reports the Stago acquisition (29 April 2026)",
+        "publisher": "La Caisse",
+        "url": "https://www.lacaisse.com/en/news/pressreleases/archimed-diagnostics-along-minority-investor-caisse-acquires-stago-global-leader",
+        "retrievedAt": "2026-12-01",
+        "sha256": "08574c8ec47a4101ce02b64275f76c9f4b6396828d1b643e8164a8e31e7de369",
+        "rights": "link-only",
+        "accessMethod": "original-bytes"
+      },
+      "admission": "cross-read-only"
+    },
+    {
+      "filename": "stago-april.html",
+      "byteLength": 59911,
+      "releaseSource": {
+        "id": "stago-ownership-2026-announcement",
+        "title": "Stago statement on transfer to ARCHIMED (29 April 2026)",
+        "publisher": "Stago",
+        "url": "https://www.stago.com/news/focus-on-haemostasis/detail/article/stago-accelerates-its-growth-with-archimed-and-la-caisse/",
+        "retrievedAt": "2026-12-01",
+        "sha256": "4c3360c0c123463f31f08771e4abaf2cd14ac808bdaf713d52af70b7ade65261",
+        "rights": "link-only",
+        "accessMethod": "original-bytes"
+      },
+      "admission": "cross-read-only"
+    }
+  ]
+}

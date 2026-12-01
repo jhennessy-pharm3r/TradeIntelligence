@@ -1,0 +1,34 @@
+import {expect,test} from '@playwright/test';
+
+test('ownership chronology drills to primary facts in app and preserves its filters',async({page,context})=>{
+  await page.setViewportSize({width:320,height:700});
+  await page.goto('./#/organization');
+  const timeline=page.getByRole('article',{name:'Stago Group ownership milestones'});
+  await expect(timeline.getByRole('link')).toHaveCount(4);
+  await expect(timeline.getByText('2026-04-29',{exact:true})).toBeVisible();
+  await expect(timeline.getByText('2026',{exact:true})).toBeVisible();
+  await expect(timeline).toContainText('None establishes the exact legal closing date or immediate parent');
+  await context.setOffline(true);
+  await timeline.getByRole('link',{name:'ARCHIMED reports the completed Stago purchase'}).click();
+  const purchase=page.getByRole('article',{name:'ARCHIMED reports the completed Stago purchase'});
+  await expect(purchase).toBeFocused();
+  await expect(purchase).toContainText('founding Viret family');
+  await expect(purchase).toContainText('29 April is the publication date, not a verified legal closing date');
+  await expect(purchase).toContainText('not an established legal acquirer');
+  await expect(purchase).toContainText('Original bytes checked and hashed');
+  await expect(purchase.getByRole('link',{name:/Open original source/})).toHaveAttribute('href',/^https:\/\/www\.archimed\.group\//);
+  await page.goBack();
+  await expect(timeline.getByRole('link')).toHaveCount(4);
+  await page.getByLabel('Evidence jurisdiction').selectOption('FR');
+  await expect(timeline.getByRole('link')).toHaveCount(1);
+  await timeline.getByRole('link',{name:/France authorizes/}).click();
+  const authority=page.getByRole('article',{name:/France authorizes/});
+  await expect(authority).toContainText('MPII-COI-Stago');
+  await expect(authority).toContainText('not 100% share ownership');
+  await expect(authority).toContainText('p. 2 sole operative article');
+  await expect(page).toHaveURL(/country=FR&record=org-stago-ownership-authorization-2026/);
+  await page.goBack();
+  await expect(page.getByLabel('Evidence jurisdiction')).toHaveValue('FR');
+  await expect(timeline.getByRole('link')).toHaveCount(1);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
