@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "0.6",
-  "releaseId": "integrated-2026-12-01-5fcb35863ea0",
+  "schemaVersion": "0.7",
+  "releaseId": "integrated-2026-12-01-0d5ef7935631",
   "organizationId": "stago-group",
   "asOf": "2026-12-01",
   "sources": [
@@ -65,6 +65,46 @@
       "accessMethod": "first-party-record"
     },
     {
+      "id": "vn-annex-70516871",
+      "title": "Stago product annex filed with the Vietnam medical-device portal",
+      "publisher": "Stago via Vietnam Ministry of Health",
+      "url": "https://vimda.moh.gov.vn/documents/10182/70498688/upload_00046786_1752121524173.pdf?fileId=70516871&version=1.0",
+      "retrievedAt": "2026-12-01",
+      "sha256": null,
+      "rights": "link-only",
+      "accessMethod": "official-index"
+    },
+    {
+      "id": "stago-ato",
+      "title": "Stago company development and transactions",
+      "publisher": "Stago",
+      "url": "https://www.stago.com/sites/default/files/2023-07/Stago-ATO-Press-Release.pdf#page=2",
+      "retrievedAt": "2026-12-01",
+      "sha256": null,
+      "rights": "link-only",
+      "accessMethod": "first-party-record"
+    },
+    {
+      "id": "stago-group",
+      "title": "Stago Group presentation",
+      "publisher": "Stago",
+      "url": "https://www.stago-uk.com/about-stago/stago-group/",
+      "retrievedAt": "2026-12-01",
+      "sha256": null,
+      "rights": "link-only",
+      "accessMethod": "first-party-record"
+    },
+    {
+      "id": "sec-trinity-2013",
+      "title": "Trinity Biotech Form 20-F for fiscal 2013",
+      "publisher": "Trinity Biotech via U.S. SEC",
+      "url": "https://www.sec.gov/Archives/edgar/data/888721/000119312514136374/d710080d20f.htm",
+      "retrievedAt": "2026-12-01",
+      "sha256": null,
+      "rights": "link-only",
+      "accessMethod": "official-index"
+    },
+    {
       "id": "doc-de-na",
       "title": "Stago North American product catalogue",
       "publisher": "Stago U.S.",
@@ -93,6 +133,36 @@
       "sha256": "38be7f6984fc750ec3a747412239e7cfa408843fb0536467b4c4237a63a52818",
       "rights": "link-only",
       "accessMethod": "original-bytes"
+    },
+    {
+      "id": "tcoag-subsidiaries",
+      "title": "Tcoag subsidiaries directory",
+      "publisher": "Tcoag",
+      "url": "https://www.tcoag.com/about-tcoag/location/subsidiaries/",
+      "retrievedAt": "2026-12-01",
+      "sha256": null,
+      "rights": "link-only",
+      "accessMethod": "first-party-record"
+    },
+    {
+      "id": "stago-milestones",
+      "title": "Stago group milestones",
+      "publisher": "Stago",
+      "url": "https://www.stago.com/stago-group/key-figures/",
+      "retrievedAt": "2026-12-01",
+      "sha256": null,
+      "rights": "link-only",
+      "accessMethod": "first-party-record"
+    },
+    {
+      "id": "legifrance-17ve00250",
+      "title": "Versailles Administrative Court of Appeal, case 17VE00250",
+      "publisher": "Légifrance",
+      "url": "https://www.legifrance.gouv.fr/ceta/id/CETATEXT000036660243",
+      "retrievedAt": "2026-12-01",
+      "sha256": null,
+      "rights": "link-only",
+      "accessMethod": "official-index"
     },
     {
       "id": "fda-refusal-archive-2011-2013",
@@ -146,7 +216,12 @@
       "locator": "1985 and 2000 milestones",
       "originalId": "Stago U.S. milestones",
       "relatedKey": "",
-      "facilityClaimId": ""
+      "facilityClaimId": "",
+      "corporateProfile": {
+        "kind": "historical-name",
+        "date": "1985",
+        "through": "2000"
+      }
     },
     {
       "id": "stago-lemgo-site",
@@ -167,7 +242,7 @@
     {
       "id": "partner-tcoag-makes-00801",
       "title": "Tcoag Deutschland GmbH: manufacturing establishment",
-      "topic": "partners",
+      "topic": "organization",
       "jurisdiction": "VN",
       "date": "2026-04-29",
       "status": "documented",
@@ -178,12 +253,22 @@
       "locator": "Manufacturing establishment and product fields",
       "originalId": "632785",
       "relatedKey": "00801",
-      "facilityClaimId": "stago-lemgo-site"
+      "facilityClaimId": "stago-lemgo-site",
+      "roleProfile": {
+        "actor": "Tcoag Deutschland GmbH",
+        "counterparty": null,
+        "affiliation": "stago-group",
+        "affiliationClaimId": "org-tcoag-de",
+        "observedOn": "2026-04-29",
+        "observedAs": "filing",
+        "validFrom": null,
+        "validUntil": null
+      }
     },
     {
       "id": "partner-stago-owns-device-00801",
       "title": "Diagnostica Stago S.A.S.: device owner",
-      "topic": "partners",
+      "topic": "organization",
       "jurisdiction": "VN",
       "date": "2026-04-29",
       "status": "documented",
@@ -194,12 +279,22 @@
       "locator": "Device owner and product fields",
       "originalId": "632785",
       "relatedKey": "00801",
-      "facilityClaimId": ""
+      "facilityClaimId": "",
+      "roleProfile": {
+        "actor": "Diagnostica Stago S.A.S.",
+        "counterparty": null,
+        "affiliation": "stago-group",
+        "affiliationClaimId": "org-stago-fr",
+        "observedOn": "2026-04-29",
+        "observedAs": "filing",
+        "validFrom": null,
+        "validUntil": null
+      }
     },
     {
       "id": "partner-sd-makes-58832",
       "title": "SD Innovation SAS: manufacturing establishment",
-      "topic": "partners",
+      "topic": "evidence",
       "jurisdiction": "VN",
       "date": "2026-05-26",
       "status": "documented",
@@ -210,12 +305,22 @@
       "locator": "Manufacturing establishment and product fields",
       "originalId": "651213",
       "relatedKey": "58832",
-      "facilityClaimId": ""
+      "facilityClaimId": "",
+      "roleProfile": {
+        "actor": "SD Innovation S.A.S.",
+        "counterparty": null,
+        "affiliation": "unverified",
+        "affiliationClaimId": null,
+        "observedOn": "2026-05-26",
+        "observedAs": "filing",
+        "validFrom": null,
+        "validUntil": null
+      }
     },
     {
       "id": "partner-stago-distributes-aggregometer",
       "title": "Diagnostica Stago S.A.S.: aggregometer distributor",
-      "topic": "partners",
+      "topic": "evidence",
       "jurisdiction": null,
       "date": "2019-08-01",
       "status": "documented",
@@ -226,7 +331,216 @@
       "locator": "Network of distributors",
       "originalId": "Distributor listing",
       "relatedKey": "",
-      "facilityClaimId": ""
+      "facilityClaimId": "",
+      "roleProfile": {
+        "actor": "Diagnostica Stago S.A.S.",
+        "counterparty": "SD Innovation S.A.S.",
+        "affiliation": "unverified",
+        "affiliationClaimId": null,
+        "observedOn": "2019-08-01",
+        "observedAs": "source-update",
+        "validFrom": null,
+        "validUntil": null
+      }
+    },
+    {
+      "id": "role-medigroup-authorization-2024",
+      "title": "Medigroup Vietnam Co., Ltd.: listed-device authorization",
+      "topic": "evidence",
+      "jurisdiction": "VN",
+      "date": "2024-10-25",
+      "status": "documented",
+      "grain": "Authorization for specified devices",
+      "finding": "Stago authorized Medigroup Vietnam for placement/registration of devices in the annex.",
+      "limit": "Authorization is limited to the listed devices and expires as stated; not a shipment or customs role.",
+      "sourceId": "vn-annex-70516871",
+      "locator": "PDF pages 1–2",
+      "originalId": "70516871",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "roleProfile": {
+        "actor": "Medigroup Vietnam Co., Ltd.",
+        "counterparty": "Diagnostica Stago S.A.S.",
+        "affiliation": "unverified",
+        "affiliationClaimId": null,
+        "observedOn": "2024-10-25",
+        "observedAs": "letter",
+        "validFrom": null,
+        "validUntil": "2025-12-31"
+      }
+    },
+    {
+      "id": "role-medigroup-submits-00801",
+      "title": "Medigroup Vietnam Co., Ltd.: regulatory submitter",
+      "topic": "evidence",
+      "jurisdiction": "VN",
+      "date": "2026-04-29",
+      "status": "documented",
+      "grain": "Submitter named in device declaration",
+      "finding": "Medigroup Vietnam submitted the declaration dated April 29, 2026 for STA Maxi Reducer, REF 00801, published May 15.",
+      "limit": "This product-specific filing is not a blanket renewal of the 2024 letter; not importer of record.",
+      "sourceId": "vn-declaration-632785",
+      "locator": "Submitter and product fields",
+      "originalId": "632785",
+      "relatedKey": "00801",
+      "facilityClaimId": "",
+      "roleProfile": {
+        "actor": "Medigroup Vietnam Co., Ltd.",
+        "counterparty": null,
+        "affiliation": "unverified",
+        "affiliationClaimId": null,
+        "observedOn": "2026-04-29",
+        "observedAs": "filing",
+        "validFrom": null,
+        "validUntil": null
+      }
+    },
+    {
+      "id": "org-stago-us",
+      "title": "Diagnostica Stago, Inc.: U.S. subsidiary",
+      "topic": "organization",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Subsidiary",
+      "finding": "Stago describes its U.S. business as formed in 1985.",
+      "limit": "Direct legal parent and percentage unverified.",
+      "sourceId": "stago-history-us",
+      "locator": "Corporate milestones",
+      "originalId": "1985",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "corporateProfile": {
+        "kind": "subsidiary",
+        "date": "1985",
+        "through": null
+      }
+    },
+    {
+      "id": "org-biocytex",
+      "title": "BioCytex joins Stago",
+      "topic": "organization",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Reported acquisition",
+      "finding": "Stago dates the BioCytex acquisition/integration to 1994.",
+      "limit": "Exact effective day, buyer vehicle and current chain not independently verified.",
+      "sourceId": "stago-ato",
+      "locator": "Page 2: acquisitions",
+      "originalId": "1994",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "corporateProfile": {
+        "kind": "acquisition",
+        "date": "1994",
+        "through": null
+      }
+    },
+    {
+      "id": "org-synapse",
+      "title": "Stago acquires Synapse",
+      "topic": "organization",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Reported acquisition",
+      "finding": "Stago dates the Synapse acquisition/integration to 2009.",
+      "limit": "Exact effective day, buyer vehicle and current chain not independently verified.",
+      "sourceId": "stago-ato",
+      "locator": "Page 2: acquisitions",
+      "originalId": "2009",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "corporateProfile": {
+        "kind": "acquisition",
+        "date": "2009",
+        "through": null
+      }
+    },
+    {
+      "id": "org-hemosonics",
+      "title": "Stago acquires HemoSonics",
+      "topic": "organization",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Reported acquisition",
+      "finding": "Stago dates its HemoSonics acquisition/integration to 2017.",
+      "limit": "Exact effective day, buyer vehicle and current chain not independently verified.",
+      "sourceId": "stago-ato",
+      "locator": "Page 2: acquisitions",
+      "originalId": "2017",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "corporateProfile": {
+        "kind": "acquisition",
+        "date": "2017",
+        "through": null
+      }
+    },
+    {
+      "id": "org-dsrv",
+      "title": "DSRV Inc.: group-listed entity",
+      "topic": "organization",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Reported group affiliation",
+      "finding": "Stago includes DSRV in its group company list.",
+      "limit": "Date, legal parent and percentage unverified.",
+      "sourceId": "stago-group",
+      "locator": "Group companies",
+      "originalId": "DSRV Inc.",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "corporateProfile": {
+        "kind": "group-affiliation",
+        "date": null,
+        "through": null
+      }
+    },
+    {
+      "id": "org-agro-bio",
+      "title": "Agro-Bio: group-listed name",
+      "topic": "organization",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Reported group affiliation",
+      "finding": "Stago includes Agro-Bio in its group company list.",
+      "limit": "Date, legal parent and percentage unverified.",
+      "sourceId": "stago-group",
+      "locator": "Group companies",
+      "originalId": "Agro-Bio",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "corporateProfile": {
+        "kind": "group-affiliation",
+        "date": null,
+        "through": null
+      }
+    },
+    {
+      "id": "org-trinity-coagulation-assets",
+      "title": "Trinity Biotech’s coagulation-business sale",
+      "topic": "organization",
+      "jurisdiction": "US",
+      "date": null,
+      "status": "documented",
+      "grain": "Scoped business acquisition",
+      "finding": "Trinity reported the sale of three companies’ share capital (Trinity Biotech (UK Sales) Limited; Trinity Biotech GmbH; Trinity Biotech S.à r.l.), coagulation assets only from Biopool US Inc. and Trinity Biotech Manufacturing Limited, and assigned premises in Bray, Ireland.",
+      "limit": "Does not establish Stago ownership of Trinity, Biopool US or all their products; does not assert the buyer legal vehicle.",
+      "sourceId": "sec-trinity-2013",
+      "locator": "Item 5 / Gain on divestiture",
+      "originalId": "0001193125-14-136374",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "corporateProfile": {
+        "kind": "acquisition",
+        "date": "2010-04",
+        "through": null
+      }
     },
     {
       "id": "product-catalogue-na-00760",
@@ -569,6 +883,90 @@
       }
     },
     {
+      "id": "org-stago-fr",
+      "title": "Diagnostica Stago S.A.S.: group-listed entity",
+      "topic": "organization",
+      "jurisdiction": "FR",
+      "date": null,
+      "status": "documented",
+      "grain": "Reported group affiliation",
+      "finding": "Stago includes Diagnostica Stago in its group company list.",
+      "limit": "The group list does not identify the direct legal parent, equity percentage or effective dates.",
+      "sourceId": "stago-group",
+      "locator": "Group companies",
+      "originalId": "Diagnostica Stago",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "corporateProfile": {
+        "kind": "group-affiliation",
+        "date": null,
+        "through": null
+      }
+    },
+    {
+      "id": "org-tcoag-de",
+      "title": "Tcoag Deutschland GmbH: listed subsidiary",
+      "topic": "organization",
+      "jurisdiction": "DE",
+      "date": null,
+      "status": "documented",
+      "grain": "Listed subsidiary",
+      "finding": "Tcoag lists Tcoag Deutschland GmbH as a subsidiary in Lemgo. Stago includes Tcoag in its own group company list.",
+      "limit": "This first-party directory does not establish the legal parent, equity share or effective start date.",
+      "sourceId": "tcoag-subsidiaries",
+      "locator": "Germany, subsidiaries directory",
+      "originalId": "Germany",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "corporateProfile": {
+        "kind": "subsidiary",
+        "date": null,
+        "through": null
+      }
+    },
+    {
+      "id": "org-tcoag-ie",
+      "title": "Tcoag Ireland Limited: group company formed",
+      "topic": "organization",
+      "jurisdiction": "IE",
+      "date": null,
+      "status": "documented",
+      "grain": "Reported group affiliation",
+      "finding": "Stago dates the formation of Tcoag Ireland Limited to 2010, after buying Trinity Biotech’s coagulation business.",
+      "limit": "The date is reported at year precision; does not establish the present direct legal parent or ownership percentage.",
+      "sourceId": "stago-milestones",
+      "locator": "Milestones, 2010",
+      "originalId": "2010",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "corporateProfile": {
+        "kind": "group-affiliation",
+        "date": "2010",
+        "through": null
+      }
+    },
+    {
+      "id": "org-stago-instruments-merger",
+      "title": "Stago Instruments absorbed by Diagnostica Stago",
+      "topic": "organization",
+      "jurisdiction": "FR",
+      "date": null,
+      "status": "documented",
+      "grain": "Merger by absorption",
+      "finding": "The court recorded that Diagnostica Stago absorbed Stago Instruments on April 30, 2007, with retroactive effect from January 1, 2007.",
+      "limit": "Dates refer to the merger described by the court, not current ownership or a product or trading relationship.",
+      "sourceId": "legifrance-17ve00250",
+      "locator": "Case 17VE00250, paragraph 1",
+      "originalId": "17VE00250",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "corporateProfile": {
+        "kind": "merger",
+        "date": "2007-04-30",
+        "through": null
+      }
+    },
+    {
       "id": "fda-refusal-line-ee838b169652dd678ca0",
       "title": "Diagnostica Stago - Taverny Site",
       "topic": "trade",
@@ -605,7 +1003,7 @@
     {
       "topic": "organization",
       "status": "pilot",
-      "scope": "Pilot evidence: a U.S. name change and one identified German site, not a complete group or facility registry."
+      "scope": "Pilot evidence: selected group affiliations, subsidiaries, acquisitions, a merger, a former name and product-specific group roles. Not a full ownership, corporate or facility registry."
     },
     {
       "topic": "products",
@@ -619,8 +1017,8 @@
     },
     {
       "topic": "partners",
-      "status": "pilot",
-      "scope": "Pilot evidence: selected manufacturing, device-owner and distributor declarations. These do not identify a customs importer or any shipment."
+      "status": "not_assessed",
+      "scope": "No verified external partners are admitted yet. A role in a filing or distribution listing does not establish group affiliation or independence. Group roles are in Organization; roles with unverified affiliation remain in Product Passports or the Evidence Library."
     },
     {
       "topic": "regulation",
@@ -629,11 +1027,11 @@
     }
   ],
   "receipt": {
-    "sourceRecords": 11,
+    "sourceRecords": 18,
     "downloaded": 6,
-    "parsed": 22,
+    "parsed": 35,
     "rejected": 0,
-    "published": 22,
+    "published": 35,
     "command": "node scripts/build-integrated-pilot.mjs"
   },
   "tradeCoverage": {

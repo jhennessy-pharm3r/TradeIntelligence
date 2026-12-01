@@ -2,6 +2,8 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {catalogueDesignations,catalogueEditions} from '../src/catalogue-policy.ts';
+import {corporateKinds,corporatePolicy,roleActors,rolePolicy,roleTopic} from '../src/partner-policy.ts';
+import {corporateSources,corporateSupplement} from './corporate-supplement.mjs';
 const h=x=>createHash('sha256').update(x).digest('hex');
 const manifest=JSON.parse(readFileSync('scripts/integration-inputs.json'));
 function pinned(x) {
@@ -42,8 +44,22 @@ const entries=[
  [b,'evidence-stago-device-owner-00801','partner-stago-owns-device-00801','Diagnostica Stago S.A.S.: device owner','partners','VN','Device owner named in device declaration','632785','00801','official-index'],
  [b,'evidence-frouard-makes-58832','partner-sd-makes-58832','SD Innovation SAS: manufacturing establishment','partners','VN','Manufacturing establishment named in device declaration','651213','58832','official-index'],
  [b,'evidence-stago-distributes-sd-aggregometer','partner-stago-distributes-aggregometer','Diagnostica Stago S.A.S.: aggregometer distributor','partners',null,'Manufacturer-described distributor, product family only','Distributor listing','', 'first-party-record'],
+ [b,'evidence-medigroup-authorization-2024','role-medigroup-authorization-2024','Medigroup Vietnam Co., Ltd.: listed-device authorization','partners','VN','Authorization for specified devices','70516871','', 'official-index'],
+ [b,'evidence-medigroup-00801-2026','role-medigroup-submits-00801','Medigroup Vietnam Co., Ltd.: regulatory submitter','partners','VN','Submitter named in device declaration','632785','00801','official-index'],
+ [b,'evidence-group-stago-us','org-stago-us','Diagnostica Stago, Inc.: U.S. subsidiary','organization',null,'Subsidiary','1985','', 'first-party-record'],
+ [b,'evidence-group-biocytex','org-biocytex','BioCytex joins Stago','organization',null,'Reported acquisition','1994','', 'first-party-record'],
+ [b,'evidence-group-synapse','org-synapse','Stago acquires Synapse','organization',null,'Reported acquisition','2009','', 'first-party-record'],
+ [b,'evidence-group-hemosonics','org-hemosonics','Stago acquires HemoSonics','organization',null,'Reported acquisition','2017','', 'first-party-record'],
+ [b,'evidence-group-dsrv','org-dsrv','DSRV Inc.: group-listed entity','organization',null,'Reported group affiliation','DSRV Inc.','', 'first-party-record'],
+ [b,'evidence-group-agro-bio','org-agro-bio','Agro-Bio: group-listed name','organization',null,'Reported group affiliation','Agro-Bio','', 'first-party-record'],
+ [b,'evidence-trinity-coagulation-asset-sale','org-trinity-coagulation-assets','Trinity Biotech’s coagulation-business sale','organization','US','Scoped business acquisition','0001193125-14-136374','', 'official-index'],
 ];
 
+const bCorporateKinds = {
+ 'stago-former-us-name':'historical-name','org-stago-us':'subsidiary','org-biocytex':'acquisition',
+ 'org-synapse':'acquisition','org-hemosonics':'acquisition','org-dsrv':'group-affiliation',
+ 'org-agro-bio':'group-affiliation','org-trinity-coagulation-assets':'acquisition',
+};
 const catalogueScopes=new Map();
 for(const [key,scope] of Object.entries(catalogueEditions)){
  const docId='doc:de:'+key;
@@ -79,7 +95,31 @@ for(const [dataset,cid,id,title,topic,jurisdiction,grain,originalId,relatedKey,a
  const sourceId=s.id.replaceAll(':','-');
  sourceMap.set(sourceId,{id:sourceId,title:s.title,publisher:s.publisher,url:s.url,retrievedAt:s.reviewed_on??s.retrieval_date,sha256:s.sha256??null,rights:'link-only',accessMethod});
  const facility=b.facilities.find(f=>f.id==='lemgo-lehbrinksweg'&&f.evidence_ids.includes('evidence-lemgo-lehbrinksweg'));
- const role=b.trading_relationships.find(x=>x.id===c.subject_id&&x.evidence_ids.includes(cid));
+ const roleRule=rolePolicy[id];
+ const role=roleRule&&b.trading_relationships.find(x=>x.id===c.subject_id&&x.evidence_ids.includes(cid));
+ let roleProfile;
+ if(roleRule){
+   if(!role||role.id!==roleRule.relationshipId||role.actor_organization_id!==roleRule.actorId||
+      role.counterparty_organization_id!==roleRule.counterpartyId||sourceId!==roleRule.sourceId||
+      (role.product_reference??'')!==roleRule.ref||relatedKey!==roleRule.ref||role.is_transaction_evidence||
+      (role.market==='VN'?jurisdiction!=='VN':jurisdiction!==null))
+     throw Error('Role does not match its reviewed identity/source/scope '+id);
+   const actor=b.organizations.find(x=>x.id===role.actor_organization_id)?.name;
+   const counterparty=b.organizations.find(x=>x.id===role.counterparty_organization_id)?.name??null;
+   if(actor!==roleActors[roleRule.actorId]||counterparty!==(roleRule.counterpartyId?roleActors[roleRule.counterpartyId]:null)||
+      c.observed_on!==roleRule.observedOn||role.valid_from!==roleRule.validFrom||role.valid_until!==roleRule.validUntil||jurisdiction!==roleRule.jurisdiction)throw Error('Unsupported actor, date or scope '+id);
+   roleProfile={actor,counterparty,affiliation:roleRule.affiliation,affiliationClaimId:roleRule.affiliationClaimId,
+     observedOn:c.observed_on??null,observedAs:roleRule.observedAs,
+     validFrom:role.valid_from,validUntil:role.valid_until};
+ } else if(topic==='partners')throw Error('Unclassified role '+id);
+ const corporateKind=bCorporateKinds[id];
+ let corporateProfile;
+ if(corporateKind){
+   const r=(corporateKind==='historical-name'?b.organization_aliases:b.organization_relationships)
+       .find(x=>x.id===c.subject_id&&x.evidence_ids.includes(cid));
+   if(!r)throw Error('Corporate relation not found '+id);
+   corporateProfile={kind:corporateKind,date:r.transaction_date??r.valid_from,through:r.valid_until};
+ }
  const siteLink=!!role&&role.relationship_role==='declared_manufacturing_establishment'&&role.facility_id===facility?.id&&role.product_reference===relatedKey&&role.actor_organization_id===facility?.organization_id;
  const catalogueScope=catalogueScopes.get(id);
  let finding=catalogueScope?title+' appears as catalogue reference '+relatedKey+' in this publication.':c.summary??c.fact;
@@ -87,13 +127,30 @@ for(const [dataset,cid,id,title,topic,jurisdiction,grain,originalId,relatedKey,a
    if(!facility?.street||!facility.postal_code||!facility.city||facility.country!=='DE') throw Error('No documented Lemgo address');
    finding='Stago lists the site at '+facility.street+', '+facility.postal_code+' '+facility.city+', Germany, for instruments and consumables.';
  }
- claims.push({id,title,topic,jurisdiction,date:c.observed_on??c.observation_date??null,status:'documented',grain,finding,limit:c.limitation??c.limitations,sourceId,locator:c.section??c.locator,originalId,relatedKey,facilityClaimId:siteLink?'stago-lemgo-site':'',...(catalogueScope?{catalogueScope}:{})});
+ if(id==='org-trinity-coagulation-assets'){
+   const scope=b.organization_relationships.find(x=>x.id===c.subject_id)?.scope;
+   finding='Trinity reported the sale of three companies’ share capital ('+scope.acquired_share_capital.join('; ')+
+     '), coagulation assets only from '+scope.coagulation_assets_only.join(' and ')+', and assigned premises in '+scope.assigned_lease_area+'.';
+ }
+ claims.push({id,title,topic:roleProfile?roleTopic(roleProfile.affiliation):topic,jurisdiction,date:c.observed_on??c.observation_date??null,status:'documented',grain,finding,limit:c.limitation??c.limitations,sourceId,locator:c.section??c.locator,originalId,relatedKey,facilityClaimId:siteLink?'stago-lemgo-site':'',...(catalogueScope?{catalogueScope}:{}),...(roleProfile?{roleProfile}:{}),...(corporateProfile?{corporateProfile}:{})});
+}
+for(const [id,title,kind,jurisdiction,date,sourceId,locator,originalId,finding,limit] of corporateSupplement){
+ const source=corporateSources[sourceId]??b.source_documents.find(s=>s.id===sourceId&&s.access==='public'&&s.rights==='link_and_facts_only');
+ if(!source||!Object.hasOwn(corporateKinds,kind)||sourceMap.has(sourceId)&&sourceMap.get(sourceId).url!==source.url)
+   throw Error('Unreviewed corporate supplement source '+id);
+ sourceMap.set(sourceId,{id:sourceId,title:source.title,publisher:source.publisher,url:source.url,retrievedAt:source.reviewed_on??'2026-12-01',sha256:null,rights:'link-only',accessMethod:source.accessMethod??'first-party-record'});
+ claims.push({id,title,topic:'organization',jurisdiction,date:null,status:'documented',grain:kind==='merger'?'Merger by absorption':kind==='subsidiary'?'Listed subsidiary':'Reported group affiliation',finding,limit,sourceId,locator,originalId,relatedKey:'',facilityClaimId:'',corporateProfile:{kind,date,through:null}});
 }
 for(const c of g.trade_observations){
  const a=g.import_refusals.archives.find(x=>x.id===c.source_document_id);
  if(!a||a.status!=='independent_original_replay'||a.rights_status!=='public_link_only'||c.observation_kind!=='fda_refusal_line'||c.match_status!=='exact_reported_manufacturer_fei_and_name'||c.judging_jurisdiction!=='US'||!/^\d+$/.test(c.reported_manufacturer_fei))throw Error('Unsupported trade observation '+c.id);
  sourceMap.set(a.id,{id:a.id,title:'FDA refusal archive '+a.period,publisher:a.publisher,url:a.url,retrievedAt:baseline.asOf,sha256:a.archive_sha256,rights:'link-only',accessMethod:'original-bytes'});
  claims.push({id:c.id,title:c.reported_manufacturer_name,topic:'trade',jurisdiction:c.judging_jurisdiction,date:c.date,status:'documented',grain:'FDA refusal line',finding:'FDA reported this manufacturer name with FEI '+c.reported_manufacturer_fei+' and product code '+c.reported_fda_product_code+'.',limit:c.limitations,sourceId:a.id,locator:c.locator,originalId:c.reported_manufacturer_fei,relatedKey:'',facilityClaimId:''});
+}
+for (const [id,policy] of Object.entries(corporatePolicy)){
+ const c=claims.find(row=>row.id===id);
+ if(c?.sourceId!==policy.sourceId||c.corporateProfile?.kind!==policy.kind||
+   c.corporateProfile.date!==policy.date||c.corporateProfile.through!==policy.through)throw Error('Corporate profile does not match reviewed dates/type '+id);
 }
 const sources=[...sourceMap.values()];
 const refusalArchives=g.import_refusals.archives;
@@ -109,15 +166,15 @@ const tradeCoverage={
 };
 const coverage=baseline.coverage.map(x=>({
  ...x,
- status:['organization','products','partners','trade'].includes(x.topic)?'pilot':'not_assessed',
+ status:claims.some(c=>c.topic===x.topic)?'pilot':'not_assessed',
  scope:({
-  organization:'Pilot evidence: a U.S. name change and one identified German site, not a complete group or facility registry.',
+  organization:'Pilot evidence: selected group affiliations, subsidiaries, acquisitions, a merger, a former name and product-specific group roles. Not a full ownership, corporate or facility registry.',
   products:'Pilot evidence: five distinct references across three selected catalogue editions and one separate historical U.S. premarket decision. Publication regions are not regulatory jurisdictions or evidence of local sale or authorization.',
   trade:'Two FDA refusal lines independently replayed from original archives. No Shipment Details observations or refusal rates are published.',
-  partners:'Pilot evidence: selected manufacturing, device-owner and distributor declarations. These do not identify a customs importer or any shipment.'
+  partners:'No verified external partners are admitted yet. A role in a filing or distribution listing does not establish group affiliation or independence. Group roles are in Organization; roles with unverified affiliation remain in Product Passports or the Evidence Library.'
  })[x.topic]??x.scope
 }));
-const release={...baseline,schemaVersion:'0.6',tradeCoverage,sources,claims,coverage,receipt:{sourceRecords:sources.length,downloaded:sources.filter(s=>s.accessMethod==='original-bytes').length,parsed:claims.length,rejected:0,published:claims.length,command:'node scripts/build-integrated-pilot.mjs'},inputs:Object.values(manifest)};
+const release={...baseline,schemaVersion:'0.7',tradeCoverage,sources,claims,coverage,receipt:{sourceRecords:sources.length,downloaded:sources.filter(s=>s.accessMethod==='original-bytes').length,parsed:claims.length,rejected:0,published:claims.length,command:'node scripts/build-integrated-pilot.mjs'},inputs:Object.values(manifest)};
 release.releaseId='integrated-'+release.asOf+'-'+h(JSON.stringify(release)).slice(0,12);
 writeFileSync(ref,JSON.stringify(release,null,2)+'\n');
 console.log(release.releaseId,release.receipt);
