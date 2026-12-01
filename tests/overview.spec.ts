@@ -94,3 +94,19 @@ test('scoped refusal report stays separate from filtered trade findings',async({
   await page.getByRole('link',{name:'Clear filters'}).click();
   await expect(page.getByRole('region',{name:'Findings you can verify'}).getByRole('link')).toHaveCount(2);
 });
+test('product passports keep catalogue and trading-role evidence separate under filters',async({page})=>{
+  await page.goto('/#/products?q=00801');
+  const passport=page.getByRole('article',{name:'Catalogue reference 00801'});
+  await expect(passport.getByRole('heading',{name:'STA-Maxi Reducer'})).toBeVisible();
+  await expect(passport.getByRole('link',{name:'Open catalogue evidence'})).toBeVisible();
+  await expect(passport.getByRole('link',{name:/manufacturing establishment/})).toBeVisible();
+  await expect(passport.getByRole('link',{name:/device owner/})).toBeVisible();
+  await expect(page.getByRole('article',{name:'Catalogue reference 58832'})).toHaveCount(0);
+  await page.getByLabel('Evidence jurisdiction').selectOption('VN');
+  await expect(passport.getByRole('link',{name:'Open catalogue evidence'})).toHaveCount(0);
+  await passport.getByRole('link',{name:/manufacturing establishment/}).click();
+  await expect(page).toHaveURL(/partners\?q=00801&country=VN/);
+  await expect(page.getByText(/Lehbrinksweg 59/)).toBeVisible();
+  await page.goBack();
+  await expect(passport).toBeVisible();
+});
