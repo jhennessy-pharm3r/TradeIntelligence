@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "0.4",
-  "releaseId": "integrated-2026-12-01-1c3a4ca9d76a",
+  "schemaVersion": "0.5",
+  "releaseId": "integrated-2026-12-01-f7fdd7412a15",
   "organizationId": "stago-group",
   "asOf": "2026-12-01",
   "sources": [
@@ -35,16 +35,6 @@
       "accessMethod": "first-party-record"
     },
     {
-      "id": "doc-de-na",
-      "title": "Stago North American product catalogue",
-      "publisher": "Stago U.S.",
-      "url": "https://www.stago-us.com/sites/stago_us/files/2025-03/2025%20DSI%20Product%20Catalog%20-%20NA_PROM_24_0112.pdf",
-      "retrievedAt": "2026-12-01",
-      "sha256": "6b434f5e9ada1a7a95243ae4ad00962a1ac7168a90a6a279c4d4416ff8d0478b",
-      "rights": "link-only",
-      "accessMethod": "original-bytes"
-    },
-    {
       "id": "vn-declaration-632785",
       "title": "Vietnam device declaration 35.26-STG/MG, REF 00801",
       "publisher": "Medigroup Vietnam via Vietnam Ministry of Health",
@@ -53,16 +43,6 @@
       "sha256": null,
       "rights": "link-only",
       "accessMethod": "official-index"
-    },
-    {
-      "id": "doc-de-en",
-      "title": "Stago English-language product catalogue",
-      "publisher": "Stago France",
-      "url": "https://www.stago.fr/sites/stago_fr/files/2023-01/Catalogue-Stago-EN-2022.pdf",
-      "retrievedAt": "2026-12-01",
-      "sha256": "074bc6e9fa05a72e2b71c3e402cc933f19a67bde5d655466a9835b4fc1d36fb1",
-      "rights": "link-only",
-      "accessMethod": "original-bytes"
     },
     {
       "id": "vn-declaration-651213",
@@ -83,6 +63,36 @@
       "sha256": null,
       "rights": "link-only",
       "accessMethod": "first-party-record"
+    },
+    {
+      "id": "doc-de-na",
+      "title": "Stago North American product catalogue",
+      "publisher": "Stago U.S.",
+      "url": "https://www.stago-us.com/sites/stago_us/files/2025-03/2025%20DSI%20Product%20Catalog%20-%20NA_PROM_24_0112.pdf",
+      "retrievedAt": "2026-12-01",
+      "sha256": "6b434f5e9ada1a7a95243ae4ad00962a1ac7168a90a6a279c4d4416ff8d0478b",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "doc-de-en",
+      "title": "Stago English-language product catalogue",
+      "publisher": "Stago France",
+      "url": "https://www.stago.fr/sites/stago_fr/files/2023-01/Catalogue-Stago-EN-2022.pdf",
+      "retrievedAt": "2026-12-01",
+      "sha256": "074bc6e9fa05a72e2b71c3e402cc933f19a67bde5d655466a9835b4fc1d36fb1",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "doc-de-br",
+      "title": "Stago Brazil product catalogue",
+      "publisher": "Stago Brazil",
+      "url": "https://www.stago-br.com/sites/stago_br/files/2024-08/Catalogue%20Stago%20EN%20New%20Charte%20Web_Anvisa_PTBR_2024.pdf",
+      "retrievedAt": "2026-12-01",
+      "sha256": "38be7f6984fc750ec3a747412239e7cfa408843fb0536467b4c4237a63a52818",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
     },
     {
       "id": "fda-refusal-archive-2011-2013",
@@ -155,22 +165,6 @@
       "facilityClaimId": ""
     },
     {
-      "id": "product-sta-maxi-reducer",
-      "title": "STA-Maxi Reducer",
-      "topic": "products",
-      "jurisdiction": null,
-      "date": null,
-      "status": "documented",
-      "grain": "North American catalogue observation",
-      "finding": "STA-Maxi Reducer appears as catalogue reference 00801. The catalogue describes a plastic vial insert, in a box of 100.",
-      "limit": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
-      "sourceId": "doc-de-na",
-      "locator": "PDF page(s) 5, 10, 13",
-      "originalId": "00801",
-      "relatedKey": "00801",
-      "facilityClaimId": ""
-    },
-    {
       "id": "partner-tcoag-makes-00801",
       "title": "Tcoag Deutschland GmbH: manufacturing establishment",
       "topic": "partners",
@@ -200,22 +194,6 @@
       "locator": "Device owner and product fields",
       "originalId": "632785",
       "relatedKey": "00801",
-      "facilityClaimId": ""
-    },
-    {
-      "id": "product-ta-8v",
-      "title": "TA-8V platelet aggregometer",
-      "topic": "products",
-      "jurisdiction": null,
-      "date": null,
-      "status": "documented",
-      "grain": "English-language catalogue observation",
-      "finding": "TA-8V appears as catalogue reference 58832.",
-      "limit": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
-      "sourceId": "doc-de-en",
-      "locator": "PDF page(s) 21",
-      "originalId": "58832",
-      "relatedKey": "58832",
       "facilityClaimId": ""
     },
     {
@@ -249,6 +227,279 @@
       "originalId": "Distributor listing",
       "relatedKey": "",
       "facilityClaimId": ""
+    },
+    {
+      "id": "product-catalogue-na-00760",
+      "title": "STA-Micro Reducer",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "STA-Micro Reducer appears as catalogue reference 00760 in this publication.",
+      "limit": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+      "sourceId": "doc-de-na",
+      "locator": "PDF page(s) 5, 10",
+      "originalId": "00760",
+      "relatedKey": "00760",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2025",
+        "language": "English",
+        "publicationRegion": "North America"
+      }
+    },
+    {
+      "id": "product-catalogue-na-00797",
+      "title": "STA-Mini Reducer",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "STA-Mini Reducer appears as catalogue reference 00797 in this publication.",
+      "limit": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+      "sourceId": "doc-de-na",
+      "locator": "PDF page(s) 5, 10, 13",
+      "originalId": "00797",
+      "relatedKey": "00797",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2025",
+        "language": "English",
+        "publicationRegion": "North America"
+      }
+    },
+    {
+      "id": "product-sta-maxi-reducer",
+      "title": "STA-Maxi Reducer",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "STA-Maxi Reducer appears as catalogue reference 00801 in this publication.",
+      "limit": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+      "sourceId": "doc-de-na",
+      "locator": "PDF page(s) 5, 10, 13",
+      "originalId": "00801",
+      "relatedKey": "00801",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2025",
+        "language": "English",
+        "publicationRegion": "North America"
+      }
+    },
+    {
+      "id": "product-catalogue-en-00760",
+      "title": "STA-Micro Reducer",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "STA-Micro Reducer appears as catalogue reference 00760 in this publication.",
+      "limit": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+      "sourceId": "doc-de-en",
+      "locator": "PDF page(s) 7, 12",
+      "originalId": "00760",
+      "relatedKey": "00760",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2022",
+        "language": "English",
+        "publicationRegion": null
+      }
+    },
+    {
+      "id": "product-catalogue-en-00797",
+      "title": "STA-Mini Reducer",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "STA-Mini Reducer appears as catalogue reference 00797 in this publication.",
+      "limit": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+      "sourceId": "doc-de-en",
+      "locator": "PDF page(s) 7, 12, 15",
+      "originalId": "00797",
+      "relatedKey": "00797",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2022",
+        "language": "English",
+        "publicationRegion": null
+      }
+    },
+    {
+      "id": "product-catalogue-en-00801",
+      "title": "STA-Maxi Reducer",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "STA-Maxi Reducer appears as catalogue reference 00801 in this publication.",
+      "limit": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+      "sourceId": "doc-de-en",
+      "locator": "PDF page(s) 7, 12, 15",
+      "originalId": "00801",
+      "relatedKey": "00801",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2022",
+        "language": "English",
+        "publicationRegion": null
+      }
+    },
+    {
+      "id": "product-ta-8v",
+      "title": "TA-8V platelet aggregometer",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "TA-8V platelet aggregometer appears as catalogue reference 58832 in this publication.",
+      "limit": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+      "sourceId": "doc-de-en",
+      "locator": "PDF page(s) 21",
+      "originalId": "58832",
+      "relatedKey": "58832",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2022",
+        "language": "English",
+        "publicationRegion": null
+      }
+    },
+    {
+      "id": "product-catalogue-en-58833",
+      "title": "TA-4V platelet aggregometer",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "TA-4V platelet aggregometer appears as catalogue reference 58833 in this publication.",
+      "limit": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+      "sourceId": "doc-de-en",
+      "locator": "PDF page(s) 21",
+      "originalId": "58833",
+      "relatedKey": "58833",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2022",
+        "language": "English",
+        "publicationRegion": null
+      }
+    },
+    {
+      "id": "product-catalogue-br-00760",
+      "title": "STA-Micro Reducer",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "STA-Micro Reducer appears as catalogue reference 00760 in this publication.",
+      "limit": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+      "sourceId": "doc-de-br",
+      "locator": "PDF page(s) 7, 12",
+      "originalId": "00760",
+      "relatedKey": "00760",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "Portuguese",
+        "publicationRegion": "Brazil"
+      }
+    },
+    {
+      "id": "product-catalogue-br-00797",
+      "title": "STA-Mini Reducer",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "STA-Mini Reducer appears as catalogue reference 00797 in this publication.",
+      "limit": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+      "sourceId": "doc-de-br",
+      "locator": "PDF page(s) 7, 12, 15",
+      "originalId": "00797",
+      "relatedKey": "00797",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "Portuguese",
+        "publicationRegion": "Brazil"
+      }
+    },
+    {
+      "id": "product-catalogue-br-00801",
+      "title": "STA-Maxi Reducer",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "STA-Maxi Reducer appears as catalogue reference 00801 in this publication.",
+      "limit": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+      "sourceId": "doc-de-br",
+      "locator": "PDF page(s) 7, 12, 15",
+      "originalId": "00801",
+      "relatedKey": "00801",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "Portuguese",
+        "publicationRegion": "Brazil"
+      }
+    },
+    {
+      "id": "product-catalogue-br-58832",
+      "title": "TA-8V platelet aggregometer",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "TA-8V platelet aggregometer appears as catalogue reference 58832 in this publication.",
+      "limit": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+      "sourceId": "doc-de-br",
+      "locator": "PDF page(s) 21",
+      "originalId": "58832",
+      "relatedKey": "58832",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "Portuguese",
+        "publicationRegion": "Brazil"
+      }
+    },
+    {
+      "id": "product-catalogue-br-58833",
+      "title": "TA-4V platelet aggregometer",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "TA-4V platelet aggregometer appears as catalogue reference 58833 in this publication.",
+      "limit": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+      "sourceId": "doc-de-br",
+      "locator": "PDF page(s) 21",
+      "originalId": "58833",
+      "relatedKey": "58833",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "Portuguese",
+        "publicationRegion": "Brazil"
+      }
     },
     {
       "id": "fda-refusal-line-ee838b169652dd678ca0",
@@ -292,7 +543,7 @@
     {
       "topic": "products",
       "status": "pilot",
-      "scope": "Pilot evidence: two catalogue references and one historical U.S. premarket decision. Catalogue regions are not verified market authorizations."
+      "scope": "Pilot evidence: five distinct references across three selected catalogue editions and one separate historical U.S. premarket decision. Publication regions are not regulatory jurisdictions or evidence of local sale or authorization."
     },
     {
       "topic": "trade",
@@ -311,11 +562,11 @@
     }
   ],
   "receipt": {
-    "sourceRecords": 10,
-    "downloaded": 5,
-    "parsed": 11,
+    "sourceRecords": 11,
+    "downloaded": 6,
+    "parsed": 22,
     "rejected": 0,
-    "published": 11,
+    "published": 22,
     "command": "node scripts/build-integrated-pilot.mjs"
   },
   "tradeCoverage": {

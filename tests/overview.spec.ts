@@ -36,7 +36,7 @@ test('malformed release is not rendered',async({page})=>{
 
 test('catalogue reference drills into distinct documented roles, not shipments',async({page})=>{
   await page.goto('/#/products?q=00801');
-  await page.getByRole('link',{name:/STA-Maxi Reducer/}).click();
+  await page.getByRole('article',{name:'Catalogue reference 00801'}).getByRole('link',{name:/Open catalogue evidence.*North America/}).click();
   await expect(page.getByRole('heading',{name:'Same catalogue reference: 00801'})).toBeVisible();
   await page.getByRole('link',{name:'Tcoag Deutschland GmbH: manufacturing establishment',exact:true}).click();
   await expect(page).toHaveURL(/#\/partners\?q=00801&record=partner-tcoag-makes-00801/);
@@ -73,13 +73,13 @@ test('out-of-filter related link changes scope deliberately, with browser Back',
 test('executive metrics reconcile with filtered findings and distinct source register',async({page})=>{
   await page.goto('/#/overview?q=00801');
   const summary=page.getByRole('region',{name:'Evidence at a glance'});
-  await expect(summary.getByRole('link',{name:/3 Documented findings/})).toBeVisible();
-  await expect(summary.getByRole('link',{name:/2 Public source records/})).toBeVisible();
+  await expect(summary.getByRole('link',{name:/5 Documented findings/})).toBeVisible();
+  await expect(summary.getByRole('link',{name:/4 Public source records/})).toBeVisible();
   await expect(summary.getByRole('link',{name:/0 FDA refusal lines/})).toBeVisible();
   await summary.getByRole('link',{name:/Public source records/}).click();
   await expect(page).toHaveURL(/evidence\?q=00801/);
   const sources=page.getByRole('region',{name:'Public sources in view'});
-  await expect(sources.getByRole('link')).toHaveCount(2);
+  await expect(sources.getByRole('link')).toHaveCount(4);
   await expect(sources.getByRole('link',{name:/Vietnam device declaration/})).toContainText('2 findings');
 });
 test('scoped refusal report stays separate from filtered trade findings',async({page})=>{
@@ -98,16 +98,43 @@ test('product passports keep catalogue and trading-role evidence separate under 
   await page.goto('/#/products?q=00801');
   const passport=page.getByRole('article',{name:'Catalogue reference 00801'});
   await expect(passport.getByRole('heading',{name:'STA-Maxi Reducer'})).toBeVisible();
-  await expect(passport.getByRole('link',{name:'Open catalogue evidence'})).toBeVisible();
+  await expect(passport.getByRole('link',{name:/Open catalogue evidence/})).toHaveCount(3);
   await expect(passport.getByRole('link',{name:/manufacturing establishment/})).toBeVisible();
   await expect(passport.getByRole('link',{name:/device owner/})).toBeVisible();
   await expect(page.getByRole('article',{name:'Catalogue reference 58832'})).toHaveCount(0);
   await page.getByLabel('Evidence jurisdiction').selectOption('VN');
-  await expect(passport.getByRole('link',{name:'Open catalogue evidence'})).toHaveCount(0);
+  await expect(passport.getByRole('link',{name:/Open catalogue evidence/})).toHaveCount(0);
   await expect(page.getByText('No standalone product records match these filters.',{exact:false})).toBeVisible();
   await passport.getByRole('link',{name:/manufacturing establishment/}).click();
   await expect(page).toHaveURL(/partners\?q=00801&country=VN/);
   await expect(page.getByText(/Lehbrinksweg 59/)).toBeVisible();
   await page.goBack();
   await expect(passport).toBeVisible();
+});
+
+test('five catalogue passports retain leading-zero refs and separate edition scope on mobile',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/#/products');
+  const pass=page.getByRole('region',{name:'Explore catalogue references'});
+  await expect(pass.getByRole('article')).toHaveCount(5);
+  for(const ref of ['00760','00797','00801','58832','58833']) {
+    await expect(pass.getByRole('article',{name:'Catalogue reference '+ref})).toBeVisible();
+  }
+  const product=pass.getByRole('article',{name:'Catalogue reference 58833'});
+  await expect(product.getByRole('link')).toHaveCount(2);
+  await expect(product.getByRole('link',{name:/manufactur|device owner/i})).toHaveCount(0);
+  await product.getByRole('link',{name:/2024 · Portuguese · Brazil/}).click();
+  await expect(page).toHaveURL(/record=product-catalogue-br-58833/);
+  const detail=page.getByRole('article',{name:'TA-4V platelet aggregometer'});
+  await expect(detail.getByText('Catalogue edition',{exact:true})).toBeVisible();
+  for(const item of ['2024','Portuguese','Brazil','Not asserted','PDF page(s) 21']) {
+    await expect(detail.getByText(item,{exact:true})).toBeVisible();
+  }
+  await expect(detail.getByText(/no local authorization, lot, shipment/)).toBeVisible();
+  await expect(detail.getByRole('link',{name:/open original source/i})).toHaveAttribute('href',/^https:\/\/www\.stago-br\.com\//);
+  await expect(page.getByLabel('Evidence jurisdiction').locator('option[value="BR"]')).toHaveCount(0);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await page.goBack();
+  await expect(pass.getByRole('article',{name:'Catalogue reference 58833'})).toBeVisible();
+  await page.screenshot({path:'test-results/mobile-catalogue-expansion.png',fullPage:true});
 });
