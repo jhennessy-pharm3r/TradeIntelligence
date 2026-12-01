@@ -49,4 +49,3 @@ export function screen(input){
     disclaimer:notice
   };
 }
-
