@@ -1,0 +1,3 @@
+.fda-listing-evidence { overflow-wrap: anywhere; }
+.fda-listing-evidence li { margin-block: .5rem; }
+.fda-listing-evidence summary { cursor: pointer; }
