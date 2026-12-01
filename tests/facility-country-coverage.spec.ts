@@ -1,0 +1,48 @@
+import {expect,test} from '@playwright/test';
+
+test('320px offline filed-country selection drills to exact FEIs, preserving Back and jurisdiction',async({page,context})=>{
+  const outbound:string[]=[];
+  await context.route('**/*',r=>{
+    const url=new URL(r.request().url());
+    if(url.hostname==='127.0.0.1')return r.continue();
+    outbound.push(url.href);
+    return r.abort();
+  });
+  await page.setViewportSize({width:320,height:800});
+  await page.goto('/#/organization?country=US');
+  const facility=page.getByRole('region',{name:'FDA facility address records'});
+  const country=facility.getByRole('group',{name:'Filter by filed address country'});
+  const current=facility.getByRole('list',{name:'FDA establishment IDs in view'});
+  await expect(country).toContainText('The evidence jurisdiction is US FDA');
+  await expect(country.getByRole('button',{name:'All in view (9)'})).toHaveAttribute('aria-pressed','true');
+  await expect(current.getByRole('listitem')).toHaveCount(9);
+  const french=country.getByRole('button',{name:'France (2)'});
+  await french.focus();
+  await french.press('Enter');
+  await expect(french).toHaveAttribute('aria-pressed','true');
+  await expect(current.getByRole('listitem')).toHaveCount(2);
+  await expect(page.getByLabel('Evidence jurisdiction')).toHaveValue('US');
+  await expect(page).toHaveURL(/#\/organization\?country=US$/);
+  await expect(current.getByRole('link',{name:/3002806856/})).toHaveCount(0);
+  await current.getByRole('link',{name:/3001573851/}).click();
+  await expect(page).toHaveURL(/#\/organization\?country=US&record=fda-facility-3001573851$/);
+  await expect(facility.getByRole('article',{name:'Diagnostica Stago - Gennevilliers'})).toBeFocused();
+  await page.goBack();
+  await expect(french).toHaveAttribute('aria-pressed','true');
+  await expect(current.getByRole('listitem')).toHaveCount(2);
+  await country.getByRole('button',{name:'Unassigned (2)'}).click();
+  for(const fei of ['3002806856','3009022753'])await expect(current.getByRole('link',{name:new RegExp(fei)})).toBeVisible();
+  await expect(current.getByRole('link',{name:/3008386529/})).toHaveCount(0);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  const search=page.getByRole('search');
+  await search.getByLabel('Search published evidence').fill('DSRV');
+  await search.getByRole('button',{name:'Search',exact:true}).click();
+  await expect(country.getByRole('button',{name:'All in view (1)'})).toHaveAttribute('aria-pressed','true');
+  await expect(country.getByRole('button',{name:'United States (1)'})).toBeVisible();
+  await expect(country.getByRole('button',{name:/Unassigned/})).toHaveCount(0);
+  await expect(current.getByRole('link',{name:/3004737529/})).toBeVisible();
+  await page.getByLabel('Evidence jurisdiction').selectOption('FR');
+  await expect(country).toHaveCount(0);
+  await expect(facility.getByText('No FDA facility-address evidence matches these filters.')).toBeVisible();
+  expect(outbound).toEqual([]);
+});
