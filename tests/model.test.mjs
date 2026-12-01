@@ -169,3 +169,41 @@ test('Türkiye corporate chronology and Saudi alerts keep separate source, time 
     r=>{notice(r,'org-tr-albio-subsidiary-2017').corporateProfile.kind='historical-name';},
   ]){const changed=load();corrupt(changed);assert.throws(()=>validateRelease(changed));}
 });
+
+test('AccessGUDID identities preserve leading zero, version and grain, not commercial catalogue rows',()=>{
+  const r=validateRelease(load());
+  const ids=selectClaims(r,parseRoute('#/products?q=87111&country=US'));
+  assert.equal(ids.length,2);
+  assert.deepEqual(ids.map(c=>c.udiScope.model).sort(),['V7','V8']);
+  assert.deepEqual(ids.map(c=>c.originalId).sort(),['03607450000030','03607450871111']);
+  assert.ok(ids.every(c=>c.udiScope.catalogNumber==='87111'&&!c.catalogueScope&&!c.facilityClaimId));
+  assert.equal(selectClaims(r,parseRoute('#/trade?q=87111')).length,0);
+  assert.equal(selectClaims(r,parseRoute('#/products?q=87111&country=FR')).length,0);
+  const mutate=(fn)=>{const copy=structuredClone(r);fn(copy.claims.find(c=>c.originalId==='03607450000030'),copy);assert.throws(()=>validateRelease(copy));};
+  mutate(c=>c.udiScope.model='V7');
+  mutate(c=>c.udiScope.manufacturingSite='unknown');
+  mutate(c=>c.originalId='3607450000030');
+  mutate(c=>c.relatedKey='86765');
+  mutate(c=>c.udiScope=undefined);
+  mutate((c,a)=>a.sources.find(s=>s.id===c.sourceId).sha256='0'.repeat(64));
+});
+
+test('combined source lanes retain separate identity, market role, corporate and catalogue grains',()=>{
+  const r=validateRelease(load());
+  const lookup=(fragment)=>selectClaims(r,parseRoute(fragment));
+  const di=lookup('#/products?q=87111&country=US');
+  const sa=lookup('#/evidence?q=STA+Liatest+D-Di+Plus&country=SA');
+  const tr=lookup('#/organization?country=TR');
+  const catalogue=lookup('#/products?q=00801');
+  assert.equal(di.length,2);
+  assert.ok(di.every(c=>c.udiScope&&!c.marketEvidence&&!c.catalogueScope));
+  assert.equal(sa.length,2);
+  assert.ok(sa.every(c=>c.marketEvidence.kind==='sfda-combined-role'&&!c.udiScope&&!c.relatedKey));
+  assert.equal(tr.length,3);
+  assert.ok(tr.every(c=>c.marketEvidence.kind==='corporate-history'&&!c.udiScope));
+  assert.equal(catalogue.length,3);
+  assert.ok(catalogue.every(c=>c.catalogueScope&&!c.marketEvidence&&!c.udiScope));
+  assert.equal(lookup('#/partners').length,0);
+  assert.equal(lookup('#/trade?q=87111').length,0);
+  assert.equal(lookup('#/products?q=STA+Liatest+D-Di+Plus&country=SA').length,0);
+});
