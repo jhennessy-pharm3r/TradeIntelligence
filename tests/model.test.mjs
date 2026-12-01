@@ -18,6 +18,8 @@ test('fail closed on missing evidence, unsafe source URL, inconsistent counts or
     r=>r.sources[0].url='https://unsupported.example/record',
     r=>r.sources[0].contact_name='unexpected',
     r=>r.receipt.published++,
+    r=>r.tradeCoverage.shipmentRowsInRelease++,
+    r=>r.tradeCoverage.refusalGroupsReplayed++,
     r=>r.claims[0].date='1985-02-30',
     r=>r.coverage[0].status='not_assessed',
     r=>r.claims.push(r.claims[0]),
@@ -31,11 +33,19 @@ test('search, jurisdiction and route are intersected; unsupported pages preserve
   const product = selectClaims(r,parseRoute('#/products?q=00801'));
   const partners = selectClaims(r,parseRoute('#/partners?q=00801'));
   assert.equal(product.length,1);
+  assert.equal(product[0].jurisdiction,null);
   assert.equal(partners.length,2);
   assert.ok(partners.every(x=>x.relatedKey==='00801'&&x.jurisdiction==='VN'));
   assert.equal(selectClaims(r,parseRoute('#/trade?q=00801')).length,0);
   assert.equal(r.claims.find(x=>x.id==='partner-stago-distributes-aggregometer').relatedKey,'');
   assert.deepEqual(parseRoute('#/bogus?q=K852848&country=invalid&record=%20'),{page:'overview',q:'K852848',jurisdiction:'',record:''});
+});
+test('refusal lines and receipt coverage are not shipment data',()=>{
+  const r=validateRelease(load()); const rows=selectClaims(r,parseRoute('#/trade'));
+  assert.equal(rows.length,2); assert.ok(rows.every(x=>x.grain==='FDA refusal line'&&x.relatedKey===''));
+  assert.equal(r.tradeCoverage.shipmentMonthsWithUpstreamReceipts,67);
+  assert.equal(r.tradeCoverage.shipmentRowsInRelease,0);
+  assert.deepEqual(r.tradeCoverage.refusalMissing,['2014-2018','2019-2023']);
 });
 test('shareable state round-trips punctuation and explicit record selection',()=>{
   const r={page:'products',q:'ABC & Co. #1',jurisdiction:'US',record:'fda-k852848-decision'};
