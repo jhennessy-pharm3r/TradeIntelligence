@@ -1,0 +1,246 @@
+{
+  "schema_version": "0.1",
+  "retrieved_on": "2026-12-01",
+  "grain": "one FDA medical device establishment address record as filed per exact FEI in this snapshot",
+  "seed_scope": {
+    "commit": "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf",
+    "path": "data/stago/facility_registry.json",
+    "sha256": "1683bf718570305bf22a6d6c8e56eeb71cc433b3db613312a723ee9227cde997",
+    "evidence": "candidate keys only"
+  },
+  "primary": {
+    "url": "https://www.accessdata.fda.gov/premarket/ftparea/Registration.zip",
+    "bytes": 2094568,
+    "sha256": "6b6f3f62e4cbb101bf6d52a90087dbeb6314138e4de4dd7a58c75dbde5976cfd",
+    "member": "Registration.txt",
+    "member_bytes": 5340701,
+    "member_crc32": "d854d109",
+    "member_packaging_timestamp_unzoned": [
+      2026,
+      11,
+      30,
+      0,
+      47,
+      20
+    ]
+  },
+  "projection": {
+    "source_data_records": 45129,
+    "source_counts_by_address_type": {
+      "F": 29225,
+      "U": 15904
+    },
+    "candidates": 9,
+    "matching_U_rows_excluded": 4,
+    "admitted_distinct_feis": 7,
+    "unresolved_feis": [
+      "3002806856",
+      "3009022753"
+    ],
+    "rows": [
+      {
+        "fei": "2245451",
+        "registration_number": "2245451",
+        "registration_key": "12815",
+        "establishment_name_as_filed": "DIAGNOSTICA STAGO, INC.",
+        "address_line_1": "5 Century Dr",
+        "address_line_2": "",
+        "locality_as_filed": "PARSIPPANY",
+        "state_as_filed": "NJ",
+        "country": "US",
+        "zip_as_filed": "07054",
+        "postal_code_as_filed": "",
+        "registration_expiry_year_as_filed": "2027",
+        "address_type_as_filed": "F",
+        "data_record": 70,
+        "logical_record_including_header": 71
+      },
+      {
+        "fei": "3001573851",
+        "registration_number": "8043723",
+        "registration_key": "79431",
+        "establishment_name_as_filed": "Diagnostica Stago - Gennevilliers",
+        "address_line_1": "125 avenue Louis Roche",
+        "address_line_2": "",
+        "locality_as_filed": "Gennevilliers Hauts-de-Seine",
+        "state_as_filed": "",
+        "country": "FR",
+        "zip_as_filed": "",
+        "postal_code_as_filed": "92230",
+        "registration_expiry_year_as_filed": "2027",
+        "address_type_as_filed": "F",
+        "data_record": 29206,
+        "logical_record_including_header": 29207
+      },
+      {
+        "fei": "3003565434",
+        "registration_number": "9710666",
+        "registration_key": "79594",
+        "establishment_name_as_filed": "Diagnostica Stago - Taverny",
+        "address_line_1": "23/29 rue Constantin Pecqueur",
+        "address_line_2": "",
+        "locality_as_filed": "Taverny Val-d'Oise",
+        "state_as_filed": "",
+        "country": "FR",
+        "zip_as_filed": "",
+        "postal_code_as_filed": "95150",
+        "registration_expiry_year_as_filed": "2027",
+        "address_type_as_filed": "F",
+        "data_record": 6730,
+        "logical_record_including_header": 6731
+      },
+      {
+        "fei": "3003943960",
+        "registration_number": "3003943960",
+        "registration_key": "117876",
+        "establishment_name_as_filed": "TCOAG DEUTSCHLAND GMBH",
+        "address_line_1": "LEHBRINKSWEG 59,",
+        "address_line_2": "",
+        "locality_as_filed": "LEMGO North Rhine-Westphalia",
+        "state_as_filed": "",
+        "country": "DE",
+        "zip_as_filed": "",
+        "postal_code_as_filed": "32657",
+        "registration_expiry_year_as_filed": "2027",
+        "address_type_as_filed": "F",
+        "data_record": 1412,
+        "logical_record_including_header": 1413
+      },
+      {
+        "fei": "3004737529",
+        "registration_number": "3004737529",
+        "registration_key": "76857",
+        "establishment_name_as_filed": "DSRV, INC.",
+        "address_line_1": "330 Waterloo Valley Rd Suite 200",
+        "address_line_2": "",
+        "locality_as_filed": "Mount Olive",
+        "state_as_filed": "NJ",
+        "country": "US",
+        "zip_as_filed": "07828",
+        "postal_code_as_filed": "",
+        "registration_expiry_year_as_filed": "2027",
+        "address_type_as_filed": "F",
+        "data_record": 6753,
+        "logical_record_including_header": 6754
+      },
+      {
+        "fei": "3008386529",
+        "registration_number": "3008386529",
+        "registration_key": "117413",
+        "establishment_name_as_filed": "TCOAG IRELAND LIMITED",
+        "address_line_1": "IDA BUSINESS PARK",
+        "address_line_2": "SOUTHERN CROSS ROAD",
+        "locality_as_filed": "BRAY Wicklow",
+        "state_as_filed": "",
+        "country": "IE",
+        "zip_as_filed": "",
+        "postal_code_as_filed": "--",
+        "registration_expiry_year_as_filed": "2027",
+        "address_type_as_filed": "F",
+        "data_record": 40934,
+        "logical_record_including_header": 40935
+      },
+      {
+        "fei": "3014240198",
+        "registration_number": "3014240198",
+        "registration_key": "219665",
+        "establishment_name_as_filed": "HemoSonics, LLC (SC)",
+        "address_line_1": "4020 Stirrup Creek Drive",
+        "address_line_2": "Suite 105",
+        "locality_as_filed": "Durham",
+        "state_as_filed": "NC",
+        "country": "US",
+        "zip_as_filed": "27703",
+        "postal_code_as_filed": "",
+        "registration_expiry_year_as_filed": "2027",
+        "address_type_as_filed": "F",
+        "data_record": 19779,
+        "logical_record_including_header": 19780
+      }
+    ]
+  },
+  "secondary": [
+    {
+      "fei": "2245451",
+      "url": "https://api.fda.gov/device/registrationlisting.json?search=registration.fei_number%3A%222245451%22&limit=1",
+      "http_status": 200,
+      "sha256": "95e94a702f84b38c9abc4918bf7291517e7592c4cdaffe817965ddd30e87650b",
+      "bytes": 2169,
+      "result": "matches_only_reviewed_identity_fields",
+      "last_updated": "2026-11-23"
+    },
+    {
+      "fei": "3001573851",
+      "url": "https://api.fda.gov/device/registrationlisting.json?search=registration.fei_number%3A%223001573851%22&limit=1",
+      "http_status": 200,
+      "sha256": "ea683d7e319fd326ac21a65a6f14b382d9fee6ed45a939d3acf29d8839a49123",
+      "bytes": 2849,
+      "result": "matches_only_reviewed_identity_fields",
+      "last_updated": "2026-11-23"
+    },
+    {
+      "fei": "3002806856",
+      "url": "https://api.fda.gov/device/registrationlisting.json?search=registration.fei_number%3A%223002806856%22&limit=1",
+      "http_status": 404,
+      "sha256": "57b1e7534d003e4246182162fd2469cdf038de39405056f44fc006715e5496da",
+      "bytes": 80,
+      "result": "not_found_in_secondary_snapshot"
+    },
+    {
+      "fei": "3003565434",
+      "url": "https://api.fda.gov/device/registrationlisting.json?search=registration.fei_number%3A%223003565434%22&limit=1",
+      "http_status": 200,
+      "sha256": "7bfe9372acfa23a6a39f03fd77e72be2162b6174167e1a3872163623559f2dc0",
+      "bytes": 2831,
+      "result": "matches_only_reviewed_identity_fields",
+      "last_updated": "2026-11-23"
+    },
+    {
+      "fei": "3003943960",
+      "url": "https://api.fda.gov/device/registrationlisting.json?search=registration.fei_number%3A%223003943960%22&limit=1",
+      "http_status": 200,
+      "sha256": "0e165aceea48d94f969f623f2ed4cc3db129dedee21a8b1c35de8c3fd0daa202",
+      "bytes": 2801,
+      "result": "matches_only_reviewed_identity_fields",
+      "last_updated": "2026-11-23"
+    },
+    {
+      "fei": "3004737529",
+      "url": "https://api.fda.gov/device/registrationlisting.json?search=registration.fei_number%3A%223004737529%22&limit=1",
+      "http_status": 200,
+      "sha256": "45522c79607419b7af8afb543310742b4c2feea2f2d6f5366ed31fc7adaeb9c5",
+      "bytes": 2200,
+      "result": "matches_only_reviewed_identity_fields",
+      "last_updated": "2026-11-23"
+    },
+    {
+      "fei": "3008386529",
+      "url": "https://api.fda.gov/device/registrationlisting.json?search=registration.fei_number%3A%223008386529%22&limit=1",
+      "http_status": 200,
+      "sha256": "f84db8b70e59e02f618183396c18cbcceb91ba1059afdc7b093b4402928e12bf",
+      "bytes": 2985,
+      "result": "matches_only_reviewed_identity_fields",
+      "last_updated": "2026-11-23"
+    },
+    {
+      "fei": "3009022753",
+      "url": "https://api.fda.gov/device/registrationlisting.json?search=registration.fei_number%3A%223009022753%22&limit=1",
+      "http_status": 404,
+      "sha256": "57b1e7534d003e4246182162fd2469cdf038de39405056f44fc006715e5496da",
+      "bytes": 80,
+      "result": "not_found_in_secondary_snapshot"
+    },
+    {
+      "fei": "3014240198",
+      "url": "https://api.fda.gov/device/registrationlisting.json?search=registration.fei_number%3A%223014240198%22&limit=1",
+      "http_status": 200,
+      "sha256": "16d3d8a252ab5cd7ff6fb9e736d073fdcadf6fe1d9e3552d8f060901ff0a17cb",
+      "bytes": 2412,
+      "result": "matches_only_reviewed_identity_fields",
+      "last_updated": "2026-11-23"
+    }
+  ],
+  "limits": [
+    "No legal entity status, affiliation, role, approval, trade, or operational/current status inference."
+  ]
+}
