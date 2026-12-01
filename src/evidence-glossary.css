@@ -1,0 +1,8 @@
+.evidence-glossary>p:not(.kicker){margin:5px 0 10px;font-size:14px;color:var(--soft)}
+.evidence-glossary details{border-top:1px solid var(--line);padding:8px 0}
+.evidence-glossary summary{cursor:pointer;font-weight:700;min-height:30px;padding:3px 1px}
+.evidence-glossary summary:focus-visible{outline:3px solid #af592b;outline-offset:2px}
+.evidence-glossary dl{display:block;font-size:14px;margin:7px 0 3px}
+.evidence-glossary dd{margin:3px 0 10px;color:var(--soft)}
+.evidence-glossary dd a{display:inline-block;margin-top:3px}
+.evidence-glossary>p:last-child{margin-bottom:0}
