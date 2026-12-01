@@ -1,0 +1,9 @@
+# C: FDA facility address reader in Organization
+
+The screen reads the [verified registration receipt](../../lanes/c-fda-identity/registration-identity-receipt.json) from [PR #36](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/36). Open Organization and choose an FEI; for example `#/organization?country=US&record=fda-facility-3001573851`. It shows the seven exact FDA facility-address rows and labels 3002806856 and 3009022753 unresolved in this weekly snapshot. Each row retains its as-filed name, exact FEI, separate registration number, address and source locator. A matching or similar name does not merge IDs, link a historical refusal/affiliate or carry over an address or regulatory role. The same-FEI agent records and contact fields are not shown.
+
+The original ZIP member packaging date, receipt retrieval date and as-filed expiry year remain separate. The expiry year is not a proved status or event date. A single returned openFDA device-listing record per positive FEI corroborated selected identity and address fields only. For the two unresolved FEIs the first-party query returned no record in that dated scope. Neither the archive nor sample establishes current status, group ownership, approval, trade activity or historical completeness.
+
+This source reader is separate from the release findings and executive metrics. Its evidence jurisdiction is US FDA even when the site address is in another country. The reader does not make live FDA calls. The optional first-party ZIP link and archive fingerprint are visible in the detail view. No findings, global metrics, release/ingest schema, pins, workflows or Pages changes.
+
+Verify with `npm run validate && npm test && npm run build` and `npx playwright test tests/fda-facility-evidence.spec.ts`. The focused browser test uses a 320px viewport, keyboard drilldown, direct-link reload and Back, blocked outbound networking, US evidence jurisdiction and an unresolved record.
