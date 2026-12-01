@@ -1,0 +1,32 @@
+import type {FacilityEvidenceRecord} from './fda-facility-evidence';
+import {recallEvidenceForFacility} from './fda-recall-evidence';
+
+export function FdaRecallEvidence({record}:{record:FacilityEvidenceRecord}){
+  const evidence=recallEvidenceForFacility(record);
+  if(!evidence)return null;
+  return <section className="catalogue-reader" aria-labelledby="fda-recall-title">
+    <h4 id="fda-recall-title">FDA device recall records for this FEI</h4>
+    <p>FDA identifies <strong>{evidence.records[0].recallingFirm}</strong> as the recalling firm (FEI {evidence.cohort.fei}). The FEI matches this directory record, but does not identify an affected physical site or establish who manufactured a product.</p>
+    <p>{evidence.records.length} product recall records under {evidence.groups.length} reported FDA event IDs for firm initiations in 2025. These counts describe this reviewed cohort only, not the firm’s full recall history.</p>
+    <p>Firm initiation and FDA posting are different dates. These records do not establish current recall status, approval, an exact commercial REF or UDI, causality, or trade activity.</p>
+    {evidence.groups.map(group=><details key={group.id}>
+      <summary>FDA event {group.id} · {group.records.length} product {group.records.length===1?'record':'records'}</summary>
+      <ul aria-label={'Product recall records for event '+group.id}>
+        {group.records.map(r=><li key={r.cfresId}>
+          <dl>
+            <dt>FDA recall number</dt><dd>{r.recallNumber}</dd>
+            <dt>Firm initiation</dt><dd><time dateTime={r.initiated}>{r.initiated}</time></dd>
+            <dt>FDA posting</dt><dd><time dateTime={r.posted}>{r.posted}</time></dd>
+            <dt>Source location</dt><dd>{r.locator} · CDRH {r.cfresId}</dd>
+          </dl>
+          <a href={r.officialUrl} target="_blank" rel="noreferrer">Open FDA record {r.cfresId} (new tab)</a>
+        </li>)}
+      </ul>
+    </details>)}
+    <details><summary>Show FDA recall source fingerprint</summary>
+      <dl><dt>FDA source vintage</dt><dd>{evidence.source.vintage}</dd>
+        <dt>SHA-256</dt><dd><code>{evidence.source.sha256}</code></dd></dl>
+      <p><a href={evidence.source.url} target="_blank" rel="noreferrer">Open FDA query (live, new tab)</a></p>
+    </details>
+  </section>;
+}
