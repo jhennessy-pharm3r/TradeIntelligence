@@ -1,3 +1,4 @@
+import {marketSources} from './market-evidence.ts';
 // Exact source URLs curated for this candidate. Adding a source requires review.
 export const sourcePolicy = new Map(Object.entries({
   "stago-group": "https://www.stago-uk.com/about-stago/stago-group/",
@@ -19,3 +20,5 @@ export const sourcePolicy = new Map(Object.entries({
   "fda-refusal-archive-2011-2013": "https://www.accessdata.fda.gov/scripts/importrefusals/downloads/Import_Refusal_2011-2013.zip",
   "fda-refusal-archive-2024-present": "https://www.accessdata.fda.gov/scripts/importrefusals/downloads/Import_Refusal_2024-present.zip"
 }));
+
+for(const s of marketSources){if(sourcePolicy.has(s.id))throw Error('Duplicate reviewed market source: '+s.id);sourcePolicy.set(s.id,s.url);}
