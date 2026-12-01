@@ -1,3 +1,4 @@
+import {orderCatalogueClaims,orderCatalogueSource2024,orderCatalogueSource2025} from '../src/catalogue-order-policy.ts';
 import {decisionSource,decisionRows,decisionClaim} from '../src/decision-policy.ts';
 import {marketSources,marketClaims} from '../src/market-evidence.ts';
 import {createHash} from 'node:crypto';
@@ -186,6 +187,16 @@ for(const row of decisionRows){
  if(claims.some(c=>c.id===claim.id||c.originalId===claim.originalId))throw Error('Duplicate FDA decision '+claim.id);
  claims.push(claim);
 }
+const catalogue2025=sourceMap.get(orderCatalogueSource2025.id);
+if(sourceMap.has(orderCatalogueSource2024.id)||catalogue2025?.url!==orderCatalogueSource2025.url||
+   catalogue2025.sha256!==orderCatalogueSource2025.sha256||orderCatalogueClaims.length!==44)
+  throw Error('Inconsistent exact order catalogue source');
+sourceMap.set(orderCatalogueSource2024.id,orderCatalogueSource2024);
+for(const row of orderCatalogueClaims){
+  if(claims.some(c=>c.id===row.id||(c.catalogueScope&&c.sourceId===row.sourceId&&c.relatedKey===row.relatedKey)))
+    throw Error('Duplicate catalogue edition/REF '+row.id);
+  claims.push(row);
+}
 const sources=[...sourceMap.values()];
 const refusalArchives=g.import_refusals.archives;
 const shipmentPeriods=g.shipment_details.periods;
@@ -203,7 +214,7 @@ const coverage=baseline.coverage.map(x=>({
  status:claims.some(c=>c.topic===x.topic)?'pilot':'not_assessed',
  scope:({
   organization:'Pilot evidence: selected group affiliations, subsidiaries, acquisitions, a merger, a former name, market history and product-specific group roles. Not a full ownership, corporate or facility registry.',
-  products:'Pilot evidence: five distinct references across three selected catalogue editions plus four selected U.S. AccessGUDID identity records across two different catalogue numbers and nine dated U.S. FDA decision records (one historical pilot and eight reviewed JPA records). Publication regions are not regulatory jurisdictions or evidence of local sale or authorization.',
+  products:'Pilot evidence: 30 distinct references in 57 selected observations across four catalogue files plus four selected U.S. AccessGUDID identity records across two different catalogue numbers and nine dated U.S. FDA decision records (one historical pilot and eight reviewed JPA records). Publication regions are not regulatory jurisdictions or evidence of local sale or authorization.',
   trade:'Two FDA refusal lines independently replayed from original archives. No Shipment Details observations or refusal rates are published.',
   partners:'No verified external partners are admitted yet. A role in a filing or distribution listing does not establish group affiliation or independence. Group roles are in Organization; roles with unverified affiliation remain in Product Passports or the Evidence Library.'
  })[x.topic]??x.scope

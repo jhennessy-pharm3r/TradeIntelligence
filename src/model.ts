@@ -1,3 +1,4 @@
+import {orderCatalogueClaims,orderCataloguePrefix,orderCatalogueSource2024,orderCatalogueSource2025} from './catalogue-order-policy.ts';
 import {decisionSource,decisionRows,decisionClaim,decisionPrefix,type DecisionScope} from './decision-policy.ts';
 import {accessGudiD,udiId,udiLocator,udiScope,type UdiScope} from './udi-policy.ts';
 import {sourcePolicy} from './source-policy.ts';
@@ -68,7 +69,13 @@ export function validateRelease(value: unknown): Release {
       row.corporateProfile!==undefined||row.marketEvidence!==undefined||src?.sha256!==p.sha256||src?.accessMethod!=='original-bytes'||
       !onlyKeys(row.udiScope,Object.keys(scope))||Object.entries(scope).some(([k,v])=>row.udiScope?.[k as keyof UdiScope]!==v);
   }))throw Error('Invalid public AccessGUDID identifier scope');
-  const catalogue=r.claims.filter(c=>c.topic==='products'&&c.relatedKey!==''&&!c.udiScope);
+  const orders=r.claims.filter(c=>c.id.startsWith(orderCataloguePrefix)||c.sourceId===orderCatalogueSource2024.id);
+  const currentNA=r.sources.find(s=>s.id===orderCatalogueSource2025.id);
+  if(!sameProjection(orderCatalogueSource2024,r.sources.find(s=>s.id===orderCatalogueSource2024.id))||
+     currentNA?.url!==orderCatalogueSource2025.url||currentNA.sha256!==orderCatalogueSource2025.sha256||
+     orders.length!==orderCatalogueClaims.length||orderCatalogueClaims.some(row=>!orders.some(actual=>row.id===actual.id&&sameProjection(row,actual))))
+    throw Error('Invalid exact order catalogue scope');
+  const catalogue=r.claims.filter(c=>c.topic==='products'&&c.relatedKey!==''&&!c.udiScope&&!c.id.startsWith(orderCataloguePrefix));
   if(r.claims.some(c=>c.catalogueScope!==undefined&&(c.topic!=='products'||c.relatedKey===''))||
     catalogue.length!==Object.values(catalogueEditions).reduce((n,s)=>n+s.refs.length,0)||
     Object.entries(catalogueEditions).some(([key,scope])=>{

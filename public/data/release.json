@@ -1,6 +1,6 @@
 {
   "schemaVersion": "0.9",
-  "releaseId": "integrated-2026-12-01-9bffe0df52fc",
+  "releaseId": "integrated-2026-12-01-0d645a07546f",
   "organizationId": "stago-group",
   "asOf": "2026-12-01",
   "sources": [
@@ -271,6 +271,16 @@
       "url": "https://www.accessdata.fda.gov/premarket/ftparea/pmn96cur.zip",
       "retrievedAt": "2026-12-01",
       "sha256": "3c2819d5eb34fab0ac349e9816e4dcbc6f1a4b2533aae5d30c484bf358749db7",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "doc-de-us-hosted-2024",
+      "title": "Stago US-hosted product catalogue (2024)",
+      "publisher": "Stago",
+      "url": "https://www.stago-us.com/sites/stago_us/files/2024-04/US_Product_Catalog.pdf",
+      "retrievedAt": "2026-12-01",
+      "sha256": "6b2079265ebff5ceaef6741ab74faf0dfe61de5500335997db29673dbbd70126",
       "rights": "link-only",
       "accessMethod": "original-bytes"
     }
@@ -1536,6 +1546,1118 @@
         "submissionType": "Traditional",
         "recordNumber": 82146
       }
+    },
+    {
+      "id": "product-catalogue-order-2024-00741",
+      "title": "STA - Microtainer",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "STA - Microtainer appears as catalogue reference 00741 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-us-hosted-2024",
+      "locator": "PDF page(s) 5, 10, 13",
+      "originalId": "00741",
+      "relatedKey": "00741",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "English",
+        "publicationRegion": null,
+        "designation": "STA - Microtainer",
+        "pdfPages": [
+          5,
+          10,
+          13
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2025-00741",
+      "title": "STA - Microtainer",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "STA - Microtainer appears as catalogue reference 00741 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-na",
+      "locator": "PDF page(s) 5, 10, 13",
+      "originalId": "00741",
+      "relatedKey": "00741",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2025",
+        "language": "English",
+        "publicationRegion": "North America",
+        "designation": "STA - Microtainer",
+        "pdfPages": [
+          5,
+          10,
+          13
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2024-00802",
+      "title": "STA-Microcups",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "STA-Microcups appears as catalogue reference 00802 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-us-hosted-2024",
+      "locator": "PDF page(s) 5, 10, 13",
+      "originalId": "00802",
+      "relatedKey": "00802",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "English",
+        "publicationRegion": null,
+        "designation": "STA-Microcups",
+        "pdfPages": [
+          5,
+          10,
+          13
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2025-00802",
+      "title": "STA-Microcups",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "STA-Microcups appears as catalogue reference 00802 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-na",
+      "locator": "PDF page(s) 5, 10, 13",
+      "originalId": "00802",
+      "relatedKey": "00802",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2025",
+        "language": "English",
+        "publicationRegion": "North America",
+        "designation": "STA-Microcups",
+        "pdfPages": [
+          5,
+          10,
+          13
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2024-26605",
+      "title": "Reduction Ring DIN 14",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "Reduction Ring DIN 14 appears as catalogue reference 26605 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-us-hosted-2024",
+      "locator": "PDF page(s) 10",
+      "originalId": "26605",
+      "relatedKey": "26605",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "English",
+        "publicationRegion": null,
+        "designation": "Reduction Ring DIN 14",
+        "pdfPages": [
+          10
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2025-26605",
+      "title": "Reduction Ring DIN 14",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "Reduction Ring DIN 14 appears as catalogue reference 26605 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-na",
+      "locator": "PDF page(s) 10",
+      "originalId": "26605",
+      "relatedKey": "26605",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2025",
+        "language": "English",
+        "publicationRegion": "North America",
+        "designation": "Reduction Ring DIN 14",
+        "pdfPages": [
+          10
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2024-26610",
+      "title": "Reagent Vial Reduction Ring DIN 18",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "Reagent Vial Reduction Ring DIN 18 appears as catalogue reference 26610 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-us-hosted-2024",
+      "locator": "PDF page(s) 10",
+      "originalId": "26610",
+      "relatedKey": "26610",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "English",
+        "publicationRegion": null,
+        "designation": "Reagent Vial Reduction Ring DIN 18",
+        "pdfPages": [
+          10
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2025-26610",
+      "title": "Reagent Vial Reduction Ring DIN 18",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "Reagent Vial Reduction Ring DIN 18 appears as catalogue reference 26610 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-na",
+      "locator": "PDF page(s) 10",
+      "originalId": "26610",
+      "relatedKey": "26610",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2025",
+        "language": "English",
+        "publicationRegion": "North America",
+        "designation": "Reagent Vial Reduction Ring DIN 18",
+        "pdfPages": [
+          10
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2024-38669",
+      "title": "STA-Cuvettes",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "STA-Cuvettes appears as catalogue reference 38669 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-us-hosted-2024",
+      "locator": "PDF page(s) 5, 10",
+      "originalId": "38669",
+      "relatedKey": "38669",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "English",
+        "publicationRegion": null,
+        "designation": "STA-Cuvettes",
+        "pdfPages": [
+          5,
+          10
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2025-38669",
+      "title": "STA-Cuvettes",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "STA-Cuvettes appears as catalogue reference 38669 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-na",
+      "locator": "PDF page(s) 5, 10",
+      "originalId": "38669",
+      "relatedKey": "38669",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2025",
+        "language": "English",
+        "publicationRegion": "North America",
+        "designation": "STA-Cuvettes",
+        "pdfPages": [
+          5,
+          10
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2024-39430",
+      "title": "STA-Satellite Cuvettes",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "STA-Satellite Cuvettes appears as catalogue reference 39430 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-us-hosted-2024",
+      "locator": "PDF page(s) 13",
+      "originalId": "39430",
+      "relatedKey": "39430",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "English",
+        "publicationRegion": null,
+        "designation": "STA-Satellite Cuvettes",
+        "pdfPages": [
+          13
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2025-39430",
+      "title": "STA-Satellite Cuvettes",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "STA-Satellite Cuvettes appears as catalogue reference 39430 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-na",
+      "locator": "PDF page(s) 13",
+      "originalId": "39430",
+      "relatedKey": "39430",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2025",
+        "language": "English",
+        "publicationRegion": "North America",
+        "designation": "STA-Satellite Cuvettes",
+        "pdfPages": [
+          13
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2024-58104",
+      "title": "STA Satellite",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "STA Satellite appears as catalogue reference 58104 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-us-hosted-2024",
+      "locator": "PDF page(s) 12",
+      "originalId": "58104",
+      "relatedKey": "58104",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "English",
+        "publicationRegion": null,
+        "designation": "STA Satellite",
+        "pdfPages": [
+          12
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2025-58104",
+      "title": "STA Satellite",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "STA Satellite appears as catalogue reference 58104 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-na",
+      "locator": "PDF page(s) 12",
+      "originalId": "58104",
+      "relatedKey": "58104",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2025",
+        "language": "English",
+        "publicationRegion": "North America",
+        "designation": "STA Satellite",
+        "pdfPages": [
+          12
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2025-59022",
+      "title": "STA Compact Max3",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "STA Compact Max3 appears as catalogue reference 59022 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-na",
+      "locator": "PDF page(s) 9",
+      "originalId": "59022",
+      "relatedKey": "59022",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2025",
+        "language": "English",
+        "publicationRegion": "North America",
+        "designation": "STA Compact Max3",
+        "pdfPages": [
+          9
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2024-86177",
+      "title": "Halogen Lamp",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "Halogen Lamp appears as catalogue reference 86177 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-us-hosted-2024",
+      "locator": "PDF page(s) 17",
+      "originalId": "86177",
+      "relatedKey": "86177",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "English",
+        "publicationRegion": null,
+        "designation": "Halogen Lamp",
+        "pdfPages": [
+          17
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2024-86182",
+      "title": "Reagent tubing",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "Reagent tubing appears as catalogue reference 86182 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-us-hosted-2024",
+      "locator": "PDF page(s) 17",
+      "originalId": "86182",
+      "relatedKey": "86182",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "English",
+        "publicationRegion": null,
+        "designation": "Reagent tubing",
+        "pdfPages": [
+          17
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2024-86191",
+      "title": "CAT SW Pack",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "CAT SW Pack appears as catalogue reference 86191 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-us-hosted-2024",
+      "locator": "PDF page(s) 17",
+      "originalId": "86191",
+      "relatedKey": "86191",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "English",
+        "publicationRegion": null,
+        "designation": "CAT SW Pack",
+        "pdfPages": [
+          17
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2024-86295",
+      "title": "CAT System",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "CAT System appears as catalogue reference 86295 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-us-hosted-2024",
+      "locator": "PDF page(s) 16",
+      "originalId": "86295",
+      "relatedKey": "86295",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "English",
+        "publicationRegion": null,
+        "designation": "CAT System",
+        "pdfPages": [
+          16
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2024-86785",
+      "title": "Stago Instrument connection license",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "Stago Instrument connection license appears as catalogue reference 86785 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-us-hosted-2024",
+      "locator": "PDF page(s) 19",
+      "originalId": "86785",
+      "relatedKey": "86785",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "English",
+        "publicationRegion": null,
+        "designation": "Stago Instrument connection license",
+        "pdfPages": [
+          19
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2025-86785",
+      "title": "Stago Instrument connection license",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "Stago Instrument connection license appears as catalogue reference 86785 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-na",
+      "locator": "PDF page(s) 17",
+      "originalId": "86785",
+      "relatedKey": "86785",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2025",
+        "language": "English",
+        "publicationRegion": "North America",
+        "designation": "Stago Instrument connection license",
+        "pdfPages": [
+          17
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2025-87152",
+      "title": "Workcell Max TLA Kit",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "Workcell Max TLA Kit appears as catalogue reference 87152 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-na",
+      "locator": "PDF page(s) 8",
+      "originalId": "87152",
+      "relatedKey": "87152",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2025",
+        "language": "English",
+        "publicationRegion": "North America",
+        "designation": "Workcell Max TLA Kit",
+        "pdfPages": [
+          8
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2024-87506",
+      "title": "Loading Module",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "Loading Module appears as catalogue reference 87506 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-us-hosted-2024",
+      "locator": "PDF page(s) 8",
+      "originalId": "87506",
+      "relatedKey": "87506",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "English",
+        "publicationRegion": null,
+        "designation": "Loading Module",
+        "pdfPages": [
+          8
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2025-87506",
+      "title": "Loading Module",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "Loading Module appears as catalogue reference 87506 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-na",
+      "locator": "PDF page(s) 8",
+      "originalId": "87506",
+      "relatedKey": "87506",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2025",
+        "language": "English",
+        "publicationRegion": "North America",
+        "designation": "Loading Module",
+        "pdfPages": [
+          8
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2024-87507",
+      "title": "Dispatcher Module",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "Dispatcher Module appears as catalogue reference 87507 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-us-hosted-2024",
+      "locator": "PDF page(s) 8",
+      "originalId": "87507",
+      "relatedKey": "87507",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "English",
+        "publicationRegion": null,
+        "designation": "Dispatcher Module",
+        "pdfPages": [
+          8
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2025-87507",
+      "title": "Dispatcher Module",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "Dispatcher Module appears as catalogue reference 87507 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-na",
+      "locator": "PDF page(s) 8",
+      "originalId": "87507",
+      "relatedKey": "87507",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2025",
+        "language": "English",
+        "publicationRegion": "North America",
+        "designation": "Dispatcher Module",
+        "pdfPages": [
+          8
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2024-87508",
+      "title": "Long Track Module",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "Long Track Module appears as catalogue reference 87508 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-us-hosted-2024",
+      "locator": "PDF page(s) 8",
+      "originalId": "87508",
+      "relatedKey": "87508",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "English",
+        "publicationRegion": null,
+        "designation": "Long Track Module",
+        "pdfPages": [
+          8
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2025-87508",
+      "title": "Long Track Module",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "Long Track Module appears as catalogue reference 87508 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-na",
+      "locator": "PDF page(s) 8",
+      "originalId": "87508",
+      "relatedKey": "87508",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2025",
+        "language": "English",
+        "publicationRegion": "North America",
+        "designation": "Long Track Module",
+        "pdfPages": [
+          8
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2024-87509",
+      "title": "Instrument Transfer Module",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "Instrument Transfer Module appears as catalogue reference 87509 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-us-hosted-2024",
+      "locator": "PDF page(s) 8",
+      "originalId": "87509",
+      "relatedKey": "87509",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "English",
+        "publicationRegion": null,
+        "designation": "Instrument Transfer Module",
+        "pdfPages": [
+          8
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2025-87509",
+      "title": "Instrument Transfer Module",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "Instrument Transfer Module appears as catalogue reference 87509 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-na",
+      "locator": "PDF page(s) 8",
+      "originalId": "87509",
+      "relatedKey": "87509",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2025",
+        "language": "English",
+        "publicationRegion": "North America",
+        "designation": "Instrument Transfer Module",
+        "pdfPages": [
+          8
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2024-87510",
+      "title": "Hettich Centrifuge",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "Hettich Centrifuge appears as catalogue reference 87510 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-us-hosted-2024",
+      "locator": "PDF page(s) 8",
+      "originalId": "87510",
+      "relatedKey": "87510",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "English",
+        "publicationRegion": null,
+        "designation": "Hettich Centrifuge",
+        "pdfPages": [
+          8
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2025-87510",
+      "title": "Hettich Centrifuge",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "Hettich Centrifuge appears as catalogue reference 87510 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-na",
+      "locator": "PDF page(s) 8",
+      "originalId": "87510",
+      "relatedKey": "87510",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2025",
+        "language": "English",
+        "publicationRegion": "North America",
+        "designation": "Hettich Centrifuge",
+        "pdfPages": [
+          8
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2024-87511",
+      "title": "Short Track Module",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "Short Track Module appears as catalogue reference 87511 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-us-hosted-2024",
+      "locator": "PDF page(s) 8",
+      "originalId": "87511",
+      "relatedKey": "87511",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "English",
+        "publicationRegion": null,
+        "designation": "Short Track Module",
+        "pdfPages": [
+          8
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2025-87511",
+      "title": "Short Track Module",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "Short Track Module appears as catalogue reference 87511 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-na",
+      "locator": "PDF page(s) 8",
+      "originalId": "87511",
+      "relatedKey": "87511",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2025",
+        "language": "English",
+        "publicationRegion": "North America",
+        "designation": "Short Track Module",
+        "pdfPages": [
+          8
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2024-87512",
+      "title": "Output Module",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "Output Module appears as catalogue reference 87512 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-us-hosted-2024",
+      "locator": "PDF page(s) 8",
+      "originalId": "87512",
+      "relatedKey": "87512",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "English",
+        "publicationRegion": null,
+        "designation": "Output Module",
+        "pdfPages": [
+          8
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2025-87512",
+      "title": "Output Module",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "Output Module appears as catalogue reference 87512 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-na",
+      "locator": "PDF page(s) 8",
+      "originalId": "87512",
+      "relatedKey": "87512",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2025",
+        "language": "English",
+        "publicationRegion": "North America",
+        "designation": "Output Module",
+        "pdfPages": [
+          8
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2024-87513",
+      "title": "Dispatcher Module Stand Alone",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "Dispatcher Module Stand Alone appears as catalogue reference 87513 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-us-hosted-2024",
+      "locator": "PDF page(s) 8",
+      "originalId": "87513",
+      "relatedKey": "87513",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "English",
+        "publicationRegion": null,
+        "designation": "Dispatcher Module Stand Alone",
+        "pdfPages": [
+          8
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2025-87513",
+      "title": "Dispatcher Module Stand Alone",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "Dispatcher Module Stand Alone appears as catalogue reference 87513 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-na",
+      "locator": "PDF page(s) 8",
+      "originalId": "87513",
+      "relatedKey": "87513",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2025",
+        "language": "English",
+        "publicationRegion": "North America",
+        "designation": "Dispatcher Module Stand Alone",
+        "pdfPages": [
+          8
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2024-89377",
+      "title": "Visual Alarm Device",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "Visual Alarm Device appears as catalogue reference 89377 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-us-hosted-2024",
+      "locator": "PDF page(s) 7, 11",
+      "originalId": "89377",
+      "relatedKey": "89377",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "English",
+        "publicationRegion": null,
+        "designation": "Visual Alarm Device",
+        "pdfPages": [
+          7,
+          11
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2025-89377",
+      "title": "Visual Alarm Device",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "Visual Alarm Device appears as catalogue reference 89377 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-na",
+      "locator": "PDF page(s) 7, 11",
+      "originalId": "89377",
+      "relatedKey": "89377",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2025",
+        "language": "English",
+        "publicationRegion": "North America",
+        "designation": "Visual Alarm Device",
+        "pdfPages": [
+          7,
+          11
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2024-89451",
+      "title": "STA R Max LAS Spoiler",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "STA R Max LAS Spoiler appears as catalogue reference 89451 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-us-hosted-2024",
+      "locator": "PDF page(s) 7",
+      "originalId": "89451",
+      "relatedKey": "89451",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "English",
+        "publicationRegion": null,
+        "designation": "STA R Max LAS Spoiler",
+        "pdfPages": [
+          7
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2025-89451",
+      "title": "STA R Max LAS Spoiler",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "STA R Max LAS Spoiler appears as catalogue reference 89451 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-na",
+      "locator": "PDF page(s) 7",
+      "originalId": "89451",
+      "relatedKey": "89451",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2025",
+        "language": "English",
+        "publicationRegion": "North America",
+        "designation": "STA R Max LAS Spoiler",
+        "pdfPages": [
+          7
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2024-89462",
+      "title": "Right Side VAD Mount Kit",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "Right Side VAD Mount Kit appears as catalogue reference 89462 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-us-hosted-2024",
+      "locator": "PDF page(s) 7",
+      "originalId": "89462",
+      "relatedKey": "89462",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "English",
+        "publicationRegion": null,
+        "designation": "Right Side VAD Mount Kit",
+        "pdfPages": [
+          7
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-order-2025-89462",
+      "title": "Right Side VAD Mount Kit",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "Right Side VAD Mount Kit appears as catalogue reference 89462 in the selected order or accessory table.",
+      "limit": "The printed reference is not a UDI or an exact join to a regulatory record. This entry does not establish formulation, current product availability, local authorization, or a shipment.",
+      "sourceId": "doc-de-na",
+      "locator": "PDF page(s) 7",
+      "originalId": "89462",
+      "relatedKey": "89462",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2025",
+        "language": "English",
+        "publicationRegion": "North America",
+        "designation": "Right Side VAD Mount Kit",
+        "pdfPages": [
+          7
+        ]
+      }
     }
   ],
   "coverage": [
@@ -1547,7 +2669,7 @@
     {
       "topic": "products",
       "status": "pilot",
-      "scope": "Pilot evidence: five distinct references across three selected catalogue editions plus four selected U.S. AccessGUDID identity records across two different catalogue numbers and nine dated U.S. FDA decision records (one historical pilot and eight reviewed JPA records). Publication regions are not regulatory jurisdictions or evidence of local sale or authorization."
+      "scope": "Pilot evidence: 30 distinct references in 57 selected observations across four catalogue files plus four selected U.S. AccessGUDID identity records across two different catalogue numbers and nine dated U.S. FDA decision records (one historical pilot and eight reviewed JPA records). Publication regions are not regulatory jurisdictions or evidence of local sale or authorization."
     },
     {
       "topic": "trade",
@@ -1566,11 +2688,11 @@
     }
   ],
   "receipt": {
-    "sourceRecords": 27,
-    "downloaded": 15,
-    "parsed": 52,
+    "sourceRecords": 28,
+    "downloaded": 16,
+    "parsed": 96,
     "rejected": 0,
-    "published": 52,
+    "published": 96,
     "command": "node scripts/build-integrated-pilot.mjs"
   },
   "tradeCoverage": {
