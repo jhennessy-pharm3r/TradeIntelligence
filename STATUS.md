@@ -1,6 +1,6 @@
 # Current status — 2026-12-01
 
-**Phase: first bounded public demo deployed and verified; in-app evidence work active. Not client-ready.**
+**Phase: first bounded public demo deployed and verified; second bounded demo in review. Not client-ready.**
 
 - Project guide created and master issue #1 established.
 - Separate public repository confirmed; no need to alter ImportDemo or FacilityTest.
@@ -9,9 +9,13 @@
 - Upstream catalogue reports 129 parsed US references; original SDS inventory is not reviewed formulation data. Some facility records were user-provided seeds; public-only gate required. Original 510(k) family evidence includes K061805 and K260214; no inferred current SKU or shipment link. FDA importer declarations are not customs importer-of-record entries.
 - FacilityTest offers public facility identity and selected source adapters; private workbooks, private index exports and insurance workflows are excluded.
 
+## Reviewed demo assembly work
+- The second candidate combines the bounded FDA role scenario and country-specific refusal coverage, the expanded product passports, in-app catalogue evidence, and the external-partner taxonomy. See [catalogue reader](docs/lanes/in-app-source-evidence.md), [trade coverage](docs/lanes/g-scoped-coverage-ui.md), and [partner and corporate history](docs/lanes/external-partner-taxonomy.md). These artifacts do not change the live demo until a separate verified Pages dispatch.
+- Organization and Trading Partners are separate: corporate history and group members are categorized under Organization. Unknown-affiliation product roles remain in supporting evidence; their presence does not establish an external counterparty.
+
 ## Next actions
 1. Review the latest exact branches and CI from issue #1 before making new changes.
-2. Implement explicit in-app evidence traversal with the already reviewed catalogue sources first. The expansion in #17 passed independent review and CI but is not in the live demo.
+2. Verify exact-head application review and CI, then package the in-app evidence and corrected organization taxonomy for the next demo.
 3. Continue P0 evidence, identity and archive work. Verify reviewed demo updates through the existing manually dispatched Pages workflow and live asset checks.
 
 ## Known blockers

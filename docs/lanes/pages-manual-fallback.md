@@ -8,3 +8,10 @@ The owner already selected branch publication, but direct deployment receipt req
 3. A successful deploy job is not the end-to-end check. Independently verify the live exact release and manifest hashes and exercise the real Products, Trade and Regulation links before announcing a URL. The verifier in M draft #9 provides a separate public endpoint check.
 
 Pins: staging `e2ce231c308c64c39e542b80e3ac415fe1cc685a`; source `3ce989da9dd456fad9166d8b9d5f89568ed6b38f`; public demo `integrated-2026-12-01-142fb2ff0651`; manifest SHA-256 `37035168457739ec9336c7a05d562fcba788d62d611b357a6e950428a36d6c85`. This first fallback is intentionally pinned, with no operator-provided arbitrary branch input. A later pilot must update the reviewed stage/source/release/hash pins together.
+
+## Second bounded public demo candidate
+
+- Exact evidence/application source: `c09eed0dec166d159f85eac573c93b95a3c82f00` ([PR #21](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/21), independently approved; [Quality run 46737425047](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/46737425047)).
+- Release: `integrated-2026-12-01-944bd78fdbbc`; data SHA-256 `36d0f667e4fb2beaedc013a1774fb6d1389d74c6fe2c553d9395dce70fd49d3c`; build manifest SHA-256 `f838d9b0354b63762d99f18a4b510f22b873d31ffc643fd417787fd63ec264c4`.
+- Immutable staged commit: `09a0a778fb00b5c90e234008182148a3cc6a832a`. Four allowlisted app assets plus three packaging files. Rebuilt the exact source and independently reconciled all staged Git object hashes. This is a candidate, not a public deployment receipt.
+- After integration review, dispatch **Publish reviewed public demo** on `main`, then verify the deployed hashes and browser smoke paths for Organization, Trading Partners, legacy links and the in-app catalogue source reader. Do not change Pages settings or add automatic triggers.

@@ -1,0 +1,1103 @@
+{
+  "schemaVersion": "0.7",
+  "releaseId": "integrated-2026-12-01-944bd78fdbbc",
+  "organizationId": "stago-group",
+  "asOf": "2026-12-01",
+  "sources": [
+    {
+      "id": "fda-k852848",
+      "title": "FDA 510(k) premarket notification K852848",
+      "publisher": "US Food and Drug Administration",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K852848",
+      "retrievedAt": "2026-12-01T19:00:08.957Z",
+      "sha256": "74c834acdfbecdefa2202b467c551daa80460b5664f740ba7605a6c4aab9fc43",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "stago-history-us",
+      "title": "Stago U.S. corporate history",
+      "publisher": "Stago",
+      "url": "https://www.stago-us.com/about-stago/stago-the-coagulation-company/stago-history/",
+      "retrievedAt": "2026-12-01",
+      "sha256": null,
+      "rights": "link-only",
+      "accessMethod": "first-party-record"
+    },
+    {
+      "id": "stago-rd",
+      "title": "Stago research and development centres",
+      "publisher": "Stago",
+      "url": "https://www.stago.com/stago-group/stago-worldwide/research-development-centers/",
+      "retrievedAt": "2026-12-01",
+      "sha256": null,
+      "rights": "link-only",
+      "accessMethod": "first-party-record"
+    },
+    {
+      "id": "vn-declaration-632785",
+      "title": "Vietnam device declaration 35.26-STG/MG, REF 00801",
+      "publisher": "Medigroup Vietnam via Vietnam Ministry of Health",
+      "url": "https://vimda.moh.gov.vn/van-ban-cong-bo?_vanbancongbo_WAR_trangthietbiyteportlet_hoSoId=707825&_vanbancongbo_WAR_trangthietbiyteportlet_vanBanId=632785&_vanbancongbo_WAR_trangthietbiyteportlet_jspPage=%2Fhtml%2Fttbyte%2Fportlet%2Fvanbancongbo%2Fxemhoso_tuybien.jsp&p_p_id=vanbancongbo_WAR_trangthietbiyteportlet&p_p_lifecycle=0",
+      "retrievedAt": "2026-12-01",
+      "sha256": null,
+      "rights": "link-only",
+      "accessMethod": "official-index"
+    },
+    {
+      "id": "vn-declaration-651213",
+      "title": "Vietnam device declaration 27.26-STG/MG, REF 58832",
+      "publisher": "Medigroup Vietnam via Vietnam Ministry of Health",
+      "url": "https://vimda.moh.gov.vn/van-ban-cong-bo?_vanbancongbo_WAR_trangthietbiyteportlet_hoSoId=721082&_vanbancongbo_WAR_trangthietbiyteportlet_vanBanId=651213&_vanbancongbo_WAR_trangthietbiyteportlet_jspPage=%2Fhtml%2Fttbyte%2Fportlet%2Fvanbancongbo%2Fxemhoso_tuybien.jsp&p_p_id=vanbancongbo_WAR_trangthietbiyteportlet&p_p_lifecycle=0",
+      "retrievedAt": "2026-12-01",
+      "sha256": null,
+      "rights": "link-only",
+      "accessMethod": "official-index"
+    },
+    {
+      "id": "sd-aggregometer",
+      "title": "SD Innovation thrombo-aggregometer and distribution",
+      "publisher": "SD Innovation",
+      "url": "https://en.sd-innovation.fr/product_Agregometer.php",
+      "retrievedAt": "2026-12-01",
+      "sha256": null,
+      "rights": "link-only",
+      "accessMethod": "first-party-record"
+    },
+    {
+      "id": "vn-annex-70516871",
+      "title": "Stago product annex filed with the Vietnam medical-device portal",
+      "publisher": "Stago via Vietnam Ministry of Health",
+      "url": "https://vimda.moh.gov.vn/documents/10182/70498688/upload_00046786_1752121524173.pdf?fileId=70516871&version=1.0",
+      "retrievedAt": "2026-12-01",
+      "sha256": null,
+      "rights": "link-only",
+      "accessMethod": "official-index"
+    },
+    {
+      "id": "stago-ato",
+      "title": "Stago company development and transactions",
+      "publisher": "Stago",
+      "url": "https://www.stago.com/sites/default/files/2023-07/Stago-ATO-Press-Release.pdf#page=2",
+      "retrievedAt": "2026-12-01",
+      "sha256": null,
+      "rights": "link-only",
+      "accessMethod": "first-party-record"
+    },
+    {
+      "id": "stago-group",
+      "title": "Stago Group presentation",
+      "publisher": "Stago",
+      "url": "https://www.stago-uk.com/about-stago/stago-group/",
+      "retrievedAt": "2026-12-01",
+      "sha256": null,
+      "rights": "link-only",
+      "accessMethod": "first-party-record"
+    },
+    {
+      "id": "sec-trinity-2013",
+      "title": "Trinity Biotech Form 20-F for fiscal 2013",
+      "publisher": "Trinity Biotech via U.S. SEC",
+      "url": "https://www.sec.gov/Archives/edgar/data/888721/000119312514136374/d710080d20f.htm",
+      "retrievedAt": "2026-12-01",
+      "sha256": null,
+      "rights": "link-only",
+      "accessMethod": "official-index"
+    },
+    {
+      "id": "doc-de-na",
+      "title": "Stago North American product catalogue",
+      "publisher": "Stago U.S.",
+      "url": "https://www.stago-us.com/sites/stago_us/files/2025-03/2025%20DSI%20Product%20Catalog%20-%20NA_PROM_24_0112.pdf",
+      "retrievedAt": "2026-12-01",
+      "sha256": "6b434f5e9ada1a7a95243ae4ad00962a1ac7168a90a6a279c4d4416ff8d0478b",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "doc-de-en",
+      "title": "Stago English-language product catalogue",
+      "publisher": "Stago France",
+      "url": "https://www.stago.fr/sites/stago_fr/files/2023-01/Catalogue-Stago-EN-2022.pdf",
+      "retrievedAt": "2026-12-01",
+      "sha256": "074bc6e9fa05a72e2b71c3e402cc933f19a67bde5d655466a9835b4fc1d36fb1",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "doc-de-br",
+      "title": "Stago Brazil product catalogue",
+      "publisher": "Stago Brazil",
+      "url": "https://www.stago-br.com/sites/stago_br/files/2024-08/Catalogue%20Stago%20EN%20New%20Charte%20Web_Anvisa_PTBR_2024.pdf",
+      "retrievedAt": "2026-12-01",
+      "sha256": "38be7f6984fc750ec3a747412239e7cfa408843fb0536467b4c4237a63a52818",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "tcoag-subsidiaries",
+      "title": "Tcoag subsidiaries directory",
+      "publisher": "Tcoag",
+      "url": "https://www.tcoag.com/about-tcoag/location/subsidiaries/",
+      "retrievedAt": "2026-12-01",
+      "sha256": null,
+      "rights": "link-only",
+      "accessMethod": "first-party-record"
+    },
+    {
+      "id": "stago-milestones",
+      "title": "Stago group milestones",
+      "publisher": "Stago",
+      "url": "https://www.stago.com/stago-group/key-figures/",
+      "retrievedAt": "2026-12-01",
+      "sha256": null,
+      "rights": "link-only",
+      "accessMethod": "first-party-record"
+    },
+    {
+      "id": "legifrance-17ve00250",
+      "title": "Versailles Administrative Court of Appeal, case 17VE00250",
+      "publisher": "Légifrance",
+      "url": "https://www.legifrance.gouv.fr/ceta/id/CETATEXT000036660243",
+      "retrievedAt": "2026-12-01",
+      "sha256": null,
+      "rights": "link-only",
+      "accessMethod": "official-index"
+    },
+    {
+      "id": "fda-refusal-archive-2011-2013",
+      "title": "FDA refusal archive 2011-2013",
+      "publisher": "U.S. Food and Drug Administration",
+      "url": "https://www.accessdata.fda.gov/scripts/importrefusals/downloads/Import_Refusal_2011-2013.zip",
+      "retrievedAt": "2026-12-01",
+      "sha256": "5fa927c5e8702772b4584495c75685081f58175697f705e49e90539a01f05638",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "fda-refusal-archive-2024-present",
+      "title": "FDA refusal archive 2024-present",
+      "publisher": "U.S. Food and Drug Administration",
+      "url": "https://www.accessdata.fda.gov/scripts/importrefusals/downloads/Import_Refusal_2024-present.zip",
+      "retrievedAt": "2026-12-01",
+      "sha256": "3600b9473c27352272a1abb58593331681cda5f3bf6260fdd5438212e33b164a",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    }
+  ],
+  "claims": [
+    {
+      "id": "fda-k852848-decision",
+      "title": "FDP Assay-20 Test Kit",
+      "topic": "products",
+      "jurisdiction": "US",
+      "date": "1985-10-10",
+      "status": "documented",
+      "grain": "FDA premarket decision",
+      "finding": "FDA found the device substantially equivalent. Its record lists American Bioproducts Co. as the applicant.",
+      "limit": "A premarket decision does not establish the manufacturing site, present market availability, product composition or any shipment. The name is the reported applicant, not a synthesized ownership link.",
+      "sourceId": "fda-k852848",
+      "locator": "Premarket notification: applicant, device name and decision fields",
+      "originalId": "K852848",
+      "relatedKey": "",
+      "facilityClaimId": ""
+    },
+    {
+      "id": "stago-former-us-name",
+      "title": "Stago’s former U.S. name",
+      "topic": "organization",
+      "jurisdiction": "US",
+      "date": null,
+      "status": "documented",
+      "grain": "Corporate name history",
+      "finding": "Stago says the American Bioproducts business became Diagnostica Stago, Inc. in 2000.",
+      "limit": "Preserve the FDA's historical name; 2000 is not an exact legal effective date.",
+      "sourceId": "stago-history-us",
+      "locator": "1985 and 2000 milestones",
+      "originalId": "Stago U.S. milestones",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "corporateProfile": {
+        "kind": "historical-name",
+        "date": "1985",
+        "through": "2000"
+      }
+    },
+    {
+      "id": "stago-lemgo-site",
+      "title": "Lemgo instruments and consumables site",
+      "topic": "organization",
+      "jurisdiction": "DE",
+      "date": null,
+      "status": "documented",
+      "grain": "Company-reported site",
+      "finding": "Stago lists the site at Lehbrinksweg 59, 32657 Lemgo, Germany, for instruments and consumables.",
+      "limit": "No geocoded point, import route, product-level role or date interval inferred.",
+      "sourceId": "stago-rd",
+      "locator": "Tcoag Deutschland GmbH",
+      "originalId": "Lemgo facility directory",
+      "relatedKey": "",
+      "facilityClaimId": ""
+    },
+    {
+      "id": "partner-tcoag-makes-00801",
+      "title": "Tcoag Deutschland GmbH: manufacturing establishment",
+      "topic": "organization",
+      "jurisdiction": "VN",
+      "date": "2026-04-29",
+      "status": "documented",
+      "grain": "Manufacturing establishment named in device declaration",
+      "finding": "The Vietnam declaration identifies Tcoag Deutschland GmbH at the stated Lemgo address for REF 00801.",
+      "limit": "Vietnam filing; not evidence of any specific shipment, U.S. lot, or FDA facility identifier.",
+      "sourceId": "vn-declaration-632785",
+      "locator": "Manufacturing establishment and product fields",
+      "originalId": "632785",
+      "relatedKey": "00801",
+      "facilityClaimId": "stago-lemgo-site",
+      "roleProfile": {
+        "actor": "Tcoag Deutschland GmbH",
+        "counterparty": null,
+        "affiliation": "stago-group",
+        "affiliationSubject": "Tcoag Deutschland GmbH",
+        "affiliationClaimId": "org-tcoag-de",
+        "observedOn": "2026-04-29",
+        "observedAs": "filing",
+        "validFrom": null,
+        "validUntil": null
+      }
+    },
+    {
+      "id": "partner-stago-owns-device-00801",
+      "title": "Diagnostica Stago S.A.S.: device owner",
+      "topic": "organization",
+      "jurisdiction": "VN",
+      "date": "2026-04-29",
+      "status": "documented",
+      "grain": "Device owner named in device declaration",
+      "finding": "The filing names Diagnostica Stago S.A.S. as device owner for REF 00801.",
+      "limit": "Device ownership is not facility ownership, a shipment, or a customs role.",
+      "sourceId": "vn-declaration-632785",
+      "locator": "Device owner and product fields",
+      "originalId": "632785",
+      "relatedKey": "00801",
+      "facilityClaimId": "",
+      "roleProfile": {
+        "actor": "Diagnostica Stago S.A.S.",
+        "counterparty": null,
+        "affiliation": "stago-group",
+        "affiliationSubject": "Diagnostica Stago S.A.S.",
+        "affiliationClaimId": "org-stago-fr",
+        "observedOn": "2026-04-29",
+        "observedAs": "filing",
+        "validFrom": null,
+        "validUntil": null
+      }
+    },
+    {
+      "id": "partner-sd-makes-58832",
+      "title": "SD Innovation SAS: manufacturing establishment",
+      "topic": "evidence",
+      "jurisdiction": "VN",
+      "date": "2026-05-26",
+      "status": "documented",
+      "grain": "Manufacturing establishment named in device declaration",
+      "finding": "The declaration names SD Innovation SAS as manufacturing establishment for TA-8V, REF 58832, at Frouard.",
+      "limit": "No ownership by Stago, U.S. marketing or shipment inferred.",
+      "sourceId": "vn-declaration-651213",
+      "locator": "Manufacturing establishment and product fields",
+      "originalId": "651213",
+      "relatedKey": "58832",
+      "facilityClaimId": "",
+      "roleProfile": {
+        "actor": "SD Innovation S.A.S.",
+        "counterparty": null,
+        "affiliation": "unverified",
+        "affiliationSubject": "SD Innovation S.A.S.",
+        "affiliationClaimId": null,
+        "observedOn": "2026-05-26",
+        "observedAs": "filing",
+        "validFrom": null,
+        "validUntil": null
+      }
+    },
+    {
+      "id": "partner-stago-distributes-aggregometer",
+      "title": "Diagnostica Stago S.A.S.: aggregometer distributor",
+      "topic": "evidence",
+      "jurisdiction": null,
+      "date": "2019-08-01",
+      "status": "documented",
+      "grain": "Manufacturer-described distributor, product family only",
+      "finding": "SD Innovation describes Diagnostica Stago S.A.S. as an international distributor of the aggregometer.",
+      "limit": "Distribution territory details and current agreement not verified; this page does not name SKUs.",
+      "sourceId": "sd-aggregometer",
+      "locator": "Network of distributors",
+      "originalId": "Distributor listing",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "roleProfile": {
+        "actor": "Diagnostica Stago S.A.S.",
+        "counterparty": "SD Innovation S.A.S.",
+        "affiliation": "unverified",
+        "affiliationSubject": "SD Innovation S.A.S.",
+        "affiliationClaimId": null,
+        "observedOn": "2019-08-01",
+        "observedAs": "source-update",
+        "validFrom": null,
+        "validUntil": null
+      }
+    },
+    {
+      "id": "role-medigroup-authorization-2024",
+      "title": "Medigroup Vietnam Co., Ltd.: listed-device authorization",
+      "topic": "evidence",
+      "jurisdiction": "VN",
+      "date": "2024-10-25",
+      "status": "documented",
+      "grain": "Authorization for specified devices",
+      "finding": "Stago authorized Medigroup Vietnam for placement/registration of devices in the annex.",
+      "limit": "Authorization is limited to the listed devices and expires as stated; not a shipment or customs role.",
+      "sourceId": "vn-annex-70516871",
+      "locator": "PDF pages 1–2",
+      "originalId": "70516871",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "roleProfile": {
+        "actor": "Medigroup Vietnam Co., Ltd.",
+        "counterparty": "Diagnostica Stago S.A.S.",
+        "affiliation": "unverified",
+        "affiliationSubject": "Medigroup Vietnam Co., Ltd.",
+        "affiliationClaimId": null,
+        "observedOn": "2024-10-25",
+        "observedAs": "letter",
+        "validFrom": null,
+        "validUntil": "2025-12-31"
+      }
+    },
+    {
+      "id": "role-medigroup-submits-00801",
+      "title": "Medigroup Vietnam Co., Ltd.: regulatory submitter",
+      "topic": "evidence",
+      "jurisdiction": "VN",
+      "date": "2026-04-29",
+      "status": "documented",
+      "grain": "Submitter named in device declaration",
+      "finding": "Medigroup Vietnam submitted the declaration dated April 29, 2026 for STA Maxi Reducer, REF 00801, published May 15.",
+      "limit": "This product-specific filing is not a blanket renewal of the 2024 letter; not importer of record.",
+      "sourceId": "vn-declaration-632785",
+      "locator": "Submitter and product fields",
+      "originalId": "632785",
+      "relatedKey": "00801",
+      "facilityClaimId": "",
+      "roleProfile": {
+        "actor": "Medigroup Vietnam Co., Ltd.",
+        "counterparty": null,
+        "affiliation": "unverified",
+        "affiliationSubject": "Medigroup Vietnam Co., Ltd.",
+        "affiliationClaimId": null,
+        "observedOn": "2026-04-29",
+        "observedAs": "filing",
+        "validFrom": null,
+        "validUntil": null
+      }
+    },
+    {
+      "id": "org-stago-us",
+      "title": "Diagnostica Stago, Inc.: U.S. subsidiary",
+      "topic": "organization",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Subsidiary",
+      "finding": "Stago describes its U.S. business as formed in 1985.",
+      "limit": "Direct legal parent and percentage unverified.",
+      "sourceId": "stago-history-us",
+      "locator": "Corporate milestones",
+      "originalId": "1985",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "corporateProfile": {
+        "kind": "subsidiary",
+        "date": "1985",
+        "through": null
+      }
+    },
+    {
+      "id": "org-biocytex",
+      "title": "BioCytex joins Stago",
+      "topic": "organization",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Reported acquisition",
+      "finding": "Stago dates the BioCytex acquisition/integration to 1994.",
+      "limit": "Exact effective day, buyer vehicle and current chain not independently verified.",
+      "sourceId": "stago-ato",
+      "locator": "Page 2: acquisitions",
+      "originalId": "1994",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "corporateProfile": {
+        "kind": "acquisition",
+        "date": "1994",
+        "through": null
+      }
+    },
+    {
+      "id": "org-synapse",
+      "title": "Stago acquires Synapse",
+      "topic": "organization",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Reported acquisition",
+      "finding": "Stago dates the Synapse acquisition/integration to 2009.",
+      "limit": "Exact effective day, buyer vehicle and current chain not independently verified.",
+      "sourceId": "stago-ato",
+      "locator": "Page 2: acquisitions",
+      "originalId": "2009",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "corporateProfile": {
+        "kind": "acquisition",
+        "date": "2009",
+        "through": null
+      }
+    },
+    {
+      "id": "org-hemosonics",
+      "title": "Stago acquires HemoSonics",
+      "topic": "organization",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Reported acquisition",
+      "finding": "Stago dates its HemoSonics acquisition/integration to 2017.",
+      "limit": "Exact effective day, buyer vehicle and current chain not independently verified.",
+      "sourceId": "stago-ato",
+      "locator": "Page 2: acquisitions",
+      "originalId": "2017",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "corporateProfile": {
+        "kind": "acquisition",
+        "date": "2017",
+        "through": null
+      }
+    },
+    {
+      "id": "org-dsrv",
+      "title": "DSRV Inc.: group-listed entity",
+      "topic": "organization",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Reported group affiliation",
+      "finding": "Stago includes DSRV in its group company list.",
+      "limit": "Date, legal parent and percentage unverified.",
+      "sourceId": "stago-group",
+      "locator": "Group companies",
+      "originalId": "DSRV Inc.",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "corporateProfile": {
+        "kind": "group-affiliation",
+        "date": null,
+        "through": null
+      }
+    },
+    {
+      "id": "org-agro-bio",
+      "title": "Agro-Bio: group-listed name",
+      "topic": "organization",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Reported group affiliation",
+      "finding": "Stago includes Agro-Bio in its group company list.",
+      "limit": "Date, legal parent and percentage unverified.",
+      "sourceId": "stago-group",
+      "locator": "Group companies",
+      "originalId": "Agro-Bio",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "corporateProfile": {
+        "kind": "group-affiliation",
+        "date": null,
+        "through": null
+      }
+    },
+    {
+      "id": "org-trinity-coagulation-assets",
+      "title": "Trinity Biotech’s coagulation-business sale",
+      "topic": "organization",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Scoped business acquisition",
+      "finding": "Trinity reported a worldwide coagulation-business sale to Diagnostica Stago S.A.S. that covered three companies’ share capital (Trinity Biotech (UK Sales) Limited; Trinity Biotech GmbH; Trinity Biotech S.à r.l.), coagulation assets only from Biopool US Inc. and Trinity Biotech Manufacturing Limited, and an assignment of leasing arrangements in Bray, Ireland.",
+      "limit": "Buyer identity and transaction scope are seller-reported. This is not a purchase of all of Trinity Biotech or the two asset sellers, or evidence of a current ownership or trading relationship.",
+      "sourceId": "sec-trinity-2013",
+      "locator": "Form 20-F, Item 10, p. 49, coagulation product line divestiture",
+      "originalId": "0001193125-14-136374",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "corporateProfile": {
+        "kind": "acquisition",
+        "date": "2010-04",
+        "through": null
+      }
+    },
+    {
+      "id": "product-catalogue-na-00760",
+      "title": "STA-Micro Reducer",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "STA-Micro Reducer appears as catalogue reference 00760 in this publication.",
+      "limit": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+      "sourceId": "doc-de-na",
+      "locator": "PDF page(s) 5, 10",
+      "originalId": "00760",
+      "relatedKey": "00760",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2025",
+        "language": "English",
+        "publicationRegion": "North America",
+        "designation": "STA-Micro Reducer",
+        "pdfPages": [
+          5,
+          10
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-na-00797",
+      "title": "STA-Mini Reducer",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "STA-Mini Reducer appears as catalogue reference 00797 in this publication.",
+      "limit": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+      "sourceId": "doc-de-na",
+      "locator": "PDF page(s) 5, 10, 13",
+      "originalId": "00797",
+      "relatedKey": "00797",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2025",
+        "language": "English",
+        "publicationRegion": "North America",
+        "designation": "STA-Mini Reducer",
+        "pdfPages": [
+          5,
+          10,
+          13
+        ]
+      }
+    },
+    {
+      "id": "product-sta-maxi-reducer",
+      "title": "STA-Maxi Reducer",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "STA-Maxi Reducer appears as catalogue reference 00801 in this publication.",
+      "limit": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+      "sourceId": "doc-de-na",
+      "locator": "PDF page(s) 5, 10, 13",
+      "originalId": "00801",
+      "relatedKey": "00801",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2025",
+        "language": "English",
+        "publicationRegion": "North America",
+        "designation": "STA-Maxi Reducer",
+        "pdfPages": [
+          5,
+          10,
+          13
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-en-00760",
+      "title": "STA-Micro Reducer",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "STA-Micro Reducer appears as catalogue reference 00760 in this publication.",
+      "limit": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+      "sourceId": "doc-de-en",
+      "locator": "PDF page(s) 7, 12",
+      "originalId": "00760",
+      "relatedKey": "00760",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2022",
+        "language": "English",
+        "publicationRegion": null,
+        "designation": "STA-Micro Reducer",
+        "pdfPages": [
+          7,
+          12
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-en-00797",
+      "title": "STA-Mini Reducer",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "STA-Mini Reducer appears as catalogue reference 00797 in this publication.",
+      "limit": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+      "sourceId": "doc-de-en",
+      "locator": "PDF page(s) 7, 12, 15",
+      "originalId": "00797",
+      "relatedKey": "00797",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2022",
+        "language": "English",
+        "publicationRegion": null,
+        "designation": "STA-Mini Reducer",
+        "pdfPages": [
+          7,
+          12,
+          15
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-en-00801",
+      "title": "STA-Maxi Reducer",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "STA-Maxi Reducer appears as catalogue reference 00801 in this publication.",
+      "limit": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+      "sourceId": "doc-de-en",
+      "locator": "PDF page(s) 7, 12, 15",
+      "originalId": "00801",
+      "relatedKey": "00801",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2022",
+        "language": "English",
+        "publicationRegion": null,
+        "designation": "STA-Maxi Reducer",
+        "pdfPages": [
+          7,
+          12,
+          15
+        ]
+      }
+    },
+    {
+      "id": "product-ta-8v",
+      "title": "TA-8V platelet aggregometer",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "TA-8V platelet aggregometer appears as catalogue reference 58832 in this publication.",
+      "limit": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+      "sourceId": "doc-de-en",
+      "locator": "PDF page(s) 21",
+      "originalId": "58832",
+      "relatedKey": "58832",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2022",
+        "language": "English",
+        "publicationRegion": null,
+        "designation": "TA-8V",
+        "pdfPages": [
+          21
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-en-58833",
+      "title": "TA-4V platelet aggregometer",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "TA-4V platelet aggregometer appears as catalogue reference 58833 in this publication.",
+      "limit": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+      "sourceId": "doc-de-en",
+      "locator": "PDF page(s) 21",
+      "originalId": "58833",
+      "relatedKey": "58833",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2022",
+        "language": "English",
+        "publicationRegion": null,
+        "designation": "TA-4V",
+        "pdfPages": [
+          21
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-br-00760",
+      "title": "STA-Micro Reducer",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "STA-Micro Reducer appears as catalogue reference 00760 in this publication.",
+      "limit": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+      "sourceId": "doc-de-br",
+      "locator": "PDF page(s) 7, 12",
+      "originalId": "00760",
+      "relatedKey": "00760",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "Portuguese",
+        "publicationRegion": "Brazil",
+        "designation": "STA-Micro Reducer",
+        "pdfPages": [
+          7,
+          12
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-br-00797",
+      "title": "STA-Mini Reducer",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "STA-Mini Reducer appears as catalogue reference 00797 in this publication.",
+      "limit": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+      "sourceId": "doc-de-br",
+      "locator": "PDF page(s) 7, 12, 15",
+      "originalId": "00797",
+      "relatedKey": "00797",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "Portuguese",
+        "publicationRegion": "Brazil",
+        "designation": "STA-Mini Reducer",
+        "pdfPages": [
+          7,
+          12,
+          15
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-br-00801",
+      "title": "STA-Maxi Reducer",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "STA-Maxi Reducer appears as catalogue reference 00801 in this publication.",
+      "limit": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+      "sourceId": "doc-de-br",
+      "locator": "PDF page(s) 7, 12, 15",
+      "originalId": "00801",
+      "relatedKey": "00801",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "Portuguese",
+        "publicationRegion": "Brazil",
+        "designation": "STA-Maxi Reducer",
+        "pdfPages": [
+          7,
+          12,
+          15
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-br-58832",
+      "title": "TA-8V platelet aggregometer",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "TA-8V platelet aggregometer appears as catalogue reference 58832 in this publication.",
+      "limit": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+      "sourceId": "doc-de-br",
+      "locator": "PDF page(s) 21",
+      "originalId": "58832",
+      "relatedKey": "58832",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "Portuguese",
+        "publicationRegion": "Brazil",
+        "designation": "TA-8V",
+        "pdfPages": [
+          21
+        ]
+      }
+    },
+    {
+      "id": "product-catalogue-br-58833",
+      "title": "TA-4V platelet aggregometer",
+      "topic": "products",
+      "jurisdiction": null,
+      "date": null,
+      "status": "documented",
+      "grain": "Catalogue observation",
+      "finding": "TA-4V platelet aggregometer appears as catalogue reference 58833 in this publication.",
+      "limit": "Catalogue entry only; no local authorization, lot, shipment, or full material composition established.",
+      "sourceId": "doc-de-br",
+      "locator": "PDF page(s) 21",
+      "originalId": "58833",
+      "relatedKey": "58833",
+      "facilityClaimId": "",
+      "catalogueScope": {
+        "edition": "2024",
+        "language": "Portuguese",
+        "publicationRegion": "Brazil",
+        "designation": "TA-4V",
+        "pdfPages": [
+          21
+        ]
+      }
+    },
+    {
+      "id": "org-stago-fr",
+      "title": "Diagnostica Stago S.A.S.: group-listed entity",
+      "topic": "organization",
+      "jurisdiction": "FR",
+      "date": null,
+      "status": "documented",
+      "grain": "Reported group affiliation",
+      "finding": "Stago includes Diagnostica Stago in its group company list.",
+      "limit": "The group list does not identify the direct legal parent, equity percentage or effective dates.",
+      "sourceId": "stago-group",
+      "locator": "Group companies",
+      "originalId": "Diagnostica Stago",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "corporateProfile": {
+        "kind": "group-affiliation",
+        "date": null,
+        "through": null
+      }
+    },
+    {
+      "id": "org-tcoag-de",
+      "title": "Tcoag Deutschland GmbH: listed subsidiary",
+      "topic": "organization",
+      "jurisdiction": "DE",
+      "date": null,
+      "status": "documented",
+      "grain": "Listed subsidiary",
+      "finding": "Tcoag lists Tcoag Deutschland GmbH as a subsidiary in Lemgo. Stago includes Tcoag in its own group company list.",
+      "limit": "This first-party directory does not establish the legal parent, equity share or effective start date.",
+      "sourceId": "tcoag-subsidiaries",
+      "locator": "Germany, subsidiaries directory",
+      "originalId": "Germany",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "corporateProfile": {
+        "kind": "subsidiary",
+        "date": null,
+        "through": null
+      }
+    },
+    {
+      "id": "org-tcoag-ie",
+      "title": "Tcoag Ireland Limited: group company formed",
+      "topic": "organization",
+      "jurisdiction": "IE",
+      "date": null,
+      "status": "documented",
+      "grain": "Reported group affiliation",
+      "finding": "Stago dates the formation of Tcoag Ireland Limited to 2010, after buying Trinity Biotech’s coagulation business.",
+      "limit": "The date is reported at year precision; does not establish the present direct legal parent or ownership percentage.",
+      "sourceId": "stago-milestones",
+      "locator": "Milestones, 2010",
+      "originalId": "2010",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "corporateProfile": {
+        "kind": "group-affiliation",
+        "date": "2010",
+        "through": null
+      }
+    },
+    {
+      "id": "org-stago-instruments-merger",
+      "title": "Stago Instruments absorbed by Diagnostica Stago",
+      "topic": "organization",
+      "jurisdiction": "FR",
+      "date": null,
+      "status": "documented",
+      "grain": "Merger by absorption",
+      "finding": "The court recorded that Diagnostica Stago absorbed Stago Instruments on April 30, 2007, with retroactive effect from January 1, 2007.",
+      "limit": "Dates refer to the merger described by the court, not current ownership or a product or trading relationship.",
+      "sourceId": "legifrance-17ve00250",
+      "locator": "Case 17VE00250, paragraph 1",
+      "originalId": "17VE00250",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "corporateProfile": {
+        "kind": "merger",
+        "date": "2007-04-30",
+        "through": null
+      }
+    },
+    {
+      "id": "fda-refusal-line-ee838b169652dd678ca0",
+      "title": "Diagnostica Stago - Taverny Site",
+      "topic": "trade",
+      "jurisdiction": "US",
+      "date": "2012-07-13",
+      "status": "documented",
+      "grain": "FDA refusal line",
+      "finding": "FDA reported this manufacturer name with FEI 3003565434 and product code 81GGN.",
+      "limit": "FDA refusal line only; no evidence of physical shipment, customs importer, exact SKU, corporate ownership, or refusal rate.",
+      "sourceId": "fda-refusal-archive-2011-2013",
+      "locator": "REFUSAL_ENTRY_2011_2013.csv, data row 97576 (line 97577 at end of record)",
+      "originalId": "3003565434",
+      "relatedKey": "",
+      "facilityClaimId": ""
+    },
+    {
+      "id": "fda-refusal-line-ca5a98fe036e92e7ea23",
+      "title": "Tcoag Ireland Limited",
+      "topic": "trade",
+      "jurisdiction": "US",
+      "date": "2026-04-21",
+      "status": "documented",
+      "grain": "FDA refusal line",
+      "finding": "FDA reported this manufacturer name with FEI 3009022753 and product code 81GFO.",
+      "limit": "FDA refusal line only; no evidence of physical shipment, customs importer, exact SKU, corporate ownership, or refusal rate.",
+      "sourceId": "fda-refusal-archive-2024-present",
+      "locator": "REFUSAL_ENTRY_2024-Oct2026.csv, data row 50318 (line 50319 at end of record)",
+      "originalId": "3009022753",
+      "relatedKey": "",
+      "facilityClaimId": ""
+    }
+  ],
+  "coverage": [
+    {
+      "topic": "organization",
+      "status": "pilot",
+      "scope": "Pilot evidence: selected group affiliations, subsidiaries, acquisitions, a merger, a former name and product-specific group roles. Not a full ownership, corporate or facility registry."
+    },
+    {
+      "topic": "products",
+      "status": "pilot",
+      "scope": "Pilot evidence: five distinct references across three selected catalogue editions and one separate historical U.S. premarket decision. Publication regions are not regulatory jurisdictions or evidence of local sale or authorization."
+    },
+    {
+      "topic": "trade",
+      "status": "pilot",
+      "scope": "Two FDA refusal lines independently replayed from original archives. No Shipment Details observations or refusal rates are published."
+    },
+    {
+      "topic": "partners",
+      "status": "not_assessed",
+      "scope": "No verified external partners are admitted yet. A role in a filing or distribution listing does not establish group affiliation or independence. Group roles are in Organization; roles with unverified affiliation remain in Product Passports or the Evidence Library."
+    },
+    {
+      "topic": "regulation",
+      "status": "not_assessed",
+      "scope": "No rule or compliance assessment has been loaded."
+    }
+  ],
+  "receipt": {
+    "sourceRecords": 18,
+    "downloaded": 6,
+    "parsed": 35,
+    "rejected": 0,
+    "published": 35,
+    "command": "node scripts/build-integrated-pilot.mjs"
+  },
+  "tradeCoverage": {
+    "refusalGroupsAttempted": 6,
+    "refusalGroupsReplayed": 4,
+    "refusalMissing": [
+      "2014-2018",
+      "2019-2023"
+    ],
+    "shipmentMonthsListed": 130,
+    "shipmentMonthsWithUpstreamReceipts": 67,
+    "shipmentRowsInRelease": 0,
+    "scopedRefusalReport": {
+      "firstMonth": "2014-01",
+      "lastMonth": "2023-12",
+      "countries": [
+        "FR",
+        "IE"
+      ],
+      "attempted": 240,
+      "reconciled": 240,
+      "linesScreened": 4014,
+      "exactMatches": 0,
+      "controls": 2,
+      "identities": [
+        {
+          "fei": "3003565434",
+          "name": "Diagnostica Stago - Taverny Site",
+          "country": "FR",
+          "linesScreened": 3114
+        },
+        {
+          "fei": "3009022753",
+          "name": "Tcoag Ireland Limited",
+          "country": "IE",
+          "linesScreened": 900
+        }
+      ]
+    }
+  },
+  "inputs": [
+    {
+      "commit": "23747a24d403d60e8e916efb00c7ee6e06a39111",
+      "path": "lanes/b-c-h/observations.json",
+      "sha256": "39ea2f4e148896326c0d86ed3705e16ae9cadfd7208adf9f6d756acff609625b"
+    },
+    {
+      "commit": "d9c5c0a7f253b86583f000b513bd9edea1b79fe9",
+      "path": "lanes/d-e/release.json",
+      "sha256": "7b8f2d534e39a65d0c44cb79cc5bd5e6a1770fc2acb816b1d55b016ccb5d84bb"
+    },
+    {
+      "commit": "9bbfb44c5735c6523f52647215c1f96e558b1d2c",
+      "path": "lanes/g/release.json",
+      "sha256": "5b20a51219f01aea1bf77ebd5d66ec79141519665b3fb46cbc32f94273609465"
+    },
+    {
+      "commit": "2c5990cea0750d5f9ceccb327bebf0a314b5c895",
+      "path": "lanes/g/refusal-gap-probe.json",
+      "sha256": "f164442826b06f6684a9c761835009c19934700565f7b7d3ed76afc624601882"
+    }
+  ]
+}
