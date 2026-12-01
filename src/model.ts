@@ -1,12 +1,12 @@
 import {sourcePolicy} from './source-policy.ts';
-import {catalogueEditions, type CatalogueScope} from './catalogue-policy.ts';
+import {catalogueDesignations,catalogueEditions, type CatalogueScope} from './catalogue-policy.ts';
 export const topics = ['organization','products','trade','partners','regulation','evidence'] as const;
 export type Topic = typeof topics[number];
 export type Route = { page: 'overview' | Topic; q: string; jurisdiction: string; record: string };
 export type Source = { id: string; title: string; publisher: string; url: string; retrievedAt: string; sha256: string | null; rights: 'link-only'; accessMethod: 'original-bytes' | 'first-party-record' | 'official-index' };
 export type Claim = { id: string; title: string; topic: Exclude<Topic,'evidence'>; jurisdiction: string | null; date: string | null; status: 'documented'; grain: string; finding: string; limit: string; sourceId: string; locator: string; originalId: string; relatedKey: string; facilityClaimId:string; catalogueScope?:CatalogueScope };
 export type Coverage = { topic: Exclude<Topic,'evidence'>; status: 'pilot' | 'not_assessed'; scope: string };
-export type Release = { schemaVersion: '0.5'; releaseId: string; organizationId: string; asOf: string; sources: Source[]; claims: Claim[]; coverage: Coverage[]; tradeCoverage: {refusalGroupsAttempted:number;refusalGroupsReplayed:number;refusalMissing:string[];shipmentMonthsListed:number;shipmentMonthsWithUpstreamReceipts:number;shipmentRowsInRelease:0;scopedRefusalReport:{firstMonth:string;lastMonth:string;countries:string[];attempted:number;reconciled:number;linesScreened:number;exactMatches:0;controls:number;identities:{fei:string;name:string;country:string;linesScreened:number}[]}}; inputs: {commit:string;path:string;sha256:string}[]; receipt: { sourceRecords:number; downloaded: number; parsed: number; rejected: number; published: number; command: string } };
+export type Release = { schemaVersion: '0.6'; releaseId: string; organizationId: string; asOf: string; sources: Source[]; claims: Claim[]; coverage: Coverage[]; tradeCoverage: {refusalGroupsAttempted:number;refusalGroupsReplayed:number;refusalMissing:string[];shipmentMonthsListed:number;shipmentMonthsWithUpstreamReceipts:number;shipmentRowsInRelease:0;scopedRefusalReport:{firstMonth:string;lastMonth:string;countries:string[];attempted:number;reconciled:number;linesScreened:number;exactMatches:0;controls:number;identities:{fei:string;name:string;country:string;linesScreened:number}[]}}; inputs: {commit:string;path:string;sha256:string}[]; receipt: { sourceRecords:number; downloaded: number; parsed: number; rejected: number; published: number; command: string } };
 const safeHttps = (u: unknown) => typeof u === 'string' && /^https:\/\//.test(u) && (()=>{try {const x=new URL(u);return !x.username&&!x.password&&!!x.hostname;}catch{return false;}})();
 const date = (v: unknown) => typeof v==='string' && /^\d{4}-\d\d-\d\d$/.test(v) && Number.isFinite(Date.parse(v)) && new Date(v).toISOString().slice(0,10)===v;
 const filled = (...values: unknown[]) => values.every(v=>typeof v==='string'&&v.trim().length>0);
@@ -17,7 +17,7 @@ export function validateRelease(value: unknown): Release {
   if (!value || typeof value !== 'object') throw Error('Missing public release');
   const r=value as Release;
   if (!onlyKeys(r,['schemaVersion','releaseId','organizationId','asOf','claims','sources','coverage','receipt','inputs','tradeCoverage'])) throw Error('Unexpected fields in public release');
-  if(r.schemaVersion!=='0.5'||!slug(r.releaseId)||r.organizationId!=='stago-group'||!date(r.asOf)||!Array.isArray(r.claims)||!Array.isArray(r.sources)||!Array.isArray(r.coverage)||!r.receipt) throw Error('Unsupported or incomplete public release');
+  if(r.schemaVersion!=='0.6'||!slug(r.releaseId)||r.organizationId!=='stago-group'||!date(r.asOf)||!Array.isArray(r.claims)||!Array.isArray(r.sources)||!Array.isArray(r.coverage)||!r.receipt) throw Error('Unsupported or incomplete public release');
   const sourceIds=new Set(r.sources.map(s=>s.id));
   if(sourceIds.size!==r.sources.length||r.sources.some(s=>!onlyKeys(s,['id','title','publisher','url','retrievedAt','sha256','rights','accessMethod'])||sourcePolicy.get(s.id)!==s.url||!slug(s.id)||!filled(s.title,s.publisher)||!safeHttps(s.url)||s.rights!=='link-only'||!['original-bytes','first-party-record','official-index'].includes(s.accessMethod)||(s.accessMethod==='original-bytes'?!hex(s.sha256):s.sha256!==null)||!Number.isFinite(Date.parse(s.retrievedAt))||s.retrievedAt.slice(0,10)>r.asOf)) throw Error('Invalid or duplicate public source');
   if(new Set(r.claims.map(c=>c.id)).size!==r.claims.length||r.claims.some(c=>!onlyKeys(c,['id','title','topic','jurisdiction','date','status','grain','finding','limit','sourceId','locator','originalId','relatedKey','facilityClaimId','catalogueScope'])||!slug(c.id)||!sourceIds.has(c.sourceId)||c.status!=='documented'||(c.date!==null&&(!date(c.date)||c.date>r.asOf))||!['organization','products','trade','partners','regulation'].includes(c.topic)||(c.jurisdiction!==null&&!(/^[A-Z]{2}$/.test(c.jurisdiction)))||typeof c.facilityClaimId!=='string'||(c.facilityClaimId!==''&&(c.topic!=='partners'||!r.claims.some(target=>target.id===c.facilityClaimId&&target.topic==='organization'&&target.grain==='Company-reported site')))||typeof c.relatedKey!=='string'||(c.relatedKey!==''&&!/^\d{5}$/.test(c.relatedKey))||!filled(c.title,c.grain,c.finding,c.limit,c.locator,c.originalId))) throw Error('Invalid, duplicate or unsupported claim');
@@ -27,11 +27,14 @@ export function validateRelease(value: unknown): Release {
     Object.entries(catalogueEditions).some(([key,scope])=>{
       const rows=catalogue.filter(c=>c.sourceId==='doc-de-'+key);
       return rows.length!==scope.refs.length||scope.refs.some(ref=>rows.filter(c=>c.relatedKey===ref).length!==1)||
-        rows.some(c=>!c.catalogueScope||!onlyKeys(c.catalogueScope,['edition','language','publicationRegion'])||
+        rows.some(c=>!c.catalogueScope||!onlyKeys(c.catalogueScope,['edition','language','publicationRegion','designation','pdfPages'])||
           c.catalogueScope.edition!==scope.edition||c.catalogueScope.language!==scope.language||
           c.catalogueScope.publicationRegion!==scope.publicationRegion||c.originalId!==c.relatedKey||c.jurisdiction!==null||
           c.grain!=='Catalogue observation'||c.date!==null||c.facilityClaimId!==''||
-          !/^PDF page\(s\) [1-9]\d*(, [1-9]\d*)*$/.test(c.locator)||
+          c.catalogueScope.designation!==catalogueDesignations[c.relatedKey as keyof typeof catalogueDesignations]||
+          !Array.isArray(c.catalogueScope.pdfPages)||!c.catalogueScope.pdfPages.length||
+          c.catalogueScope.pdfPages.some((n,i,pages)=>!Number.isSafeInteger(n)||n<1||(i>0&&n<=pages[i-1]))||
+          c.locator!=='PDF page(s) '+c.catalogueScope.pdfPages.join(', ')||
           r.sources.find(s=>s.id===c.sourceId)?.accessMethod!=='original-bytes');
     })) throw Error('Invalid public catalogue scope');
   const coverage=r.coverage;
@@ -79,4 +82,10 @@ export function summarizeEvidence(claims: Claim[]) {
     sources: new Set(claims.map(c=>c.sourceId)).size,
     refusalLines: claims.filter(c=>c.grain==='FDA refusal line').length,
   };
+}
+
+export type CatalogueClaim = Claim & {catalogueScope:CatalogueScope};
+export function catalogueFileClaims(release: Release, sourceId: string): CatalogueClaim[] {
+  return release.claims.filter((c):c is CatalogueClaim=>c.sourceId===sourceId&&!!c.catalogueScope)
+    .sort((a,b)=>a.relatedKey.localeCompare(b.relatedKey,'en'));
 }

@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "0.5",
-  "releaseId": "integrated-2026-12-01-f7fdd7412a15",
+  "schemaVersion": "0.6",
+  "releaseId": "integrated-2026-12-01-5fcb35863ea0",
   "organizationId": "stago-group",
   "asOf": "2026-12-01",
   "sources": [
@@ -246,7 +246,12 @@
       "catalogueScope": {
         "edition": "2025",
         "language": "English",
-        "publicationRegion": "North America"
+        "publicationRegion": "North America",
+        "designation": "STA-Micro Reducer",
+        "pdfPages": [
+          5,
+          10
+        ]
       }
     },
     {
@@ -267,7 +272,13 @@
       "catalogueScope": {
         "edition": "2025",
         "language": "English",
-        "publicationRegion": "North America"
+        "publicationRegion": "North America",
+        "designation": "STA-Mini Reducer",
+        "pdfPages": [
+          5,
+          10,
+          13
+        ]
       }
     },
     {
@@ -288,7 +299,13 @@
       "catalogueScope": {
         "edition": "2025",
         "language": "English",
-        "publicationRegion": "North America"
+        "publicationRegion": "North America",
+        "designation": "STA-Maxi Reducer",
+        "pdfPages": [
+          5,
+          10,
+          13
+        ]
       }
     },
     {
@@ -309,7 +326,12 @@
       "catalogueScope": {
         "edition": "2022",
         "language": "English",
-        "publicationRegion": null
+        "publicationRegion": null,
+        "designation": "STA-Micro Reducer",
+        "pdfPages": [
+          7,
+          12
+        ]
       }
     },
     {
@@ -330,7 +352,13 @@
       "catalogueScope": {
         "edition": "2022",
         "language": "English",
-        "publicationRegion": null
+        "publicationRegion": null,
+        "designation": "STA-Mini Reducer",
+        "pdfPages": [
+          7,
+          12,
+          15
+        ]
       }
     },
     {
@@ -351,7 +379,13 @@
       "catalogueScope": {
         "edition": "2022",
         "language": "English",
-        "publicationRegion": null
+        "publicationRegion": null,
+        "designation": "STA-Maxi Reducer",
+        "pdfPages": [
+          7,
+          12,
+          15
+        ]
       }
     },
     {
@@ -372,7 +406,11 @@
       "catalogueScope": {
         "edition": "2022",
         "language": "English",
-        "publicationRegion": null
+        "publicationRegion": null,
+        "designation": "TA-8V",
+        "pdfPages": [
+          21
+        ]
       }
     },
     {
@@ -393,7 +431,11 @@
       "catalogueScope": {
         "edition": "2022",
         "language": "English",
-        "publicationRegion": null
+        "publicationRegion": null,
+        "designation": "TA-4V",
+        "pdfPages": [
+          21
+        ]
       }
     },
     {
@@ -414,7 +456,12 @@
       "catalogueScope": {
         "edition": "2024",
         "language": "Portuguese",
-        "publicationRegion": "Brazil"
+        "publicationRegion": "Brazil",
+        "designation": "STA-Micro Reducer",
+        "pdfPages": [
+          7,
+          12
+        ]
       }
     },
     {
@@ -435,7 +482,13 @@
       "catalogueScope": {
         "edition": "2024",
         "language": "Portuguese",
-        "publicationRegion": "Brazil"
+        "publicationRegion": "Brazil",
+        "designation": "STA-Mini Reducer",
+        "pdfPages": [
+          7,
+          12,
+          15
+        ]
       }
     },
     {
@@ -456,7 +509,13 @@
       "catalogueScope": {
         "edition": "2024",
         "language": "Portuguese",
-        "publicationRegion": "Brazil"
+        "publicationRegion": "Brazil",
+        "designation": "STA-Maxi Reducer",
+        "pdfPages": [
+          7,
+          12,
+          15
+        ]
       }
     },
     {
@@ -477,7 +536,11 @@
       "catalogueScope": {
         "edition": "2024",
         "language": "Portuguese",
-        "publicationRegion": "Brazil"
+        "publicationRegion": "Brazil",
+        "designation": "TA-8V",
+        "pdfPages": [
+          21
+        ]
       }
     },
     {
@@ -498,7 +561,11 @@
       "catalogueScope": {
         "edition": "2024",
         "language": "Portuguese",
-        "publicationRegion": "Brazil"
+        "publicationRegion": "Brazil",
+        "designation": "TA-4V",
+        "pdfPages": [
+          21
+        ]
       }
     },
     {
