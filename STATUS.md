@@ -1,0 +1,19 @@
+# Current status — 2026-12-01
+
+**Phase: repository and coordination initialization. Not client-ready.**
+
+- Project guide created and master issue #1 established.
+- Separate public repository confirmed; no need to alter ImportDemo or FacilityTest.
+- No production app, canonical release, tests, deployment or independent original-source audit completed yet. The prior interrupted initialization did not commit the application.
+- Upstream ImportDemo snapshot inspected at commit d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf. Its historical manifest then reported 67/130 months member-validated, 66 full ZIP hashes, 248,068,055 rows scanned, 7,679 exact manufacturer-FEI matches and 1,164 name candidates. This is an upstream checkpoint, not a current verified Stago shipment count. Recheck current upstream at each ingestion and pin exact commits. The current upstream data may have advanced; stale README text is not authoritative.
+- Upstream catalogue reports 129 parsed US references; original SDS inventory is not reviewed formulation data. Some facility records were user-provided seeds; public-only gate required. Original 510(k) family evidence includes K061805 and K260214; no inferred current SKU or shipment link. FDA importer declarations are not customs importer-of-record entries.
+- FacilityTest offers public facility identity and selected source adapters; private workbooks, private index exports and insurance workflows are excluded.
+
+## Next actions
+1. Lead agent confirms GitHub write/Codex environment and reads issue #1.
+2. Establish versioned schema, ingestion release and initial independent UI using public evidence only.
+3. Start P0 lanes and deliver reviewable PRs; update status and tracker after integration.
+4. Verify Pages configuration and deployment, not just committed files.
+
+## Known blockers
+No application implementation verified; no independent upstream source replay; full global product/material/trade/partner scope incomplete; Pages settings not verified. Dot access/activation must be configured by owner. Do not close issue #1 until all applicable launch gates are met or owner explicitly accepts scoped blockers.
