@@ -1,0 +1,15 @@
+# C/G: Exact FDA device recall records, one FEI and initiation year
+
+[Official openFDA device recall source](https://open.fda.gov/apis/device/recall/): exact top-level FDA `firm_fei_number=2245451`, with `event_date_initiated` on January 1 through December 31, 2025. This is the FEI previously verified for an as-filed establishment address in [the separate registration source](c-fda-identity-receipt.md). For this cohort the **recalling firm as reported** is Diagnostica Stago, Inc. The direct source role does not establish the manufacturer, ownership, importer, or affected physical facility. No name-only match or nested harmonized identifier is admitted.
+
+Two original exact API responses matched (43,575 bytes, SHA-256 `feb560019dd3bcc99ae92e057f1d98f166e4a42b7252c4d35c3676e942d874f6`; API last updated 2026-11-28). Seven of seven reported result rows were returned in one page. They contain seven distinct product recall numbers / direct CDRH record keys and **four distinct FDA recall event IDs within this cohort**. One event ID (97287) is referenced by four separately numbered product records; the other three each by one. Do not count seven events or treat four source IDs as a count of the company’s entire recall history. The pinned 43-row ImportDemo file served as discovery only: all seven exact-FEI/2025 candidates reconcile to the original fields (FEI, recalling firm, recall number, event ID, firm initiation date, FDA posted date). Neither a name match elsewhere nor omission from these sources supports a coverage or absence conclusion.
+
+The receipt preserves separate date semantics, plus the direct FDA record ID and zero-based result locator. For example [FDA record 217753](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=217753) is firm-initiated on December 15, 2025 and FDA-posted January 14, 2026 even though its recall number ends in 2026. It stays in the initiation-year cohort. Two original FDA CDRH HTML controls (217753 and [215095](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=215095), one of the four grouped records) independently corroborated the same FEI/name, two identifiers and both dates. No reason/action prose, clinical outcomes, product descriptions, contacts, nested fields, or source documents are published.
+
+This dated source-only evidence does not establish current status, recall completion, hazard, causality, recall rates, product or portfolio scope, clearance/approval, ownership, or trade. FDA specifically cautions against using this API to track a recall lifecycle. As the original endpoints change, a new digest is a different vintage, not a replay. No app, pins, source workflow, or Pages changes.
+
+```sh
+python -B lanes/c-g-fda-recall/replay.py --upstream <ImportDemo checkout> --fetch-official
+python -B lanes/c-g-fda-recall/replay.py --upstream <ImportDemo checkout> --originals <directory holding recall-api.json, 215095.html, and 217753.html>
+python -B -m unittest discover -s lanes/c-g-fda-recall -v
+```
