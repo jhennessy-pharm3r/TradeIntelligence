@@ -8,6 +8,8 @@ import {ProductPassports} from './ProductPassports';
 import {catalogueLabel} from './catalogue-policy';
 import {CatalogueSourceReader} from './CatalogueSourceReader';
 import {OrganizationStructure,FunctionalRoleDetails} from './OrganizationStructure';
+import {FdaFacilityEvidence} from './FdaFacilityEvidence';
+import {selectedFacilityEvidence} from './fda-facility-evidence';
 import {DecisionEvidence} from './DecisionEvidence';
 import {MarketEvidenceDetails} from './MarketEvidence';
 import {RefusalChargeEvidence} from './RefusalChargeEvidence';
@@ -48,6 +50,7 @@ function App(){
   }
   const sourceRecords=release?.sources.filter(s=>recordsBySource.has(s.id))??[];
   const detail=route.record?visible.find(x=>x.id===route.record):undefined;
+  const facilityRecord=selectedFacilityEvidence(route);
   const detailNode=useRef<HTMLElement>(null);
   useEffect(()=>{if(detail)detailNode.current?.focus();},[detail]);
   const source=detail&&release?.sources.find(s=>s.id===detail.sourceId);
@@ -105,6 +108,7 @@ function App(){
               <a href="https://github.com/jhennessy-pharm3r/TradeIntelligence/blob/2c5990cea0750d5f9ceccb327bebf0a314b5c895/lanes/g/refusal-gap-probe.json" target="_blank" rel="noreferrer">Inspect the pinned FDA report reconciliation (new tab)</a>
             </section>}
             {route.page==='organization'&&!route.record&&<OrganizationStructure claims={visible} renderLink={relatedLink}/>}
+            {route.page==='organization'&&(!route.record||facilityRecord)&&<FdaFacilityEvidence route={route} record={facilityRecord}/>}
             {route.page==='products'&&!route.record&&<ProductPassports release={release} route={route} renderLink={relatedLink}/>}
             {route.page==='regulation'&&<FdaRoleScreen/>}
             {route.page==='trade'&&<TradeReferenceEntry returnHref={routeHref(route)}/>}
@@ -122,7 +126,7 @@ function App(){
               <p>A catalogue number can identify multiple DI records. These are not duplicated or combined across models.</p>
             </section>}{detail.roleProfile&&<FunctionalRoleDetails claim={detail} affiliationLink={affiliation?relatedLink(affiliation):undefined} asOf={release.asOf}/>}
             {site&&<div><h4>Documented manufacturing site</h4><p>{site.finding}</p>{relatedLink(site)}</div>}{detail.relatedKey&&<div><h4>{detail.udiScope?'Same catalogue number in AccessGUDID':'Same catalogue reference'}: {detail.relatedKey}</h4><ul>{release.claims.filter(c=>c.relatedKey===detail.relatedKey&&c.id!==detail.id&&(!detail.udiScope||!!c.udiScope)).map(c=><li key={c.id}>{relatedLink(c)}</li>)}</ul><p>Related records preserve your filters when they match. Links marked outside your filters switch to the relevant reference and scope.</p></div>}</article>}
-            {route.record&&!detail&&<div role="status" className="notice">This evidence record is unavailable in the current view. <a href={layoutLink(route.page)}>Clear record selection</a></div>}
+            {route.record&&!detail&&!facilityRecord&&<div role="status" className="notice">This evidence record is unavailable in the current view. <a href={layoutLink(route.page)}>Clear record selection</a></div>}
             </section>
 
             {route.page==='evidence'&&<section className="ledger" aria-labelledby="source-coverage"><div className="ledger-title"><div><p className="kicker">SOURCE REGISTER</p><h2 id="source-coverage">Public sources in view</h2></div><span>{visibleMetrics.sources} {visibleMetrics.sources===1?'source':'sources'}</span></div>{sourceRecords.length?<ul className="records">{sourceRecords.map(s=>{
