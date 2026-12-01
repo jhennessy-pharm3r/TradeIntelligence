@@ -1,6 +1,6 @@
 # Current status — 2026-12-01
 
-**Phase: first bounded public demo deployed and verified; second bounded demo in review. Not client-ready.**
+**Phase: first bounded public demo deployed and verified; second bounded demo merged and staged, awaiting manual Pages dispatch. Not client-ready.**
 
 - Project guide created and master issue #1 established.
 - Separate public repository confirmed; no need to alter ImportDemo or FacilityTest.
@@ -10,12 +10,17 @@
 - FacilityTest offers public facility identity and selected source adapters; private workbooks, private index exports and insurance workflows are excluded.
 
 ## Reviewed demo assembly work
-- The second candidate combines the bounded FDA role scenario and country-specific refusal coverage, the expanded product passports, in-app catalogue evidence, and the external-partner taxonomy. See [catalogue reader](docs/lanes/in-app-source-evidence.md), [trade coverage](docs/lanes/g-scoped-coverage-ui.md), and [partner and corporate history](docs/lanes/external-partner-taxonomy.md). These artifacts do not change the live demo until a separate verified Pages dispatch.
+- The second demo ([#22](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/22), source `c09eed0`, release `integrated-2026-12-01-944bd78fdbbc`, stage `09a0a77`) combines the bounded FDA role scenario and country-specific refusal coverage, the expanded product passports, in-app catalogue evidence, and the external-partner taxonomy. See [catalogue reader](docs/lanes/in-app-source-evidence.md), [trade coverage](docs/lanes/g-scoped-coverage-ui.md), and [partner and corporate history](docs/lanes/external-partner-taxonomy.md). These artifacts do not change the live demo until a separate verified Pages dispatch.
 - Organization and Trading Partners are separate: corporate history and group members are categorized under Organization. Unknown-affiliation product roles remain in supporting evidence; their presence does not establish an external counterparty.
+
+## Data and logic parity work
+- [ImportDemo parity inventory](docs/lanes/importdemo-parity.md) (#23) independently verified 34 unique data dependencies of the two upstream Stago entry points against `d9f53ce`. The ledger tracks gaps, source scope and upstream logic; this is not full migration.
+- [Türkiye/Saudi evidence](docs/lanes/bh-market-evidence.md) (#24) is merged to main. The Saudi notices are two distinct, dated observations of a combined role, not evidence of ownership or an external trading partner.
+- Four official AccessGUDID identities (#25) are covered by the combined candidate #27. USITC tariff references (#26) remain separate from company observations and are held for correction of parent-vs-child rate provenance.
 
 ## Next actions
 1. Review the latest exact branches and CI from issue #1 before making new changes.
-2. Verify exact-head application review and CI, then package the in-app evidence and corrected organization taxonomy for the next demo.
+2. Publish the presently pinned demo via its manual workflow, then verify exact live assets and the in-app views. Keep publishing status separate from the newer main-branch source.
 3. Continue P0 evidence, identity and archive work. Verify reviewed demo updates through the existing manually dispatched Pages workflow and live asset checks.
 
 ## Known blockers
