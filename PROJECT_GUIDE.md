@@ -12,7 +12,7 @@ Give a CEO a one-minute understanding of the group's publicly observable global 
 - Plain-English executive questions first; progressive disclosure through linked organization, facility, product/family/variant, material, market, partner, rule and evidence profiles.
 - Every KPI/finding/record has a precise grain, counting method, source, vintage, limitations and drill-through. Counts are calculated from the same pinned release, not copied from stale README text.
 - Preserve filters, browser back/forward and shareable deep links; cross-filter all widgets where the relationship is actually known. Explicitly indicate when a filter cannot apply.
-- In-app evidence library and document excerpts/page references, definitions and source summaries. External original links optional for normal investigation. Host documents only when allowed.
+- **In-app evidence first.** Ingest as many useful, verifiable public-source facts and identifying fields as source terms permit. The executive finding, supporting rows, source metadata, and relevant factual details must be usable inside the app. Original links are secondary audit links, not a required step for routine investigation. A public URL is not permission to copy a document: publish extracted facts and original summaries by default; use excerpts, figures, images, or full documents only with documented redistribution rights or other verified legal authority. Mark access and display gaps explicitly.
 - Separate source observations from resolved facts; distinguish documented, corroborated, candidate, conditional, conflicting, not assessed and unknown. Unknown is not zero or noncompliance.
 - Registration ≠ shipment ≠ approval; FEI manufacturer ≠ importer of record; FDA lines ≠ shipments; catalogue REF ≠ UDI ≠ family; assay analyte ≠ ingredient. Never map FDA code directly to HTS. Historical ownership and regulations are effective-dated.
 - Maps distinguish site/address observations, market relationships, trade observations and aggregate commodity context. No invented routes, coordinates, volumes or partner roles.
@@ -25,7 +25,7 @@ Give a CEO a one-minute understanding of the group's publicly observable global 
 4. Global Trade: countries, market evidence, observed trade lines, separate commodity statistics, tariff references.
 5. Trading Partners: documented suppliers, manufacturers, distributors, importers, authorized representatives and other roles; dated evidence.
 6. Regulatory Exposure: product/material/country conditional screening and events; US first, then EU/UK/CA and other markets.
-7. Evidence Library: public source records, dates, provenance, data coverage, glossary and methodology.
+7. Evidence Library: browsable public-source detail pages with extracted facts, supporting records, scope and limits, source locators, dates, provenance, data coverage, glossary and methodology. Original links remain available for independent verification.
 Universal search, persistent contextual filters, detail drawers, full profiles and document viewer. Use light neutral surfaces, deep/muted teal and terracotta, accessible typography and restrained warning colors. Desktop and mobile.
 
 ## Architecture and delivery
@@ -41,7 +41,7 @@ See BACKLOG.md and master tracking issue. P0: frontend, corporate, facility, glo
 - Product-specific material claims supported by original evidence; family-level and historical evidence accurately scoped.
 - US rule conditions/exclusions/effective dates verified; no automated legal conclusions where attributes are unknown.
 - Partner roles and date bounds explicit. No fabricated routes or exact SKU shipment matches.
-- Executive overview understandable within 60 seconds, every material finding drills to original evidence; filters and deep links persist.
+- Executive overview understandable within 60 seconds. A specialist can trace each admitted finding to locally rendered supporting facts, scope and locator without opening an external link; filters and deep links persist. Each release tests at least one complete in-app evidence path for every admitted source class supporting the demonstrated scope, or explicitly records the affected coverage as unavailable.
 - Desktop/mobile/accessibility, empty/error, source coverage and data-integrity tests pass; deployed assets verified against release.
 - Gate states: NOT STARTED, IN PROGRESS, BLOCKED, VALIDATED, DEPLOYED VERIFIED. Script existence or upstream documentation is not verification.
 

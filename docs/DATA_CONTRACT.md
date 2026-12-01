@@ -10,3 +10,13 @@ Referential integrity, unique keys, type and date checks, valid relationship rol
 
 ## Public-only gate
 Primary public government sources and published corporate records; source rights checked before redistribution; exclude user-supplied seed-only rows until independently corroborated; do not publish personal contact fields or proprietary client data. Keep original source references and concise factual explanations inside app. Do not fabricate data to populate empty views.
+
+## In-app evidence projection
+
+For new admitted source records, retain enough factual context to let a specialist verify what was extracted without leaving the app. Use stable claim and source IDs, publisher, edition or observation date (with precision), official record key or page/section locator, capture date/method, digest when available, and material limits. Return to the same filter context after opening the source. Source access (for example, original bytes checked or an official indexed record) is a separate field from display permission. Different source editions and regulatory jurisdictions are separate dimensions.
+
+Admission checklist:
+- Record read scope, accepted/rejected counts, and verified field-level or row-level extraction. Distinguish original-byte checks from indexed observations. Surface only the bounded fields admitted by the release; no confidence or complete coverage claim based on parser success alone.
+- Show useful factual fields or a provenance-linked paraphrase inline by default. Retain the original URL as a secondary audit link. Do not publish full copies, figures, or verbatim excerpts unless their reuse basis and attribution are documented.
+- When local display or source access is unavailable, distinguish missing evidence, source-access failure, restricted reuse, and incomplete coverage. Do not imply commercial availability, product composition, shipment, or authorization from a catalogue match.
+- Validate pinned release integrity and run a same-tab evidence traversal test through admitted evidence. Preserve selected filters, keyboard access and return path. Do not fetch third-party documents at runtime for normal evidence use.
