@@ -31,7 +31,7 @@ test('offline mobile recall grouping, keyboard drilldown, distinct dates, same-r
   await evidence.getByText('FDA event 98163 · 1 product record',{exact:true}).click();
   const date=evidence.getByRole('list',{name:'Product recall records for event 98163'});
   for(const txt of ['Z-1084-2026','Firm initiation','2025-12-15','FDA posting','2026-01-14']){
-    await expect(date.getByText(txt,{exact:true})).toBeVisible();
+    await expect(date.locator('li > dl').getByText(txt,{exact:true})).toBeVisible();
   }
   await expect(date.getByText(/results\[6\] \(zero-based\) · CDRH 217753/)).toBeVisible();
   await expect(date.getByRole('link')).toHaveAttribute('href',/res\.cfm\?id=217753$/);
@@ -59,4 +59,63 @@ test('built JS does not package recall acquisition controls, the upstream receip
     '073e23aa4bcb34a8365aac21de0bf5feae4ec4b98a6fcb8c45211b2ec50678f6',
     'recall_status','reason_for_recall'
   ])expect(js).not.toContain(marker);
+});
+
+test('enforcement companions are exact and keyboard-readable at 320px without outbound requests',async({page,context})=>{
+  const outbound:string[]=[];
+  await context.route('**/*',route=>{
+    const u=new URL(route.request().url());
+    if(u.hostname==='127.0.0.1')return route.continue();
+    outbound.push(u.href);
+    return route.abort();
+  });
+  await page.setViewportSize({width:320,height:820});
+  await page.goto('/#/organization?country=US&record=fda-facility-2245451');
+  const evidence=page.getByRole('region',{name:'FDA device recall records for this FEI'});
+  await expect(evidence).toContainText('7 product recall records under 4 reported FDA event IDs');
+  const group=evidence.getByText('FDA event 97287 · 4 product records',{exact:true});
+  await group.focus();
+  await group.press('Enter');
+  const entries=evidence.getByRole('list',{name:'Product recall records for event 97287'}).getByRole('listitem');
+  await expect(entries).toHaveCount(4);
+  const item=entries.filter({hasText:'Z-2473-2025'});
+  const disclosure=item.getByText('FDA Enforcement Report for Z-2473-2025',{exact:true});
+  await disclosure.focus();
+  await disclosure.press('Enter');
+  await expect(disclosure).toBeFocused();
+  const companion=item.locator('details');
+  await expect(companion).toContainText('not a new event');
+  await expect(companion).toContainText('The report does not publish an FEI');
+  for(const [label,day] of [
+    ['CDRH recall posting','2025-08-28'],
+    ['FDA center classification date (as reported)','2025-08-29'],
+    ['FDA Enforcement Report issued','2025-09-03'],
+  ]){
+    await expect(companion.getByText(label,{exact:true})).toBeVisible();
+    await expect(companion.locator('dd').filter({hasText:day}).locator('time')).toHaveAttribute('datetime',day);
+  }
+  await expect(companion.getByText('results[0] (zero-based) · API vintage 2026-11-25',{exact:true})).toBeVisible();
+  await expect(companion.getByText('24203bdf31c5a955e6973a27b75065a3ee82fe391f0e49a092f945ac5c9f1745',{exact:true})).toBeVisible();
+  const link=companion.getByRole('link',{name:/exact FDA Enforcement Report query for Z-2473-2025/});
+  await expect(link).toHaveAttribute('href','https://api.fda.gov/device/enforcement.json?search=recall_number%3A%22Z-2473-2025%22&limit=25');
+  await expect(link).toHaveAttribute('target','_blank');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  for(const label of ['FDA event 96937 · 1 product record','FDA event 97596 · 1 product record','FDA event 98163 · 1 product record']){
+    await evidence.getByText(label,{exact:true}).click();
+  }
+  await expect(evidence.locator('summary').filter({hasText:/^FDA Enforcement Report for Z-/})).toHaveCount(7);
+  expect(outbound).toEqual([]);
+});
+
+test('built JS contains companion dates and fingerprint, not report acquisition metadata or raw attributes',()=>{
+  const root='dist';
+  const js=readdirSync(root,{recursive:true}).filter(p=>String(p).endsWith('.js'))
+    .map(p=>readFileSync(join(root,String(p)),'utf8')).join('\n');
+  expect(js).toContain('24203bdf31c5a955e6973a27b75065a3ee82fe391f0e49a092f945ac5c9f1745');
+  for(const field of [
+    'enforcement-report-receipt.json','deviceenforcement_reference.pdf','compared_fields','companion_cdrh_record_id',
+    'source_queries','reported_fei_records','center_classification_date_as_reported','product_quantity','reason_for_recall',
+    'distribution_pattern','f7ab1325e8f7d48ae9475b75f0ba8f71deffb888e55ae8abe71c07f03031b174',
+    '5ab741a71a5a688bcaae42ced77811edd2418e2d255586377fa2fbf33cbe27f7'
+  ])expect(js).not.toContain(field);
 });
