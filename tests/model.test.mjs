@@ -138,3 +138,34 @@ test('corporate event categories preserve date precision and reject invented ext
     r=>{delete byId(r,'partner-tcoag-makes-00801').roleProfile;},
   ]){const changed=load();corrupt(changed);assert.throws(()=>validateRelease(changed));}
 });
+
+test('Türkiye corporate chronology and Saudi alerts keep separate source, time and grain',()=>{
+  const r=validateRelease(load());
+  const tr=selectClaims(r,parseRoute('#/organization?country=TR'));
+  assert.equal(tr.length,3);
+  const byId=id=>tr.find(c=>c.id===id);
+  assert.equal(byId('org-tr-albio-prior-distribution').corporateProfile.date,null);
+  assert.equal(byId('org-tr-direct-operations-2016').corporateProfile.date,'2016');
+  assert.deepEqual(byId('org-tr-albio-subsidiary-2017').corporateProfile,{kind:'subsidiary',date:'2017-12',through:null});
+  assert.equal(new Set(tr.map(c=>c.sourceId)).size,2);
+  const sa=selectClaims(r,parseRoute('#/evidence?country=SA&q=STA+Liatest+D-Di+Plus'));
+  assert.deepEqual(sa.map(c=>[c.originalId,c.date,c.marketEvidence.alertNumber]),[
+    ['SA-07-09-25-1038','2025-09-14',11],['SA-09-02-26-1249','2026-02-15',2],
+  ]);
+  assert.ok(sa.every(c=>c.relatedKey===''&&c.marketEvidence.affiliation==='unverified'&&
+    c.marketEvidence.combinedRole==='Authorized Representative / Importer'&&
+    r.sources.find(s=>s.id===c.sourceId).sha256.length===64));
+  for(const page of ['partners','trade','products'])assert.equal(selectClaims(r,parseRoute('#/'+page+'?country=SA')).length,0);
+  const notice=(r,id='evidence-sfda-sa-07-09-25-1038')=>r.claims.find(c=>c.id===id);
+  for(const corrupt of [
+    r=>{notice(r).marketEvidence.combinedRole='Importer';},
+    r=>{notice(r).topic='partners';r.coverage.find(c=>c.topic==='partners').status='pilot';},
+    r=>{notice(r).marketEvidence.affiliation='external-verified';},
+    r=>{notice(r).marketEvidence.entityAsListed=notice(r,'evidence-sfda-sa-09-02-26-1249').marketEvidence.entityAsListed;},
+    r=>{notice(r).relatedKey='00801';},
+    r=>{notice(r).date='2025-09-07';},
+    r=>{notice(r).marketEvidence.validFrom='2025-09-14';},
+    r=>{r.sources.find(s=>s.id==='sfda-wu2608').sha256='a'.repeat(64);},
+    r=>{notice(r,'org-tr-albio-subsidiary-2017').corporateProfile.kind='historical-name';},
+  ]){const changed=load();corrupt(changed);assert.throws(()=>validateRelease(changed));}
+});

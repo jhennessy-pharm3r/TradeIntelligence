@@ -213,7 +213,7 @@ test('trading partners exclude both group firms and unverified affiliations on m
 test('organization separates dated acquisitions, mergers, subsidiaries and historical names',async({page})=>{
   await page.goto('/#/organization');
   const section=page.getByRole('region',{name:'Group structure and history'});
-  for(const [name,count] of [['Acquisitions',4],['Mergers',1],['Subsidiaries',2],['Historical names',1],['Other group affiliations',4],['Group product roles',2]] as const){
+  for(const [name,count] of [['Acquisitions',4],['Mergers',1],['Subsidiaries',3],['Historical names',1],['Other group affiliations',4],['Group product roles',2]] as const){
     await expect(section.getByRole('article',{name,exact:true}).getByRole('link')).toHaveCount(count);
   }
   const subs=section.getByRole('article',{name:'Subsidiaries',exact:true});
@@ -244,4 +244,55 @@ test('expired device authorization and later filing stay distinct, not an import
   await expect(role.getByText('2026-04-29',{exact:true})).toBeVisible();
   await expect(role.getByText('Not established',{exact:true})).toHaveCount(2);
   await expect(page.getByText(/not a blanket renewal/)).toBeVisible();
+});
+
+test('Türkiye history keeps distribution, direct operations and historical subsidiary separate',async({page})=>{
+  await page.goto('/#/organization?country=TR');
+  const org=page.getByRole('region',{name:'Group structure and history'});
+  await expect(org.getByRole('article',{name:'Distribution history'}).getByText('Date not stated')).toBeVisible();
+  await expect(org.getByRole('article',{name:'Market operations'}).getByText('2016',{exact:true})).toBeVisible();
+  const sub=org.getByRole('article',{name:'Subsidiaries'});
+  await sub.getByRole('link',{name:/Albio named as a subsidiary/}).click();
+  await expect(page).toHaveURL(/organization\?country=TR&record=org-tr-albio-subsidiary-2017/);
+  const detail=page.getByRole('article',{name:/Albio named as a subsidiary/});
+  const source=detail.getByRole('region',{name:'Source facts in app'});
+  await expect(detail).toBeFocused();
+  await expect(detail.getByText('2017-12',{exact:true})).toBeVisible();
+  await expect(source.getByText('Document edition, month precision',{exact:true})).toBeVisible();
+  await expect(source.getByText('Albio Kimyevi Maddeler İthalat ve Ticaret A.Ş.',{exact:true})).toBeVisible();
+  await expect(detail.getByText(/not establish the closing date, legal rename/)).toBeVisible();
+  await expect(detail.getByText(/PDF p. 4, Giriş/)).toBeVisible();
+  await page.goBack();
+  await expect(sub).toBeVisible();
+});
+
+test('Saudi notice observations show each entity and combined column without leaving app',async({page,context})=>{
+  const outbound:string[]=[];
+  await context.route('**/*',route=>{
+    if(new URL(route.request().url()).hostname==='127.0.0.1')return route.continue();
+    outbound.push(route.request().url());return route.abort();
+  });
+  await page.setViewportSize({width:320,height:840});
+  await page.goto('/#/evidence?q=STA+Liatest+D-Di+Plus&country=SA');
+  const ledger=page.getByRole('region',{name:'Public evidence records'});
+  await expect(ledger.getByRole('link')).toHaveCount(2);
+  const details=page.getByRole('region',{name:'Source facts in app'});
+  for(const item of [
+    {name:/Diagnostic Saudi Arabia Trading Company/,report:'WU2538 / 11',date:'2025-09-14',id:'SA-07-09-25-1038',actor:'Diagnostic Saudi Arabia Trading Company',sha:'5120195c51d3991c28495dfb3d328173bea91766bee681f8902a030998265e79'},
+    {name:/Medical Supplies & Services Co/,report:'WU2608 / 2',date:'2026-02-15',id:'SA-09-02-26-1249',actor:'Medical supplies & Services Co.Ltd Mediserv',sha:'c45c2be50d995ef47a3e3a6f5e94764c7418effb474d427a4f8b7532115abd7a'},
+  ]){
+    await ledger.getByRole('link',{name:item.name}).click();
+    for(const value of [item.report,item.date,item.actor,'STA Liatest D-Di Plus','Authorized Representative / Importer','Unverified; not counted as an external partner']){
+      await expect(details.getByText(value,{exact:true})).toBeVisible();
+    }
+    await details.getByText('Show source file fingerprint',{exact:true}).click();
+    await expect(details.getByText(item.sha,{exact:true})).toBeVisible();
+    await expect(ledger.getByText(/does not split the combined role or establish an exact REF/)).toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    await page.goBack();
+  }
+  await page.getByRole('navigation').getByRole('link',{name:/Trading partners/}).click();
+  await expect(page.getByText(/No verified external partners are admitted yet/)).toBeVisible();
+  await expect(page.getByRole('region',{name:'Findings you can verify'}).getByRole('link')).toHaveCount(0);
+  expect(outbound).toEqual([]);
 });

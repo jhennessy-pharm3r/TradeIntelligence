@@ -12,3 +12,5 @@
 .catalogue-original-link{padding-top:.65rem;border-top:1px solid var(--line)}
 @media(max-width:800px){.catalogue-reader-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.catalogue-reader dl{grid-template-columns:minmax(0,1fr)}}
+
+.catalogue-reader dd{min-width:0;overflow-wrap:anywhere}

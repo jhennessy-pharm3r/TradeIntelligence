@@ -4,6 +4,8 @@ export const corporateKinds = {
   subsidiary:'Subsidiaries',
   'group-affiliation':'Other group affiliations',
   'historical-name':'Historical names',
+  'distribution-history':'Distribution history',
+  'market-operations':'Market operations',
 } as const;
 export type CorporateKind = keyof typeof corporateKinds;
 export type CorporateProfile = {kind:CorporateKind; date:string|null; through:string|null};

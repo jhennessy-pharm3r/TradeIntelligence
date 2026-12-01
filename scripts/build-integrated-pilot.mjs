@@ -1,3 +1,4 @@
+import {marketSources,marketClaims} from '../src/market-evidence.ts';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {readFileSync,writeFileSync} from 'node:fs';
@@ -158,6 +159,15 @@ for (const [id,policy] of Object.entries(corporatePolicy)){
    c.corporateProfile.date!==policy.date||c.corporateProfile.through!==policy.through||
    ('locator' in policy&&(c.locator!==policy.locator||c.jurisdiction!==policy.jurisdiction)))throw Error('Corporate profile does not match reviewed dates/type '+id);
 }
+for(const s of marketSources){
+ if(sourceMap.has(s.id)||s.accessMethod!=='original-bytes'||s.rights!=='link-only'||!s.sha256.match(/^[a-f0-9]{64}$/))throw Error('Ineligible market source '+s.id);
+ sourceMap.set(s.id,s);
+}
+for(const c of marketClaims){
+ if(claims.some(x=>x.id===c.id)||!marketSources.some(s=>s.id===c.sourceId)||c.relatedKey||c.facilityClaimId)
+   throw Error('Invalid market projection '+c.id);
+ claims.push(c);
+}
 const sources=[...sourceMap.values()];
 const refusalArchives=g.import_refusals.archives;
 const shipmentPeriods=g.shipment_details.periods;
@@ -174,13 +184,13 @@ const coverage=baseline.coverage.map(x=>({
  ...x,
  status:claims.some(c=>c.topic===x.topic)?'pilot':'not_assessed',
  scope:({
-  organization:'Pilot evidence: selected group affiliations, subsidiaries, acquisitions, a merger, a former name and product-specific group roles. Not a full ownership, corporate or facility registry.',
+  organization:'Pilot evidence: selected group affiliations, subsidiaries, acquisitions, a merger, a former name, market history and product-specific group roles. Not a full ownership, corporate or facility registry.',
   products:'Pilot evidence: five distinct references across three selected catalogue editions and one separate historical U.S. premarket decision. Publication regions are not regulatory jurisdictions or evidence of local sale or authorization.',
   trade:'Two FDA refusal lines independently replayed from original archives. No Shipment Details observations or refusal rates are published.',
   partners:'No verified external partners are admitted yet. A role in a filing or distribution listing does not establish group affiliation or independence. Group roles are in Organization; roles with unverified affiliation remain in Product Passports or the Evidence Library.'
  })[x.topic]??x.scope
 }));
-const release={...baseline,schemaVersion:'0.7',tradeCoverage,sources,claims,coverage,receipt:{sourceRecords:sources.length,downloaded:sources.filter(s=>s.accessMethod==='original-bytes').length,parsed:claims.length,rejected:0,published:claims.length,command:'node scripts/build-integrated-pilot.mjs'},inputs:Object.values(manifest)};
+const release={...baseline,schemaVersion:'0.8',tradeCoverage,sources,claims,coverage,receipt:{sourceRecords:sources.length,downloaded:sources.filter(s=>s.accessMethod==='original-bytes').length,parsed:claims.length,rejected:0,published:claims.length,command:'node scripts/build-integrated-pilot.mjs'},inputs:Object.values(manifest)};
 release.releaseId='integrated-'+release.asOf+'-'+h(JSON.stringify(release)).slice(0,12);
 writeFileSync(ref,JSON.stringify(release,null,2)+'\n');
 console.log(release.releaseId,release.receipt);

@@ -1,0 +1,220 @@
+{
+  "sources": [
+    {
+      "id": "stago-tr-operations",
+      "title": "Stago Türkiye: About the local operation",
+      "publisher": "Stago Türkiye",
+      "url": "https://www.stago.com.tr/stago-hakkinda/stago-tuerkiye/",
+      "sha256": "a6e5e6a12e9daf91be2bc595eeafef659876d645a4350d66a72934550a480297",
+      "retrievedAt": "2026-12-01",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "stago-tr-albio-2017-code",
+      "title": "Stago Code of Business Ethics: Türkiye annex, December 2017",
+      "publisher": "Stago Türkiye",
+      "url": "https://www.stago.com.tr/sites/stago_tr/files/media/fileadmin/_temp_/albio-is-kurallari-etigi.pdf#page=4",
+      "sha256": "1468f08bc7c35ae643e3cbe6d3898b3b48ab9c432c87e6105c57f50499f9fe65",
+      "retrievedAt": "2026-12-01",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "sfda-wu2538",
+      "title": "SFDA Safety Alerts Weekly Update WU2538",
+      "publisher": "Saudi Food and Drug Authority",
+      "url": "https://www.sfda.gov.sa/sites/default/files/2025-09/%28WU2538%29.pdf#page=3",
+      "sha256": "5120195c51d3991c28495dfb3d328173bea91766bee681f8902a030998265e79",
+      "retrievedAt": "2026-12-01",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "sfda-wu2608",
+      "title": "SFDA Safety Alerts Weekly Update WU2608",
+      "publisher": "Saudi Food and Drug Authority",
+      "url": "https://www.sfda.gov.sa/sites/default/files/2026-02/%28WU2608%29%20NCMDR.pdf#page=2",
+      "sha256": "c45c2be50d995ef47a3e3a6f5e94764c7418effb474d427a4f8b7532115abd7a",
+      "retrievedAt": "2026-12-01",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    }
+  ],
+  "checks": [
+    {
+      "sourceId": "stago-tr-operations",
+      "file": "turkey.html",
+      "bytes": 55816,
+      "kind": "html",
+      "normalizedSha256": "d7cee7e0f61d6a4e2d72d81766996569c3659159a73eb2ccad9804ac80d7f6ae"
+    },
+    {
+      "sourceId": "stago-tr-albio-2017-code",
+      "file": "albio.pdf",
+      "bytes": 295558,
+      "kind": "annex"
+    },
+    {
+      "sourceId": "sfda-wu2538",
+      "file": "sfda-2025.pdf",
+      "bytes": 350711,
+      "kind": "sfda",
+      "page": 3,
+      "publishMarker": "14-Sep-25",
+      "entityLines": [
+        "Diagnostic Saudi Arabia",
+        "Trading Company"
+      ]
+    },
+    {
+      "sourceId": "sfda-wu2608",
+      "file": "sfda-2026.pdf",
+      "bytes": 834749,
+      "kind": "sfda",
+      "page": 2,
+      "publishMarker": "15-Feb-26",
+      "entityLines": [
+        "Medical supplies & Services",
+        "Co.Ltd Mediserv"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "org-tr-albio-prior-distribution",
+      "title": "Türkiye: earlier distribution through Albio A.Ş.",
+      "grain": "Reported historical distribution",
+      "finding": "Stago Türkiye describes Albio A.Ş. as a longstanding distributor before Stago moved to a direct operating model in Türkiye in 2016.",
+      "limit": "There is no contract start or end date, evidence of the distributor’s historical ownership status, or match to a current registered entity.",
+      "sourceId": "stago-tr-operations",
+      "locator": "Türkiye’de Stago, paragraph describing Albio distribution and direct operations",
+      "originalId": "Türkiye’de Stago",
+      "topic": "organization",
+      "jurisdiction": "TR",
+      "date": null,
+      "status": "documented",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "marketEvidence": {
+        "kind": "corporate-history",
+        "subject": "Albio A.Ş. (as named on the website)",
+        "date": null,
+        "dateMeaning": "Earlier distribution; start and end not stated"
+      },
+      "corporateProfile": {
+        "kind": "distribution-history",
+        "date": null,
+        "through": null
+      }
+    },
+    {
+      "id": "org-tr-direct-operations-2016",
+      "title": "Türkiye: Stago reports direct operations from 2016",
+      "grain": "Company-reported operating change",
+      "finding": "Stago Türkiye reports that Stago switched to a direct operating model in Türkiye in 2016.",
+      "limit": "This operating milestone does not establish an acquisition or closing date, a legal rename, an ownership percentage or a current registry match.",
+      "sourceId": "stago-tr-operations",
+      "locator": "Türkiye’de Stago, paragraph describing the transition to direct operations",
+      "originalId": "2016",
+      "topic": "organization",
+      "jurisdiction": "TR",
+      "date": null,
+      "status": "documented",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "marketEvidence": {
+        "kind": "corporate-history",
+        "subject": "Stago Türkiye (as described by Stago)",
+        "date": "2016",
+        "dateMeaning": "Operating transition, year precision"
+      },
+      "corporateProfile": {
+        "kind": "market-operations",
+        "date": "2016",
+        "through": null
+      }
+    },
+    {
+      "id": "org-tr-albio-subsidiary-2017",
+      "title": "Türkiye: Albio named as a subsidiary in 2017",
+      "grain": "Historical subsidiary statement",
+      "finding": "Stago’s December 2017 Türkiye ethics annex identifies Albio Kimyevi Maddeler İthalat ve Ticaret A.Ş. as Stago’s Turkish subsidiary.",
+      "limit": "This historical company statement is not a current registry extract. It does not establish the closing date, legal rename, ownership percentage or linkage to a current Turkish legal entity.",
+      "sourceId": "stago-tr-albio-2017-code",
+      "locator": "PDF p. 4, Giriş; December 2017 edition on PDF p. 1",
+      "originalId": "December 2017 Türkiye annex",
+      "topic": "organization",
+      "jurisdiction": "TR",
+      "date": null,
+      "status": "documented",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "marketEvidence": {
+        "kind": "corporate-history",
+        "subject": "Albio Kimyevi Maddeler İthalat ve Ticaret A.Ş.",
+        "date": "2017-12",
+        "dateMeaning": "Document edition, month precision"
+      },
+      "corporateProfile": {
+        "kind": "subsidiary",
+        "date": "2017-12",
+        "through": null
+      }
+    },
+    {
+      "id": "evidence-sfda-sa-07-09-25-1038",
+      "title": "Saudi SFDA notice names Diagnostic Saudi Arabia Trading Company",
+      "topic": "evidence",
+      "jurisdiction": "SA",
+      "date": "2025-09-14",
+      "status": "documented",
+      "grain": "Regulator notice: combined role",
+      "finding": "SFDA lists Diagnostic Saudi Arabia Trading Company in its combined representative/importer column for the named device, and Diagnostica Stago S.A.S. separately as manufacturer.",
+      "limit": "The notice does not split the combined role or establish an exact REF, shipment, customs importer of record, current mandate, transfer, replacement or group affiliation.",
+      "sourceId": "sfda-wu2538",
+      "locator": "PDF p. 3, safety alert no. 11; issue and publication date on PDF p. 1",
+      "originalId": "SA-07-09-25-1038",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "marketEvidence": {
+        "kind": "sfda-combined-role",
+        "report": "WU2538",
+        "publishedOn": "2025-09-14",
+        "alertNumber": 11,
+        "entityAsListed": "Diagnostic Saudi Arabia Trading Company",
+        "manufacturerAsListed": "Diagnostica Stago S.A.S.",
+        "productAsListed": "STA Liatest D-Di Plus",
+        "combinedRole": "Authorized Representative / Importer",
+        "affiliation": "unverified"
+      }
+    },
+    {
+      "id": "evidence-sfda-sa-09-02-26-1249",
+      "title": "Saudi SFDA notice names Medical Supplies & Services Co. Ltd (MediServ)",
+      "topic": "evidence",
+      "jurisdiction": "SA",
+      "date": "2026-02-15",
+      "status": "documented",
+      "grain": "Regulator notice: combined role",
+      "finding": "SFDA lists Medical supplies & Services Co.Ltd Mediserv in its combined representative/importer column for the named device, and Diagnostica Stago S.A.S. separately as manufacturer.",
+      "limit": "The notice does not split the combined role or establish an exact REF, shipment, customs importer of record, current mandate, transfer, replacement or group affiliation.",
+      "sourceId": "sfda-wu2608",
+      "locator": "PDF p. 2, safety alert no. 2; issue and publication date on PDF p. 1",
+      "originalId": "SA-09-02-26-1249",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "marketEvidence": {
+        "kind": "sfda-combined-role",
+        "report": "WU2608",
+        "publishedOn": "2026-02-15",
+        "alertNumber": 2,
+        "entityAsListed": "Medical supplies & Services Co.Ltd Mediserv",
+        "manufacturerAsListed": "Diagnostica Stago S.A.S.",
+        "productAsListed": "STA Liatest D-Di Plus",
+        "combinedRole": "Authorized Representative / Importer",
+        "affiliation": "unverified"
+      }
+    }
+  ]
+}
