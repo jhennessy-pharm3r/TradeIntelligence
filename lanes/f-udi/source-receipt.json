@@ -1,0 +1,55 @@
+{
+  "schema_version": "0.1",
+  "snapshotDate": "2026-11-27",
+  "retrievedOn": "2026-12-01",
+  "sources": [
+    {
+      "file": "dated-801.20.html",
+      "title": "21 CFR § 801.20(a)–(b): Label and package baseline and exceptions",
+      "url": "https://www.ecfr.gov/on/2026-11-27/title-21/chapter-I/subchapter-H/part-801/subpart-B/section-801.20",
+      "kind": "dated-regulation",
+      "bytes": 78215,
+      "sha256": "8cf10a86fa248bf8f49c31a0444281dc6bd38edea71d96410c0009c49e36990b"
+    },
+    {
+      "file": "dated-830.3.html",
+      "title": "21 CFR § 830.3: Labeler and device package definitions",
+      "url": "https://www.ecfr.gov/on/2026-11-27/title-21/chapter-I/subchapter-H/part-830/subpart-A/section-830.3",
+      "kind": "dated-regulation",
+      "bytes": 87502,
+      "sha256": "1fe09f1468dada7432bb7597b907d515ee23975daf31c3f47bbb5089840e085e"
+    },
+    {
+      "file": "dated-830.300.html",
+      "title": "21 CFR § 830.300: GUDID baseline, voluntary submission and exclusions",
+      "url": "https://www.ecfr.gov/on/2026-11-27/title-21/chapter-I/subchapter-H/part-830/subpart-E/section-830.300",
+      "kind": "dated-regulation",
+      "bytes": 80523,
+      "sha256": "5c6f30ea81f37b3982623c19947948f886e2fc8e35c35f934cad149ad548574f"
+    },
+    {
+      "file": "fda-udi-basics.html",
+      "title": "FDA: UDI basics",
+      "url": "https://www.fda.gov/medical-devices/unique-device-identification-system-udi-system/udi-basics",
+      "kind": "fda-context",
+      "bytes": 47056,
+      "sha256": "bb510317a7531fb5d9cea7385b949c12648b6ad95b032453b110e99297a59cb2"
+    },
+    {
+      "file": "fda-udi-exceptions.html",
+      "title": "FDA: UDI exceptions and alternatives",
+      "url": "https://www.fda.gov/medical-devices/unique-device-identification-system-udi-system/udi-exceptions-and-alternatives",
+      "kind": "fda-context",
+      "bytes": 61644,
+      "sha256": "ae56c3ab8c2d153d29a5b13e7a60625ad786e4fe6ff023bc51284071dd89168f"
+    },
+    {
+      "file": "fda-udi-timing.html",
+      "title": "FDA: UDI compliance dates and policies",
+      "url": "https://www.fda.gov/medical-devices/unique-device-identification-system-udi-system/udi-compliance-policies-and-udi-rule-compliance-dates",
+      "kind": "fda-context",
+      "bytes": 63465,
+      "sha256": "f96f1dece1da52cc8c847ba0ba900f9a29ad1c25477945b8646a269565352f7a"
+    }
+  ]
+}
