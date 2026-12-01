@@ -1,6 +1,6 @@
 # Current status — 2026-12-01
 
-**Phase: first bounded public demo deployed and verified; second bounded demo merged and staged, awaiting manual Pages dispatch. Not client-ready.**
+**Phase: first bounded public demo deployed and verified; cumulative bounded demo staged, awaiting manual Pages dispatch. Not client-ready.**
 
 - Project guide created and master issue #1 established.
 - Separate public repository confirmed; no need to alter ImportDemo or FacilityTest.
@@ -10,15 +10,17 @@
 - FacilityTest offers public facility identity and selected source adapters; private workbooks, private index exports and insurance workflows are excluded.
 
 ## Reviewed demo assembly work
-- The second demo ([#22](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/22), source `c09eed0`, release `integrated-2026-12-01-944bd78fdbbc`, stage `09a0a77`) combines the bounded FDA role scenario and country-specific refusal coverage, the expanded product passports, in-app catalogue evidence, and the external-partner taxonomy. See [catalogue reader](docs/lanes/in-app-source-evidence.md), [trade coverage](docs/lanes/g-scoped-coverage-ui.md), and [partner and corporate history](docs/lanes/external-partner-taxonomy.md). These artifacts do not change the live demo until a separate verified Pages dispatch.
+- The earlier reviewed stage ([#22](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/22), source `c09eed0`, release `integrated-2026-12-01-944bd78fdbbc`, stage `09a0a77`) combines the bounded FDA role scenario and country-specific refusal coverage, the expanded product passports, in-app catalogue evidence, and the external-partner taxonomy. See [catalogue reader](docs/lanes/in-app-source-evidence.md), [trade coverage](docs/lanes/g-scoped-coverage-ui.md), and [partner and corporate history](docs/lanes/external-partner-taxonomy.md). These artifacts do not change the live demo until a separate verified Pages dispatch.
 - Organization and Trading Partners are separate: corporate history and group members are categorized under Organization. Unknown-affiliation product roles remain in supporting evidence; their presence does not establish an external counterparty.
+
+- Cumulative candidate stage `7aa9e80`, source `cfa6431`, release `integrated-2026-12-01-0d645a07546f`: 96 findings, 28 sources and all 28 production browser checks. It replaces only the queued candidate for the next manual dispatch, not the currently live demo.
 
 ## Data and logic parity work
 - [ImportDemo parity inventory](docs/lanes/importdemo-parity.md) (#23) independently verified 34 unique data dependencies of the two upstream Stago entry points against `d9f53ce`. The ledger tracks gaps, source scope and upstream logic; this is not full migration.
 - [Türkiye/Saudi evidence](docs/lanes/bh-market-evidence.md) (#24) is merged to main. The Saudi notices are two distinct, dated observations of a combined role, not evidence of ownership or an external trading partner.
-- Four official AccessGUDID identities (#25) and the Türkiye/Saudi scope are integrated together in #27. New official 510(k) evidence (#30) adds eight exact device decision records. Latest main app data release `integrated-2026-12-01-9bffe0df52fc` has 52 findings, 27 sources and 15 original-byte receipts.
+- Four official AccessGUDID identities (#25) and the Türkiye/Saudi scope are integrated together in #27. New official 510(k) evidence (#30) adds eight exact device decision records. Latest app data release `integrated-2026-12-01-0d645a07546f` also integrates 44 newly verified catalogue observations (#34), with 96 findings, 28 sources and 16 original-byte receipts in total.
 - FDA refusal charge references are independently verified (#29) and readable within the two existing refusal records on main (#32). Four exact numeric IDs, with packaging vintage distinct from refusal date; no additional refusal lines, outcomes, physical shipments, or rates.
-- USITC historical reference data (#26) is merged as reference only: 470 observations across five dated editions; separate printed parent fields and statistical child locators. K app reader (#31) passed independent QA after blocking stale results on invalid lookup; exact CI and merge remain separate.
+- USITC historical reference data (#26) is merged as reference only: 470 observations across five dated editions; separate printed parent fields and statistical child locators. The K app reader (#31) is merged and only provides historical reference, with stale results suppressed on invalid queries.
 
 ## Next actions
 1. Review the latest exact branches and CI from issue #1 before making new changes.
