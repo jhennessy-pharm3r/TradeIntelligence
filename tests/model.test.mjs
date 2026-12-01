@@ -207,3 +207,22 @@ test('combined source lanes retain separate identity, market role, corporate and
   assert.equal(lookup('#/trade?q=87111').length,0);
   assert.equal(lookup('#/products?q=STA+Liatest+D-Di+Plus&country=SA').length,0);
 });
+
+test('FDA decision scope is exact, dated and not a commercial/product-trade match',()=>{
+  const r=validateRelease(load());
+  const d=selectClaims(r,parseRoute('#/products?country=US&q=JPA')).filter(c=>c.decisionScope);
+  assert.equal(d.length,8);
+  assert.equal(new Set(d.map(c=>c.originalId)).size,8);
+  const exact=d.find(c=>c.originalId==='K212183');
+  assert.equal(exact.decisionScope.decisionDate,'2023-06-07');
+  assert.equal(exact.decisionScope.decisionCode,'SESE');
+  assert.ok(d.every(c=>!c.relatedKey&&!c.facilityClaimId&&!c.udiScope&&!c.catalogueScope));
+  assert.equal(selectClaims(r,parseRoute('#/trade?q=K212183')).length,0);
+  assert.equal(selectClaims(r,parseRoute('#/products?country=FR&q=K212183')).length,0);
+  for(const corrupt of [
+    c=>c.finding='An approved product currently on the market.', c=>c.decisionScope.decisionCode='PMA',
+    c=>c.decisionScope.applicant='Diagnostica Stago, Inc.', c=>c.relatedKey='87111', c=>delete c.decisionScope,
+  ]){
+    const copy=load();corrupt(copy.claims.find(c=>c.originalId==='K212183'));assert.throws(()=>validateRelease(copy));
+  }
+});

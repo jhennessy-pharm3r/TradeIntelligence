@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "0.8",
-  "releaseId": "integrated-2026-12-01-8a1e16b6b22e",
+  "schemaVersion": "0.9",
+  "releaseId": "integrated-2026-12-01-9bffe0df52fc",
   "organizationId": "stago-group",
   "asOf": "2026-12-01",
   "sources": [
@@ -261,6 +261,16 @@
       "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=03607450871111",
       "retrievedAt": "2026-12-01",
       "sha256": "35ccf2578027b4ccc59675ba8155563e919411801d39c55f194a86b3ed4013ea",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "fda-pmn96cur-2026-11-30",
+      "title": "FDA releasable 510(k) archive, November 2026",
+      "publisher": "US Food and Drug Administration",
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/pmn96cur.zip",
+      "retrievedAt": "2026-12-01",
+      "sha256": "3c2819d5eb34fab0ac349e9816e4dcbc6f1a4b2533aae5d30c484bf358749db7",
       "rights": "link-only",
       "accessMethod": "original-bytes"
     }
@@ -1318,6 +1328,214 @@
         "publicRecordKey": "aa92c69b-52aa-48df-a33b-7fd4db4000b3",
         "publicVersionDate": "2022-12-19"
       }
+    },
+    {
+      "id": "fda-decision-jpa-k082248",
+      "title": "STA SATELLITE AUTOMATED MULTI-PARAMETER ANALYZER",
+      "topic": "products",
+      "jurisdiction": "US",
+      "date": "2008-12-12",
+      "status": "documented",
+      "grain": "FDA 510(k) decision",
+      "finding": "FDA records Substantially Equivalent (SESE) for the named device in K082248.",
+      "limit": "This is the dated FDA decision for the named device only. It is not premarket approval (PMA) or evidence of current status, an exact commercial REF or UDI, formulation, manufacturing site, or shipment.",
+      "sourceId": "fda-pmn96cur-2026-11-30",
+      "locator": "pmn96cur.txt, record 28602 (header included), K082248",
+      "originalId": "K082248",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "decisionScope": {
+        "kNumber": "K082248",
+        "applicant": "Diagnostica Stago, Inc.",
+        "deviceName": "STA SATELLITE AUTOMATED MULTI-PARAMETER ANALYZER",
+        "decisionDate": "2008-12-12",
+        "decisionCode": "SESE",
+        "productCode": "JPA",
+        "submissionType": "Traditional",
+        "recordNumber": 28602
+      }
+    },
+    {
+      "id": "fda-decision-jpa-k082675",
+      "title": "STA-R EVOLUTION AUTOMATED MULTI-PARAMETRIC ANALYZER",
+      "topic": "products",
+      "jurisdiction": "US",
+      "date": "2008-10-10",
+      "status": "documented",
+      "grain": "FDA 510(k) decision",
+      "finding": "FDA records Substantially Equivalent (SESE) for the named device in K082675.",
+      "limit": "This is the dated FDA decision for the named device only. It is not premarket approval (PMA) or evidence of current status, an exact commercial REF or UDI, formulation, manufacturing site, or shipment.",
+      "sourceId": "fda-pmn96cur-2026-11-30",
+      "locator": "pmn96cur.txt, record 28955 (header included), K082675",
+      "originalId": "K082675",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "decisionScope": {
+        "kNumber": "K082675",
+        "applicant": "Diagnostica Stago, Inc.",
+        "deviceName": "STA-R EVOLUTION AUTOMATED MULTI-PARAMETRIC ANALYZER",
+        "decisionDate": "2008-10-10",
+        "decisionCode": "SESE",
+        "productCode": "JPA",
+        "submissionType": "Special",
+        "recordNumber": 28955
+      }
+    },
+    {
+      "id": "fda-decision-jpa-k093001",
+      "title": "STA-R EVOLUTION EXPERT SERIES HEMOSTASIS SYSTEM AUTOMATED MULTI-PARAMETRIC ANALYZER",
+      "topic": "products",
+      "jurisdiction": "US",
+      "date": "2009-12-18",
+      "status": "documented",
+      "grain": "FDA 510(k) decision",
+      "finding": "FDA records Substantially Equivalent (SESE) for the named device in K093001.",
+      "limit": "This is the dated FDA decision for the named device only. It is not premarket approval (PMA) or evidence of current status, an exact commercial REF or UDI, formulation, manufacturing site, or shipment.",
+      "sourceId": "fda-pmn96cur-2026-11-30",
+      "locator": "pmn96cur.txt, record 32262 (header included), K093001",
+      "originalId": "K093001",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "decisionScope": {
+        "kNumber": "K093001",
+        "applicant": "Diagnostica Stago, Incorporated",
+        "deviceName": "STA-R EVOLUTION EXPERT SERIES HEMOSTASIS SYSTEM AUTOMATED MULTI-PARAMETRIC ANALYZER",
+        "decisionDate": "2009-12-18",
+        "decisionCode": "SESE",
+        "productCode": "JPA",
+        "submissionType": "Special",
+        "recordNumber": 32262
+      }
+    },
+    {
+      "id": "fda-decision-jpa-k093167",
+      "title": "STA COMPACT AUTOMATED MULTI-PARAMETRIC ANALYZER",
+      "topic": "products",
+      "jurisdiction": "US",
+      "date": "2009-12-22",
+      "status": "documented",
+      "grain": "FDA 510(k) decision",
+      "finding": "FDA records Substantially Equivalent (SESE) for the named device in K093167.",
+      "limit": "This is the dated FDA decision for the named device only. It is not premarket approval (PMA) or evidence of current status, an exact commercial REF or UDI, formulation, manufacturing site, or shipment.",
+      "sourceId": "fda-pmn96cur-2026-11-30",
+      "locator": "pmn96cur.txt, record 32378 (header included), K093167",
+      "originalId": "K093167",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "decisionScope": {
+        "kNumber": "K093167",
+        "applicant": "Diagnostica Stago, Inc.",
+        "deviceName": "STA COMPACT AUTOMATED MULTI-PARAMETRIC ANALYZER",
+        "decisionDate": "2009-12-22",
+        "decisionCode": "SESE",
+        "productCode": "JPA",
+        "submissionType": "Special",
+        "recordNumber": 32378
+      }
+    },
+    {
+      "id": "fda-decision-jpa-k130090",
+      "title": "STA COMPACT MAX",
+      "topic": "products",
+      "jurisdiction": "US",
+      "date": "2013-02-12",
+      "status": "documented",
+      "grain": "FDA 510(k) decision",
+      "finding": "FDA records Substantially Equivalent (SESE) for the named device in K130090.",
+      "limit": "This is the dated FDA decision for the named device only. It is not premarket approval (PMA) or evidence of current status, an exact commercial REF or UDI, formulation, manufacturing site, or shipment.",
+      "sourceId": "fda-pmn96cur-2026-11-30",
+      "locator": "pmn96cur.txt, record 42347 (header included), K130090",
+      "originalId": "K130090",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "decisionScope": {
+        "kNumber": "K130090",
+        "applicant": "Diagnostica Stago, Incorporated",
+        "deviceName": "STA COMPACT MAX",
+        "decisionDate": "2013-02-12",
+        "decisionCode": "SESE",
+        "productCode": "JPA",
+        "submissionType": "Special",
+        "recordNumber": 42347
+      }
+    },
+    {
+      "id": "fda-decision-jpa-k151867",
+      "title": "STA R MAX",
+      "topic": "products",
+      "jurisdiction": "US",
+      "date": "2015-08-07",
+      "status": "documented",
+      "grain": "FDA 510(k) decision",
+      "finding": "FDA records Substantially Equivalent (SESE) for the named device in K151867.",
+      "limit": "This is the dated FDA decision for the named device only. It is not premarket approval (PMA) or evidence of current status, an exact commercial REF or UDI, formulation, manufacturing site, or shipment.",
+      "sourceId": "fda-pmn96cur-2026-11-30",
+      "locator": "pmn96cur.txt, record 50031 (header included), K151867",
+      "originalId": "K151867",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "decisionScope": {
+        "kNumber": "K151867",
+        "applicant": "Diagnostica Stago S.A.S",
+        "deviceName": "STA R MAX",
+        "decisionDate": "2015-08-07",
+        "decisionCode": "SESE",
+        "productCode": "JPA",
+        "submissionType": "Special",
+        "recordNumber": 50031
+      }
+    },
+    {
+      "id": "fda-decision-jpa-k212183",
+      "title": "STA R Max 3, STA Compact Max 3",
+      "topic": "products",
+      "jurisdiction": "US",
+      "date": "2023-06-07",
+      "status": "documented",
+      "grain": "FDA 510(k) decision",
+      "finding": "FDA records Substantially Equivalent (SESE) for the named device in K212183.",
+      "limit": "This is the dated FDA decision for the named device only. It is not premarket approval (PMA) or evidence of current status, an exact commercial REF or UDI, formulation, manufacturing site, or shipment.",
+      "sourceId": "fda-pmn96cur-2026-11-30",
+      "locator": "pmn96cur.txt, record 68441 (header included), K212183",
+      "originalId": "K212183",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "decisionScope": {
+        "kNumber": "K212183",
+        "applicant": "Diagnostica Stago S.A.S",
+        "deviceName": "STA R Max 3, STA Compact Max 3",
+        "decisionDate": "2023-06-07",
+        "decisionCode": "SESE",
+        "productCode": "JPA",
+        "submissionType": "Traditional",
+        "recordNumber": 68441
+      }
+    },
+    {
+      "id": "fda-decision-jpa-k253658",
+      "title": "STA Satellite Max®",
+      "topic": "products",
+      "jurisdiction": "US",
+      "date": "2026-04-27",
+      "status": "documented",
+      "grain": "FDA 510(k) decision",
+      "finding": "FDA records Substantially Equivalent (SESE) for the named device in K253658.",
+      "limit": "This is the dated FDA decision for the named device only. It is not premarket approval (PMA) or evidence of current status, an exact commercial REF or UDI, formulation, manufacturing site, or shipment.",
+      "sourceId": "fda-pmn96cur-2026-11-30",
+      "locator": "pmn96cur.txt, record 82146 (header included), K253658",
+      "originalId": "K253658",
+      "relatedKey": "",
+      "facilityClaimId": "",
+      "decisionScope": {
+        "kNumber": "K253658",
+        "applicant": "Diagnostica Stago, Inc.",
+        "deviceName": "STA Satellite Max®",
+        "decisionDate": "2026-04-27",
+        "decisionCode": "SESE",
+        "productCode": "JPA",
+        "submissionType": "Traditional",
+        "recordNumber": 82146
+      }
     }
   ],
   "coverage": [
@@ -1329,7 +1547,7 @@
     {
       "topic": "products",
       "status": "pilot",
-      "scope": "Pilot evidence: five distinct references across three selected catalogue editions plus four selected U.S. AccessGUDID identity records across two different catalogue numbers and one historical U.S. premarket decision. Publication regions are not regulatory jurisdictions or evidence of local sale or authorization."
+      "scope": "Pilot evidence: five distinct references across three selected catalogue editions plus four selected U.S. AccessGUDID identity records across two different catalogue numbers and nine dated U.S. FDA decision records (one historical pilot and eight reviewed JPA records). Publication regions are not regulatory jurisdictions or evidence of local sale or authorization."
     },
     {
       "topic": "trade",
@@ -1348,11 +1566,11 @@
     }
   ],
   "receipt": {
-    "sourceRecords": 26,
-    "downloaded": 14,
-    "parsed": 44,
+    "sourceRecords": 27,
+    "downloaded": 15,
+    "parsed": 52,
     "rejected": 0,
-    "published": 44,
+    "published": 52,
     "command": "node scripts/build-integrated-pilot.mjs"
   },
   "tradeCoverage": {
