@@ -1,6 +1,6 @@
 # G: FDA refusal charge references in app
 
-This reader displays the exact numeric charge IDs FDA reported on the two refusal lines already in the integrated release. It joins the merged [source receipt](../../lanes/g/charge-reference-receipt.json) ([source replay and scope](g-fda-charge-reference-receipt.md)) on the opaque refusal observation ID, archive ID and original digest, FDA-reported FEI, refusal date, and original row locator. A changed source or identity, incomplete mapping, or different record hides the reader. There is no lookup by charge label.
+This reader displays the exact numeric charge IDs FDA reported on the two refusal lines already in the integrated release. It joins the merged [source receipt](../../lanes/g/charge-reference-receipt.json) ([source replay and scope](g-fda-charge-reference-receipt.md)) on the opaque refusal observation ID, archive ID and original digest, FDA-reported FEI, refusal date, and original row locator. The receipt’s exact refusal CSV member must belong to the matching archive group, so swapping the two genuine archives cannot attach the wrong source. A changed source or identity, incomplete mapping, or different record hides the reader. There is no lookup by charge label.
 
 | In-app record | Numeric charge IDs (ASC_ID) |
 | --- | --- |

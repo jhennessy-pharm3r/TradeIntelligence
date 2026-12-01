@@ -38,3 +38,9 @@ test('same FEI, wrong grain/date/row/jurisdiction, changed archive or wrong URL 
     {url:'https://example.org/charges.zip'},{id:newer.sourceId}
   ]) assert.equal(refusalChargeEvidence(older,{...source,...override}),undefined);
 });
+
+test('two genuine FDA archives cannot be swapped across verified refusal observations',()=>{
+  const oldArchive=sourceOf(older), newArchive=sourceOf(newer);
+  assert.equal(refusalChargeEvidence({...older,sourceId:newArchive.id},newArchive),undefined);
+  assert.equal(refusalChargeEvidence({...newer,sourceId:oldArchive.id},oldArchive),undefined);
+});

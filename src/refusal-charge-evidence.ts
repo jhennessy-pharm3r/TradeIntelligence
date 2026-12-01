@@ -1,6 +1,11 @@
 import type {Claim,Source} from './model.ts';
 import receipt from '../lanes/g/charge-reference-receipt.json' with {type:'json'};
 
+const refusalMemberByArchiveGroup:Readonly<Record<string,string>>={
+  '2011-2013':'REFUSAL_ENTRY_2011_2013.csv',
+  '2024-present':'REFUSAL_ENTRY_2024-Oct2026.csv'
+};
+
 function exactlyOne<T>(rows:T[]):T|undefined {
   return rows.length===1?rows[0]:undefined;
 }
@@ -12,6 +17,7 @@ export function refusalChargeEvidence(claim:Claim,source:Source) {
   if (!observation||claim.originalId!==observation.manufacturer_fei||claim.date!==observation.refusal_date) return;
   if (claim.locator!==`${observation.official_member}, data row ${observation.data_record} (line ${observation.csv_physical_line} at end of record)`) return;
   const archive=exactlyOne(receipt.original_archives.filter(row=>
+    refusalMemberByArchiveGroup[row.archive_group]===observation.official_member&&
     source.id==='fda-refusal-archive-'+row.archive_group&&source.sha256===row.archive_sha256&&
     (source.url===row.url||source.url===row.url.replace('/ImportRefusals/','/importrefusals/'))));
   if (!archive||receipt.numeric_key!=='ASC_ID') return;
