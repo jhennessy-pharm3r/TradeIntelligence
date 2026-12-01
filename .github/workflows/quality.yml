@@ -21,6 +21,11 @@ jobs:
           git fetch --no-tags origin 08454d8e93761ca49b013fdb7f6e89cb7a424068 $(node -e 'const x=require("./scripts/integration-inputs.json"); console.log(Object.values(x).map(y=>y.commit).join(" "))')
           npm run ingest:integrated
           git diff --exit-code -- public/data/release.json
+      - name: Verify pinned FDA role screen
+        run: |
+          git fetch --no-tags origin dc90af3fda90a263f81aaf4d8402b1803224e369
+          node scripts/check-fda-pin.mjs
+          node --test lanes/f/screen.test.mjs
       - run: npm run validate && npm test && npm run build
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test

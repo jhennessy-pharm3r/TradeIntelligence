@@ -1,0 +1,14 @@
+.fda-screen>p:not(.kicker),.snapshot-note{max-width:82ch;color:var(--soft);font-size:14px}
+.fda-screen summary{cursor:pointer;color:var(--teal);font-weight:750;padding:8px 0}
+.fda-screen summary:focus-visible{outline:3px solid #af592b;outline-offset:3px}
+.fda-screen fieldset{min-width:0;margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:7px}
+.fda-screen legend{color:var(--ink);font-size:14px;font-weight:750;padding:0 6px}
+.screen-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.screen-grid label{display:grid;grid-template-rows:1fr auto;gap:4px;font-size:13px;font-weight:650;min-width:0}
+.screen-grid input,.screen-grid select{min-width:0;max-width:100%}
+.screen-actions{display:flex;flex-wrap:wrap;gap:10px}
+.screen-actions button{border:1px solid var(--teal);border-radius:5px;padding:8px 12px;background:var(--teal);color:white;font-weight:650;cursor:pointer}
+.screen-actions button:last-child{background:white;color:var(--teal)}
+.screen-result li+li{margin-top:6px}
+.screen-result a{overflow-wrap:anywhere}
+@media(max-width:620px){.screen-grid{grid-template-columns:minmax(0,1fr)}}
