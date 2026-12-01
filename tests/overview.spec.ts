@@ -87,8 +87,8 @@ test('scoped refusal report stays separate from filtered trade findings',async({
   const scope=page.getByRole('region',{name:/two manufacturer identities checked/});
   await expect(scope.getByText(/4,014 refusal lines across 240 reconciled/)).toBeVisible();
   await expect(scope.getByText(/does not establish zero company-wide refusals/)).toBeVisible();
-  await expect(scope.getByText(/3003565434/)).toBeVisible();
-  await expect(scope.getByText(/3009022753/)).toBeVisible();
+  await expect(scope.getByText(/France:.*3003565434.*3,114/)).toBeVisible();
+  await expect(scope.getByText(/Ireland:.*3009022753.*900/)).toBeVisible();
   await expect(page.getByText(/4 of 6 attempted archive groups/)).toBeVisible();
   await expect(page.getByText(/No published records match these filters/)).toBeVisible();
   await page.getByRole('link',{name:'Clear filters'}).click();

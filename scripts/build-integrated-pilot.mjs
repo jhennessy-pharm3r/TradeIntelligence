@@ -23,14 +23,14 @@ const coverageFromReport={
   linesScreened:bins.reduce((n,b)=>n+b.rows_scanned,0),
   exactMatches:gap.trade_observations.length,
   controls:controls.length,
-  identities:controls.map(c=>({fei:c.reported_manufacturer_fei,name:c.reported_manufacturer_name})),
+  identities:controls.map(c=>({fei:c.reported_manufacturer_fei,name:c.reported_manufacturer_name,country:c.reported_manufacturer_country,linesScreened:bins.filter(b=>b.country===c.reported_manufacturer_country).reduce((n,b)=>n+b.rows_scanned,0)})),
 };
 if(!expectedMonths.every((m,i)=>gap.periods[i]?.period===m)||gap.periods.length!==expectedMonths.length||
   !gap.periods.every(p=>p.countries.map(c=>c.country).sort().join(',')==='FR,IE')||
   !bins.every(b=>b.matched===0&&(b.state==='report_no_results'?b.rows_scanned===0:Number.isSafeInteger(b.rows_scanned)&&b.rows_scanned===b.expected_from_summary&&b.source_observations.length===0))||
   coverageFromReport.attempted!==gap.totals.attempted_country_months||coverageFromReport.linesScreened!==gap.totals.observed_refusal_lines||
   coverageFromReport.reconciled!==gap.totals.reconciled_country_months||coverageFromReport.reconciled!==bins.length||
-  coverageFromReport.exactMatches!==0||coverageFromReport.controls!==2||!controls.every(c=>recordIds.has(c.id))||
+  coverageFromReport.exactMatches!==0||coverageFromReport.identities.map(i=>i.country).join(',')!=='FR,IE'||coverageFromReport.controls!==2||!controls.every(c=>recordIds.has(c.id))||
   !gap.controls.every(c=>c.reconciled_original_id)||gap.national_group_totals_proven!==null||gap.refusal_rate!==null)throw Error('Scoped FDA report receipt does not reconcile');
 const ref='public/data/release.json';
 const baseline=JSON.parse(execFileSync('git',['show','08454d8e93761ca49b013fdb7f6e89cb7a424068:'+ref]));

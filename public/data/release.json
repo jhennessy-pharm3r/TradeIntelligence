@@ -1,6 +1,6 @@
 {
   "schemaVersion": "0.4",
-  "releaseId": "integrated-2026-12-01-c2b8f07437dc",
+  "releaseId": "integrated-2026-12-01-1c3a4ca9d76a",
   "organizationId": "stago-group",
   "asOf": "2026-12-01",
   "sources": [
@@ -343,11 +343,15 @@
       "identities": [
         {
           "fei": "3003565434",
-          "name": "Diagnostica Stago - Taverny Site"
+          "name": "Diagnostica Stago - Taverny Site",
+          "country": "FR",
+          "linesScreened": 3114
         },
         {
           "fei": "3009022753",
-          "name": "Tcoag Ireland Limited"
+          "name": "Tcoag Ireland Limited",
+          "country": "IE",
+          "linesScreened": 900
         }
       ]
     }

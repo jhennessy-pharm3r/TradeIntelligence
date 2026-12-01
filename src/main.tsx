@@ -81,8 +81,8 @@ function App(){
             {route.page==='trade'&&scopedReport&&<section className="ledger" aria-labelledby="scoped-report">
               <p className="kicker">SEPARATE COVERAGE CHECK · NOT FILTERED</p>
               <h2 id="scoped-report">FDA legacy report: two manufacturer identities checked</h2>
-              <p>From January 2014 through December 2023, the FDA legacy report returned {scopedReport.linesScreened.toLocaleString('en-US')} refusal lines across {scopedReport.reconciled} reconciled France and Ireland country-month checks. None matched the two exact manufacturer names and FEIs below.</p>
-              <ul>{scopedReport.identities.map(i=><li key={i.fei}>{i.name} (FEI {i.fei})</li>)}</ul>
+              <p>From January 2014 through December 2023, the FDA legacy report returned {scopedReport.linesScreened.toLocaleString('en-US')} refusal lines across {scopedReport.reconciled} reconciled France and Ireland country-month checks. Each identity was checked only within its corresponding FDA-reported manufacturer country below. Neither exact name and FEI pair matched.</p>
+              <ul>{scopedReport.identities.map(i=><li key={i.fei}><strong>{countryName(i.country)}:</strong> {i.name} (FEI {i.fei}) · {i.linesScreened.toLocaleString('en-US')} source lines checked</li>)}</ul>
               <p>Both known control records were reproduced. This does not establish zero company-wide refusals, complete national coverage, shipment counts, or a refusal rate. The national ZIP gaps above remain open.</p>
               <a href="https://github.com/jhennessy-pharm3r/TradeIntelligence/blob/2c5990cea0750d5f9ceccb327bebf0a314b5c895/lanes/g/refusal-gap-probe.json" target="_blank" rel="noreferrer">Inspect the pinned FDA report reconciliation (new tab)</a>
             </section>}

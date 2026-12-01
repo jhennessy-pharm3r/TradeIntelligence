@@ -22,6 +22,7 @@ test('fail closed on missing evidence, unsafe source URL, inconsistent counts or
     r=>r.tradeCoverage.refusalGroupsReplayed++,
     r=>r.tradeCoverage.scopedRefusalReport.identities[0].fei='1111111111',
     r=>r.tradeCoverage.scopedRefusalReport.reconciled--,
+    r=>r.tradeCoverage.scopedRefusalReport.identities[0].country='IE',
     r=>r.tradeCoverage.scopedRefusalReport.exactMatches++,
     r=>r.claims[0].date='1985-02-30',
     r=>r.coverage[0].status='not_assessed',
