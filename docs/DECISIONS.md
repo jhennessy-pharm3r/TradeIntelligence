@@ -9,4 +9,6 @@
 | 2026-12-01 | Public evidence gaps, no compliance score | Unknown is not noncompliance; preserve uncertainty |
 | 2026-12-01 | Dot as project coordinator, GitHub as authoritative memory | User requests ongoing takeover across chats; no autonomous task activation from this chat |
 
+| 2026-12-01 | Start with a Vite-built static evidence projection and hash routes | A/I pilot uses a bounded public artifact and supports subpath hosting, deep links and browser history without deploying or fetching moving upstream data |
+
 Future decisions append date, author/PR, reason and affected scope. Changes to user-approved scope require owner approval.

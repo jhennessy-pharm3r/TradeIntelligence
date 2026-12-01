@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {parseRoute,routeHref,selectClaims,validateRelease} from '../src/model.ts';
+const load=()=>JSON.parse(readFileSync('public/data/release.json','utf8'));
+test('actual release has one reconciled and source-backed FDA decision',()=>{
+  const r=validateRelease(load());
+  assert.equal(r.claims[0].originalId,'K852848');
+  assert.equal(r.claims[0].date,'1985-10-10');
+  assert.equal(r.sources.find(s=>s.id===r.claims[0].sourceId).publisher,'US Food and Drug Administration');
+  assert.match(r.claims[0].limit,/does not establish.*shipment/);
+});
+test('fail closed on missing evidence, unsafe source URL, inconsistent counts or impossible dates',()=>{
+  for(const corrupt of [
+    r=>r.claims[0].sourceId='unverified',
+    r=>r.sources[0].url='javascript:alert(1)',
+    r=>r.sources[0].url='https://other.example@www.accessdata.fda.gov',
+    r=>r.receipt.published++,
+    r=>r.claims[0].date='1985-02-30',
+    r=>r.coverage[0].status='pilot',
+    r=>r.claims.push(r.claims[0]),
+  ]) {const r=load();corrupt(r);assert.throws(()=>validateRelease(r));}
+});
+test('search, jurisdiction and route are intersected; unsupported pages preserve safe filters',()=>{
+  const r=validateRelease(load());
+  assert.equal(selectClaims(r,parseRoute('#/products?q=american&country=US')).length,1);
+  assert.equal(selectClaims(r,parseRoute('#/trade?q=american&country=US')).length,0);
+  assert.equal(selectClaims(r,parseRoute('#/evidence?q=american&country=CA')).length,0);
+  assert.deepEqual(parseRoute('#/bogus?q=K852848&country=invalid&record=%20'),{page:'overview',q:'K852848',jurisdiction:'',record:''});
+});
+test('shareable state round-trips punctuation and explicit record selection',()=>{
+  const r={page:'products',q:'ABC & Co. #1',jurisdiction:'US',record:'fda-k852848-decision'};
+  assert.deepEqual(parseRoute(routeHref(r)),r);
+});

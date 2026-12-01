@@ -1,0 +1,68 @@
+import React, {useEffect,useState} from 'react';
+import {createRoot} from 'react-dom/client';
+import {parseRoute,routeHref,selectClaims,validateRelease,topics, type Route,type Release,type Topic} from './model';
+import './style.css';
+
+const sections: Record<'overview'|Topic,string>={overview:'Executive brief',organization:'Organization',products:'Products & materials',trade:'Global trade',partners:'Trading partners',regulation:'Regulatory exposure',evidence:'Evidence library'};
+const questions: Record<Topic,string>={organization:'Who is in the group, and where do they operate?',products:'What does the group make and sell?',trade:'Where is trade publicly observable?',partners:'Which relationships are documented?',regulation:'Which obligations may apply?',evidence:'How much of the picture can we verify?'};
+const countryName=(id:string)=>new Intl.DisplayNames(['en'],{type:'region'}).of(id)||id;
+function App(){
+  const [route,setRoute]=useState(()=>parseRoute(location.hash));
+  const [q,setQ]=useState(route.q);
+  const [release,setRelease]=useState<Release>();
+  const [problem,setProblem]=useState(false);
+  const [attempt,retry]=useState(0);
+  useEffect(()=>{const sync=()=>setRoute(parseRoute(location.hash));window.addEventListener('hashchange',sync);return()=>window.removeEventListener('hashchange',sync);},[]);
+  useEffect(()=>{setQ(route.q);},[route.q]);
+  useEffect(()=>{const controller=new AbortController();setProblem(false);fetch(import.meta.env.BASE_URL+'data/release.json',{signal:controller.signal})
+    .then(res=>{if(!res.ok)throw Error('Public release unavailable');return res.json();})
+    .then(raw=>setRelease(validateRelease(raw)))
+    .catch(()=>{if(!controller.signal.aborted)setProblem(true);});
+    return()=>controller.abort();},[attempt]);
+  useEffect(()=>{document.title=sections[route.page]+' · Pharm3r Trade Intelligence';},[route.page]);
+  const go=(next:Partial<Route>)=>{location.hash=routeHref({...route,record:'',...next});};
+  const visible=release?selectClaims(release,route):[];
+  const detail=route.record?visible.find(x=>x.id===route.record):undefined;
+  const source=detail&&release?.sources.find(s=>s.id===detail.sourceId);
+  const filtering=!!(route.q||route.jurisdiction);
+  const layoutLink=(page:Route['page'],record='')=>routeHref({...route,page,record});
+  const countries=[...new Set(release?.claims.map(c=>c.jurisdiction)??[])].sort();
+  return <>
+    <a className="skip" href="#content" onClick={e=>{e.preventDefault();document.getElementById('content')?.focus();}}>Skip to content</a>
+    <div className="frame">
+      <aside className="rail" aria-label="Workspace">
+        <a href={layoutLink('overview')} className="wordmark"><span className="brand-icon" aria-hidden="true">P</span><span>Pharm3r <small>GLOBAL TRADE INTELLIGENCE</small></span></a>
+        <nav aria-label="Main navigation">{(['overview',...topics] as const).map((name,i)=><a key={name} href={layoutLink(name)} aria-current={name===route.page?'page':undefined}><span>{String(i+1).padStart(2,'0')}</span>{sections[name]}</a>)}</nav>
+        <p className="rail-note">PUBLIC INTELLIGENCE EDITION<br/><strong>Diagnostica Stago</strong></p>
+      </aside>
+      <div className="workspace">
+        <header><div>INTELLIGENCE WORKSPACE <span>/</span> STAGO</div><div className="badge">PUBLIC DATA PILOT</div></header>
+        <main id="content" tabIndex={-1}>
+          <div className="hero"><p className="kicker">STAGO PUBLIC INTELLIGENCE</p><h1>{route.page==='overview'?'Executive brief':sections[route.page]}</h1>
+          <p>{route.page==='overview'?'What public records show about Stago’s products, operations and trade. Follow each finding to its source, and see what is still unknown.':questions[route.page]}</p></div>
+          {problem&&<div className="notice" role="alert"><strong>The evidence release could not be loaded.</strong> No records are shown until it passes validation. <button onClick={()=>retry(attempt+1)}>Try again</button></div>}
+          {!problem&&!release&&<p role="status">Loading the documented public release…</p>}
+          {release&&<>
+            <form className="filters" role="search" onSubmit={e=>{e.preventDefault();go({q:q.trim().slice(0,160)});}}>
+              <label>Search published evidence<input value={q} maxLength={160} onChange={e=>setQ(e.target.value)} placeholder="Product, applicant or record ID"/></label><button type="submit">Search</button>
+              <label>Evidence jurisdiction<select value={route.jurisdiction} onChange={e=>go({jurisdiction:e.target.value})}><option value="">All in this release</option>{[...new Set([...countries,...(route.jurisdiction?[route.jurisdiction]:[])])].map(c=><option key={c} value={c}>{countryName(c)}</option>)}</select></label>
+              {filtering&&<a href={routeHref({...route,q:'',jurisdiction:'',record:''})}>Clear filters</a>}
+            </form>
+            {route.page==='overview'&&<section aria-label="Executive questions" className="questions">
+             {topics.map((t,i)=>{const bucket=t==='evidence'?visible:visible.filter(x=>x.topic===t);const scope=release.coverage.find(c=>c.topic===t);return <a className="question" key={t} href={layoutLink(t)}><div className="question-top"><span>{String(i+1).padStart(2,'0')} · {sections[t]}</span><span aria-hidden="true">↗</span></div><h2>{questions[t]}</h2><p>{t==='evidence'?'Inspect source dates, reported facts and the limits of public coverage.':scope?.status==='not_assessed'?scope.scope:bucket.length?bucket[0].finding:filtering?'No documented records match these filters.':scope?.scope??'Source coverage is not yet established.'}</p><span className="status">{scope?.status==='not_assessed'?'Not assessed':bucket.length===1?'1 documented record':bucket.length+' documented records'}</span></a>;})}
+            </section>}
+            {route.page!=='overview'&&route.page!=='evidence'&&<div className="notice">{release.coverage.find(c=>c.topic===route.page)?.scope}</div>}
+            <section className="ledger" aria-labelledby="findings"><div className="ledger-title"><div><p className="kicker">TRACEABLE FINDINGS</p><h2 id="findings">{route.page==='evidence'?'Public evidence records':'Findings you can verify'}</h2></div><span aria-live="polite">{visible.length} {visible.length===1?'record':'records'} in view</span></div>
+            {visible.length?<ul className="records">{visible.map(c=><li key={c.id}><a href={layoutLink(route.page,c.id)} aria-current={c.id===route.record?'true':undefined}><div><small>{c.grain} · {c.jurisdiction}</small><strong>{c.title}</strong></div><span>{c.originalId} ↗</span></a></li>)}</ul>:<p className="empty">{filtering?'No published records match these filters.':'No evidence for this topic has been published in the pilot.'} This is not evidence of absence.</p>}
+            {detail&&source&&<article key={detail.id} className="detail" aria-labelledby="detail-title"><a className="close" href={layoutLink(route.page)}>Close detail</a><p className="kicker">SOURCE RECORD · {detail.originalId}</p><h3 id="detail-title">{detail.title}</h3><p>{detail.finding}</p><p><strong>What it does not show:</strong> {detail.limit}</p><dl><dt>Record date</dt><dd>{detail.date}</dd><dt>Evidence jurisdiction</dt><dd>{countryName(detail.jurisdiction)}</dd><dt>Publisher</dt><dd>{source.publisher}</dd><dt>Source location</dt><dd>{detail.locator}</dd><dt>Retrieved</dt><dd>{source.retrievedAt}</dd></dl><a href={source.url} target="_blank" rel="noreferrer">Open original source (new tab)</a></article>}
+            {route.record&&!detail&&<div role="status" className="notice">This evidence record is unavailable in the current view. <a href={layoutLink(route.page)}>Clear record selection</a></div>}
+            </section>
+            {route.page==='evidence'&&<section className="ledger"><h2>How to read the data</h2><dl><dt>Documented</dt><dd>The linked source states the finding. It does not establish facts the source does not address.</dd><dt>Not assessed</dt><dd>That subject is not covered in this release. It is not a zero or a compliance determination.</dd><dt>510(k) decision</dt><dd>A U.S. FDA premarket decision. It does not prove an import, physical production or current availability.</dd></dl></section>}
+            <footer>Release {release.releaseId} <span>·</span> Source retrieved {release.asOf} <span>·</span> <a href={layoutLink('evidence')}>Evidence and definitions</a></footer>
+          </>}
+        </main>
+      </div>
+    </div>
+  </>;
+}
+createRoot(document.getElementById('root')!).render(<App/>);
