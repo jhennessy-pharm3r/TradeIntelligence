@@ -1,0 +1,568 @@
+{
+  "schemaVersion": 1,
+  "scope": "Pinned runtime data and assets plus selected supporting provenance. Not TradeIntelligence ingestion or live row counts.",
+  "upstreamRepo": "https://github.com/jhennessy-pharm3r/ImportDemo",
+  "upstreamCommit": "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf",
+  "runtimeDataAssets": 34,
+  "entryPoints": [
+    {
+      "url": "https://jhennessy-pharm3r.github.io/ImportDemo/stago.html",
+      "html": {
+        "path": "stago.html",
+        "bytes": 22885,
+        "sha256": "f4fa1f14b543b935f556264f7fb386d48444a54b9ff9638922276967e86adfde"
+      },
+      "logic": [
+        {
+          "path": "vendor/leaflet/leaflet.js",
+          "bytes": 147552,
+          "sha256": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a"
+        }
+      ],
+      "styles": [
+        {
+          "path": "vendor/leaflet/leaflet.css",
+          "bytes": 14806,
+          "sha256": "a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6"
+        }
+      ],
+      "data": [
+        {
+          "path": "data/geo/countries_110m.geojson",
+          "bytes": 318650,
+          "sha256": "7cda9f8a7cf4faa3bf00434cfbe8a0fc3134aefb21226d0a3de83bc0e5633bae",
+          "evidenceLane": "geography",
+          "upstreamCounts": {
+            "features": 237
+          }
+        },
+        {
+          "path": "data/stago/corporate_history.json",
+          "bytes": 4755,
+          "sha256": "74ad9776af8120a862a6cd1d3a2dbd0e4ead8e17bc26da7cdfddde8d40097993",
+          "evidenceLane": "identity",
+          "upstreamCounts": {
+            "events": 14
+          }
+        },
+        {
+          "path": "data/stago/facility_registry.json",
+          "bytes": 28236,
+          "sha256": "1683bf718570305bf22a6d6c8e56eeb71cc433b3db613312a723ee9227cde997",
+          "evidenceLane": "identity",
+          "upstreamCounts": {
+            "facilities": 41
+          }
+        },
+        {
+          "path": "data/stago/published/510k.json",
+          "bytes": 11758,
+          "sha256": "16c8c581176c83303d4f134db76fd9f0d2777443d23a33fec09ad11938fa0e85",
+          "evidenceLane": "products",
+          "upstreamCounts": {
+            "records": 35
+          }
+        },
+        {
+          "path": "data/stago/published/enforcement.json",
+          "bytes": 22618,
+          "sha256": "f7ab1325e8f7d48ae9475b75f0ba8f71deffb888e55ae8abe71c07f03031b174",
+          "evidenceLane": "events",
+          "upstreamCounts": {
+            "records": 27
+          }
+        },
+        {
+          "path": "data/stago/published/recall.json",
+          "bytes": 37353,
+          "sha256": "6e8f69be0cb8f6039528c12458260d562b77b93c06163e7df21a30bd451e76de",
+          "evidenceLane": "events",
+          "upstreamCounts": {
+            "records": 43
+          }
+        },
+        {
+          "path": "data/stago/published/registrationlisting.json",
+          "bytes": 176407,
+          "sha256": "2d226fcf7bb3ab11d4ac881b68a6ee54ccadccc824b7313215ed206c183485e2",
+          "evidenceLane": "products",
+          "upstreamCounts": {
+            "records": 288
+          }
+        },
+        {
+          "path": "data/stago/udi/catalogue.json",
+          "bytes": 182456,
+          "sha256": "b5452db01fd99db00983a2c53ffe9ac27e5d04d9ccfa1229e72232a523e69b0c",
+          "evidenceLane": "products",
+          "upstreamCounts": {
+            "records": 162
+          }
+        },
+        {
+          "path": "data/stago/verified_510k_examples.json",
+          "bytes": 4430,
+          "sha256": "eebce8cae057f51cbed1c45d889ab57c6e929d1360c6a17bfc81b141a836a293",
+          "evidenceLane": "products",
+          "upstreamCounts": {
+            "records": 9
+          }
+        }
+      ],
+      "linkedData": [
+        {
+          "path": "data/stago/regulatory/product_index.json",
+          "bytes": 350309,
+          "sha256": "e0ec3d710102dc40d7cff852aad4391cafc4da8fa7b72941b41cca848088f24c",
+          "evidenceLane": "products",
+          "upstreamCounts": {
+            "registered_products": 386,
+            "direct_510k": 35
+          }
+        },
+        {
+          "path": "data/stago/udi/catalogue.json",
+          "bytes": 182456,
+          "sha256": "b5452db01fd99db00983a2c53ffe9ac27e5d04d9ccfa1229e72232a523e69b0c",
+          "evidenceLane": "products",
+          "upstreamCounts": {
+            "records": 162
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+      "html": {
+        "path": "regulated-materials.html",
+        "bytes": 4134,
+        "sha256": "a928c61a1fab252bc36c7437c1370cdd7ea3f721c3d5d38b8d5c9539774c3622"
+      },
+      "logic": [
+        {
+          "path": "vendor/leaflet/leaflet.js",
+          "bytes": 147552,
+          "sha256": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a"
+        },
+        {
+          "path": "regulated-relationships.js",
+          "bytes": 9253,
+          "sha256": "a36044d30a7e72edabc455f1a370d8dd31676ef4dab5064bad45bbe7f00dd915"
+        },
+        {
+          "path": "regulated-materials.js",
+          "bytes": 73658,
+          "sha256": "acad8c80e3e629679fd380dba30bb10737ec7abd2a8f204d42564c0eb55e044e"
+        }
+      ],
+      "styles": [
+        {
+          "path": "regulated-materials.css",
+          "bytes": 8442,
+          "sha256": "32e26827b7aedf45ae61a2665a48184d7cd757bcf9bb2555eafd9e9acf6d0ec4"
+        },
+        {
+          "path": "vendor/leaflet/leaflet.css",
+          "bytes": 14806,
+          "sha256": "a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6"
+        }
+      ],
+      "data": [
+        {
+          "path": "data/geo/countries_110m.geojson",
+          "bytes": 318650,
+          "sha256": "7cda9f8a7cf4faa3bf00434cfbe8a0fc3134aefb21226d0a3de83bc0e5633bae",
+          "evidenceLane": "geography",
+          "upstreamCounts": {
+            "features": 237
+          }
+        },
+        {
+          "path": "data/regulated/hts_normalized_history.json",
+          "bytes": 430857,
+          "sha256": "0edcfdf668f73123901cf375a60215db14d894928f6ae78a7a880559721a92c4",
+          "evidenceLane": "tariff",
+          "upstreamCounts": {
+            "releases": 5
+          }
+        },
+        {
+          "path": "data/regulated/hts_reference.json",
+          "bytes": 175629,
+          "sha256": "e127f018d63cc7ff57f45d66080181c47415f897148728112fadece12fc57e2d",
+          "evidenceLane": "tariff",
+          "upstreamCounts": {
+            "records": 125
+          }
+        },
+        {
+          "path": "data/regulated/materials_reference.json",
+          "bytes": 10799,
+          "sha256": "05bc145b4ddd1a00a4e239a1b883d7117dab72295142f2ff7e7d9c29b05c29f5",
+          "evidenceLane": "screening",
+          "upstreamCounts": {
+            "materials": 17
+          }
+        },
+        {
+          "path": "data/regulated/refusal_charge_reference.json",
+          "bytes": 3441,
+          "sha256": "e2f32dbcda4d515d1699310e1ba30e1d75b8424548d0f83fe6208f4e5991bc78",
+          "evidenceLane": "screening",
+          "upstreamCounts": {
+            "records": 4
+          }
+        },
+        {
+          "path": "data/regulated/regulatory_rules.json",
+          "bytes": 3688,
+          "sha256": "a6dd1dd939f50e8efef9ec3c1f6c8c25a53e9f86e3957667c4d2505f2b1db40e",
+          "evidenceLane": "screening",
+          "upstreamCounts": {
+            "records": 5
+          }
+        },
+        {
+          "path": "data/regulated/source_expansion_status.json",
+          "bytes": 12263,
+          "sha256": "6b94d1d750b1b3e6bcb8663c15bf32c88b1743dbe106151a961298bb14691a3a",
+          "evidenceLane": "sources",
+          "upstreamCounts": {
+            "sources": 17
+          }
+        },
+        {
+          "path": "data/regulated/source_registry.json",
+          "bytes": 24719,
+          "sha256": "0be9da78b794091dfe092ccb94fffc92dcb98edf5229c34f0a802f6e78972def",
+          "evidenceLane": "sources",
+          "upstreamCounts": {
+            "sources": 40
+          }
+        },
+        {
+          "path": "data/regulated/stago_candidate_registry_review.json",
+          "bytes": 8785,
+          "sha256": "a074690afd73ddeb6e6b8abe467443904c327326629b6f27f350d88ba59f994e",
+          "evidenceLane": "identity",
+          "upstreamCounts": {
+            "records": 22
+          }
+        },
+        {
+          "path": "data/regulated/stago_catalogue_history.json",
+          "bytes": 504198,
+          "sha256": "01f73b3283f6dd9df7024a48916a4514c93fac0dc9a7fb80290184e8b072d811",
+          "evidenceLane": "products",
+          "upstreamCounts": {
+            "records": 564
+          }
+        },
+        {
+          "path": "data/regulated/stago_fda_code_crosswalk.json",
+          "bytes": 4779895,
+          "sha256": "03b62a28c25bc9492a7d3cf149239f04304829257d90fffe6a5ccb5fae8a8a8e",
+          "evidenceLane": "trade",
+          "upstreamCounts": {
+            "links": 5261
+          }
+        },
+        {
+          "path": "data/regulated/stago_fda_family_material_evidence.json",
+          "bytes": 5444,
+          "sha256": "342a0bfd061bc006368c145d940559493243e3ba284b17a6cc8b683ae85ce7ad",
+          "evidenceLane": "documents",
+          "upstreamCounts": {
+            "records": 4
+          }
+        },
+        {
+          "path": "data/regulated/stago_historical_fda_composition.json",
+          "bytes": 3336,
+          "sha256": "12ddbb632cb3e92d3143e4ddbb4a79db9af3bd2ced0a6ac77ac8623b894c87fe",
+          "evidenceLane": "documents",
+          "upstreamCounts": {
+            "direct_composition": 4
+          }
+        },
+        {
+          "path": "data/regulated/stago_historical_fei_review.json",
+          "bytes": 66690,
+          "sha256": "d0a90a95e8bb31cfaafab137266059baccb4f362eb1fe698efeb12448dc18b89",
+          "evidenceLane": "identity",
+          "upstreamCounts": {
+            "records": 27
+          }
+        },
+        {
+          "path": "data/regulated/stago_import_lines.json",
+          "bytes": 12960387,
+          "sha256": "a6383b1852a644cfc0c171e21f56c7190c611e3ecfb88a6fade766461196f221",
+          "evidenceLane": "trade",
+          "upstreamCounts": {
+            "confirmed": 7679,
+            "review": 1164
+          }
+        },
+        {
+          "path": "data/regulated/stago_product_material_evidence.json",
+          "bytes": 7452,
+          "sha256": "fa85b161411fc7c0478460c3b86d2d4c9a01a9354c24313c8370d9835cc4906c",
+          "evidenceLane": "documents",
+          "upstreamCounts": {
+            "evidence": 8
+          }
+        },
+        {
+          "path": "data/regulated/stago_recent_fda_composition.json",
+          "bytes": 2701,
+          "sha256": "0afa6a6812493efe4ab62cecad9282c0319ca2aa1512f977217d7dec9ec187cc",
+          "evidenceLane": "documents",
+          "upstreamCounts": {
+            "direct_composition": 2,
+            "assay_analytes_not_ingredients": 1
+          }
+        },
+        {
+          "path": "data/regulated/stago_regulatory_site_evidence.json",
+          "bytes": 34374,
+          "sha256": "5a1de02f8cf485a5dda9b23e0ead6830a78d64a5566ba276e476975ab5377d97",
+          "evidenceLane": "identity",
+          "upstreamCounts": {
+            "records": 22
+          }
+        },
+        {
+          "path": "data/stago/catalogues/product_master.json",
+          "bytes": 87976,
+          "sha256": "3fdbaa23e1a42bd1549b090e989fda6d42895190c3c9a9e081607e719490fb33",
+          "evidenceLane": "products",
+          "upstreamCounts": {
+            "products": 129
+          }
+        },
+        {
+          "path": "data/stago/corporate_history.json",
+          "bytes": 4755,
+          "sha256": "74ad9776af8120a862a6cd1d3a2dbd0e4ead8e17bc26da7cdfddde8d40097993",
+          "evidenceLane": "identity",
+          "upstreamCounts": {
+            "events": 14
+          }
+        },
+        {
+          "path": "data/stago/facility_registry.json",
+          "bytes": 28236,
+          "sha256": "1683bf718570305bf22a6d6c8e56eeb71cc433b3db613312a723ee9227cde997",
+          "evidenceLane": "identity",
+          "upstreamCounts": {
+            "facilities": 41
+          }
+        },
+        {
+          "path": "data/stago/historical/2016-01.json",
+          "bytes": 5197,
+          "sha256": "2249096404e5ef4c82e7fb2ad598b383062aaea578fbc046eb9edd7c917005d7",
+          "evidenceLane": "trade",
+          "upstreamCounts": {}
+        },
+        {
+          "path": "data/stago/historical/2026-10.json",
+          "bytes": 4233,
+          "sha256": "58fac33f74684b4f8078d85a3a7e7afed43736b07752d9c3be50f22a22e0f055",
+          "evidenceLane": "trade",
+          "upstreamCounts": {}
+        },
+        {
+          "path": "data/stago/historical/coverage.json",
+          "bytes": 296477,
+          "sha256": "523b911ed7246feed527dd28ad0c5488a11e3fd47e0f3355492634f5ae9b39a8",
+          "evidenceLane": "trade",
+          "upstreamCounts": {
+            "required_periods": 130,
+            "verified_months": 67,
+            "missing_or_failed_months": 63,
+            "whole_zip_sha256_months": 66
+          }
+        },
+        {
+          "path": "data/stago/importer_relationships/normalized.json",
+          "bytes": 5918,
+          "sha256": "d7cb94ac5d234b56e173d4d4fc3f4aae6c9c0f319d509e2ddae338b8e9370522",
+          "evidenceLane": "trade",
+          "upstreamCounts": {
+            "records": 4
+          }
+        },
+        {
+          "path": "data/stago/published/enforcement.json",
+          "bytes": 22618,
+          "sha256": "f7ab1325e8f7d48ae9475b75f0ba8f71deffb888e55ae8abe71c07f03031b174",
+          "evidenceLane": "events",
+          "upstreamCounts": {
+            "records": 27
+          }
+        },
+        {
+          "path": "data/stago/published/recall.json",
+          "bytes": 37353,
+          "sha256": "6e8f69be0cb8f6039528c12458260d562b77b93c06163e7df21a30bd451e76de",
+          "evidenceLane": "events",
+          "upstreamCounts": {
+            "records": 43
+          }
+        },
+        {
+          "path": "data/stago/refusals/public_evidence.json",
+          "bytes": 3894,
+          "sha256": "9629577aa47bffba43f2005402cbf597564dc62adcb55e0486ea3f198e51c6e0",
+          "evidenceLane": "trade",
+          "upstreamCounts": {
+            "records": 2
+          }
+        },
+        {
+          "path": "data/stago/regulatory/product_index.json",
+          "bytes": 350309,
+          "sha256": "e0ec3d710102dc40d7cff852aad4391cafc4da8fa7b72941b41cca848088f24c",
+          "evidenceLane": "products",
+          "upstreamCounts": {
+            "registered_products": 386,
+            "direct_510k": 35
+          }
+        },
+        {
+          "path": "data/stago/sds/index.json",
+          "bytes": 89646,
+          "sha256": "92bbf41c5ae7f61a143d8211902b87692243db8b3c4da44289a9d826788e5117",
+          "evidenceLane": "documents",
+          "upstreamCounts": {
+            "records": 118
+          }
+        },
+        {
+          "path": "data/stago/udi/catalogue.json",
+          "bytes": 182456,
+          "sha256": "b5452db01fd99db00983a2c53ffe9ac27e5d04d9ccfa1229e72232a523e69b0c",
+          "evidenceLane": "products",
+          "upstreamCounts": {
+            "records": 162
+          }
+        }
+      ],
+      "linkedData": []
+    }
+  ],
+  "supportingArtifacts": [
+    {
+      "path": "data/stago/archive_availability.json",
+      "bytes": 2036,
+      "sha256": "775093f563989752802bfbe17769cc1dbb1817686f1e3d87e689187e1f7f471d"
+    },
+    {
+      "path": "data/stago/catalogues/manifest.json",
+      "bytes": 1893,
+      "sha256": "f6427885ad16788b08b5a7d8afa074622ebe84eb45451ea9b9767106d22bbca0"
+    },
+    {
+      "path": "data/stago/facility_candidate_feis.json",
+      "bytes": 6117,
+      "sha256": "2d2efe7a524eb32e7711df68dd5759df11b980f2e444ba9ab8b8436832cc90b1"
+    },
+    {
+      "path": "data/stago/fda_documents/manifest.json",
+      "bytes": 23844,
+      "sha256": "1e71d41d726c8be6dfe0294c3a0fe038a61d85926ef8fbd5b84f5d39cedef9d4"
+    },
+    {
+      "path": "data/stago/importer_relationships/candidate_fei_reconciliation.json",
+      "bytes": 2317,
+      "sha256": "135f589f87167dce58d676cbc49f1ee12a55b1eb21a94acdb85fa915f191be25"
+    },
+    {
+      "path": "data/stago/sds/manifest.json",
+      "bytes": 1930,
+      "sha256": "759169aa95c85fe1519537db17b9abf9ceb4e8c1ef3ab02852e1f9d7b95fdeb5"
+    },
+    {
+      "path": "data/stago/udi/manifest.json",
+      "bytes": 4070,
+      "sha256": "f1c696a540f31840f410d65ece4e2de658eba4b8267fa1a52350492cfd799a04"
+    },
+    {
+      "path": "data/regulated/stago_import_audit.json",
+      "bytes": 244179,
+      "sha256": "96004bd9ea90306fa0c59482ad1e851aa84c69717fdbf57e2ecdeec7053286e6"
+    },
+    {
+      "path": "docs/REGULATED_MATERIALS_ARCHITECTURE.md",
+      "bytes": 14600,
+      "sha256": "b2f42b5938ca3423c03d29aaeeaf669b6c4212a6042d7ee820cd5c8c95d45ec4"
+    },
+    {
+      "path": "docs/STAGO_FINAL_GATE_EVIDENCE.md",
+      "bytes": 2018,
+      "sha256": "f7fb1fca5745410849e371db3097792305b38cd2fdaa4d5d812f6f1cc62941d5"
+    },
+    {
+      "path": "docs/STAGO_PRODUCTION_READINESS_CHECKPOINT.md",
+      "bytes": 9673,
+      "sha256": "9ff11896f388a70929590f4a714d29e791510c12cdd3907760948a28828d4a4d"
+    },
+    {
+      "path": "scripts/audit_stago_final_sources.py",
+      "bytes": 9204,
+      "sha256": "19858dd60370ec86c52571ad39e712b8b88c8e18ed653536b84ff0cd2ab856e7"
+    },
+    {
+      "path": "scripts/build_stago_historical.py",
+      "bytes": 13400,
+      "sha256": "03c9a0fc5a37b88688fed5c2960491724033c1a1c9df2cedb6682048a70bf01c"
+    },
+    {
+      "path": "scripts/normalize_stago_hts_history.py",
+      "bytes": 8700,
+      "sha256": "92606ab0352f3687630ff9c63bcbe58a7fc2d4f37cd1dcbf704a8a05cf217296"
+    },
+    {
+      "path": "scripts/publish_stago_history.py",
+      "bytes": 13965,
+      "sha256": "4dc092e4e72af7e6ba7a43d76e8a80644a986fa0d1d4e5d8411ba24ad57a573b"
+    },
+    {
+      "path": "scripts/test_regulated_relationships.cjs",
+      "bytes": 3007,
+      "sha256": "5791952f081a61566f5c4b7763a227b6b43304c455d2395c58cf9f276b6edc57"
+    },
+    {
+      "path": "scripts/verify_regulated_browser.mjs",
+      "bytes": 9524,
+      "sha256": "805734bd901f46c336d5e884cb2aed70e8737208b53fe168749a141858883050"
+    },
+    {
+      "path": "scripts/verify_regulated_live.py",
+      "bytes": 4659,
+      "sha256": "5822cf1ba15c93cf70291dd4f994831fbce4fc57a7ea58bd764bbb3796e09070"
+    },
+    {
+      "path": "scripts/verify_regulated_materials.py",
+      "bytes": 18223,
+      "sha256": "0506a55beb065c5c861800459fd89e6c343df8020c1784be9d701bd83edc4b26"
+    },
+    {
+      "path": "reports/regulated/final-source-gate-audit.json",
+      "bytes": 310348,
+      "sha256": "6e02172ae0c6f779bb1ecbf3774d3a460820b3ee09166ce8735598870596799c"
+    },
+    {
+      "path": "reports/regulated/hts-normalized-history-audit.json",
+      "bytes": 620798,
+      "sha256": "15b6ad3584b887eb367a8b141cd5eeb67dc7f4a4dcb4ba6aab9de73af1710b44"
+    },
+    {
+      "path": "reports/regulated/legacy-refusal-candidate-audit.json",
+      "bytes": 10231,
+      "sha256": "2db7fcba7316971baa74bc14a24e7d93855fe7ae42935167a2f9b2518770afe9"
+    }
+  ]
+}
