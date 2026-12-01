@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {readFileSync,writeFileSync} from 'node:fs';
+import {catalogueEditions} from '../src/catalogue-policy.ts';
 const h=x=>createHash('sha256').update(x).digest('hex');
 const manifest=JSON.parse(readFileSync('scripts/integration-inputs.json'));
 function pinned(x) {
@@ -37,13 +38,37 @@ const baseline=JSON.parse(execFileSync('git',['show','08454d8e93761ca49b013fdb7f
 const entries=[
  [b,'evidence-stago-us-american-bioproducts','stago-former-us-name','Stago’s former U.S. name','organization','US','Corporate name history','Stago U.S. milestones','', 'first-party-record'],
  [b,'evidence-lemgo-lehbrinksweg','stago-lemgo-site','Lemgo instruments and consumables site','organization','DE','Company-reported site','Lemgo facility directory','', 'first-party-record'],
- [d,'claim:de:na:00801','product-sta-maxi-reducer','STA-Maxi Reducer','products',null,'North American catalogue observation','00801','00801','original-bytes'],
  [b,'evidence-lemgo-makes-00801','partner-tcoag-makes-00801','Tcoag Deutschland GmbH: manufacturing establishment','partners','VN','Manufacturing establishment named in device declaration','632785','00801','official-index'],
  [b,'evidence-stago-device-owner-00801','partner-stago-owns-device-00801','Diagnostica Stago S.A.S.: device owner','partners','VN','Device owner named in device declaration','632785','00801','official-index'],
- [d,'claim:de:en:58832','product-ta-8v','TA-8V platelet aggregometer','products',null,'English-language catalogue observation','58832','58832','original-bytes'],
  [b,'evidence-frouard-makes-58832','partner-sd-makes-58832','SD Innovation SAS: manufacturing establishment','partners','VN','Manufacturing establishment named in device declaration','651213','58832','official-index'],
  [b,'evidence-stago-distributes-sd-aggregometer','partner-stago-distributes-aggregometer','Diagnostica Stago S.A.S.: aggregometer distributor','partners',null,'Manufacturer-described distributor, product family only','Distributor listing','', 'first-party-record'],
 ];
+
+const catalogueScopes=new Map();
+for(const [key,scope] of Object.entries(catalogueEditions)){
+ const docId='doc:de:'+key;
+ const src=d.source_documents.find(x=>x.id===docId);
+ const variants=d.product_variants.filter(x=>x.document_id===docId);
+ if(src?.public!==true||src.access_method!=='original_bytes_verified'||src.vintage!==scope.edition||
+    !/^[0-9a-f]{64}$/.test(src.sha256)||variants.length!==scope.refs.length)
+   throw Error('Unsupported source edition '+key);
+ for(const ref of scope.refs){
+   const product=variants.filter(v=>v.ref===ref);
+   if(product.length!==1)throw Error('Duplicate or missing catalogue reference '+key+':'+ref);
+   const [v]=product;
+   const c=d.evidence_claims.find(x=>x.id===v.evidence_id);
+   const p=d.products.find(x=>x.id===v.product_id);
+   if(v.scope!=='catalogue_observation'||v.edition!==scope.edition||v.market!==scope.sourceMarket||
+      !Array.isArray(v.pdf_pages)||!v.pdf_pages.length||v.pdf_pages.some(n=>!Number.isSafeInteger(n)||n<1)||
+      c?.scope!=='exact_reference'||c?.subject_id!==v.id||c.document_id!==docId||
+      c.locator!=='PDF page(s) '+v.pdf_pages.join(', ')||!c.fact.includes('catalogue reference '+ref)||!p?.name)
+      throw Error('Scope/REF/source mismatch for '+key+':'+ref);
+   const id=key==='na'&&ref==='00801'?'product-sta-maxi-reducer':key==='en'&&ref==='58832'?'product-ta-8v':'product-catalogue-'+key+'-'+ref;
+   const title=p.family_id==='family:stago:ta-platelet-aggregometers'?p.name+' platelet aggregometer':p.name;
+   entries.push([d,c.id,id,title,'products',null,'Catalogue observation',ref,ref,'original-bytes']);
+   catalogueScopes.set(id,{edition:scope.edition,language:scope.language,publicationRegion:scope.publicationRegion});
+ }
+}
 const sourceMap=new Map(baseline.sources.map(s=>[s.id,{...s,accessMethod:'original-bytes'}]));
 const claims=baseline.claims.map(c=>({...c,relatedKey:'',facilityClaimId:''}));
 for(const [dataset,cid,id,title,topic,jurisdiction,grain,originalId,relatedKey,accessMethod] of entries){
@@ -56,12 +81,13 @@ for(const [dataset,cid,id,title,topic,jurisdiction,grain,originalId,relatedKey,a
  const facility=b.facilities.find(f=>f.id==='lemgo-lehbrinksweg'&&f.evidence_ids.includes('evidence-lemgo-lehbrinksweg'));
  const role=b.trading_relationships.find(x=>x.id===c.subject_id&&x.evidence_ids.includes(cid));
  const siteLink=!!role&&role.relationship_role==='declared_manufacturing_establishment'&&role.facility_id===facility?.id&&role.product_reference===relatedKey&&role.actor_organization_id===facility?.organization_id;
- let finding=c.summary??c.fact;
+ const catalogueScope=catalogueScopes.get(id);
+ let finding=catalogueScope?title+' appears as catalogue reference '+relatedKey+' in this publication.':c.summary??c.fact;
  if(id==='stago-lemgo-site'){
    if(!facility?.street||!facility.postal_code||!facility.city||facility.country!=='DE') throw Error('No documented Lemgo address');
    finding='Stago lists the site at '+facility.street+', '+facility.postal_code+' '+facility.city+', Germany, for instruments and consumables.';
  }
- claims.push({id,title,topic,jurisdiction,date:c.observed_on??c.observation_date??null,status:'documented',grain,finding,limit:c.limitation??c.limitations,sourceId,locator:c.section??c.locator,originalId,relatedKey,facilityClaimId:siteLink?'stago-lemgo-site':''});
+ claims.push({id,title,topic,jurisdiction,date:c.observed_on??c.observation_date??null,status:'documented',grain,finding,limit:c.limitation??c.limitations,sourceId,locator:c.section??c.locator,originalId,relatedKey,facilityClaimId:siteLink?'stago-lemgo-site':'',...(catalogueScope?{catalogueScope}:{})});
 }
 for(const c of g.trade_observations){
  const a=g.import_refusals.archives.find(x=>x.id===c.source_document_id);
@@ -86,12 +112,12 @@ const coverage=baseline.coverage.map(x=>({
  status:['organization','products','partners','trade'].includes(x.topic)?'pilot':'not_assessed',
  scope:({
   organization:'Pilot evidence: a U.S. name change and one identified German site, not a complete group or facility registry.',
-  products:'Pilot evidence: two catalogue references and one historical U.S. premarket decision. Catalogue regions are not verified market authorizations.',
+  products:'Pilot evidence: five distinct references across three selected catalogue editions and one separate historical U.S. premarket decision. Publication regions are not regulatory jurisdictions or evidence of local sale or authorization.',
   trade:'Two FDA refusal lines independently replayed from original archives. No Shipment Details observations or refusal rates are published.',
   partners:'Pilot evidence: selected manufacturing, device-owner and distributor declarations. These do not identify a customs importer or any shipment.'
  })[x.topic]??x.scope
 }));
-const release={...baseline,schemaVersion:'0.4',tradeCoverage,sources,claims,coverage,receipt:{sourceRecords:sources.length,downloaded:sources.filter(s=>s.accessMethod==='original-bytes').length,parsed:claims.length,rejected:0,published:claims.length,command:'node scripts/build-integrated-pilot.mjs'},inputs:Object.values(manifest)};
+const release={...baseline,schemaVersion:'0.5',tradeCoverage,sources,claims,coverage,receipt:{sourceRecords:sources.length,downloaded:sources.filter(s=>s.accessMethod==='original-bytes').length,parsed:claims.length,rejected:0,published:claims.length,command:'node scripts/build-integrated-pilot.mjs'},inputs:Object.values(manifest)};
 release.releaseId='integrated-'+release.asOf+'-'+h(JSON.stringify(release)).slice(0,12);
 writeFileSync(ref,JSON.stringify(release,null,2)+'\n');
 console.log(release.releaseId,release.receipt);

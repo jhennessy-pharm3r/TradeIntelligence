@@ -25,6 +25,11 @@ test('fail closed on missing evidence, unsafe source URL, inconsistent counts or
     r=>r.tradeCoverage.scopedRefusalReport.identities[0].country='IE',
     r=>r.tradeCoverage.scopedRefusalReport.exactMatches++,
     r=>r.claims[0].date='1985-02-30',
+    r=>r.claims.find(c=>c.id==='product-catalogue-br-58833').jurisdiction='BR',
+    r=>r.claims.find(c=>c.id==='product-catalogue-br-58833').catalogueScope.language='English',
+    r=>r.claims.find(c=>c.id==='product-catalogue-br-58833').locator='No page',
+    r=>r.claims.find(c=>c.id==='product-catalogue-br-58833').relatedKey='58832',
+    r=>r.claims.find(c=>c.id==='partner-sd-makes-58832').catalogueScope={edition:'2024',language:'Portuguese',publicationRegion:'Brazil'},
     r=>r.coverage[0].status='not_assessed',
     r=>r.claims.push(r.claims[0]),
   ]) {const r=load();corrupt(r);assert.throws(()=>validateRelease(r));}
@@ -36,8 +41,8 @@ test('search, jurisdiction and route are intersected; unsupported pages preserve
   assert.equal(selectClaims(r,parseRoute('#/evidence?q=american&country=CA')).length,0);
   const product = selectClaims(r,parseRoute('#/products?q=00801'));
   const partners = selectClaims(r,parseRoute('#/partners?q=00801'));
-  assert.equal(product.length,1);
-  assert.equal(product[0].jurisdiction,null);
+  assert.equal(product.length,3);
+  assert.ok(product.every(c=>c.jurisdiction===null&&c.catalogueScope));
   assert.equal(partners.length,2);
   assert.ok(partners.every(x=>x.relatedKey==='00801'&&x.jurisdiction==='VN'));
   assert.equal(selectClaims(r,parseRoute('#/trade?q=00801')).length,0);
@@ -57,4 +62,17 @@ test('refusal lines and receipt coverage are not shipment data',()=>{
 test('shareable state round-trips punctuation and explicit record selection',()=>{
   const r={page:'products',q:'ABC & Co. #1',jurisdiction:'US',record:'fda-k852848-decision'};
   assert.deepEqual(parseRoute(routeHref(r)),r);
+});
+
+test('catalogue release admits exactly the supported edition observations without market claims',()=>{
+  const r=validateRelease(load());
+  const rows=r.claims.filter(c=>c.catalogueScope);
+  assert.equal(rows.length,13);
+  assert.deepEqual([...new Set(rows.map(c=>c.relatedKey))].sort(),['00760','00797','00801','58832','58833']);
+  assert.deepEqual(Object.fromEntries(['na','en','br'].map(key=>[key,rows.filter(c=>c.sourceId==='doc-de-'+key).length])),{na:3,en:5,br:5});
+  assert.ok(rows.every(c=>c.date===null&&c.jurisdiction===null&&c.relatedKey===c.originalId&&!c.facilityClaimId));
+  assert.equal(selectClaims(r,parseRoute('#/products?q=Brazil')).length,5);
+  assert.equal(selectClaims(r,parseRoute('#/products?q=Brazil&country=BR')).length,0);
+  assert.equal(selectClaims(r,parseRoute('#/products?q=58833')).length,2);
+  assert.equal(selectClaims(r,parseRoute('#/partners?q=58833')).length,0);
 });
