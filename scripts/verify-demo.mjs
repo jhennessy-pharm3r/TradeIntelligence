@@ -91,7 +91,10 @@ export async function verifyDemo({
   const read = (p, type, cap = LIMIT.metadata) => fetchBytes(base, p, type, cap, timeoutMs);
   const deploymentBytes = await read('deployment.json', 'json');
   const deployment = json(deploymentBytes, 'deployment.json');
-  if (!exactKeys(deployment, ['channel', 'source_commit', 'demonstration_release', 'build_manifest_sha256']) ||
+  const fields = ['channel', 'source_commit', 'demonstration_release', 'build_manifest_sha256'];
+  const hasRequestMarker = isObject(deployment) && Object.hasOwn(deployment, 'deployment_request');
+  if (!exactKeys(deployment, hasRequestMarker ? [...fields, 'deployment_request'] : fields) ||
+      (hasRequestMarker && deployment.deployment_request !== 'publishing-source-confirmed') ||
       deployment.channel !== 'public-demo' || deployment.source_commit !== sourceCommit ||
       deployment.demonstration_release !== releaseId || deployment.build_manifest_sha256 !== manifestSha256) {
     throw Error('deployment.json: channel, source commit, release or manifest digest differs from expected public demo');
@@ -137,6 +140,7 @@ export async function verifyDemo({
   return {
     status: 'verified', scope: allowLocal && base.href !== PUBLIC_URL ? 'local-fixture' : 'public-demo',
     channel: deployment.channel, url: base.href, sourceCommit, releaseId,
+    ...(hasRequestMarker ? { deploymentRequest: deployment.deployment_request } : {}),
     buildManifestSha256: manifestSha256, deploymentMetadataSha256: sha256(deploymentBytes),
     assets: Object.fromEntries(paths.map(path => [path, manifest.assets[path]])), siteRootMatchesIndex: true,
     checkedAtUtc: new Date().toISOString(),

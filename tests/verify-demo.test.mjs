@@ -95,6 +95,21 @@ test('rejects wrong channel, commit, demo ID or manifest digest at metadata', as
   }
 });
 
+test('accepts only the reviewed optional deployment request marker', async () => {
+  const f = fixture();
+  const d = JSON.parse(f.files.get('deployment.json'));
+  f.files.set('deployment.json', json({...d, deployment_request: 'publishing-source-confirmed'}));
+  await serve(f, async p => {
+    const r = await verifyDemo(p);
+    assert.equal(r.deploymentRequest, 'publishing-source-confirmed');
+  });
+  for (const extra of [{deployment_request: 'unapproved-value'}, {unexpected: 'anything'},
+    {deployment_request: 'publishing-source-confirmed', unexpected: true}]) {
+    f.files.set('deployment.json', json({...d, ...extra}));
+    await serve(f, p => assert.rejects(verifyDemo(p), /differs from expected public demo/));
+  }
+});
+
 test('rejects metadata-compatible altered manifest', async () => {
   const f = fixture();
   f.files.set('build-manifest.json', Buffer.concat([f.files.get('build-manifest.json'), Buffer.from('\n')]));
