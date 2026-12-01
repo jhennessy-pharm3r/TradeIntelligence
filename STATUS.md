@@ -17,3 +17,8 @@
 
 ## Known blockers
 No independent upstream source replay; full global product/material/trade/partner scope incomplete; Pages settings not verified. Dot access/activation must be configured by owner. Do not close issue #1 until all applicable launch gates are met or owner explicitly accepts scoped blockers.
+
+## Integration candidate 01
+- Branch `dot/integration-01` stacks on A/I. Candidate release `integrated-2026-12-01-28dfc5c52f62`: nine documented records, eight public sources, three original-byte digests. Local build, four model checks and four Chromium checks passed.
+- B/C/H PR #4 and D/E PR #3 supply pinned source artifacts; their full gates are still open. The integration candidate includes a verified product-to-evidence path for REFs 00801 and 58832, within source scope; it deliberately excludes any assumed shipment or permit finding.
+- Next: confirm exact-head CI, independent integration review, then admit independently verified G refusal rows under separate refusal/entry-line coverage. Broader graph and P0 release gates remain open. No production deployment is authorized or claimed.
