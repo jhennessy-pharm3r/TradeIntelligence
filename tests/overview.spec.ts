@@ -42,8 +42,31 @@ test('catalogue reference drills into distinct documented roles, not shipments',
   await expect(page).toHaveURL(/#\/partners\?q=00801&record=partner-tcoag-makes-00801/);
   await expect(page.getByText('Official indexed record; direct-file download not verified')).toBeVisible();
   await expect(page.getByText(/not evidence of any specific shipment/)).toBeVisible();
+  await expect(page.getByText(/Lehbrinksweg 59/)).toBeVisible();
+  await page.getByRole('link',{name:'Lemgo instruments and consumables site',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Lemgo instruments and consumables site'})).toBeVisible();
+  await page.goBack();
   await page.getByRole('link',{name:'Diagnostica Stago S.A.S.: device owner',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Diagnostica Stago S.A.S.: device owner'})).toBeVisible();
   await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:/Global trade/}).click();
   await expect(page.getByText(/No published records match these filters/)).toBeVisible();
+});
+
+test('trade view separates record counts, rejected entry and archive availability',async({page})=>{
+  await page.goto('/#/trade');
+  await expect(page.getByText(/4 of 6 attempted archive groups/)).toBeVisible();
+  await expect(page.getByText(/67 of 130 listed months/)).toBeVisible();
+  await page.getByRole('link',{name:/Tcoag Ireland Limited/}).click();
+  await expect(page.getByText(/no evidence of physical shipment/)).toBeVisible();
+  await expect(page.getByRole('link',{name:/open original source/i})).toHaveAttribute('href',/Import_Refusal_2024-present.zip$/);
+});
+
+test('out-of-filter related link changes scope deliberately, with browser Back',async({page})=>{
+  await page.goto('/#/products?q=STA-Maxi+Reducer&record=product-sta-maxi-reducer');
+  await expect(page.getByText(/Outside your filters/).first()).toBeVisible();
+  await page.getByRole('link',{name:'Tcoag Deutschland GmbH: manufacturing establishment',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Tcoag Deutschland GmbH: manufacturing establishment'})).toBeVisible();
+  await expect(page).toHaveURL(/q=00801/);
+  await page.goBack();
+  await expect(page.getByLabel('Search published evidence')).toHaveValue('STA-Maxi Reducer');
 });

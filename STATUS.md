@@ -22,3 +22,8 @@ No independent upstream source replay; full global product/material/trade/partne
 - Branch `dot/integration-01` stacks on A/I. Candidate release `integrated-2026-12-01-28dfc5c52f62`: nine documented records, eight public sources, three original-byte digests. Local build, four model checks and four Chromium checks passed.
 - B/C/H PR #4 and D/E PR #3 supply pinned source artifacts; their full gates are still open. The integration candidate includes a verified product-to-evidence path for REFs 00801 and 58832, within source scope; it deliberately excludes any assumed shipment or permit finding.
 - Next: confirm exact-head CI, independent integration review, then admit independently verified G refusal rows under separate refusal/entry-line coverage. Broader graph and P0 release gates remain open. No production deployment is authorized or claimed.
+
+## Integration candidate 02
+- Added two FDA refusal-line drill-downs with exact source locators and explicit missing archive groups. No Shipment Details rows, rates, or shipment counts inferred.
+- Corrected regional catalogue scope and separately labelled related-record navigation that changes filters. Added byte-identical pinned replay to CI.
+- Next: review exact CI and stack readiness, then expand the public evidence model and attempt original FDA Shipment Details replay; continue regulatory rule coverage without unverified obligations or scores.
