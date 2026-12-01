@@ -15,3 +15,9 @@ Pins: staging `e2ce231c308c64c39e542b80e3ac415fe1cc685a`; source `3ce989da9dd456
 - Release: `integrated-2026-12-01-944bd78fdbbc`; data SHA-256 `36d0f667e4fb2beaedc013a1774fb6d1389d74c6fe2c553d9395dce70fd49d3c`; build manifest SHA-256 `f838d9b0354b63762d99f18a4b510f22b873d31ffc643fd417787fd63ec264c4`.
 - Immutable staged commit: `09a0a778fb00b5c90e234008182148a3cc6a832a`. Four allowlisted app assets plus three packaging files. Rebuilt the exact source and independently reconciled all staged Git object hashes. This is a candidate, not a public deployment receipt.
 - After integration review, dispatch **Publish reviewed public demo** on `main`, then verify the deployed hashes and browser smoke paths for Organization, Trading Partners, legacy links and the in-app catalogue source reader. Do not change Pages settings or add automatic triggers.
+
+## Cumulative next public demo candidate
+
+- Candidate source `cfa643160c424330b6191f1c6f7c38d913765080`, data release `integrated-2026-12-01-0d645a07546f`, staged commit `7aa9e80c65f8ef61be4db489a305196f5f43501b`, manifest SHA-256 `17e5dc96ece8e913223495c3cd8e350fc14583fa971295b9121950cef44cd619`.
+- Exact integrated replay checks, public release validation, rule pins and units, 28 production Chromium checks, and four-asset packaging succeeded on the source checkout. Scope: 96 findings from 28 sources, including 57 catalogue observations across 30 exact REFs, 8 independently verified FDA decisions, and separated historical USITC reference and FDA refusal charge source views.
+- This candidate supersedes the earlier **queued** build for the next manual dispatch. The earlier stage remains immutable and reviewable. Do not claim the candidate is live until a successful dispatch and independently verified public hashes and browser checks.
