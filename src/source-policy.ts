@@ -1,3 +1,4 @@
+import {orderCatalogueSource2024} from './catalogue-order-policy.ts';
 import {decisionSource} from './decision-policy.ts';
 import {accessGudiD,udiId,udiUrl} from './udi-policy.ts';
 import {marketSources} from './market-evidence.ts';
@@ -28,3 +29,5 @@ for(const s of marketSources){if(sourcePolicy.has(s.id))throw Error('Duplicate r
 for (const di of Object.keys(accessGudiD)) sourcePolicy.set(udiId(di),udiUrl(di));
 
 sourcePolicy.set(decisionSource.id,decisionSource.url);
+
+sourcePolicy.set(orderCatalogueSource2024.id,orderCatalogueSource2024.url);

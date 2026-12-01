@@ -71,9 +71,10 @@ test('shareable state round-trips punctuation and explicit record selection',()=
 test('catalogue release admits exactly the supported edition observations without market claims',()=>{
   const r=validateRelease(load());
   const rows=r.claims.filter(c=>c.catalogueScope);
-  assert.equal(rows.length,13);
-  assert.deepEqual([...new Set(rows.map(c=>c.relatedKey))].sort(),['00760','00797','00801','58832','58833']);
-  assert.deepEqual(Object.fromEntries(['na','en','br'].map(key=>[key,rows.filter(c=>c.sourceId==='doc-de-'+key).length])),{na:3,en:5,br:5});
+  assert.equal(rows.length,57);
+  assert.equal(new Set(rows.map(c=>c.relatedKey)).size,30);
+  for(const ref of ['00760','00797','00801','58832','58833'])assert.ok(rows.some(c=>c.relatedKey===ref));
+  assert.deepEqual(Object.fromEntries(['na','en','br'].map(key=>[key,rows.filter(c=>c.sourceId==='doc-de-'+key).length])),{na:24,en:5,br:5});
   assert.ok(rows.every(c=>c.date===null&&c.jurisdiction===null&&c.relatedKey===c.originalId&&!c.facilityClaimId));
   assert.equal(selectClaims(r,parseRoute('#/products?q=Brazil')).length,5);
   assert.equal(selectClaims(r,parseRoute('#/products?q=Brazil&country=BR')).length,0);
@@ -224,5 +225,27 @@ test('FDA decision scope is exact, dated and not a commercial/product-trade matc
     c=>c.decisionScope.applicant='Diagnostica Stago, Inc.', c=>c.relatedKey='87111', c=>delete c.decisionScope,
   ]){
     const copy=load();corrupt(copy.claims.find(c=>c.originalId==='K212183'));assert.throws(()=>validateRelease(copy));
+  }
+});
+
+test('catalogue order references retain edition, exact page and trade/regulatory separation',()=>{
+  const r=validateRelease(load());
+  const rows=r.claims.filter(c=>c.id.startsWith('product-catalogue-order-'));
+  assert.equal(rows.length,44);
+  assert.equal(new Set(rows.map(c=>c.relatedKey)).size,25);
+  assert.equal(rows.filter(c=>c.catalogueScope.edition==='2024').length,23);
+  assert.equal(rows.filter(c=>c.catalogueScope.edition==='2025').length,21);
+  assert.equal(catalogueFileClaims(r,'doc-de-na').length,24);
+  assert.equal(catalogueFileClaims(r,'doc-de-us-hosted-2024').length,23);
+  const micro=r.claims.find(c=>c.id==='product-catalogue-order-2025-00741');
+  assert.equal(micro.catalogueScope.publicationRegion,'North America');
+  assert.deepEqual(micro.catalogueScope.pdfPages,[5,10,13]);
+  assert.ok(rows.every(c=>c.catalogueScope&&c.jurisdiction===null&&c.date===null&&!c.decisionScope&&!c.udiScope&&!c.facilityClaimId));
+  assert.ok(rows.every(c=>!r.claims.some(x=>x.udiScope&&x.relatedKey===c.relatedKey)));
+  assert.equal(selectClaims(r,parseRoute('#/products?q=00741&country=US')).length,0);
+  assert.equal(selectClaims(r,parseRoute('#/trade?q=00741')).length,0);
+  assert.equal(rows.filter(c=>c.relatedKey==='59022').length,1);
+  for(const corrupt of [c=>c.catalogueScope.pdfPages=[4],c=>c.jurisdiction='US',c=>c.limit='Currently authorized.',c=>{delete c.catalogueScope;}]) {
+    const copy=load();corrupt(copy.claims.find(c=>c.id===micro.id));assert.throws(()=>validateRelease(copy));
   }
 });

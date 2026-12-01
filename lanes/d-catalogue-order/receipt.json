@@ -1,0 +1,513 @@
+{
+  "upstream": {
+    "commit": "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf",
+    "path": "data/stago/catalogues/product_master.json",
+    "sha256": "3fdbaa23e1a42bd1549b090e989fda6d42895190c3c9a9e081607e719490fb33",
+    "referenceCount": 129
+  },
+  "docs": {
+    "2024": {
+      "id": "doc-de-us-hosted-2024",
+      "title": "Stago US-hosted product catalogue (2024)",
+      "url": "https://www.stago-us.com/sites/stago_us/files/2024-04/US_Product_Catalog.pdf",
+      "sha256": "6b2079265ebff5ceaef6741ab74faf0dfe61de5500335997db29673dbbd70126",
+      "bytes": 15445983,
+      "pageCount": 57,
+      "language": "English",
+      "publicationRegion": null,
+      "anchors": {
+        "5": "Disposables",
+        "7": "Lab Automation - TLA Accessories",
+        "8": "To order",
+        "10": "Disposables",
+        "11": "Disposables spare parts",
+        "12": "To order",
+        "13": "Disposables",
+        "16": "To order",
+        "17": "Disposables",
+        "19": "To order"
+      }
+    },
+    "2025": {
+      "id": "doc-de-na",
+      "title": "Stago North America product catalogue (2025)",
+      "url": "https://www.stago-us.com/sites/stago_us/files/2025-03/2025%20DSI%20Product%20Catalog%20-%20NA_PROM_24_0112.pdf",
+      "sha256": "6b434f5e9ada1a7a95243ae4ad00962a1ac7168a90a6a279c4d4416ff8d0478b",
+      "bytes": 14511099,
+      "pageCount": 55,
+      "language": "English",
+      "publicationRegion": "North America",
+      "anchors": {
+        "5": "Disposables",
+        "7": "Lab Automation - TLA Accessories",
+        "8": "To order",
+        "9": "To order",
+        "10": "Disposables",
+        "11": "Disposables spare parts",
+        "12": "To order",
+        "13": "Disposables",
+        "17": "To order"
+      }
+    }
+  },
+  "selection": {
+    "selectedRefs": 25,
+    "unassessedRefs": 104,
+    "plannedEditionPairs": 50,
+    "accepted": 44,
+    "rejected": 0,
+    "unresolved": 6
+  },
+  "records": [
+    {
+      "ref": "00741",
+      "edition": "2024",
+      "designation": "STA - Microtainer",
+      "pdfPages": [
+        5,
+        10,
+        13
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "00741",
+      "edition": "2025",
+      "designation": "STA - Microtainer",
+      "pdfPages": [
+        5,
+        10,
+        13
+      ],
+      "labelPosition": "previous"
+    },
+    {
+      "ref": "00802",
+      "edition": "2024",
+      "designation": "STA-Microcups",
+      "pdfPages": [
+        5,
+        10,
+        13
+      ],
+      "labelPosition": "previous"
+    },
+    {
+      "ref": "00802",
+      "edition": "2025",
+      "designation": "STA-Microcups",
+      "pdfPages": [
+        5,
+        10,
+        13
+      ],
+      "labelPosition": "previous"
+    },
+    {
+      "ref": "26605",
+      "edition": "2024",
+      "designation": "Reduction Ring DIN 14",
+      "pdfPages": [
+        10
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "26605",
+      "edition": "2025",
+      "designation": "Reduction Ring DIN 14",
+      "pdfPages": [
+        10
+      ],
+      "labelPosition": "previous"
+    },
+    {
+      "ref": "26610",
+      "edition": "2024",
+      "designation": "Reagent Vial Reduction Ring DIN 18",
+      "pdfPages": [
+        10
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "26610",
+      "edition": "2025",
+      "designation": "Reagent Vial Reduction Ring DIN 18",
+      "pdfPages": [
+        10
+      ],
+      "labelPosition": "previous"
+    },
+    {
+      "ref": "38669",
+      "edition": "2024",
+      "designation": "STA-Cuvettes",
+      "pdfPages": [
+        5,
+        10
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "38669",
+      "edition": "2025",
+      "designation": "STA-Cuvettes",
+      "pdfPages": [
+        5,
+        10
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "39430",
+      "edition": "2024",
+      "designation": "STA-Satellite Cuvettes",
+      "pdfPages": [
+        13
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "39430",
+      "edition": "2025",
+      "designation": "STA-Satellite Cuvettes",
+      "pdfPages": [
+        13
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "58104",
+      "edition": "2024",
+      "designation": "STA Satellite",
+      "pdfPages": [
+        12
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "58104",
+      "edition": "2025",
+      "designation": "STA Satellite",
+      "pdfPages": [
+        12
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "59022",
+      "edition": "2024",
+      "designation": "STA Compact Max3",
+      "pdfPages": [],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "59022",
+      "edition": "2025",
+      "designation": "STA Compact Max3",
+      "pdfPages": [
+        9
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "86177",
+      "edition": "2024",
+      "designation": "Halogen Lamp",
+      "pdfPages": [
+        17
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "86177",
+      "edition": "2025",
+      "designation": "Halogen Lamp",
+      "pdfPages": [],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "86182",
+      "edition": "2024",
+      "designation": "Reagent tubing",
+      "pdfPages": [
+        17
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "86182",
+      "edition": "2025",
+      "designation": "Reagent tubing",
+      "pdfPages": [],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "86191",
+      "edition": "2024",
+      "designation": "CAT SW Pack",
+      "pdfPages": [
+        17
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "86191",
+      "edition": "2025",
+      "designation": "CAT SW Pack",
+      "pdfPages": [],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "86295",
+      "edition": "2024",
+      "designation": "CAT System",
+      "pdfPages": [
+        16
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "86295",
+      "edition": "2025",
+      "designation": "CAT System",
+      "pdfPages": [],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "86785",
+      "edition": "2024",
+      "designation": "Stago Instrument connection license",
+      "pdfPages": [
+        19
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "86785",
+      "edition": "2025",
+      "designation": "Stago Instrument connection license",
+      "pdfPages": [
+        17
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "87152",
+      "edition": "2024",
+      "designation": "Workcell Max TLA Kit",
+      "pdfPages": [],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "87152",
+      "edition": "2025",
+      "designation": "Workcell Max TLA Kit",
+      "pdfPages": [
+        8
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "87506",
+      "edition": "2024",
+      "designation": "Loading Module",
+      "pdfPages": [
+        8
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "87506",
+      "edition": "2025",
+      "designation": "Loading Module",
+      "pdfPages": [
+        8
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "87507",
+      "edition": "2024",
+      "designation": "Dispatcher Module",
+      "pdfPages": [
+        8
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "87507",
+      "edition": "2025",
+      "designation": "Dispatcher Module",
+      "pdfPages": [
+        8
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "87508",
+      "edition": "2024",
+      "designation": "Long Track Module",
+      "pdfPages": [
+        8
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "87508",
+      "edition": "2025",
+      "designation": "Long Track Module",
+      "pdfPages": [
+        8
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "87509",
+      "edition": "2024",
+      "designation": "Instrument Transfer Module",
+      "pdfPages": [
+        8
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "87509",
+      "edition": "2025",
+      "designation": "Instrument Transfer Module",
+      "pdfPages": [
+        8
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "87510",
+      "edition": "2024",
+      "designation": "Hettich Centrifuge",
+      "pdfPages": [
+        8
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "87510",
+      "edition": "2025",
+      "designation": "Hettich Centrifuge",
+      "pdfPages": [
+        8
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "87511",
+      "edition": "2024",
+      "designation": "Short Track Module",
+      "pdfPages": [
+        8
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "87511",
+      "edition": "2025",
+      "designation": "Short Track Module",
+      "pdfPages": [
+        8
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "87512",
+      "edition": "2024",
+      "designation": "Output Module",
+      "pdfPages": [
+        8
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "87512",
+      "edition": "2025",
+      "designation": "Output Module",
+      "pdfPages": [
+        8
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "87513",
+      "edition": "2024",
+      "designation": "Dispatcher Module Stand Alone",
+      "pdfPages": [
+        8
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "87513",
+      "edition": "2025",
+      "designation": "Dispatcher Module Stand Alone",
+      "pdfPages": [
+        8
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "89377",
+      "edition": "2024",
+      "designation": "Visual Alarm Device",
+      "pdfPages": [
+        7,
+        11
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "89377",
+      "edition": "2025",
+      "designation": "Visual Alarm Device",
+      "pdfPages": [
+        7,
+        11
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "89451",
+      "edition": "2024",
+      "designation": "STA R Max LAS Spoiler",
+      "pdfPages": [
+        7
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "89451",
+      "edition": "2025",
+      "designation": "STA R Max LAS Spoiler",
+      "pdfPages": [
+        7
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "89462",
+      "edition": "2024",
+      "designation": "Right Side VAD Mount Kit",
+      "pdfPages": [
+        7
+      ],
+      "labelPosition": "same"
+    },
+    {
+      "ref": "89462",
+      "edition": "2025",
+      "designation": "Right Side VAD Mount Kit",
+      "pdfPages": [
+        7
+      ],
+      "labelPosition": "same"
+    }
+  ]
+}

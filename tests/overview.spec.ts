@@ -112,11 +112,11 @@ test('product passports keep catalogue and trading-role evidence separate under 
   await expect(passport).toBeVisible();
 });
 
-test('five catalogue passports retain leading-zero refs and separate edition scope on mobile',async({page})=>{
+test('catalogue passports retain existing leading-zero refs and separate edition scope on mobile',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto('/#/products');
   const pass=page.getByRole('region',{name:'Explore catalogue references'});
-  await expect(pass.getByRole('article')).toHaveCount(5);
+  await expect(pass.getByRole('article')).toHaveCount(30);
   for(const ref of ['00760','00797','00801','58832','58833']) {
     await expect(pass.getByRole('article',{name:'Catalogue reference '+ref})).toBeVisible();
   }
@@ -357,4 +357,27 @@ test('read exact FDA decision and source archive locator in-app at 320px without
   await page.goBack();
   await expect(record).toHaveCount(0);
   expect(outbound).toEqual([]);
+});
+
+test('order-table REF shows exact multi-page source and separate edition without outbound at 320px',async({page,context})=>{
+  const attempted:string[]=[];
+  await context.route('**/*',r=>{const u=new URL(r.request().url());if(u.hostname==='127.0.0.1')return r.continue();attempted.push(u.href);return r.abort();});
+  await page.setViewportSize({width:320,height:850});
+  await page.goto('/#/products?q=00741');
+  const pass=page.getByRole('article',{name:'Catalogue reference 00741'});
+  await expect(pass.getByRole('link',{name:/Open catalogue evidence/})).toHaveCount(2);
+  await pass.getByRole('link',{name:/2025 · English · North America/}).click();
+  const ref=page.getByRole('region',{name:'Facts recorded for this reference'});
+  await expect(ref.getByText('STA - Microtainer',{exact:true})).toBeVisible();
+  await expect(ref.getByText('PDF page(s) 5, 10, 13',{exact:true})).toBeVisible();
+  await expect(page.getByRole('region',{name:'Other parsed references in this file'}).getByRole('link')).toHaveCount(23);
+  await expect(page.getByText(/does not establish formulation, current product availability/)).toBeVisible();
+  await page.getByRole('link',{name:/STA - Microtainer · REF 00741 · 2024 · English · No region specified/}).click();
+  await expect(page).toHaveURL(/record=product-catalogue-order-2024-00741/);
+  await expect(page.getByText('Stago US-hosted product catalogue (2024)',{exact:true})).toBeVisible();
+  await expect(page.getByRole('region',{name:'File and review details'}).getByText('Not asserted',{exact:true})).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL(/record=product-catalogue-order-2025-00741/);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  expect(attempted).toEqual([]);
 });
