@@ -37,7 +37,7 @@
 | `data/stago/published/registrationlisting.json` | Projected subset | Related weekly-file projection [#43][p43] at exact FEI 2245451: **12/117** listings at its scoped registration key, 23 name records / 15 distinct name strings; the 288 legacy rows are a separate snapshot/grain (no 12/288 claim). The other FEIs and record links are not reconciled. |
 | `data/stago/refusals/public_evidence.json` | Projected subset | 2/2 exact direct FEI/date/product-code refusal observations represented at `#/trade` [#7][p7]; four of six archive groups independently replayed. [#13][p13] covers 240/240 scoped France/Ireland country-month checks for two exact identities, not the missing national ZIP groups. [#44][p44] adds one as-reported historical address, no new line. |
 | `data/stago/regulatory/product_index.json` | Projected subset | 8/35 independently sourced direct premarket decision keys [#30][p30] and an independently sourced weekly listing reader [#43][p43]. Its **386** distinct FEI/name/code/application combinations are not the **288** separate legacy listing rows and are not resolved by the 12/117 selected weekly cohort. No crosswalk through name or mere overlap. |
-| `data/stago/sds/index.json` | Reference only | [#38][p38] `#/evidence` unfiltered: both original manufacturer index PDFs (2/2), 118 dated pointer rows/73 REF strings reported on the pinned index, zero individual SDS originals/ingredients admitted in the bounded probe. No copy of the index database or missing-ingredient conclusion. |
+| `data/stago/sds/index.json` | Reference only | [#38][p38] `#/evidence` unfiltered: both original manufacturer index PDFs checked (2/2). The 118 dated pointer rows / 73 REF strings are inventory totals from the pinned legacy normalized JSON, not row-level checks against those PDFs. Zero individual SDS originals or ingredient claims admitted in the bounded probe. No copy of the index database or missing-ingredient conclusion. |
 | `data/stago/udi/catalogue.json` | Projected subset | Exact DI + public record-key intersection **4/162** [#25][p25], `#/products?q=87111&country=US`. Read distinct versions/labeler fields, not four products or market approvals. Remaining keys require independently verified record-specific scope. |
 | `data/stago/verified_510k_examples.json` | Projected subset | **6/9** exact K-number keys intersect current independently replayed decision cohort [#30][p30]. Other original PDFs/keys not accepted through this ledger. Separate exact imported decision fields from upstream associated REF or composition examples. |
 
@@ -69,7 +69,7 @@ node scripts/audit-importdemo-parity.mjs /path/to/ImportDemo docs/parity/importd
 node --test tests/importdemo-parity.test.mjs
 ```
 
-The 22 supporting artifacts are linked evidence, not additional runtime path rows. This check fails on a missing, extra or repeated path or unrecognized status:
+The 22 supporting artifacts are linked evidence, not additional runtime path rows. This check fails on a missing, extra or repeated path an unrecognized status or a missing, duplicate or misdirected Markdown reference:
 
 ```sh
 node --input-type=module - <<'JS'
@@ -82,7 +82,19 @@ const rows = [...doc.matchAll(/^\| `(data\/[^`]+)` \| ([^|]+) \|/gm)];
 assert.equal(rows.length, 34);
 assert.equal(new Set(rows.map(m => m[1])).size, 34);
 assert.deepEqual(new Set(rows.map(m => m[1])), expected);
-assert(rows.every(m => ['Projected subset','Reference only','Open','Excluded'].includes(m[2])));
+const dispositions = ['Projected subset', 'Reference only', 'Open', 'Excluded'];
+assert(rows.every(m => dispositions.includes(m[2])));
+assert.deepEqual(dispositions.map(status => rows.filter(m => m[2] === status).length), [11, 9, 11, 3]);
+const definitions = [...doc.matchAll(/^\[([\w-]+)\]: (\S+)$/gm)];
+const targets = new Map(definitions.map(([, label, href]) => [label, href]));
+assert.equal(targets.size, definitions.length, 'duplicate reference definitions');
+for (const [, label] of doc.matchAll(/\[[^\]\n]+\]\[([\w-]+)\]/g)) {
+  assert(targets.has(label), `unresolved reference: ${label}`);
+}
+for (const [label, href] of targets) {
+  const pr = /^p(\d+)$/.exec(label);
+  if (pr) assert.equal(href, `https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/${pr[1]}`);
+}
 JS
 ```
 
@@ -107,6 +119,7 @@ A changed disposition should cite the exact tested source key, route, replay and
 [p38]: https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/38
 [p39]: https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/39
 [p40]: https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/40
+[p42]: https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/42
 [p43]: https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/43
 [p44]: https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/44
 [p46]: https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/46
