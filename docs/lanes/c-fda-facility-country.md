@@ -1,0 +1,7 @@
+# C/I: Find the exact FDA facility address by filed country
+
+The [FDA facility source reader](c-fda-identity-receipt.md) already links nine checked FEIs. Its local filed-country controls split that same list into United States (3), France (2), Germany (1), Ireland (1), and Unassigned (2). Counts refer only to checked FEIs in this exact view, not company sites or worldwide presence. The controls derive the known country from the official as-filed facility address field, never from firm name, an older refusal record, ownership or geocoding. FEIs 3002806856 and 3009022753 stay unresolved and unassigned.
+
+The existing search and evidence-jurisdiction filter apply before local country choices. The FDA evidence jurisdiction is the United States even when the filed address is in France, Germany or Ireland. Selecting France locally leaves the top evidence filter as US, narrows the list to two existing links, and preserves the local choice on Back from either exact detail. Local selection itself adds no route; the same shareable FEI links and other evidence readers remain unchanged. No coordinates, map, network calls, dependencies, release data, pins, or Pages edits.
+
+Verify with `npm run validate && npm test && npm run build` and `npx playwright test tests/facility-country-coverage.spec.ts`. The 320px regression checks the France and unresolved drilldown, keyboard focus, independent outer filters, and Back without outbound traffic.

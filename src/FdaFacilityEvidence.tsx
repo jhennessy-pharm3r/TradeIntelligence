@@ -1,6 +1,8 @@
-import {useEffect,useRef} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import {FdaListingEvidence} from './FdaListingEvidence';
 import {FdaRecallEvidence} from './FdaRecallEvidence';
+import {FacilityCountryCoverage} from './FacilityCountryCoverage';
+import {facilityRecordsByFiledCountry,type FiledCountrySelection} from './facility-country-coverage';
 import {routeHref,type Route} from './model';
 import {facilityArchive,selectFacilityEvidence,type FacilityEvidenceRecord} from './fda-facility-evidence';
 
@@ -8,11 +10,16 @@ export function FdaFacilityEvidence({route,record}:{route:Route;record?:Facility
   const detailRef=useRef<HTMLElement>(null);
   useEffect(()=>{if(record)detailRef.current?.focus();},[record]);
   const matches=selectFacilityEvidence(route);
+  const scope=JSON.stringify([route.q,route.jurisdiction]);
+  const [countryView,setCountryView]=useState<{scope:string;selection:FiledCountrySelection}>();
+  const selection=countryView?.scope===scope?countryView.selection:'all';
+  const byCountry=facilityRecordsByFiledCountry(matches,selection);
   return <section className="ledger" aria-labelledby="fda-facility-title">
     <p className="kicker">PUBLIC SOURCE READER · UNITED STATES FDA</p>
     <h2 id="fda-facility-title">FDA facility address records</h2>
     <p>{facilityArchive.admittedFeis} of {facilityArchive.checkedFeis} candidate FDA establishment IDs (FEIs) have exact facility address records in this weekly file. {facilityArchive.unresolvedFeis} remain unresolved in this snapshot. This is not a count of company sites.</p>
-    <p>The evidence jurisdiction is the United States. A record’s address may be in another country.</p>
+    {record&&<p>The evidence jurisdiction is the United States. A record’s address may be in another country.</p>}
+    {!record&&<FacilityCountryCoverage records={matches} selection={selection} choose={selection=>setCountryView({scope,selection})}/>}
     {record?<article ref={detailRef} tabIndex={-1} className="detail" aria-labelledby="fda-facility-record-title">
       <a className="close" href={routeHref({...route,record:''})}>Close facility detail</a>
       <p className="kicker">FDA ESTABLISHMENT ID · {record.fei}</p>
@@ -45,8 +52,8 @@ export function FdaFacilityEvidence({route,record}:{route:Route;record?:Facility
         <dt>SHA-256</dt><dd><code>{facilityArchive.sha256}</code></dd>
       </dl></details>
       <p><a href={facilityArchive.url} target="_blank" rel="noreferrer">Open FDA registration ZIP (new tab)</a></p>
-    </article>:matches.length?<ul className="records" aria-label="FDA establishment IDs in view">
-      {matches.map(r=><li key={r.id}><a href={routeHref({...route,record:r.id})}><div>
+    </article>:byCountry.length?<ul className="records" aria-label="FDA establishment IDs in view">
+      {byCountry.map(r=><li key={r.id}><a href={routeHref({...route,record:r.id})}><div>
         <small>{r.kind==='facility'?'FDA facility address as filed':'Unresolved in this snapshot'}</small>
         <strong>{r.kind==='facility'?r.name:'FEI '+r.fei}</strong>
       </div>{r.kind==='facility'&&<span>{r.fei} ↗</span>}</a></li>)}
