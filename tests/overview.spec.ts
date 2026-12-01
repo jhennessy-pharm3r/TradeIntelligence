@@ -245,3 +245,26 @@ test('expired device authorization and later filing stay distinct, not an import
   await expect(role.getByText('Not established',{exact:true})).toHaveCount(2);
   await expect(page.getByText(/not a blanket renewal/)).toBeVisible();
 });
+
+test('exact U.S. device identifier opens local evidence and links to the other version without conflating the two',async({page})=>{
+  const outbound:string[]=[];
+  await page.setViewportSize({width:320,height:780});
+  await page.route('**/*',route=>{
+    if(new URL(route.request().url()).hostname==='127.0.0.1')return route.continue();
+    outbound.push(route.request().url());return route.abort();
+  });
+  await page.goto('/#/products?q=87111&country=US&record=gudid-03607450000030');
+  const identity=page.getByRole('region',{name:'AccessGUDID device identity'});
+  await expect(identity.getByText('03607450000030',{exact:true})).toBeVisible();
+  await expect(identity.getByText('V8',{exact:true})).toBeVisible();
+  await expect(identity.getByText('87111',{exact:true})).toBeVisible();
+  await expect(page.getByText(/not a purchase, a shipment, a manufacturing site/)).toBeVisible();
+  const related=page.getByRole('article',{name:'STA Coag Expert® V8'}).getByRole('link',{name:'STA Coag Expert® V7'});
+  await related.click();
+  await expect(identity.getByText('03607450871111',{exact:true})).toBeVisible();
+  await expect(identity.getByText('V7',{exact:true})).toBeVisible();
+  await page.goBack();
+  await expect(identity.getByText('V8',{exact:true})).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  expect(outbound).toEqual([]);
+});
