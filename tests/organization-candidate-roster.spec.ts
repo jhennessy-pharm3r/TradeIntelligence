@@ -126,3 +126,70 @@ for(const width of [1440,320]){
     await expect(detail).toContainText('30457843800026');
   });
 }
+
+test('320px roster summary has one state writer and reopens the same observation on new routes',async({page,context})=>{
+  await page.setViewportSize({width:320,height:860});
+  await page.goto('/#/organization?q=30457843800026');
+  const panel=page.getByRole('region',{name:title});
+  const summary=panel.getByText('Review roster evidence and gaps',{exact:true});
+  const detail=panel.getByRole('article',{name:'Reviewed administrative observation'});
+  const field=page.getByRole('search').getByLabel('Search published evidence');
+  await expect(detail).toBeVisible();
+  await context.setOffline(true);
+  // Observe the browser's actual keyboard-generated click after React handled it.
+  // An uncancelled default action would leave a second writer to <details>.open.
+  await summary.evaluate(summary=>{
+    window.addEventListener('click',event=>{
+      if(event.target===summary)summary.setAttribute('data-native-default',String(event.defaultPrevented));
+    },{once:true});
+  });
+  await summary.press('Enter');
+  await expect(summary).toHaveAttribute('data-native-default','true');
+  await expect(detail).toBeHidden();
+  await expect(summary).toBeFocused();
+  for(const key of ['304578438','SIRET 30457843800026','siren 304578438']){
+    await field.fill(key);
+    await field.press('Enter');
+    await expect(page).toHaveURL(url=>url.search===''&&new URLSearchParams(url.hash.split('?')[1]).get('q')===key);
+    await expect(detail).toBeVisible();
+    await expect(detail).toContainText('SIRET · 30457843800026');
+    await expect(field).toBeFocused();
+    await summary.press('Space');
+    await expect(detail).toBeHidden();
+  }
+  await page.goBack();
+  await expect(page).toHaveURL(/q=SIRET\+30457843800026$/);
+  await expect(detail).toBeVisible();
+  await page.goForward();
+  await expect(page).toHaveURL(/q=siren\+304578438$/);
+  await expect(detail).toBeVisible();
+  await detail.getByRole('link',{name:'Return to the discovery roster'}).press('Enter');
+  await expect(page).toHaveURL(/#\/organization$/);
+  await expect(panel.getByRole('list',{name:'Roster candidates in view'}).getByRole('listitem')).toHaveCount(41);
+});
+
+test('320px closing and submitting a new exact key in the same browser task reveals the result',async({page,context})=>{
+  await page.setViewportSize({width:320,height:860});
+  await page.goto('/#/organization?q=30457843800026');
+  const panel=page.getByRole('region',{name:title});
+  const detail=panel.getByRole('article',{name:'Reviewed administrative observation'});
+  const field=page.getByRole('search').getByLabel('Search published evidence');
+  await expect(detail).toBeVisible();
+  await context.setOffline(true);
+  await field.evaluate(input=>{
+    if(!(input instanceof HTMLInputElement)||!input.form)throw Error('Search form missing');
+    const summary=Array.from(document.querySelectorAll('summary')).find(
+      node=>node.textContent==='Review roster evidence and gaps');
+    if(!summary)throw Error('Roster disclosure missing');
+    // Keep activation and form submission within one task, as the old native
+    // toggle notification could be delivered after the next query had committed.
+    summary.click();
+    input.focus();
+    input.value='304578438';
+    input.form.requestSubmit();
+  });
+  await expect(page).toHaveURL(/#\/organization\?q=304578438$/);
+  await expect(detail).toBeVisible();
+  await expect(detail).toContainText('SIRET · 30457843800026');
+  await expect(field).toBeFocused();
+});

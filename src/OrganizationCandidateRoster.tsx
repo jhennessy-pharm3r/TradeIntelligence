@@ -86,13 +86,19 @@ function ObservationFacts({entry}:{entry:Observation}){
 export function OrganizationCandidateRoster({route}:{route:Route}){
   const mode=rosterMode(route);
   const {selected,observation,keyMatches,candidates}=rosterQuery(route);
-  const [open,setOpen]=useState(false);
+  const routeKey=routeHref(route);
+  const [listOpen,setListOpen]=useState(false);
+  const [manual,setManual]=useState<{routeKey:string;open:boolean}|null>(null);
   const [filter,setFilter]=useState<Disposition|''>('');
   const heading=useRef<HTMLHeadingElement>(null);
   const explicitObservation=observation&&route.q.trim().toLowerCase()===observation.observationId.toLowerCase();
   const detail=selected?.candidateId??(explicitObservation?observation?.observationId:undefined);
-  const reveal=selected?.candidateId??observation?.observationId??(keyMatches?.length?route.q:undefined);
-  useEffect(()=>{if(reveal)setOpen(true);},[reveal,route.q]);
+  const reveal=Boolean(selected||observation||keyMatches?.length);
+  // An exact result defaults open on this render, not after an asynchronous native
+  // toggle event. A manual choice applies only to the current visit, including on Back.
+  const currentOverride=manual?.routeKey===routeKey?manual:undefined;
+  if(manual&&!currentOverride)setManual(null);
+  const open=reveal?(currentOverride?.open??true):listOpen;
   useEffect(()=>{
     if(detail&&open&&!document.activeElement?.closest('[role="search"]'))heading.current?.focus();
   },[detail,open]);
@@ -110,13 +116,19 @@ export function OrganizationCandidateRoster({route}:{route:Route}){
     <h2 id="org-roster-title">Organization and facility discovery roster</h2>
     <p>{rosterScope.rows} discovery leads across {rosterScope.countries} inventory countries, not a count of legal entities or sites.</p>
     {mode==='entry'?<p><a href={link(route.q)}>View the discovery roster in all evidence jurisdictions</a>. Its inventory countries are not evidence jurisdictions.</p>:
-      <details open={open} onToggle={event=>setOpen(event.currentTarget.open)}>
-        <summary>Review roster evidence and gaps</summary>
+      <details open={open}>
+        <summary onClick={event=>{
+          // Native Enter/Space synthesize click. Cancel the browser's independent
+          // open mutation, leaving React as the only writer for this disclosure.
+          event.preventDefault();
+          if(reveal)setManual({routeKey,open:!open});
+          else setListOpen(!open);
+        }}>Review roster evidence and gaps</summary>
         <p>This optional view separates public administrative records from historical context and holds. No operating site, coordinate, parent, external partner, shipment or rate is established by these entries.</p>
         {selected||observation?
           <article aria-labelledby="org-roster-detail">
             <h3 id="org-roster-detail" ref={heading} tabIndex={-1}>{selected?selected.candidateId+' · '+dispositions[selected.disposition as Disposition]:'Reviewed administrative observation'}</h3>
-            <a href={link('')}>Return to the discovery roster</a>
+            <a href={link('')} onClick={()=>setListOpen(true)}>Return to the discovery roster</a>
             {selected&&<>
               <p>Inventory country: {countries.of(selected.inventoryCountry)}. {reason[selected.basis]}</p>
               {selected.nextCriterion&&<p><strong>Evidence still needed:</strong> {selected.nextCriterion}</p>}
@@ -140,7 +152,7 @@ export function OrganizationCandidateRoster({route}:{route:Route}){
             <ul>{keyMatches.map(o=><li key={o.observationId}><a href={link(o.observationId)}>
               {o.nameAsFiled} · {namespaces[o.recordKey.namespace]} {o.recordKey.value}
             </a></li>)}</ul>
-            <a href={link('')}>Return to the discovery roster</a>
+            <a href={link('')} onClick={()=>setListOpen(true)}>Return to the discovery roster</a>
           </section>:
           <>
             <p>{Object.entries(dispositions).map(([key,label])=>
