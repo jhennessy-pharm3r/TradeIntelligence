@@ -1,0 +1,51 @@
+{
+  "award.pdf": {
+    "url": "https://www.boamp.fr/telechargements/FILES/PDF/2025/12/25-141260.pdf",
+    "bytes": 2777990,
+    "sha256": "4574d58b506866c91b379cceebd60736263406ac14a04bd9c39a5dfe16408583",
+    "successful_equal_captures": 2
+  },
+  "award.json": {
+    "url": "https://boamp-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/boamp/records?where=idweb%3D%2225-141260%22&limit=2",
+    "bytes": 99617,
+    "sha256": "5759bf2d2568cd1a464000a454efc8813d0154782b2eb2ed8a2730a792ea817b",
+    "successful_equal_captures": 2
+  },
+  "award.xml": {
+    "url": "https://echanges.dila.gouv.fr/OPENDATA/BOAMP/FluxHistorique/Boamp_v240/2025/12/24/25-141260.xml",
+    "bytes": 463620,
+    "sha256": "6c36af4eaaff853f3765472576b8e76e9d55bab96c2645b51e4bc5276b6e42a1",
+    "successful_equal_captures": 1,
+    "repeat_outcome": "HTTP 503; no retry"
+  },
+  "registry-ugap.json": {
+    "url": "https://recherche-entreprises.api.gouv.fr/search?q=776056467&per_page=5&minimal=true",
+    "bytes": 884,
+    "sha256": "51fa258ed6b3891e0de237bcdcccd65724cfcb5ba8ac84e19c0b21d013cfbcde",
+    "successful_equal_captures": 2
+  },
+  "registry-holder.json": {
+    "url": "https://recherche-entreprises.api.gouv.fr/search?q=305151409&per_page=5&minimal=true",
+    "bytes": 826,
+    "sha256": "fdac6e5329326dc639a4d3c8d7af90165c76ec27ac2dda6621e5d34d0e5e585e",
+    "successful_equal_captures": 2
+  },
+  "registry-biocare.json": {
+    "url": "https://recherche-entreprises.api.gouv.fr/search?q=STAGO+BIOCARE&per_page=5&minimal=true",
+    "bytes": 817,
+    "sha256": "b010eff1317eb6e0ef41a27ecf01c5781fbb5d1773794a4d603f995f9473e657",
+    "successful_equal_captures": 2
+  },
+  "stago-brands.html": {
+    "url": "https://www.stago.com/stago-group/stago-group-brands-presentation/",
+    "bytes": 62718,
+    "sha256": "b67a521588956f9f64c4ea8559cd6992365ca459806af7e79f4f1251b4a2e1a4",
+    "successful_equal_captures": 2
+  },
+  "stago-key.html": {
+    "url": "https://www.stago.com/fr/chiffres-cles/",
+    "bytes": 66500,
+    "sha256": "dc5a4886662b8d6bbbf5011c58627daffe68578a2fb3e445fe9780bb07457b05",
+    "successful_equal_captures": 2
+  }
+}
