@@ -5,6 +5,7 @@ import './style.css';
 import {TradeReferenceEntry,TradeReferenceSwitch} from './TradeReference';
 import {Ft900MarketContext} from './Ft900MarketContext';
 import {FdaRoleScreen} from './FdaRoleScreen';
+import {FdaRegistrationReference} from './FdaRegistrationReference';
 import {ProductPassports} from './ProductPassports';
 import {EvidenceExport} from './EvidenceExport';
 import {catalogueLabel} from './catalogue-policy';
@@ -137,6 +138,7 @@ function App(){
             {route.page==='organization'&&(!route.record||facilityRecord)&&<FdaFacilityEvidence route={route} record={facilityRecord}/>}
             {route.page==='products'&&!route.record&&<ProductPassports release={release} route={route} renderLink={relatedLink}/>}
             {route.page==='regulation'&&!route.record&&<EofInvimaLotNotices route={route}/>}
+            {route.page==='regulation'&&!route.record&&<FdaRegistrationReference route={route}/>}
             {route.page==='regulation'&&<FdaRoleScreen/>}
             {route.page==='trade'&&<TradeReferenceEntry returnHref={routeHref(route)}/>}
             {route.page==='evidence'&&<EvidenceGlossary route={route}/>}
