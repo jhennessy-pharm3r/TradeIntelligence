@@ -1,0 +1,64 @@
+{
+  "schema": "accessgudid-destiny-max-identity-v1",
+  "publisher": "National Library of Medicine (AccessGUDID), FDA GUDID data",
+  "jurisdiction": "US",
+  "capturedOnUtc": "2026-12-02",
+  "coverage": {
+    "legacyIndexRows": 162,
+    "selected": 1,
+    "originalResponsesPerCaptureSet": 2,
+    "matchingCaptureSets": 2,
+    "accepted": 1,
+    "unresolved": 0,
+    "publishedToApp": 0
+  },
+  "discovery": {
+    "commit": "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf",
+    "path": "data/stago/udi/catalogue.json",
+    "sha256": "b5452db01fd99db00983a2c53ffe9ac27e5d04d9ccfa1229e72232a523e69b0c",
+    "ordinal": 108,
+    "earlierEquipmentReceiptSha256": {
+      "d-i-accessgudid-equipment/receipt.json": "e5ab71b8487bac38ba95d8eaa3392b77adb46437708804aafeef4279969afadf",
+      "d-i-accessgudid-options/receipt.json": "e7e67439e67d32a77794544d38b4a4529d3c51bd4dd4235813e3844247fe56d2"
+    }
+  },
+  "references": {
+    "officialDeviceLookupApi": "https://accessgudid.nlm.nih.gov/resources/developers/v3/device_lookup_api",
+    "terms": "https://accessgudid.nlm.nih.gov/terms"
+  },
+  "identity": {
+    "primaryDi": "05391521421081",
+    "issuingAgency": "GS1",
+    "publicDeviceRecordKey": "615eaf5a-e567-46db-9cb0-291253395b04",
+    "brand": "Destiny MAX Analyzer",
+    "reportedLabeler": "TCOAG IRELAND LIMITED",
+    "versionModelNumber": "M01000",
+    "catalogNumber": null,
+    "devicePublishDate": "2016-09-12",
+    "publicVersionNumber": 4,
+    "publicVersionDate": "2026-01-07"
+  },
+  "captures": {
+    "di": {
+      "fileName": "di.json",
+      "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=05391521421081",
+      "bytes": 2545,
+      "sha256": "faefc3c0692b4b980046eaf1de376ab4039173de82a04ce53f36f206754b9a0a",
+      "locator": "gudid.device and its one identifiers.identifier entry with deviceIdType=Primary"
+    },
+    "record_key": {
+      "fileName": "record_key.json",
+      "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?record_key=615eaf5a-e567-46db-9cb0-291253395b04",
+      "bytes": 2545,
+      "sha256": "faefc3c0692b4b980046eaf1de376ab4039173de82a04ce53f36f206754b9a0a",
+      "locator": "gudid.device and its one identifiers.identifier entry with deviceIdType=Primary"
+    }
+  },
+  "limits": [
+    "One public administrative device identity; two selectors of the same original record and publisher, not two observations.",
+    "As-filed labeler text is not an alias, legal entity, ownership, manufacturer, site, trading or cross-market join.",
+    "Version/model text and explicit catalogue null do not establish a commercial REF, another model or an exact SKU.",
+    "Device publication and public-version dates describe the source record, not manufacture, availability or current status/authorization.",
+    "No operating/reagent, technical, clinical, personal, GMDN, D&B or raw source content is published."
+  ]
+}
