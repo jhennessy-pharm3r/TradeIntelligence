@@ -1,13 +1,15 @@
 import {useId,useMemo,useRef,useState,useSyncExternalStore} from 'react';
 import type {Release,Route} from '../model';
 import {AtlasMap} from './AtlasMap';
+import {eligibleLocalContext,localContext,type PlaceContext} from './local-place-context';
 import {AtlasLayerGuide} from './AtlasLayerGuide';
 import {atlasPages,geographyName,selectAtlasCohort,type AtlasLayerId,type AtlasRow} from './geographic-atlas-model';
-import {atlasEvidenceHref,atlasWorkspacePermalink,readAtlasLocation,readAtlasRegional,readAtlasWorkspace,writeAtlasLocation,writeAtlasRegional,writeAtlasWorkspace,type AtlasLocation} from './atlas-location';
+import {atlasEvidenceHref,atlasWorkspacePermalink,readAtlasLocation,readAtlasRegional,readAtlasWorkspace,readLocalAtlasContext,writeAtlasLocation,writeAtlasRegional,writeAtlasWorkspace,writeLocalAtlasContext,type AtlasLocation} from './atlas-location';
 import leafletNotice from './leaflet-notice.txt?raw';
 import './geographic-atlas.css';
 
 declare const __RELEASE_CONTENT_SHA256__: string;
+const noLocalContext:PlaceContext[]=[];
 const noColor='#91a3a3';
 const exactRows=(rows:AtlasRow[],item:string,plural:string)=>rows.length+' '+(rows.length===1?item:plural);
 function scopedLabel(id:AtlasLayerId,rows:AtlasRow[]){
@@ -68,6 +70,12 @@ export function GeographicAtlas({release,route,country,onCountryChange}:Props){
   const displayed=useMemo(()=>layer?.inCountry.filter(row=>matches(row,query))??[],[layer,query]);
   const points=useMemo(()=>displayed.flatMap(row=>row.point?[row.point]:[]),[displayed]);
   const selectedPoint=points.find(point=>point.id===address);
+  const canShowLocal=!!eligibleLocalContext(localContext.id,workspace,selectedPoint?.id??'',country);
+  const activeLocal=eligibleLocalContext(readLocalAtlasContext(hash),workspace,selectedPoint?.id??'',country);
+  const toggleLocal=()=>{
+    const current=getHash(), target=writeLocalAtlasContext(current,activeLocal?'':localContext.id);
+    if(current!==target)window.location.hash=target;
+  };
   const publicPermalink=workspace?atlasWorkspacePermalink(window.location.href,selectedPoint?.id??''):'';
   if(!atlasPages.some(page=>page===route.page)||route.record||!layer)return null;
   const searched=layer.rows.filter(row=>matches(row,query));
@@ -123,11 +131,19 @@ export function GeographicAtlas({release,route,country,onCountryChange}:Props){
             <label><input type="checkbox" checked={regional} onChange={e=>setRegional(e.currentTarget.checked)}/> Regional basemap detail</label>
             <span>Reference only. Available when zoomed in.</span>
           </div>}
-          <AtlasMap countries={mapped} country={country} color={paints[layer.id]} expanded={expanded||workspace} workspace={workspace} regional={regional&&workspace} points={points} address={selectedPoint?.id??''} onAddressSelect={selectPoint}
+          {canShowLocal&&<div className="atlas-local-control">
+            <button type="button" aria-pressed={!!activeLocal} onClick={toggleLocal}>Lemgo area context</button>
+            {activeLocal&&<div>
+              <p>{activeLocal.properties.length} selected settlement outlines · {activeLocal.source} · captured {activeLocal.fetched}. Neutral basemap detail, not municipal boundaries, buildings or company evidence.</p>
+              <details><summary>Place names in this view</summary><p>{activeLocal.properties.map(row=>row.label).join(' · ')}</p></details>
+            </div>}
+          </div>}
+          <AtlasMap countries={mapped} country={country} color={paints[layer.id]} expanded={expanded||workspace} workspace={workspace} regional={regional&&workspace} localPlaces={activeLocal?.properties??noLocalContext} points={points} address={selectedPoint?.id??''} onAddressSelect={selectPoint}
             labelledBy={id+'map-assisted'} describedBy={id+'map-help'} onSelect={apply}/>
           <div className="atlas-legend">
             {layer.rule.geometry!=='none'&&<span><i className={layer.rule.geometry==='administrative-point'?'atlas-legend-point':undefined} style={{background:paints[layer.id]}}/> {layer.rule.geometry==='administrative-point'?'Mapped address point only':layer.label}</span>}
-            {workspace&&regional&&<>
+            {activeLocal&&<span className="atlas-map-settlement-key"><i/> Generalized settlement outline; not a company location</span>}
+            {workspace&&regional&&!activeLocal&&<>
               <span className="atlas-map-reference-key"><i/> Regional boundary context</span>
               <span className="atlas-map-water-key"><i/> River or lake context</span>
             </>}
@@ -181,6 +197,7 @@ export function GeographicAtlas({release,route,country,onCountryChange}:Props){
       </div>
     </div>
     <p className="atlas-attribution">Made with <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/" target="_blank" rel="noreferrer">Natural Earth</a> v5.1.1 · public domain, generalized de facto boundaries, not legal borders. Shading France includes its source’s separate French Guiana shape; the address rows themselves do not indicate a site there. Map engine: Leaflet 1.9.4. <a href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-populated-places/" target="_blank" rel="noreferrer">Natural Earth place labels</a> v5.1.2 are public-domain geographic context, not evidence records. There is no street or building map.</p>
+    {activeLocal&&<p className="atlas-attribution">Settlement context: <a href="https://www.distributions.informationgrid.eu/trefferanzeige?docuuid=2a6c3d93-9681-42dd-8f2e-60dc96b805e6" target="_blank" rel="noreferrer">GeoBasis NRW ATKIS Basis-DLM</a> · <a href="https://www.govdata.de/dl-de/zero-2-0" target="_blank" rel="noreferrer">DL-DE Zero 2.0</a>. Generalized display, not a complete local basemap or evidence of occupancy or activity.</p>}
     {workspace&&<p className="atlas-attribution"><a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noreferrer">Natural Earth public-domain terms</a>. Generalized 1:50m context: regional boundaries (v5.1.0; nine countries in this source), selected rivers and lakes (v5.0.0). For orientation only, not evidence or exact administrative, legal or water boundaries. Data and renderer run offline, without street tiles.</p>}
     {layer.id==='mapped-business-address'&&<p className="atlas-attribution">Public address point: GeoBasis NRW / Bezirksregierung Köln · <a href="https://www.opengeodata.nrw.de/produkte/geobasis/lk/akt/gebref_txt/" target="_blank" rel="noreferrer">official catalogue and DL-DE Zero 2.0 terms</a>. ETRS89 / UTM 32N displayed on the global map in WGS 84; measured positional accuracy is unknown.</p>}
     <details className="atlas-licence"><summary>Read the map engine licence</summary><pre>{leafletNotice}</pre></details>

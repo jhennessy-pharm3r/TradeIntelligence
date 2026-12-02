@@ -162,3 +162,11 @@
 .atlas-layer-guide td span{display:block;margin-top:.15rem}
 
 @media (max-width:375px){.atlas-table tbody th button{padding-inline:.34rem}}
+.atlas-local-control { display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:.45rem 0; }
+.atlas-local-control p { margin:.1rem 0;font-size:.82rem;color:#365c61; }
+.atlas-map .atlas-local-label { color:#284941;font-size:.8rem;font-weight:670;text-shadow:1px 1px #e9f2ee; }
+.atlas-map-settlement-key i{background:#c6ded0;border-style:dashed}
+
+.atlas-local-control summary{font-size:.81rem;color:#365c61;cursor:pointer}
+.geographic-atlas-workspace .atlas-map.atlas-map-local{height:clamp(17rem,46vh,35rem)}
+@media(max-width:760px){.geographic-atlas-workspace .atlas-map.atlas-map-local{height:clamp(15rem,35vh,23rem)}}

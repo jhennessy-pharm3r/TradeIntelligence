@@ -1,8 +1,10 @@
 import {parseRoute,routeHref,type Route} from '../model.ts';
 import {atlasIsAvailable,dashboardGeography,dashboardRouteHref} from '../dashboard-route.ts';
+import {localContext,type LocalContextId} from './local-place-context.ts';
 import {admittedAddressId} from './mapped-address-atlas.ts';
 import {atlasLayerIds,defaultAtlasLayer,type AtlasLayerId} from './geographic-atlas-model.ts';
 
+const localContextParam='at-atlas-local';
 const basemapParam='at-atlas-basemap';
 const layerParam='at-atlas-layer',searchParam='at-atlas-search',viewParam='at-atlas-view',addressParam='at-atlas-address';
 const parse=(hash:string)=>hash.split('?',2);
@@ -19,6 +21,7 @@ export function writeAtlasLocation(hash:string,page:Route['page'],state:Partial<
   const [base,query]=parse(hash);
   const params=new URLSearchParams(query);
   if(state.layer&&atlasLayerIds.includes(state.layer)){
+    if(state.layer!=='mapped-business-address')params.delete(localContextParam);
     if(state.layer===defaultAtlasLayer(page))params.delete(layerParam);else params.set(layerParam,state.layer);
   }
   if(state.search!==undefined){
@@ -68,14 +71,24 @@ export function writeAtlasWorkspace(hash:string,state:Partial<{workspace:boolean
   const [base,query]=parse(hash);
   const params=new URLSearchParams(query);
   if(state.workspace!==undefined){
-    if(state.workspace)params.set(viewParam,'workspace');else params.delete(viewParam);
+    if(state.workspace)params.set(viewParam,'workspace');else {params.delete(viewParam);params.delete(localContextParam);}
   }
   if(state.address!==undefined){
-    if(state.address===admittedAddressId)params.set(addressParam,admittedAddressId);else params.delete(addressParam);
+    if(state.address===admittedAddressId)params.set(addressParam,admittedAddressId);else {params.delete(addressParam);params.delete(localContextParam);}
   }
   return base+(params.size?'?'+params.toString():'');
 }
 
+
+export function readLocalAtlasContext(hash:string):LocalContextId|''{
+  const x=new URLSearchParams(parse(hash)[1]).getAll(localContextParam);
+  return x.length===1&&x[0]===localContext.id?localContext.id:'';
+}
+export function writeLocalAtlasContext(hash:string,context:LocalContextId|''){
+  const [base,query]=parse(hash),params=new URLSearchParams(query);
+  if(context===localContext.id)params.set(localContextParam,context);else params.delete(localContextParam);
+  return base+(params.size?'?'+params.toString():'');
+}
 
 /** A deliberate public copy target; never use the current URL as the share text. */
 export function atlasWorkspacePermalink(href:string,visibleSelectedAddress:string){
