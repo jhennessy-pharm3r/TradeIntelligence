@@ -14,11 +14,12 @@ const scope=parseRoute('#/products?country=US');
 const ids=['05391521421081','05391521421029','05391521421005','05391521421012'];
 const matches=q=>evidence({...scope,q}).map(r=>r.identity.primaryDi);
 
-test('four independent cards retain all three #126 identities, locators and verified nulls without repository-only evidence',()=>{
+test('the four prior independent cards retain all three #126 identities, locators and verified nulls without repository-only evidence',()=>{
   assert.equal(createHash('sha256').update(source).digest('hex'),'0332fbcf929e30c49b6556acd40e21559433f0b7b8e3b32e8ebeda29460fccf4');
-  assert.deepEqual(matches(''),ids);
-  assert.equal(new Set(evidence(scope).map(r=>r.identity.publicDeviceRecordKey)).size,4);
-  assert.deepEqual(evidence(scope).slice(1),packet.records.map(({identity,captures:{di,record_key:key}})=>{
+  assert.deepEqual(matches('').slice(0,4),ids);
+  assert.equal(matches('').length,6);
+  assert.equal(new Set(evidence(scope).map(r=>r.identity.publicDeviceRecordKey)).size,6);
+  assert.deepEqual(evidence(scope).slice(1,4),packet.records.map(({identity,captures:{di,record_key:key}})=>{
     assert.equal(di.sha256,key.sha256);
     assert.equal(di.bytes,key.bytes);
     assert.equal(identity.reportedLabeler,'TCOAG IRELAND LIMITED');

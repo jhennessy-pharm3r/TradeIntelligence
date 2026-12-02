@@ -183,6 +183,7 @@ test('supporting archive proof is absent from evidence exports',async({page})=>{
     const text=Buffer.concat(buffers).toString('utf8');
     if(format==='JSON')expect(()=>JSON.parse(text)).not.toThrow();
     expect(text).not.toMatch(/"rows":\s*(91411|129639)|same_name_no_usable_fei|Original FDA Refusal Archives audit/);
+    expect(text).not.toContain('443c6bdb027cee14e85ce57e5f78e765e05ead8c693bea332f6bb9587d46e2f2');
   }
 });
 
