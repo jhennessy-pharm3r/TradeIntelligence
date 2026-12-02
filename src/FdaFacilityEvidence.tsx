@@ -3,16 +3,26 @@ import {FdaListingEvidence} from './FdaListingEvidence';
 import {selectFdaListingEvidence} from './fda-listing-evidence';
 import {FdaRecallEvidence} from './FdaRecallEvidence';
 import {FdaDeclaredPairEvidence} from './FdaDeclaredPairEvidence';
+import {MappedBusinessAddressEvidence} from './MappedBusinessAddressEvidence';
+import {selectMappedBusinessAddress} from './mapped-business-address';
 import {FacilityCountryCoverage} from './FacilityCountryCoverage';
 import {facilityRecordsByFiledCountry,type FiledCountrySelection} from './facility-country-coverage';
 import {routeHref,type Route} from './model';
 import {facilityArchive,selectFacilityEvidence,type FacilityEvidenceRecord} from './fda-facility-evidence';
 
+declare const __RELEASE_CONTENT_SHA256__: string;
+
 export function FdaFacilityEvidence({route,record}:{route:Route;record?:FacilityEvidenceRecord}){
   const detailRef=useRef<HTMLElement>(null);
-  useEffect(()=>{if(record)detailRef.current?.focus();},[record]);
+  useEffect(()=>{
+    const detail=detailRef.current;
+    // Native Back can restore a nested opener in the shared layout effect.
+    // The article is the entry fallback, not a replacement for that focus.
+    if(record&&detail&&!detail.contains(document.activeElement))detail.focus();
+  },[record]);
   const matches=selectFacilityEvidence(route);
   const listing=record?selectFdaListingEvidence(record,facilityArchive.sha256):undefined;
+  const mappedAddress=record?selectMappedBusinessAddress(route,record,facilityArchive.sha256,__RELEASE_CONTENT_SHA256__):undefined;
   const scope=JSON.stringify([route.q,route.jurisdiction]);
   const [countryView,setCountryView]=useState<{scope:string;selection:FiledCountrySelection}>();
   const [outlinesOpen,setOutlinesOpen]=useState(false);
@@ -44,6 +54,7 @@ export function FdaFacilityEvidence({route,record}:{route:Route;record?:Facility
           <dt>Source location</dt><dd>{record.locator}</dd>
         </dl>
         <p>The as-filed expiry year is not a registration date or proof of current registration status. One returned device-listing record in openFDA (dataset date {record.corroborationDate}) corroborated the selected identity and address fields. This address cross-check did not verify product listings or roles.</p>
+        {mappedAddress&&<MappedBusinessAddressEvidence view={mappedAddress}/>}
         {listing&&<FdaListingEvidence evidence={listing}/>}
         <FdaRecallEvidence record={record}/>
         <FdaDeclaredPairEvidence key={record.id} record={record} route={route}/>
