@@ -5,6 +5,7 @@ import './style.css';
 import {TradeReferenceEntry,TradeReferenceSwitch} from './TradeReference';
 import {FdaRoleScreen} from './FdaRoleScreen';
 import {ProductPassports} from './ProductPassports';
+import {EvidenceExport} from './EvidenceExport';
 import {catalogueLabel} from './catalogue-policy';
 import {CatalogueSourceReader} from './CatalogueSourceReader';
 import {OrganizationStructure,FunctionalRoleDetails} from './OrganizationStructure';
@@ -90,6 +91,7 @@ function App(){
               <label>Evidence jurisdiction<select value={route.jurisdiction} onChange={e=>go({jurisdiction:e.target.value})}><option value="">All in this release</option>{[...new Set([...countries,...(route.jurisdiction?[route.jurisdiction]:[])])].map(c=><option key={c} value={c}>{countryName(c)}</option>)}</select></label>
               {filtering&&<a href={routeHref({...route,q:'',jurisdiction:'',record:''})}>Clear filters</a>}
             </form>
+            {route.page==='evidence'&&<EvidenceExport release={release} route={route}/>}
 
             {route.page==='overview'&&<section className="brief" aria-label="Evidence at a glance">
               <div><p className="kicker">EVIDENCE AT A GLANCE</p><h2>What’s supported by public records?</h2><p>These counts describe the evidence in view, not Stago’s full footprint, portfolio, or trade activity.</p></div>
