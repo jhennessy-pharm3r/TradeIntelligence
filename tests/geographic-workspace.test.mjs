@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {validateRelease} from '../src/model.ts';
 import {selectAtlasCohort} from '../src/atlas/geographic-atlas-model.ts';
 import {admittedAddressId,mappedAddressAtlasRows} from '../src/atlas/mapped-address-atlas.ts';
-import {readAtlasWorkspace,writeAtlasWorkspace,atlasEvidenceHref} from '../src/atlas/atlas-location.ts';
+import {readAtlasWorkspace,writeAtlasWorkspace,atlasEvidenceHref,atlasWorkspacePermalink} from '../src/atlas/atlas-location.ts';
 import {visibleContextLabels} from '../src/atlas/context-labels.ts';
 
 const releaseBytes=readFileSync('public/data/release.json');
@@ -57,4 +57,20 @@ test('neutral place labels pin the bounded public-domain output and are never ev
   const c=visibleContextLabels(0,420,250,(_,lon)=>({x:205+lon/5,y:110}));
   assert.equal(c.length,1);assert.equal(c[0].kind,'country');
   assert.deepEqual(visibleContextLabels(2,320,240,()=>({x:-200,y:-200})),[]);
+});
+
+test('public workspace permalinks reconstruct the allowlist rather than copying an analyst URL',()=>{
+  const full='https://user:password@example.test/TradeIntelligence/?authorization=OUTER-DUMMY#/organization?q=GLOBAL-DUMMY&country=US&record=arbitrary-id&geo=DE&at-atlas-view=workspace&at-atlas-layer=mapped-business-address&at-atlas-search=ATLAS-DUMMY&at-register-search=TABLE-DUMMY&at-atlas-address='+admittedAddressId;
+  const scrubbed='https://example.test/TradeIntelligence/#/organization?geo=DE&at-atlas-layer=mapped-business-address&at-atlas-view=workspace';
+  assert.equal(atlasWorkspacePermalink(full,''),scrubbed);
+  assert.equal(atlasWorkspacePermalink(full,admittedAddressId),scrubbed+'&at-atlas-address='+admittedAddressId);
+  assert.equal(atlasWorkspacePermalink(full.replace('geo=DE','geo=DE&geo=FR').replace('at-atlas-address='+admittedAddressId,'at-atlas-address=unknown-id'),admittedAddressId),
+    'https://example.test/TradeIntelligence/#/organization?at-atlas-layer=mapped-business-address&at-atlas-view=workspace');
+  assert.equal(atlasWorkspacePermalink(full.replace('geo=DE','geo=FR'),admittedAddressId),
+    'https://example.test/TradeIntelligence/#/organization?geo=FR&at-atlas-layer=mapped-business-address&at-atlas-view=workspace');
+  assert.equal(atlasWorkspacePermalink(full.replace('mapped-business-address','hazard'),admittedAddressId),
+    'https://example.test/TradeIntelligence/#/organization?geo=DE&at-atlas-layer=hazard&at-atlas-view=workspace');
+  assert.equal(atlasWorkspacePermalink(full.replace('#/organization','#/products'),''),'');
+  assert.equal(atlasWorkspacePermalink(full.replace('at-atlas-view=workspace','at-atlas-view=workspace&at-atlas-view=workspace'),''),'');
+  assert.equal(atlasWorkspacePermalink('not-a-URL',''),'');
 });

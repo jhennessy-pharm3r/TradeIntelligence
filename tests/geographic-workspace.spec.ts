@@ -104,3 +104,34 @@ test('direct workspace from Organization and Trade keeps legacy and geographic s
   await expect(atlas.locator('path[data-atlas-address]')).toHaveCount(0);
   await expect(atlas.locator('tbody tr')).toHaveCount(2);
 });
+
+
+test('explicit public permalink excludes analyst search, outer query, and unsupported row IDs without sending',async({page,context})=>{
+  const outside:string[]=[];
+  await context.route('**/*',r=>{
+    if(new URL(r.request().url()).hostname==='127.0.0.1')return r.continue();
+    outside.push(r.request().url());return r.abort();
+  });
+  await page.goto('/?outerDummy=OUTER-DUMMY#/organization?q=GLOBAL-DUMMY&country=US&geo=DE&at-atlas-view=workspace&at-atlas-layer=mapped-business-address&at-atlas-search=ATLAS-DUMMY&at-register-search=TABLE-DUMMY&at-atlas-address=unapproved-id');
+  const atlas=page.getByRole('region',{name:'Global evidence atlas',exact:true});
+  const details=atlas.getByText('Public permalink',{exact:true});
+  await expect(details).toBeVisible();
+  await context.setOffline(true);
+  const original=page.url();
+  await details.press('Enter');
+  const value=atlas.getByLabel('Public workspace URL');
+  const scrubbed=new URL('/#/organization?geo=DE&at-atlas-layer=mapped-business-address&at-atlas-view=workspace',original).href;
+  await expect(value).toHaveValue(scrubbed);
+  await expect(atlas.getByText(/Copying your current browser address includes any submitted searches/)).toBeVisible();
+  await atlas.getByRole('button',{name:'Select permalink',exact:true}).press('Enter');
+  await expect(value).toBeFocused();
+  expect(await value.evaluate(input=>({text:input.value,start:input.selectionStart,end:input.selectionEnd})))
+    .toEqual({text:scrubbed,start:0,end:scrubbed.length});
+  expect(page.url()).toBe(original);
+  await page.evaluate(()=>location.hash='#/organization?q=Lemgo&country=US&geo=DE&at-atlas-view=workspace&at-atlas-layer=mapped-business-address&at-atlas-search=3003943960&at-atlas-address=fda-facility-3003943960');
+  await expect(value).toHaveValue(scrubbed+'&at-atlas-address=fda-facility-3003943960');
+  await page.goBack();
+  await expect(page).toHaveURL(original);
+  await expect(value).toHaveValue(scrubbed);
+  expect(outside).toEqual([]);
+});

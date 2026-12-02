@@ -137,3 +137,9 @@
 .atlas-map .atlas-point-tooltip strong, .atlas-map .atlas-point-tooltip strong+span { display:block; }
 .atlas-map path.atlas-address-point:focus:not(:focus-visible) { outline:none; }
 .atlas-map path.atlas-address-point:focus-visible { outline:3px solid #ac542f; outline-offset:2px; }
+
+.atlas-permalink { margin:.5rem 0; padding:.45rem .65rem; border:1px solid #cedbd8; border-radius:.55rem; font-size:.82rem; }
+.atlas-permalink summary { cursor:pointer; font-weight:650; }
+.atlas-permalink p { margin:.35rem 0; }
+.atlas-permalink div { display:flex; flex-wrap:wrap; gap:.35rem; align-items:center; }
+.atlas-permalink input { flex:1 1 18rem; min-width:0; padding:.45rem; border:1px solid #809c9a; border-radius:.45rem; }

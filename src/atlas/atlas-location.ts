@@ -1,4 +1,5 @@
-import type {Route} from '../model.ts';
+import {parseRoute,routeHref,type Route} from '../model.ts';
+import {atlasIsAvailable,dashboardGeography,dashboardRouteHref} from '../dashboard-route.ts';
 import {admittedAddressId} from './mapped-address-atlas.ts';
 import {atlasLayerIds,defaultAtlasLayer,type AtlasLayerId} from './geographic-atlas-model.ts';
 
@@ -61,4 +62,25 @@ export function writeAtlasWorkspace(hash:string,state:Partial<{workspace:boolean
     if(state.address===admittedAddressId)params.set(addressParam,admittedAddressId);else params.delete(addressParam);
   }
   return base+(params.size?'?'+params.toString():'');
+}
+
+
+/** A deliberate public copy target; never use the current URL as the share text. */
+export function atlasWorkspacePermalink(href:string,visibleSelectedAddress:string){
+  let url:URL;try{url=new URL(href);}catch{return '';}
+  if(url.protocol!=='https:'&&url.protocol!=='http:')return '';
+  const scope=readAtlasWorkspace(url.hash);
+  const page=parseRoute(url.hash).page;
+  if(!scope.workspace||!atlasIsAvailable(page))return '';
+  const route:Route={page,q:'',jurisdiction:'',record:''};
+  const geography=dashboardGeography(url.hash);
+  const source=new URLSearchParams(parse(url.hash)[1]);
+  const requested=source.getAll(layerParam);
+  const layer=atlasLayerIds.find(key=>requested.length===1&&requested[0]===key)??defaultAtlasLayer(page);
+  const address=layer==='mapped-business-address'&&(!geography||geography==='DE')&&
+    scope.address===admittedAddressId&&visibleSelectedAddress===admittedAddressId?admittedAddressId:'';
+  const base=geography?dashboardRouteHref(route,geography):routeHref(route);
+  url.hash=writeAtlasWorkspace(writeAtlasLocation(base,page,{layer}),{workspace:true,address});
+  url.search='';url.username='';url.password='';
+  return url.href;
 }

@@ -2,7 +2,7 @@ import {useId,useMemo,useRef,useState,useSyncExternalStore} from 'react';
 import type {Release,Route} from '../model';
 import {AtlasMap} from './AtlasMap';
 import {atlasPages,geographyName,selectAtlasCohort,type AtlasLayerId,type AtlasRow} from './geographic-atlas-model';
-import {atlasEvidenceHref,readAtlasLocation,readAtlasWorkspace,writeAtlasLocation,writeAtlasWorkspace,type AtlasLocation} from './atlas-location';
+import {atlasEvidenceHref,atlasWorkspacePermalink,readAtlasLocation,readAtlasWorkspace,writeAtlasLocation,writeAtlasWorkspace,type AtlasLocation} from './atlas-location';
 import leafletNotice from './leaflet-notice.txt?raw';
 import './geographic-atlas.css';
 
@@ -40,6 +40,7 @@ type Props={release:Release;route:Route;country:string;onCountryChange:(country:
 export function GeographicAtlas({release,route,country,onCountryChange}:Props){
   const id=useId();
   const field=useRef<HTMLInputElement>(null);
+  const publicField=useRef<HTMLInputElement>(null);
   const hash=useSyncExternalStore(subscribeHash,getHash,()=> '');
   const [expanded,setExpanded]=useState(false);
   const [panelOpen,setPanelOpen]=useState(true);
@@ -58,6 +59,7 @@ export function GeographicAtlas({release,route,country,onCountryChange}:Props){
   const displayed=useMemo(()=>layer?.inCountry.filter(row=>matches(row,query))??[],[layer,query]);
   const points=useMemo(()=>displayed.flatMap(row=>row.point?[row.point]:[]),[displayed]);
   const selectedPoint=points.find(point=>point.id===address);
+  const publicPermalink=workspace?atlasWorkspacePermalink(window.location.href,selectedPoint?.id??''):'';
   if(!atlasPages.some(page=>page===route.page)||route.record||!layer)return null;
   const searched=layer.rows.filter(row=>matches(row,query));
   const keys=[...new Set(searched.flatMap(row=>row.country?[row.country]:[]))].sort((a,b)=>geographyName(a).localeCompare(geographyName(b)));
@@ -86,6 +88,13 @@ export function GeographicAtlas({release,route,country,onCountryChange}:Props){
         </button>}
       </div>
     </div>
+    {publicPermalink&&<details className="atlas-permalink">
+      <summary>Public permalink</summary>
+      <p>This link excludes searches and other analysis filters. Copying your current browser address includes any submitted searches.</p>
+      <label htmlFor={id+'public-permalink'}>Public workspace URL</label>
+      <div><input id={id+'public-permalink'} ref={publicField} value={publicPermalink} readOnly/>
+        <button type="button" onClick={()=>{publicField.current?.focus();publicField.current?.select();}}>Select permalink</button></div>
+    </details>}
     <div id={id+'atlas-body'} className={'atlas-body'+(expanded?' atlas-expanded':'')+(workspace&&!panelOpen?' atlas-panel-closed':'')}>
       <div className="atlas-controls">
         <label><span id={id+'layer-label'}>Evidence layer</span> <select aria-labelledby={id+'layer-label'} value={activeLayer} onChange={e=>applyAtlas({layer:e.currentTarget.value as AtlasLayerId})}>
