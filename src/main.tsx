@@ -41,6 +41,7 @@ import {corporateKinds} from './partner-policy';
 import {ExecutiveCoverage} from './ExecutiveCoverage';
 import {executiveQuestionCohorts} from './executive-question-cohorts';
 import {EvidenceGlossary} from './EvidenceGlossary';
+import {PartnerLeadEvidence} from './PartnerLeadEvidence';
 import {UdiLabelerScreen} from './UdiLabelerScreen';
 import {useFindingFocus} from './finding-focus';
 import {useEvidenceSearchRoute} from './route-search';
@@ -173,7 +174,7 @@ function App(){
             {route.page==='regulation'&&<FdaRoleScreen/>}
             {route.page==='trade'&&<GermanyRefusalReport/>}
             {route.page==='trade'&&<TradeReferenceEntry returnHref={routeHref(route)}/>}
-            {route.page==='evidence'&&<EvidenceGlossary route={route}/>}
+            {route.page==='evidence'&&<><EvidenceGlossary route={route}/><PartnerLeadEvidence route={route}/></>}
             {route.page==='products'&&!route.record&&<CanadaEquipmentEvidence route={route}/>}
             {route.page==='products'&&!route.record&&<BrazilEquipmentEvidence route={route}/>}
             {route.page==='products'&&!route.record&&<UtHealthOrderEvidence route={route}/>}

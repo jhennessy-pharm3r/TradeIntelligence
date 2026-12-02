@@ -1,0 +1,204 @@
+{
+  "sourceCommit": "3adb1698af55f662b1f98a00215190a064a41642",
+  "reviewedOn": "2026-12-02",
+  "qualified": 0,
+  "leads": [
+    {
+      "id": "pk-martin-dow-specialities",
+      "name": "Martin Dow Specialities",
+      "context": "Pakistan",
+      "role": "Three medical-device board rows name an importer. These are reported roles, not shipments or customs records.",
+      "hold": "The board's establishment key and the separately reported company registration number have not been linked by a verified legal record. Control on the meeting dates is not established.",
+      "next": "A public filing tying establishment ELI-00160 to the exact legal company and identifying its controlling owner on the meeting dates.",
+      "sources": [
+        {
+          "publisher": "Drug Regulatory Authority of Pakistan",
+          "type": "Board minutes",
+          "access": "original-bytes",
+          "date": "2025-06-30",
+          "dateMeaning": "Meeting",
+          "locator": "92nd meeting, physical page 6, row 6 · ELI-00160"
+        },
+        {
+          "publisher": "Drug Regulatory Authority of Pakistan",
+          "type": "Board minutes",
+          "access": "original-bytes",
+          "date": "2025-07-16",
+          "dateMeaning": "Meeting",
+          "locator": "93rd meeting, physical page 27, rows 20–21 · ELI-00160"
+        }
+      ]
+    },
+    {
+      "id": "sa-mediserv",
+      "name": "MediServ",
+      "context": "Saudi Arabia",
+      "role": "Two safety notices list a combined representative/distributor role.",
+      "hold": "The notices do not settle whether the listed company and the Stago affiliate are the same legal entity, or who controlled the listed company at the time.",
+      "next": "A dated Saudi public registration or ownership filing that distinguishes the entities and identifies who controlled the reported company at the time.",
+      "sources": [
+        {
+          "publisher": "Saudi Food and Drug Authority",
+          "type": "Safety notice",
+          "access": "original-bytes",
+          "date": "2025-09-14",
+          "dateMeaning": "Publication, not appointment",
+          "locator": "WU2538, physical page 3, alert SA-07-09-25-1038"
+        },
+        {
+          "publisher": "Saudi Food and Drug Authority",
+          "type": "Safety notice",
+          "access": "original-bytes",
+          "date": "2026-02-15",
+          "dateMeaning": "Publication, not appointment",
+          "locator": "WU2608, physical page 2, alert SA-09-02-26-1249"
+        }
+      ]
+    },
+    {
+      "id": "vn-medigroup-vietnam",
+      "name": "Medigroup Vietnam",
+      "context": "Vietnam",
+      "role": "A limited registration letter and a later company filing are distinct. The later filing does not extend the letter.",
+      "hold": "An additional official indexed declaration identifies a filer field, not a parent or shareholder. The original file for that indexed item was not verified.",
+      "next": "A public company extract for the exact legal identifier showing who controlled the company at each relevant role date.",
+      "sources": [
+        {
+          "publisher": "Stago",
+          "type": "Filed authorization",
+          "access": "official-index",
+          "portal": "Vietnam Ministry of Health",
+          "canonicalSourceId": "vn-annex-70516871",
+          "date": "2024-10-25",
+          "dateMeaning": "Letter",
+          "locator": "Authorization file 70516871; validity reported through 2025-12-31"
+        },
+        {
+          "publisher": "Medigroup Vietnam",
+          "type": "Submitted declaration",
+          "access": "official-index",
+          "portal": "Vietnam Ministry of Health",
+          "canonicalSourceId": "vn-declaration-632785",
+          "date": "2026-04-29",
+          "dateMeaning": "Filing",
+          "locator": "Declaration 632785"
+        },
+        {
+          "publisher": "Medigroup Vietnam",
+          "type": "Submitted declaration",
+          "access": "official-index",
+          "portal": "Vietnam Ministry of Health",
+          "date": "2026-09-11",
+          "dateMeaning": "Date in indexed declaration",
+          "locator": "Declaration 701567, dossier 777422; tax-or-permit field 0312949234, distinct from portal key 2370"
+        }
+      ]
+    },
+    {
+      "id": "fr-sd-innovation",
+      "name": "SD Innovation",
+      "context": "France identity · Vietnam filing",
+      "role": "SD Innovation’s family page describes Stago as a distributor. Separately, an indexed Medigroup filing names the reported manufacturer at Frouard.",
+      "hold": "The Frouard registration is an administrative lead. An exact legal-identity link to the manufacturer named in the Vietnam filing has not been verified. The second French company has the same name but is not a match to the reported role. Neither record proves ownership.",
+      "next": "A dated controlling-owner record for the correct French identifier and a source that identifies the exact Stago legal party and commercial role.",
+      "sources": [
+        {
+          "publisher": "SD Innovation",
+          "type": "First-party family page",
+          "access": "first-party-record",
+          "canonicalSourceId": "sd-aggregometer",
+          "date": "2019-08-01",
+          "dateMeaning": "Page update, not agreement start",
+          "locator": "Aggregometer family listing"
+        },
+        {
+          "publisher": "Medigroup Vietnam",
+          "type": "Submitted declaration",
+          "access": "official-index",
+          "portal": "Vietnam Ministry of Health",
+          "canonicalSourceId": "vn-declaration-651213",
+          "date": "2026-05-26",
+          "dateMeaning": "Filing",
+          "locator": "Declaration 651213, manufacturer field"
+        },
+        {
+          "publisher": "INSEE Sirene",
+          "type": "Administrative identity lead",
+          "access": "original-bytes",
+          "date": "2004-01-01",
+          "dateMeaning": "Registry creation, not role or ownership date",
+          "locator": "Frouard SIREN 451465231"
+        },
+        {
+          "publisher": "INSEE Sirene",
+          "type": "Separate same-name control",
+          "access": "original-bytes",
+          "date": "2025-11-07",
+          "dateMeaning": "Registry creation, not role or ownership date",
+          "locator": "Neuilly-sur-Seine SIREN 993815505; not a role match"
+        }
+      ]
+    },
+    {
+      "id": "fi-triolab-oy",
+      "name": "Triolab Oy",
+      "context": "Finland identity · Estonia procurement",
+      "role": "The procurement award is for an Estonian hospital buyer, not a Stago contract.",
+      "hold": "GLEIF reports direct and ultimate consolidation with AddLife entities, but both relationship registrations are lapsed and were supplied by the entity. This is not verified current legal control, or proof of control at the award date.",
+      "next": "A dated source naming the exact Stago counterparty and commercial role, with affirmative evidence of external control at that date.",
+      "sources": [
+        {
+          "publisher": "Publications Office of the European Union · Tenders Electronic Daily (TED)",
+          "type": "Public procurement award notice",
+          "access": "original-bytes",
+          "date": "2026-02-19",
+          "dateMeaning": "Hospital contract conclusion",
+          "locator": "TED 136730-2026 (OJ S 40/2026), lot LOT-0000, contract CON-0001"
+        },
+        {
+          "publisher": "Global Legal Entity Identifier Foundation",
+          "type": "Consolidation records",
+          "access": "original-bytes",
+          "date": "2023-08-09",
+          "dateMeaning": "Last relationship-record update",
+          "locator": "Triolab LEI 549300Q55HMLLB080N20 · Business ID 0629706-0; direct and ultimate relationships"
+        },
+        {
+          "publisher": "AddLife",
+          "type": "FY2025 ownership note",
+          "access": "original-bytes",
+          "date": null,
+          "dateMeaning": "FY2025 snapshot, not award-date control",
+          "locator": "Annual Report 2025, Note 19, physical page 130"
+        }
+      ]
+    },
+    {
+      "id": "us-akers-biosciences",
+      "name": "Akers Biosciences",
+      "context": "United States",
+      "role": "The issuer announced a distribution arrangement. The announcement is not the executed agreement.",
+      "hold": "The announcement and quarterly filing name different Stago legal entities. Neither establishes external control on the announcement date.",
+      "next": "A public filed agreement or transaction record naming the exact Stago party, with a separate ownership record covering the relevant date.",
+      "sources": [
+        {
+          "publisher": "Akers Biosciences",
+          "type": "Issuer distribution announcement",
+          "access": "first-party-record",
+          "date": "2018-03-26",
+          "dateMeaning": "Announcement, not contract date",
+          "locator": "RNS 8393I"
+        },
+        {
+          "publisher": "Akers Biosciences",
+          "type": "Quarterly filing",
+          "access": "first-party-record",
+          "portal": "U.S. SEC EDGAR",
+          "date": "2018-03-31",
+          "dateMeaning": "Quarter end, not filing date",
+          "locator": "CIK 0001321834 · accession 0001493152-18-009983, Distribution discussion"
+        }
+      ]
+    }
+  ]
+}
