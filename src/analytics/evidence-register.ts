@@ -3,7 +3,7 @@ import {routeHref,type Claim,type Release,type Route,type Source} from '../model
 import {partnerLeadCoverageFor} from '../partner-lead-evidence.ts';
 import type {AnalyticalRow} from './analytical-table.ts';
 
-export const evidenceViews=['published','sources','held'] as const;
+export const evidenceViews=['published','sources','held','coverage'] as const;
 export type EvidenceView = typeof evidenceViews[number];
 export const evidenceTopicNames={organization:'Organization',products:'Products & materials',trade:'Global trade',
   partners:'Trading partners',regulation:'Regulatory exposure',evidence:'Evidence library'};
@@ -14,15 +14,16 @@ export const accessLabels:Record<Source['accessMethod'],string>={
 const params=(hash:string)=>new URLSearchParams(hash.split('?',2)[1]);
 export function readEvidenceView(hash:string):EvidenceView{
   const view=params(hash).get('at-view');
-  return view==='sources'||view==='held'?view:'published';
+  return view==='sources'||view==='held'||view==='coverage'?view:'published';
 }
 export function readSelectedLead(hash:string){return params(hash).get('at-lead')??'';}
 export function evidenceViewHref(route:Route,hash:string,view:EvidenceView,lead=''){
   const target=routeHref({...route,record:''});
   const scoped=params(target);
-  for(const [key,value] of params(hash))if(key.startsWith('at-')&&!['at-view','at-lead'].includes(key))scoped.set(key,value);
+  for(const [key,value] of params(hash))if(key.startsWith('at-')&&!['at-view','at-lead','at-coverage-gap'].includes(key))scoped.set(key,value);
   if(view!=='published')scoped.set('at-view',view);
   if(view==='held'&&lead)scoped.set('at-lead',lead);
+  if(view==='coverage'&&lead)scoped.set('at-coverage-gap',lead);
   return target.split('?',2)[0]+(scoped.size?'?'+scoped.toString():'');
 }
 const releaseSources=(release:Release)=>new Map(release.sources.map(source=>[source.id,source]));

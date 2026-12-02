@@ -1,3 +1,4 @@
+import {isSourceCoverageGapId} from './source-coverage-gaps.ts';
 import {csvCell} from '../evidence-export.ts';
 
 export type AnalyticalValue = string | number | boolean | null;
@@ -128,6 +129,15 @@ function publicDetail(href:string|undefined,rowId:string,datasetId:string,cohort
     if(countries.length)safe.set('country',rule.country);
     safe.set('at-products-cohort',kind);
     safe.set('at-products-observation',rowId);
+    return path+'?'+safe.toString();
+  }
+  const gaps=p.getAll('at-coverage-gap');
+  if(gaps.length){
+    const views=p.getAll('at-view');
+    if(path!=='#/evidence'||cohort!=='supporting'||datasetId!=='evidence-coverage-gaps'||p.has('record')||
+      views.length!==1||views[0]!=='coverage'||gaps.length!==1||gaps[0]!==rowId||!isSourceCoverageGapId(rowId))return null;
+    safe.set('at-view','coverage');
+    safe.set('at-coverage-gap',rowId);
     return path+'?'+safe.toString();
   }
   for(const k of ['country','record']){const v=p.get(k);if(v&&/^[a-z0-9-]{1,120}$/i.test(v))safe.set(k,v);}

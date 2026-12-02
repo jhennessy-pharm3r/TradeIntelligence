@@ -4,6 +4,7 @@ import {partnerLeadCoverageFor,partnerLeadReceiptHref} from '../partner-lead-evi
 import {AnalyticalTable,useAnalyticalHash,type AnalyticalColumn} from './AnalyticalTable';
 import {canonicalFindingRows,canonicalSourceRows,evidenceViewHref,evidenceViews,heldEvidenceRows,
   readEvidenceView,readSelectedLead,type EvidenceView} from './evidence-register';
+import {readSelectedCoverageGap,sourceCoverageGapLimit,sourceCoverageGapRows,sourceCoverageGaps} from './source-coverage-gaps';
 import './evidence-register.css';
 
 type Props={release:Release;route:Route;visible:readonly Claim[];geography?:string};
@@ -28,7 +29,16 @@ const heldColumns:AnalyticalColumn[]=[
   {key:'reviewed_on',label:'Cohort reviewed on'},{key:'sources',label:'Publishers',defaultVisible:false},
   {key:'role',label:'Attributed role context',defaultVisible:false},{key:'context',label:'Cohort context',defaultVisible:false},
 ];
-const titles:Record<EvidenceView,string>={published:'Published findings',sources:'Published source records',held:'Held role leads'};
+const coverageColumns:AnalyticalColumn[]=[
+  {key:'jurisdiction',label:'Registry jurisdiction',primary:true},{key:'publisher',label:'Publisher'},
+  {key:'reviewed_on',label:'Review date (UTC)'},{key:'disposition',label:'Review outcome'},
+  {key:'records_assessed',label:'Source rows assessed'},{key:'admitted',label:'Admitted in this review'},
+  {key:'scope',label:'Review scope',defaultVisible:false},{key:'record_grain',label:'Source row grain',defaultVisible:false},
+  {key:'locator',label:'Source locator',defaultVisible:false},{key:'rights',label:'Documented reuse scope',defaultVisible:false},
+  {key:'reopen',label:'Evidence still needed',defaultVisible:false},
+];
+const coverageFacets=[{key:'jurisdiction',label:'Filter registry jurisdiction'},{key:'disposition',label:'Filter review outcome'}];
+const titles:Record<EvidenceView,string>={published:'Published findings',sources:'Published source records',held:'Held role leads',coverage:'Source coverage gaps'};
 const publicContext=(route:Route)=>({page:route.page,evidenceJurisdiction:route.jurisdiction||null,pageSearchApplied:!!route.q});
 
 export function CanonicalFindingRegister({release,route,visible,geography}:Props){
@@ -46,19 +56,24 @@ export function EvidenceLibraryRegister({release,route,visible}:Props){
   const mode=readEvidenceView(hash);
   const cohort=partnerLeadCoverageFor(route);
   const selected=mode==='held'?cohort?.leads.find(row=>row.id===readSelectedLead(hash)):undefined;
-  const from=useRef<string|null>(null);
+  const gap=mode==='coverage'?sourceCoverageGaps.find(row=>row.id===readSelectedCoverageGap(hash)):undefined;
+  const activeDetailId=selected?.id??gap?.id;
+  const from=useRef<{id:string;mode:EvidenceView}|null>(null);
   useEffect(()=>{
-    if(selected){focus.current?.focus();from.current=selected.id;}
-    else if(from.current&&mode==='held'){
-      const anchor=Array.from(document.querySelectorAll<HTMLElement>('[data-analytical-row]')).find(node=>node.dataset.analyticalRow===from.current)
-        ?.querySelector<HTMLElement>('a');
-      anchor?.focus();from.current=null;
+    if(activeDetailId){focus.current?.focus();from.current={id:activeDetailId,mode};}
+    else if(from.current){
+      if(from.current.mode===mode){
+        const anchor=Array.from(document.querySelectorAll<HTMLElement>('[data-analytical-row]')).find(node=>node.dataset.analyticalRow===from.current?.id)
+          ?.querySelector<HTMLElement>('a');
+        anchor?.focus();
+      }
+      from.current=null;
     }
-  },[mode,selected]);
+  },[mode,activeDetailId]);
   if(route.page!=='evidence'||route.record)return null;
   return <section className="evidence-analytics" aria-labelledby={uid+'-title'}>
     <h2 id={uid+'-title'}>Evidence registers</h2>
-    <p>Inspect the records behind the demo. Published findings, their sources and unverified role leads use separate counts and exports.</p>
+    <p>Inspect the records behind the demo. Published findings, their sources, held role leads and source coverage gaps use separate counts and exports.</p>
     <nav aria-label="Evidence register view">
       {evidenceViews.map(view=><a key={view} href={evidenceViewHref(route,hash,view)}
         aria-current={view===mode?'page':undefined}>{titles[view]}</a>)}
@@ -73,6 +88,25 @@ export function EvidenceLibraryRegister({release,route,visible}:Props){
       scope={{cohort:'candidate',grain:'One row per reviewed role lead',releaseId:release.releaseId,
         context:{page:'evidence',reviewedOn:cohort.reviewedOn},
         limit:'These source checks did not qualify as external partners. They are not part of published findings, confirmed partner counts or the legacy download. The review is not exhaustive.'}}/>}
+    {mode==='coverage'&&<AnalyticalTable id="evidence-coverage-gaps" title="Source coverage gaps"
+      rows={sourceCoverageGapRows(id=>evidenceViewHref(route,hash,'coverage',id))}
+      columns={coverageColumns} facets={coverageFacets} scope={{cohort:'supporting',grain:'One row per reviewed administrative register cohort',
+        releaseId:release.releaseId,context:{page:'evidence',pageFiltersApplied:false},limit:sourceCoverageGapLimit}}/>}
+    {gap&&<article className="evidence-analytics-detail" ref={focus} tabIndex={-1} aria-labelledby={uid+'-coverage'}>
+      <h3 id={uid+'-coverage'}>{gap.jurisdiction} · source coverage review</h3>
+      <p><strong>{gap.publisher}</strong> · Reviewed <time dateTime={gap.reviewedOn}>{gap.reviewedOn} UTC</time></p>
+      <p>{gap.scope}</p>
+      <p><strong>Source locator:</strong> {gap.locator}</p>
+      <p><strong>What the review found:</strong> {gap.result}</p>
+      <p><strong>Documented reuse scope:</strong> {gap.rights}</p>
+      <p><strong>Evidence still needed:</strong> {gap.reopen}</p>
+      <ul aria-label="Optional audit links">
+        {gap.audit.map(link=><li key={link.href}><a href={link.href} target="_blank" rel="noreferrer">{link.label} (new tab)</a></li>)}
+        <li><a href={'https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-'+gap.receipt}
+          target="_blank" rel="noreferrer">Read the dated review receipt (new tab)</a></li>
+      </ul>
+      <p><a href={evidenceViewHref(route,hash,'coverage')}>Close source coverage review</a></p>
+    </article>}
     {selected&&<article className="evidence-analytics-detail" ref={focus} tabIndex={-1} aria-labelledby={uid+'-held'}>
       <h3 id={uid+'-held'}>{selected.name} · review detail</h3>
       <p>{selected.context} {selected.role}</p>

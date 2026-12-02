@@ -53,6 +53,8 @@ import {useAnalyticalHash} from './analytics/AnalyticalTable';
 import {OrganizationAnalytics} from './OrganizationAnalytics';
 import {DashboardTradeRegister} from './DashboardTradeRegister';
 import {ProductAnalytics} from './ProductAnalytics';
+import {MaterialEvidence} from './MaterialEvidence';
+import {useHardwareMaterialNavigation} from './material-navigation';
 import {GeographicAtlas} from './atlas/GeographicAtlas';
 import {readAtlasWorkspace,writeAtlasWorkspace} from './atlas/atlas-location';
 import {atlasIsAvailable,dashboardGeography,dashboardRouteHref,dashboardScopeHref} from './dashboard-route';
@@ -106,6 +108,7 @@ function App(){
     window.addEventListener('hashchange',sync);
     return()=>window.removeEventListener('hashchange',sync);
   },[rememberFindingOpener,setRoute]);
+  useHardwareMaterialNavigation();
   const source=detail&&release?.sources.find(s=>s.id===detail.sourceId);
   const filtering=!!(route.q||route.jurisdiction);
   const workspaceRequested=atlasIsAvailable(route.page)&&readAtlasWorkspace(dashboardHash).workspace;
@@ -171,7 +174,7 @@ function App(){
             {atlasWorkspace?atlas:<>
             <EnterpriseDashboard release={release} route={route} visible={visible} geography={geography}
               atlas={route.page!=='overview'?atlas:undefined}
-              analysis={route.page==='organization'?<OrganizationAnalytics release={release} route={route} visible={visible} hrefFor={target=>dashboardRouteHref(target,geography)}/>:route.page==='products'?<ProductAnalytics release={release} route={route}/>:undefined}
+              analysis={route.page==='organization'?<OrganizationAnalytics release={release} route={route} visible={visible} hrefFor={target=>dashboardRouteHref(target,geography)}/>:route.page==='products'?<><ProductAnalytics release={release} route={route}/><MaterialEvidence release={release} route={route}/></>:undefined}
               table={route.page==='evidence'?<EvidenceLibraryRegister release={release} route={route} visible={visible}/>:
                 route.page==='trade'?<DashboardTradeRegister release={release} route={route} geography={geography}/>:route.page!=='overview'?<CanonicalFindingRegister release={release} route={route} visible={visible} geography={geography}/>:undefined}/>
             {route.page==='evidence'&&<EvidenceExport release={release} route={route}/>}
