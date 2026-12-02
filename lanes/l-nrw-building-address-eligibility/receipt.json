@@ -1,0 +1,117 @@
+{
+  "schema": "tradeintelligence.nrw-building-address-eligibility.v1",
+  "source": {
+    "publisher": "Bezirksregierung Köln, Geobasis NRW",
+    "archive_url": "https://www.opengeodata.nrw.de/produkte/geobasis/lk/akt/gebref_txt/gebref_EPSG25832_ASCII.zip",
+    "catalogue_url": "https://www.opengeodata.nrw.de/produkte/geobasis/lk/akt/gebref_txt/",
+    "data_format_url": "https://www.bezreg-koeln.nrw.de/system/files/media/document/file/geobasis_lk_hist_dfb_gebref_ab_2025.pdf",
+    "licence": "Datenlizenz Deutschland - Zero - Version 2.0",
+    "licence_url": "https://www.govdata.de/dl-de/zero-2-0",
+    "archive_sha256": "ff62bfc23a798f67a2371fa241ceec716a2275297a2706f88e94912a28043fce",
+    "archive_bytes": 90258596,
+    "archive_http_last_modified": "2026-10-15T13:26:21Z",
+    "author_capture_date_utc": "2026-12-02",
+    "author_capture_method": "Two ordinary public HTTP 200 responses with identical complete archive SHA-256",
+    "members": [
+      {
+        "name": "gebref.txt",
+        "bytes": 685547383,
+        "sha256": "32abb24657dc47bed7cafcdbed0ad269443aaf35fdffce19130845247a88499c",
+        "crc32": "82bf6c6e",
+        "zip_member_timestamp_unzoned": [
+          2026,
+          10,
+          15,
+          15,
+          16,
+          6
+        ]
+      },
+      {
+        "name": "gebref_anzahl.txt",
+        "bytes": 27326,
+        "sha256": "63a12ef1a2bca1dce32b99b8169793c5c62b24263862ab165c900fbd1229a804",
+        "crc32": "40705fbe",
+        "zip_member_timestamp_unzoned": [
+          2026,
+          10,
+          15,
+          15,
+          22,
+          28
+        ]
+      }
+    ]
+  },
+  "scope": {
+    "germany_company_reported_sites_checked": 1,
+    "fda_f_address_rows_checked": 7,
+    "germany_f_address_rows_checked": 1,
+    "unique_corroborated_nrw_business_address_targets": 1,
+    "company_observation": {
+      "claim_id": "stago-lemgo-site",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/research-development-centers/",
+      "as_filed_locator": "Tcoag Deutschland GmbH",
+      "observed_on": "2026-12-01",
+      "rights": "link-only",
+      "canonical_release_sha256": "ac39e06fb10e47ce14a5e444659dcc628f0b8eaf7f5fbfc928a5ae39bda4a644"
+    },
+    "fda_observation": {
+      "fei": "3003943960",
+      "registration_key": "117876",
+      "address_type": "F",
+      "source_url": "https://www.accessdata.fda.gov/premarket/ftparea/Registration.zip",
+      "member": "Registration.txt",
+      "logical_record_including_header": 1413,
+      "archive_sha256": "6b6f3f62e4cbb101bf6d52a90087dbeb6314138e4de4dd7a58c75dbde5976cfd",
+      "projected_receipt_sha256": "4cfc1199efdb4e17220d8900397e969ce69adbf0396e25ce0708335af740ccfd"
+    },
+    "business_address": {
+      "municipality": "Lemgo",
+      "street": "Lehbrinksweg",
+      "house_number": "59",
+      "postal_code_in_company_and_fda_only": "32657",
+      "country": "DE"
+    }
+  },
+  "counts": {
+    "state_building_address_records_screened": 4513544,
+    "lemgo_building_address_records_screened": 12229,
+    "corroborated_address_candidates": 1,
+    "verified_mapped_building_address_points": 1,
+    "negative_controls": {
+      "different_number_inside_building": 43,
+      "different_number_parcel_only": 14
+    },
+    "operating_site_surveys_admitted": 0,
+    "hazard_links_run": 0,
+    "negative_control_scope": "same official municipality and street, different house number with blank suffix; source records by placement class only"
+  },
+  "address_point": {
+    "oid": "DENW17HK0000Rpgl",
+    "logical_data_record_no_header": 1247688,
+    "municipality_code": "05766044",
+    "street_key": "04374",
+    "source_quality_code": "A",
+    "placement_class": "official house-number point within the mapped building geometry",
+    "alkis_secondary_data_revision_date": "2026-10-01",
+    "crs": "EPSG:25832",
+    "datum": "ETRS89",
+    "projected_grid": "UTM zone 32N",
+    "coordinate_units": "metres",
+    "source_easting": "488839.640",
+    "source_northing": "5764645.735",
+    "encoded_decimal_places": 3,
+    "horizontal_accuracy_metres": null,
+    "coordinate_precision_note": "Decimal encoding is not measured accuracy. The source gives a placement class, not a surveyed facility point."
+  },
+  "limits": {
+    "point_grain": "public mapped building address, not a parcel-only placement or verified operating footprint",
+    "postal_code": "Not present in the NRW coordinate record. Exact normalization uses municipality, street and house number.",
+    "operating_site_extent": "Not assessed",
+    "current_operation_or_occupancy": "Not assessed",
+    "wgs84_transformation": "Not performed",
+    "hazard_or_loss": "Unknown; not evaluated",
+    "secondary_source_date": "Source field for last revision of the ALKIS secondary dataset used to derive the building references; not an individual point, building, company, or use date."
+  }
+}
