@@ -44,7 +44,7 @@ test('Trade desktop reads the fixed FT900 aggregate and audited four-asset previ
   ];
   await expect(table.getByRole('row')).toHaveCount(7);
   for(const [name,value] of values){
-    const row=table.getByRole('row').filter({has:table.getByRole('rowheader',{name,exact:true})});
+    const row=table.getByRole('row').filter({has:page.getByRole('rowheader',{name,exact:true})});
     await expect(row.getByRole('cell')).toHaveText(value);
   }
 
