@@ -128,7 +128,12 @@
       "url": "https://opendata.swiss/en/terms-of-use#terms_by",
       "catalogueMetadata": "https://ckan.opendata.swiss/api/3/action/package_show?id=bestandsdaten-zum-kanton-zurich-aus-dem-zentralen-firmenindex-zefix-des-bundes",
       "resourceId": "c154410f-7723-4e15-b790-6036f08ecee1",
-      "basis": "Open use with attribution for the Zürich OGD resource's scoped factual fields, not a license for the blocked commercial-register portal, entire HTTP file, or third-party assets."
+      "basis": "Attributed factual fields only: Federal Commercial Registry Office Zefix data, Switzerland Federal Archives LINDAS access and Zürich OGD resource scope. Federal metadata distinguishes the Provide-the-Source rights term from the legal-basis link; no named license or original metadata-byte receipt claimed. Not rights for the blocked commercial-register portal, raw originals or third-party assets.",
+      "federalDatasetMetadata": "https://register.ld.admin.ch/.well-known/dataset/foj-zefix",
+      "federalDatasetIdentifier": "foj-zefix@eidgenoessisches_amt_fuer_das_handelsregister_ehra",
+      "federalDatasetGraph": "https://lindas.admin.ch/foj/zefix",
+      "federalDatasetRights": "https://ld.admin.ch/vocabulary/TermsOfUse/Provide-the-Source",
+      "federalDatasetLegalBasis": "https://www.bj.admin.ch/bj/de/home/wirtschaft/handelsregister/rechtsgrundlagen.html"
     }
   }
 }
