@@ -93,10 +93,12 @@ for(const width of [320,1440]){
     await page.goForward();await expect(leadDetail).toBeFocused();
     const globalSearch=page.getByLabel('Search published evidence',{exact:true});
     await globalSearch.fill('Medic');await globalSearch.press('Enter');
-    await expect(host.getByRole('region',{name:'Published findings',exact:true})).toBeVisible();
-    await views.getByRole('link',{name:'Held role leads'}).press('Enter');
+    // Global scope narrows the currently selected register without changing tabs.
+    await expect(views.getByRole('link',{name:'Held role leads'})).toHaveAttribute('aria-current','page');
     await expect(host).toContainText('cannot be filtered by evidence jurisdiction or page search');
     await expect(held).toHaveCount(0);
+    await views.getByRole('link',{name:'Published findings'}).press('Enter');
+    await expect(host.getByRole('region',{name:'Published findings',exact:true})).toBeVisible();
     await page.goBack();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     expect(errors).toEqual([]);expect(external).toEqual([]);
