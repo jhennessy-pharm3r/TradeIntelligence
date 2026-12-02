@@ -12,3 +12,9 @@ npx playwright test tests/fei-history-focus.spec.ts tests/evidence-keyboard-retu
 ```
 
 New production checks use 1440 and 320px keyboard interaction and real offline Back/Forward after load. They visit exact FEIs 2245451 and 3001573851 under different queries, verify the evidence context, assert the correct opener and exclude the other record, and check the direct-link no-opener control. They are not assistive-technology, physical device, human comprehension, new source access, staging or live QA. Once independently reviewed and merged, rerun the #128 source-class inventory and record its update separately.
+
+## Queued search-to-detail ordering
+
+The exact combined push [46820947417](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/46820947417) exposed a second 320px failure on FEI 3001573851 after switching filters. The strict native test now submits the real form and opens the exact FEI anchor in one task. It verifies the browser issues (1) the older hash notification ending at the new list while the live URL is already detail, then (2) the exact list-to-detail hash notification. On the old combined bytes both widths restore the correct list and fail strict opener focus. No test hold or arbitrary delay is needed.
+
+The focus dispatcher keeps the pending click only when the stale event ends exactly at its origin and the current URL is already its target. Actual binding still requires exact notified old and new URLs and current target. If the prior notification already rendered that exact detail, matching confirmed metadata is recorded for the rendered detail, without re-rendering or moving focus. Ordinary wrong notifications still clear pending. Existing history entry and visible unique target checks are unchanged. The deterministic and ordinary FEI, canonical keyboard, rapid search and Destiny cases use the same app runtime; no accepted data or release changes.

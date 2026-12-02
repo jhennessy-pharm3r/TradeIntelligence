@@ -1,7 +1,7 @@
 import {expect,test} from '@playwright/test';
 
 const di='05391521421081',key='615eaf5a-e567-46db-9cb0-291253395b04';
-const title='AccessGUDID: Destiny MAX Analyzer',alias='Tcoag Ireland Ltd';
+const title='AccessGUDID equipment labels',alias='Tcoag Ireland Ltd';
 const href=(q:string,country='')=>'/#/products?'+new URLSearchParams(country?{q,country}:{q});
 for(const width of [1440,320]){
   test(`${width}px exact Destiny source record works offline, with dates, keyboard audit and native Back`,async({page,context})=>{
@@ -14,7 +14,7 @@ for(const width of [1440,320]){
     await page.setViewportSize({width,height:900});
     await page.goto('/#/products?q='+key);
     const region=page.getByRole('region',{name:title});
-    const link=region.getByRole('link',{name:'View Destiny MAX identifier evidence'});
+    const link=region.getByRole('link',{name:'View AccessGUDID equipment label evidence'});
     const search=page.getByRole('search');
     const query=search.getByLabel('Search published evidence');
     const country=search.getByLabel('Evidence jurisdiction');
@@ -54,7 +54,8 @@ for(const width of [1440,320]){
     await query.press('Enter');
     await expect(page).toHaveURL(href(alias,'US'));
     await expect(query).toHaveValue(alias);
-    await expect(region).toContainText('does not match this search');
+    await expect(region).toContainText('No selected AccessGUDID records match this search');
+    await expect(region.getByRole('article')).toHaveCount(0);
     await expect(row).toHaveCount(0);
     await page.goBack();
     await expect(page).toHaveURL(href(di,'US'));
@@ -79,7 +80,8 @@ for(const width of [1440,320]){
     await page.goForward();
     await expect(page).toHaveURL(href(alias,'US'));
     await expect(query).toHaveValue(alias);
-    await expect(region).toContainText('does not match this search');
+    await expect(region).toContainText('No selected AccessGUDID records match this search');
+    await expect(region.getByRole('article')).toHaveCount(0);
     await expect(row).toHaveCount(0);
     expect(outbound).toEqual([]);
   });

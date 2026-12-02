@@ -87,3 +87,49 @@ for(const width of [1440,320]){
     expect(context.pages()).toHaveLength(1);
   });
 }
+
+for(const width of [1440,320]){
+  test(`${width}px a queued search notification does not erase the immediately opened FEI`,async({page,context})=>{
+    const requests=await requestGuard(context);
+    const initial='2245451',final='3001573851';
+    await page.setViewportSize({width,height:880});
+    await page.goto('/'+listRoute(initial));
+    await expect(link(page,initial)).toBeVisible();
+    const loaded=requests();
+    await context.setOffline(true);
+    const search=page.getByLabel('Search published evidence');
+    await page.evaluate(()=>{
+      const tracked=window as Window & {feiHashTrace?:Array<[string,string,string]>};
+      const trace: Array<[string,string,string]>=[];
+      tracked.feiHashTrace=trace;
+      window.addEventListener('hashchange',event=>{
+        trace.push([new URL(event.oldURL).hash,new URL(event.newURL).hash,location.hash]);
+      },{capture:true});
+    });
+    await search.fill(final);
+    // Real form + anchor navigation in a single task, before the prior native
+    // hashchange is delivered. The ordinary keyboard path above is unchanged.
+    await search.evaluate((node,target)=>{
+      if(!(node instanceof HTMLInputElement)||!node.form)throw Error('Search form missing');
+      node.form.requestSubmit();
+      const next=Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-finding-opener]'))
+        .find(a=>a.getAttribute('href')===target);
+      if(!next)throw Error('Exact FEI opener missing after search');
+      next.focus();
+      next.click();
+    },detailRoute(final));
+    await hash(page,detailRoute(final));
+    await expect(facilities(page).getByRole('article')).toBeFocused();
+    const trace=()=>page.evaluate(()=>(window as Window & {feiHashTrace?:Array<[string,string,string]>}).feiHashTrace);
+    await expect.poll(trace).toEqual([
+      [listRoute(initial),listRoute(final),detailRoute(final)],
+      [listRoute(final),detailRoute(final),detailRoute(final)],
+    ]);
+    await page.goBack();
+    await hash(page,listRoute(final));
+    await filters(page,final);
+    await expect(link(page,final)).toBeFocused();
+    await expect(link(page,initial)).toHaveCount(0);
+    expect(requests()).toEqual(loaded);
+  });
+}

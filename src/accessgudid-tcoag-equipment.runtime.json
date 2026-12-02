@@ -1,0 +1,74 @@
+[
+  {
+    "identity": {
+      "primaryDi": "05391521421029",
+      "issuingAgency": "GS1",
+      "publicDeviceRecordKey": "9ab81f03-ba11-49cd-9896-013c2f2459d4",
+      "brand": "Destiny Plus",
+      "reportedLabeler": "TCOAG IRELAND LIMITED",
+      "versionModelNumber": "H01000P",
+      "catalogNumber": null,
+      "devicePublishDate": "2016-09-12",
+      "publicVersionNumber": 4,
+      "publicVersionDate": "2026-01-07"
+    },
+    "publisher": "National Library of Medicine (AccessGUDID), FDA GUDID data",
+    "observedOn": "2026-12-02",
+    "access": {
+      "diUrl": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=05391521421029",
+      "keyUrl": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?record_key=9ab81f03-ba11-49cd-9896-013c2f2459d4",
+      "locator": "gudid.device; one identifiers.identifier with deviceIdType=Primary",
+      "bytes": 2538,
+      "sha256": "5009fe7a4b17361264924c1d4be873bd91c8be0791880950151be1f84a612b1e"
+    },
+    "termsUrl": "https://accessgudid.nlm.nih.gov/terms"
+  },
+  {
+    "identity": {
+      "primaryDi": "05391521421005",
+      "issuingAgency": "GS1",
+      "publicDeviceRecordKey": "0115ba91-3a29-426a-b0be-d4059fb16af3",
+      "brand": "KC® 1 Delta ",
+      "reportedLabeler": "TCOAG IRELAND LIMITED",
+      "versionModelNumber": "G05000",
+      "catalogNumber": null,
+      "devicePublishDate": "2016-09-12",
+      "publicVersionNumber": 2,
+      "publicVersionDate": "2018-03-29"
+    },
+    "publisher": "National Library of Medicine (AccessGUDID), FDA GUDID data",
+    "observedOn": "2026-12-02",
+    "access": {
+      "diUrl": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=05391521421005",
+      "keyUrl": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?record_key=0115ba91-3a29-426a-b0be-d4059fb16af3",
+      "locator": "gudid.device; one identifiers.identifier with deviceIdType=Primary",
+      "bytes": 2648,
+      "sha256": "8498935454c46e562dabdd5064ea61dccf8a2cb0100b2edbf5b083bb76d5d6ab"
+    },
+    "termsUrl": "https://accessgudid.nlm.nih.gov/terms"
+  },
+  {
+    "identity": {
+      "primaryDi": "05391521421012",
+      "issuingAgency": "GS1",
+      "publicDeviceRecordKey": "7e1a7306-3a70-4a60-9f41-9f8a4f404c27",
+      "brand": "KC® 4 Delta",
+      "reportedLabeler": "TCOAG IRELAND LIMITED",
+      "versionModelNumber": "N04000",
+      "catalogNumber": null,
+      "devicePublishDate": "2016-09-12",
+      "publicVersionNumber": 2,
+      "publicVersionDate": "2018-03-29"
+    },
+    "publisher": "National Library of Medicine (AccessGUDID), FDA GUDID data",
+    "observedOn": "2026-12-02",
+    "access": {
+      "diUrl": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=05391521421012",
+      "keyUrl": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?record_key=7e1a7306-3a70-4a60-9f41-9f8a4f404c27",
+      "locator": "gudid.device; one identifiers.identifier with deviceIdType=Primary",
+      "bytes": 2647,
+      "sha256": "6e96d0d3b07b4b1ebbce78a9a5964840250478b70b1938119169c3de682422b3"
+    },
+    "termsUrl": "https://accessgudid.nlm.nih.gov/terms"
+  }
+]

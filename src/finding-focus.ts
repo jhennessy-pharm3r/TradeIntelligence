@@ -37,7 +37,7 @@ export function useFindingFocus(route:Route, detailId:string|undefined, ready:bo
   const detailNode=useRef<HTMLElement>(null);
   const findingsHeading=useRef<HTMLHeadingElement>(null);
   const pending=useRef<Pending|undefined>(undefined);
-  const previous=useRef<{record:string; listKey:string; facility:boolean; opener?:Opener}|undefined>(undefined);
+  const previous=useRef<{routeKey:string; record:string; listKey:string; facility:boolean; opener?:Opener}|undefined>(undefined);
   const routeKey=routeHref(route);
   const listKey=routeHref({...route,record:''});
 
@@ -62,9 +62,21 @@ export function useFindingFocus(route:Route, detailId:string|undefined, ready:bo
   // multiple links may open the same finding, and Back/Forward must distinguish them.
   const rememberFindingOpener=useCallback((event:HashChangeEvent)=>{
     const clicked=pending.current;
+    if(!clicked)return;
+    if(clicked.oldUrl!==event.oldURL||clicked.newUrl!==event.newURL) {
+      // A just-completed search may have queued the notification that brought
+      // us to this exact opener. It must not consume the subsequent click.
+      if(event.newURL===clicked.oldUrl&&location.href===clicked.newUrl)return;
+      pending.current=undefined;
+      return;
+    }
     pending.current=undefined;
-    if(clicked?.oldUrl===event.oldURL&&clicked.newUrl===event.newURL&&clicked.newUrl===location.href) {
-      writeFindingEntry({id:newEntryId(),opener:clicked.opener});
+    if(clicked.newUrl!==location.href)return;
+    const entry=writeFindingEntry({id:newEntryId(),opener:clicked.opener});
+    // The preceding notification can already have rendered the actual target.
+    // Bind the verified metadata to that exact rendered detail if so.
+    if(entry&&previous.current?.routeKey===clicked.opener.to) {
+      previous.current={...previous.current,opener:clicked.opener};
     }
   },[]);
 
@@ -73,7 +85,7 @@ export function useFindingFocus(route:Route, detailId:string|undefined, ready:bo
     const old=previous.current;
     const entry=readFindingEntry();
     const opener=entry?.opener?.to===routeKey?entry.opener:undefined;
-    previous.current={record:route.record,listKey,facility,opener};
+    previous.current={routeKey,record:route.record,listKey,facility,opener};
     const returning=old?.opener;
     const returnToList=!route.record&&old?.record&&!old.facility&&
       (listKey===old.listKey||routeKey===returning?.from);
