@@ -1,0 +1,37 @@
+{
+  "citation": "21 CFR § 807.39",
+  "observations": [
+    "Registration of a device establishment or an assigned registration number does not itself indicate approval of the establishment or its products.",
+    "The provision describes a representation creating an impression of official approval because of registration or possession of a registration number as misleading and constituting misbranding."
+  ],
+  "sources": [
+    {
+      "kind": "govinfo-xhtml",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title21-vol8/xhtml/CFR-2025-title21-vol8-sec807-39.html",
+      "sha256": "151d13075165ee98adb5f3606164a5d4e9c679f932b16d35b53b20fe3819775b",
+      "annualEditionAsOf": "2025-04-01",
+      "locator": "§ 807.39, sole section"
+    },
+    {
+      "kind": "govinfo-pdf",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title21-vol8/pdf/CFR-2025-title21-vol8-sec807-39.pdf",
+      "sha256": "5b94df0bdee4609e579f35cdf7660e466bc5dc37a3515951905cd7ab456f1a00",
+      "annualEditionAsOf": "2025-04-01",
+      "locator": "§ 807.39, PDF page 1 (printed 94), right column"
+    },
+    {
+      "kind": "ecfr-date-point",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-04-01/title-21.xml?section=807.39",
+      "sha256": "e916e1eb5e277eaa39291d17897851d7bc85cf06e960fc66e599f060240583d9",
+      "requestedAsOf": "2025-04-01",
+      "locator": "§ 807.39, sole section"
+    },
+    {
+      "kind": "ecfr-date-point",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-27/title-21.xml?section=807.39",
+      "sha256": "e916e1eb5e277eaa39291d17897851d7bc85cf06e960fc66e599f060240583d9",
+      "requestedAsOf": "2026-11-27",
+      "locator": "§ 807.39, sole section"
+    }
+  ]
+}
