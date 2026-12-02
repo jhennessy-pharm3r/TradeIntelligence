@@ -1,0 +1,47 @@
+{
+  "archive": {
+    "url": "https://www.accessdata.fda.gov/scripts/importrefusals/downloads/Import_Refusal_2007-2010.zip",
+    "member": "REFUSAL_ENTRY_2007_2010.csv",
+    "zipSha256": "50e5b988e5a9bef44087691232365e50ba67c2da55b9f45de706cb4ac40b988c",
+    "memberSha256": "29ceed6b44ad36d5b0d987b9c666e8428b25ed03df19fd14656a4a895394f125",
+    "memberCrc32": "95dcd705",
+    "firstRefusalDate": "2007-01-03",
+    "lastRefusalDate": "2010-12-31"
+  },
+  "rows": 68110,
+  "years": [
+    {
+      "year": 2007,
+      "rows": 16263
+    },
+    {
+      "year": 2008,
+      "rows": 16716
+    },
+    {
+      "year": 2009,
+      "rows": 16578
+    },
+    {
+      "year": 2010,
+      "rows": 18553
+    }
+  ],
+  "filed": {
+    "member": "Registration.txt",
+    "packaged": "2026-11-30",
+    "targets": [
+      {
+        "fei": "2245451",
+        "name": "DIAGNOSTICA STAGO, INC.",
+        "logicalRecord": 71
+      },
+      {
+        "fei": "3001573851",
+        "name": "Diagnostica Stago - Gennevilliers",
+        "logicalRecord": 29207
+      }
+    ]
+  },
+  "unusableManufacturerFei": 456
+}
