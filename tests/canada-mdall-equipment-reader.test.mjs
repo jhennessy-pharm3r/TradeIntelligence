@@ -47,3 +47,42 @@ test('application scope and search do not conflate Canadian records or admit bro
     assert.deepEqual(select(q).controls,[]);
   }
 });
+
+test('new instrument projection contains only exact runtime fields and referenced audit pins',()=>{
+  const proof=load('../lanes/d-j-ca-mdall-other-equipment/receipt.json');
+  const additional=load('../lanes/d-j-i-canada-instruments-reader/runtime.json');
+  const refs=new Set();
+  const loc=v=>{refs.add(v.sourceKey);return v;};
+  const companies=proof.companies.map(loc);
+  const equipment=proof.equipment.map(({device,licence,filedCompanyId,discovery,deviceSource,licenceSource})=>({
+    device,licence,filedCompanyId,discovery:loc(discovery),deviceSource:loc(deviceSource),licenceSource:loc(licenceSource)
+  }));
+  const sourcePins=Object.fromEntries([...refs].sort().map(k=>[k,{url:proof.sourcePins[k].url,sha256:proof.sourcePins[k].sha256}]));
+  assert.deepEqual(additional,{capturedOn:proof.captureDateUtc,companies,equipment,sourcePins});
+  assert.equal(Object.keys(sourcePins).length,23);
+  const reader=canadaEquipmentEvidence(route);
+  const all=[...reader.equipment,...reader.additionalEquipment];
+  assert.equal(reader.reviewedSupportingTuples,12);
+  assert.equal(reader.displayedTotal,12);
+  assert.equal(new Set(all.map(({device:d})=>d.original_licence_no+'/'+d.device_id)).size,12);
+  assert.equal(new Set(all.map(({device:d})=>d.original_licence_no)).size,9);
+  assert.equal(reader.additionalEquipment.filter(r=>r.device.end_date===null).length,1);
+});
+
+test('cross-cohort filtering preserves overlap by parent and display does not invent old ID rows',()=>{
+  const q=text=>canadaEquipmentEvidence({...route,q:text});
+  assert.equal(q('14320').displayedTotal,2);
+  assert.equal(q('14320/546856').displayedTotal,1);
+  assert.equal(q('14320/546856').equipment.length,0);
+  assert.equal(q('97027/812253').equipment.length,1);
+  assert.equal(q('4320/546856').displayedTotal,0);
+  assert.equal(q('STA SATELLITE - ANALYZER').additionalEquipment.length,2);
+  assert.equal(q('131868').equipment.length,0);
+  assert.deepEqual(q('131868').additionalEquipment.map(e=>e.licence.original_licence_no),[63771,82155]);
+  for(const unrelated of ['cuvette','start max','ST GENESIA','240325','240324/63771','0013']){
+    assert.equal(q(unrelated).displayedTotal,0);
+    assert.equal(q(unrelated).controls.length,0);
+  }
+  assert.equal(q('STA Compact Max 3').displayedTotal,0);
+  assert.equal(q('STA Compact Max 3').controls.length,1);
+});

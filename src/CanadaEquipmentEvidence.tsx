@@ -1,9 +1,7 @@
 import {routeHref,type Route} from './model';
 import {canadaEquipmentMode,canadaEquipmentEvidence,canadaSourcePin,type CanadaEquipmentRow} from './canada-mdall-equipment';
 
-function DateValue({date}:{date:string|null}){
-  return date?<time dateTime={date}>{date}</time>:<>Not shown in this row</>;
-}
+import {CanadaAdditionalInstrumentEvidence,MdallDate as DateValue} from './CanadaAdditionalInstrumentEvidence';
 
 function AuditLink({label,source}:{label:string;source:string}){
   const pin=canadaSourcePin(source);
@@ -67,15 +65,17 @@ export function CanadaEquipmentEvidence({route}:{route:Route}){
     </a></p>
     {view&&<>
       <p><strong>Source:</strong> {view.publisher}, Medical Devices Active Licence Listing (MDALL). Captured <DateValue date={view.retrievedOn}/>.</p>
-      <p><strong>MDALL company record:</strong> {view.company.company_name} (MDALL company ID {view.company.company_id}). The four reviewed licence rows cite this exact company ID. It does not identify a physical manufacturing site.</p>
-      <details className="catalogue-reader"><summary>Audit company identity source</summary><ul><AuditLink label="exact company-ID response" source="company.json"/></ul></details>
+      <p><strong>{view.displayedTotal} of {view.reviewedSupportingTuples}</strong> reviewed licence–device records in view. A pair is one record, not one distinct product, licence or company.</p>
+      {view.equipment.length>0&&<><p><strong>MDALL company record:</strong> {view.company.company_name} (MDALL company ID {view.company.company_id}). The original equipment cohort cites this exact company ID in its parent licences. It does not identify a physical manufacturing site.</p>
+      <details className="catalogue-reader"><summary>Audit company identity source</summary><ul><AuditLink label="exact company-ID response" source="company.json"/></ul></details></>}
       <p>Licence, device and identifier dates belong to their individual source rows. A device removal date is not a licence end date. A date not shown is not a status check. These records do not establish current status or availability, device location or movement, or identity in another market.</p>
-      {!view.equipment.length&&<p className="empty">No supporting equipment rows match this search.</p>}
+      {!view.displayedTotal&&<p className="empty">No supporting equipment rows match this search.</p>}
       {view.equipment.length>0&&<section aria-labelledby="canada-mdall-exact">
         <h3 id="canada-mdall-exact">Reviewed MDALL equipment rows</h3>
-        <p>Search selects the exact licence–device rows; all reviewed identifiers on each selected row remain visible. The same identifier string can appear on more than one row without proving a shared identity or UDI.</p>
+        <p>Original equipment cohort. Search selects the exact licence–device rows; all reviewed identifiers on each selected row remain visible. The same identifier string can appear on more than one row without proving a shared identity or UDI.</p>
         {view.equipment.map(entry=><EquipmentRow key={`${entry.device.original_licence_no}:${entry.device.device_id}`} entry={entry}/>)}
       </section>}
+      <CanadaAdditionalInstrumentEvidence rows={view.additionalEquipment} companies={view.instrumentCompanies} capturedOn={view.instrumentCapture}/>
       {view.controls.length>0&&<section className="catalogue-reader" aria-labelledby="canada-mdall-controls">
         <h3 id="canada-mdall-controls">Checked Max 3 name searches</h3>
         <p>These are results only for the literal MDALL substring requests shown below. An empty response is not proof that equipment is absent, unavailable or unlisted under another name.</p>

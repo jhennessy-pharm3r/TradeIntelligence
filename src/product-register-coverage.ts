@@ -23,7 +23,7 @@ const registers:Definition[]=[
     limit:'Licence and device dates are separate; a removal does not establish licence end or current status.',
     project:route=>{
       const v=canadaEquipmentEvidence(route);
-      return v&&{count:v.equipment.length,publisher:v.publisher,stamps:[{label:'Responses captured',value:v.retrievedOn}]};
+      return v&&{count:v.displayedTotal,publisher:v.publisher,stamps:[{label:'Responses captured',value:v.retrievedOn}]};
     }
   },
   {
