@@ -1,0 +1,35 @@
+{
+  "publisher": "Companies Registration Office (Ireland)",
+  "retrievedOn": "2026-12-02",
+  "notice": {
+    "companyNumberAsShown": "482053",
+    "previousNameAsShown": "DSB HEMOSTASIS LIMITED",
+    "newNameAsShown": "TCOAG IRELAND LIMITED",
+    "nameChangeRegisteredOn": "2010-04-23",
+    "nameChangeDateAsShown": "23/04/2010",
+    "gazetteIssueDate": "2010-04-30",
+    "reportWindowStart": "2010-04-23",
+    "reportWindowEnd": "2010-04-29",
+    "physicalPage": 3,
+    "printedPage": 3,
+    "table": "registration of change of name",
+    "tableSide": "right",
+    "rowOnSide": 1,
+    "url": "https://cro.ie/wp-content/uploads/2024/04/CN_30APR10_E.pdf.pdf",
+    "sha256": "93a2c54cdd2556c33fb1b24bd629320f6b87d5bb4095afd5bdf40dfa236a2522"
+  },
+  "register": {
+    "companyNumberAsShown": "482053",
+    "companyNameAsShown": "TCOAG IRELAND LIMITED",
+    "companyRegistrationDateField": "2010-03-15",
+    "nameEffectiveDateField": "2010-04-23",
+    "logicalRecordIncludingHeader": 678546,
+    "member": "companies.csv",
+    "memberPackagingTimeWithoutZone": "2026-11-17T04:12:34",
+    "archiveSha256": "ae1990e956ff1e8024e5450212861bced0269b67b35dbc26d6fc1508ebe18555",
+    "memberSha256": "e819ca0f7a33a77838d3a02b770867fa315de8be3423ba6da89b4dc4c5672977",
+    "catalogueUrl": "https://opendata.cro.ie/dataset/companies",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Source: Companies Registration Office (Ireland), Company Records. Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence."
+  }
+}
