@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "0.1",
+  "retrievedOn": "2026-12-02",
+  "sources": {
+    "hemosonics.html": {
+      "url": "https://hemosonics.com/news/stago-group-acquires-hemosonics-llc/",
+      "captures": [
+        {
+          "bytes": 261245,
+          "sha256": "64d87b088dc32b125a293ad85dd7dfa79bf7bd81f440c7d05682ec6f5b71ef59",
+          "capturedAtUtc": "2026-12-02T02:24:45Z"
+        },
+        {
+          "bytes": 261245,
+          "sha256": "242cc953c87ff93702394c5ac8cdb68681278042fa67f39846c7635ca7869e1a",
+          "capturedAtUtc": "2026-12-02T02:25:09Z"
+        }
+      ]
+    },
+    "advisor.pdf": {
+      "url": "https://www.ferghanapartners.com/wp-content/uploads/2017/05/StagoGroupAcquiresHemoSonicsLLC.pdf",
+      "captures": [
+        {
+          "bytes": 52482,
+          "sha256": "23be1055d80db719ad132f59edf8e46c620125d2cae5b76fb8a45ee6ad8b3bda",
+          "capturedAtUtc": "2026-12-02T02:24:43Z"
+        }
+      ]
+    },
+    "stago.pdf": {
+      "url": "https://www.stago.com/sites/default/files/2023-07/Stago-ATO-Press-Release.pdf",
+      "captures": [
+        {
+          "bytes": 208127,
+          "sha256": "10f178846a1c704606ada7e72c802cb6504ac46e3e3302675af2ace21de061d4",
+          "capturedAtUtc": "2026-12-02T02:24:45Z"
+        }
+      ]
+    }
+  },
+  "reuse": {
+    "rights": "link-only",
+    "scope": "Attributed facts and locators only. No document, site image, logo, or text redistribution asserted."
+  },
+  "projection": {
+    "companyAnnouncement": {
+      "sourceId": "hemosonics-company-announcement",
+      "locator": "Company news article 436: heading, displayed date and first paragraph",
+      "groupAsNamed": "Stago Group",
+      "targetAsNamed": "HemoSonics LLC",
+      "announcementDate": "2017-05-30",
+      "action": "announcement reporting that the acquisition had completed",
+      "exactLegalClosingDate": null,
+      "exactLegalBuyerVehicle": null
+    },
+    "advisorCorroboration": {
+      "sourceId": "hemosonics-advisor-copy",
+      "physicalPage": 1,
+      "locator": "News release heading, dated opening and completion clause",
+      "announcementDate": "2017-05-30",
+      "relationship": "participant-hosted rendition of the same announcement; not a second event"
+    },
+    "priorYearOnlyMilestone": {
+      "sourceId": "stago-ato",
+      "existingClaimId": "org-hemosonics",
+      "physicalPage": 2,
+      "locator": "Company development, acquisition bullet",
+      "reportedYear": "2017",
+      "datePrecision": "year only; not an announcement or effective day"
+    },
+    "addedCanonicalFindings": 0
+  }
+}
