@@ -2,7 +2,7 @@
 
 [Issue #1 claim](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7335640208) · branch `dot/accessgudid-destiny-reader`.
 
-From **Products & materials**, follow **View Destiny MAX identifier evidence**. This opens the U.S. scope with the existing query intact, at `#/products?country=US`. The one record can be filtered by its exact DI, public key or other displayed record fields. Details and evidence audits are available locally; either original selector or the terms link opens only on explicit activation.
+From **Products & materials**, follow **View AccessGUDID equipment label evidence** in the [expanded reader](d-i-accessgudid-tcoag-equipment-reader.md). This opens the U.S. scope with the existing query intact, at `#/products?country=US`. The one record can be filtered by its exact DI, public key or other displayed record fields. Details and evidence audits are available locally; either original selector or the terms link opens only on explicit activation.
 
 This supporting record comes only from the [reviewed #121 receipt](../../lanes/d-i-accessgudid-destiny/receipt.json), SHA-256 `802ebf956f537057fe8421d5a2e95e4172f297275c35a4d7468909197d9aff0e`. Its two original lookups are the same record, not two observations. Keep the as-filed labeler, literal model text and explicit catalogue null distinct from any legal entity, vendor, equivalent model, site, role, SKU or trade relationship. The publication and public-version dates describe the source record, not current FDA status, manufacture or availability.
 
