@@ -149,7 +149,7 @@ function App(){
                 {jurisdictions.retained&&<option value={jurisdictions.retained}>{countryName(jurisdictions.retained)}</option>}</select></label>
               {filtering&&<a href={dashboardScopeHref({...route,q:'',jurisdiction:'',record:''},dashboardHash)}>Clear filters</a>}
             </form>
-            
+
 
             <EnterpriseDashboard release={release} route={route} visible={visible} geography={geography}
               atlas={route.page!=='overview'?atlas:undefined}

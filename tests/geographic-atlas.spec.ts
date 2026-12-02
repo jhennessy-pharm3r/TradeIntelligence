@@ -48,6 +48,7 @@ for(const width of [320,1440])test(`offline atlas map, table and drill-back at $
   await atlas.getByRole('button',{name:'Compact view',exact:true}).press('Enter');
   const link=table.getByRole('row',{name:/tcoag|lemgo/i}).getByRole('link',{name:/Read atlas evidence/});
   await expect(link).toHaveAttribute('href',/country=US&record=fda-facility-3003943960&geo=DE&at-atlas-layer=filed-address$/);
+  await expect(link).toHaveAccessibleDescription(/tcoag|lemgo/i);
   await atlas.screenshot({path:testInfo.outputPath('atlas-germany.png')});
   await link.press('Enter');
   await expect(page).toHaveURL(/record=fda-facility-3003943960/);
