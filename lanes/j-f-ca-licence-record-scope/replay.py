@@ -96,10 +96,11 @@ def review_record(facts):
     if (facts['date_basis'] != 'explicit-source-observation-day'
             or not iso_day(facts['question_date']) or not iso_day(facts['observed_on'])):
         return 'insufficient-evidence'
-    if facts['record_state'] == 'archived':
-        return 'historical-only'
+    # Neither an earlier nor a later capture can answer this exact-day question.
     if facts['question_date'] != facts['observed_on']:
         return 'insufficient-evidence'
+    if facts['record_state'] == 'archived':
+        return 'historical-only'
     return 'same-type-evidence-only'
 
 

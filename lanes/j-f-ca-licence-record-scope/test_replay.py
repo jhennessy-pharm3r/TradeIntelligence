@@ -38,6 +38,13 @@ class CanadianRecordScope(unittest.TestCase):
         self.check('insufficient-evidence', observed_on='2026-02-30', question_date='2026-02-30')
         self.check('insufficient-evidence', observed_on='2026-10', question_date='2026-10')
 
+    def test_archived_record_cannot_backfill_or_extend_the_requested_day(self):
+        self.check('historical-only', record_state='archived', observed_on='2026-10-03')
+        self.check('insufficient-evidence', record_state='archived', observed_on='2026-10-04')
+        self.check('insufficient-evidence', record_state='archived', observed_on='2026-10-02')
+        self.check('insufficient-evidence', record_state='archived', observed_on='2026-10-03',
+                   date_basis='filing-date')
+
     def test_outside_or_unstructured_fails_closed(self):
         self.check('outside-scope', jurisdiction='US')
         self.check('outside-scope', scenario='real-case')
