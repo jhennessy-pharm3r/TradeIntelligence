@@ -72,3 +72,26 @@ for(const fixture of [
 test('product coverage navigation changes no canonical distribution bytes',()=>{
   expect(readFileSync('dist/data/release.json')).toEqual(readFileSync('public/data/release.json'));
 });
+
+for(const width of [1200,320]){
+  test(`source entry is one pointer target at ${width}px`,async({page})=>{
+    // Narrow cards can wrap a source link across two lines.
+    await page.setViewportSize({width,height:900});
+    await page.goto('/#/products');
+    const entry=page.getByRole('link',{name:'View Brazil supporting equipment evidence',exact:true});
+    await expect(entry).toBeVisible();
+    await entry.scrollIntoViewIfNeeded();
+    const center=await entry.evaluate(anchor=>{
+      const rect=anchor.getBoundingClientRect();
+      const x=rect.x+rect.width/2,y=rect.y+rect.height/2;
+      return {x,y,hit:anchor.contains(document.elementFromPoint(x,y)),height:rect.height};
+    });
+    expect(center.hit).toBe(true);
+    expect(center.height).toBeGreaterThanOrEqual(24);
+    await page.mouse.click(center.x,center.y);
+    await expect(page).toHaveURL('#/products?country=BR');
+    await expect(page.getByRole('region',{name:'Reviewed Anvisa registration rows',exact:true}).getByRole('article')).toHaveCount(3);
+    await page.goBack();
+    await expect(entry).toBeFocused();
+  });
+}

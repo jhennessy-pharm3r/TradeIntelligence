@@ -9,5 +9,6 @@
 .product-register-coverage > ul > li { border:1px solid var(--line,#ccd6dd); border-radius:.5rem; padding:.75rem; }
 .product-register-coverage > ul > li h3 { margin:0; }
 .product-register-coverage > ul > li p { margin:.5rem 0; }
+.product-register-coverage > ul > li > a { display:inline-block; max-inline-size:100%; padding-block:.2rem; }
 .product-register-dates { margin:.5rem 0; padding-inline-start:1.2rem; }
 .product-register-target:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
