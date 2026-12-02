@@ -1,0 +1,65 @@
+{
+  "item": "Medical equipment",
+  "releaseDate": "2026-11-04",
+  "statisticalMonth": "2026-09",
+  "publishers": [
+    "U.S. Census Bureau",
+    "U.S. Bureau of Economic Analysis"
+  ],
+  "releaseIds": [
+    "CB 26-178",
+    "BEA 26-47"
+  ],
+  "unit": "millions of U.S. dollars",
+  "seasonallyAdjusted": true,
+  "accountingBasis": "Census basis (not balance of payments)",
+  "valuationBasis": "CBP-appraised merchandise value, excluding duties, freight, insurance and other import charges",
+  "periods": [
+    {
+      "printedLabel": "September 2026",
+      "period": "2026-09",
+      "value": 5543
+    },
+    {
+      "printedLabel": "August 2026 (R)",
+      "period": "2026-08",
+      "revisedMarkerPrinted": true,
+      "value": 5643
+    },
+    {
+      "printedLabel": "Monthly Change",
+      "value": -99
+    },
+    {
+      "printedLabel": "Year-to-Date 2026",
+      "through": "2026-09",
+      "value": 47805
+    },
+    {
+      "printedLabel": "Year-to-Date 2025",
+      "through": "2025-09",
+      "value": 50293
+    },
+    {
+      "printedLabel": "Year-to-Date Change",
+      "value": -2488
+    }
+  ],
+  "pdf": {
+    "url": "https://www.census.gov/foreign-trade/Press-Release/ft900/ft900_2609.pdf",
+    "sha256": "38c8892c745c38c9a32c680ae9e1c379d5e2593f9df98932714690db557745de",
+    "exhibit": 8,
+    "part": "A",
+    "pdfPage": 29,
+    "printedPage": 10,
+    "section": "Capital goods, except automotive"
+  },
+  "xlsx": {
+    "url": "https://www.census.gov/foreign-trade/Press-Release/ft900/ft900xlsx_2609.zip",
+    "sha256": "c6d761c14dc6e7a4b557bc747d1d10cb456cdbb0b18bc537d0f0b157839fe711",
+    "member": "exh8.xlsx",
+    "memberSha256": "ec347c5aef54c1d84d30b9ded0fd14360f98bbf9431259d785d262f9ea58fad9",
+    "sheet": "8",
+    "cells": "A108:G108"
+  }
+}
