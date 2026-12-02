@@ -80,6 +80,20 @@ Compared with `254920a`, the following bounded work is on [TradeIntelligence mai
 
 **Deliberately excluded.** Do not transfer the three frozen legacy artifacts (FDA code/FEI-to-trade overlaps and the two composition shortcut files), seed assumptions, apparent current authorizations, fabricated coordinates, or unqualified relationships. Unsupported full legacy CSV/export and map layers remain comparison gaps, not promises. The manual stage `82a1fcc`, earlier live demo `3ce989d`, and the separate uncoached human-comprehension gate are not changed by this documentation.
 
+## Later 2026-12-02 snapshot: the fixed FDA decision candidate set
+
+In [TradeIntelligence main at `cbdaab7`](https://github.com/jhennessy-pharm3r/TradeIntelligence/commit/cbdaab7e57516cd9864295d77400394e7396aa06), the exact keys in the unchanged `data/stago/published/510k.json` at `d9f53ce` reconcile to **35 distinct in-app evidence paths: 8 canonical JPA 510(k), 26 supporting 510(k), and one separate supporting De Novo**. The earlier 11-key snapshot and all 34 path dispositions remain historical. The legacy filename and its `k_number` field do not determine pathway; older K852848 is outside this fixed set.
+
+| Exact cohort | Main app scope and FDA source evidence |
+| --- | --- |
+| 8 JPA canonical 510(k) | Ordinary U.S. Products/evidence findings under [#30](../lanes/fda-premarket-identities.md), verified against the 510(k) archive. Individual audit links are not individual HTML byte receipts. |
+| 26 supporting 510(k) | [#109](../lanes/fda-remaining-510k-reader.md) provides one U.S. Products reader: **3 GGN** have the FDA archive and individually pinned FDA detail pages ([#102](../lanes/d-i-fda-ggn-decisions.md)); the other **23** were reconciled to the FDA bulk archive only ([#107](../lanes/d-i-fda-other-510k.md)). Two FDA formats do not create another decision. |
+| 1 supporting De Novo | [#108](../lanes/d-i-fda-den180017.md) verified DEN180017 on its individual De Novo detail, not as a K-number archive record. [#110](../lanes/fda-den180017-reader.md) reads it separately at `#/products?q=DEN180017&country=US`, using the same U.S. scope switch. Browser Back preserves the URL-owned search and jurisdiction ([exact QA](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7334534922)). |
+
+One in-app evidence path per key does not mean 35 independently captured HTML pages, 35 canonical findings, full product or legacy logic parity, a current approval, or DI/REF, ownership, trade or other crosswalks. Supporting readers do not contribute to canonical findings, sources or exports. [#111](../lanes/d-i-accessgudid-options.md) is a separate three-label source receipt, not part of the 35 decisions or a new app count at this snapshot.
+
+Separately, [#105](../lanes/f-i-cfr-807-39-archive.md) and [#112](../lanes/f-i-cfr-807-39-reader.md) verify and show the FDA registration-versus-approval distinction under Regulatory Exposure, using the 2025 official annual CFR and two dated editorial eCFR checks. This is a historical supporting reference that leaves the optional role screen and legacy rule-disposition row unchanged; neither current law, a continuous effective interval nor a company assessment follows. [Integrated QA](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/112#issuecomment-7334641101) is Git/build evidence, not staged or live verification. This snapshot makes no change to the queued artifact, public demo, or separate human-comprehension gate.
+
 ## Reproduce the path count
 
 Run the read-only pin audit and the existing test. The second command checks the inventory, not data eligibility.
