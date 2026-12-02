@@ -168,7 +168,12 @@ function App(){
                 {jurisdictions.published.map(c=><option key={c} value={c}>{countryName(c)}</option>)}
                 {!!jurisdictions.supporting.length&&<optgroup label="Supporting product records">{jurisdictions.supporting.map(c=><option key={c} value={c}>{countryName(c)}</option>)}</optgroup>}
                 {jurisdictions.retained&&<option value={jurisdictions.retained}>{countryName(jurisdictions.retained)}</option>}</select></label>
-              {filtering&&<a href={dashboardScopeHref({...route,q:'',jurisdiction:'',record:''},dashboardHash)}>Clear filters</a>}
+              {filtering&&<a href={dashboardScopeHref({...route,q:'',jurisdiction:'',record:''},dashboardHash)} onClick={e=>{
+                if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+                e.preventDefault();
+                // Commit the cleared state before a following action can follow a stale scoped link.
+                go({q:'',jurisdiction:''},true);
+              }}>Clear filters</a>}
             </form>
 
 
