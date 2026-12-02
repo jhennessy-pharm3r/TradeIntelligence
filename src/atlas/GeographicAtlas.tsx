@@ -1,8 +1,9 @@
 import {useId,useMemo,useRef,useState,useSyncExternalStore} from 'react';
 import type {Release,Route} from '../model';
 import {AtlasMap} from './AtlasMap';
+import {AtlasLayerGuide} from './AtlasLayerGuide';
 import {atlasPages,geographyName,selectAtlasCohort,type AtlasLayerId,type AtlasRow} from './geographic-atlas-model';
-import {atlasEvidenceHref,atlasWorkspacePermalink,readAtlasLocation,readAtlasWorkspace,writeAtlasLocation,writeAtlasWorkspace,type AtlasLocation} from './atlas-location';
+import {atlasEvidenceHref,atlasWorkspacePermalink,readAtlasLocation,readAtlasRegional,readAtlasWorkspace,writeAtlasLocation,writeAtlasRegional,writeAtlasWorkspace,type AtlasLocation} from './atlas-location';
 import leafletNotice from './leaflet-notice.txt?raw';
 import './geographic-atlas.css';
 
@@ -25,7 +26,8 @@ function scopedLabel(id:AtlasLayerId,rows:AtlasRow[]){
 
 const paints:Record<AtlasLayerId,string>={
   'filed-address':'#70a6a3','mapped-business-address':'#bd674c','market-register':'#6385a9','reported-market-role':'#a58ab1','refusal-jurisdiction':'#ce8c70',
-  'national-context':'#baac79','operating-site':noColor,'external-partner':noColor,'company-trade':noColor,'upstream-reported':noColor,'hazard':noColor,
+  'national-context':'#baac79','operating-site':noColor,'manufacturing-site':noColor,'research-site':noColor,'logistics-site':noColor,
+  'external-partner':noColor,'company-trade':noColor,'company-export':noColor,'upstream-reported':noColor,'hazard':noColor,
 };
 const matches=(row:AtlasRow,query:string)=>!query||[row.label,row.country??'',geographyName(row.country),row.id,row.publisher,...(row.searchAliases??[])].some(x=>x.toLowerCase().includes(query));
 
@@ -47,6 +49,13 @@ export function GeographicAtlas({release,route,country,onCountryChange}:Props){
   const [draft,setDraft]=useState<{hash:string;value:string}>();
   const {layer:activeLayer,search}=readAtlasLocation(hash,route.page);
   const {workspace,address}=readAtlasWorkspace(hash);
+  const regional=readAtlasRegional(hash);
+  const focusedRow=useRef<HTMLTableRowElement>(null);
+  const setRegional=(enabled:boolean)=>{
+    const current=getHash();
+    const target=writeAtlasRegional(current,enabled);
+    if(current!==target)window.location.hash=target;
+  };
   const searchInput=draft?.hash===hash?draft.value:search;
   const applyAtlas=(updater:Partial<AtlasLocation>)=>{
     const current=getHash();
@@ -106,20 +115,31 @@ export function GeographicAtlas({release,route,country,onCountryChange}:Props){
           {(searchInput||search)&&<button type="button" onClick={()=>{applyAtlas({search:''});setDraft(undefined);field.current?.focus();}}>Clear atlas search</button>}
         </form>
       </div>
+      {workspace&&<AtlasLayerGuide layers={layers} active={activeLayer} onSelect={layer=>applyAtlas({layer})}/>}
       <div className="atlas-main">
         <div>
           <h3 className="atlas-kicker" id={id+'map-assisted'}>{layer.label} · map</h3>
-          <AtlasMap countries={mapped} country={country} color={paints[layer.id]} expanded={expanded||workspace} workspace={workspace} points={points} address={selectedPoint?.id??''} onAddressSelect={selectPoint}
+          {workspace&&<div className="atlas-basemap-switch">
+            <label><input type="checkbox" checked={regional} onChange={e=>setRegional(e.currentTarget.checked)}/> Regional basemap detail</label>
+            <span>Reference only. Available when zoomed in.</span>
+          </div>}
+          <AtlasMap countries={mapped} country={country} color={paints[layer.id]} expanded={expanded||workspace} workspace={workspace} regional={regional&&workspace} points={points} address={selectedPoint?.id??''} onAddressSelect={selectPoint}
             labelledBy={id+'map-assisted'} describedBy={id+'map-help'} onSelect={apply}/>
           <div className="atlas-legend">
-            <span><i className={layer.id==='mapped-business-address'?'atlas-legend-point':undefined} style={{background:paints[layer.id]}}/> {layer.id==='mapped-business-address'?'Mapped address point only':layer.label}</span>
+            {layer.rule.geometry!=='none'&&<span><i className={layer.rule.geometry==='administrative-point'?'atlas-legend-point':undefined} style={{background:paints[layer.id]}}/> {layer.rule.geometry==='administrative-point'?'Mapped address point only':layer.label}</span>}
+            {workspace&&regional&&<>
+              <span className="atlas-map-reference-key"><i/> Regional boundary context</span>
+              <span className="atlas-map-water-key"><i/> River or lake context</span>
+            </>}
             <span><i className="atlas-legend-neutral"/> No qualifying evidence in this view, not absence</span>
           </div>
+          {selectedPoint&&panelOpen&&<button type="button" className="atlas-selected-row-jump" onClick={()=>focusedRow.current?.focus()}>Go to selected evidence row</button>}
           <p className="atlas-help" id={id+'map-help'}>Pan by dragging or using arrow keys; + and − zoom. {workspace&&'When the map is focused, you can also use the wheel. '}Country buttons and the table work without the map.</p>
         </div>
         <div className="atlas-side" id={id+'atlas-side'} hidden={workspace&&!panelOpen}>
           <h3>Evidence by country</h3>
           <p className="atlas-scope">{layer.note}</p>
+          {layer.state==='not-assessed'&&<p className="atlas-scope"><strong>What would qualify:</strong> {layer.rule.criterion}</p>}
           {selectedPoint&&<p className="atlas-selection" role="status"><strong>Selected: {selectedPoint.label}</strong>
             {' · '}<button type="button" onClick={()=>selectPoint('')}>Clear address selection</button></p>}
           <div className="atlas-country-buttons" role="group" aria-label="Atlas country selection">
@@ -137,7 +157,8 @@ export function GeographicAtlas({release,route,country,onCountryChange}:Props){
             <table className="atlas-table">
               <caption>Geography, role and source evidence</caption>
               <thead><tr><th scope="col">Geography</th><th scope="col">Evidence record</th></tr></thead>
-              <tbody>{displayed.map(row=><tr key={row.id}>
+              <tbody>{displayed.map(row=><tr key={row.id} tabIndex={row.id===selectedPoint?.id?-1:undefined}
+                ref={row.id===selectedPoint?.id?focusedRow:undefined} className={row.id===selectedPoint?.id?'atlas-selected-row':undefined}>
                 <th scope="row">{row.country?
                   <button type="button" aria-pressed={country===row.country} onClick={()=>apply(row.country!)}>{geographyName(row.country)}</button>
                   :'Unassigned'}<small>{row.role}</small></th>
@@ -160,6 +181,7 @@ export function GeographicAtlas({release,route,country,onCountryChange}:Props){
       </div>
     </div>
     <p className="atlas-attribution">Made with <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/" target="_blank" rel="noreferrer">Natural Earth</a> v5.1.1 · public domain, generalized de facto boundaries, not legal borders. Shading France includes its source’s separate French Guiana shape; the address rows themselves do not indicate a site there. Map engine: Leaflet 1.9.4. <a href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-populated-places/" target="_blank" rel="noreferrer">Natural Earth place labels</a> v5.1.2 are public-domain geographic context, not evidence records. There is no street or building map.</p>
+    {workspace&&<p className="atlas-attribution"><a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noreferrer">Natural Earth public-domain terms</a>. Generalized 1:50m context: regional boundaries (v5.1.0; nine countries in this source), selected rivers and lakes (v5.0.0). For orientation only, not evidence or exact administrative, legal or water boundaries. Data and renderer run offline, without street tiles.</p>}
     {layer.id==='mapped-business-address'&&<p className="atlas-attribution">Public address point: GeoBasis NRW / Bezirksregierung Köln · <a href="https://www.opengeodata.nrw.de/produkte/geobasis/lk/akt/gebref_txt/" target="_blank" rel="noreferrer">official catalogue and DL-DE Zero 2.0 terms</a>. ETRS89 / UTM 32N displayed on the global map in WGS 84; measured positional accuracy is unknown.</p>}
     <details className="atlas-licence"><summary>Read the map engine licence</summary><pre>{leafletNotice}</pre></details>
   </section>;

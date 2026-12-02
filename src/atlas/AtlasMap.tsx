@@ -1,7 +1,8 @@
 import {useEffect,useRef,useState,type KeyboardEvent as ReactKeyboardEvent} from 'react';
-import {CRS,circleMarker,geoJSON,latLngBounds,layerGroup,map as makeMap,tooltip,type Map as LeafletMap,type Polygon as LeafletPolygon,type LayerGroup} from 'leaflet';
+import {CRS,circleMarker,geoJSON,latLngBounds,layerGroup,map as makeMap,polygon,polyline,tooltip,type Map as LeafletMap,type Polygon as LeafletPolygon,type LayerGroup} from 'leaflet';
 import type {Feature,FeatureCollection,MultiPolygon,Polygon} from 'geojson';
 import {visibleContextLabels} from './context-labels';
+import {regionalContextInView,regionalContextZoom,type RegionalContextKind} from './regional-context';
 import type {AtlasPoint} from './mapped-address-atlas';
 import world from './world-boundaries.json' with {type:'json'};
 
@@ -13,17 +14,25 @@ const noFill='#e5ecec';
 const standardLine='#879f9f';
 
 type Props={countries:ReadonlySet<string>;country:string;color:string;onSelect:(country:string)=>void;
-  expanded:boolean;workspace:boolean;points:AtlasPoint[];address:string;onAddressSelect:(id:string)=>void;
+  expanded:boolean;workspace:boolean;regional:boolean;points:AtlasPoint[];address:string;onAddressSelect:(id:string)=>void;
   labelledBy:string;describedBy:string};
 
 type Engine={map:LeafletMap;features:Map<string,LeafletPolygon>;points:LayerGroup;labels:LayerGroup};
 const maxZoom=11,pointContextZoom=5.25;
-export function AtlasMap({countries,country,color,onSelect,expanded,workspace,points,address,onAddressSelect,labelledBy,describedBy}:Props){
+const contextStyle:Record<RegionalContextKind,{color:string;weight:number;dashArray?:string}>={
+  region:{color:'#83908c',weight:1.15,dashArray:'3 5'},
+  river:{color:'#6395aa',weight:1.2},
+  lake:{color:'#89aeba',weight:1},
+};
+export function AtlasMap({countries,country,color,onSelect,expanded,workspace,regional,points,address,onAddressSelect,labelledBy,describedBy}:Props){
   const host=useRef<HTMLDivElement>(null);
   const state=useRef<Engine>(null);
   const live=useRef({onSelect,countries,onAddressSelect});
   const [viewport,setViewport]=useState({zoom:0,lat:0,lng:0});
   const [mapAvailable,setMapAvailable]=useState(true);
+  const context=useRef<{update:()=>void}|null>(null);
+  const regionalEnabled=useRef(regional);
+  useEffect(()=>{regionalEnabled.current=regional;context.current?.update();},[regional]);
 
   useEffect(()=>{live.current={onSelect,countries,onAddressSelect};},[onSelect,countries,onAddressSelect]);
 
@@ -49,6 +58,14 @@ export function AtlasMap({countries,country,color,onSelect,expanded,workspace,po
           polygon.on('click',()=>{if(live.current.countries.has(key))live.current.onSelect(key);});
         },
       }).addTo(engine);
+      const tooltipPane=engine.getPane('tooltipPane');
+      if(tooltipPane)tooltipPane.style.zIndex='640';
+      const baseDetail=engine.createPane('atlasRegional');
+      baseDetail.style.zIndex='410';
+      baseDetail.style.pointerEvents='none';
+      const pointPane=engine.createPane('atlasEvidencePoint');
+      pointPane.style.zIndex='420';
+      const regionalLayers=layerGroup().addTo(engine);
       const labels=layerGroup().addTo(engine), addressLayers=layerGroup().addTo(engine);
       state.current={map:engine,features,points:addressLayers,labels};
       const drawContext=()=>{
@@ -63,10 +80,24 @@ export function AtlasMap({countries,country,color,onSelect,expanded,workspace,po
             .setLatLng([item.lat,item.lon]).setContent(node).addTo(labels);
         }
       };
+      const drawRegional=()=>{
+        regionalLayers.clearLayers();
+        if(!regionalEnabled.current)return;
+        const b=engine.getBounds();
+        for(const row of regionalContextInView(engine.getZoom(),{west:b.getWest(),east:b.getEast(),south:b.getSouth(),north:b.getNorth()})){
+          const opts={...contextStyle[row.kind],interactive:false,pane:'atlasRegional',className:'atlas-reference-'+row.kind};
+          const ll=row.paths.map(path=>path.map(([lon,lat]):[number,number]=>[lat,lon]));
+          const shape=row.kind==='lake'?polygon(ll,{...opts,fillColor:'#bfdae2',fillOpacity:0.9}):polyline(ll,opts);
+          shape.addTo(regionalLayers);
+          shape.getElement()?.setAttribute('aria-hidden','true');
+        }
+      };
+      context.current={update:drawRegional};
       const observe=()=>{
         const centre=engine.getCenter();
         setViewport({zoom:engine.getZoom(),lat:Math.round(centre.lat),lng:Math.round(centre.lng)});
         drawContext();
+        drawRegional();
       };
       engine.on('moveend resize',observe);
       engine.fitBounds(worldFrame,{padding:[10,10],animate:false});
@@ -80,7 +111,7 @@ export function AtlasMap({countries,country,color,onSelect,expanded,workspace,po
       state.current=null;
       setMapAvailable(false);
     }
-    return ()=>{observer?.disconnect();if(state.current){state.current.map.remove();state.current=null;}};
+    return ()=>{context.current=null;observer?.disconnect();if(state.current){state.current.map.remove();state.current=null;}};
   },[]);
 
   useEffect(()=>{
@@ -105,7 +136,7 @@ export function AtlasMap({countries,country,color,onSelect,expanded,workspace,po
       const selected=p.id===address;
       const mark=circleMarker([p.latitude,p.longitude],{
         radius:selected?10:7,color:'#5b3126',fillColor:'#bd674c',weight:selected?3:2,
-        fillOpacity:1,className:'atlas-address-point',bubblingMouseEvents:false,
+        fillOpacity:1,pane:'atlasEvidencePoint',className:'atlas-address-point',bubblingMouseEvents:false,
       }).addTo(engine.points);
       const node=mark.getElement();
       node?.setAttribute('data-atlas-address',p.id);
@@ -151,6 +182,7 @@ export function AtlasMap({countries,country,color,onSelect,expanded,workspace,po
     }
     if(bounds.isValid())engine.map.fitBounds(bounds,{padding:[16,16],maxZoom:5,animate:false});
   };
+  const zoomForDetail=()=>{const map=state.current?.map;if(map&&map.getZoom()<regionalContextZoom)map.setZoom(regionalContextZoom,{animate:false});};
   const reset=()=>state.current?.map.fitBounds(worldFrame,{padding:[10,10],animate:false});
   const keydown=(e:ReactKeyboardEvent<HTMLDivElement>)=>{
     if(e.target!==e.currentTarget||e.altKey||e.ctrlKey||e.metaKey||(e.shiftKey&&e.key!=='+'))return;
@@ -173,6 +205,7 @@ export function AtlasMap({countries,country,color,onSelect,expanded,workspace,po
       <button type="button" aria-label="Zoom out" onClick={()=>zoom(-0.5)} disabled={viewport.zoom<=-2}>−</button>
       <button type="button" onClick={fit} disabled={!hasMappedRows}>Fit to cohort</button>
       <button type="button" onClick={reset}>Reset map</button>
+      {regional&&<button type="button" onClick={zoomForDetail}>Zoom to see regional detail</button>}
     </div>:<p role="status">Map unavailable. The country controls and evidence table remain usable.</p>}
   </div>;
 }

@@ -3,6 +3,7 @@ import {atlasIsAvailable,dashboardGeography,dashboardRouteHref} from '../dashboa
 import {admittedAddressId} from './mapped-address-atlas.ts';
 import {atlasLayerIds,defaultAtlasLayer,type AtlasLayerId} from './geographic-atlas-model.ts';
 
+const basemapParam='at-atlas-basemap';
 const layerParam='at-atlas-layer',searchParam='at-atlas-search',viewParam='at-atlas-view',addressParam='at-atlas-address';
 const parse=(hash:string)=>hash.split('?',2);
 const searchValue=(query:string)=>query.trim().slice(0,160);
@@ -27,6 +28,16 @@ export function writeAtlasLocation(hash:string,page:Route['page'],state:Partial<
   return base+(params.size?'?'+params.toString():'');
 }
 
+export function readAtlasRegional(hash:string){
+  const settings=new URLSearchParams(parse(hash)[1]).getAll(basemapParam);
+  return !(settings.length===1&&settings[0]==='outline');
+}
+export function writeAtlasRegional(hash:string,regional:boolean){
+  const [base,query]=parse(hash),params=new URLSearchParams(query);
+  if(regional)params.delete(basemapParam);else params.set(basemapParam,'outline');
+  return base+(params.size?'?'+params.toString():'');
+}
+
 export function atlasEvidenceHref(href:string,country:string,atlasHash:string,activeLayer?:AtlasLayerId){
   const [route,query]=parse(href);
   if(route!=='#/organization'&&route!=='#/trade')return href;
@@ -42,6 +53,7 @@ export function atlasEvidenceHref(href:string,country:string,atlasHash:string,ac
   if(search)params.set(searchParam,search);
   const scope=readAtlasWorkspace(atlasHash);
   if(scope.workspace)params.set(viewParam,'workspace');
+  if(!readAtlasRegional(atlasHash))params.set(basemapParam,'outline');
   if(activeLayer==='mapped-business-address'&&params.get('record')===admittedAddressId&&scope.address===admittedAddressId)params.set(addressParam,admittedAddressId);
   return route+(params.size?'?'+params.toString():'');
 }
@@ -80,7 +92,7 @@ export function atlasWorkspacePermalink(href:string,visibleSelectedAddress:strin
   const address=layer==='mapped-business-address'&&(!geography||geography==='DE')&&
     scope.address===admittedAddressId&&visibleSelectedAddress===admittedAddressId?admittedAddressId:'';
   const base=geography?dashboardRouteHref(route,geography):routeHref(route);
-  url.hash=writeAtlasWorkspace(writeAtlasLocation(base,page,{layer}),{workspace:true,address});
+  url.hash=writeAtlasRegional(writeAtlasWorkspace(writeAtlasLocation(base,page,{layer}),{workspace:true,address}),readAtlasRegional(url.hash));
   url.search='';url.username='';url.password='';
   return url.href;
 }
