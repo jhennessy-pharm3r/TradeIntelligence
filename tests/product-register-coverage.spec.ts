@@ -3,9 +3,9 @@ import {readFileSync} from 'node:fs';
 
 for(const fixture of [
   {width:320,q:'1/2294393',country:'IT',label:'Italy',entry:'View Italy Ministry of Health instrument register records',
-   reader:'Italy Ministry of Health instrument register records',count:'1 of 10 reviewed type-and-identifier records matches this search.',locator:'1/2294393'},
+   reader:'Italy Ministry of Health instrument register records',count:'1 of 10 reviewed type-and-identifier records matches this search.',locators:['1/2294393'],notThis:''},
   {width:1440,q:'STA Compact Max',country:'BR',label:'Brazil',entry:'View Brazil supporting equipment evidence',
-   reader:'Brazil supporting equipment evidence',count:'2 of 3 reviewed registration rows match this search.',locator:'81457600070'},
+   reader:'Brazil supporting equipment evidence',count:'2 of 3 reviewed registration rows match this search.',locators:['80102511327','81457600070'],notThis:'81457600063'},
 ]){
   test(`unified regulator coverage preserves exact filtering and native history at ${fixture.width}px`,async({page,context},info)=>{
     const outbound:string[]=[];
@@ -41,7 +41,8 @@ for(const fixture of [
     const reader=page.getByRole('group',{name:'Selected supporting register',exact:true});
     await expect(reader).toBeFocused();
     const details=reader.getByRole('region',{name:fixture.reader,exact:true});
-    await expect(details).toContainText(fixture.locator);
+    for(const locator of fixture.locators)await expect(details).toContainText(locator);
+    if(fixture.notThis)await expect(details).not.toContainText(fixture.notThis);
     const jump=nav.getByRole('button',{name:'Go to '+fixture.label+' source records'});
     await jump.press('Space');
     await expect(reader).toBeFocused();
@@ -57,7 +58,8 @@ for(const fixture of [
     await page.goForward();
     await expect(page).toHaveURL(target);
     await expect(reader).toBeFocused();
-    await expect(details).toContainText(fixture.locator);
+    for(const locator of fixture.locators)await expect(details).toContainText(locator);
+    if(fixture.notThis)await expect(details).not.toContainText(fixture.notThis);
     await search.fill('qqq-nonexistent');await search.press('Enter');
     await expect(nav).toContainText('0 of ');
     await expect(details).toContainText(/No .* match this search/);
