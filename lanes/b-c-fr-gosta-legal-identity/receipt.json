@@ -1,0 +1,176 @@
+{
+  "schema": "fr-legal-identity-observation-1",
+  "sources": {
+    "search-401011168": {
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=401011168",
+      "bytes": 3593,
+      "sha256": "b06c86fcfc319b05a04e842d8f51b588cf685513acfd418bd8b74671ae5d4c94",
+      "publisher": "DINUM / API Recherche d’entreprises",
+      "observedOn": "2026-12-02"
+    },
+    "search-850331356": {
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=850331356",
+      "bytes": 3151,
+      "sha256": "efb37347695fbe277c6c315056078b23400d3162265fb65a7197a823660edd9e",
+      "publisher": "DINUM / API Recherche d’entreprises",
+      "observedOn": "2026-12-02"
+    },
+    "search-989844345": {
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=989844345",
+      "bytes": 3348,
+      "sha256": "35fd910b4074bcf3911c93b840781476d0ab307e67572dcbed9ccaacc624db3d",
+      "publisher": "DINUM / API Recherche d’entreprises",
+      "observedOn": "2026-12-02"
+    },
+    "A202602263205": {
+      "url": "https://bodacc-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/annonces-commerciales/records?where=id+%3D+%22A202602263205%22&limit=1",
+      "bytes": 2913,
+      "sha256": "767e883f6b75bfdb8d3f4257a7ad749fb7deb1c604df7af05c9c8994ad39052b",
+      "publisher": "DILA / BODACC",
+      "observedOn": "2026-12-02"
+    },
+    "B202501402276": {
+      "url": "https://bodacc-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/annonces-commerciales/records?where=id+%3D+%22B202501402276%22&limit=1",
+      "bytes": 2354,
+      "sha256": "0fe55e7f1c4e6f2ddc916c42ee98cda76ab76bb1c489255298bbdf78c67a0fca",
+      "publisher": "DILA / BODACC",
+      "observedOn": "2026-12-02"
+    },
+    "B202302482843": {
+      "url": "https://bodacc-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/annonces-commerciales/records?where=id+%3D+%22B202302482843%22&limit=1",
+      "bytes": 1937,
+      "sha256": "61fc86770a922a31f7e8edc7ceb90ab86bb1dad9a06b2b9618a7d80611a4f32d",
+      "publisher": "DILA / BODACC",
+      "observedOn": "2026-12-02"
+    },
+    "A202600924207": {
+      "url": "https://bodacc-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/annonces-commerciales/records?where=id+%3D+%22A202600924207%22&limit=1",
+      "bytes": 3125,
+      "sha256": "e7592810c7c497c052c50c0ed97caf605c471ca5c533bbd44dc8ef6dbb3e5d4d",
+      "publisher": "DILA / BODACC",
+      "observedOn": "2026-12-02"
+    },
+    "inpi-entry": {
+      "url": "https://data.inpi.fr/entreprises/401011168",
+      "bytes": 155224,
+      "sha256": "0ced78528d1f83e03ae1ec865093034760968268f17c834714c84034921cbc16",
+      "publisher": "INPI / RNE",
+      "observedOn": "2026-12-02"
+    }
+  },
+  "documentAccess": [
+    {
+      "id": "6afcae08a46072e30a06f66c",
+      "url": "https://data.inpi.fr/documents/actes/6afcae08a46072e30a06f66c/download",
+      "httpStatus": 500,
+      "originalBytesAdmitted": false
+    },
+    {
+      "id": "6afcae0a755baa76fa0d2bfc",
+      "url": "https://data.inpi.fr/documents/actes/6afcae0a755baa76fa0d2bfc/download",
+      "httpStatus": 500,
+      "originalBytesAdmitted": false
+    },
+    {
+      "id": "6afcae0c9e69277fc1020815",
+      "url": "https://data.inpi.fr/documents/actes/6afcae0c9e69277fc1020815/download",
+      "httpStatus": 500,
+      "originalBytesAdmitted": false
+    }
+  ],
+  "observations": {
+    "currentRegister": {
+      "siren": "401011168",
+      "name": "GOSTA",
+      "administrativeStatus": "A",
+      "registerCreation": "1995-04-14",
+      "registeredSeat": {
+        "siret": "40101116800036",
+        "address": "231 RUE SAINT-HONORE 75001 PARIS",
+        "registerCreation": "2026-10-28"
+      }
+    },
+    "formerNotice": {
+      "id": "B202501402276",
+      "issue": "20250140",
+      "number": 2276,
+      "publicationDate": "2025-07-24",
+      "siren": "401011168",
+      "name": "STAGO INTERNATIONAL",
+      "register": "Nanterre",
+      "seat": {
+        "number": "3",
+        "streetType": "Allée",
+        "street": "Theresa",
+        "postCode": "92600",
+        "city": "Asnières-sur-Seine"
+      }
+    },
+    "laterNotice": {
+      "id": "A202602263205",
+      "issue": "20260226",
+      "number": 3205,
+      "publicationDate": "2026-11-25",
+      "siren": "401011168",
+      "name": "GOSTA",
+      "register": "Paris",
+      "seat": {
+        "number": "231",
+        "streetType": "rue",
+        "street": "Saint-Honoré",
+        "postCode": "75001",
+        "city": "Paris"
+      },
+      "registeredSeatTransferEffective": "2026-10-28",
+      "originalRegistrationField": "1995-05-12",
+      "originalActivityField": "1995-04-14"
+    },
+    "rnePortal": {
+      "siren": "401011168",
+      "oldSeatSiret": "40101116800028",
+      "oldSeatClosed": "2026-10-28",
+      "newSeatSiret": "40101116800036",
+      "newSeatStart": "2026-10-28",
+      "profileUpdate": "2026-11-18",
+      "metadataDepositDate": "2026-11-02",
+      "actEntries": [
+        {
+          "id": "6afcae08a46072e30a06f66c",
+          "type": "Liste des sièges sociaux antérieurs"
+        },
+        {
+          "id": "6afcae0a755baa76fa0d2bfc",
+          "type": "Décision de modification certifiée conforme par le représentant légal"
+        },
+        {
+          "id": "6afcae0c9e69277fc1020815",
+          "type": "Copie des statuts mis à jour"
+        }
+      ]
+    },
+    "sameNameControl": {
+      "siren": "850331356",
+      "name": "GOSTA",
+      "administrativeStatus": "C",
+      "registerClosure": "2023-12-15",
+      "deregistrationNotice": "B202302482843",
+      "noticeDate": "2023-12-24"
+    },
+    "holdingControl": {
+      "siren": "989844345",
+      "name": "STAGO HOLDING",
+      "administrativeStatus": "A",
+      "currentRegisterSeatSiret": "98984434500037",
+      "notice": "A202600924207",
+      "noticeDate": "2026-05-17"
+    },
+    "dateBoundaries": {
+      "decisionAdoptionDate": null,
+      "documentSignatureDate": null,
+      "legalNameEffectiveDate": null,
+      "officeTransferEffectiveNotName": "2026-10-28",
+      "portalMetadataDepositNotDocumentDate": "2026-11-02",
+      "publicNoticeDate": "2026-11-25"
+    }
+  }
+}
