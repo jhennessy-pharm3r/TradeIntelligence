@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "releaseId": "integrated-2026-12-02-1126c277b2e0",
-  "releaseSha256": "d12e977a850735201d11d27d7dafcea330d8b923f3fb9bfe5d5d922cd04fba35",
+  "releaseId": "integrated-2026-12-02-1c67106a88e6",
+  "releaseSha256": "ac39e06fb10e47ce14a5e444659dcc628f0b8eaf7f5fbfc928a5ae39bda4a644",
   "rightsPolicy": "link-only",
-  "sourceCount": 37,
-  "claimCount": 107,
+  "sourceCount": 40,
+  "claimCount": 110,
   "classes": [
     {
       "id": "fda-historical-decision",
@@ -302,7 +302,10 @@
         "gudid-03607450589900",
         "gudid-03607450590265",
         "gudid-03607450590135",
-        "gudid-03607450581041"
+        "gudid-03607450581041",
+        "gudid-03607450589894",
+        "gudid-03607450590104",
+        "gudid-03607450590272"
       ],
       "representative": {
         "sourceId": "gudid-03607450000030",
