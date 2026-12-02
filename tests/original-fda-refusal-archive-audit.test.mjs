@@ -76,3 +76,35 @@ test('2002–2006 disclosure is a separate minimal projection of the landed orig
   assert.equal(later.control.refusalDate,'2012-07-13');
   assert.ok(!('control' in model));
 });
+
+test('2007–2010 shows only exact period provenance and its unusable-FEI limit',()=>{
+  const middle='../lanes/g-2007-10-filed-fei/';
+  const raw=read(middle+'receipt.json');
+  assert.equal(createHash('sha256').update(raw).digest('hex'),'7b8b8ae679c094d223fc2bd43228ca8f8255cd63d459a395d6ae6be65760785e');
+  const r=JSON.parse(raw),a=r.archive;
+  assert.equal(r.unique_source_lines,68110);
+  assert.equal(r.new_refusal_records,0);
+  assert.equal(r.scope.country_filter,null);
+  assert.deepEqual(r.target_results.map(x=>x.fei),['2245451','3001573851']);
+  const years=Object.entries(r.field_coverage_by_refusal_year);
+  assert.deepEqual(years.map(([year,y])=>[year,y.source_rows,y.unusable_fei]),
+    [['2007',16263,30],['2008',16716,69],['2009',16578,180],['2010',18553,177]]);
+  assert.equal(years.reduce((n,[,y])=>n+y.source_rows,0),68110);
+  assert.equal(years.reduce((n,[,y])=>n+y.unusable_fei,0),456);
+  assert.equal(r.field_coverage_totals.unusable_fei,456);
+  for(const t of r.target_results){
+    assert.equal(t.historical_address_join,'not_evaluated_no_exact_pair');
+    assert.deepEqual(Object.keys(t.results_by_refusal_year),years.map(([year])=>year));
+    for(const year of Object.values(t.results_by_refusal_year))assert.deepEqual(year,{
+      exact_pair:0,same_fei_other_name:0,same_name_other_fei:0,same_name_no_usable_fei:0});
+  }
+  assert.deepEqual(JSON.parse(read(middle+'runtime.json')),{
+    archive:{url:a.url,member:a.member,zipSha256:a.zip_sha256,memberSha256:a.member_sha256,
+      memberCrc32:a.member_crc32,firstRefusalDate:a.earliest_refusal_date,lastRefusalDate:a.latest_refusal_date},
+    rows:r.unique_source_lines,
+    years:years.map(([year,y])=>({year:Number(year),rows:y.source_rows})),
+    filed:{member:r.scope.filed_anchor_member,packaged:r.scope.filed_anchor_member_packaging_date,
+      targets:r.target_results.map(t=>({fei:t.fei,name:t.name_as_filed,logicalRecord:t.filed_address_logical_record_with_header}))},
+    unusableManufacturerFei:r.field_coverage_totals.unusable_fei,
+  });
+});

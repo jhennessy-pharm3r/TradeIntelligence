@@ -2,8 +2,10 @@ import {expect,test} from '@playwright/test';
 import {readdirSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
 
-// This hash is approved only in the separate 2002–2006 Trade archive audit.
+// These hashes are approved only in the respective standalone Trade archive audits.
 const archive2002='443c6bdb027cee14e85ce57e5f78e765e05ead8c693bea332f6bb9587d46e2f2';
+
+const archive2007='50e5b988e5a9bef44087691232365e50ba67c2da55b9f45de706cb4ac40b988c';
 
 test('historical address is available only on the existing Irish FDA refusal, separate from facility status',async({page,context})=>{
   const outbound:string[]=[];
@@ -29,6 +31,7 @@ test('historical address is available only on the existing Irish FDA refusal, se
   await expect(address).toContainText('REFUSAL_ENTRY_2024-Oct2026.csv, data row 50318');
   await expect(detail.getByRole('region',{name:'FDA refusal charge references'})).toBeVisible();
   await expect(detail).not.toContainText(archive2002);
+  await expect(detail).not.toContainText(archive2007);
   await expect(page.getByText(/^Original FDA Refusal Archives audit/)).toHaveCount(0);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await page.reload();
@@ -46,15 +49,15 @@ test('historical address is available only on the existing Irish FDA refusal, se
   expect(outbound).toEqual([]);
 });
 
-test('production bundle excludes the full historical refusal proof and unrelated archive hashes',()=>{
+test('production bundle excludes the full historical refusal proof and replay internals',()=>{
   const root='dist';
   const js=readdirSync(root,{recursive:true}).filter(p=>String(p).endsWith('.js'))
     .map(p=>readFileSync(join(root,String(p)),'utf8')).join('\n');
   expect(js).toContain('Southern Cross Road');
-  expect(js).toContain(archive2002); // The separate archive audit has its own source receipt.
+  expect(js).toContain(archive2002); // The separate archive audits have their own source receipts.
+  expect(js).toContain(archive2007);
   for(const marker of [
     'scoped_archives_without_originals','requested_exact_feis','source_records_scanned','exact_fei_rows',
-    'historical-refusal-address-receipt.json','393113',
-    '50e5b988e5a9bef44087691232365e50ba67c2da55b9f45de706cb4ac40b988c'
+    'historical-refusal-address-receipt.json','393113'
   ])expect(js).not.toContain(marker);
 });

@@ -2,10 +2,12 @@ import {useState} from 'react';
 import type {Route} from './model.ts';
 import later from '../lanes/g-2011-13-filed-fei/runtime.json';
 import earlier from '../lanes/g-2002-06-filed-fei/runtime.json';
+import middle from '../lanes/g-2007-10-filed-fei/runtime.json';
 
 const number=new Intl.NumberFormat('en-US');
 const archives=[
   {period:'2002–2006',yearCount:'five',data:earlier},
+  {period:'2007–2010',yearCount:'four',data:middle},
   {period:'2011–2013',yearCount:'three',data:later},
 ] as const;
 type Period=(typeof archives)[number]['period'];
@@ -17,14 +19,15 @@ export function OriginalFdaRefusalArchiveAudit({route}:{route:Route}){
 
 function ArchiveDisclosure(){
   const [period,setPeriod]=useState<Period>('2011–2013');
-  const selected=period==='2002–2006'?archives[0]:archives[1];
+  const selected=archives.find(archive=>archive.period===period)??archives[2];
   const audit=selected.data;
   const control='control' in audit?audit.control:null;
   return <details>
     <summary>Original FDA Refusal Archives audit ({period})</summary>
     <p role="group" aria-label="Original archive period">
-      <button type="button" aria-pressed={period==='2002–2006'} onClick={()=>setPeriod('2002–2006')}>2002–2006</button>{' '}
-      <button type="button" aria-pressed={period==='2011–2013'} onClick={()=>setPeriod('2011–2013')}>2011–2013</button>
+      {archives.map(({period:option})=><span key={option}>
+        <button type="button" aria-pressed={period===option} onClick={()=>setPeriod(option)}>{option}</button>{' '}
+      </span>)}
     </p>
     <p role="status">Selected original archive: <strong>{period}.</strong> Each period has its own cohort and totals.</p>
     <p>Two exact manufacturer FEI and name pairs were screened against one original U.S. FDA refusal archive. This fixed archive check has no country filter and does not change with your search.</p>
@@ -35,6 +38,7 @@ function ArchiveDisclosure(){
     <ul aria-label="Later FDA filed identities checked">{audit.filed.targets.map(t=>
       <li key={t.fei}>{t.name} · FEI {t.fei} · logical record {t.logicalRecord} (header included)</li>)}</ul>
     <p><strong>No exact match for either pair in any of the {selected.yearCount} years.</strong> There were also no same-FEI/different-name, same-name/different-FEI, or same-name/no-usable-FEI candidates for these exact names and FEIs. No historical address was joined.</p>
+    {'unusableManufacturerFei' in audit&&<p><strong>{number.format(audit.unusableManufacturerFei)} source lines had no usable manufacturer FEI.</strong> A manufacturer FEI was zero or blank on those lines, so they cannot confirm or exclude an exact FEI/name match.</p>}
     {control&&<p><strong>Existing Taverny refusal, control only.</strong> The separate <time dateTime={control.refusalDate}>{control.refusalDate}</time> row, data record {control.dataRow} (physical line {control.physicalLine} at the end of the record), reproduced the already published line. It is not a new refusal or one of the two screened identities.</p>}
     <p>This does not establish company-wide zero refusals, continuous historical identity, site operations, shipment counts, customs importer roles or a refusal rate. It does not resolve either missing national archive.</p>
     <dl>
