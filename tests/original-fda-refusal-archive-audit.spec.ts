@@ -26,7 +26,7 @@ for(const width of [1440,320]){
     await page.goto('/'+base);
     const coverage=page.getByRole('region',{name:'What the FDA records cover',exact:true});
     const summary=coverage.getByText(label,{exact:true});
-    const body=coverage.locator('details');
+    const body=coverage.locator('details').filter({has:page.getByText(/^Original FDA Refusal Archives audit/)});
     const germ=page.getByRole('region',{name:'Germany-selected FDA refusal report',exact:true});
     const legacy=page.getByRole('region',{name:'FDA legacy report: two manufacturer identities checked',exact:true});
     await expect(summary).toBeVisible();
@@ -98,7 +98,7 @@ for(const width of [1440,320]){
     await page.setViewportSize({width,height:880});
     await page.goto('/'+base);
     const coverage=page.getByRole('region',{name:'What the FDA records cover',exact:true});
-    const body=coverage.locator('details');
+    const body=coverage.locator('details').filter({has:page.getByText(/^Original FDA Refusal Archives audit/)});
     const summary=body.locator('summary');
     const switches=body.getByRole('group',{name:'Original archive period',exact:true});
     const early=switches.getByRole('button',{name:'2002–2006',exact:true});
