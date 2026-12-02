@@ -3,6 +3,7 @@
 import json
 import os
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 import replay
@@ -67,14 +68,46 @@ class ScopeTest(unittest.TestCase):
         self.assertEqual(doc["negativeControl"]["directDirectoryHttpStatus"],403)
         self.assertTrue(all(fields[k] is None for k in ("reportIssueDate","reportPublicationDate","publisherRecordUpdateDate")))
         self.assertEqual({r["visitDate"] for r in fields["visitsAsListed"]},set(replay.VISITS))
-        self.assertEqual({x["file"]:x["matchingOrdinaryCaptures"] for x in doc["provenance"]},
+        author, independent=(doc["captureSets"][k] for k in ("author","independent"))
+        a,b=({x["file"]:x for x in v["verifiedBytes"]} for v in (author,independent))
+        self.assertEqual({k:v["matchingOrdinaryCaptures"] for k,v in a.items()},
                          {"detail.html":2,"cgu.html":1,"terms.html":2,"municipal.pdf":2,"district.pdf":2})
+        self.assertEqual(set(b),{"detail.html","terms.html","municipal.pdf","district.pdf"})
+        self.assertIn("Not captured",independent["cgu"])
+        for name in ("detail.html","terms.html","municipal.pdf","district.pdf"):
+            self.assertEqual(a[name]["bytes"],b[name]["bytes"])
+            self.assertEqual(a[name]["originalUrl"],b[name]["originalUrl"])
+            self.assertEqual(a[name]["sha256"]==b[name]["sha256"],name.endswith(".pdf"))
+
+    def test_unapproved_capture_or_same_size_unpinned_html_fails_closed(self):
+        with TemporaryDirectory() as tmp:
+            directory=Path(tmp)
+            (directory/"detail.html").write_bytes(bytes(46688))
+            for capture in ("author","independent"):
+                with self.assertRaisesRegex(ValueError,"unapproved size or byte digest"):
+                    replay.replay(directory,replay.ROOT/replay.SIRENE_PATH,capture)
+            with self.assertRaisesRegex(ValueError,"unsupported capture profile"):
+                replay.replay(directory,replay.ROOT/replay.SIRENE_PATH,"unapproved")
+            (directory/"cgu.html").write_bytes(b"unapproved")
+            with self.assertRaisesRegex(ValueError,"does not admit CGU bytes"):
+                replay.replay(directory,replay.ROOT/replay.SIRENE_PATH,"independent")
 
     @unittest.skipUnless(os.environ.get("TAVERNY_GEORISQUES_ORIGINALS"),"five exact official captures required")
     def test_original_exact_replay(self):
         originals=Path(os.environ["TAVERNY_GEORISQUES_ORIGINALS"])
         self.assertEqual(replay.replay(originals,replay.ROOT/replay.SIRENE_PATH),
                          json.loads((HERE/"receipt.json").read_text()))
+        with self.assertRaisesRegex(ValueError,"does not admit CGU bytes"):
+            replay.replay(originals,replay.ROOT/replay.SIRENE_PATH,"independent")
+
+    @unittest.skipUnless(os.environ.get("TAVERNY_GEORISQUES_INDEPENDENT_ORIGINALS"),
+                         "separately retained independent official captures required")
+    def test_independent_exact_capture_and_shared_projection(self):
+        directory=Path(os.environ["TAVERNY_GEORISQUES_INDEPENDENT_ORIGINALS"])
+        self.assertEqual(replay.replay(directory,replay.ROOT/replay.SIRENE_PATH,"independent"),
+                         json.loads((HERE/"receipt.json").read_text()))
+        with self.assertRaisesRegex(ValueError,"unapproved size or byte digest"):
+            replay.replay(directory,replay.ROOT/replay.SIRENE_PATH,"author")
 
 
 if __name__=="__main__":

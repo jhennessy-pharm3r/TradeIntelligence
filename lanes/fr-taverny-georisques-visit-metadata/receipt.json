@@ -1,5 +1,5 @@
 {
-  "schema": "tradeintelligence.fr-taverny-georisques-visit-metadata.v1",
+  "schema": "tradeintelligence.fr-taverny-georisques-visit-metadata.v2",
   "retrievedOnUtc": "2026-12-02",
   "metadata": {
     "firmAsDisplayed": "DIAGNOSTICA STAGO",
@@ -23,43 +23,86 @@
     "reportPublicationDate": null,
     "publisherRecordUpdateDate": null
   },
-  "provenance": [
-    {
-      "file": "detail.html",
-      "originalUrl": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006510732",
-      "bytes": 46688,
-      "sha256": "e480369bd662df30bcb20f9b83ad77c277237d28a54dd3418762dde0839e2a8f",
-      "matchingOrdinaryCaptures": 2
+  "captureSets": {
+    "author": {
+      "verifiedBytes": [
+        {
+          "file": "detail.html",
+          "originalUrl": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006510732",
+          "bytes": 46688,
+          "sha256": "e480369bd662df30bcb20f9b83ad77c277237d28a54dd3418762dde0839e2a8f",
+          "matchingOrdinaryCaptures": 2
+        },
+        {
+          "file": "cgu.html",
+          "originalUrl": "https://www.georisques.gouv.fr/cgu",
+          "bytes": 57679,
+          "sha256": "1b07573198b7318e72ac24917b748c3ce222243aa5c8939cfe5164b603bb1e13",
+          "matchingOrdinaryCaptures": 1
+        },
+        {
+          "file": "terms.html",
+          "originalUrl": "https://www.georisques.gouv.fr/mentions-legales",
+          "bytes": 55044,
+          "sha256": "2b8dc3366526acf8c9e021ae2ca17498ad0a275186e35ccbe90b23aefa38ca79",
+          "matchingOrdinaryCaptures": 2
+        },
+        {
+          "file": "municipal.pdf",
+          "originalUrl": "https://www.ville-taverny.fr/sites/default/files/ARR2024-080_0.pdf",
+          "bytes": 2612866,
+          "sha256": "0a77a28c0e3f3ac9344761547a4c5b1f9d11c1770e842fd4ba938b8e682f5d2e",
+          "matchingOrdinaryCaptures": 2
+        },
+        {
+          "file": "district.pdf",
+          "originalUrl": "https://valparisis.fr/sites/valparisis/files/document/annexe6b-d_2024_143-listes-zae.pdf",
+          "bytes": 7676575,
+          "sha256": "402f419140182987f0a60246fc7188111a51737f514a9f1ac8dfea24c1d151cf",
+          "matchingOrdinaryCaptures": 2
+        }
+      ],
+      "cgu": "Verified original bytes"
     },
-    {
-      "file": "cgu.html",
-      "originalUrl": "https://www.georisques.gouv.fr/cgu",
-      "bytes": 57679,
-      "sha256": "1b07573198b7318e72ac24917b748c3ce222243aa5c8939cfe5164b603bb1e13",
-      "matchingOrdinaryCaptures": 1
+    "independent": {
+      "verifiedBytes": [
+        {
+          "file": "detail.html",
+          "originalUrl": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006510732",
+          "bytes": 46688,
+          "sha256": "d9f8f87ed7469983fffcec20b296c173a036c472765cf7de28f04a7e62e2b722",
+          "matchingOrdinaryCaptures": 1,
+          "captureCompletedAtUtc": "2026-12-02T15:33:10.553Z",
+          "httpResponseDateUtc": "2026-12-02T15:33:08Z"
+        },
+        {
+          "file": "terms.html",
+          "originalUrl": "https://www.georisques.gouv.fr/mentions-legales",
+          "bytes": 55044,
+          "sha256": "8d12b3120777e4b1cc96ecfd147dbb4222eb8e78ecadd3b29560d1ff3087b568",
+          "matchingOrdinaryCaptures": 1,
+          "captureCompletedAtUtc": "2026-12-02T15:33:12.685Z",
+          "httpResponseDateUtc": "2026-12-02T15:19:12Z"
+        },
+        {
+          "file": "municipal.pdf",
+          "originalUrl": "https://www.ville-taverny.fr/sites/default/files/ARR2024-080_0.pdf",
+          "bytes": 2612866,
+          "sha256": "0a77a28c0e3f3ac9344761547a4c5b1f9d11c1770e842fd4ba938b8e682f5d2e",
+          "matchingOrdinaryCaptures": 1
+        },
+        {
+          "file": "district.pdf",
+          "originalUrl": "https://valparisis.fr/sites/valparisis/files/document/annexe6b-d_2024_143-listes-zae.pdf",
+          "bytes": 7676575,
+          "sha256": "402f419140182987f0a60246fc7188111a51737f514a9f1ac8dfea24c1d151cf",
+          "matchingOrdinaryCaptures": 1
+        }
+      ],
+      "cgu": "Not captured; no independent original asserted"
     },
-    {
-      "file": "terms.html",
-      "originalUrl": "https://www.georisques.gouv.fr/mentions-legales",
-      "bytes": 55044,
-      "sha256": "2b8dc3366526acf8c9e021ae2ca17498ad0a275186e35ccbe90b23aefa38ca79",
-      "matchingOrdinaryCaptures": 2
-    },
-    {
-      "file": "municipal.pdf",
-      "originalUrl": "https://www.ville-taverny.fr/sites/default/files/ARR2024-080_0.pdf",
-      "bytes": 2612866,
-      "sha256": "0a77a28c0e3f3ac9344761547a4c5b1f9d11c1770e842fd4ba938b8e682f5d2e",
-      "matchingOrdinaryCaptures": 2
-    },
-    {
-      "file": "district.pdf",
-      "originalUrl": "https://valparisis.fr/sites/valparisis/files/document/annexe6b-d_2024_143-listes-zae.pdf",
-      "bytes": 7676575,
-      "sha256": "402f419140182987f0a60246fc7188111a51737f514a9f1ac8dfea24c1d151cf",
-      "matchingOrdinaryCaptures": 2
-    }
-  ],
+    "agreement": "Scoped identifiers, inspection date column, legal notice attribution and both PDF checks agree. Detail HTML and legal notice bytes differ across capture sets; the two corroboration PDF bytes agree."
+  },
   "rights": {
     "publisher": "Ministry for the Ecological Transition (France), Géorisques",
     "publicFacts": "Licence Ouverte / Open Licence 2.0",

@@ -28,6 +28,17 @@ SOURCE_PINS={
     "municipal.pdf":(MUNICIPAL_URL,2612866,"0a77a28c0e3f3ac9344761547a4c5b1f9d11c1770e842fd4ba938b8e682f5d2e",2),
     "district.pdf":(DISTRICT_URL,7676575,"402f419140182987f0a60246fc7188111a51737f514a9f1ac8dfea24c1d151cf",2),
 }
+INDEPENDENT_PINS={
+    "detail.html":(DETAIL_URL,46688,"d9f8f87ed7469983fffcec20b296c173a036c472765cf7de28f04a7e62e2b722",1),
+    "terms.html":(LEGAL_URL,55044,"8d12b3120777e4b1cc96ecfd147dbb4222eb8e78ecadd3b29560d1ff3087b568",1),
+    "municipal.pdf":(*SOURCE_PINS["municipal.pdf"][:3],1),
+    "district.pdf":(*SOURCE_PINS["district.pdf"][:3],1),
+}
+INDEPENDENT_HTML_TIMES={
+    "detail.html":("2026-12-02T15:33:10.553Z","2026-12-02T15:33:08Z"),
+    "terms.html":("2026-12-02T15:33:12.685Z","2026-12-02T15:19:12Z"),
+}
+CAPTURE_PINS={"author":SOURCE_PINS,"independent":INDEPENDENT_PINS}
 ROOT=Path(__file__).resolve().parents[2]
 SIRENE_PATH="lanes/c-b-i-fr-sirene/receipt.json"
 SIRENE_SHA="0811c29d9980fb21f21714ed8b5bae73cc421e8943418dea9e497f72fa57a3f3"
@@ -46,10 +57,10 @@ def visible(markup):
     return norm(unescape(re.sub(r"<[^>]*>", " ", markup)))
 
 
-def exact_bytes(directory, name):
-    _, size, fingerprint, _=SOURCE_PINS[name]
+def exact_bytes(directory, name, capture):
+    _, size, fingerprint, _=CAPTURE_PINS[capture][name]
     raw=(directory/name).read_bytes()
-    require(len(raw)==size and sha256(raw).hexdigest()==fingerprint, f"{name}: original size or digest differs")
+    require(len(raw)==size and sha256(raw).hexdigest()==fingerprint, f"{capture} {name}: unapproved size or byte digest")
     return raw
 
 
@@ -83,11 +94,13 @@ def parse_detail(html):
     return visits
 
 
-def legal_verification(cgu, legal):
+def check_cgu(cgu):
     source=visible(cgu)
     require("Propriété intellectuelle" in source and
             "les données publiques délivrées par le Service le sont sous Licence Ouverte V 2.0" in source and
             "mentionner la paternité et la date de dernière mise à jour" in source, "public data reuse term changed")
+
+def check_legal_notice(legal):
     require("Géorisques applique cette licence" in visible(legal), "legal attribution reference changed")
 
 
@@ -136,10 +149,26 @@ def sirene_negative(path):
     return True
 
 
-def replay(directory, previous_scope):
-    originals={name:exact_bytes(directory,name) for name in SOURCE_PINS}
+def capture_provenance(capture):
+    rows=[]
+    for name,(url,size,digest,count) in CAPTURE_PINS[capture].items():
+        row={"file":name,"originalUrl":url,"bytes":size,"sha256":digest,"matchingOrdinaryCaptures":count}
+        if capture=="independent" and name in INDEPENDENT_HTML_TIMES:
+            completed,http_date=INDEPENDENT_HTML_TIMES[name]
+            row.update({"captureCompletedAtUtc":completed,"httpResponseDateUtc":http_date})
+        rows.append(row)
+    return rows
+
+
+def replay(directory, previous_scope, capture="author"):
+    require(capture in CAPTURE_PINS,"unsupported capture profile")
+    require(capture!="independent" or not (directory/"cgu.html").exists(),
+            "independent capture does not admit CGU bytes")
+    originals={name:exact_bytes(directory,name,capture) for name in CAPTURE_PINS[capture]}
     visits=parse_detail(originals["detail.html"].decode())
-    legal_verification(originals["cgu.html"].decode(),originals["terms.html"].decode())
+    check_legal_notice(originals["terms.html"].decode())
+    if capture=="author":
+        check_cgu(originals["cgu.html"].decode())
     parse_municipal(municipal_text_page(directory/"municipal.pdf"))
     parse_district(district_text_page(directory/"district.pdf"))
     sirene_negative(previous_scope)
@@ -152,11 +181,14 @@ def replay(directory, previous_scope):
         "reportIssueDate":None,"reportPublicationDate":None,"publisherRecordUpdateDate":None,
     }
     return {
-        "schema":"tradeintelligence.fr-taverny-georisques-visit-metadata.v1",
+        "schema":"tradeintelligence.fr-taverny-georisques-visit-metadata.v2",
         "retrievedOnUtc":"2026-12-02",
         "metadata":point,
-        "provenance":[{"file":name,"originalUrl":url,"bytes":size,"sha256":digest,"matchingOrdinaryCaptures":n}
-                      for name,(url,size,digest,n) in SOURCE_PINS.items()],
+        "captureSets":{
+            "author":{"verifiedBytes":capture_provenance("author"),"cgu":"Verified original bytes"},
+            "independent":{"verifiedBytes":capture_provenance("independent"),"cgu":"Not captured; no independent original asserted"},
+            "agreement":"Scoped identifiers, inspection date column, legal notice attribution and both PDF checks agree. Detail HTML and legal notice bytes differ across capture sets; the two corroboration PDF bytes agree.",
+        },
         "rights":{
             "publisher":"Ministry for the Ecological Transition (France), Géorisques",
             "publicFacts":"Licence Ouverte / Open Licence 2.0", "licenceUrl":LICENCE_URL,
@@ -187,12 +219,14 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("originals",type=Path)
     p.add_argument("--previous-scope",type=Path,default=ROOT/SIRENE_PATH)
+    p.add_argument("--capture",choices=list(CAPTURE_PINS),default="author")
     p.add_argument("--check",type=Path)
     args=p.parse_args()
-    packed=(json.dumps(replay(args.originals,args.previous_scope),ensure_ascii=False,indent=2)+"\n").encode()
+    packed=(json.dumps(replay(args.originals,args.previous_scope,args.capture),ensure_ascii=False,indent=2)+"\n").encode()
     if args.check:
         require(args.check.read_bytes()==packed,"checked receipt differs from originals")
-        print("Exact institution key, two visit dates, and distinct-key control replayed")
+        note="; CGU is not independently byte-replayed" if args.capture=="independent" else "; full pinned originals including CGU"
+        print(f"{args.capture}: exact keyed dates and distinct-key control match approved receipt{note}")
     else:
         print(packed.decode(),end="")
 
