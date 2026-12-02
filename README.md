@@ -10,4 +10,4 @@ Public-source-only executive intelligence for life sciences groups; Stago is the
 - [Workstream backlog](BACKLOG.md) and [current status](STATUS.md)
 - [Data contract](docs/DATA_CONTRACT.md) and [decisions](docs/DECISIONS.md)
 
-**Status:** initialization; not client-ready. Existing upstream research is not a validated release of this new app. No live deployment is claimed. GitHub is the single source of truth; do not rely on chat memory for project status.
+**Live:** [Stago public demo](https://jhennessy-pharm3r.github.io/TradeIntelligence/), independently verified December 2, 2026 at 11:50 UTC. The executive brief shows 110 findings from 40 public sources. This is a bounded demo, not client-ready V1. See [current status and deployment receipt](STATUS.md) and the [next-phase priorities](docs/LAWRENCE_NEXT_PHASE_2026-12-02.md).
