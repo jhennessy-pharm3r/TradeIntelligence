@@ -1,0 +1,6 @@
+.lot-notice-scopes{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
+.lot-notice-scopes a{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .65rem}
+.lot-notice-scopes a[aria-current=page]{background:#eff6f1;border-color:#6d9c8a;font-weight:750}
+.lot-notices .catalogue-reader{margin:0}
+.lot-notices .catalogue-reader h3{margin:0;font-size:1.05rem}
+.lot-notices ul{padding-inline-start:1rem;margin:.25rem 0}
