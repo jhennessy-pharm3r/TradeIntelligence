@@ -56,11 +56,25 @@ test('exact UT San Antonio PO is readable at 320px with keyboard scope, offline 
   await expect(enter).toBeVisible();
   await expect(detail).toHaveCount(0);
   await enter.click();
+  // A hash update can reach the browser before React commits the new form scope.
+  // Wait for the controlled route and its rendered result before submitting another query.
+  await expect(page).toHaveURL(/#\/products\?q=0001360170&country=US$/);
+  await expect(q).toHaveValue('0001360170');
+  await expect(jurisdiction).toHaveValue('US');
+  await expect(detail).toBeVisible();
+
   await q.fill('03607450590265');
   await q.press('Enter');
+  await expect(page).toHaveURL(/#\/products\?q=03607450590265&country=US$/);
+  await expect(q).toHaveValue('03607450590265');
+  await expect(jurisdiction).toHaveValue('US');
+  await expect(page.getByRole('region',{name:'Findings you can verify'}).getByRole('link',{name:/STA R Max® 59026/})).toBeVisible();
   await expect(panel.getByRole('status')).toContainText('No reviewed purchase-order line matches this search');
   await expect(detail).toHaveCount(0);
   await page.goBack();
+  await expect(page).toHaveURL(/#\/products\?q=0001360170&country=US$/);
+  await expect(q).toHaveValue('0001360170');
+  await expect(jurisdiction).toHaveValue('US');
   await expect(detail).toBeVisible();
   expect(external).toEqual([]);
   expect(local.every(p=>p==='/'||p==='/data/release.json'||/^\/assets\/index-[\w-]+\.(?:css|js)$/.test(p))).toBe(true);
