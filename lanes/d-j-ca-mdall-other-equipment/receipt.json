@@ -1,0 +1,486 @@
+{
+  "schemaVersion": 1,
+  "publisher": "Health Canada",
+  "jurisdiction": "CA",
+  "captureDateUtc": "2026-12-02",
+  "roleGrain": "Company ID in the filed MDALL parent-licence record; not a manufacturer, owner or operating role.",
+  "equipmentScope": "Ordinary physical instrument verified by each exact as-filed instrument or analyzer label; no use, risk classification, model or material assessment.",
+  "attribution": "Contains information licensed under the Open Government Licence – Canada.",
+  "rightsSources": {
+    "guide": {
+      "url": "https://health-products.canada.ca/api/documentation/mdall-documentation-en.html",
+      "filename": "guide.html",
+      "bytes": 72027,
+      "sha256": "848f35f63b8fa1af3a88c244ca7f76145f9496f7f091a6ae1bb82df22a5aa64b"
+    },
+    "catalogue": {
+      "url": "https://open.canada.ca/data/en/dataset/c801a084-210b-4cd2-8513-26a00b66eb6f",
+      "filename": "catalogue.html",
+      "bytes": 76707,
+      "sha256": "ed47e798c80fc352e506d9264a160a223ff02b11d31a73dbd07247364041ccff"
+    },
+    "licensing": {
+      "url": "https://open.canada.ca/en/open-government-licence-canada",
+      "filename": "licensing.html",
+      "bytes": 23088,
+      "sha256": "e62c3211e4bdc94fa4b6ca6bf541749c18b468c994ccae55e32603fafe7204cd"
+    }
+  },
+  "sourcePins": {
+    "destiny-max": {
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?device_name=DESTINY%20MAX&type=json",
+      "filename": "destiny-max.json",
+      "bytes": 441,
+      "sha256": "d6ef68e18c6e45bf4ca1e67028e7fa05910ba671f5de58af456a542e27cda126"
+    },
+    "destiny-plus": {
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?device_name=DESTINY%20PLUS&type=json",
+      "filename": "destiny-plus.json",
+      "bytes": 160,
+      "sha256": "e994741a40b957f8f2964a1b91474f503670888e01e511bb3d717f61639eb7de"
+    },
+    "st-genesi": {
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?device_name=ST%20GENESIA&type=json",
+      "filename": "st-genesi.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "sta-compact": {
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?device_name=STA%20COMPACT&type=json",
+      "filename": "sta-compact.json",
+      "bytes": 2126,
+      "sha256": "cd2df16efeb1ee9fdad2abc8e2d20bb366709ac6a00f2b0eee649985e5a188bf"
+    },
+    "sta-r-evolution": {
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?device_name=STA-R%20Evolution&type=json",
+      "filename": "sta-r-evolution.json",
+      "bytes": 8739,
+      "sha256": "912c312d0225a79ee34564e1457b9d1dee7f482e9239086ecd9c0d4fa4db4583"
+    },
+    "sta-satellite": {
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?device_name=STA%20Satellite&type=json",
+      "filename": "sta-satellite.json",
+      "bytes": 4285,
+      "sha256": "a27a47443634ba8222cf66961ea142b1483f1887fb74d88f217b36d005db64ac"
+    },
+    "start-max": {
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?device_name=START%20MAX&type=json",
+      "filename": "start-max.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "sthemo": {
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?device_name=STHEMO&type=json",
+      "filename": "sthemo.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "company-103099": {
+      "url": "https://health-products.canada.ca/api/medical-devices/company/?id=103099&type=json",
+      "filename": "company-103099.json",
+      "bytes": 230,
+      "sha256": "4af6120fa64e6c4ef4d6486be104619c28b7fd8d4272c07890012a6b314b6c40"
+    },
+    "company-131868": {
+      "url": "https://health-products.canada.ca/api/medical-devices/company/?id=131868&type=json",
+      "filename": "company-131868.json",
+      "bytes": 215,
+      "sha256": "f56f67c25c5f865afe51c14a3a07a0556a6d80ff50b341ee9b0c30a519c6706f"
+    },
+    "device-546856": {
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?id=546856&type=json",
+      "filename": "device-546856.json",
+      "bytes": 163,
+      "sha256": "269bf3e9e957cb656a031256f3ccba90a129cc3ecc0fd661955d4af4698d5cd8"
+    },
+    "licence-14320": {
+      "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=14320&lang=en&type=json",
+      "filename": "licence-14320.json",
+      "bytes": 261,
+      "sha256": "7be96f51d303dd3a8a867c523bf5f620f5c520414047874bdfc5f74cc9a51cfb"
+    },
+    "device-550269": {
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?id=550269&type=json",
+      "filename": "device-550269.json",
+      "bytes": 167,
+      "sha256": "eb45a0d10cd596d8392c1d950687a872f858303a5d7542af73bd00fd341cd508"
+    },
+    "licence-14329": {
+      "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=14329&lang=en&type=json",
+      "filename": "licence-14329.json",
+      "bytes": 267,
+      "sha256": "342cee920df6e14536c0687e6e39826514bbdb8b4e78584064eab321a0ea0b7f"
+    },
+    "device-240324": {
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?id=240324&type=json",
+      "filename": "device-240324.json",
+      "bytes": 158,
+      "sha256": "5bd45c4f38c6adda0111d6b2cf3a4fb1830842ac73f3bec38fdf4fe03e5161d4"
+    },
+    "licence-63771": {
+      "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=63771&lang=en&type=json",
+      "filename": "licence-63771.json",
+      "bytes": 293,
+      "sha256": "fc071203e6ece4ff8f4995a07b7e51589f98db23a4608c54fc3f5ef3b813ff42"
+    },
+    "device-217551": {
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?id=217551&type=json",
+      "filename": "device-217551.json",
+      "bytes": 153,
+      "sha256": "651a28166630b3951a71083b4f7abf92aefa77ab94a6d17da538942a6a418acd"
+    },
+    "licence-69138": {
+      "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=69138&lang=en&type=json",
+      "filename": "licence-69138.json",
+      "bytes": 267,
+      "sha256": "97f192ae9e03fb38fa7cd7ebd85901c944cea88cbebaae6b6a824e43c576af4f"
+    },
+    "device-225745": {
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?id=225745&type=json",
+      "filename": "device-225745.json",
+      "bytes": 155,
+      "sha256": "7bd0120bef68946091e1391b33ed3598dd30cd63c42d4afe8ecdb5c326f692b2"
+    },
+    "licence-72389": {
+      "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=72389&lang=en&type=json",
+      "filename": "licence-72389.json",
+      "bytes": 273,
+      "sha256": "19c2063558adfad3e45572bae373019561da6e52b66b8c12da4bf9e52ab7af19"
+    },
+    "device-540434": {
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?id=540434&type=json",
+      "filename": "device-540434.json",
+      "bytes": 144,
+      "sha256": "e151c35df374a43a3a182a70eccffae1c6548c25a4c9cdcebf0a0ac9f4edcef1"
+    },
+    "licence-81122": {
+      "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=81122&lang=en&type=json",
+      "filename": "licence-81122.json",
+      "bytes": 265,
+      "sha256": "40a48e04003215e3b4656ecc8454ae1d4af203e2ec5ffeb48952335205669ba0"
+    },
+    "device-531221": {
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?id=531221&type=json",
+      "filename": "device-531221.json",
+      "bytes": 144,
+      "sha256": "926415a3fe094d67d39d29bd1df1e76873e82946315f0018f481ec208f4fe3d6"
+    },
+    "licence-82155": {
+      "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=82155&lang=en&type=json",
+      "filename": "licence-82155.json",
+      "bytes": 283,
+      "sha256": "0adee3aba39c3b47a9c1eb4bd3ea55c737335b8b68c4ec0e09d9fa107031fead"
+    },
+    "device-543568": {
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?id=543568&type=json",
+      "filename": "device-543568.json",
+      "bytes": 144,
+      "sha256": "495de0bcd330a02f043a9926092afd90e6cb9a34e79c07fe500b2495db09a98c"
+    },
+    "licence-83441": {
+      "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=83441&lang=en&type=json",
+      "filename": "licence-83441.json",
+      "bytes": 271,
+      "sha256": "44e69480e31bbfef44ffc94d57594a2b11a1cb64311ede6e471d2b7c7f19e6fc"
+    }
+  },
+  "probes": [
+    {
+      "query": "DESTINY MAX",
+      "sourceKey": "destiny-max",
+      "rows": 3
+    },
+    {
+      "query": "DESTINY PLUS",
+      "sourceKey": "destiny-plus",
+      "rows": 1
+    },
+    {
+      "query": "ST GENESIA",
+      "sourceKey": "st-genesi",
+      "rows": 0
+    },
+    {
+      "query": "STA COMPACT",
+      "sourceKey": "sta-compact",
+      "rows": 14
+    },
+    {
+      "query": "STA-R Evolution",
+      "sourceKey": "sta-r-evolution",
+      "rows": 52
+    },
+    {
+      "query": "STA Satellite",
+      "sourceKey": "sta-satellite",
+      "rows": 29
+    },
+    {
+      "query": "START MAX",
+      "sourceKey": "start-max",
+      "rows": 0
+    },
+    {
+      "query": "STHEMO",
+      "sourceKey": "sthemo",
+      "rows": 0
+    }
+  ],
+  "companies": [
+    {
+      "company_id": 103099,
+      "company_name": "DIAGNOSTICA STAGO SAS",
+      "sourceKey": "company-103099",
+      "locator": "root company object"
+    },
+    {
+      "company_id": 131868,
+      "company_name": "TCOAG IRELAND LIMITED",
+      "sourceKey": "company-131868",
+      "locator": "root company object"
+    }
+  ],
+  "equipment": [
+    {
+      "device": {
+        "original_licence_no": 14320,
+        "device_id": 546856,
+        "trade_name": "STA SYSTEM - STA COMPACT INSTRUMENT CLASS 2",
+        "first_licence_dt": "2010-03-15",
+        "end_date": "2019-01-04"
+      },
+      "licence": {
+        "original_licence_no": 14320,
+        "company_id": 103099,
+        "first_licence_status_dt": "1999-11-10",
+        "end_date": null,
+        "last_refresh_dt": "2026-12-01"
+      },
+      "filedCompanyId": 103099,
+      "discovery": {
+        "sourceKey": "sta-compact",
+        "zeroBasedResultIndex": 11
+      },
+      "deviceSource": {
+        "sourceKey": "device-546856",
+        "locator": "root device object"
+      },
+      "licenceSource": {
+        "sourceKey": "licence-14320",
+        "locator": "root licence object"
+      }
+    },
+    {
+      "device": {
+        "original_licence_no": 14329,
+        "device_id": 550269,
+        "trade_name": "STA COAGULATION SYSTEM - STA COMPACT INSTRUMENT CLASS 3",
+        "first_licence_dt": "2010-06-03",
+        "end_date": null
+      },
+      "licence": {
+        "original_licence_no": 14329,
+        "company_id": 103099,
+        "first_licence_status_dt": "1999-11-10",
+        "end_date": null,
+        "last_refresh_dt": "2026-12-01"
+      },
+      "filedCompanyId": 103099,
+      "discovery": {
+        "sourceKey": "sta-compact",
+        "zeroBasedResultIndex": 1
+      },
+      "deviceSource": {
+        "sourceKey": "device-550269",
+        "locator": "root device object"
+      },
+      "licenceSource": {
+        "sourceKey": "licence-14329",
+        "locator": "root licence object"
+      }
+    },
+    {
+      "device": {
+        "original_licence_no": 63771,
+        "device_id": 240324,
+        "trade_name": "AMAX DESTINY PLUS COAGULATION ANALYZER",
+        "first_licence_dt": "2007-12-27",
+        "end_date": "2019-09-06"
+      },
+      "licence": {
+        "original_licence_no": 63771,
+        "company_id": 131868,
+        "first_licence_status_dt": "2004-02-16",
+        "end_date": "2019-09-06",
+        "last_refresh_dt": "2026-12-01"
+      },
+      "filedCompanyId": 131868,
+      "discovery": {
+        "sourceKey": "destiny-plus",
+        "zeroBasedResultIndex": 0
+      },
+      "deviceSource": {
+        "sourceKey": "device-240324",
+        "locator": "root device object"
+      },
+      "licenceSource": {
+        "sourceKey": "licence-63771",
+        "locator": "root licence object"
+      }
+    },
+    {
+      "device": {
+        "original_licence_no": 69138,
+        "device_id": 217551,
+        "trade_name": "STA-R EVOLUTION SYSTEM - ANALYSER",
+        "first_licence_dt": "2005-08-22",
+        "end_date": "2024-11-19"
+      },
+      "licence": {
+        "original_licence_no": 69138,
+        "company_id": 103099,
+        "first_licence_status_dt": "2005-08-22",
+        "end_date": null,
+        "last_refresh_dt": "2026-12-01"
+      },
+      "filedCompanyId": 103099,
+      "discovery": {
+        "sourceKey": "sta-r-evolution",
+        "zeroBasedResultIndex": 0
+      },
+      "deviceSource": {
+        "sourceKey": "device-217551",
+        "locator": "root device object"
+      },
+      "licenceSource": {
+        "sourceKey": "licence-69138",
+        "locator": "root licence object"
+      }
+    },
+    {
+      "device": {
+        "original_licence_no": 72389,
+        "device_id": 225745,
+        "trade_name": "STA-R EVOLUTION SYSTEM - INSTRUMENT",
+        "first_licence_dt": "2006-09-26",
+        "end_date": "2025-05-26"
+      },
+      "licence": {
+        "original_licence_no": 72389,
+        "company_id": 103099,
+        "first_licence_status_dt": "2006-09-26",
+        "end_date": null,
+        "last_refresh_dt": "2026-12-01"
+      },
+      "filedCompanyId": 103099,
+      "discovery": {
+        "sourceKey": "sta-r-evolution",
+        "zeroBasedResultIndex": 19
+      },
+      "deviceSource": {
+        "sourceKey": "device-225745",
+        "locator": "root device object"
+      },
+      "licenceSource": {
+        "sourceKey": "licence-72389",
+        "locator": "root licence object"
+      }
+    },
+    {
+      "device": {
+        "original_licence_no": 81122,
+        "device_id": 540434,
+        "trade_name": "STA SATELLITE - ANALYZER",
+        "first_licence_dt": "2009-11-04",
+        "end_date": "2019-01-10"
+      },
+      "licence": {
+        "original_licence_no": 81122,
+        "company_id": 103099,
+        "first_licence_status_dt": "2009-11-04",
+        "end_date": null,
+        "last_refresh_dt": "2026-12-01"
+      },
+      "filedCompanyId": 103099,
+      "discovery": {
+        "sourceKey": "sta-satellite",
+        "zeroBasedResultIndex": 2
+      },
+      "deviceSource": {
+        "sourceKey": "device-540434",
+        "locator": "root device object"
+      },
+      "licenceSource": {
+        "sourceKey": "licence-81122",
+        "locator": "root licence object"
+      }
+    },
+    {
+      "device": {
+        "original_licence_no": 82155,
+        "device_id": 531221,
+        "trade_name": "DESTINY MAX - INSTRUMENT",
+        "first_licence_dt": "2010-03-02",
+        "end_date": "2020-09-30"
+      },
+      "licence": {
+        "original_licence_no": 82155,
+        "company_id": 131868,
+        "first_licence_status_dt": "2010-03-02",
+        "end_date": "2020-09-30",
+        "last_refresh_dt": "2026-12-01"
+      },
+      "filedCompanyId": 131868,
+      "discovery": {
+        "sourceKey": "destiny-max",
+        "zeroBasedResultIndex": 1
+      },
+      "deviceSource": {
+        "sourceKey": "device-531221",
+        "locator": "root device object"
+      },
+      "licenceSource": {
+        "sourceKey": "licence-82155",
+        "locator": "root licence object"
+      }
+    },
+    {
+      "device": {
+        "original_licence_no": 83441,
+        "device_id": 543568,
+        "trade_name": "STA SATELLITE - ANALYZER",
+        "first_licence_dt": "2010-07-22",
+        "end_date": "2019-03-05"
+      },
+      "licence": {
+        "original_licence_no": 83441,
+        "company_id": 103099,
+        "first_licence_status_dt": "2010-07-22",
+        "end_date": null,
+        "last_refresh_dt": "2026-12-01"
+      },
+      "filedCompanyId": 103099,
+      "discovery": {
+        "sourceKey": "sta-satellite",
+        "zeroBasedResultIndex": 3
+      },
+      "deviceSource": {
+        "sourceKey": "device-543568",
+        "locator": "root device object"
+      },
+      "licenceSource": {
+        "sourceKey": "licence-83441",
+        "locator": "root licence object"
+      }
+    }
+  ],
+  "coverage": {
+    "nameRequests": 8,
+    "responseRows": 99,
+    "selectedTupleRows": 8,
+    "unselectedResponseRows": 91,
+    "distinctExactCompanyIds": 2,
+    "priorTupleOverlap": 0,
+    "distinctPinnedApiResponses": 26
+  }
+}
