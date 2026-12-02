@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "0.1",
+  "jurisdiction": "BR",
+  "publisher": "Agência Nacional de Vigilância Sanitária (Anvisa)",
+  "retrievedOn": "2026-12-02",
+  "sourceDescriptionUrl": "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2020/banco-de-dados-traz-informacoes-de-produtos-para-saude",
+  "dataReuse": {
+    "policyUrl": "https://www.gov.br/anvisa/pt-br/acessoainformacao/dadosabertos/dadosabertos",
+    "datasetCatalogueUrl": "https://dados.gov.br/dados/conjuntos-dados/produtos-para-saude-registrados-no-brasil",
+    "checkedCatalogueMetadataUrl": "https://dados.gov.br/dados/api/publico/conjuntos-dados/produtos-para-saude-registrados-no-brasil",
+    "catalogueMetadataHttpStatus": 401,
+    "datasetSpecificLicenceVersionVerified": null,
+    "attribution": "Anvisa — Produtos para Saúde Registrados no Brasil, bounded factual metadata from TA_PRODUTO_SAUDE_SITE.csv."
+  },
+  "sources": {
+    "TA_PRODUTO_SAUDE_SITE.csv": {
+      "url": "https://dados.anvisa.gov.br/dados/TA_PRODUTO_SAUDE_SITE.csv",
+      "bytes": 27913658,
+      "sha256": "26eb524f7516af31d3ae7bdd8b0e0de632755afdc83577e089a66e3d436b4812",
+      "capturedAtUtc": "2026-12-02T00:59:24Z"
+    },
+    "dictionary.pdf": {
+      "url": "https://dados.anvisa.gov.br/dados/Documenta%C3%A7%C3%A3o_e_Dicion%C3%A1rio_de_Dados_Produto_para_Sa%C3%BAde_V1.0.pdf",
+      "bytes": 596704,
+      "sha256": "89d44b62029f14efc2b30e3bf5fc28c3a25a83695a701ecb861975ef6fa62afc",
+      "capturedAtUtc": "2026-12-02T00:58:49Z"
+    }
+  },
+  "projection": {
+    "fileCoverage": {
+      "physicalDataLines": 116958,
+      "structurallyParsedRows": 116957,
+      "nonblankDistinctRegistrationNumbersInParsedRows": 101470,
+      "repeatedRegistrationNumbersInParsedRows": 14525,
+      "rowsForRepeatedRegistrationNumbers": 30012,
+      "excludedParsedRowsOutsideScope": 116954,
+      "quarantinedPhysicalLines": [
+        {
+          "physicalLineIncludingHeader": 49562,
+          "reason": "csv_quote",
+          "sha256": "f211416c959c5d466389dc709b27d51f180428b5883d8c89180207054c68c3bc"
+        }
+      ]
+    },
+    "snapshotRefreshField": {
+      "asShown": "11/30/2026 19:00:00",
+      "isoLocalWithoutZone": "2026-11-30T19:00:00",
+      "timeZone": null
+    },
+    "boundedScope": {
+      "exactSourceRows": 3,
+      "distinctRegistrationNumbers": 3,
+      "scopedRepeatedRegistrationNumbers": 0,
+      "exactFullRowDuplicates": 0,
+      "distinctHolderLabels": 2,
+      "distinctLegalManufacturerLabels": 1
+    },
+    "commercialLabelControls": [
+      {
+        "literal": "STA R MAX 3",
+        "exactCaseInsensitiveRowsInParsedCommercialField": 0
+      },
+      {
+        "literal": "STA COMPACT MAX 3",
+        "exactCaseInsensitiveRowsInParsedCommercialField": 0
+      }
+    ],
+    "registrationSourceRows": [
+      {
+        "registrationNumberAsShown": "80102511327",
+        "physicalLineIncludingHeader": 63875,
+        "commercialLabelAsShown": "FAMÍLIA STA COMPACT MAX",
+        "technicalLabelAsShown": "Instrumento para hemostasia",
+        "registrationHolderAsShown": "VR MEDICAL IMPORTADORA E DISTRIBUIDORA DE PRODUTOS MÉDICOS LTDA",
+        "legalManufacturerAsShown": "DIAGNOSTICA STAGO S.A.S",
+        "legalManufacturerCountryAsShown": "FRANÇA",
+        "registrationPublicationDateAsShown": "03/11/2014",
+        "registrationPublicationDate": "2014-11-03"
+      },
+      {
+        "registrationNumberAsShown": "81457600063",
+        "physicalLineIncludingHeader": 77160,
+        "commercialLabelAsShown": "STA R MAX",
+        "technicalLabelAsShown": "Instrumento para hemostasia",
+        "registrationHolderAsShown": "STAGO BRASIL COMERCIO, IMPORTAÇÃO E EXPORTAÇÃO DE PRODUTOS DIAGNOSTICOS LTDA",
+        "legalManufacturerAsShown": "DIAGNOSTICA STAGO S.A.S",
+        "legalManufacturerCountryAsShown": "FRANÇA",
+        "registrationPublicationDateAsShown": "27/01/2025",
+        "registrationPublicationDate": "2025-01-27"
+      },
+      {
+        "registrationNumberAsShown": "81457600070",
+        "physicalLineIncludingHeader": 80144,
+        "commercialLabelAsShown": "FAMILIA STA COMPACT MAX®",
+        "technicalLabelAsShown": "Instrumento para hemostasia",
+        "registrationHolderAsShown": "STAGO BRASIL COMERCIO, IMPORTAÇÃO E EXPORTAÇÃO DE PRODUTOS DIAGNOSTICOS LTDA",
+        "legalManufacturerAsShown": "DIAGNOSTICA STAGO S.A.S",
+        "legalManufacturerCountryAsShown": "FRANÇA",
+        "registrationPublicationDateAsShown": "17/02/2025",
+        "registrationPublicationDate": "2025-02-17"
+      }
+    ]
+  }
+}
