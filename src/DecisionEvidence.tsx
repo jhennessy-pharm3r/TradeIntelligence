@@ -1,14 +1,17 @@
 import {useRef} from 'react';
-import type {Claim,Source} from './model';
+import type {Claim,Route,Source} from './model';
 import {decisionLabels,decisionRecordUrl} from './decision-policy';
 import {modelReviewForDecision} from './fda-named-model-review';
 import {FdaNamedModelReview} from './FdaNamedModelReview';
+import {decisionLetterFor} from './fda-k212183-letter';
+import {FdaDecisionLetterAudit} from './FdaDecisionLetterAudit';
 
-export function DecisionEvidence({claim,source}:{claim:Claim;source:Source}){
+export function DecisionEvidence({claim,source,route}:{claim:Claim;source:Source;route:Route}){
   const heading=useRef<HTMLHeadingElement>(null);
   const row=claim.decisionScope;
   if(!row)return null;
   const review=modelReviewForDecision(claim,source);
+  const letter=decisionLetterFor(route,claim,source);
   return <><section className="catalogue-reader" aria-labelledby="decision-record-title">
     <h4 id="decision-record-title" tabIndex={-1} ref={heading}>FDA decision facts in app</h4>
     <dl><dt>510(k) number</dt><dd>{row.kNumber}</dd><dt>Device as named</dt><dd>{row.deviceName}</dd>
@@ -18,6 +21,7 @@ export function DecisionEvidence({claim,source}:{claim:Claim;source:Source}){
     <details><summary>Show source archive fingerprint</summary><p>SHA-256: <code>{source.sha256}</code></p></details>
     <p><a href={decisionRecordUrl(row.kNumber)} target="_blank" rel="noreferrer">Open FDA record for {row.kNumber} (new tab)</a></p>
   </section>
+    {letter&&<FdaDecisionLetterAudit letter={letter}/>}
     {review&&<FdaNamedModelReview review={review} returnToDecision={()=>heading.current?.focus()}/>}
   </>;
 }
