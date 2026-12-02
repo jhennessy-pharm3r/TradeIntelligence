@@ -16,7 +16,7 @@ const s=release.sources.find(x=>x.id===c.sourceId);
 test('only the exact reviewed completion exhibit and provenance are projected',()=>{
   const {companyAnnouncement:a,advisorCorroboration:b,priorYearOnlyMilestone:m}=receipt.projection;
   const company=receipt.sources['hemosonics.html'],advisor=receipt.sources['advisor.pdf'];
-  const pin=({capturedAtUtc,sha256})=>({capturedAtUtc,sha256});
+  const pin=({capturedAtUtc,sha256})=>({retrievedUtc:capturedAtUtc,sha256});
   assert.deepEqual(runtime,{
     releaseAnchor:{claimId:m.existingClaimId,sourceId:m.sourceId,year:m.reportedYear},
     statement:{publisher:'HemoSonics',groupAsNamed:a.groupAsNamed,targetAsNamed:a.targetAsNamed,

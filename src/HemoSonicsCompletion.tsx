@@ -24,11 +24,11 @@ export function HemoSonicsCompletion({route,claim,source}:{route:Route;claim:Cla
         <li><a href={statement.url} target="_blank" rel="noreferrer">Open the HemoSonics company statement (new tab)</a>
           <p>Two exact HTML captures of the same source fields. The page rendered differently across the two checks.</p>
           <ul>{statement.captures.map(capture=><li key={capture.sha256}>
-            Captured <DateValue date={capture.capturedAtUtc}/> · SHA-256: <code>{capture.sha256}</code>
+            Captured <DateValue date={capture.retrievedUtc}/> · SHA-256: <code>{capture.sha256}</code>
           </li>)}</ul>
         </li>
         <li><a href={advisor.url+'#page='+advisor.physicalPage} target="_blank" rel="noreferrer">Open the adviser’s hosted announcement, page {advisor.physicalPage} (new tab)</a>
-          <p>{advisor.locator}. Captured <DateValue date={advisor.capture.capturedAtUtc}/> · SHA-256: <code>{advisor.capture.sha256}</code></p>
+          <p>{advisor.locator}. Captured <DateValue date={advisor.capture.retrievedUtc}/> · SHA-256: <code>{advisor.capture.sha256}</code></p>
         </li>
       </ul>
       <p>Only attributed facts and source locations are shown. The original documents are not reproduced here.</p>

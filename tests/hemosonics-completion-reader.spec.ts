@@ -17,7 +17,7 @@ test('HemoSonics historical statement stays separate from the milestone at 320px
   const bundle=local.find(path=>/^\/assets\/index-[\w-]+\.js$/.test(path));
   expect(bundle).toBeTruthy();
   const js=await (await page.request.get(bundle!)).text();
-  expect(js).not.toMatch(/exactLegalBuyerVehicle\s*:\s*"[^"]+"|96b641169f8500fe905327b4c233cd3e2fab9c2567adc0003cd54c383def06a2|10f178846a1c704606ada7e72c802cb6504ac46e3e3302675af2ace21de061d4/);
+  expect(js).not.toMatch(/capturedAtUtc|exactLegalBuyerVehicle\s*:\s*"[^"]+"|96b641169f8500fe905327b4c233cd3e2fab9c2567adc0003cd54c383def06a2|10f178846a1c704606ada7e72c802cb6504ac46e3e3302675af2ace21de061d4/);
 
   await context.setOffline(true);
   await opener.focus();
