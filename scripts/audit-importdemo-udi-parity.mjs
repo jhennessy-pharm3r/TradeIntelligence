@@ -22,8 +22,9 @@ const extraEquipment = read('../src/accessgudid-tcoag-equipment.runtime.json');
 const legacyPairs = keyOrdinals(legacyDocument.records.map(r => [r.device_identifier, r.public_device_record_key]));
 assert.equal(legacyPairs.size, legacyDocument.matched_distinct_record_keys);
 const canonical = keyOrdinals(release.claims.filter(r => r.udiScope).map(r => {
-  assert(r.id.startsWith('gudid-'), 'Unknown canonical UDI claim key format');
-  return [r.id.slice('gudid-'.length), r.udiScope.publicRecordKey];
+  assert(typeof r.originalId === 'string' && r.originalId, 'Missing canonical published DI');
+  assert.equal(r.id, `gudid-${r.originalId}`, 'Canonical UDI route id disagrees with published DI');
+  return [r.originalId, r.udiScope.publicRecordKey];
 }));
 const supporting = keyOrdinals([destiny, ...extraEquipment].map(({identity: r}) => [
   r.primaryDi, r.publicDeviceRecordKey,
