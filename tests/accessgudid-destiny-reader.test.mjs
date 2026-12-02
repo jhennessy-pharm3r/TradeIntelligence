@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
-import {destinyEvidence,destinyMode} from '../src/accessgudid-destiny.ts';
+import {supportingAccessGudidEvidence,supportingAccessGudidMode} from '../src/accessgudid-destiny.ts';
 import {evidenceExportRows} from '../src/evidence-export.ts';
 import {parseRoute,selectClaims,validateRelease} from '../src/model.ts';
 
@@ -11,6 +11,7 @@ const source=load('../lanes/d-i-accessgudid-destiny/receipt.json');
 const receipt=JSON.parse(source);
 const release=validateRelease(JSON.parse(load('../public/data/release.json')));
 const on=parseRoute('#/products?country=US');
+const destinyEvidence=route=>supportingAccessGudidEvidence(route).find(r=>r.identity.primaryDi===receipt.identity.primaryDi);
 
 test('Destiny supporting projection retains only the one reviewed exact label and its own source facts',()=>{
   assert.equal(createHash('sha256').update(source).digest('hex'),'802ebf956f537057fe8421d5a2e95e4172f297275c35a4d7468909197d9aff0e');
@@ -33,10 +34,10 @@ test('literal filter and country stay scoped without alias/canonical, licence, p
   for(const q of ['Tcoag Ireland Ltd','diagnostica stago','05391521421082','03607450589894','K212183','compatibility'])assert.equal(destinyEvidence({...on,q}),undefined,q);
   for(const s of [{page:'organization'},{page:'partners'},{page:'evidence'},{page:'trade'},{page:'overview'},
     {page:'regulation'},{jurisdiction:'CA'},{jurisdiction:'IE'},{record:'gudid-03607450589894'}]){
-    assert.equal(destinyMode({...on,...s}),'none');
+    assert.equal(supportingAccessGudidMode({...on,...s}),'none');
     assert.equal(destinyEvidence({...on,...s}),undefined);
   }
-  assert.equal(destinyMode({...on,jurisdiction:''}),'entry');
+  assert.equal(supportingAccessGudidMode({...on,jurisdiction:''}),'entry');
   assert.equal(destinyEvidence({...on,jurisdiction:''}),undefined);
   for(const q of [receipt.identity.primaryDi,receipt.identity.publicDeviceRecordKey]){
     assert.deepEqual(selectClaims(release,{...on,q}),[]);
