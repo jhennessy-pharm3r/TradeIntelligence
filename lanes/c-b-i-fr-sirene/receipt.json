@@ -1,0 +1,129 @@
+{
+  "schema": "fr-sirene-establishment-scope-v1",
+  "scope": {
+    "siren": "305151409",
+    "siretCount": 3,
+    "legalUnitCount": 1
+  },
+  "legalUnit": {
+    "siren": "305151409",
+    "legalName": "DIAGNOSTICA STAGO",
+    "legalFormCode": "5710",
+    "activityCode": {
+      "naf2008": "21.20Z",
+      "naf2025": "21.20Y"
+    }
+  },
+  "establishments": [
+    {
+      "siret": "30515140900094",
+      "nic": "00094",
+      "siren": "305151409",
+      "registryType": "secondary_establishment",
+      "registryMunicipalityLabel": "GENNEVILLIERS",
+      "registryCreationDate": "2006-01-01",
+      "activityCode": {
+        "naf2008": "21.20Z",
+        "naf2025": "21.20Y"
+      }
+    },
+    {
+      "siret": "30515140900128",
+      "nic": "00128",
+      "siren": "305151409",
+      "registryType": "secondary_establishment",
+      "registryMunicipalityLabel": "GENNEVILLIERS",
+      "registryCreationDate": "2012-05-01",
+      "activityCode": {
+        "naf2008": "82.19Z",
+        "naf2025": "82.10Y"
+      }
+    },
+    {
+      "siret": "30515140900144",
+      "nic": "00144",
+      "siren": "305151409",
+      "registryType": "secondary_establishment",
+      "registryMunicipalityLabel": "TAVERNY",
+      "registryCreationDate": "2023-07-17",
+      "activityCode": {
+        "naf2008": "72.19Z",
+        "naf2025": "72.10H"
+      }
+    }
+  ],
+  "registryLabelComparison": {
+    "comparedSirets": [
+      "30515140900094",
+      "30515140900128"
+    ],
+    "registryMunicipalityLabel": "GENNEVILLIERS",
+    "sharedStreetNameAsReported": "AVENUE LOUIS ROCHE",
+    "identicalFullRegisteredLabel": false
+  },
+  "classificationVintages": [
+    {
+      "field": "naf2008",
+      "vintage": "NAF rév. 2 (2008)",
+      "scope": "Classification edition applicable at capture"
+    },
+    {
+      "field": "naf2025",
+      "vintage": "NAF 2025",
+      "editionAppliesFrom": "2027-01-01",
+      "scope": "Advance code displayed at capture; not a dated establishment activity"
+    }
+  ],
+  "provenance": {
+    "publisher": "Direction interministérielle du numérique (DINUM)",
+    "registryProducer": "Institut national de la statistique et des études économiques (Insee)",
+    "source": "API Recherche d’entreprises",
+    "apiDocumentation": "https://recherche-entreprises.api.gouv.fr/docs/",
+    "sireneDataLicence": "Licence Ouverte / Open Licence 2.0 (underlying Sirene dataset)",
+    "sireneDataset": "https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret",
+    "siretDefinition": "https://www.insee.fr/fr/metadonnees/definition/c1841",
+    "nafEditionReference": "https://www.insee.fr/fr/information/8181066",
+    "downloadStartedUtc": [
+      "2026-12-02T02:44:24Z",
+      "2026-12-02T02:44:49Z"
+    ],
+    "captures": [
+      {
+        "queryKey": "305151409",
+        "url": "https://recherche-entreprises.api.gouv.fr/search?q=305151409",
+        "sourceLocator": "results[siren=305151409]",
+        "sha256": "b3dc37d14ee4dcef92d2471c86dc32ecd69c688e2d99d1ffb52d404164803464",
+        "indexedAuditPage": "https://annuaire-entreprises.data.gouv.fr/entreprise/diagnostica-stago-305151409"
+      },
+      {
+        "queryKey": "30515140900094",
+        "url": "https://recherche-entreprises.api.gouv.fr/search?q=30515140900094",
+        "sourceLocator": "results[siren=305151409].matching_etablissements[siret=30515140900094]",
+        "sha256": "e8062bf2a49c19679c02cc4e7a3e8cea1e7031eabe313ce18076695f23aa299d",
+        "indexedAuditPage": "https://annuaire-entreprises.data.gouv.fr/etablissement/30515140900094"
+      },
+      {
+        "queryKey": "30515140900128",
+        "url": "https://recherche-entreprises.api.gouv.fr/search?q=30515140900128",
+        "sourceLocator": "results[siren=305151409].matching_etablissements[siret=30515140900128]",
+        "sha256": "14add624f0d10ebf06f6d3e02cb8984a77bdec58dfde0be627b9a8ba48e8ab76",
+        "indexedAuditPage": "https://annuaire-entreprises.data.gouv.fr/etablissement/30515140900128"
+      },
+      {
+        "queryKey": "30515140900144",
+        "url": "https://recherche-entreprises.api.gouv.fr/search?q=30515140900144",
+        "sourceLocator": "results[siren=305151409].matching_etablissements[siret=30515140900144]",
+        "sha256": "e5b5e17b8ce224cba07de05c78ed264e93c48bb01560c701271863a2bee40c08",
+        "indexedAuditPage": "https://annuaire-entreprises.data.gouv.fr/etablissement/30515140900144"
+      }
+    ]
+  },
+  "limits": [
+    "Three selected register entries, not an inventory or count of resolved physical sites.",
+    "Registration creation does not establish first operations. No legal-unit founding date is admitted.",
+    "Classification and registry labels are reported facts, not verified operational processes or present status.",
+    "Shared municipality or avenue does not resolve sites, building footprints, positions or FDA FEI identities.",
+    "The SIREN is the register's common legal unit, not an ownership, trading or facility crosswalk.",
+    "Annuaire pages are indexed audit locators; hashes cover original DINUM API bytes only."
+  ]
+}
