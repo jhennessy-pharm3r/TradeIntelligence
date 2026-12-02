@@ -1,0 +1,1457 @@
+{
+  "captured_on": "2026-12-02",
+  "counts": {
+    "attempted": 60,
+    "exact_matches_in_screened_rows": 0,
+    "reconciled": 60,
+    "same_fei_different_name_in_screened_rows": 0,
+    "screened_report_rows": 2360,
+    "unknown": 0
+  },
+  "limits": [
+    "Germany-selected legacy visible report rows only; not the missing national archive",
+    "Refusal lines are not shipments, importer-of-record evidence, routes, product or rate data",
+    "No match within screened rows is not a company-wide zero; missing or malformed bins are unknown"
+  ],
+  "parser_sha256": "3ba444c133883053f21d0f201eeba1f4f03de75e35b8e58c24cac48d6bfd27ee",
+  "positive_control": {
+    "legacy_only_keys": 0,
+    "legacy_report": {
+      "exact_matches": [],
+      "period": "2013-12",
+      "rows_checked": 44,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 17621,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "c1a18901da59eaed16b514ae927af30a99ea49418d412de2957129973801af7e"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1552,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "b53e7391c7a22d19919521626e9b064bb4fe75f6480b98058badf7e8f77e7f48"
+      },
+      "summary_germany_rows": 44
+    },
+    "legacy_rows": 44,
+    "matched_exact_key_fei_name": 44,
+    "same_keys": 44,
+    "shared_key_identity_differences": 0,
+    "zip": {
+      "bytes": 6584413,
+      "member": "REFUSAL_ENTRY_2011_2013.csv",
+      "member_crc32": "251dadc5",
+      "sha256": "5fa927c5e8702772b4584495c75685081f58175697f705e49e90539a01f05638",
+      "url": "https://www.accessdata.fda.gov/scripts/importrefusals/downloads/Import_Refusal_2011-2013.zip"
+    },
+    "zip_only_keys": 0,
+    "zip_rows": 44
+  },
+  "report_bins": [
+    {
+      "exact_matches": [],
+      "period": "2014-01",
+      "rows_checked": 79,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 31033,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "5a7d2c525c3477968102670a0423ef68d73fdace1d438c9f68ee5cf449092ea1"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1608,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "02e1ec517d58c56e4dc4a67e97673f5d1aec76669ae7bc30904663fe7d3dc691"
+      },
+      "summary_germany_rows": 79
+    },
+    {
+      "exact_matches": [],
+      "period": "2014-02",
+      "rows_checked": 76,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 30026,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "962777716fa83200f62112c7c56c077cf8925d1729c888339c51c563d75ece51"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1557,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "bf57b299348a15a5e6f7862817847d195b67bc35ced4dc6d8099600d4df11fc7"
+      },
+      "summary_germany_rows": 76
+    },
+    {
+      "exact_matches": [],
+      "period": "2014-03",
+      "rows_checked": 36,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 14484,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "8ebe99587cf93b7dd02ba4a83171e03737dc3fbc26d5bc5cd33965b1ca8d031c"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1556,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "a24c1b400167d505895c370de1e221a4f8ec53384d9da25fdd0bc456ae49d630"
+      },
+      "summary_germany_rows": 36
+    },
+    {
+      "exact_matches": [],
+      "period": "2014-04",
+      "rows_checked": 16,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 6880,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "b8c5b79b01ccdd7325ace90a9a538b0f9feb1ae5bb0960b6e554457e665cae70"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1405,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "86e25d2eb737ede766356c26a65ba64b0af68233dae5b97f58633dadc0c135a8"
+      },
+      "summary_germany_rows": 16
+    },
+    {
+      "exact_matches": [],
+      "period": "2014-05",
+      "rows_checked": 33,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 13452,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "611253e8c9b4dc04a430d686b6e347f9dc0e7b3c10412da85df8b59c912fab3d"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1535,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "c3b8ac8b03a4ea98e64f6f53e2300c5632fafa8465ae204faeeba9b7719f2bb9"
+      },
+      "summary_germany_rows": 33
+    },
+    {
+      "exact_matches": [],
+      "period": "2014-06",
+      "rows_checked": 31,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 12588,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "ac8653d641cc93d11ae8d454bdbf193d6f45525c9462660bc00469c1d1a36b1a"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1488,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "f332886dee7f0ccd9ac575d3524b80a042dfed5a46fd9c6fadb20a37f6a40b9d"
+      },
+      "summary_germany_rows": 31
+    },
+    {
+      "exact_matches": [],
+      "period": "2014-07",
+      "rows_checked": 20,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 8319,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "da58e502c984e0521a4929fd227094193f0ef686fa707661d3598c9a5b367a3a"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1347,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "0c32300c3f950128c284fdeac10f1db69251af32998cef51745b7ff62d9e3d5d"
+      },
+      "summary_germany_rows": 20
+    },
+    {
+      "exact_matches": [],
+      "period": "2014-08",
+      "rows_checked": 35,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 14130,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "965feb9de49941d0bd971eeb6248151234448af940d8932dfa941240b0997683"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1458,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "566d02a401311355e696eb9d8edb0f449a228ddc25f13d45b1fc93f692a532ac"
+      },
+      "summary_germany_rows": 35
+    },
+    {
+      "exact_matches": [],
+      "period": "2014-09",
+      "rows_checked": 44,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 17365,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "fcac6e3b041dbf7030921da66079259e4c9e413d040c510237e6047e364515a8"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1433,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "23fe037ebdf53dad8fcc1e0ca08b9cc4984f1658a188c9bca868f0011a83d1ff"
+      },
+      "summary_germany_rows": 44
+    },
+    {
+      "exact_matches": [],
+      "period": "2014-10",
+      "rows_checked": 57,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 22386,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "37cb7231c211887b06b2f1ab3ffa460f5f7435b64927a1e4af0e7857f0e9a30a"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1385,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "3c247cd0a346d4202ba1d279d8d4651ef45d80ed09e4c395970d91dc817fded2"
+      },
+      "summary_germany_rows": 57
+    },
+    {
+      "exact_matches": [],
+      "period": "2014-11",
+      "rows_checked": 50,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 19746,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "eb9830505496a1602e5a67b12e3bd8d4635efd0324f8fa333f23ae847e6ff9c0"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1541,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "6b73c6360ccad1e093f68b3fd1dee70d42c67d986619bdccc004325ab9d4e2d1"
+      },
+      "summary_germany_rows": 50
+    },
+    {
+      "exact_matches": [],
+      "period": "2014-12",
+      "rows_checked": 49,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 19317,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "5b0ac9c78fe3c28469e65fc426bd82c72447e2738cb1ee4bc3ae7c3abff0e4f3"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1489,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "4dd07909bc512357a2e4a67718f1e82b8d3481cb733baac58cbdf2585d42dda0"
+      },
+      "summary_germany_rows": 49
+    },
+    {
+      "exact_matches": [],
+      "period": "2015-01",
+      "rows_checked": 79,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 29978,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "6e620116a9084252d4f426677ed4298883f0d469e46866ee64c6265449f31711"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1453,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "0b25b37a7b099304626a5d36ea4ac009a343fb80ef1cd7d47c49b5b08797db5a"
+      },
+      "summary_germany_rows": 79
+    },
+    {
+      "exact_matches": [],
+      "period": "2015-02",
+      "rows_checked": 24,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 9822,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "d74aa5824ab865ad3d439421c331fb11e603f1dc75c992b61354aa9fd108f2a7"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1457,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "4fa3afd787ace59526f665a15dfb52dbecbdf6170f88093df3ebfd08b58c71e4"
+      },
+      "summary_germany_rows": 24
+    },
+    {
+      "exact_matches": [],
+      "period": "2015-03",
+      "rows_checked": 46,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 18542,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "656914380e8c70378d72097ce92ac5cd2c5f07e81bde2cf846795c503f27bb73"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1431,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "da1f7e2bd27a3c8f11c45a58be6404f8fb3f48354ea6cccf3c9a8d1af4a84732"
+      },
+      "summary_germany_rows": 46
+    },
+    {
+      "exact_matches": [],
+      "period": "2015-04",
+      "rows_checked": 50,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 19840,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "c77eb1107cd9061c1f43435ab03b9dbe43835cc4a42356918a5f293175ed96b1"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1457,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "98eddabc3ff372c420a5faf61d77a13959eedbcb621990a9ffbeb6c80dfd8b43"
+      },
+      "summary_germany_rows": 50
+    },
+    {
+      "exact_matches": [],
+      "period": "2015-05",
+      "rows_checked": 39,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 15890,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "74e17e1a89405856bf0614a22b33c4fe1e5c9878d3475795dae8a44cb18cc674"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1687,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "81d2b7c51f6fdb8b45dfb579fa565a158459a600d6ceedb716188d5e37218d88"
+      },
+      "summary_germany_rows": 39
+    },
+    {
+      "exact_matches": [],
+      "period": "2015-06",
+      "rows_checked": 73,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 28806,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "ba7838eb4144309c68f96f4d3157c96aed0281eedfd19f30d81de44f9d265773"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1599,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "99324139ee04e33babf9eeedecf67d1545e9d362f5f70ff7d44363f4eae5c365"
+      },
+      "summary_germany_rows": 73
+    },
+    {
+      "exact_matches": [],
+      "period": "2015-07",
+      "rows_checked": 37,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 15001,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "e361b3bb44d25d1ac4630290b65665114215ed96fae35c865a11054b197187c6"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1502,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "6394861bdf2c83a6cb264af2c9554544b14844448792d50e120f222bf870f768"
+      },
+      "summary_germany_rows": 37
+    },
+    {
+      "exact_matches": [],
+      "period": "2015-08",
+      "rows_checked": 17,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 7248,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "0c881d6fb8901ed0573e6d90c6e575dd4d07ff1c3ee8d35f68726deb233f3404"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1495,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "c1775f91add47159bab4e493b1571ab6c34522cf932b2607406cb445732f4db6"
+      },
+      "summary_germany_rows": 17
+    },
+    {
+      "exact_matches": [],
+      "period": "2015-09",
+      "rows_checked": 29,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 11734,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "4497600845034e5adab72e2189099e1f67f9fac37467d1840ab4648103176f37"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1614,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "69cca7011ee6e3ec07e85f20c2fa153df0225d6f66414cb9b2bc8abbd6abb46b"
+      },
+      "summary_germany_rows": 29
+    },
+    {
+      "exact_matches": [],
+      "period": "2015-10",
+      "rows_checked": 16,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 6976,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "cb69368922e928d658f161162c426189b365414d20be3d34b314c8453723a279"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1462,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "c5bb9932bff4dbd059f72d37224ceec057576dce4ff00adc443a6a79f3ea2a7d"
+      },
+      "summary_germany_rows": 16
+    },
+    {
+      "exact_matches": [],
+      "period": "2015-11",
+      "rows_checked": 40,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 16072,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "c398172abf707105f1f5bb76b5d953422e9e416139e2f80e27b4c7819963806f"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1523,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "fa784e988f8aa452122ddbd5ee7e7ed3c0ec6bd28e6cee72fd54a3c8e0512c81"
+      },
+      "summary_germany_rows": 40
+    },
+    {
+      "exact_matches": [],
+      "period": "2015-12",
+      "rows_checked": 48,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 19267,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "c3a089d64fd0606a11fadc285c3e46e177609da8d80c2ce0c447084f7eb71f00"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1485,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "3d2bda2df2453352648e9cd4b1d3847c45bd805cce868d60fe5908b067d0d960"
+      },
+      "summary_germany_rows": 48
+    },
+    {
+      "exact_matches": [],
+      "period": "2016-01",
+      "rows_checked": 50,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 20073,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "65558c7284741441cc1d6048805a67d0c2c8ad3800054eb8c9a915f849311f1f"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1548,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "b71ac38be850cab166e8591b7790fc025c08464b89c6bf5b0493f11337528d3f"
+      },
+      "summary_germany_rows": 50
+    },
+    {
+      "exact_matches": [],
+      "period": "2016-02",
+      "rows_checked": 52,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 20861,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "38b0d443f5b482f355a2f83eb93e816725cc52d0387b489a3da494a7f72c5f8d"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1503,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "80ae8f36bd787114c8e5fa8330307bf4cac51cebcfcd2c4858210491ca32e523"
+      },
+      "summary_germany_rows": 52
+    },
+    {
+      "exact_matches": [],
+      "period": "2016-03",
+      "rows_checked": 34,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 13735,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "66ae911ceced1151bc1e54ce20272f1053b96170f59c73255fa812909214626a"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1739,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "f11d6542c79b523c0086a159eec2034e0d7fca463999b4a103505c7f1d67cfde"
+      },
+      "summary_germany_rows": 34
+    },
+    {
+      "exact_matches": [],
+      "period": "2016-04",
+      "rows_checked": 34,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 13955,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "1468b25092086ed56a64cc5e7e75568c23916b2d99220f2eb8970829483b06dc"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1516,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "1d228edcbbfb68dd67fa6e338c6d9d59aadab549ea364dad8a4f7340558e400a"
+      },
+      "summary_germany_rows": 34
+    },
+    {
+      "exact_matches": [],
+      "period": "2016-05",
+      "rows_checked": 63,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 24818,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "186edaaf976adda2c81d1b521ba53d22692a2f9a723fd292e87e7e1684713f64"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1725,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "daf2e3652d26f099d138bafcc04d61467d9a08ef516b46d52d0ea51d6406b94f"
+      },
+      "summary_germany_rows": 63
+    },
+    {
+      "exact_matches": [],
+      "period": "2016-06",
+      "rows_checked": 43,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 17239,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "ffcbd10cff9039046bc5969bb14744da6185098b325a816bda2c1420c75fcf89"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1697,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "feb180012745d7585569a872f053920f7de7d9d305e18a9ed5c5f6af2fb5f68f"
+      },
+      "summary_germany_rows": 43
+    },
+    {
+      "exact_matches": [],
+      "period": "2016-07",
+      "rows_checked": 41,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 16597,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "08e49703d80615d52dbe94a6eb686c4bf88dc6a2141f8d83f3bb05b70d03e2d7"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1526,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "f2b9e0a9c6edfba01b1e12f6340efa7b86e0325fc467de9e6b5da56c3da5a643"
+      },
+      "summary_germany_rows": 41
+    },
+    {
+      "exact_matches": [],
+      "period": "2016-08",
+      "rows_checked": 62,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 24139,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "cc1565b2ad782a73e48c702c4da3b147fc40286a19177928b23174e95aa55e34"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1556,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "883680b259cf8c865c3aef787fd02984fe2321c766fb0ad1bc8a2562d3a7e6b9"
+      },
+      "summary_germany_rows": 62
+    },
+    {
+      "exact_matches": [],
+      "period": "2016-09",
+      "rows_checked": 26,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 10810,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "276481f920bc54f512576b4f4d87a72a541ab07a30cae15e75d1c8521b147ff9"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1430,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "2e4661fe605c83f39841e6267c0ff231697fc25daa92bb7695db2868201200f7"
+      },
+      "summary_germany_rows": 26
+    },
+    {
+      "exact_matches": [],
+      "period": "2016-10",
+      "rows_checked": 49,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 19407,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "96fa66c8ea062ac61d984f003cb19974d3cd05314db710a73c9805ff175ad64e"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1566,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "778a33c8762b42cde44f067ca49e14bdab4b4540ee9d25ee0e60464ff51bb838"
+      },
+      "summary_germany_rows": 49
+    },
+    {
+      "exact_matches": [],
+      "period": "2016-11",
+      "rows_checked": 24,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 10155,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "551aa459bffa3e6c6e2555a2eb38ec9f00381e1095c1432fb5d644457bcc0695"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1580,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "92b28e47873aa97936f4915cf30231d395845a3d989042c4063150159fe49f00"
+      },
+      "summary_germany_rows": 24
+    },
+    {
+      "exact_matches": [],
+      "period": "2016-12",
+      "rows_checked": 19,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 8055,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "08f5b084aea5df589a34e499a4ba56529faa114250309b7ee5031fcc27d5916c"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1432,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "59d5fe15b7a752356f93221d0bb6b4a9d3c73a67e49374b0aeacff02ec4a420a"
+      },
+      "summary_germany_rows": 19
+    },
+    {
+      "exact_matches": [],
+      "period": "2017-01",
+      "rows_checked": 29,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 12161,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "000b268a58f218f210939d55c940cf04710b47326627f48b8e22dc3230067c62"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1517,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "6653697fb3b32dc8647aa20b229902a4ce9ddabb75a58ba046aa289389977e94"
+      },
+      "summary_germany_rows": 29
+    },
+    {
+      "exact_matches": [],
+      "period": "2017-02",
+      "rows_checked": 20,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 8571,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "d7cb9b10428af5f334d167cf0cca2c3f01a7ec0c169796d1653e42d9e6b03f0f"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1364,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "f0f86fd1a546b1d2aed8e27c2d76010f22fb62a3c48eeb5596e071ee65d0d1bf"
+      },
+      "summary_germany_rows": 20
+    },
+    {
+      "exact_matches": [],
+      "period": "2017-03",
+      "rows_checked": 135,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 53581,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "4d80f1ddd911d2c2f258c0c8e6c152e23a0b6885224df401d87a14270d11e7e0"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1690,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "7ecd30f29245d8eb7502fa8e82854cf20a27c1bdfe57fda6d039164bbe9781e0"
+      },
+      "summary_germany_rows": 135
+    },
+    {
+      "exact_matches": [],
+      "period": "2017-04",
+      "rows_checked": 76,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 30133,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "673df7992d8defe30110ca1776ef02c93b4fbcdf31865074ea30d0fa2ac1fc9a"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1483,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "5d225ca4585d39fc26034207551431a7cf278f023159e267e0944ff7d0c776de"
+      },
+      "summary_germany_rows": 76
+    },
+    {
+      "exact_matches": [],
+      "period": "2017-05",
+      "rows_checked": 52,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 21144,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "e38d1c851a79fc4134f64411a4079b8c4a9e04e9ed8f179ab165033725cc562b"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1675,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "b837d16f7943319cb4b2deafd713d02ae2332cd8decfa79ab988f1a4afc65c40"
+      },
+      "summary_germany_rows": 52
+    },
+    {
+      "exact_matches": [],
+      "period": "2017-06",
+      "rows_checked": 55,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 22395,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "c3109bd46becb3757299e79d83357ea317ddec221c5fe801f9ffafb1299ce53e"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1590,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "6910867a11f10095922b1d4421abe9dc8a71ff0dc3a1884351c74cd80e2dac2c"
+      },
+      "summary_germany_rows": 55
+    },
+    {
+      "exact_matches": [],
+      "period": "2017-07",
+      "rows_checked": 22,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 9255,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "27d9463d17124c865ade594840b527d536776eef60431f1c54db7dd7ca9c2a3b"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1601,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "f2fd8d9a5ae372c0defab66d0de4a59518e539aff714e5df3d287b339a755403"
+      },
+      "summary_germany_rows": 22
+    },
+    {
+      "exact_matches": [],
+      "period": "2017-08",
+      "rows_checked": 44,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 17947,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "fc5555a5ee5191649ecdf133e2d7e0b1b0b91aa8ec4518375e441fa3dc345d5f"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1695,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "a2c83532109c8f2ada1f1c0e6883a8507a5c630f72f3f9eb2bd18a5a0ea9de0c"
+      },
+      "summary_germany_rows": 44
+    },
+    {
+      "exact_matches": [],
+      "period": "2017-09",
+      "rows_checked": 33,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 13523,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "e2cebd0ad424783228c53b82798eb8ea50fee8938d3a9d5bb56090309d3240d5"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1488,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "cb569c359efbd8edfd53ee7fa7221c1c09c5cbbd354eebaa65e8d5560aaa8320"
+      },
+      "summary_germany_rows": 33
+    },
+    {
+      "exact_matches": [],
+      "period": "2017-10",
+      "rows_checked": 25,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 10469,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "6d1cb1585c5105dd58fc17217da54bc443ae8d24186b53517df1fcd3279bad0f"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1475,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "729f25263f8d0f3e5378782c4e32d03a4476ba9f43d713c4f1dabc5778845f13"
+      },
+      "summary_germany_rows": 25
+    },
+    {
+      "exact_matches": [],
+      "period": "2017-11",
+      "rows_checked": 36,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 14613,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "2cdbba3cb752de5cff7b67359b75a1a8fce5858be29a39780f46f77716b708a3"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1364,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "0b09ebcf73f64d755953b802d70b9a20a463e24849000cf0c5a97a8b42e1ace8"
+      },
+      "summary_germany_rows": 36
+    },
+    {
+      "exact_matches": [],
+      "period": "2017-12",
+      "rows_checked": 43,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 17203,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "e67c76cbf615f468041979cc166fded2bec9c68dc8d8adf061bfafdac63e46ce"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1514,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "598776d2e702822b02fc1aa26e677e14cc2f94fd04e8297c155e2e8d14203b9c"
+      },
+      "summary_germany_rows": 43
+    },
+    {
+      "exact_matches": [],
+      "period": "2018-01",
+      "rows_checked": 47,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 19083,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "e64fcdeb1068b74e2b13c286a7f7dd41c0424f36aad13bcf3c594c4d60d62052"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1422,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "af4756645fc024f80be7eac74516f0490d4d061db06189941f399f4fcb74cfc6"
+      },
+      "summary_germany_rows": 47
+    },
+    {
+      "exact_matches": [],
+      "period": "2018-02",
+      "rows_checked": 18,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 7730,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "98d17ce7ad6a848018612ddd3061692546db2b5217fc0baf65262aca2659b69e"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1445,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "49e17c8a65a7c52a1e1b690858e9ce9d4957cf3c15b8058c5ca2166ac3bc4805"
+      },
+      "summary_germany_rows": 18
+    },
+    {
+      "exact_matches": [],
+      "period": "2018-03",
+      "rows_checked": 37,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 15136,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "75a7f63ff5ca0e63b70ffff8cb0f4e53b8b37ed75c43feabcd24d448632a6347"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1486,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "93cbf4d403700cd9db0c74a52cd45328102027c851c9ff2df4caf1f609233309"
+      },
+      "summary_germany_rows": 37
+    },
+    {
+      "exact_matches": [],
+      "period": "2018-04",
+      "rows_checked": 20,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 8605,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "9f832806e9784bd5ddd74560b69bd227ab74e887513ac7b9e2ee2d3a16c222d3"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1462,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "88ad2d97db6aca5c76b274375591b15dbdb804f10e93b56efee56f159cf97b7d"
+      },
+      "summary_germany_rows": 20
+    },
+    {
+      "exact_matches": [],
+      "period": "2018-05",
+      "rows_checked": 23,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 9738,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "a35caf69208cc635d65ac90a6ab538cd995021b7b72c8b0fb4522586f1be332f"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1482,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "3f818f7ea0a9b56686a1c69a1f4468b96bae12d975c65872cc40cb93b22a3364"
+      },
+      "summary_germany_rows": 23
+    },
+    {
+      "exact_matches": [],
+      "period": "2018-06",
+      "rows_checked": 10,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 4734,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "1f46135f265149881c3efd6c8202c7e8f7790fda47808be6897b1de95d7f782e"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1591,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "a462a140299812269304011c8250171a0824a7fc20b387894be30ca40aeeec7c"
+      },
+      "summary_germany_rows": 10
+    },
+    {
+      "exact_matches": [],
+      "period": "2018-07",
+      "rows_checked": 24,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 9988,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "eccb50845fdb267d812e722f424f3dc75c6092d889fe0a91b8733aed94ed4680"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1553,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "55581540dd27677c870cd6ae0d7d5cc5708874ed09f45c3fda5f5ca8ab6af225"
+      },
+      "summary_germany_rows": 24
+    },
+    {
+      "exact_matches": [],
+      "period": "2018-08",
+      "rows_checked": 12,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 5511,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "7cc2ec6387e92824f1f005a81a7102f9da5062a7b9fb7a7ada3e0b99aad452fd"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1450,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "aa621148908b94b2d58a5591165c33f64f6ad2a95702f7d81ccff38672d7c27a"
+      },
+      "summary_germany_rows": 12
+    },
+    {
+      "exact_matches": [],
+      "period": "2018-09",
+      "rows_checked": 17,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 7354,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "29a3dd19335bb95d6dfae825c8d5e52e92336dad65bf2acd5d2b74b881b956cf"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1559,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "83b14e2dbbb7a8b02feb787f5824e22667be16ac45aa83457852af33e23f2a8f"
+      },
+      "summary_germany_rows": 17
+    },
+    {
+      "exact_matches": [],
+      "period": "2018-10",
+      "rows_checked": 22,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 9292,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "fbf3b6686dfc643a1b57c26738dea0892c0345e402f22c280a2774aed1a188a8"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1364,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "ec15e94aec271845e9262b74007b59d3a24b67a0f0a8fecef1082c8853f8fe11"
+      },
+      "summary_germany_rows": 22
+    },
+    {
+      "exact_matches": [],
+      "period": "2018-11",
+      "rows_checked": 25,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 10465,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "1fa3230dd914e54c1839f72f63198164a00afffb86b01eef5a50c49a687f19dc"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1444,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "c76665da4a62098d18bb293fbc405f49dcbcc973d46948d6b6ef579522053432"
+      },
+      "summary_germany_rows": 25
+    },
+    {
+      "exact_matches": [],
+      "period": "2018-12",
+      "rows_checked": 14,
+      "same_fei_different_name": 0,
+      "selection": {
+        "bytes": 6381,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "b9444582943cb8e3daa48119826109b3b186760880fc76d1aeab375a3e6800bb"
+      },
+      "state": "reconciled_report_rows",
+      "summary": {
+        "bytes": 1174,
+        "content_type": "text/html",
+        "http_status": 200,
+        "method": "POST",
+        "sha256": "17b73e80da0fcf13bc9e75c4154a8a5890c7e07caf58764642f5c3fa345b1aec"
+      },
+      "summary_germany_rows": 14
+    }
+  ],
+  "schema": "fda-legacy-refusal-report-de-2014-18-1",
+  "scope": {
+    "country_selection": "DE",
+    "first_month": "2014-01",
+    "identity_source": "https://github.com/jhennessy-pharm3r/TradeIntelligence/blob/f702696c3c78da8ef6968d24f8a354e3103adb49/lanes/c-fda-identity/registration-identity-receipt.json",
+    "last_month": "2018-12",
+    "refusal_jurisdiction": "US",
+    "reported_country_label": "Germany",
+    "screen": "exact FEI and case-insensitive same displayed name; no aliases",
+    "target_exact_fei": "3003943960",
+    "target_exact_reported_name": "TCOAG DEUTSCHLAND GMBH"
+  },
+  "source_checks": {
+    "advertised_archive": {
+      "bytes": 17737,
+      "content_type": "text/html",
+      "http_status": 404,
+      "method": "GET",
+      "sha256": "e49125b35874947bf03fcee5bfc055000b543c7c38d17077056582e3e8d336c6",
+      "url": "https://www.accessdata.fda.gov/scripts/ImportRefusals/downloads/Import_Refusal_2014-2018.zip"
+    },
+    "legacy_intro": {
+      "bytes": 9558,
+      "content_type": "text/html",
+      "http_status": 200,
+      "method": "GET",
+      "sha256": "91900604a118806102356e740404fbae0ea5bff21fc3f08ee345e64f894c3024",
+      "url": "https://www.accessdata.fda.gov/scripts/ImportRefusals/index.cfm?action=facades.intro"
+    },
+    "public_legacy_script": {
+      "bytes": 5700,
+      "content_type": "application/javascript",
+      "http_status": 200,
+      "method": "GET",
+      "sha256": "feac126fc047d50e6aa1e349172b93881dca34313eda726b6bdc8708bf3421dc",
+      "url": "https://www.accessdata.fda.gov/scripts/ImportRefusals/JS/pageJS/intro.js"
+    }
+  },
+  "years": {
+    "2014": {
+      "attempted": 12,
+      "exact_matches_in_screened_rows": 0,
+      "reconciled": 12,
+      "same_fei_different_name_in_screened_rows": 0,
+      "screened_report_rows": 526,
+      "unknown": 0
+    },
+    "2015": {
+      "attempted": 12,
+      "exact_matches_in_screened_rows": 0,
+      "reconciled": 12,
+      "same_fei_different_name_in_screened_rows": 0,
+      "screened_report_rows": 498,
+      "unknown": 0
+    },
+    "2016": {
+      "attempted": 12,
+      "exact_matches_in_screened_rows": 0,
+      "reconciled": 12,
+      "same_fei_different_name_in_screened_rows": 0,
+      "screened_report_rows": 497,
+      "unknown": 0
+    },
+    "2017": {
+      "attempted": 12,
+      "exact_matches_in_screened_rows": 0,
+      "reconciled": 12,
+      "same_fei_different_name_in_screened_rows": 0,
+      "screened_report_rows": 570,
+      "unknown": 0
+    },
+    "2018": {
+      "attempted": 12,
+      "exact_matches_in_screened_rows": 0,
+      "reconciled": 12,
+      "same_fei_different_name_in_screened_rows": 0,
+      "screened_report_rows": 269,
+      "unknown": 0
+    }
+  }
+}
