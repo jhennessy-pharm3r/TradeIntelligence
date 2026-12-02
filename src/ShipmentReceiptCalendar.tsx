@@ -1,34 +1,64 @@
-import {useState} from 'react';
+import {useRef,useState} from 'react';
 import receipt from '../lanes/g-trade-coverage-batch/shipment-receipt-runtime.json';
+import {tradeArchiveRows,tradeArchiveYear,type ShipmentReceiptCell} from './trade-analytics';
 import './shipment-receipt-calendar.css';
+import './trade-analytical-visuals.css';
 
 const years=[...new Set(receipt.months.map(row=>row.month.slice(0,4)))];
 const monthName=new Intl.DateTimeFormat('en-US',{month:'long',year:'numeric',timeZone:'UTC'});
-const outcomes:Record<string,string>={
+const shortMonth=new Intl.DateTimeFormat('en-US',{month:'short',timeZone:'UTC'});
+const outcomes:Record<ShipmentReceiptCell['status'],string>={
   upstream_zip_and_members:'Upstream ZIP and member receipts',
   upstream_members_only:'Upstream member receipts only',
   unknown:'Unknown (no verified upstream receipt)',
+  'not-listed':'Outside the pinned inventory',
 };
-const label=(month:string)=>monthName.format(new Date(month+'-01T00:00:00Z'));
+const compact:Record<ShipmentReceiptCell['status'],string>={
+  upstream_zip_and_members:'ZIP + members',upstream_members_only:'Members only',unknown:'Unknown','not-listed':'Not listed',
+};
+const date=(month:string)=>new Date(month+'-01T00:00:00Z');
+const label=(month:string)=>monthName.format(date(month));
 const {upstream,counts}=receipt;
 
 export function ShipmentReceiptCalendar(){
   const [year,setYear]=useState(years[years.length-1]);
-  const months=receipt.months.filter(row=>row.month.startsWith(year+'-'));
+  const [month,setMonth]=useState('');
+  const selectedTile=useRef<HTMLButtonElement>(null);
+  const cohort=tradeArchiveYear(receipt.months,year);
+  const rows=cohort?tradeArchiveRows(cohort,month):[];
   return <details className="shipment-receipt-calendar">
     <summary>FDA Shipment Details archive receipt calendar</summary>
     <p><strong>Upstream metadata only.</strong> The pinned ImportDemo audit reported {counts.upstreamReceiptMonths} of {counts.listedMonths} listed archive months with member receipts and {counts.upstreamWholeZipMonths} with a whole ZIP hash. Those months account for {counts.upstreamMemberReceipts} upstream member receipts. {counts.unknownMonths} listed months remain unknown, not zero. This app independently replayed none of those Shipment Details archive months.</p>
     <p>This calendar is for archive filenames, not refusal, entry or shipment dates. There are no company, product, origin, route or shipment counts here. It is separate from the refusal archives and the national market figures.</p>
-    <label>Archive year <select value={year} onChange={event=>setYear(event.target.value)}>
+    <label>Archive year <select value={year} onChange={event=>{setYear(event.target.value);setMonth('');}}>
       {years.map(y=><option key={y} value={y}>{y}</option>)}
     </select></label>
-    <table>
-      <caption>{year} archive months in the pinned inventory</caption>
-      <thead><tr><th scope="col">Archive month</th><th scope="col">Receipt status</th></tr></thead>
-      <tbody>{months.map(row=><tr key={row.month}><th scope="row">{label(row.month)}</th><td>
-        {outcomes[row.status]}{row.memberReceipts!==null&&<> · {row.memberReceipts} member receipts</>}
-      </td></tr>)}</tbody>
-    </table>
+    {cohort?<div className="trade-analysis">
+      <p><strong>{year} pinned archive inventory</strong> · {cohort.counts.listed} listed calendar months. Select a listed month to see its receipt row.</p>
+      <ul role="list" className="trade-year-breakdown" aria-label={year+' archive receipt status counts'}>
+        <li>{cohort.counts.wholeZip} ZIP + members</li><li>{cohort.counts.membersOnly} members only</li>
+        <li>{cohort.counts.unknown} unknown</li><li>{cohort.counts.notListed} not listed</li>
+      </ul>
+      <ul role="list" className="trade-coverage-grid" aria-label={year+' archive status heatmap'}>
+        {cohort.tiles.map(tile=><li key={tile.month}>{tile.status==='not-listed'?
+          <span className="trade-coverage-tile" data-status={tile.status}>
+            <strong>{shortMonth.format(date(tile.month))}</strong><small>{compact[tile.status]}</small></span>:
+          <button type="button" className="trade-coverage-tile" data-status={tile.status}
+            aria-label={label(tile.month)+': '+outcomes[tile.status]} aria-pressed={tile.month===month}
+            ref={tile.month===month?selectedTile:undefined}
+            onClick={()=>setMonth(tile.month)}>
+            <strong>{shortMonth.format(date(tile.month))}</strong><small>{compact[tile.status]}</small></button>}</li>)}
+      </ul>
+      {month&&<div className="trade-month-view"><span role="status">Showing the {label(month)} receipt status below.</span>
+        <button type="button" onClick={()=>{selectedTile.current?.focus();setMonth('');}}>Show all {year} listed months</button></div>}
+      <table>
+        <caption>{month?label(month)+' archive receipt status':year+' archive months in the pinned inventory'}</caption>
+        <thead><tr><th scope="col">Archive month</th><th scope="col">Receipt status</th></tr></thead>
+        <tbody>{rows.map(row=><tr key={row.month}><th scope="row">{label(row.month)}</th><td>
+          {outcomes[row.status]}{row.memberReceipts!==null&&<> · {row.memberReceipts} member receipts</>}
+        </td></tr>)}</tbody>
+      </table>
+    </div>:<p role="status">No verified archive calendar can be shown for this year.</p>}
     <p>The checked inventory ends in October 2026. Later months are outside this pinned inventory, not known empty.</p>
     <p>ImportDemo receipt dated <time dateTime={upstream.reportedAsOf}>{upstream.reportedAsOf}</time>. Commit <code>{upstream.commit}</code>. Receipt SHA-256 <code>{upstream.sha256}</code>.</p>
     <p><a href={upstream.repo+'/blob/'+upstream.commit+'/'+upstream.path} target="_blank" rel="noreferrer">Open pinned upstream receipt (new tab)</a></p>
