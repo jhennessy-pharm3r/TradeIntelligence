@@ -1,0 +1,2550 @@
+{
+  "schema": "tradeintelligence.upstream-fda-archive-receipt-v2",
+  "upstream": {
+    "repository": "https://github.com/jhennessy-pharm3r/ImportDemo",
+    "commit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+    "priorCommit": "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf",
+    "reportedAsOf": "2026-12-02",
+    "auditGeneratedAt": "2026-12-02T15:38:48.684333+00:00",
+    "objects": [
+      {
+        "commit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+        "path": "data/stago/historical/coverage.json",
+        "bytes": 561240,
+        "sha256": "17cd21a99abd66aa5c0ce48f2bb68cbaa13437802f12949f221c13a7f6d69379"
+      },
+      {
+        "commit": "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf",
+        "path": "data/stago/historical/coverage.json",
+        "bytes": 296477,
+        "sha256": "523b911ed7246feed527dd28ad0c5488a11e3fd47e0f3355492634f5ae9b39a8"
+      },
+      {
+        "commit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+        "path": "data/stago/archive_availability.json",
+        "bytes": 2036,
+        "sha256": "775093f563989752802bfbe17769cc1dbb1817686f1e3d87e689187e1f7f471d"
+      },
+      {
+        "commit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+        "path": "data/regulated/stago_import_audit.json",
+        "bytes": 436279,
+        "sha256": "5226d629299fe1f0f2c745155d4c591238d53848c8206a41247bcbb7e4b13bb4"
+      },
+      {
+        "commit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+        "path": "data/regulated/stago_historical_fei_review.json",
+        "bytes": 113985,
+        "sha256": "f3aac180aa9c24bb11b55639f59b3d7d0b19e5ca5e32b2f50dc0b042ea1c92d7"
+      },
+      {
+        "commit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+        "path": "data/regulated/stago_candidate_registry_review.json",
+        "bytes": 8785,
+        "sha256": "a074690afd73ddeb6e6b8abe467443904c327326629b6f27f350d88ba59f994e"
+      },
+      {
+        "commit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+        "path": "data/stago/historical/2016-01.json",
+        "bytes": 5197,
+        "sha256": "2249096404e5ef4c82e7fb2ad598b383062aaea578fbc046eb9edd7c917005d7"
+      },
+      {
+        "commit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+        "path": "data/stago/historical/2026-10.json",
+        "bytes": 4233,
+        "sha256": "58fac33f74684b4f8078d85a3a7e7afed43736b07752d9c3be50f22a22e0f055"
+      }
+    ]
+  },
+  "scope": "Public upstream receipt metadata only. Not an independent FDA replay or a count of unique source lines.",
+  "summary": {
+    "listedMonths": 130,
+    "upstreamFullZipHashMonths": 128,
+    "unknownMonths": 2,
+    "newReceiptMonthsSincePrior": 61,
+    "priorPeriodUpgradedFromMemberOnly": "2026-10",
+    "upstreamMemberReceipts": 556,
+    "distinctUpstreamCompressedDigests": 555,
+    "distinctUpstreamUncompressedDigests": 555,
+    "upstreamArchiveScopedScannedRows": 618060224,
+    "upstreamArchiveScopedManufacturerFeiSelectedLines": 13239,
+    "upstreamArchiveScopedManufacturerNameReviewLines": 2257,
+    "upstreamArchiveScopedRejectedRows": 1,
+    "upstreamDistinctSelectionFeiKeys": 10,
+    "upstreamDistinctCandidateFeiKeys": 30,
+    "olderUpstreamRegistrySubsetChecked": 22,
+    "olderUpstreamRegistrySubsetNotChecked": 8,
+    "independentFDAOriginalMonthsReplayed": 0,
+    "independentFDALineAdmissions": 0
+  },
+  "overlap": {
+    "months": [
+      "2024-10",
+      "2024-11"
+    ],
+    "compressedSha256": "b6d6cd4060461d67990c9ec94c83bdb5b3b9a654605fefa73fc49c76b445f55d",
+    "uncompressedSha256": "bdfbaa15f3b65bd8712fd9843a49f8584555d401a3aa2a9aa23e4a091bfb38a3",
+    "upstreamRowsScannedPerOccurrence": 1351782,
+    "upstreamManufacturerFeiLinesPerOccurrence": 35,
+    "upstreamNameReviewLinesPerOccurrence": 0,
+    "rule": "Byte-equal member payload appears at two locators. Keep archive totals; do not report ecosystem-wide deduplication."
+  },
+  "boundaryControls": {
+    "legacyCommonFieldsMatch": [
+      "2016-01",
+      "2026-10"
+    ],
+    "legacyWholeZipHashesPresent": false
+  },
+  "months": [
+    {
+      "month": "2016-01",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "a610d0a9963abd6786a5f970bbc107314ab1f33f88836c1d75afb40886cb05d7",
+        "bytesReportedByUpstream": 176136196,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 3314451,
+        "manufacturerFeiSelectedLines": 147,
+        "manufacturerNameReviewLines": 8,
+        "acceptedRows": 3314451,
+        "rejectedRows": 0,
+        "unmatchedRows": 3314296
+      }
+    },
+    {
+      "month": "2016-02",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "c6089d9dae05d6145dcea77329042b9844de69fb3b2595235c1e3feeceb24e41",
+        "bytesReportedByUpstream": 155766773,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 2909349,
+        "manufacturerFeiSelectedLines": 146,
+        "manufacturerNameReviewLines": 15,
+        "acceptedRows": 2909349,
+        "rejectedRows": 0,
+        "unmatchedRows": 2909188
+      }
+    },
+    {
+      "month": "2016-03",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "57f48ebeb5326409d796359546eb91364513c02be42fbe7b85d874cea1cdb13a",
+        "bytesReportedByUpstream": 154403196,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 2829553,
+        "manufacturerFeiSelectedLines": 105,
+        "manufacturerNameReviewLines": 5,
+        "acceptedRows": 2829553,
+        "rejectedRows": 0,
+        "unmatchedRows": 2829443
+      }
+    },
+    {
+      "month": "2016-04",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "d6bf87f2268a4188bc9ae230557794a12b07735c6abc1ec850c30bcfe391c6ac",
+        "bytesReportedByUpstream": 157721113,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 2894655,
+        "manufacturerFeiSelectedLines": 125,
+        "manufacturerNameReviewLines": 2,
+        "acceptedRows": 2894655,
+        "rejectedRows": 0,
+        "unmatchedRows": 2894528
+      }
+    },
+    {
+      "month": "2016-05",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "a0cab83a9fff2b54f811459deb410b56ff7f80584194b280fa2cd3035a3246b4",
+        "bytesReportedByUpstream": 193844176,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 3547369,
+        "manufacturerFeiSelectedLines": 137,
+        "manufacturerNameReviewLines": 10,
+        "acceptedRows": 3547369,
+        "rejectedRows": 0,
+        "unmatchedRows": 3547222
+      }
+    },
+    {
+      "month": "2016-06",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "630d35fcaf0ca362f8dfab632c7a3de56af0ca2fbb6c0fa4a0246660e10c9cc8",
+        "bytesReportedByUpstream": 147887713,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 2685693,
+        "manufacturerFeiSelectedLines": 134,
+        "manufacturerNameReviewLines": 19,
+        "acceptedRows": 2685693,
+        "rejectedRows": 0,
+        "unmatchedRows": 2685540
+      }
+    },
+    {
+      "month": "2016-07",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "9f5a631c9998b418a15f87eed1a59e66c616916ad3b77424fb610f1efad6b2af",
+        "bytesReportedByUpstream": 182071863,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 3350787,
+        "manufacturerFeiSelectedLines": 114,
+        "manufacturerNameReviewLines": 36,
+        "acceptedRows": 3350787,
+        "rejectedRows": 0,
+        "unmatchedRows": 3350637
+      }
+    },
+    {
+      "month": "2016-08",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "3827e68909fdb2e2a2578004734cf70994c4f8b8fb53d61c12edfe96c9ddeccf",
+        "bytesReportedByUpstream": 152810590,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 2766234,
+        "manufacturerFeiSelectedLines": 93,
+        "manufacturerNameReviewLines": 39,
+        "acceptedRows": 2766234,
+        "rejectedRows": 0,
+        "unmatchedRows": 2766102
+      }
+    },
+    {
+      "month": "2016-09",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "0bf2bf09fd086a14193f740baf5c4ed312c98714f6226521660e091deedc297d",
+        "bytesReportedByUpstream": 149128526,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 2869737,
+        "manufacturerFeiSelectedLines": 104,
+        "manufacturerNameReviewLines": 36,
+        "acceptedRows": 2869737,
+        "rejectedRows": 0,
+        "unmatchedRows": 2869597
+      }
+    },
+    {
+      "month": "2016-10",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "8e14a2e4f6350d55f4ba35355b67d2496106dd73badc56b1c324bbc7aa7d624d",
+        "bytesReportedByUpstream": 205588958,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 3780798,
+        "manufacturerFeiSelectedLines": 112,
+        "manufacturerNameReviewLines": 36,
+        "acceptedRows": 3780798,
+        "rejectedRows": 0,
+        "unmatchedRows": 3780650
+      }
+    },
+    {
+      "month": "2016-11",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "18a6cb28f815267508d8eb8ba1cc2200c506caca8e1e3cb013e2eec7e3560ff8",
+        "bytesReportedByUpstream": 166392974,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3062973,
+        "manufacturerFeiSelectedLines": 126,
+        "manufacturerNameReviewLines": 26,
+        "acceptedRows": 3062973,
+        "rejectedRows": 0,
+        "unmatchedRows": 3062821
+      }
+    },
+    {
+      "month": "2016-12",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "78b051e850c0289820c7d271d75a35f130ad36f002534c2b16f17686494b8173",
+        "bytesReportedByUpstream": 170004468,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3052091,
+        "manufacturerFeiSelectedLines": 120,
+        "manufacturerNameReviewLines": 38,
+        "acceptedRows": 3052091,
+        "rejectedRows": 0,
+        "unmatchedRows": 3051933
+      }
+    },
+    {
+      "month": "2017-01",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "88263f92392b4fcc223747d28e8bc9799332c16d36e38a0d067d2bb5d51951a5",
+        "bytesReportedByUpstream": 185910114,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 3402115,
+        "manufacturerFeiSelectedLines": 119,
+        "manufacturerNameReviewLines": 38,
+        "acceptedRows": 3402115,
+        "rejectedRows": 0,
+        "unmatchedRows": 3401958
+      }
+    },
+    {
+      "month": "2017-02",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "b5fb8db5d5b3766097937c19a9acfb15e6ad0bfa888bb95dfb3547b906756410",
+        "bytesReportedByUpstream": 165214338,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 2999043,
+        "manufacturerFeiSelectedLines": 130,
+        "manufacturerNameReviewLines": 53,
+        "acceptedRows": 2999043,
+        "rejectedRows": 0,
+        "unmatchedRows": 2998860
+      }
+    },
+    {
+      "month": "2017-03",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "6d800992e1cf1b5e35482952f25e49293dd7bee7ea183eb61ebc5d9788d8a30b",
+        "bytesReportedByUpstream": 170061635,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3091714,
+        "manufacturerFeiSelectedLines": 74,
+        "manufacturerNameReviewLines": 54,
+        "acceptedRows": 3091714,
+        "rejectedRows": 0,
+        "unmatchedRows": 3091586
+      }
+    },
+    {
+      "month": "2017-04",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "91952f8d3ae7b173acf9085884a075d27abce4339e737920efb3d6113b6db718",
+        "bytesReportedByUpstream": 220435461,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 3960759,
+        "manufacturerFeiSelectedLines": 112,
+        "manufacturerNameReviewLines": 33,
+        "acceptedRows": 3960759,
+        "rejectedRows": 0,
+        "unmatchedRows": 3960614
+      }
+    },
+    {
+      "month": "2017-05",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "73de0b6a5b0b030f46f04a8d98494709e0e830591858fb2b681be4d6b0274ab9",
+        "bytesReportedByUpstream": 179884466,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3142877,
+        "manufacturerFeiSelectedLines": 104,
+        "manufacturerNameReviewLines": 33,
+        "acceptedRows": 3142877,
+        "rejectedRows": 0,
+        "unmatchedRows": 3142740
+      }
+    },
+    {
+      "month": "2017-06",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "75f34963ff627847d6127016f4b5e0d4bd8615ce13784acb2c88be7c6886bfd4",
+        "bytesReportedByUpstream": 178995035,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3166439,
+        "manufacturerFeiSelectedLines": 103,
+        "manufacturerNameReviewLines": 30,
+        "acceptedRows": 3166439,
+        "rejectedRows": 0,
+        "unmatchedRows": 3166306
+      }
+    },
+    {
+      "month": "2017-07",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "5fb0556e3f320072d0e4c8089a2095428a66e264c79c4ecd262e8cbb72daf121",
+        "bytesReportedByUpstream": 221017442,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 3828312,
+        "manufacturerFeiSelectedLines": 126,
+        "manufacturerNameReviewLines": 25,
+        "acceptedRows": 3828312,
+        "rejectedRows": 0,
+        "unmatchedRows": 3828161
+      }
+    },
+    {
+      "month": "2017-08",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "5ba22dfe9ec180a045929eb8216c88dcde55947f96b11ad74b782863b493b08d",
+        "bytesReportedByUpstream": 180225460,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3198555,
+        "manufacturerFeiSelectedLines": 123,
+        "manufacturerNameReviewLines": 8,
+        "acceptedRows": 3198555,
+        "rejectedRows": 0,
+        "unmatchedRows": 3198424
+      }
+    },
+    {
+      "month": "2017-09",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "682f0c1d34bda189868a7d85932eb9772d5e62ba5370ae423c5760d30cefc00e",
+        "bytesReportedByUpstream": 177582386,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3180979,
+        "manufacturerFeiSelectedLines": 119,
+        "manufacturerNameReviewLines": 6,
+        "acceptedRows": 3180979,
+        "rejectedRows": 0,
+        "unmatchedRows": 3180854
+      }
+    },
+    {
+      "month": "2017-10",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "5fe884f01e3780043a5b8e54b0e9d7587a61fee87bd533a4cfc6d80bb0a2dd8c",
+        "bytesReportedByUpstream": 244527341,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 4306789,
+        "manufacturerFeiSelectedLines": 132,
+        "manufacturerNameReviewLines": 11,
+        "acceptedRows": 4306789,
+        "rejectedRows": 0,
+        "unmatchedRows": 4306646
+      }
+    },
+    {
+      "month": "2017-11",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "11c72b05f61937a9241e95177f4edd5668d5726451f7f858826607bdf21e2a76",
+        "bytesReportedByUpstream": 190927926,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3327075,
+        "manufacturerFeiSelectedLines": 90,
+        "manufacturerNameReviewLines": 10,
+        "acceptedRows": 3327075,
+        "rejectedRows": 0,
+        "unmatchedRows": 3326975
+      }
+    },
+    {
+      "month": "2017-12",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "b6a5abdbf5657c8585c800ebf3ff58a5e21b594e6ed4f6d3a8d6f2e614e0251b",
+        "bytesReportedByUpstream": 226259450,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 4196849,
+        "manufacturerFeiSelectedLines": 153,
+        "manufacturerNameReviewLines": 13,
+        "acceptedRows": 4196849,
+        "rejectedRows": 0,
+        "unmatchedRows": 4196683
+      }
+    },
+    {
+      "month": "2018-01",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "7852858c7588e2861d96ce67cfcce7e8f26655d1f4453c9145cc3f2579f2b849",
+        "bytesReportedByUpstream": 166284195,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3092035,
+        "manufacturerFeiSelectedLines": 100,
+        "manufacturerNameReviewLines": 14,
+        "acceptedRows": 3092035,
+        "rejectedRows": 0,
+        "unmatchedRows": 3091921
+      }
+    },
+    {
+      "month": "2018-02",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "8128b210845b06608f65acbbb2c64491ac58dc7b0f79848b09f0c505cd3b6d1a",
+        "bytesReportedByUpstream": 199370781,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3402083,
+        "manufacturerFeiSelectedLines": 128,
+        "manufacturerNameReviewLines": 12,
+        "acceptedRows": 3402083,
+        "rejectedRows": 0,
+        "unmatchedRows": 3401943
+      }
+    },
+    {
+      "month": "2018-03",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "c12bd376bf6d82d576c75b5d767c58115a00f2dd3ed01b8968224789bd8a4696",
+        "bytesReportedByUpstream": 194955294,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3446482,
+        "manufacturerFeiSelectedLines": 114,
+        "manufacturerNameReviewLines": 9,
+        "acceptedRows": 3446482,
+        "rejectedRows": 0,
+        "unmatchedRows": 3446359
+      }
+    },
+    {
+      "month": "2018-04",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "0a86113526a706ba55594863b93156d7b0be23b9276bd3fd5e8d9c3d6f4997d6",
+        "bytesReportedByUpstream": 235786148,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 4243389,
+        "manufacturerFeiSelectedLines": 132,
+        "manufacturerNameReviewLines": 12,
+        "acceptedRows": 4243389,
+        "rejectedRows": 0,
+        "unmatchedRows": 4243245
+      }
+    },
+    {
+      "month": "2018-05",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "04f7a837418209ec85f978de783db9638df15213fdab0f7534f7030889097bab",
+        "bytesReportedByUpstream": 194701145,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3381646,
+        "manufacturerFeiSelectedLines": 122,
+        "manufacturerNameReviewLines": 13,
+        "acceptedRows": 3381646,
+        "rejectedRows": 0,
+        "unmatchedRows": 3381511
+      }
+    },
+    {
+      "month": "2018-06",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "5ba7fabcc2753e4e00d09dde69eb71f863dd4b14d1962895589b797cc2c761ac",
+        "bytesReportedByUpstream": 198131444,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3411287,
+        "manufacturerFeiSelectedLines": 147,
+        "manufacturerNameReviewLines": 12,
+        "acceptedRows": 3411287,
+        "rejectedRows": 0,
+        "unmatchedRows": 3411128
+      }
+    },
+    {
+      "month": "2018-07",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "3100cac4d5fe88a2196c07c22b1ffb0d37e39cfaf6d21fae51ce44466c3b0d2e",
+        "bytesReportedByUpstream": 238264960,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 4073072,
+        "manufacturerFeiSelectedLines": 141,
+        "manufacturerNameReviewLines": 12,
+        "acceptedRows": 4073072,
+        "rejectedRows": 0,
+        "unmatchedRows": 4072919
+      }
+    },
+    {
+      "month": "2018-08",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "bdf383918f8b1cbb41c502679ccfd7f80124ad14eda7e8a8dba8794848e5aac8",
+        "bytesReportedByUpstream": 191291849,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3313605,
+        "manufacturerFeiSelectedLines": 86,
+        "manufacturerNameReviewLines": 12,
+        "acceptedRows": 3313605,
+        "rejectedRows": 0,
+        "unmatchedRows": 3313507
+      }
+    },
+    {
+      "month": "2018-09",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "700405a948475596ef5793ea242ba17d0a19802fd381ba947526ab1a2f6f7553",
+        "bytesReportedByUpstream": 246233836,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 4247071,
+        "manufacturerFeiSelectedLines": 171,
+        "manufacturerNameReviewLines": 10,
+        "acceptedRows": 4247071,
+        "rejectedRows": 0,
+        "unmatchedRows": 4246890
+      }
+    },
+    {
+      "month": "2018-10",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "dec0795f70debf1b5df27b50fc337f02090c1fb30958d501d9ba2e27c3658029",
+        "bytesReportedByUpstream": 209326749,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3665816,
+        "manufacturerFeiSelectedLines": 131,
+        "manufacturerNameReviewLines": 10,
+        "acceptedRows": 3665816,
+        "rejectedRows": 0,
+        "unmatchedRows": 3665675
+      }
+    },
+    {
+      "month": "2018-11",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "a40ca7d8b1c4f91f94d0344c410f4c332f8bd4fddd075bdc733f29956e415428",
+        "bytesReportedByUpstream": 205637702,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3565840,
+        "manufacturerFeiSelectedLines": 85,
+        "manufacturerNameReviewLines": 33,
+        "acceptedRows": 3565840,
+        "rejectedRows": 0,
+        "unmatchedRows": 3565722
+      }
+    },
+    {
+      "month": "2018-12",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "c38c42ffc4df50d12620835e83b993cf1ceb33c1cfb900fe52668b39b84cf0e6",
+        "bytesReportedByUpstream": 250010812,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 4236913,
+        "manufacturerFeiSelectedLines": 126,
+        "manufacturerNameReviewLines": 7,
+        "acceptedRows": 4236913,
+        "rejectedRows": 0,
+        "unmatchedRows": 4236780
+      }
+    },
+    {
+      "month": "2019-01",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "1f81eea983db7ef81da923e297640263ab3f8c6d8707e6026c5b3158ee77d701",
+        "bytesReportedByUpstream": 174511146,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3223862,
+        "manufacturerFeiSelectedLines": 102,
+        "manufacturerNameReviewLines": 6,
+        "acceptedRows": 3223862,
+        "rejectedRows": 0,
+        "unmatchedRows": 3223754
+      }
+    },
+    {
+      "month": "2019-02",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "2541403df0fbc5685c2d8289533a9dbad2611e1ed65a937371db4fbb3d17f936",
+        "bytesReportedByUpstream": 196206015,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3485502,
+        "manufacturerFeiSelectedLines": 134,
+        "manufacturerNameReviewLines": 10,
+        "acceptedRows": 3485502,
+        "rejectedRows": 0,
+        "unmatchedRows": 3485358
+      }
+    },
+    {
+      "month": "2019-03",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "f9df7de1c6e9fc102b2670f55352e20ffd6a6d90c5dc1c1d1b6257c3d2227c11",
+        "bytesReportedByUpstream": 253700358,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 4419155,
+        "manufacturerFeiSelectedLines": 135,
+        "manufacturerNameReviewLines": 8,
+        "acceptedRows": 4419155,
+        "rejectedRows": 0,
+        "unmatchedRows": 4419012
+      }
+    },
+    {
+      "month": "2019-04",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "8e96652155424f3fbe10145ffc2f2830af9f92c7343be1b98a33ef40cce14388",
+        "bytesReportedByUpstream": 185526676,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3499990,
+        "manufacturerFeiSelectedLines": 139,
+        "manufacturerNameReviewLines": 5,
+        "acceptedRows": 3499990,
+        "rejectedRows": 0,
+        "unmatchedRows": 3499846
+      }
+    },
+    {
+      "month": "2019-05",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "745b236a826e35c16db450f567f3371dd54706e8a7f4d1848a605a7de4a78454",
+        "bytesReportedByUpstream": 201406625,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3489594,
+        "manufacturerFeiSelectedLines": 99,
+        "manufacturerNameReviewLines": 22,
+        "acceptedRows": 3489594,
+        "rejectedRows": 0,
+        "unmatchedRows": 3489473
+      }
+    },
+    {
+      "month": "2019-06",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "de8f97a865c86d6117cb9e3b368a500f0dd4f7c9c726ba17fb2eaec770208d6b",
+        "bytesReportedByUpstream": 252735583,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 4322955,
+        "manufacturerFeiSelectedLines": 110,
+        "manufacturerNameReviewLines": 27,
+        "acceptedRows": 4322955,
+        "rejectedRows": 0,
+        "unmatchedRows": 4322818
+      }
+    },
+    {
+      "month": "2019-07",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "2181854bb6c7cbd01c1214d0aaf131e16cf7c37178fee3f8db29fe49c2b3583a",
+        "bytesReportedByUpstream": 177712894,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3344689,
+        "manufacturerFeiSelectedLines": 69,
+        "manufacturerNameReviewLines": 23,
+        "acceptedRows": 3344689,
+        "rejectedRows": 0,
+        "unmatchedRows": 3344597
+      }
+    },
+    {
+      "month": "2019-08",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "99232db86832c94371ac18a67ae77803c64257529aafc47bc3f672ccc2168021",
+        "bytesReportedByUpstream": 203549113,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3417607,
+        "manufacturerFeiSelectedLines": 103,
+        "manufacturerNameReviewLines": 32,
+        "acceptedRows": 3417607,
+        "rejectedRows": 0,
+        "unmatchedRows": 3417472
+      }
+    },
+    {
+      "month": "2019-09",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "5a0f026bc2abd7be87b7e565852444730e1f0bfdd4b754b890bb96fd4e1e4337",
+        "bytesReportedByUpstream": 261705720,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 4404622,
+        "manufacturerFeiSelectedLines": 104,
+        "manufacturerNameReviewLines": 45,
+        "acceptedRows": 4404622,
+        "rejectedRows": 0,
+        "unmatchedRows": 4404473
+      }
+    },
+    {
+      "month": "2019-10",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "2421abff20a5fe814f4e00e9dc9f66180a68f956111b8ea65f086f40a6eac311",
+        "bytesReportedByUpstream": 220649218,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3717869,
+        "manufacturerFeiSelectedLines": 83,
+        "manufacturerNameReviewLines": 23,
+        "acceptedRows": 3717869,
+        "rejectedRows": 0,
+        "unmatchedRows": 3717763
+      }
+    },
+    {
+      "month": "2019-11",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "183c7ee3c3404cd2cb4022f073cb453251edc88ac01b3360e93dbb3c09e95a35",
+        "bytesReportedByUpstream": 221454534,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3704589,
+        "manufacturerFeiSelectedLines": 95,
+        "manufacturerNameReviewLines": 24,
+        "acceptedRows": 3704589,
+        "rejectedRows": 0,
+        "unmatchedRows": 3704470
+      }
+    },
+    {
+      "month": "2019-12",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "deea1bb43eb5d266a628b4fbd673af3d684d702cd3cb0f0853cbc19805879b17",
+        "bytesReportedByUpstream": 250559525,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 4274549,
+        "manufacturerFeiSelectedLines": 130,
+        "manufacturerNameReviewLines": 20,
+        "acceptedRows": 4274549,
+        "rejectedRows": 0,
+        "unmatchedRows": 4274399
+      }
+    },
+    {
+      "month": "2020-01",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "95b0f94438a249e058657c734ae58ce6e2910b056fb6046b2ecd57aeda28cdc3",
+        "bytesReportedByUpstream": 193787422,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3304133,
+        "manufacturerFeiSelectedLines": 91,
+        "manufacturerNameReviewLines": 9,
+        "acceptedRows": 3304133,
+        "rejectedRows": 0,
+        "unmatchedRows": 3304033
+      }
+    },
+    {
+      "month": "2020-02",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "6fb7dfbbed502b271aafd738ea4e9c370f82c516d6415fa830d6d3a5945af522",
+        "bytesReportedByUpstream": 206350825,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3562064,
+        "manufacturerFeiSelectedLines": 131,
+        "manufacturerNameReviewLines": 18,
+        "acceptedRows": 3562064,
+        "rejectedRows": 0,
+        "unmatchedRows": 3561915
+      }
+    },
+    {
+      "month": "2020-03",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "13194d979de6500b14cabd76cb8c6641bd62a4bd9a1abaab89c885a86107ce3a",
+        "bytesReportedByUpstream": 260186045,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 4457564,
+        "manufacturerFeiSelectedLines": 135,
+        "manufacturerNameReviewLines": 15,
+        "acceptedRows": 4457564,
+        "rejectedRows": 0,
+        "unmatchedRows": 4457414
+      }
+    },
+    {
+      "month": "2020-04",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "bf78b23f9ef7f0a5698179b3804f453eadcae6aedc44a8f5d96d99eee41f4b98",
+        "bytesReportedByUpstream": 175025060,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 2859965,
+        "manufacturerFeiSelectedLines": 195,
+        "manufacturerNameReviewLines": 13,
+        "acceptedRows": 2859965,
+        "rejectedRows": 0,
+        "unmatchedRows": 2859757
+      }
+    },
+    {
+      "month": "2020-05",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "2ff7f6499d950135d04456b0ecb0fc1d2c8dcf7fecfb2e0447a5a5c490e529ec",
+        "bytesReportedByUpstream": 216974203,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 3620107,
+        "manufacturerFeiSelectedLines": 9,
+        "manufacturerNameReviewLines": 2,
+        "acceptedRows": 3620107,
+        "rejectedRows": 0,
+        "unmatchedRows": 3620096
+      }
+    },
+    {
+      "month": "2020-06",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "9c6e1a51b91962021f46918e3c52f689ae24cfd382227eed60dde4eec0bcee61",
+        "bytesReportedByUpstream": 186155820,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3121771,
+        "manufacturerFeiSelectedLines": 79,
+        "manufacturerNameReviewLines": 15,
+        "acceptedRows": 3121771,
+        "rejectedRows": 0,
+        "unmatchedRows": 3121677
+      }
+    },
+    {
+      "month": "2020-07",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "9a5d070fee54056dee6b375155ce7656d30e73d94d1f4b4567b161451a03a6c7",
+        "bytesReportedByUpstream": 195329714,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3180109,
+        "manufacturerFeiSelectedLines": 135,
+        "manufacturerNameReviewLines": 3,
+        "acceptedRows": 3180109,
+        "rejectedRows": 0,
+        "unmatchedRows": 3179971
+      }
+    },
+    {
+      "month": "2020-08",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "b8a84a8c1631c12065b47b409cc7075b7a694eb1097f006b8f93fa4faf73ae69",
+        "bytesReportedByUpstream": 250752842,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 4181395,
+        "manufacturerFeiSelectedLines": 127,
+        "manufacturerNameReviewLines": 11,
+        "acceptedRows": 4181395,
+        "rejectedRows": 0,
+        "unmatchedRows": 4181257
+      }
+    },
+    {
+      "month": "2020-09",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "4d539b60f9f0a65600101b711e5c338e167f82e5dd7625a53f06d6fca441fd8b",
+        "bytesReportedByUpstream": 205913306,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3370611,
+        "manufacturerFeiSelectedLines": 120,
+        "manufacturerNameReviewLines": 12,
+        "acceptedRows": 3370611,
+        "rejectedRows": 0,
+        "unmatchedRows": 3370479
+      }
+    },
+    {
+      "month": "2020-10",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "36a2f5f395a8b663289dc7253ec1222a4965f1a0dadc0752157ac6569869729a",
+        "bytesReportedByUpstream": 227372395,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3685722,
+        "manufacturerFeiSelectedLines": 66,
+        "manufacturerNameReviewLines": 0,
+        "acceptedRows": 3685722,
+        "rejectedRows": 0,
+        "unmatchedRows": 3685656
+      }
+    },
+    {
+      "month": "2020-11",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "0e4acab22f2bf2d372fddc34e3e04668056845cfa19d2bf6a996ed30bc839c7f",
+        "bytesReportedByUpstream": 281549021,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 4541048,
+        "manufacturerFeiSelectedLines": 122,
+        "manufacturerNameReviewLines": 10,
+        "acceptedRows": 4541048,
+        "rejectedRows": 0,
+        "unmatchedRows": 4540916
+      }
+    },
+    {
+      "month": "2020-12",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "1414e18b5cf060b9f107dc06a3c58d676c90f456d6da77a82051a1887cd7c8c1",
+        "bytesReportedByUpstream": 211666168,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3446451,
+        "manufacturerFeiSelectedLines": 108,
+        "manufacturerNameReviewLines": 10,
+        "acceptedRows": 3446451,
+        "rejectedRows": 0,
+        "unmatchedRows": 3446333
+      }
+    },
+    {
+      "month": "2021-01",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "f4f4d54dd402671942fe006e18e03137fb4ea4a5955780c956421f43696a86d6",
+        "bytesReportedByUpstream": 300756510,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 4118754,
+        "manufacturerFeiSelectedLines": 118,
+        "manufacturerNameReviewLines": 8,
+        "acceptedRows": 4118754,
+        "rejectedRows": 0,
+        "unmatchedRows": 4118628
+      }
+    },
+    {
+      "month": "2021-02",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "83bbb3224b34844f1e5f9664a693d0fb5e673f6c1da5649c6f2b28318b78e371",
+        "bytesReportedByUpstream": 147750276,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3470058,
+        "manufacturerFeiSelectedLines": 117,
+        "manufacturerNameReviewLines": 7,
+        "acceptedRows": 3470058,
+        "rejectedRows": 0,
+        "unmatchedRows": 3469934
+      }
+    },
+    {
+      "month": "2021-03",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "1d1c2ac9f5f39141ff4c111e24a2e3ea892c65dba947f847a10c39cf52189aaa",
+        "bytesReportedByUpstream": 144034331,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3702490,
+        "manufacturerFeiSelectedLines": 121,
+        "manufacturerNameReviewLines": 8,
+        "acceptedRows": 3702490,
+        "rejectedRows": 0,
+        "unmatchedRows": 3702361
+      }
+    },
+    {
+      "month": "2021-04",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "edab5b288a047e59c08f2d5d17186c4a4f06f966e44a6920676fa69e35874b9b",
+        "bytesReportedByUpstream": 139302623,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3792095,
+        "manufacturerFeiSelectedLines": 129,
+        "manufacturerNameReviewLines": 5,
+        "acceptedRows": 3792095,
+        "rejectedRows": 0,
+        "unmatchedRows": 3791961
+      }
+    },
+    {
+      "month": "2021-05",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "e221369aae1c00cd488d6f1f370ef4c07766c15598ac31f426cbd3c93baac64b",
+        "bytesReportedByUpstream": 176931345,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 4685690,
+        "manufacturerFeiSelectedLines": 115,
+        "manufacturerNameReviewLines": 18,
+        "acceptedRows": 4685690,
+        "rejectedRows": 0,
+        "unmatchedRows": 4685557
+      }
+    },
+    {
+      "month": "2021-06",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "d6203d0680e38fc69ea9753acdb8f826a208fd555405afbfcb1db76773f6a280",
+        "bytesReportedByUpstream": 144271411,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3835312,
+        "manufacturerFeiSelectedLines": 86,
+        "manufacturerNameReviewLines": 14,
+        "acceptedRows": 3835312,
+        "rejectedRows": 0,
+        "unmatchedRows": 3835212
+      }
+    },
+    {
+      "month": "2021-07",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "unknown",
+      "archive": null,
+      "counts": null
+    },
+    {
+      "month": "2021-08",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "f8600a711701b614c4969dbe89d6b4712d5c91e69d67fb4ba4e039cd691d284f",
+        "bytesReportedByUpstream": 157057672,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 4739456,
+        "manufacturerFeiSelectedLines": 121,
+        "manufacturerNameReviewLines": 13,
+        "acceptedRows": 4739456,
+        "rejectedRows": 0,
+        "unmatchedRows": 4739322
+      }
+    },
+    {
+      "month": "2021-09",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "f62b11fb64d126bd2b8eb8a608461a783102ee7f30439b60ed4e37f18971429b",
+        "bytesReportedByUpstream": 112877558,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3873365,
+        "manufacturerFeiSelectedLines": 98,
+        "manufacturerNameReviewLines": 10,
+        "acceptedRows": 3873365,
+        "rejectedRows": 0,
+        "unmatchedRows": 3873257
+      }
+    },
+    {
+      "month": "2021-10",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "1486b0524384e867a09a9ea83a567fd4d7f3435dfb1e033f1ca7deb26a777ed1",
+        "bytesReportedByUpstream": 177246853,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 5212261,
+        "manufacturerFeiSelectedLines": 93,
+        "manufacturerNameReviewLines": 10,
+        "acceptedRows": 5212261,
+        "rejectedRows": 0,
+        "unmatchedRows": 5212158
+      }
+    },
+    {
+      "month": "2021-11",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "b6ef97907410efa1395a2d41eb6de14830d49bd6308e90ecc333472a53fe15f3",
+        "bytesReportedByUpstream": 150507403,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3981472,
+        "manufacturerFeiSelectedLines": 93,
+        "manufacturerNameReviewLines": 10,
+        "acceptedRows": 3981472,
+        "rejectedRows": 0,
+        "unmatchedRows": 3981369
+      }
+    },
+    {
+      "month": "2021-12",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "d4512314d2d5ff99e7b8238b3bf88a4993bc4123b86071a7c4339424f24c6669",
+        "bytesReportedByUpstream": 150898243,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 4014233,
+        "manufacturerFeiSelectedLines": 37,
+        "manufacturerNameReviewLines": 3,
+        "acceptedRows": 4014233,
+        "rejectedRows": 0,
+        "unmatchedRows": 4014193
+      }
+    },
+    {
+      "month": "2022-01",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "df49058938a602843ec4254c89d1df9aec56cf971cb4795cb40c0247f20617d4",
+        "bytesReportedByUpstream": 171127645,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 4556825,
+        "manufacturerFeiSelectedLines": 178,
+        "manufacturerNameReviewLines": 14,
+        "acceptedRows": 4556825,
+        "rejectedRows": 0,
+        "unmatchedRows": 4556633
+      }
+    },
+    {
+      "month": "2022-02",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "c3196bd1d0a5832efd688b6466411a2eab994832040f2796ff9300e00b0073d0",
+        "bytesReportedByUpstream": 146039832,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3922252,
+        "manufacturerFeiSelectedLines": 45,
+        "manufacturerNameReviewLines": 4,
+        "acceptedRows": 3922252,
+        "rejectedRows": 0,
+        "unmatchedRows": 3922203
+      }
+    },
+    {
+      "month": "2022-03",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "519b5bcd9f29f3bc169f153e87b80e6638ef5a562b175d78e28b9dc3c0b44476",
+        "bytesReportedByUpstream": 152842555,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 4094769,
+        "manufacturerFeiSelectedLines": 108,
+        "manufacturerNameReviewLines": 7,
+        "acceptedRows": 4094769,
+        "rejectedRows": 0,
+        "unmatchedRows": 4094654
+      }
+    },
+    {
+      "month": "2022-04",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "ab4d9a015ddc3d230f6fd5dc9b5cf7dec309bc52ed9e4369604017fd1f350fed",
+        "bytesReportedByUpstream": 141424982,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 4025501,
+        "manufacturerFeiSelectedLines": 87,
+        "manufacturerNameReviewLines": 8,
+        "acceptedRows": 4025501,
+        "rejectedRows": 0,
+        "unmatchedRows": 4025406
+      }
+    },
+    {
+      "month": "2022-05",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "300cb291464c46fbef24696743c363f5c0a2953a25dd890c02b612ecad5ed54f",
+        "bytesReportedByUpstream": 188828732,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 4999782,
+        "manufacturerFeiSelectedLines": 117,
+        "manufacturerNameReviewLines": 8,
+        "acceptedRows": 4999782,
+        "rejectedRows": 0,
+        "unmatchedRows": 4999657
+      }
+    },
+    {
+      "month": "2022-06",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "62e51256e74d693a051ffb6395912bfef0f4832d1451dd9ebfa216bcbc1ead2c",
+        "bytesReportedByUpstream": 147546552,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3952307,
+        "manufacturerFeiSelectedLines": 101,
+        "manufacturerNameReviewLines": 5,
+        "acceptedRows": 3952307,
+        "rejectedRows": 0,
+        "unmatchedRows": 3952201
+      }
+    },
+    {
+      "month": "2022-07",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "b1ff7eba98afb1adc10fab09db3cdbcc7f2e3a8aacf96dc82ae6d109da6bee96",
+        "bytesReportedByUpstream": 180383553,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 4829121,
+        "manufacturerFeiSelectedLines": 174,
+        "manufacturerNameReviewLines": 12,
+        "acceptedRows": 4829121,
+        "rejectedRows": 0,
+        "unmatchedRows": 4828935
+      }
+    },
+    {
+      "month": "2022-08",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "7eab34cb5345bcc95c5b30975f59150059a01b6c3dbc23cb49db5a25b965dfd5",
+        "bytesReportedByUpstream": 142720260,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3776247,
+        "manufacturerFeiSelectedLines": 92,
+        "manufacturerNameReviewLines": 11,
+        "acceptedRows": 3776247,
+        "rejectedRows": 0,
+        "unmatchedRows": 3776144
+      }
+    },
+    {
+      "month": "2022-09",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "0ccb234b6d38e26e8bb8a4e6f411709f3fb707105498ef30d085158bbe365236",
+        "bytesReportedByUpstream": 142055751,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3742899,
+        "manufacturerFeiSelectedLines": 112,
+        "manufacturerNameReviewLines": 14,
+        "acceptedRows": 3742899,
+        "rejectedRows": 0,
+        "unmatchedRows": 3742773
+      }
+    },
+    {
+      "month": "2022-10",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "00713195b5ab5910e6bd3904b48198d69a108418190d0632afba5f370896e845",
+        "bytesReportedByUpstream": 188886333,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 4927574,
+        "manufacturerFeiSelectedLines": 104,
+        "manufacturerNameReviewLines": 8,
+        "acceptedRows": 4927574,
+        "rejectedRows": 0,
+        "unmatchedRows": 4927462
+      }
+    },
+    {
+      "month": "2022-11",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "284a7b9b8eba2b94e7cac72c0230c2ff9e3f7100d2adf73c6ce028b4e053fe22",
+        "bytesReportedByUpstream": 142472307,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3805515,
+        "manufacturerFeiSelectedLines": 103,
+        "manufacturerNameReviewLines": 6,
+        "acceptedRows": 3805515,
+        "rejectedRows": 0,
+        "unmatchedRows": 3805406
+      }
+    },
+    {
+      "month": "2022-12",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "cf68a8ec8e75978b12edce1d4c4e31cd1598b60f49ec143dd295316839c57ec0",
+        "bytesReportedByUpstream": 146020084,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3732975,
+        "manufacturerFeiSelectedLines": 108,
+        "manufacturerNameReviewLines": 13,
+        "acceptedRows": 3732975,
+        "rejectedRows": 0,
+        "unmatchedRows": 3732854
+      }
+    },
+    {
+      "month": "2023-01",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "87cf5f83ad5006edbfcccd3db6536431da17427a6de685671969b04b2c482862",
+        "bytesReportedByUpstream": 170034220,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 4370521,
+        "manufacturerFeiSelectedLines": 189,
+        "manufacturerNameReviewLines": 15,
+        "acceptedRows": 4370521,
+        "rejectedRows": 0,
+        "unmatchedRows": 4370317
+      }
+    },
+    {
+      "month": "2023-02",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "066792cb506ca37ad2ba5fcce5273272fc37eec8bcb200055bffe8fb9f58bc46",
+        "bytesReportedByUpstream": 140789551,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3936447,
+        "manufacturerFeiSelectedLines": 36,
+        "manufacturerNameReviewLines": 2,
+        "acceptedRows": 3936447,
+        "rejectedRows": 0,
+        "unmatchedRows": 3936409
+      }
+    },
+    {
+      "month": "2023-03",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "27db4418a2f7ce666cca86194920a883c9507fcc06a44a0982ff24a23e53c96f",
+        "bytesReportedByUpstream": 142855088,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 4012300,
+        "manufacturerFeiSelectedLines": 28,
+        "manufacturerNameReviewLines": 1,
+        "acceptedRows": 4012300,
+        "rejectedRows": 0,
+        "unmatchedRows": 4012271
+      }
+    },
+    {
+      "month": "2023-04",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "9593eecf26112af4bb1cd349ea8f3a2f0e1da90cb1c90630dce3c4591f7fdeaa",
+        "bytesReportedByUpstream": 188291711,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 5018081,
+        "manufacturerFeiSelectedLines": 142,
+        "manufacturerNameReviewLines": 10,
+        "acceptedRows": 5018081,
+        "rejectedRows": 0,
+        "unmatchedRows": 5017929
+      }
+    },
+    {
+      "month": "2023-05",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "0279fbcc9c931ef87f02c3782327d36c46e6e9acfc7b4ee1142bafcea435c1cd",
+        "bytesReportedByUpstream": 146908420,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3917269,
+        "manufacturerFeiSelectedLines": 95,
+        "manufacturerNameReviewLines": 6,
+        "acceptedRows": 3917269,
+        "rejectedRows": 0,
+        "unmatchedRows": 3917168
+      }
+    },
+    {
+      "month": "2023-06",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "b5cb07459b1a49bbccd5bfe5503c09afc494845e69a7826a19e3725783171aad",
+        "bytesReportedByUpstream": 146536241,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3925791,
+        "manufacturerFeiSelectedLines": 86,
+        "manufacturerNameReviewLines": 8,
+        "acceptedRows": 3925791,
+        "rejectedRows": 0,
+        "unmatchedRows": 3925697
+      }
+    },
+    {
+      "month": "2023-07",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "4787d3b8072ded632fd577488bae5b99485410566f38924baf6dd5f62b023d23",
+        "bytesReportedByUpstream": 176218786,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 4867414,
+        "manufacturerFeiSelectedLines": 120,
+        "manufacturerNameReviewLines": 13,
+        "acceptedRows": 4867414,
+        "rejectedRows": 0,
+        "unmatchedRows": 4867281
+      }
+    },
+    {
+      "month": "2023-08",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "d64fce886341c48b329364bf78663c8b633c0bab94ab3c9f3cbc108c9cf0d8f5",
+        "bytesReportedByUpstream": 135947600,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3980587,
+        "manufacturerFeiSelectedLines": 98,
+        "manufacturerNameReviewLines": 1,
+        "acceptedRows": 3980587,
+        "rejectedRows": 0,
+        "unmatchedRows": 3980488
+      }
+    },
+    {
+      "month": "2023-09",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "58cfee449b7d124de48a449404d890436cfcdb365e5b7110f292c72572b407b6",
+        "bytesReportedByUpstream": 146203188,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3893412,
+        "manufacturerFeiSelectedLines": 83,
+        "manufacturerNameReviewLines": 7,
+        "acceptedRows": 3893412,
+        "rejectedRows": 0,
+        "unmatchedRows": 3893322
+      }
+    },
+    {
+      "month": "2023-10",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "dcb02fd95262215daf092f1a06ef7883dfeb5e03cb28831d6088d9a22a3496c8",
+        "bytesReportedByUpstream": 193520966,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 5059400,
+        "manufacturerFeiSelectedLines": 123,
+        "manufacturerNameReviewLines": 9,
+        "acceptedRows": 5059400,
+        "rejectedRows": 0,
+        "unmatchedRows": 5059268
+      }
+    },
+    {
+      "month": "2023-11",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "704f39e000c2afca15f28a81a650bee03f4d3ec8807fcbbea31c5e1de2b907b3",
+        "bytesReportedByUpstream": 148635768,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 4362589,
+        "manufacturerFeiSelectedLines": 100,
+        "manufacturerNameReviewLines": 11,
+        "acceptedRows": 4362589,
+        "rejectedRows": 0,
+        "unmatchedRows": 4362478
+      }
+    },
+    {
+      "month": "2023-12",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "f59ba4486c477fc929124c87fafcb49f9701d19f12edd4ffd0bb33d714312553",
+        "bytesReportedByUpstream": 175285187,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 5091014,
+        "manufacturerFeiSelectedLines": 40,
+        "manufacturerNameReviewLines": 0,
+        "acceptedRows": 5091014,
+        "rejectedRows": 0,
+        "unmatchedRows": 5090974
+      }
+    },
+    {
+      "month": "2024-01",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "fcbb42de54d6d42c43be57eee6cf0a64307ca956ddb55d9cf671b6728b698f37",
+        "bytesReportedByUpstream": 176210656,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 3944204,
+        "manufacturerFeiSelectedLines": 29,
+        "manufacturerNameReviewLines": 1,
+        "acceptedRows": 3944204,
+        "rejectedRows": 0,
+        "unmatchedRows": 3944174
+      }
+    },
+    {
+      "month": "2024-02",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "6dfea9c02a8e4e6641424ace07473777b84c07fe3735c375ad471fbb0fbb9719",
+        "bytesReportedByUpstream": 189505995,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 4180677,
+        "manufacturerFeiSelectedLines": 224,
+        "manufacturerNameReviewLines": 24,
+        "acceptedRows": 4180677,
+        "rejectedRows": 0,
+        "unmatchedRows": 4180429
+      }
+    },
+    {
+      "month": "2024-03",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "5d71b15f2616e06da0cc3567bf14b316c49355e2660f9ee5954e2bf6963134f2",
+        "bytesReportedByUpstream": 191893261,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 4345352,
+        "manufacturerFeiSelectedLines": 83,
+        "manufacturerNameReviewLines": 5,
+        "acceptedRows": 4345352,
+        "rejectedRows": 0,
+        "unmatchedRows": 4345264
+      }
+    },
+    {
+      "month": "2024-04",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "b20fd8392c1f05c5340d441a495b06acc0dc9b874acf132cd03600a9f9b56449",
+        "bytesReportedByUpstream": 191513129,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 4287589,
+        "manufacturerFeiSelectedLines": 90,
+        "manufacturerNameReviewLines": 4,
+        "acceptedRows": 4287589,
+        "rejectedRows": 0,
+        "unmatchedRows": 4287495
+      }
+    },
+    {
+      "month": "2024-05",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "4e1b715e35bf3375b6c2c04d7a485dcbd97ead1e62ebda898dc520f496c203a4",
+        "bytesReportedByUpstream": 249131160,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 5580353,
+        "manufacturerFeiSelectedLines": 103,
+        "manufacturerNameReviewLines": 7,
+        "acceptedRows": 5580353,
+        "rejectedRows": 0,
+        "unmatchedRows": 5580243
+      }
+    },
+    {
+      "month": "2024-06",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "32fad36c4f53aabff759acb8ee33766a502e8559a308fe919089c22a0b5fedf0",
+        "bytesReportedByUpstream": 234205290,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 5601770,
+        "manufacturerFeiSelectedLines": 99,
+        "manufacturerNameReviewLines": 7,
+        "acceptedRows": 5601770,
+        "rejectedRows": 0,
+        "unmatchedRows": 5601664
+      }
+    },
+    {
+      "month": "2024-07",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "0d2df715dad840775275970fe7ad88400332662de31aebf357fb84027a0492ca",
+        "bytesReportedByUpstream": 171187612,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 4390512,
+        "manufacturerFeiSelectedLines": 101,
+        "manufacturerNameReviewLines": 9,
+        "acceptedRows": 4390512,
+        "rejectedRows": 0,
+        "unmatchedRows": 4390402
+      }
+    },
+    {
+      "month": "2024-08",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "e3c161fd6db52258e2127098fefaa488f475f0589bbc55753415e2a6e7559805",
+        "bytesReportedByUpstream": 221198474,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 5686099,
+        "manufacturerFeiSelectedLines": 180,
+        "manufacturerNameReviewLines": 15,
+        "acceptedRows": 5686099,
+        "rejectedRows": 0,
+        "unmatchedRows": 5685904
+      }
+    },
+    {
+      "month": "2024-09",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "7320da36d76160b74e1ce3431cf360e64ec7d7dce755dab98476d469dfb6f6e4",
+        "bytesReportedByUpstream": 182576356,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 4787519,
+        "manufacturerFeiSelectedLines": 25,
+        "manufacturerNameReviewLines": 1,
+        "acceptedRows": 4787519,
+        "rejectedRows": 0,
+        "unmatchedRows": 4787493
+      }
+    },
+    {
+      "month": "2024-10",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "c3af6c0f14feace305fd3165ac62586394fe10c98b52111db1a20c0ccb8e3974",
+        "bytesReportedByUpstream": 253039544,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 6575958,
+        "manufacturerFeiSelectedLines": 120,
+        "manufacturerNameReviewLines": 12,
+        "acceptedRows": 6575958,
+        "rejectedRows": 0,
+        "unmatchedRows": 6575826
+      }
+    },
+    {
+      "month": "2024-11",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "accf4a8ec34a61731757e20771e880aca6696a6b58a18c6e6028893dc47693dd",
+        "bytesReportedByUpstream": 224354200,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 5811067,
+        "manufacturerFeiSelectedLines": 106,
+        "manufacturerNameReviewLines": 0,
+        "acceptedRows": 5811067,
+        "rejectedRows": 0,
+        "unmatchedRows": 5810961
+      }
+    },
+    {
+      "month": "2024-12",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "3963f74a538fa48ec8e59741c4e6e611dfd69b6d5e5236b613095b737edd5b0e",
+        "bytesReportedByUpstream": 210991952,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 5821531,
+        "manufacturerFeiSelectedLines": 50,
+        "manufacturerNameReviewLines": 2,
+        "acceptedRows": 5821530,
+        "rejectedRows": 1,
+        "unmatchedRows": 5821478
+      }
+    },
+    {
+      "month": "2025-01",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "fa37716e0125ce8e507e12b2429c0223526d2905898056aefb1902b23f7591e7",
+        "bytesReportedByUpstream": 210795389,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 5802307,
+        "manufacturerFeiSelectedLines": 92,
+        "manufacturerNameReviewLines": 5,
+        "acceptedRows": 5802307,
+        "rejectedRows": 0,
+        "unmatchedRows": 5802210
+      }
+    },
+    {
+      "month": "2025-02",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "f92ec178da2be8042cb89fc8f0383dd9e1786687a1fdc7542a672cb44544655f",
+        "bytesReportedByUpstream": 235006376,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 6141666,
+        "manufacturerFeiSelectedLines": 86,
+        "manufacturerNameReviewLines": 4,
+        "acceptedRows": 6141666,
+        "rejectedRows": 0,
+        "unmatchedRows": 6141576
+      }
+    },
+    {
+      "month": "2025-03",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "unknown",
+      "archive": null,
+      "counts": null
+    },
+    {
+      "month": "2025-04",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "e491a25912c1f390bc6bed75bba532988643bbb04f06f4a241dfff6229ddd065",
+        "bytesReportedByUpstream": 221388080,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 6298977,
+        "manufacturerFeiSelectedLines": 87,
+        "manufacturerNameReviewLines": 8,
+        "acceptedRows": 6298977,
+        "rejectedRows": 0,
+        "unmatchedRows": 6298882
+      }
+    },
+    {
+      "month": "2025-05",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "6a597147f046239c77137a3928f63b61c5f53077795705a3868d851882ae6020",
+        "bytesReportedByUpstream": 220048243,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 5809619,
+        "manufacturerFeiSelectedLines": 104,
+        "manufacturerNameReviewLines": 5,
+        "acceptedRows": 5809619,
+        "rejectedRows": 0,
+        "unmatchedRows": 5809510
+      }
+    },
+    {
+      "month": "2025-06",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "f23188e9263000f8dfb918af6f39a76ba1c2d861808ab5e020e7b45bdb4d3106",
+        "bytesReportedByUpstream": 178870224,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 4708588,
+        "manufacturerFeiSelectedLines": 107,
+        "manufacturerNameReviewLines": 6,
+        "acceptedRows": 4708588,
+        "rejectedRows": 0,
+        "unmatchedRows": 4708475
+      }
+    },
+    {
+      "month": "2025-07",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "7d27f52739774f591e9f9f10e1c47732e5447b28f66a3afadd538dd949c5cd42",
+        "bytesReportedByUpstream": 208015411,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 5081718,
+        "manufacturerFeiSelectedLines": 99,
+        "manufacturerNameReviewLines": 6,
+        "acceptedRows": 5081718,
+        "rejectedRows": 0,
+        "unmatchedRows": 5081613
+      }
+    },
+    {
+      "month": "2025-08",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "5975c72745f0309819a0a2f586285226155daae091aec939c565caaa4b0a4d60",
+        "bytesReportedByUpstream": 282594918,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 6952961,
+        "manufacturerFeiSelectedLines": 46,
+        "manufacturerNameReviewLines": 3,
+        "acceptedRows": 6952961,
+        "rejectedRows": 0,
+        "unmatchedRows": 6952912
+      }
+    },
+    {
+      "month": "2025-09",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "49d736b356641ee0f8b1724e91e8b75a245a6ecb1633a3430634cb9158f641a1",
+        "bytesReportedByUpstream": 318723898,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 6805125,
+        "manufacturerFeiSelectedLines": 20,
+        "manufacturerNameReviewLines": 173,
+        "acceptedRows": 6805125,
+        "rejectedRows": 0,
+        "unmatchedRows": 6804932
+      }
+    },
+    {
+      "month": "2025-10",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "169a1e5f53bac51e5390c869c816ae3d2cdf8504c9ea2877e8c464c72838aa99",
+        "bytesReportedByUpstream": 406692605,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 8341384,
+        "manufacturerFeiSelectedLines": 24,
+        "manufacturerNameReviewLines": 50,
+        "acceptedRows": 8341384,
+        "rejectedRows": 0,
+        "unmatchedRows": 8341310
+      }
+    },
+    {
+      "month": "2025-11",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "acae1753013836970111f9751f01fb0325f4ed62ef70cdadbc0b39971d763cb9",
+        "bytesReportedByUpstream": 590133030,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 12099605,
+        "manufacturerFeiSelectedLines": 61,
+        "manufacturerNameReviewLines": 192,
+        "acceptedRows": 12099605,
+        "rejectedRows": 0,
+        "unmatchedRows": 12099352
+      }
+    },
+    {
+      "month": "2025-12",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "227633fca9667312a72839497b137275105c801cc2a0c51a6836551faf22f948",
+        "bytesReportedByUpstream": 525033508,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 10652218,
+        "manufacturerFeiSelectedLines": 21,
+        "manufacturerNameReviewLines": 127,
+        "acceptedRows": 10652218,
+        "rejectedRows": 0,
+        "unmatchedRows": 10652070
+      }
+    },
+    {
+      "month": "2026-01",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "adc12421bc9274b652583e8cd649146903c5dc49ce8e3b7937f9ff4f596acaf7",
+        "bytesReportedByUpstream": 495541684,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 9947211,
+        "manufacturerFeiSelectedLines": 12,
+        "manufacturerNameReviewLines": 45,
+        "acceptedRows": 9947211,
+        "rejectedRows": 0,
+        "unmatchedRows": 9947154
+      }
+    },
+    {
+      "month": "2026-02",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "42640322b4e770f8287e55c7dc02067fd05a86e812a2ea259f45cbc2ab0210b5",
+        "bytesReportedByUpstream": 512174734,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 10627757,
+        "manufacturerFeiSelectedLines": 11,
+        "manufacturerNameReviewLines": 81,
+        "acceptedRows": 10627757,
+        "rejectedRows": 0,
+        "unmatchedRows": 10627665
+      }
+    },
+    {
+      "month": "2026-03",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "f6f82b7b379ec7fde0ea2bacbad9faec433f6feeac311c32b5572b815ee21e57",
+        "bytesReportedByUpstream": 672585566,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 13836018,
+        "manufacturerFeiSelectedLines": 148,
+        "manufacturerNameReviewLines": 13,
+        "acceptedRows": 13836018,
+        "rejectedRows": 0,
+        "unmatchedRows": 13835857
+      }
+    },
+    {
+      "month": "2026-04",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "f1be569fd6c395404aa8a021760a41d914d52407361d1c53dc99f44d39e04090",
+        "bytesReportedByUpstream": 497991908,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 9886863,
+        "manufacturerFeiSelectedLines": 110,
+        "manufacturerNameReviewLines": 7,
+        "acceptedRows": 9886863,
+        "rejectedRows": 0,
+        "unmatchedRows": 9886746
+      }
+    },
+    {
+      "month": "2026-05",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "854501daa338d8133e496288afe09e73a4fb502931b6b262a0ae00224e449da5",
+        "bytesReportedByUpstream": 597726698,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 11985565,
+        "manufacturerFeiSelectedLines": 123,
+        "manufacturerNameReviewLines": 12,
+        "acceptedRows": 11985565,
+        "rejectedRows": 0,
+        "unmatchedRows": 11985430
+      }
+    },
+    {
+      "month": "2026-06",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "69fea894961019998838e51446f6c28502e150bbe22cc7bb905ba81e2333c40b",
+        "bytesReportedByUpstream": 536889508,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 10798744,
+        "manufacturerFeiSelectedLines": 55,
+        "manufacturerNameReviewLines": 7,
+        "acceptedRows": 10798744,
+        "rejectedRows": 0,
+        "unmatchedRows": 10798682
+      }
+    },
+    {
+      "month": "2026-07",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "ef4e754d920af55d03ab13c4284819bf4f231537cef227c1d5e52f9ffcbc0a93",
+        "bytesReportedByUpstream": 555457402,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 11425627,
+        "manufacturerFeiSelectedLines": 121,
+        "manufacturerNameReviewLines": 10,
+        "acceptedRows": 11425627,
+        "rejectedRows": 0,
+        "unmatchedRows": 11425496
+      }
+    },
+    {
+      "month": "2026-08",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "557b5ebc51396d494d3c1e67dbd70b3f406ff2a7712367a40409a58a9e867533",
+        "bytesReportedByUpstream": 743277934,
+        "memberReceipts": 5
+      },
+      "counts": {
+        "scannedRows": 14982299,
+        "manufacturerFeiSelectedLines": 61,
+        "manufacturerNameReviewLines": 6,
+        "acceptedRows": 14982299,
+        "rejectedRows": 0,
+        "unmatchedRows": 14982232
+      }
+    },
+    {
+      "month": "2026-09",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "372ae16fb0c50ee776cac00cb16facc29b9ac2b68f43729c97ea4636d6fea96e",
+        "bytesReportedByUpstream": 600235122,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 12173907,
+        "manufacturerFeiSelectedLines": 51,
+        "manufacturerNameReviewLines": 7,
+        "acceptedRows": 12173907,
+        "rejectedRows": 0,
+        "unmatchedRows": 12173849
+      }
+    },
+    {
+      "month": "2026-10",
+      "independentOriginalState": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceiptState": "upstream_hash_reported",
+      "archive": {
+        "sha256ReportedByUpstream": "f853932eca0e82870d40b8e9f7194dc1a5ca4e57ef03d10108c3b399022f9b2f",
+        "bytesReportedByUpstream": 649341353,
+        "memberReceipts": 4
+      },
+      "counts": {
+        "scannedRows": 12883298,
+        "manufacturerFeiSelectedLines": 41,
+        "manufacturerNameReviewLines": 1,
+        "acceptedRows": 12883298,
+        "rejectedRows": 0,
+        "unmatchedRows": 12883256
+      }
+    }
+  ]
+}
