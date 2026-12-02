@@ -1,0 +1,37 @@
+# L / P1 — Morris County address and parcel feasibility
+
+Scope: [Issue #1](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7339619375), `dot/l-morris-address-parcel-feasibility`. One already-verified public FDA-filed business address. This is a source-only review receipt: no geometry, exposure or new facility record is admitted. The [country navigator](c-fda-facility-country.md) and [site-point admission rules](cim-verified-facility-map-scope.md) are unchanged.
+
+## Bounded result (verified December 2, 2026 UTC)
+
+- Existing [FDA weekly receipt](../../lanes/c-fda-identity/registration-identity-receipt.json) identifies FEI `2245451`, registration key `12815`, facility-address type `F`, data row 70 (logical row 71 with header), as filed for DIAGNOSTICA STAGO, INC.: 5 Century Dr, Parsippany, NJ 07054, US; no second address line. The FDA member packaging date is 2026-11-30. This is the address in the filing, not proof of operation or occupation on that date.
+- [Morris County GIS digital data](https://morrisgisapps.co.morris.nj.us/gisdata.html) publicly links both reviewed originals. County address ID `372960`, DBF record 13,750 (one-based, excluding header), has the exact administrative label **5 Century Drive**, Parsippany Twp / local municipality field `882206`, postal locality Parsippany, NJ 07054, US. `SUBTYPE=1210` (Address), primary `Y`, status code `A`, edit field **2016-04-15**, no effective or expiration field value. Crucially, **`PLACEMENT=Unknown`**. It is an address-point record, not a published rooftop, entrance, survey or known site-placement point. Its archive representation is NAD83 / New Jersey State Plane, U.S. survey feet, per the `.prj` member; a known CRS does not give the point an accuracy class, and no WGS84 transformation was made.
+- County parcels linked to MOD-IV report the exact property-location field **5 CENTURY DR** at municipality code `1429`, block `202`, lot `1.6`, tax-parcel key `1429_202_1.6`, DBF record 133,934 (one-based, excluding header). Exact address joins normalize case and only the literal `Dr` / `Drive` spelling. **4 and 6 Century Drive** are different records/lots 1.2 and 1.4, and **5 Century Court**, Montville, NJ 07045, is not the FDA address. No fuzzy match, building-lot transfer, owner, tax or person field used. The township's [2018-03-12 planning-board minutes, physical p. 2, application 18:502](https://www.parsippany.net/_Content/pdf/minutes/2018-03-12-PB-Minutes.pdf#page=2) group three addresses and three lots without explicitly pairing them in the agenda line. The exact address-to-parcel key above comes from the county's actual record, not the minutes' list order.
+- [NJOGIS address layer metadata](https://www.arcgis.com/sharing/rest/content/items/5051f228c9074aa7b4116f835893c9fa/info/metadata/metadata.xml?format=default&output=html) distinguishes physical-address point classes, warns of varying positional accuracy, says not to use the data as survey data and requests attribution. The [published service layer](https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/AddressPoints/FeatureServer/0) returned HTTP 200 to its schema request. An exact attribute-only lookup for county address label and ZIP returned HTTP 503 in this environment after two earlier attribute lookups timed out. There is no independently verified state row or placement upgrade from these calls; not a source absence. [County publication](https://morrisgisapps.co.morris.nj.us/) disclaims positional accuracy. [State website terms](https://www.nj.gov/nj/legal.shtml) are not a specific license for redistributing this county shapefile. Credit Morris County GIS and NJOGIS as indicated; retain facts, exact keys and provenance only, not raw data, geometry or an inferred survey class.
+
+## Original pins and replay
+
+| Public county original | Archive bytes and SHA-256 | DBF member hash and total physical record count |
+| --- | --- | --- |
+| [AddressPoints.zip](https://morrisgisapps.co.morris.nj.us/GISData/PublicData/Shapefiles/Countywide/AddressPoints.zip), HTTP Last-Modified 2026-11-02 04:03:07 UTC | 32,243,752 · `9b8905df8b6818970716fab511d593acca5ff7fab22b2dd24f962eea476d5e49` | `AddressPoints/AddressPoints.dbf`: `f1030a154db228b2f3a4e3d7da65ae9e7d7596d9dd26d235a30577c950efae3b` · 215,229 |
+| [ParcelsMODIV.zip](https://morrisgisapps.co.morris.nj.us/GISData/PublicData/Shapefiles/Countywide/ParcelsMODIV.zip), HTTP Last-Modified 2026-11-02 04:09:42 UTC | 53,951,526 · `0b54870c9e8e81e78926a61f1943f31c5724f990dc9d389e73df5700c7c36f88` | `ParcelsMODIV/ParcelsMODIV.dbf`: `11f1ea9e163185102819418b3c04fd86c354056154e8b9f25acc1a74352e9836` · 182,941 |
+
+Archive Last-Modified is not row validity or source collection date. Original township PDF: 60,141 bytes, SHA-256 `4f08a86339f0e6ff11640e2b5c4a21446a6134bd6a56458b15fed8d82894388c`. The board PDF is corroborating context only and is not necessary for replaying the exact rows.
+
+```sh
+set -o pipefail
+base=https://morrisgisapps.co.morris.nj.us/GISData/PublicData/Shapefiles/Countywide
+curl -fsSL --max-time 75 "$base/AddressPoints.zip" |
+  python lanes/l-morris-address-parcel/replay.py address -
+curl -fsSL --max-time 75 "$base/ParcelsMODIV.zip" |
+  python lanes/l-morris-address-parcel/replay.py parcel -
+PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s lanes/l-morris-address-parcel
+```
+
+The two exact archive replays yielded one address row with three rejected controls and one parcel row with two rejected controls. Totals in the table are file sizes/record counts, not business counts. The standard-library replay checks the complete ZIP and DBF digests/counts before admitting facts; it decodes only allowlisted fields for the matched address/control records and never parses geometry or emits unrelated rows. Four tests reject drift, ambiguous rows, wrong placement and crossed parcel; no original files are committed. If the mutable publisher URL changes, report a vintage mismatch and independently review the new original instead of relaxing the pins.
+
+## Hold exposure and site-point gates
+
+**Qualified site coordinates: none; hazard linkage not run.** The two exact matches independently locate a *filed address in the administrative records* and an *address-labelled tax parcel*. Neither establishes the precision/type of the county point, an independently corroborated premises location for this FEI, legal boundaries or ownership, an occupied unit, current operation, exposure or loss. Neither an address feature nor the parcel centroid or an administrative polygon substitutes for that evidence. No facility coordinate was published, no hazard dataset was queried with the county point, and the gap is not zero hazard or zero sites.
+
+[FacilityTest's pinned Lane A adapter](https://github.com/jhennessy-pharm3r/FacilityTest/blob/2aea8d8b31b932d46ca78e05099eec5098bb5b49/facilityrisk/lane_a_hazards.py#L130-L161) requires independently corroborated WGS84 site coordinates and explicit coordinate evidence; unavailable/no-intersection stays unknown. Next, obtain a dated official exact-address point whose point placement and accuracy/precision are documented, independently verify the point and its scope, and confirm reuse terms. Only once that gate passes, test a frozen FEMA NFHL spatial extract with panel/effective vintage, exact location evidence, boundary/accuracy sensitivity, no-match and source-unavailable controls. Do not label the result an insurance conclusion. No app, canonical release, stage or upstream changes.
