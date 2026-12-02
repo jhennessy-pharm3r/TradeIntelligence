@@ -60,6 +60,26 @@
 3. Reopen Shipment Details monthly ingestion only when the official original is openly accessible; separately preserve refusal ZIP coverage and the narrowed FR/IE report checks. Do not fill gaps with legacy estimates or assume zero.
 4. For a map or export increment, define the exact published grain, geographic precision and provenance and verify UI/export scope. A visually similar view or aggregate is not data parity.
 
+## 2026-12-02 delta after the frozen comparison
+
+Compared with `254920a`, the following bounded work is on [TradeIntelligence main at `ea60bd28`](https://github.com/jhennessy-pharm3r/TradeIntelligence/commit/ea60bd28f82c0d499293b8ee677049410027d853). The inventory still covers the **same two pinned ImportDemo entry points**, `stago.html` and `regulated-materials.html`, at `d9f53ce`. No new upstream version was compared, and the 34 historical dispositions above are unchanged. Read this as a separate dated delta, not a deployment, parity percentage or gate closure.
+
+| Earlier path or shared behavior | What is now verified in the bounded main build |
+| --- | --- |
+| Download controls across the two legacy pages | [#59][p59] (`2f86ee02`) adds [scoped Evidence Library CSV and JSON](../lanes/i-scoped-evidence-export.md) from the canonical findings actually in view. Empty results cannot generate files. It is not field-for-field legacy export parity and does not export supporting readers, raw originals or shipment rows. |
+| Geography: `data/geo/countries_110m.geojson` and country navigation | The [two-entrypoint map audit](../lanes/cim-verified-facility-map-scope.md) established different country/filter behavior in the two legacy UIs. [#63][p63] (`ea8ee5e8`) adds [four optional, independently pinned Natural Earth country outlines](../lanes/cim-filed-address-country-navigator.md) for seven exact FDA filed-address observations; the two unresolved FEIs remain unassigned. It replaces neither the legacy 237-feature basemap nor the legacy layer/filter logic. No site points, country of operation, origin or route inference. |
+| Enforcement: `data/stago/published/enforcement.json` | [#53][p53] → [#55][p55] (`fb382ba0`): [7 of 27 exact legacy candidate keys](../lanes/c-g-fda-enforcement-reader.md) verified as FDA Enforcement Report companions to seven existing product recall records under four already known event IDs. Twenty unassessed. The individual report has no proven FEI; the recall's FEI is not copied. No extra events, affected site or current status. |
+| Declared roles: `data/stago/importer_relationships/normalized.json` | [#54][p54] → [#56][p56] (`c6ffa7ac`): [one of four candidate pairs](../lanes/gh-fda-declared-pair-reader.md) verified as two directed reports from one FDA weekly snapshot, displayed only on the two exact FDA identities. Three unassessed. No per-row effective date or importer of record, partner affiliation, trade or shipment proof. |
+| Pakistan roles: `data/regulated/stago_regulatory_site_evidence.json` and related non-U.S. product discovery | [#65][p65] → [#70][p70] (`5b6b46ce`): [three exact dated DRAP role-table observations](../lanes/b-h-i-pakistan-reported-roles-reader.md) available under Pakistan Organization. They are not three product decisions or a verified match to the 22 legacy site rows and two conflicts. Separately, [#69][p69] → [#72][p72] (`10c66821`) renders [four exact Health Canada licence-device pairs and nine identifier labels](../lanes/d-j-i-canada-mdall-equipment-reader.md); no equivalence to the legacy product index, cross-market identity, current authorization or company footprint. |
+| Product identifiers: `data/stago/udi/catalogue.json` and `data/stago/published/510k.json` | [#86][p86] (`5cf5dc08`) adds [four exact equipment DIs](../lanes/d-i-accessgudid-canonical-reader.md) with explicit null catalogue fields. Together with the four prior software records, **8 exact DI + public record-key pairs** intersect the fixed 162 indexed rows, not eight verified products or a portfolio estimate. [#102][p102] → [#104][p104] (`ea60bd28`) [reads three exact GGN decisions](../lanes/fda-ggn-decisions-reader.md) (two 2001, one 2013) alongside, not inside, the eight canonical JPA matches. At this dated snapshot, **11 distinct keys of the pinned 35** have one of these exact evidence paths (8 canonical + 3 supporting); the remaining 24 were not established by this check. FDA bulk/HTML forms are not separate decisions, DI/REF joins or proof of current authorization. |
+| Corporate history and national context (no legacy path promotion) | [#98][p98] (`7ecc549a`) adds [one UK Companies House incorporation identity](../lanes/uk-stago-company-register-reader.md), not verification of a legacy location, owner or current activity. [#100][p100] (`248280bb`) adds [one August 2026 vintage U.S. Census/BEA end-use aggregate](../lanes/k-i-ft900-market-context-reader.md) to Global trade. It is national non-company context, not a legacy movement path, company total, HTS or duty treatment. |
+
+**Still actionable.** Start with unresolved exact catalogue edition/page/REF and DI/key cohorts, the remaining FDA and DRAP candidates at their source grain, and any eligible individual SDS original (two checked index PDFs do not verify an SDS). Keep Canada, UK and the national aggregate separate from any legacy row join. Preserve the distinction between observed as-filed location and verified physical site: no site points or product-to-location path without an expressly applicable original.
+
+**Access or evidence still unavailable.** No resolution of the recorded [FDA Shipment Details block][shipblock] is shown by this comparison: reattempt only from openly accessible official originals, starting with the January 2016 member and byte checks. The 67 upstream receipts are not app observations; the 63 missing/failed periods are unknown, and the scoped FR/IE refusal probe does not replace the missing national refusal archive groups. No date-covering independence for an unresolved external party may be inferred from a role, absent name or asset agreement.
+
+**Deliberately excluded.** Do not transfer the three frozen legacy artifacts (FDA code/FEI-to-trade overlaps and the two composition shortcut files), seed assumptions, apparent current authorizations, fabricated coordinates, or unqualified relationships. Unsupported full legacy CSV/export and map layers remain comparison gaps, not promises. The manual stage `82a1fcc`, earlier live demo `3ce989d`, and the separate uncoached human-comprehension gate are not changed by this documentation.
+
 ## Reproduce the path count
 
 Run the read-only pin audit and the existing test. The second command checks the inventory, not data eligibility.
@@ -129,3 +149,18 @@ A changed disposition should cite the exact tested source key, route, replay and
 [p50]: https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/50
 [shipblock]: https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7325537019
 [hgap]: https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7328323608
+[p53]: https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/53
+[p54]: https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/54
+[p55]: https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/55
+[p56]: https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/56
+[p59]: https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/59
+[p63]: https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/63
+[p65]: https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/65
+[p69]: https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/69
+[p70]: https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/70
+[p72]: https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/72
+[p86]: https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/86
+[p98]: https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/98
+[p100]: https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/100
+[p102]: https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/102
+[p104]: https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/104

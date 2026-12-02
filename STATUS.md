@@ -87,7 +87,7 @@
 
 ## Historical transition services and FDA metadata
 - [#101](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/101) is source-only on main: two Trinity 20-Fs corroborate one issuer-reported historical transition-services role, separate from the divestiture. Conflicting sale months and distinct legal-name strings remain unresolved; no exact TSA counterparties or dated independence proven and no Trading Partner admitted.
-- [#102](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/102) is source-only on main: three exact historical FDA GGN decisions, with an archive and official records from one publisher. The [Products supporting reader](docs/lanes/fda-ggn-decisions-reader.md) shows their dated evidence in the local candidate without changing canonical findings, sources or downloads. No current status, site, product crosswalk or shipment inferred. Not in queued stage `82a1fcc` or public demo `3ce989d`.
+- [#102](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/102) is source-only on main: three exact historical FDA GGN decisions, with an archive and official records from one publisher. [#104](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/104), merged at `ea60bd28`, adds the [Products supporting reader](docs/lanes/fda-ggn-decisions-reader.md) on main without changing canonical findings, sources or downloads. No current status, site, product crosswalk or shipment inferred. Not in queued stage `82a1fcc` or public demo `3ce989d`.
 
 ## Next actions
 1. Review the latest exact branches and CI from issue #1 before making new changes.
