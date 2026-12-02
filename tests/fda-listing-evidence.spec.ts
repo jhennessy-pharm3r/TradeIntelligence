@@ -84,11 +84,13 @@ for(const fixture of [
     const list=scope.getByRole('list',{name:'Selected FDA equipment listings'});
     await expect(list.locator(':scope > li')).toHaveCount(fixture.n);
     await expect(list.getByText(new RegExp(fixture.notThis))).toHaveCount(0);
-    await list.getByText(`FDA listing ${fixture.id}: ${fixture.title}`,{exact:true}).press('Enter');
-    await expect(list.getByText(fixture.file,{exact:true})).toBeVisible();
-    await expect(list.getByText(fixture.reg,{exact:true})).toBeVisible();
-    await expect(list.getByText(`registration_listing.txt record ${fixture.rows[0]}; Listing_PCD.txt record ${fixture.rows[1]}`,{exact:true})).toBeVisible();
-    await expect(list.getByRole('list',{name:'Proprietary name rows'}).getByText(fixture.title,{exact:true})).toBeVisible();
+    const selectedLabel=`FDA listing ${fixture.id}: ${fixture.title}`;
+    const selectedRow=list.locator(':scope > li').filter({has:page.getByText(selectedLabel,{exact:true})});
+    await selectedRow.getByText(selectedLabel,{exact:true}).press('Enter');
+    await expect(selectedRow.getByText(fixture.file,{exact:true})).toBeVisible();
+    await expect(selectedRow.getByText(fixture.reg,{exact:true})).toBeVisible();
+    await expect(selectedRow.getByText(`registration_listing.txt record ${fixture.rows[0]}; Listing_PCD.txt record ${fixture.rows[1]}`,{exact:true})).toBeVisible();
+    await expect(selectedRow.getByRole('list',{name:'Proprietary name rows'}).getByText(fixture.title,{exact:true})).toBeVisible();
     await scope.getByText('Show four FDA archive fingerprints and links',{exact:true}).click();
     await expect(scope).toContainText(`Facility anchor: Registration.txt record ${fixture.addressRow} (header included)`);
     await expect(scope.getByRole('link',{name:/FDA .*\.txt ZIP/})).toHaveCount(4);
