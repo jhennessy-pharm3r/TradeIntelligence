@@ -45,5 +45,8 @@ test('the packaged SDS reader omits repository-only portal probes and lookup ide
   }
   // Detect standalone catalogue identifier tokens. The audited numeric
   // map geometry can have the same digits inside a longitude or latitude.
-  expect(js).not.toMatch(/(?<![A-Za-z0-9.])(?:00973|00975)(?![A-Za-z0-9.])/);
+  const restrictedRef=/(?<![A-Za-z0-9])(?<!\d\.)(?:00973|00975)(?![A-Za-z0-9]|\.\d)/;
+  expect('REF 00973.').toMatch(restrictedRef);
+  expect('Coordinates [16.200975, 1.00973, 00975.2]').not.toMatch(restrictedRef);
+  expect(js).not.toMatch(restrictedRef);
 });
