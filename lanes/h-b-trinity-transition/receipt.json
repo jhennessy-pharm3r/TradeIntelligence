@@ -1,0 +1,134 @@
+{
+  "schema": "trinity-stago-transition-service-v1",
+  "historicServiceRole": {
+    "asReportedRecipient": "Diagnostica Stago",
+    "providerAsReported": "the Group",
+    "filer": "Trinity Biotech plc",
+    "reportedAgreementEntryMonth": "2010-04",
+    "roleAsReported": "Trinity Group provided transition services to Diagnostica Stago",
+    "exactProviderContractingEntity": null,
+    "exactRecipientContractingEntity": null,
+    "exactTsaEffectiveDate": null,
+    "exactTsaEndDate": null,
+    "datedSeparateControl": "not affirmatively established",
+    "externalPartnerAdmission": false
+  },
+  "annualReports": [
+    {
+      "accession": "0001193125-12-152885",
+      "periodEnded": "2011-12-31",
+      "filedOn": "2012-04-06"
+    },
+    {
+      "accession": "0001193125-13-143194",
+      "periodEnded": "2012-12-31",
+      "filedOn": "2013-04-05"
+    }
+  ],
+  "separateDivestitureContext": {
+    "later20fReportedDivestitureMonth": "2010-04",
+    "earlier20fReportedSaleMonth": "2010-05",
+    "exactLegalClosingDate": null,
+    "announcedClosingOn": "2010-05-05",
+    "purchaseAgreementDatedOn": "2010-03-10",
+    "purchasePreambleStagoPartyAsPrinted": "Stago International S.A.S.",
+    "transitionalAgreementInPurchaseAgreementSection5_8": "draft referenced; not the signed TSA",
+    "annualReportDivestitureLabelAsPrinted": "Diagnostica Stago SAS",
+    "existingCanonicalFindingId": "org-trinity-coagulation-assets",
+    "canonicalChange": false
+  },
+  "provenance": [
+    {
+      "fileName": "2011.html",
+      "issuer": "Trinity Biotech plc",
+      "url": "https://www.sec.gov/Archives/edgar/data/888721/000119312512152885/d329490d20f.htm",
+      "sha256": "42b63023f3c36e3a9fa1adde46f25d331c6bfa1b635cdc4701aba1523785996b",
+      "locator": "Item 5 and financial statement Note 5; accounting policies on other operating income",
+      "retrievalStartedUtc": [
+        "2026-12-02T03:26:57Z",
+        "2026-12-02T03:28:12Z"
+      ],
+      "access": "original-bytes"
+    },
+    {
+      "fileName": "2011-index.html",
+      "issuer": "SEC EDGAR",
+      "url": "https://www.sec.gov/Archives/edgar/data/888721/000119312512152885/0001193125-12-152885-index.htm",
+      "sha256": "95f24f9126dc5037b0aa013edb69712d8e0d097188cce49f05bc38f6ca5cc320",
+      "locator": "Filing Date and Period of Report",
+      "retrievalStartedUtc": [
+        "2026-12-02T03:26:58Z",
+        "2026-12-02T03:28:12Z"
+      ],
+      "access": "original-bytes"
+    },
+    {
+      "fileName": "2012.html",
+      "issuer": "Trinity Biotech plc",
+      "url": "https://www.sec.gov/Archives/edgar/data/888721/000119312513143194/d516156d20f.htm",
+      "sha256": "b05f096bacb52d84bd864344994a65df6573c32cfd93abed3ad4b218296937dc",
+      "locator": "Item 5 and financial statement Note 5; accounting policies on other operating income",
+      "retrievalStartedUtc": [
+        "2026-12-02T03:26:57Z",
+        "2026-12-02T03:28:12Z"
+      ],
+      "access": "original-bytes"
+    },
+    {
+      "fileName": "2012-index.html",
+      "issuer": "SEC EDGAR",
+      "url": "https://www.sec.gov/Archives/edgar/data/888721/000119312513143194/0001193125-13-143194-index.htm",
+      "sha256": "d282820b9ba3defa3f72713496b81eac6af2709be756b32457556b65906d0421",
+      "locator": "Filing Date and Period of Report",
+      "retrievalStartedUtc": [
+        "2026-12-02T03:26:58Z",
+        "2026-12-02T03:28:12Z"
+      ],
+      "access": "original-bytes"
+    },
+    {
+      "fileName": "2010-sale-agreement.html",
+      "issuer": "Trinity Biotech plc",
+      "url": "https://www.sec.gov/Archives/edgar/data/888721/000095012311035540/c15519exv10wc.htm",
+      "sha256": "43149fc20a1d2bb5cbe2407c65f2d5550e1153abc0b9530fef3bffa6fa88393c",
+      "locator": "Exhibit 10(c), preamble and section 5.8(a), execution version of purchase and sale agreement",
+      "retrievalStartedUtc": [
+        "2026-12-02T03:26:58Z",
+        "2026-12-02T03:28:12Z"
+      ],
+      "access": "original-bytes"
+    },
+    {
+      "fileName": "2010-report.html",
+      "issuer": "Trinity Biotech plc",
+      "url": "https://www.sec.gov/Archives/edgar/data/888721/000095012311035540/c15519e20vf.htm",
+      "sha256": "9dfc8ee194d3702611896af00b45a5b2d5cc4444048fbae1fc8a55ef0ba3d310",
+      "locator": "FY 2010 Form 20-F: seller-reported worldwide sale month",
+      "retrievalStartedUtc": [
+        "2026-12-02T03:29:57Z",
+        "2026-12-02T03:30:02Z"
+      ],
+      "access": "original-bytes"
+    },
+    {
+      "fileName": "2010-closing-notice.html",
+      "issuer": "Trinity Biotech plc",
+      "url": "https://www.sec.gov/Archives/edgar/data/888721/000095012310045235/c00481e6vk.htm",
+      "sha256": "329de20b4ece75498e1ecce2da5ac38ee7cd0d0b8606b5c06357b684a765b468",
+      "locator": "Form 6-K, attached issuer press release dated May 5, 2010",
+      "retrievalStartedUtc": [
+        "2026-12-02T03:26:58Z",
+        "2026-12-02T03:28:12Z"
+      ],
+      "access": "original-bytes"
+    }
+  ],
+  "limits": [
+    "Two annual reports support one historical issuer-reported service-role observation, not two agreements.",
+    "The earlier and later reports give different sale months; the May completion announcement is not a legal closing date.",
+    "The share/asset transaction and the separately reported service arrangement do not establish a company-wide acquisition or present relationship.",
+    "The shorter name in the service reporting and legal party to the purchase agreement are not treated as equivalent TSA parties.",
+    "The purchase exhibit references a draft, not an executed TSA. Company-specific governance disclosures do not bind exact contracting entities or their separate control in April 2010.",
+    "No financial amounts, activities or methods, product or material facts, site, authorization, import/export, or shipment conclusions."
+  ]
+}
