@@ -1,0 +1,79 @@
+{
+  "schema": "fr-sirene-seat-secondary-administrative-snapshot-v1",
+  "publisher": "French Direction interministérielle du numérique, Recherche d’entreprises API; Insee Sirene register facts",
+  "jurisdiction": "FR",
+  "capturedOnUtc": "2026-12-02",
+  "coverage": {
+    "selected": 2,
+    "originalResponsesPerSet": 2,
+    "matchingSets": 2,
+    "accepted": 2,
+    "unresolved": 0,
+    "publishedToApp": 0
+  },
+  "discoveryContextOnly": {
+    "commit": "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf",
+    "path": "data/stago/facility_registry.json",
+    "sha256": "1683bf718570305bf22a6d6c8e56eeb71cc433b3db613312a723ee9227cde997",
+    "nonSeedLeadIds": [
+      "STAGO-015",
+      "STAGO-017"
+    ],
+    "notAnIdentityJoin": true
+  },
+  "priorScopeExclusion": {
+    "receiptSha256": "0811c29d9980fb21f21714ed8b5bae73cc421e8943418dea9e497f72fa57a3f3",
+    "earlierSirets": [
+      "30515140900094",
+      "30515140900128",
+      "30515140900144"
+    ]
+  },
+  "records": [
+    {
+      "observation": {
+        "siret": "30515140900136",
+        "nic": "00136",
+        "siren": "305151409",
+        "legalNameAsFiled": "DIAGNOSTICA STAGO",
+        "registryType": "registered_seat",
+        "registryMunicipalityAsFiled": "ASNIERES-SUR-SEINE",
+        "registryCreationDate": "2014-04-14"
+      },
+      "source": {
+        "url": "https://recherche-entreprises.api.gouv.fr/search?q=30515140900136",
+        "bytes": 4154,
+        "sha256": "614a4dd0749c13b67040859a0c636f42c5672425612bef14744d3cdc556223af",
+        "locator": "results[0].matching_etablissements[0] for exact SIRET and parent results[0].siren"
+      }
+    },
+    {
+      "observation": {
+        "siret": "30515140900086",
+        "nic": "00086",
+        "siren": "305151409",
+        "legalNameAsFiled": "DIAGNOSTICA STAGO",
+        "registryType": "secondary_establishment",
+        "registryMunicipalityAsFiled": "SAINT-OUEN-L'AUMONE",
+        "registryCreationDate": "2003-12-01"
+      },
+      "source": {
+        "url": "https://recherche-entreprises.api.gouv.fr/search?q=30515140900086",
+        "bytes": 4180,
+        "sha256": "51466388742d2d54aeb8c6433d69034fd319bf0a63c4b7bf3594676d4dfa1659",
+        "locator": "results[0].matching_etablissements[0] for exact SIRET and parent results[0].siren"
+      }
+    }
+  ],
+  "references": {
+    "officialApi": "https://recherche-entreprises.api.gouv.fr/docs/",
+    "registerSource": "https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret",
+    "licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+  },
+  "limits": [
+    "Registered seat/secondary flags and municipality labels are administrative facts at capture, not physical site or operation verification.",
+    "Registry establishment creation is not a legal-unit incorporation date, a relocation, opening, closure or operation date.",
+    "No street address, personal or raw source fields, coordinates, activity or current status, ownership, FEI crosswalk or trade claim.",
+    "The exact legacy business leads are discovery context only, with no confirmed correspondence to either SIRET."
+  ]
+}
