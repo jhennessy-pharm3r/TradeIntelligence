@@ -1,3 +1,6 @@
+import {useLayoutEffect,useRef} from 'react';
+import {isAtlasSireneWitness,trackAtlasFrenchSource} from './atlas/atlas-location';
+import {frenchSirenePointId} from './atlas/fr-ban-address-atlas';
 import {AdministrativeInspectionEvidence} from './AdministrativeInspectionEvidence';
 import {tavernyAdministrativeVisits} from './administrative-inspection-evidence';
 import {FrLegalHistory} from './FrLegalHistory';
@@ -28,8 +31,17 @@ function ActivityCode({value}:{value:{naf2008:string;naf2025:string}}){
 
 export function FrSireneEstablishments({route}:{route:Route}){
   const mode=frSireneEvidenceMode(route);
-  if(mode==='none')return null;
   const view=frSireneEvidence(route);
+  const fromAtlas=mode==='support'&&isAtlasSireneWitness(window.location.hash)&&
+    view?.rows.length===1&&view.rows[0].row.siret==='30515140900136';
+  const fromAtlasHeading=useRef<HTMLHeadingElement>(null);
+  useLayoutEffect(()=>{
+    if(!fromAtlas)return;
+    const track=trackAtlasFrenchSource(frenchSirenePointId);
+    const raf=requestAnimationFrame(()=>fromAtlasHeading.current?.focus());
+    return ()=>{cancelAnimationFrame(raf);track?.();};
+  },[fromAtlas]);
+  if(mode==='none')return null;
   return <section className="ledger" aria-labelledby="fr-sirene-title">
     <p className="kicker">SUPPORTING SOURCE EVIDENCE · NOT IN PUBLISHED COUNTS</p>
     <h2 id="fr-sirene-title">French Sirene register evidence</h2>
@@ -58,7 +70,7 @@ export function FrSireneEstablishments({route}:{route:Route}){
         <section aria-labelledby="fr-sirene-entries">
           <h3 id="fr-sirene-entries">Selected establishment entries</h3>
           {view.rows.map(({row,source})=><article className="catalogue-reader" key={row.siret} aria-labelledby={'siret-'+row.siret}>
-            <h4 id={'siret-'+row.siret}>SIRET {row.siret}</h4>
+            <h4 id={'siret-'+row.siret} ref={fromAtlas?fromAtlasHeading:undefined} tabIndex={fromAtlas?-1:undefined}>SIRET {row.siret}</h4>
             <dl>
               <dt>NIC</dt><dd>{row.nic}</dd>
               <dt>Register entry type</dt><dd>{frRegisterTypeLabel(row.registryType)}</dd>

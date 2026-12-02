@@ -36,11 +36,12 @@ test('regional projection admits only bounded noninteractive Natural Earth refer
   assert.deepEqual(regionalContextInView(5,{west:-142,east:-132,south:-17,north:-10}),[]);
 });
 
-test('role rules admit exactly one administrative point and no unassessed geographic layers',()=>{
+test('role rules admit only the three exact administrative point IDs and no unassessed geographic layers',()=>{
   const layers=selectAtlasCohort(release,base,'',sha(releaseBytes));
   assert.equal(layers.length,15);
   assert.equal(new Set(Object.values(atlasLayerRules).map(r=>r.role)).size,atlasLayerIds.length);
-  assert.equal(layers.flatMap(l=>l.rows).filter(r=>r.point).length,1);
+  assert.deepEqual(layers.flatMap(l=>l.rows).filter(r=>r.point).map(r=>r.id).sort(),
+    ['fda-facility-3001573851','fda-facility-3003943960','fr-sirene-30515140900136']);
   for(const l of layers.filter(l=>l.rule.geometry==='none')){
     assert.equal(l.state,'not-assessed');
     assert.equal(l.rows.length,0);

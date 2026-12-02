@@ -15,7 +15,7 @@ type GeometryPolicy='country'|'administrative-point'|'none';
 type LayerRule={role:GeographyRole;geometry:GeometryPolicy;criterion:string};
 export const atlasLayerRules={
   'filed-address':{role:'filed-address',geometry:'country',criterion:'An exact FEI and named country on the filed establishment address; no site coordinates.'},
-  'mapped-business-address':{role:'administrative-point',geometry:'administrative-point',criterion:'An exact public filed business address, separately matched to a rights-cleared coordinate record with a source key and CRS. It is not proof of operating activity.'},
+  'mapped-business-address':{role:'administrative-point',geometry:'administrative-point',criterion:'An exact public filed or registered business address, separately matched to a rights-cleared coordinate record with a source key and CRS. It is not proof of operating activity.'},
   'market-register':{role:'registration',geometry:'country',criterion:'Exact issuer, record type, register jurisdiction and source date; not current sales or authorization.'},
   'reported-market-role':{role:'reported-role',geometry:'country',criterion:'Exact source and as-reported role within its regulatory jurisdiction; no verified independent commercial affiliation inferred.'},
   'refusal-jurisdiction':{role:'reporting',geometry:'country',criterion:'An exact original FDA refusal line identifies a reporting jurisdiction, not an origin, destination or shipment.'},
@@ -107,8 +107,8 @@ export function selectAtlasCohort(release:Release,route:Route,country:string,rel
     layer('filed-address','FDA filed addresses','Colors show countries on FDA-filed addresses, not site positions. Unassigned FEIs are table-only.',
       allowed(us)?'available':'outside-filter',addresses),
     layer('mapped-business-address','Mapped business addresses',
-      'A separately checked German address matches an exact U.S. FDA filing. Neither source locates a verified operating site, proves occupancy or assesses hazard.',
-      allowed(us)?'available':'outside-filter',mappedAddressAtlasRows(route,releaseHash)),
+      'Civic address points matched to exact filed or registry records. Country is physical address geography; evidence jurisdiction is the issuing source. Neither establishes an operating site, occupancy or hazard.',
+      (allowed(us)||allowed('FR'))?'available':'outside-filter',mappedAddressAtlasRows(route,releaseHash)),
     layer('market-register','Market register observations','Separate filing/register observations; row units differ by authority and are never added together. Not current sales or authorization.',
       !route.jurisdiction||['CA','BR','IT','TW'].includes(route.jurisdiction)?'available':'outside-filter',registers),
     layer('reported-market-role','Reported market roles','Saudi SFDA notice jurisdiction only; combined roles do not establish actual distribution, trade or a verified external partner.',

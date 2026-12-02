@@ -1,10 +1,13 @@
 import {parseRoute,routeHref,type Route} from '../model.ts';
 import {atlasIsAvailable,dashboardGeography,dashboardRouteHref} from '../dashboard-route.ts';
 import {localContext,type LocalContextId} from './local-place-context.ts';
-import {admittedAddressId} from './mapped-address-atlas.ts';
+import {admittedAddressId,allowedMappedAddress,mappedAddressCountry} from './mapped-address-atlas.ts';
+import {frenchFeiPointId,frenchSirenePointId} from './fr-ban-address-atlas.ts';
 import {atlasLayerIds,defaultAtlasLayer,type AtlasLayerId} from './geographic-atlas-model.ts';
 
 const localContextParam='at-atlas-local';
+const exactSirene='30515140900136';
+const sireneParam='at-atlas-sirene';
 const basemapParam='at-atlas-basemap';
 const layerParam='at-atlas-layer',searchParam='at-atlas-search',viewParam='at-atlas-view',addressParam='at-atlas-address';
 const parse=(hash:string)=>hash.split('?',2);
@@ -41,10 +44,34 @@ export function writeAtlasRegional(hash:string,regional:boolean){
   return base+(params.size?'?'+params.toString():'');
 }
 
+export function isAtlasSireneWitness(hash:string){
+  const route=parseRoute(hash);
+  const p=new URLSearchParams(parse(hash)[1]);
+  const values=p.getAll(sireneParam);
+  return route.page==='organization'&&route.record===''&&route.jurisdiction==='FR'&&route.q===exactSirene&&
+    values.length===1&&values[0]===exactSirene&&
+    p.getAll('q').length===1&&p.getAll('country').length===1&&Array.from(p.keys()).every(k=>k==='q'||k==='country'||k===sireneParam);
+}
+
 export function atlasEvidenceHref(href:string,country:string,atlasHash:string,activeLayer?:AtlasLayerId){
   const [route,query]=parse(href);
   if(route!=='#/organization'&&route!=='#/trade')return href;
   const params=new URLSearchParams(query);
+  if(activeLayer==='mapped-business-address'&&route==='#/organization'&&!params.has('record')&&
+     params.get('country')==='FR'&&params.get('q')===exactSirene){
+    // Fixed reviewed supporting scope. No analyst search, workspace toggle,
+    // or unrelated Atlas params cross over; this is not a canonical detail.
+    return '#/organization?q='+exactSirene+'&country=FR&'+sireneParam+'='+exactSirene;
+  }
+  if(activeLayer==='mapped-business-address'&&route==='#/organization'&&params.get('country')==='US'&&
+     params.get('record')===frenchFeiPointId){
+    const kept=new URLSearchParams({country:'US',record:frenchFeiPointId,geo:'FR',[layerParam]:'mapped-business-address'});
+    const view=readAtlasWorkspace(atlasHash);
+    if(view.workspace)kept.set(viewParam,'workspace');
+    if(!readAtlasRegional(atlasHash))kept.set(basemapParam,'outline');
+    if(view.address===frenchFeiPointId)kept.set(addressParam,frenchFeiPointId);
+    return route+'?'+kept.toString();
+  }
   if(/^[A-Z]{2}$/.test(country))params.set('geo',country);
   const source=new URLSearchParams(parse(atlasHash)[1]);
   // A drill from a named Atlas layer retains that explicit provenance, even
@@ -57,14 +84,100 @@ export function atlasEvidenceHref(href:string,country:string,atlasHash:string,ac
   const scope=readAtlasWorkspace(atlasHash);
   if(scope.workspace)params.set(viewParam,'workspace');
   if(!readAtlasRegional(atlasHash))params.set(basemapParam,'outline');
-  if(activeLayer==='mapped-business-address'&&params.get('record')===admittedAddressId&&scope.address===admittedAddressId)params.set(addressParam,admittedAddressId);
+  if(activeLayer==='mapped-business-address'&&scope.address&&params.get('record')===scope.address)params.set(addressParam,scope.address);
   return route+(params.size?'?'+params.toString():'');
+}
+
+export function atlasFrenchSourceId(hash:string){
+  if(isAtlasSireneWitness(hash))return frenchSirenePointId;
+  const p=new URLSearchParams(parse(hash)[1]);
+  const required={record:frenchFeiPointId,country:'US',geo:'FR',[layerParam]:'mapped-business-address'};
+  const optional={[viewParam]:'workspace',[basemapParam]:'outline',[addressParam]:frenchFeiPointId};
+  const route=parseRoute(hash);
+  if(route.page!=='organization'||route.q||
+     Object.entries(required).some(([k,v])=>p.getAll(k).length!==1||p.get(k)!==v)||
+     Array.from(p.keys()).some(k=>!Object.hasOwn(required,k)&&
+       (!Object.hasOwn(optional,k)||p.getAll(k).length!==1||p.get(k)!==optional[k as keyof typeof optional])))return '';
+  return frenchFeiPointId;
+}
+
+/** A copyable href of a fixed France source; never inherit the outer URL query. */
+export function atlasFrenchSourceUrl(base:string,hash:string){
+  if(!atlasFrenchSourceId(hash))return '';
+  let url:URL;try{url=new URL(base);}catch{return '';}
+  if(url.protocol!=='https:'&&url.protocol!=='http:')return '';
+  url.search='';url.username='';url.password='';url.hash=hash;
+  return url.href;
+}
+
+const franceOpenerKey='tradeAtlasFrenchSourceOpener';
+const franceTargetKey='tradeAtlasFrenchSourceTarget';
+type FranceSourceTicket={id:string;entry:string;target:string};
+const sameTicket=(a:FranceSourceTicket|undefined,b:FranceSourceTicket|undefined)=>
+  !!a&&!!b&&a.id===b.id&&a.entry===b.entry&&a.target===b.target;
+let returningFrenchSource:FranceSourceTicket|undefined;
+
+/** Only the two explicit public-source clicks need same-document URL cleanup. */
+export function openAtlasFrenchSource(target:string){
+  const before=new URL(window.location.href),after=new URL(target);
+  const id=atlasFrenchSourceId(after.hash);
+  if(!id||after.origin!==before.origin||after.pathname!==before.pathname||after.search||after.username||after.password)return false;
+  const ticket={id,entry:crypto.randomUUID?.()??Date.now().toString(36),target:after.hash};
+  try {
+    history.replaceState({...history.state,[franceOpenerKey]:ticket},'');
+    history.pushState({[franceTargetKey]:ticket},'',after.href);
+  } catch {return false;}
+  // pushState retains the loaded document but does not emit hashchange on
+  // entry. Notify the existing app routing; actual Back/Forward remain native.
+  window.dispatchEvent(new HashChangeEvent('hashchange',{oldURL:before.href,newURL:after.href}));
+  return true;
+}
+
+const notifyScopePop=(before:URL)=>{
+  const after=new URL(location.href);
+  if(before.origin===after.origin&&before.pathname===after.pathname&&before.search!==after.search&&before.hash!==after.hash)
+    window.dispatchEvent(new HashChangeEvent('hashchange',{oldURL:before.href,newURL:after.href}));
+};
+
+export function trackAtlasFrenchOrigin(){
+  const origin=history.state?.[franceOpenerKey] as FranceSourceTicket|undefined;
+  if(!origin||!location.search)return;
+  const entered=new URL(location.href);
+  const bridge=()=>{
+    const target=history.state?.[franceTargetKey] as FranceSourceTicket|undefined;
+    if(sameTicket(origin,target)&&location.hash===origin.target)notifyScopePop(entered);
+  };
+  window.addEventListener('popstate',bridge);
+  return ()=>window.removeEventListener('popstate',bridge);
+}
+
+export function trackAtlasFrenchSource(id:string){
+  const ticket=history.state?.[franceTargetKey] as FranceSourceTicket|undefined;
+  if(!ticket||ticket.id!==id||atlasFrenchSourceId(location.hash)!==id||ticket.target!==location.hash)return;
+  const entered=new URL(location.href);
+  const bridge=()=>{
+    const origin=history.state?.[franceOpenerKey] as FranceSourceTicket|undefined;
+    if(sameTicket(ticket,origin)&&location.hash!==ticket.target)notifyScopePop(entered);
+  };
+  window.addEventListener('popstate',bridge);
+  return ()=>{
+    window.removeEventListener('popstate',bridge);
+    const origin=history.state?.[franceOpenerKey] as FranceSourceTicket|undefined;
+    if(sameTicket(ticket,origin)&&location.hash!==ticket.target)returningFrenchSource=ticket;
+  };
+}
+
+export function takeAtlasFrenchSourceReturn(){
+  const ticket=history.state?.[franceOpenerKey] as FranceSourceTicket|undefined;
+  if(!sameTicket(returningFrenchSource,ticket))return;
+  returningFrenchSource=undefined;
+  return ticket;
 }
 
 export function readAtlasWorkspace(hash:string){
   const params=new URLSearchParams(parse(hash)[1]);
   return {workspace:params.getAll(viewParam).length===1&&params.get(viewParam)==='workspace',
-    address:params.getAll(addressParam).length===1&&params.get(addressParam)===admittedAddressId?admittedAddressId:''};
+    address:params.getAll(addressParam).length===1&&params.get(addressParam)!==null?allowedMappedAddress(params.get(addressParam)!):''};
 }
 
 export function writeAtlasWorkspace(hash:string,state:Partial<{workspace:boolean;address:string}>){
@@ -74,7 +187,8 @@ export function writeAtlasWorkspace(hash:string,state:Partial<{workspace:boolean
     if(state.workspace)params.set(viewParam,'workspace');else {params.delete(viewParam);params.delete(localContextParam);}
   }
   if(state.address!==undefined){
-    if(state.address===admittedAddressId)params.set(addressParam,admittedAddressId);else {params.delete(addressParam);params.delete(localContextParam);}
+    if(allowedMappedAddress(state.address))params.set(addressParam,state.address);else params.delete(addressParam);
+    if(state.address!==admittedAddressId)params.delete(localContextParam);
   }
   return base+(params.size?'?'+params.toString():'');
 }
@@ -102,8 +216,8 @@ export function atlasWorkspacePermalink(href:string,visibleSelectedAddress:strin
   const source=new URLSearchParams(parse(url.hash)[1]);
   const requested=source.getAll(layerParam);
   const layer=atlasLayerIds.find(key=>requested.length===1&&requested[0]===key)??defaultAtlasLayer(page);
-  const address=layer==='mapped-business-address'&&(!geography||geography==='DE')&&
-    scope.address===admittedAddressId&&visibleSelectedAddress===admittedAddressId?admittedAddressId:'';
+  const address=layer==='mapped-business-address'&&scope.address&&(!geography||geography===mappedAddressCountry(scope.address))&&
+    scope.address===visibleSelectedAddress?scope.address:'';
   const base=geography?dashboardRouteHref(route,geography):routeHref(route);
   url.hash=writeAtlasRegional(writeAtlasWorkspace(writeAtlasLocation(base,page,{layer}),{workspace:true,address}),readAtlasRegional(url.hash));
   url.search='';url.username='';url.password='';
