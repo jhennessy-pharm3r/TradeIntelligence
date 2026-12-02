@@ -48,14 +48,15 @@ const shared={
     originScope:'France and Germany',originRole:snapshot.snapshot.originRole,
     valueUnit:snapshot.snapshot.valueUnit,valuation:snapshot.snapshot.valuation,
     derivation:snapshot.snapshot.derivation,licence:snapshot.snapshot.licence.name,
+    comparability:'Separate from U.S. FT900 and Eurostat; not a shared series',
     sourceReceiptSha256:snapshot.snapshot.sourceSha256,
     sourceMember2024:snapshot.archives[0].members[0].path,sourceMember2025:snapshot.archives[1].members[0].path,
     vintage2024HttpLastModifiedUtc:snapshot.archives[0].httpLastModifiedUtcAtCapture,
     vintage2025HttpLastModifiedUtc:snapshot.archives[1].httpLastModifiedUtcAtCapture},
-  limit:'Selected categories and reported origins only. Unknown is not zero. Not company trade, routes, shipment counts, importer roles, product mapping, tariff evidence or a series comparable to U.S. FT900 or Eurostat.',
+  limit:'Selected Statistics Canada groups, not companies. Unknown is not zero. No route, shipment, importer, product match or tariff inference.',
 } as const;
 export const cimtAnnualScope:AnalyticalScope={...shared,
-  grain:'One derived annual CAD value per reference year, reported origin and published equipment category; null unless all 12 monthly slots observed'};
+  grain:'Derived annual nominal CAD by reported origin and equipment; requires 12 observed months'};
 export const cimtMonthlyScope:AnalyticalScope={...shared,
   grain:'One monthly slot per reference month, reported origin and published equipment category; value derived only from selected published clearance rows'};
 

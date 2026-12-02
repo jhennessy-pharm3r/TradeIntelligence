@@ -32,12 +32,12 @@ for(const width of [1440,320]){
     await expect(valuation).toBeHidden();
     if(width===320){
       await cimt.evaluate(el=>el.scrollIntoView({block:'start'}));
-      await expect(annual.getByRole('heading',{name:'Annual values for the selected Canadian imports'})).toBeInViewport();
-      const heading=await cimt.getByRole('heading',{name:'Canadian import context: selected equipment and origins'}).boundingBox();
-      const count=await cimt.getByText('95 of 96 monthly slots observed.',{exact:true}).boundingBox();
-      const toolbar=annual.getByRole('textbox',{name:'Search this table'});
-      expect(count!.y-heading!.y).toBeLessThan(180);
-      await expect(toolbar).toBeInViewport();
+      const annualHeading=annual.getByRole('heading',{name:'Annual values for the selected Canadian imports'});
+      const count=cimt.getByText('95 of 96 monthly slots observed.',{exact:true});
+      const unknown=cimt.getByText(/November 2024 and the 2024 annual value are unknown, not zero/);
+      await expect(count).toBeInViewport({ratio:1});
+      await expect(unknown).toBeInViewport({ratio:1});
+      await expect(annualHeading).toBeInViewport({ratio:1});
     }
     await expect(eu.getByText('10 of 10 rows match')).toBeVisible();
     await expect(us.getByRole('figure')).toContainText('5,543');
@@ -71,8 +71,10 @@ for(const width of [1440,320]){
       page.waitForEvent('download'),annual.getByRole('button',{name:'Export table JSON'}).press('Enter'),
     ]);
     const annualData=JSON.parse(await readFile((await annualExport.path())!,'utf8'));
-    expect(annualData).toMatchObject({cohort:'context',row_count:2,filters:{scope:{originScope:'France and Germany',
-      valueUnit:'CAD, unscaled nominal dollars'}},rows:[
+    expect(annualData).toMatchObject({cohort:'context',row_count:2,grain:expect.stringContaining('requires 12 observed months'),
+      limits:expect.stringContaining('Selected Statistics Canada groups, not companies. Unknown is not zero. No route, shipment, importer, product match or tariff inference.'),
+      filters:{scope:{originScope:'France and Germany',publisher:'Statistics Canada',valueUnit:'CAD, unscaled nominal dollars',
+        comparability:'Separate from U.S. FT900 and Eurostat; not a shared series'}},rows:[
       {detail_route:null,values:{year:2024,value_cad:null,months_observed:11}},
       {detail_route:null,values:{year:2025,value_cad:284530,months_observed:12}},
     ]});
