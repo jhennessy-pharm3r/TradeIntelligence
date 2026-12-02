@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "integrated-2026-12-01-d16077fff5d9",
+  "releaseSha256": "a4ab936f91fd823804dbda53def04f88d7bbd6227c2a0cd46a99ed04aa83085d",
+  "rightsPolicy": "link-only",
+  "sourceCount": 33,
+  "claimCount": 103,
+  "classes": [
+    {
+      "id": "fda-historical-decision",
+      "label": "Direct FDA premarket decision lookup",
+      "accessMethod": "original-bytes",
+      "sourceIds": [
+        "fda-k852848"
+      ],
+      "representative": {
+        "sourceId": "fda-k852848",
+        "claimId": "fda-k852848-decision",
+        "entryRoute": "#/products?q=K852848&country=US",
+        "recordRoute": "#/products?q=K852848&country=US&record=fda-k852848-decision",
+        "dateField": "Record date",
+        "dateValue": "1985-10-10",
+        "readerHeading": null
+      }
+    },
+    {
+      "id": "fda-premarket-bulk",
+      "label": "FDA premarket decision bulk archive",
+      "accessMethod": "original-bytes",
+      "sourceIds": [
+        "fda-pmn96cur-2026-11-30"
+      ],
+      "representative": {
+        "sourceId": "fda-pmn96cur-2026-11-30",
+        "claimId": "fda-decision-jpa-k212183",
+        "entryRoute": "#/products?q=K212183&country=US",
+        "recordRoute": "#/products?q=K212183&country=US&record=fda-decision-jpa-k212183",
+        "dateField": "Decision date",
+        "dateValue": "2023-06-07",
+        "readerHeading": "FDA decision facts in app"
+      }
+    },
+    {
+      "id": "corporate-first-party-record",
+      "label": "Company corporate history, affiliation and subsidiary records",
+      "accessMethod": "first-party-record",
+      "sourceIds": [
+        "stago-history-us",
+        "stago-ato",
+        "stago-group",
+        "tcoag-subsidiaries",
+        "stago-milestones"
+      ],
+      "representative": {
+        "sourceId": "stago-history-us",
+        "claimId": "stago-former-us-name",
+        "entryRoute": "#/organization?q=Stago+U.S.+milestones&country=US",
+        "recordRoute": "#/organization?q=Stago+U.S.+milestones&country=US&record=stago-former-us-name",
+        "dateField": "Documented date",
+        "dateValue": "1985",
+        "readerHeading": null
+      }
+    },
+    {
+      "id": "company-site-directory",
+      "label": "Company-reported site directory",
+      "accessMethod": "first-party-record",
+      "sourceIds": [
+        "stago-rd"
+      ],
+      "representative": {
+        "sourceId": "stago-rd",
+        "claimId": "stago-lemgo-site",
+        "entryRoute": "#/organization?q=Lemgo+facility+directory&country=DE",
+        "recordRoute": "#/organization?q=Lemgo+facility+directory&country=DE&record=stago-lemgo-site",
+        "dateField": "Record date",
+        "dateValue": "No exact date reported",
+        "readerHeading": null
+      }
+    },
+    {
+      "id": "indexed-device-declaration",
+      "label": "Officially indexed device role declaration",
+      "accessMethod": "official-index",
+      "sourceIds": [
+        "vn-declaration-632785",
+        "vn-declaration-651213"
+      ],
+      "representative": {
+        "sourceId": "vn-declaration-632785",
+        "claimId": "partner-tcoag-makes-00801",
+        "entryRoute": "#/organization?q=632785&country=VN",
+        "recordRoute": "#/organization?q=632785&country=VN&record=partner-tcoag-makes-00801",
+        "dateField": "Filing date",
+        "dateValue": "2026-04-29",
+        "readerHeading": "Documented role and affiliation"
+      }
+    },
+    {
+      "id": "manufacturer-distributor-directory",
+      "label": "Manufacturer-described distributor directory",
+      "accessMethod": "first-party-record",
+      "sourceIds": [
+        "sd-aggregometer"
+      ],
+      "representative": {
+        "sourceId": "sd-aggregometer",
+        "claimId": "partner-stago-distributes-aggregometer",
+        "entryRoute": "#/evidence?q=Distributor+listing",
+        "recordRoute": "#/evidence?q=Distributor+listing&record=partner-stago-distributes-aggregometer",
+        "dateField": "Source page last updated",
+        "dateValue": "2019-08-01",
+        "readerHeading": "Documented role and affiliation"
+      }
+    },
+    {
+      "id": "indexed-authorization-annex",
+      "label": "Officially indexed listed-device authorization annex",
+      "accessMethod": "official-index",
+      "sourceIds": [
+        "vn-annex-70516871"
+      ],
+      "representative": {
+        "sourceId": "vn-annex-70516871",
+        "claimId": "role-medigroup-authorization-2024",
+        "entryRoute": "#/evidence?q=70516871&country=VN",
+        "recordRoute": "#/evidence?q=70516871&country=VN&record=role-medigroup-authorization-2024",
+        "dateField": "Letter date",
+        "dateValue": "2024-10-25",
+        "readerHeading": "Documented role and affiliation"
+      }
+    },
+    {
+      "id": "indexed-securities-filing",
+      "label": "Officially indexed securities filing about a business transfer",
+      "accessMethod": "official-index",
+      "sourceIds": [
+        "sec-trinity-2013"
+      ],
+      "representative": {
+        "sourceId": "sec-trinity-2013",
+        "claimId": "org-trinity-coagulation-assets",
+        "entryRoute": "#/organization?q=0001193125-14-136374",
+        "recordRoute": "#/organization?q=0001193125-14-136374&record=org-trinity-coagulation-assets",
+        "dateField": "Documented date",
+        "dateValue": "2010-04",
+        "readerHeading": null
+      }
+    },
+    {
+      "id": "indexed-judicial-decision",
+      "label": "Officially indexed court decision about a merger",
+      "accessMethod": "official-index",
+      "sourceIds": [
+        "legifrance-17ve00250"
+      ],
+      "representative": {
+        "sourceId": "legifrance-17ve00250",
+        "claimId": "org-stago-instruments-merger",
+        "entryRoute": "#/organization?q=17VE00250&country=FR",
+        "recordRoute": "#/organization?q=17VE00250&country=FR&record=org-stago-instruments-merger",
+        "dateField": "Documented date",
+        "dateValue": "2007-04-30",
+        "readerHeading": null
+      }
+    },
+    {
+      "id": "original-company-catalogue",
+      "label": "Original company catalogue PDF and edition",
+      "accessMethod": "original-bytes",
+      "sourceIds": [
+        "doc-de-na",
+        "doc-de-en",
+        "doc-de-br",
+        "doc-de-us-hosted-2024"
+      ],
+      "representative": {
+        "sourceId": "doc-de-us-hosted-2024",
+        "claimId": "product-catalogue-order-2024-00741",
+        "entryRoute": "#/products?q=00741",
+        "recordRoute": "#/products?q=00741&record=product-catalogue-order-2024-00741",
+        "dateField": "Catalogue file edition",
+        "dateValue": "2024",
+        "readerHeading": "Catalogue source reader"
+      }
+    },
+    {
+      "id": "fda-refusal-archive",
+      "label": "Original FDA refusal archive line",
+      "accessMethod": "original-bytes",
+      "sourceIds": [
+        "fda-refusal-archive-2011-2013",
+        "fda-refusal-archive-2024-present"
+      ],
+      "representative": {
+        "sourceId": "fda-refusal-archive-2011-2013",
+        "claimId": "fda-refusal-line-ee838b169652dd678ca0",
+        "entryRoute": "#/trade?q=3003565434&country=US",
+        "recordRoute": "#/trade?q=3003565434&country=US&record=fda-refusal-line-ee838b169652dd678ca0",
+        "dateField": "Record date",
+        "dateValue": "2012-07-13",
+        "readerHeading": null
+      }
+    },
+    {
+      "id": "transaction-party-announcement",
+      "label": "Original transaction-party announcement",
+      "accessMethod": "original-bytes",
+      "sourceIds": [
+        "stago-ownership-2025-negotiations",
+        "archimed-ownership-2026-announcement"
+      ],
+      "representative": {
+        "sourceId": "archimed-ownership-2026-announcement",
+        "claimId": "org-stago-ownership-purchase-reported-2026",
+        "entryRoute": "#/organization?q=ARCHIMED+announcement%2C+29+April+2026",
+        "recordRoute": "#/organization?q=ARCHIMED+announcement%2C+29+April+2026&record=org-stago-ownership-purchase-reported-2026",
+        "dateField": "Documented date",
+        "dateValue": "2026-04-29",
+        "readerHeading": null
+      }
+    },
+    {
+      "id": "competition-authority-decision",
+      "label": "Original competition authority decision",
+      "accessMethod": "original-bytes",
+      "sourceIds": [
+        "adc-26-dcc-54"
+      ],
+      "representative": {
+        "sourceId": "adc-26-dcc-54",
+        "claimId": "org-stago-ownership-authorization-2026",
+        "entryRoute": "#/organization?q=26-DCC-54+%2F+notification+25-363&country=FR",
+        "recordRoute": "#/organization?q=26-DCC-54+%2F+notification+25-363&country=FR&record=org-stago-ownership-authorization-2026",
+        "dateField": "Documented date",
+        "dateValue": "2026-02-11",
+        "readerHeading": null
+      }
+    },
+    {
+      "id": "company-operation-timeline",
+      "label": "Original company shareholder or market chronology",
+      "accessMethod": "original-bytes",
+      "sourceIds": [
+        "stago-ownership-2026-shareholder-history",
+        "stago-tr-operations"
+      ],
+      "representative": {
+        "sourceId": "stago-tr-operations",
+        "claimId": "org-tr-direct-operations-2016",
+        "entryRoute": "#/organization?q=2016&country=TR",
+        "recordRoute": "#/organization?q=2016&country=TR&record=org-tr-direct-operations-2016",
+        "dateField": "Documented date",
+        "dateValue": "2016",
+        "readerHeading": "Source facts in app"
+      }
+    },
+    {
+      "id": "company-historical-annex",
+      "label": "Original historical company ethics annex",
+      "accessMethod": "original-bytes",
+      "sourceIds": [
+        "stago-tr-albio-2017-code"
+      ],
+      "representative": {
+        "sourceId": "stago-tr-albio-2017-code",
+        "claimId": "org-tr-albio-subsidiary-2017",
+        "entryRoute": "#/organization?q=December+2017+T%C3%BCrkiye+annex&country=TR",
+        "recordRoute": "#/organization?q=December+2017+T%C3%BCrkiye+annex&country=TR&record=org-tr-albio-subsidiary-2017",
+        "dateField": "Documented date",
+        "dateValue": "2017-12",
+        "readerHeading": "Source facts in app"
+      }
+    },
+    {
+      "id": "regulator-combined-role-notice",
+      "label": "Original SFDA combined-role notice",
+      "accessMethod": "original-bytes",
+      "sourceIds": [
+        "sfda-wu2538",
+        "sfda-wu2608"
+      ],
+      "representative": {
+        "sourceId": "sfda-wu2538",
+        "claimId": "evidence-sfda-sa-07-09-25-1038",
+        "entryRoute": "#/evidence?q=SA-07-09-25-1038&country=SA",
+        "recordRoute": "#/evidence?q=SA-07-09-25-1038&country=SA&record=evidence-sfda-sa-07-09-25-1038",
+        "dateField": "Published",
+        "dateValue": "2025-09-14",
+        "readerHeading": "Source facts in app"
+      }
+    },
+    {
+      "id": "device-identity-api",
+      "label": "Original AccessGUDID public identity response",
+      "accessMethod": "original-bytes",
+      "sourceIds": [
+        "gudid-03607450000030",
+        "gudid-03607450000047",
+        "gudid-03607450867657",
+        "gudid-03607450871111"
+      ],
+      "representative": {
+        "sourceId": "gudid-03607450000030",
+        "claimId": "gudid-03607450000030",
+        "entryRoute": "#/products?q=03607450000030&country=US",
+        "recordRoute": "#/products?q=03607450000030&country=US&record=gudid-03607450000030",
+        "dateField": "Record date",
+        "dateValue": "2022-12-09",
+        "readerHeading": "AccessGUDID device identity"
+      }
+    },
+    {
+      "id": "indexed-equipment-insert",
+      "label": "Officially indexed equipment insert",
+      "accessMethod": "official-index",
+      "sourceIds": [
+        "vn-indexed-equipment-insert-36680061"
+      ],
+      "representative": {
+        "sourceId": "vn-indexed-equipment-insert-36680061",
+        "claimId": "product-vn-indexed-insert-39430",
+        "entryRoute": "#/products?q=36680061&country=VN",
+        "recordRoute": "#/products?q=36680061&country=VN&record=product-vn-indexed-insert-39430",
+        "dateField": "Displayed signature date",
+        "dateValue": "2022-11-02",
+        "readerHeading": "Indexed product insert facts"
+      }
+    }
+  ]
+}
