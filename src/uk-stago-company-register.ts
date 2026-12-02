@@ -1,0 +1,18 @@
+import local from '../lanes/b-c-i-uk-stago-reader/runtime.json' with {type:'json'};
+import type {Route} from './model.ts';
+
+export function ukStagoEvidenceMode(route:Route){
+  if(route.page!=='organization'||route.record)return 'none';
+  if(route.jurisdiction===local.jurisdiction)return 'support';
+  return route.jurisdiction===''?'entry':'none';
+}
+
+export function ukStagoEvidence(route:Route){
+  if(ukStagoEvidenceMode(route)!=='support')return;
+  const q=route.q.trim().toLowerCase();
+  const {issuer,companyOverview:company,incorporationIndex:index,incorporationCertificate:certificate}=local;
+  const terms=[issuer,company.companyNumber,company.registeredNameAsDisplayed,company.companyTypeAsDisplayed,
+    company.incorporationDate,index.filingCategoryCode,certificate.companyNumberAsPrinted,
+    ...company.registeredSic.flatMap(({code,labelAsDisplayed})=>[code,labelAsDisplayed])];
+  return (!q||terms.some(v=>v.toLowerCase().includes(q)))?local:undefined;
+}

@@ -1,0 +1,68 @@
+{
+  "jurisdiction": "GB",
+  "issuer": "Companies House",
+  "companyOverview": {
+    "companyNumber": "05335357",
+    "registeredNameAsDisplayed": "DIAGNOSTICA STAGO UK LTD",
+    "companyTypeAsDisplayed": "Private limited Company",
+    "incorporationDate": "2005-01-18",
+    "registeredSic": [
+      {
+        "code": "71200",
+        "labelAsDisplayed": "Technical testing and analysis"
+      }
+    ]
+  },
+  "incorporationIndex": {
+    "filingCategoryCode": "NEWINC",
+    "indexRowDate": "2005-01-18",
+    "documentIdentifier": "NzMwNzE1NjFhZGlxemtjeA",
+    "filePageCount": 17
+  },
+  "incorporationCertificate": {
+    "physicalPage": 1,
+    "companyNumberAsPrinted": "5335357",
+    "companyNameAsPrinted": "DIAGNOSTICA STAGO UK LTD",
+    "companyType": "private limited company",
+    "certificateDate": "2005-01-18"
+  },
+  "provenance": [
+    {
+      "source": "overview.html",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/05335357",
+      "sha256": "f3d542ee63dbef079b30d1e3faf55fdf5d532be1f932e985b4bc9484272b5c18",
+      "retrievalStartedUtc": [
+        "2026-12-02T03:11:57Z",
+        "2026-12-02T03:12:04Z"
+      ],
+      "access": "original-bytes",
+      "locator": "Overview: company name and number; company type; Incorporated on; Nature of business (SIC)"
+    },
+    {
+      "source": "history.html",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/05335357/filing-history?category=incorporation&page=3",
+      "sha256": "40999420b9a139f467ac3abbf18ff3d605641e8d31ce8a216b38467030e57773",
+      "retrievalStartedUtc": [
+        "2026-12-02T03:12:47Z",
+        "2026-12-02T03:12:47Z"
+      ],
+      "access": "original-bytes",
+      "locator": "Filing history page 3: 18 Jan 2005, NEWINC, Incorporation row"
+    },
+    {
+      "source": "filing.pdf",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/05335357/filing-history/NzMwNzE1NjFhZGlxemtjeA/document?format=pdf&download=0",
+      "sha256": "f7b67ef0ce0f212b3ee0d10e92a6e966b943f46982914044c3c30e460b2ab972",
+      "retrievalStartedUtc": [
+        "2026-12-02T03:13:01Z",
+        "2026-12-02T03:13:01Z"
+      ],
+      "access": "original-bytes",
+      "locator": "Physical PDF page 1 only: cropped certificate title, company number/name, and dated certificate line"
+    }
+  ],
+  "rights": {
+    "publisherGuidance": "https://www.gov.uk/government/publications/companies-house-accreditation-to-information-fair-traders-scheme/public-task-copyright-and-crown-copyright",
+    "scope": "Selected nonpersonal register facts attributed to Companies House; no licence claimed for the filing bundle, scans, third-party content or full pages."
+  }
+}
