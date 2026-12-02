@@ -1,0 +1,127 @@
+{
+  "schema": "tradeintelligence.ca-mdel-date-provenance.source.v1",
+  "captureCompletedUtc": "2026-12-02T22:16:10.830702+00:00",
+  "counts": {
+    "distinctSourcesAttempted": 7,
+    "exactOriginalSourcesReplayed": 6,
+    "legalAndAgencyEvidenceSources": 4,
+    "rightsReferenceSources": 2,
+    "exact200CaptureBodies": 12,
+    "twoCaptureRawMatchSources": 3,
+    "twoCaptureReviewedVisibleMatchSources": 6,
+    "heldNon200Sources": 1,
+    "chronologies": 1,
+    "publishedSourceBodies": 0,
+    "actualLicencesOrCompanyRecords": 0,
+    "canonicalFindingsAdded": 0
+  },
+  "sources": {
+    "gazette-final": {
+      "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-06-17/html/sor-dors110-eng.html",
+      "publisher": "Canada Gazette",
+      "sourceKind": "final instrument",
+      "locator": "Registration and section 10",
+      "httpStatus": 200,
+      "bytes": 99857,
+      "utf8ReplacementCharacters": 3,
+      "rawCaptureSha256": [
+        "8a5e11dcb926f712104a60148cad3d97c15d92c04c1c6210bed5015fb78f4488",
+        "8a5e11dcb926f712104a60148cad3d97c15d92c04c1c6210bed5015fb78f4488"
+      ]
+    },
+    "gazette-issue": {
+      "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-06-17/html/index-eng.html",
+      "publisher": "Canada Gazette",
+      "sourceKind": "official issue index",
+      "locator": "Part II, Volume 160, Number 12",
+      "httpStatus": 200,
+      "bytes": 23899,
+      "utf8ReplacementCharacters": 3,
+      "rawCaptureSha256": [
+        "1d4fda53dc1ee2c21edf64d5d4e3746073d6e19232f04906e8f4d7d52396e590",
+        "1d4fda53dc1ee2c21edf64d5d4e3746073d6e19232f04906e8f4d7d52396e590"
+      ]
+    },
+    "hc-earlier": {
+      "url": "https://www.canada.ca/en/health-canada/services/drugs-health-products/compliance-enforcement/establishment-licences/medical-devices-compliance-bulletin/phase-two-our-work-modernize-licensing.html",
+      "publisher": "Health Canada",
+      "sourceKind": "earlier agency bulletin",
+      "locator": "June 17, 2026 bulletin; About the amended regulations",
+      "httpStatus": 200,
+      "bytes": 25836,
+      "utf8ReplacementCharacters": 0,
+      "rawCaptureSha256": [
+        "965d4c4430e1c777762a5e183ad5a1f050b976fe5f02ccb50b8e4a396202a5c0",
+        "56dd260ae24f10a08f4857c659540b818f57466e482e97fa6ad0be243e338439"
+      ]
+    },
+    "hc-correction": {
+      "url": "https://www.canada.ca/en/health-canada/services/drugs-health-products/compliance-enforcement/establishment-licences/medical-devices-compliance-bulletin/updates-application-form-0292-gui-0016.html",
+      "publisher": "Health Canada",
+      "sourceKind": "agency correction bulletin",
+      "locator": "October 30, 2026 bulletin; About the amended regulations",
+      "httpStatus": 200,
+      "bytes": 23983,
+      "utf8ReplacementCharacters": 0,
+      "rawCaptureSha256": [
+        "cc0117c7b26b2cdded187616de36b4e855d2c4a4a28a80eb9bce576b06c54c3b",
+        "6de1f3c0c85663c6960fd3831fdc8006fba28cb3be110bef36ada8b5e87c95b1"
+      ]
+    },
+    "federal-law-reuse": {
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/SI-97-5/page-1.html",
+      "publisher": "Department of Justice Canada",
+      "sourceKind": "rights reference",
+      "locator": "Reproduction of Federal Law Order SI/97-5",
+      "httpStatus": 200,
+      "bytes": 16476,
+      "utf8ReplacementCharacters": 0,
+      "rawCaptureSha256": [
+        "2374e60118cd96c6cd1c889aa4a776ab02d1dde4e93894ce8cb981d545e550f3",
+        "2374e60118cd96c6cd1c889aa4a776ab02d1dde4e93894ce8cb981d545e550f3"
+      ]
+    },
+    "canada-site-terms": {
+      "url": "https://www.canada.ca/en/transparency/terms.html",
+      "publisher": "Government of Canada",
+      "sourceKind": "rights reference",
+      "locator": "Non-commercial and Commercial reproduction",
+      "httpStatus": 200,
+      "bytes": 35425,
+      "utf8ReplacementCharacters": 0,
+      "rawCaptureSha256": [
+        "d042a9a40742bd5aea3984d43d34fa2337197804dfb569812144cb9bf47a2553",
+        "b8ca7e5297119f95ab0524d515aa8e20c4b227f314dcda271302e613ff703fb9"
+      ]
+    }
+  },
+  "chronology": {
+    "instrument": "SOR/2026-110",
+    "instrumentLocator": "Canada Gazette, Part II, Volume 160, Number 12; Registration and section 10",
+    "registeredOn": "2026-06-04",
+    "gazettePublishedOn": "2026-06-17",
+    "gazetteClockAnchor": "registration",
+    "gazetteCommencementOffsetDays": 180,
+    "instrumentCommencementOn": "2026-12-01",
+    "earlierBulletinOn": "2026-06-17",
+    "earlierBulletinReportedCommencementOn": "2026-12-14",
+    "earlierBulletinReportedAnchor": "publication",
+    "earlierBulletinDisposition": "superseded-date-only",
+    "correctionBulletinOn": "2026-10-30",
+    "correctionBulletinReportedCommencementOn": "2026-12-01",
+    "correctedBulletinReportedAnchor": "registration",
+    "grain": "establishment-record",
+    "licenceValidityFrom": null,
+    "licenceValidityUntil": null,
+    "regulationEndDate": null
+  },
+  "held": [
+    {
+      "url": "https://www.canada.ca/en/health-canada/services/drugs-health-products/compliance-enforcement/establishment-licences/directives-guidance-documents-policies/dec-guidance-medical-device-establishment-licensing-0016.html",
+      "httpStatus": 301,
+      "reason": "Optional guidance-version HTML returned a redirect; not used or retried. No guidance effective-date assertion."
+    }
+  ],
+  "displayRights": "Newly written dated facts and audit links only; no government text, logos, source body, or third-party content redistributed.",
+  "scope": "Ordinary nonhazardous medical equipment; one MDEL amendment date-correction provenance, not MDALL or an individual licence chronology."
+}
