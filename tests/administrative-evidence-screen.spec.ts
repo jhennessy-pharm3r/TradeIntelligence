@@ -102,8 +102,13 @@ test('exact date provenance and actual hardware context stay separate across off
   await page.keyboard.press('Space');
   await expect(screen.getByRole('link',{name:'GovInfo annual edition (new tab)'})).toHaveAttribute('href',/CFR-2025-title21-vol8-sec807-39\.html$/);
   await expect(screen.getByRole('link',{name:'Dated eCFR original XML (new tab)'})).toHaveAttribute('href',/full\/2025-04-01\/title-21\.xml\?section=807\.39$/);
-  await expect(screen.getByText(/The original FDA rule was published.*1977-08-23.*1977-09-22/)).toBeVisible();
-  await expect(screen.getByRole('link',{name:'Federal Register original (new tab)'})).toHaveAttribute('href',/#page=194$/);
+  const finalRule=screen.getByRole('link',{name:'Federal Register original (new tab)'});
+  await expect(finalRule).toBeVisible();
+  await expect(finalRule).toHaveAttribute('href',/#page=194$/);
+  const issuance=finalRule.locator('..');
+  await expect(issuance.locator('time[datetime="1977-08-23"]')).toHaveText('1977-08-23');
+  await expect(issuance.locator('time[datetime="1977-09-22"]')).toHaveText('1977-09-22');
+  await expect(issuance).toContainText('not a verified effective interval');
   await expect(screen.getByText(/FDA context only, not used to date the selected rule text/)).toBeVisible();
   await choose(screen,'cbp-invoice','2026-11-30');
   await screen.getByRole('combobox',{name:'Country of origin as declared on the invoice',exact:true}).selectOption('conflicting');
