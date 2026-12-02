@@ -1,4 +1,6 @@
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useLayoutEffect,useRef,useState} from 'react';
+import {trackAtlasFrenchSource} from './atlas/atlas-location';
+import {frenchFeiPointId} from './atlas/fr-ban-address-atlas';
 import {FdaListingEvidence} from './FdaListingEvidence';
 import {selectFdaListingEvidence} from './fda-listing-evidence';
 import {FdaRecallEvidence} from './FdaRecallEvidence';
@@ -14,6 +16,8 @@ declare const __RELEASE_CONTENT_SHA256__: string;
 
 export function FdaFacilityEvidence({route,record,closeHref}:{route:Route;record?:FacilityEvidenceRecord;closeHref?:string}){
   const detailRef=useRef<HTMLElement>(null);
+  const exactFrenchPoint=record?.kind==='facility'&&record.id===frenchFeiPointId;
+  useLayoutEffect(()=>exactFrenchPoint?trackAtlasFrenchSource(frenchFeiPointId):undefined,[exactFrenchPoint]);
   useEffect(()=>{
     const detail=detailRef.current;
     // Native Back can restore a nested opener in the shared layout effect.

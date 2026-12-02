@@ -1,10 +1,11 @@
-import {useId,useMemo,useRef,useState,useSyncExternalStore} from 'react';
+import {useId,useLayoutEffect,useMemo,useRef,useState,useSyncExternalStore,type MouseEvent} from 'react';
 import type {Release,Route} from '../model';
 import {AtlasMap} from './AtlasMap';
 import {eligibleLocalContext,localContext,type PlaceContext} from './local-place-context';
 import {AtlasLayerGuide} from './AtlasLayerGuide';
 import {atlasPages,geographyName,selectAtlasCohort,type AtlasLayerId,type AtlasRow} from './geographic-atlas-model';
-import {atlasEvidenceHref,atlasWorkspacePermalink,readAtlasLocation,readAtlasRegional,readAtlasWorkspace,readLocalAtlasContext,writeAtlasLocation,writeAtlasRegional,writeAtlasWorkspace,writeLocalAtlasContext,type AtlasLocation} from './atlas-location';
+import {atlasEvidenceHref,atlasFrenchSourceUrl,atlasWorkspacePermalink,openAtlasFrenchSource,takeAtlasFrenchSourceReturn,trackAtlasFrenchOrigin,readAtlasLocation,readAtlasRegional,readAtlasWorkspace,readLocalAtlasContext,writeAtlasLocation,writeAtlasRegional,writeAtlasWorkspace,writeLocalAtlasContext,type AtlasLocation} from './atlas-location';
+import {frenchAuthorityCatalogue,frenchAuthorityTerms} from './fr-ban-address-atlas';
 import leafletNotice from './leaflet-notice.txt?raw';
 import './geographic-atlas.css';
 
@@ -39,6 +40,10 @@ function subscribeHash(change:()=>void){
   return ()=>{window.removeEventListener('hashchange',change);window.removeEventListener('popstate',change);};
 }
 const getHash=()=>window.location.hash;
+const activatePublicFrenchSource=(e:MouseEvent<HTMLAnchorElement>)=>{
+  if(e.defaultPrevented||e.button!==0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  if(openAtlasFrenchSource(e.currentTarget.href))e.preventDefault();
+};
 
 type Props={release:Release;route:Route;country:string;onCountryChange:(country:string)=>void};
 export function GeographicAtlas({release,route,country,onCountryChange}:Props){
@@ -70,6 +75,19 @@ export function GeographicAtlas({release,route,country,onCountryChange}:Props){
   const displayed=useMemo(()=>layer?.inCountry.filter(row=>matches(row,query))??[],[layer,query]);
   const points=useMemo(()=>displayed.flatMap(row=>row.point?[row.point]:[]),[displayed]);
   const selectedPoint=points.find(point=>point.id===address);
+  const franceOpeners=useRef(new Map<string,HTMLAnchorElement>());
+  useLayoutEffect(()=>{
+    const track=trackAtlasFrenchOrigin();
+    const raf=requestAnimationFrame(()=>{
+      const ticket=takeAtlasFrenchSourceReturn();
+      const opener=ticket?franceOpeners.current.get(ticket.id):undefined;
+      if(ticket&&opener?.hash===ticket.target&&opener.getClientRects().length)opener.focus();
+    });
+    return ()=>{track?.();cancelAnimationFrame(raf);};
+  },[hash]);
+  const showFrenchContext=!!(activeLayer==='mapped-business-address'&&
+    (country==='FR'||displayed.some(r=>r.id===selectedPoint?.id&&r.country==='FR'))&&
+    displayed.some(r=>r.country==='FR'&&r.point));
   const canShowLocal=!!eligibleLocalContext(localContext.id,workspace,selectedPoint?.id??'',country);
   const activeLocal=eligibleLocalContext(readLocalAtlasContext(hash),workspace,selectedPoint?.id??'',country);
   const toggleLocal=()=>{
@@ -127,6 +145,7 @@ export function GeographicAtlas({release,route,country,onCountryChange}:Props){
       <div className="atlas-main">
         <div>
           <h3 className="atlas-kicker" id={id+'map-assisted'}>{layer.label} · map</h3>
+          {showFrenchContext&&<p className="atlas-help" id={id+'map-place'}>Hauts-de-Seine, France · civic address points, not operating sites.</p>}
           {workspace&&<div className="atlas-basemap-switch">
             <label><input type="checkbox" checked={regional} onChange={e=>setRegional(e.currentTarget.checked)}/> Regional basemap detail</label>
             <span>Reference only. Available when zoomed in.</span>
@@ -139,7 +158,7 @@ export function GeographicAtlas({release,route,country,onCountryChange}:Props){
             </div>}
           </div>}
           <AtlasMap countries={mapped} country={country} color={paints[layer.id]} expanded={expanded||workspace} workspace={workspace} regional={regional&&workspace} localPlaces={activeLocal?.properties??noLocalContext} points={points} address={selectedPoint?.id??''} onAddressSelect={selectPoint}
-            labelledBy={id+'map-assisted'} describedBy={id+'map-help'} onSelect={apply}/>
+            labelledBy={id+'map-assisted'} describedBy={id+'map-help'+(showFrenchContext?' '+id+'map-place':'')} onSelect={apply}/>
           <div className="atlas-legend">
             {layer.rule.geometry!=='none'&&<span><i className={layer.rule.geometry==='administrative-point'?'atlas-legend-point':undefined} style={{background:paints[layer.id]}}/> {layer.rule.geometry==='administrative-point'?'Mapped address point only':layer.label}</span>}
             {activeLocal&&<span className="atlas-map-settlement-key"><i/> Generalized settlement outline; not a company location</span>}
@@ -173,7 +192,10 @@ export function GeographicAtlas({release,route,country,onCountryChange}:Props){
             <table className="atlas-table">
               <caption>Geography, role and source evidence</caption>
               <thead><tr><th scope="col">Geography</th><th scope="col">Evidence record</th></tr></thead>
-              <tbody>{displayed.map(row=><tr key={row.id} tabIndex={row.id===selectedPoint?.id?-1:undefined}
+              <tbody>{displayed.map(row=>{
+                const href=atlasEvidenceHref(row.href,country,hash,layer.id);
+                const publicFrench=layer.id==='mapped-business-address'?atlasFrenchSourceUrl(window.location.href,href):'';
+                return <tr key={row.id} tabIndex={row.id===selectedPoint?.id?-1:undefined}
                 ref={row.id===selectedPoint?.id?focusedRow:undefined} className={row.id===selectedPoint?.id?'atlas-selected-row':undefined}>
                 <th scope="row">{row.country?
                   <button type="button" aria-pressed={country===row.country} onClick={()=>apply(row.country!)}>{geographyName(row.country)}</button>
@@ -181,7 +203,11 @@ export function GeographicAtlas({release,route,country,onCountryChange}:Props){
                 <td><strong className="atlas-row-name" id={id+'atlas-record-'+row.id}>{row.label}</strong>
                   {row.point&&<p className="atlas-locate"><button type="button" aria-pressed={row.id===selectedPoint?.id}
                     onClick={()=>selectPoint(row.id===selectedPoint?.id?'':row.id)}>Locate mapped business address</button></p>}
-                  <a href={atlasEvidenceHref(row.href,country,hash,layer.id)} data-finding-opener={'atlas:'+layer.id+':'+row.id}
+                  <a href={publicFrench||href} rel={publicFrench?'noreferrer':undefined}
+                    data-atlas-public-source-opener={publicFrench?row.id:undefined}
+                    ref={publicFrench?node=>{if(node)franceOpeners.current.set(row.id,node);else franceOpeners.current.delete(row.id);}:undefined}
+                    onClick={publicFrench?activatePublicFrenchSource:undefined}
+                    data-finding-opener={publicFrench?undefined:'atlas:'+layer.id+':'+row.id}
                     aria-label={'Read atlas evidence for '+row.id} aria-describedby={id+'atlas-record-'+row.id}>Read atlas evidence <span aria-hidden="true">↗</span></a>
                   {row.measure&&<small>{row.measure.matching} of {row.measure.reviewed} reviewed {row.measure.unit}</small>}
                   <details>
@@ -190,7 +216,7 @@ export function GeographicAtlas({release,route,country,onCountryChange}:Props){
                     <p>{row.dateLabel}: {row.date?<time dateTime={row.date}>{row.date}</time>:'Not supplied'}</p>
                     <p>Grain: {row.grain}.</p><p>{row.limit}</p>
                   </details></td>
-              </tr>)}</tbody>
+              </tr>;})}</tbody>
             </table>
           </div>}
         </div>
@@ -199,7 +225,8 @@ export function GeographicAtlas({release,route,country,onCountryChange}:Props){
     <p className="atlas-attribution">Made with <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/" target="_blank" rel="noreferrer">Natural Earth</a> v5.1.1 · public domain, generalized de facto boundaries, not legal borders. Shading France includes its source’s separate French Guiana shape; the address rows themselves do not indicate a site there. Map engine: Leaflet 1.9.4. <a href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-populated-places/" target="_blank" rel="noreferrer">Natural Earth place labels</a> v5.1.2 are public-domain geographic context, not evidence records. There is no street or building map.</p>
     {activeLocal&&<p className="atlas-attribution">Settlement context: <a href="https://www.distributions.informationgrid.eu/trefferanzeige?docuuid=2a6c3d93-9681-42dd-8f2e-60dc96b805e6" target="_blank" rel="noreferrer">GeoBasis NRW ATKIS Basis-DLM</a> · <a href="https://www.govdata.de/dl-de/zero-2-0" target="_blank" rel="noreferrer">DL-DE Zero 2.0</a>. Generalized display, not a complete local basemap or evidence of occupancy or activity.</p>}
     {workspace&&<p className="atlas-attribution"><a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noreferrer">Natural Earth public-domain terms</a>. Generalized 1:50m context: regional boundaries (v5.1.0; nine countries in this source), selected rivers and lakes (v5.0.0). For orientation only, not evidence or exact administrative, legal or water boundaries. Data and renderer run offline, without street tiles.</p>}
-    {layer.id==='mapped-business-address'&&<p className="atlas-attribution">Public address point: GeoBasis NRW / Bezirksregierung Köln · <a href="https://www.opengeodata.nrw.de/produkte/geobasis/lk/akt/gebref_txt/" target="_blank" rel="noreferrer">official catalogue and DL-DE Zero 2.0 terms</a>. ETRS89 / UTM 32N displayed on the global map in WGS 84; measured positional accuracy is unknown.</p>}
+    {layer.id==='mapped-business-address'&&<p className="atlas-attribution">German administrative entry: GeoBasis NRW / Bezirksregierung Köln · <a href="https://www.opengeodata.nrw.de/produkte/geobasis/lk/akt/gebref_txt/" target="_blank" rel="noreferrer">official catalogue and DL-DE Zero 2.0 terms</a>. ETRS89 / UTM 32N displayed on the global map in WGS 84; measured positional accuracy is unknown.</p>}
+    {layer.id==='mapped-business-address'&&<p className="atlas-attribution">French administrative entries: <a href={frenchAuthorityCatalogue} target="_blank" rel="noreferrer">Base Adresse Nationale</a> (IGN/ANCT and publishing communes) · <a href={frenchAuthorityTerms} target="_blank" rel="noreferrer">Open Licence 2.0</a> · 2026-12-02 Hauts-de-Seine CSV-BAL. Source coordinates EPSG:2154; display in WGS 84. Adapted; no endorsement or measured accuracy.</p>}
     <details className="atlas-licence"><summary>Read the map engine licence</summary><pre>{leafletNotice}</pre></details>
   </section>;
 }

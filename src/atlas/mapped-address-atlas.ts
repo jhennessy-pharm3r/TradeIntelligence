@@ -2,14 +2,21 @@ import {facilityArchive,selectFacilityEvidence} from '../fda-facility-evidence.t
 import {selectMappedBusinessAddress} from '../mapped-business-address.ts';
 import {routeHref,type Route} from '../model.ts';
 import type {AtlasRow} from './geographic-atlas-model.ts';
+import {frBanAtlasRows,frenchSirenePointId,frenchFeiPointId} from './fr-ban-address-atlas.ts';
 import projection from './lemgo-display.runtime.json' with {type:'json'};
 
 export const admittedAddressId=projection.id;
+export const mappedAddressGeography={
+  [admittedAddressId]:'DE',[frenchSirenePointId]:'FR',[frenchFeiPointId]:'FR',
+} as const;
+export const allowedMappedAddress=(id:string):string=>Object.hasOwn(mappedAddressGeography,id)?id:'';
+export const mappedAddressCountry=(id:string)=>allowedMappedAddress(id)?mappedAddressGeography[id as keyof typeof mappedAddressGeography]:undefined;
+
 export type AtlasPoint={
-  id:string;label:string;latitude:number;longitude:number;publisher:string;
+  id:string;label:string;latitude:number;longitude:number;publisher:string;minimumFocusZoom?:number;
 };
 
-export function mappedAddressAtlasRows(route:Route,releaseHash:string):AtlasRow[]{
+function lemgoRows(route:Route,releaseHash:string):AtlasRow[]{
   const org={...route,page:'organization' as const,record:''};
   const anchor=selectFacilityEvidence(org).find(r=>r.id===projection.id);
   if(!anchor)return [];
@@ -29,4 +36,8 @@ export function mappedAddressAtlasRows(route:Route,releaseHash:string):AtlasRow[
     searchAliases:[anchor.fei,r.point.oid,r.municipality,r.street+' '+r.houseNumber,anchor.kind==='facility'?anchor.name:''],
     point:{id:anchor.id,label,latitude:projection.latitude,longitude:projection.longitude,publisher:r.source.publisher},
   }];
+}
+
+export function mappedAddressAtlasRows(route:Route,releaseHash:string):AtlasRow[]{
+  return [...lemgoRows(route,releaseHash),...frBanAtlasRows(route,releaseHash)];
 }

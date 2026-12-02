@@ -36,7 +36,8 @@ for(const width of [320,1440]) test(`public business-address only: atlas workspa
   await atlas.getByRole('button',{name:'Reset map',exact:true}).press('Enter');
 
   await layer.selectOption('mapped-business-address');
-  await expect(table.locator('tbody tr')).toHaveCount(1);
+  await expect(table.locator('tbody tr')).toHaveCount(3);
+  await expect(map.locator('path[data-atlas-address]')).toHaveCount(3);
   await expect(point).toHaveCount(1);
   await expect(table).toContainText('not an operating site');
   await expect(atlas.getByText(/measured positional accuracy is unknown./)).toBeVisible();

@@ -209,7 +209,10 @@ export function AtlasMap({countries,country,color,onSelect,expanded,workspace,re
     const focus=points.find(p=>p.id===address);
     if(map&&focus){
       if(localPlaces.length)fitLocal(map,localPlaces,focus);
-      else map.setView([focus.latitude,focus.longitude],priorLocal.current?pointContextZoom:Math.max(pointContextZoom,map.getZoom()),{animate:false});
+      else {
+        const minimum=focus.minimumFocusZoom??pointContextZoom;
+        map.setView([focus.latitude,focus.longitude],priorLocal.current?minimum:Math.max(minimum,map.getZoom()),{animate:false});
+      }
     }
     priorLocal.current=localPlaces.length!==0;
   },[address,points,localPlaces]);
@@ -222,7 +225,14 @@ export function AtlasMap({countries,country,color,onSelect,expanded,workspace,re
     if(points.length===1){
       const p=points[0];
       if(localPlaces.length)fitLocal(engine.map,localPlaces,p);
-      else engine.map.setView([p.latitude,p.longitude],pointContextZoom,{animate:false});
+      else engine.map.setView([p.latitude,p.longitude],p.minimumFocusZoom??pointContextZoom,{animate:false});
+      return;
+    }
+    // Exact displayed point bounds, not multi-part country context, for a
+    // multi-address cohort. France's generalized outline includes overseas.
+    if(points.length>1){
+      const locations=points.map((p):[number,number]=>[p.latitude,p.longitude]);
+      engine.map.fitBounds(latLngBounds(locations),{padding:[24,24],maxZoom,animate:false});
       return;
     }
     const bounds=latLngBounds([]);

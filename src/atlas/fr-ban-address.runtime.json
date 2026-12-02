@@ -1,0 +1,53 @@
+{
+  "edition": "2026-12-02",
+  "sourceSha256": "41eb49253616f517bee31a333b8e4caaf232d1045eea33f1b0ca16690bcb336d",
+  "publisher": "Base Adresse Nationale (IGN/ANCT and the publishing communes)",
+  "catalogue": "https://www.data.gouv.fr/datasets/base-adresse-nationale",
+  "licenceUrl": "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0",
+  "rows": [
+    {
+      "id": "fr-sirene-30515140900136",
+      "anchorId": "30515140900136",
+      "anchorSha256": "614a4dd0749c13b67040859a0c636f42c5672425612bef14744d3cdc556223af",
+      "anchorLocator": "results[0].matching_etablissements[0] for exact SIRET and parent results[0].siren",
+      "nativeAddressId": "3ad1218a-8c0e-48de-a720-19f7a94287a6",
+      "interopKey": "92004_9117_00003",
+      "locale": "Asnières-sur-Seine",
+      "communeCode": "92004",
+      "street": "Allée Thérésa",
+      "number": "3",
+      "suffix": "",
+      "row": 13010,
+      "sourceUpdatedOn": "2024-07-01",
+      "type": "entrée",
+      "certifiedByCommune": true,
+      "sourceCRS": "EPSG:2154",
+      "displayCRS": "EPSG:4326",
+      "latitude": 48.916882,
+      "longitude": 2.31786,
+      "horizontalAccuracyMetres": null
+    },
+    {
+      "id": "fda-facility-3001573851",
+      "anchorId": "3001573851",
+      "anchorSha256": "6b6f3f62e4cbb101bf6d52a90087dbeb6314138e4de4dd7a58c75dbde5976cfd",
+      "anchorLocator": "Registration.txt · logical record 29207 including header",
+      "nativeAddressId": "6b73d7e4-c9a9-4439-bd3d-84d7a2fb6d62",
+      "interopKey": "92036_5178_00125",
+      "locale": "Gennevilliers",
+      "communeCode": "92036",
+      "street": "Avenue Louis Roche",
+      "number": "125",
+      "suffix": "",
+      "row": 115696,
+      "sourceUpdatedOn": "2024-06-18",
+      "type": "entrée",
+      "certifiedByCommune": true,
+      "sourceCRS": "EPSG:2154",
+      "displayCRS": "EPSG:4326",
+      "latitude": 48.927275,
+      "longitude": 2.313543,
+      "horizontalAccuracyMetres": null
+    }
+  ]
+}

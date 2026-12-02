@@ -14,7 +14,7 @@ const fileHash=createHash('sha256').update(releaseBytes).digest('hex');
 const base={page:'overview',record:'',q:'',jurisdiction:''};
 
 test('only the exact original source witness admits an administrative display point',()=>{
-  const rows=mappedAddressAtlasRows(base,fileHash);
+  const rows=mappedAddressAtlasRows(base,fileHash).filter(r=>r.country==='DE');
   assert.equal(rows.length,1);
   const row=rows[0];
   assert.equal(row.id,admittedAddressId);
@@ -25,10 +25,10 @@ test('only the exact original source witness admits an administrative display po
   assert.match(row.limit,/Measured positional accuracy, occupancy, operations, site extent and hazard are unknown/);
   assert.match(row.href,/country=US&record=fda-facility-3003943960$/);
   for(const r of [{...base,jurisdiction:'DE'},{...base,q:'3001573851'},{...base,q:'2245451'}])
-    assert.deepEqual(mappedAddressAtlasRows(r,fileHash),[]);
+    assert.deepEqual(mappedAddressAtlasRows(r,fileHash).filter(r=>r.country==='DE'),[]);
   assert.deepEqual(mappedAddressAtlasRows(base,'0'.repeat(64)),[]);
   const atlas=selectAtlasCohort(release,base,'FR',fileHash);
-  assert.deepEqual(atlas.find(l=>l.id==='mapped-business-address').inCountry,[]);
+  assert.ok(atlas.find(l=>l.id==='mapped-business-address').inCountry.every(r=>r.country==='FR'));
   for(const layer of atlas.filter(l=>l.id!=='mapped-business-address'))assert.ok(layer.rows.every(r=>!r.point));
   assert.equal(atlas.find(l=>l.id==='filed-address').rows.length,9);
   for(const k of ['external-partner','operating-site','company-trade','hazard'])
