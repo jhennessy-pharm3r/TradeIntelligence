@@ -64,7 +64,7 @@ test('320px coverage explains zero results, keeps audit routes and works without
 });
 
 test('unfiltered company and archive counts reconcile to release data, not reference totals',async({page},testInfo)=>{
-  const response=page.waitForResponse(/\/data\/release\.json$/);
+  const response=page.waitForResponse(/\/data\/release\.json\?v=[a-f0-9]{64}$/);
   await page.goto('/#/overview');
   const release=await(await response).json();
   const coverage=page.getByRole('region',{name:title});

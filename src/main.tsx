@@ -45,12 +45,13 @@ import {useEvidenceSearchRoute} from './route-search';
 const sections: Record<'overview'|Topic,string>={overview:'Executive brief',organization:'Organization',products:'Products & materials',trade:'Global trade',partners:'Trading partners',regulation:'Regulatory exposure',evidence:'Evidence library'};
 const questions: Record<Topic,string>={organization:'Who is in the group, and where do they operate?',products:'What does the group make and sell?',trade:'Where is trade publicly observable?',partners:'Which external partners are verified?',regulation:'Which obligations may apply?',evidence:'How much of the picture can we verify?'};
 const countryName=(id:string)=>new Intl.DisplayNames(['en'],{type:'region'}).of(id)||id;
+declare const __RELEASE_CONTENT_SHA256__: string;
 function App(){
   const {route,setRoute,searchText,setDraft,searchInput}=useEvidenceSearchRoute(()=>parseRoute(location.hash));
   const [release,setRelease]=useState<Release>();
   const [problem,setProblem]=useState(false);
   const [attempt,retry]=useState(0);
-  useEffect(()=>{const controller=new AbortController();setProblem(false);fetch(import.meta.env.BASE_URL+'data/release.json',{signal:controller.signal})
+  useEffect(()=>{const controller=new AbortController();setProblem(false);fetch(import.meta.env.BASE_URL+'data/release.json?v='+__RELEASE_CONTENT_SHA256__,{signal:controller.signal})
     .then(res=>{if(!res.ok)throw Error('Public release unavailable');return res.json();})
     .then(raw=>setRelease(validateRelease(raw)))
     .catch(()=>{if(!controller.signal.aborted)setProblem(true);});

@@ -15,7 +15,7 @@ async function openOffline(page:Page,context:BrowserContext,route:string,opener:
     outgoing.push(u.href);return r.abort();
   });
   await page.setViewportSize({width,height:880});
-  const data=page.waitForResponse(r=>r.url()===origin+'/data/release.json');
+  const data=page.waitForResponse(r=>r.url()===origin+'/data/release.json?v='+inventory.releaseSha256);
   await page.goto('/'+route);
   await expect(opener).toBeVisible();
   const loaded=await data;
