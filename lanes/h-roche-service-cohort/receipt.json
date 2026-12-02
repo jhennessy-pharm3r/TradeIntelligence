@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-02",
+  "sourceRecords": [
+    {
+      "file": "roche-current.pdf",
+      "url": "https://shell.navifyportal.roche.com/media/misc/de/de-de/distribution-list/Liste_Unterauftragnehmer_Service.pdf",
+      "bytes": 1282555,
+      "sha256": "d9ee3bc1af5dc0e57bd393379a3fae2d939acab2c14ee92275957bc11ad5cf6f",
+      "access": "original-bytes"
+    },
+    {
+      "file": "roche-statement.pdf",
+      "url": "https://www.lobbyregister.bundestag.de/media/9a/5f/851343/Jahresabschluss-Roche-Diagnostics-Deutschland-GmbH-2025.pdf",
+      "bytes": 722577,
+      "sha256": "270e9e196bb64af6b8b23df28bc416191f450ba6c0c347d6ca6c7376a395c078",
+      "access": "original-bytes"
+    },
+    {
+      "file": "roche-group.pdf",
+      "url": "https://assets.roche.com/f/176343/x/4b728dadb5/fb25d.pdf",
+      "bytes": 19406174,
+      "sha256": "b81f93adfcb92c67fe9ff61ff625d34105712205ea438a08ff505bf543740062",
+      "access": "original-bytes"
+    },
+    {
+      "file": "roche-negative.pdf",
+      "url": "https://assets.cwp.roche.com/f/94122/x/f3d266869c/factsheet-diagnostik-distributionszentrum-fur-europa.pdf",
+      "bytes": 148216,
+      "sha256": "500157f8b81e8a31040c7e9004a21f6bd6cbe0d956815e12c49302c9485f59c8",
+      "access": "original-bytes"
+    },
+    {
+      "file": "stago-affiliate.html",
+      "url": "https://www.stago.com/stago-group/stago-worldwide/worldwide-stago-affiliates/",
+      "bytes": 67457,
+      "sha256": "43035f82546e8e149c4ef6b08cef342d28733fab1b26ccb1e1605a65a52f2059",
+      "access": "original-bytes"
+    },
+    {
+      "file": "tcoag-gleif.json",
+      "url": "https://api.gleif.org/api/v1/lei-records/391200R1EWRCWR115356",
+      "bytes": 2398,
+      "sha256": "dad796abb4379406334c627515bd282d7722adf2bc7e0a290aedaf12b316453c",
+      "access": "original-bytes"
+    },
+    {
+      "file": "hnl-announce.html",
+      "url": "https://www.hnl.com/resources/press-releases/announces-partnership-with-stago",
+      "bytes": 98640,
+      "sha256": "f7d7472eccc5e260ea10d9ec2b88c0b401d21a59a4364d98081fb61a7af65792",
+      "access": "original-bytes"
+    },
+    {
+      "file": "hnl-court.pdf",
+      "url": "https://www.govinfo.gov/content/pkg/USCOURTS-paed-5_24-cv-01142/pdf/USCOURTS-paed-5_24-cv-01142-0.pdf",
+      "bytes": 541819,
+      "sha256": "de858ab1f734abbea6414cf3b7a1cd9a053210c2624228202ac5193de9f64881",
+      "access": "original-bytes"
+    }
+  ],
+  "heldAccessObservations": [
+    {
+      "url": "https://shell.navifyportal.roche.com/media/misc/de/de-de/distribution-list/liste-unterauftragnehmer-230816.pdf",
+      "observedHttpStatus": 403,
+      "originalVerified": false
+    },
+    {
+      "url": "https://www.bfarm.de/SharedDocs/Kundeninfos/DE/08/2025/42894-25_kundeninfo_de.pdf?__blob=publicationFile",
+      "observedHttpStatus": 503,
+      "originalVerified": false
+    }
+  ],
+  "results": {
+    "reviewedLeads": 2,
+    "verifiedRoleOriginals": 2,
+    "verifiedCorporateOrJudicialOriginals": 6,
+    "admittedExternalPartners": 0
+  },
+  "roche": {
+    "principal": {
+      "legalName": "Roche Diagnostics Deutschland GmbH",
+      "registryKey": "Amtsgericht Mannheim HRB 708167",
+      "registrySource": "roche-statement.pdf \u00b7 physical page 10"
+    },
+    "provider": {
+      "legalName": "Stago Deutschland GmbH",
+      "affiliationObservation": "Exact corporate affiliate directory name and address checked against role row",
+      "registryLead": {
+        "key": "Amtsgericht D\u00fcsseldorf HRB 65801",
+        "status": "official-index-only-original-unavailable",
+        "source": "BfArM-hosted supplier letter, physical page 2"
+      }
+    },
+    "negativeControls": [
+      {
+        "legalName": "Roche Diagnostics GmbH",
+        "registryKey": "Amtsgericht Mannheim HRB 3962",
+        "why": "Separate Roche company; the Roche group report lists each name independently."
+      },
+      {
+        "legalName": "Tcoag Deutschland GmbH",
+        "registryKey": "HRB 5903",
+        "lei": "391200R1EWRCWR115356",
+        "why": "Separate German company; do not substitute it for the Stago provider."
+      }
+    ],
+    "observedRole": {
+      "class": "services-only",
+      "source": "roche-current.pdf \u00b7 principal at physical page 1, provider row at physical page 3",
+      "principal": "Roche Diagnostics Deutschland GmbH",
+      "provider": "Stago Deutschland GmbH",
+      "observedOn": "2026-12-02",
+      "responseDate": "2026-12-02T13:28:17Z",
+      "metadataLastModified": "2026-05-22T10:04:54Z",
+      "pdfMetadataCreation": "2026-05-12T15:03:31Z",
+      "printedRowDate": null,
+      "agreementDate": null,
+      "contractStart": null,
+      "contractEnd": null,
+      "continuity": "not established"
+    },
+    "datedOwnershipContext": {
+      "source": "FY2025 filed financial statement, physical pages 10, 22 and 23; separate FY2025 group report page 154",
+      "reportPeriod": "FY2025",
+      "statementSignature": "2026-03-18",
+      "reportedDirectParent": "Roche Deutschland Holding GmbH",
+      "reportedParentOfDirectParent": "Roche Finanz AG",
+      "sharesAsReported": "100% for each of the two disclosed edges",
+      "dateCoveringExternalControl": "not established for the service arrangement"
+    },
+    "verdict": "held-date-and-continuity",
+    "nextProof": "An exact dated or legally effective service observation and affirmative external ownership evidence covering the corresponding role date. Do not extrapolate the FY2025 ownership context from file timestamps."
+  },
+  "hnl": {
+    "roleObservation": {
+      "observedAs": "issuer-announcement",
+      "issuerLabel": "HNL Lab Medicine",
+      "namedStagoEntity": "Diagnostica Stago Inc.",
+      "publicationDate": "2024-07-30",
+      "agreementDate": null
+    },
+    "legalNameContext": {
+      "separateDocument": "U.S. District Court for the Eastern District of Pennsylvania, 5:24-cv-01142-GAW, Document 28, p. 1 n. 1",
+      "filedOn": "2025-02-10",
+      "legalNameInThatProceeding": "Health Network Laboratories, LLC",
+      "captionVariant": "Health Network Laboratories, L.P.",
+      "sameEntityOrSuccessionAcrossBusinessSources": "not established",
+      "verdict": "no retrospective legal-counterparty or ownership inference"
+    },
+    "verdict": "held-exact-2024-counterparty-and-control",
+    "nextProof": "A public agreement or dated legal filing explicitly tying the July 2024 announcement to the exact LP or LLC and a dated ownership record."
+  },
+  "publicationBoundary": {
+    "rocheTerms": "https://www.roche.de/rechtliche-hinweise",
+    "stagoTerms": "https://webde.stago.com/additional-topics/footer/impressum/",
+    "gleifTerms": "https://www.gleif.org/en/meta/lei-data-terms-of-use",
+    "govinfoSourceScope": "https://www.govinfo.gov/help/uscourts",
+    "kind": "Bibliography and narrow source-status/administrative facts only; no originals or source expression rehosted",
+    "excluded": [
+      "product details",
+      "technical methods or material facts",
+      "personal data",
+      "whole-document redistribution",
+      "distribution or import roles",
+      "shipments",
+      "current control"
+    ]
+  }
+}
