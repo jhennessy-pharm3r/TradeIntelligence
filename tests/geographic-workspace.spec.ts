@@ -102,7 +102,7 @@ test('direct workspace from Organization and Trade keeps legacy and geographic s
   await page.getByRole('link',{name:'Open geographic workspace',exact:true}).press('Enter');
   await expect(atlas.getByLabel('Evidence layer',{exact:true})).toHaveValue('refusal-jurisdiction');
   await expect(atlas.locator('path[data-atlas-address]')).toHaveCount(0);
-  await expect(atlas.locator('tbody tr')).toHaveCount(2);
+  await expect(atlas.getByRole('table',{name:'Geography, role and source evidence'}).locator('tbody tr')).toHaveCount(2);
 });
 
 

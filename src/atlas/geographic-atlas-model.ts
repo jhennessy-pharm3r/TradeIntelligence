@@ -8,8 +8,29 @@ import q4Issues from '../ft900-q4-2025.runtime.json' with {type:'json'};
 import janSep2025Issues from '../ft900-jan-sep-2025.runtime.json' with {type:'json'};
 
 export const atlasLayerIds=['filed-address','mapped-business-address','market-register','reported-market-role','refusal-jurisdiction','national-context',
-  'operating-site','external-partner','company-trade','upstream-reported','hazard'] as const;
+  'operating-site','manufacturing-site','research-site','logistics-site','external-partner','company-trade','company-export','upstream-reported','hazard'] as const;
 export type AtlasLayerId=typeof atlasLayerIds[number];
+type GeographyRole='filed-address'|'administrative-point'|'registration'|'reported-role'|'reporting'|'aggregate'|'operating'|'manufacturing'|'research'|'logistics'|'external-role'|'observed-import'|'observed-export'|'upstream'|'facility-exposure';
+type GeometryPolicy='country'|'administrative-point'|'none';
+type LayerRule={role:GeographyRole;geometry:GeometryPolicy;criterion:string};
+export const atlasLayerRules={
+  'filed-address':{role:'filed-address',geometry:'country',criterion:'An exact FEI and named country on the filed establishment address; no site coordinates.'},
+  'mapped-business-address':{role:'administrative-point',geometry:'administrative-point',criterion:'An exact public filed business address, separately matched to a rights-cleared coordinate record with a source key and CRS. It is not proof of operating activity.'},
+  'market-register':{role:'registration',geometry:'country',criterion:'Exact issuer, record type, register jurisdiction and source date; not current sales or authorization.'},
+  'reported-market-role':{role:'reported-role',geometry:'country',criterion:'Exact source and as-reported role within its regulatory jurisdiction; no verified independent commercial affiliation inferred.'},
+  'refusal-jurisdiction':{role:'reporting',geometry:'country',criterion:'An exact original FDA refusal line identifies a reporting jurisdiction, not an origin, destination or shipment.'},
+  'national-context':{role:'aggregate',geometry:'country',criterion:'Issuer, period, measure unit and national scope; no values assigned to Stago or endpoints inferred.'},
+  'operating-site':{role:'operating',geometry:'none',criterion:'Exact physical location plus evidence of actual operations with a dated scope and precision, not an administrative address or a discovery lead.'},
+  'manufacturing-site':{role:'manufacturing',geometry:'none',criterion:'Exact physical location with dated, site-specific manufacturing activity from an eligible source.'},
+  'research-site':{role:'research',geometry:'none',criterion:'Exact physical location and dated, site-specific research or development activity; an organization or brand name alone does not qualify.'},
+  'logistics-site':{role:'logistics',geometry:'none',criterion:'Exact physical location and dated evidence of a specific logistics role; a mailing address or product filing does not qualify.'},
+  'external-partner':{role:'external-role',geometry:'none',criterion:'Exact legal identity, dated independent affiliation, documented commercial role and verified public location.'},
+  'company-trade':{role:'observed-import',geometry:'none',criterion:'Independent original import line with exact company, time and unambiguous endpoint fields under the publisher’s definitions; no FEI or refusal proxy.'},
+  'company-export':{role:'observed-export',geometry:'none',criterion:'Independent original export line with exact company, time and unambiguous endpoint fields under the publisher’s definitions; no register or sales-market proxy.'},
+  'upstream-reported':{role:'upstream',geometry:'none',criterion:'Exact upstream line provenance, rights and grain plus documented endpoint meanings; archive coverage is not observed movement.'},
+  'hazard':{role:'facility-exposure',geometry:'none',criterion:'Verified operating location, compatible pinned public exposure geometry, source vintage, resolution and a reproducible spatial join; no loss or compliance assessment.'},
+} satisfies Record<AtlasLayerId,LayerRule>;
+
 export type AtlasRow={
   id:string;country:string|null;label:string;role:string;grain:string;publisher:string;
   date:string|null;dateLabel:string;limit:string;href:string;locator:string;
@@ -18,7 +39,7 @@ export type AtlasRow={
 };
 export type AtlasLayer={
   id:AtlasLayerId;label:string;note:string;state:'available'|'outside-filter'|'not-assessed';
-  rows:AtlasRow[];inCountry:AtlasRow[];
+  rows:AtlasRow[];inCountry:AtlasRow[];rule:LayerRule;
 };
 export const atlasPages=['overview','organization','trade'] as const;
 const regions=new Intl.DisplayNames(['en'],{type:'region'});
@@ -76,9 +97,12 @@ export function selectAtlasCohort(release:Release,route:Route,country:string,rel
     measure:{matching:issues2026.length+q4Issues.length+janSep2025Issues.length,
       reviewed:issues2026.length+q4Issues.length+janSep2025Issues.length,unit:'as-issued national publications'},
   }]:[];
-  const layer=(id:AtlasLayerId,label:string,note:string,state:AtlasLayer['state'],rows:AtlasRow[]=[]):AtlasLayer=>({
-    id,label,note,state,rows,inCountry:country?rows.filter(p=>p.country===country):rows,
-  });
+  const layer=(id:AtlasLayerId,label:string,note:string,state:AtlasLayer['state'],candidates:AtlasRow[]=[]):AtlasLayer=>{
+    const rule=atlasLayerRules[id];
+    const rows=state!=='available'||rule.geometry==='none'?[]:candidates.filter(row=>
+      rule.geometry==='administrative-point'?row.point?.id===row.id:row.point===undefined);
+    return {id,label,note,state,rule,rows,inCountry:country?rows.filter(row=>row.country===country):rows};
+  };
   return [
     layer('filed-address','FDA filed addresses','Colors show countries on FDA-filed addresses, not site positions. Unassigned FEIs are table-only.',
       allowed(us)?'available':'outside-filter',addresses),
@@ -94,8 +118,12 @@ export function selectAtlasCohort(release:Release,route:Route,country:string,rel
     layer('national-context','National trade context','As-issued, national aggregate publications; no company values or routes. Independent national statistics do not support a company search.',
       ftScope==='visible'?'available':'outside-filter',context),
     layer('operating-site','Verified operating sites','No eligible operating-site coordinates admitted. A public address does not prove occupancy or onsite activity.','not-assessed'),
+    layer('manufacturing-site','Verified manufacturing sites','No manufacturing location qualifies for point display in this release.','not-assessed'),
+    layer('research-site','Verified R&D sites','No research or development location qualifies for point display in this release.','not-assessed'),
+    layer('logistics-site','Verified logistics sites','No logistics location qualifies for point display in this release.','not-assessed'),
     layer('external-partner','Verified external partners','A point requires exact legal identity, dated independent affiliation, documented commercial role, and verified public location. No point qualifies.','not-assessed'),
-    layer('company-trade','Verified company trade','No independently admitted company shipment observations with verified endpoints; unknown is not no trade.','not-assessed'),
+    layer('company-trade','Observed company imports','No independently admitted company import observations with verified endpoints; unknown is not no trade.','not-assessed'),
+    layer('company-export','Observed company exports','No independently admitted company export observations with verified endpoints; unknown is not no trade.','not-assessed'),
     layer('upstream-reported','Upstream-reported trade','The archive calendar records upstream availability, not eligible country flows or endpoints.','not-assessed'),
     layer('hazard','Facility hazard evidence','No verified site-to-hazard linkage in this atlas; absence of a layer is not absence of exposure.','not-assessed'),
   ];
