@@ -1,0 +1,98 @@
+{
+  "schema": "ft900-september-2026-national-medical-equipment-v1",
+  "retrievedOnUtc": "2026-12-02",
+  "publishers": [
+    "U.S. Census Bureau",
+    "U.S. Bureau of Economic Analysis"
+  ],
+  "issue": {
+    "statisticalMonth": "2026-09",
+    "publishedDate": "2026-11-04",
+    "censusId": "CB 26-178",
+    "beaId": "BEA 26-47"
+  },
+  "coverage": {
+    "aggregateRows": 1,
+    "matchingFormatsPerSet": 2,
+    "matchingCaptureSets": 2,
+    "publishedToApp": 0
+  },
+  "sources": {
+    "pdf": {
+      "url": "https://www.census.gov/foreign-trade/Press-Release/ft900/ft900_2609.pdf",
+      "bytes": 1750808,
+      "sha256": "38c8892c745c38c9a32c680ae9e1c379d5e2593f9df98932714690db557745de",
+      "physicalPage": 29,
+      "printedPage": 10,
+      "exhibit": "8",
+      "part": "A",
+      "issueLocatorPage": 1,
+      "valuationLocatorPage": 5,
+      "group": "Capital goods, except automotive"
+    },
+    "xlsxZip": {
+      "url": "https://www.census.gov/foreign-trade/Press-Release/ft900/ft900xlsx_2609.zip",
+      "bytes": 7113924,
+      "sha256": "c6d761c14dc6e7a4b557bc747d1d10cb456cdbb0b18bc537d0f0b157839fe711",
+      "member": "exh8.xlsx",
+      "memberBytes": 479089,
+      "memberSha256": "ec347c5aef54c1d84d30b9ded0fd14360f98bbf9431259d785d262f9ea58fad9",
+      "sheet": "8",
+      "cells": "A108:G108",
+      "headerCells": "A6:G7",
+      "censusBasisCell": "A154",
+      "relationToPdf": "same issue, alternate official format"
+    }
+  },
+  "measurement": {
+    "grain": "one nationwide U.S. goods-import end-use item in one issue",
+    "item": "Medical equipment",
+    "unit": "millions of U.S. dollars",
+    "seasonallyAdjusted": true,
+    "accounting": "Census basis (not balance of payments)",
+    "valuation": "CBP-appraised merchandise value, excluding duties, freight, insurance and other import charges"
+  },
+  "columns": [
+    {
+      "printedLabel": "September 2026",
+      "period": "2026-09",
+      "value": 5543
+    },
+    {
+      "printedLabel": "August 2026 (R)",
+      "period": "2026-08",
+      "revisedMarkerPrinted": true,
+      "value": 5643
+    },
+    {
+      "printedLabel": "Monthly Change",
+      "value": -99
+    },
+    {
+      "printedLabel": "Year-to-Date 2026",
+      "through": "2026-09",
+      "value": 47805
+    },
+    {
+      "printedLabel": "Year-to-Date 2025",
+      "through": "2025-09",
+      "value": 50293
+    },
+    {
+      "printedLabel": "Year-to-Date Change",
+      "value": -2488
+    }
+  ],
+  "earlierAugustComparisonContext": {
+    "receiptSha256": "630a3f76ed66c9ae412bec3425fe77e2cd7fe5e19ae122b59f17fa29d418c398",
+    "originalIssueMonth": "2026-08",
+    "printedAugustInAugustIssue": 5645,
+    "relationship": "separate August issue; not overwritten by this later vintage"
+  },
+  "limits": [
+    "Fixed historical edition, not a current estimate. Do not collapse period and edition.",
+    "Change cells are as printed, not recomputed from separately rounded displayed values.",
+    "Two matching formats and repeated captures do not add observations or independent estimates.",
+    "No company, product, FEI, SKU, trade lane, origin, destination, shipment, HTS, tariff or duty inference."
+  ]
+}
