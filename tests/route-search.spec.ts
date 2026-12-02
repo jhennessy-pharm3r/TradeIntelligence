@@ -1,0 +1,133 @@
+import {createHash} from 'node:crypto';
+import {expect,test,type BrowserContext,type Page} from '@playwright/test';
+
+const usList='#/products?q=GIR&country=US';
+const single='#/products?q=K132076&country=US';
+const query=(page:Page)=>page.getByLabel('Search published evidence');
+const country=(page:Page)=>page.getByLabel('Evidence jurisdiction');
+const list=(page:Page)=>page.getByRole('region',{name:'Selected historical FDA 510(k) decisions',exact:true});
+const hashIs=async(page:Page,hash:string)=>await expect.poll(()=>new URL(page.url()).hash).toBe(hash);
+
+async function observe(page:Page,context:BrowserContext){
+  const outbound:string[]=[],requests:string[]=[];
+  page.on('request',r=>requests.push(r.url()));
+  await context.route('**/*',r=>{
+    const u=new URL(r.request().url());
+    if(u.origin==='http://127.0.0.1:4173')return r.continue();
+    outbound.push(u.href);
+    return r.abort();
+  });
+  return {outbound,requests};
+}
+
+async function assertQuery(page:Page,hash:string,value:string){
+  await hashIs(page,hash);
+  await expect(query(page)).toHaveValue(value);
+  const scope=new URLSearchParams(hash.slice(hash.indexOf('?')+1)).get('country')||'';
+  await expect(country(page)).toHaveValue(scope);
+}
+
+async function enter(page:Page,value:string){
+  await query(page).fill(value);
+  await query(page).press('Enter');
+}
+
+for(const width of [1440,320]){
+  for(const repetition of [1,2,3]){
+    test(`${width}px native history never puts the single result’s text back into the three-result query, repetition ${repetition}`,async({page,context},info)=>{
+      const {outbound,requests}=await observe(page,context);
+      await page.setViewportSize({width,height:900});
+      await page.goto('/'+usList);
+      await assertQuery(page,usList,'GIR');
+      await expect(list(page).getByRole('status')).toHaveText('3 selected decisions in view');
+      if(width===1440&&repetition===1){
+        const res=await page.request.get('/build-manifest.json');
+        expect(res.ok()).toBe(true);
+        const body=await res.body();
+        const manifest=JSON.parse(body.toString());
+        expect(Object.keys(manifest.assets)).toHaveLength(4);
+        for(const [path,pin] of Object.entries(manifest.assets) as [string,{bytes:number,sha256:string}][]){
+          const source=await page.request.get('/'+path);
+          expect(source.ok()).toBe(true);
+          const bytes=await source.body();
+          expect(bytes.length).toBe(pin.bytes);
+          expect(createHash('sha256').update(bytes).digest('hex')).toBe(pin.sha256);
+        }
+        console.log('ROUTE SEARCH BUILD MANIFEST SHA-256 '+createHash('sha256').update(body).digest('hex'));
+        await info.attach('route-search-build-manifest',{path:'dist/build-manifest.json',contentType:'application/json'});
+      }
+      const loaded=requests.length;
+      await context.setOffline(true);
+      for(let turn=0;turn<2;turn++){
+        await enter(page,'K132076');
+        await assertQuery(page,single,'K132076');
+        await expect(query(page)).toBeFocused();
+        await expect(list(page).getByRole('status')).toHaveText('1 selected decision in view');
+        await expect(list(page).getByRole('article',{name:'K132076',exact:true})).toBeVisible();
+        await page.goBack();
+        await assertQuery(page,usList,'GIR');
+        await expect(query(page)).toBeFocused();
+        await expect(list(page).getByRole('status')).toHaveText('3 selected decisions in view');
+        await page.goForward();
+        await assertQuery(page,single,'K132076');
+        await expect(query(page)).toBeFocused();
+        await expect(list(page).getByRole('status')).toHaveText('1 selected decision in view');
+        await page.goBack();
+        await assertQuery(page,usList,'GIR');
+        await expect(query(page)).toBeFocused();
+        await expect(list(page).getByRole('status')).toHaveText('3 selected decisions in view');
+      }
+      expect(requests).toHaveLength(loaded);
+      expect(outbound).toEqual([]);
+    });
+  }
+
+  test(`${width}px active draft survives same-query scope/tab moves but not a different committed address`,async({page,context})=>{
+    const {outbound,requests}=await observe(page,context);
+    await page.setViewportSize({width,height:900});
+    await page.goto('/'+usList);
+    await assertQuery(page,usList,'GIR');
+    const loaded=requests.length;
+    await context.setOffline(true);
+    const draft='not submitted';
+    await query(page).fill(draft);
+    await assertQuery(page,usList,draft);
+    await expect(list(page).getByRole('status')).toHaveText('3 selected decisions in view');
+    await country(page).selectOption('FR');
+    await assertQuery(page,'#/products?q=GIR&country=FR',draft);
+    const organization=page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:/Organization/});
+    await organization.focus();
+    await organization.press('Enter');
+    await assertQuery(page,'#/organization?q=GIR&country=FR',draft);
+    await page.goBack();
+    await assertQuery(page,'#/products?q=GIR&country=FR',draft);
+    await page.goBack();
+    await assertQuery(page,usList,draft);
+    await query(page).press('Enter');
+    await assertQuery(page,'#/products?q=not+submitted&country=US',draft);
+    await expect(query(page)).toBeFocused();
+    await expect(list(page).getByRole('status')).toHaveText('0 selected decisions in view');
+    await page.goBack();
+    await assertQuery(page,usList,'GIR');
+    await expect(list(page).getByRole('status')).toHaveText('3 selected decisions in view');
+    await enter(page,'  GIR  ');
+    await assertQuery(page,usList,'GIR');
+    await expect(query(page)).toBeFocused();
+
+    await enter(page,'K212183');
+    const target='#/products?q=K212183&country=US';
+    await assertQuery(page,target,'K212183');
+    const link=page.getByRole('link',{name:/STA R Max 3, STA Compact Max 3/});
+    await expect(link).toHaveCount(1);
+    await link.focus();
+    await link.press('Enter');
+    await assertQuery(page,target+'&record=fda-decision-jpa-k212183','K212183');
+    await expect(page.getByRole('article',{name:'STA R Max 3, STA Compact Max 3',exact:true})).toBeFocused();
+    await expect(page.getByRole('region',{name:'FDA decision letter: page 1',exact:true})).toBeVisible();
+    await page.goBack();
+    await assertQuery(page,target,'K212183');
+    await expect(link).toBeFocused();
+    expect(requests).toHaveLength(loaded);
+    expect(outbound).toEqual([]);
+  });
+}
