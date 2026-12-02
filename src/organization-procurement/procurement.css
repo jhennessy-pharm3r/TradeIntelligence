@@ -1,0 +1,15 @@
+.org-procurement{border-top:1px solid #dce4eb;margin-top:1.1rem;padding:.9rem 0 0;min-width:0;overflow-wrap:anywhere}
+.org-procurement h3,.org-procurement h4{margin:0 0 .4rem}
+.org-procurement p{margin:.45rem 0;line-height:1.48}
+.org-procurement table{border-collapse:collapse;width:100%;font-size:.92rem;table-layout:fixed}
+.org-procurement caption{text-align:left;font-weight:700;padding:.35rem 0}
+.org-procurement th,.org-procurement td{padding:.44rem;text-align:left;border-bottom:1px solid #dce4eb;vertical-align:top}
+.org-procurement th:first-child{width:31%}
+.org-procurement td time{font-variant-numeric:tabular-nums;white-space:nowrap}
+.org-procurement small{display:block;margin-top:.2rem;line-height:1.36;color:#43586d}
+.org-procurement aside,.org-procurement-detail{margin-top:.7rem;padding:.65rem;border:1px solid #dce4eb;border-radius:.4rem;background:#f4f8fc}
+.org-procurement-detail h4{margin-top:.55rem}
+.org-procurement-detail dt{font-weight:700;margin-top:.45rem}
+.org-procurement-detail dd{margin:0}
+.org-procurement-detail ul{margin:.15rem 0;padding-inline-start:1.2rem}
+@media (max-width:440px){.org-procurement th,.org-procurement td{padding:.3rem .15rem}.org-procurement th:first-child{width:35%}.org-procurement table{font-size:.82rem}}
