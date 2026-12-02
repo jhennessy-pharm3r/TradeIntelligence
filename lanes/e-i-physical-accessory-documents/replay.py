@@ -13,13 +13,6 @@ INDEX_PATH = "data/stago/sds/index.json"
 INDEX_SHA = "92bbf41c5ae7f61a143d8211902b87692243db8b3c4da44289a9d826788e5117"
 SOURCES = {"stago_2025": (("2025-12-16", (49, 14))),
            "biocytex_2023": (("2023-04-27", (44, 11)))}
-# Five passive physical accessories, selected before searching; stable local
-# observations, not a claim of cross-edition device, regulator or market identity.
-ACCESSORIES = {"00741": ("sample container", "plastic", (7, 12, 15)),
-               "00760": ("micro reducer", "plastic", (7, 12)),
-               "00797": ("mini reducer", "plastic", (7, 12, 15)),
-               "00801": ("maxi reducer", "plastic", (7, 12, 15)),
-               "00802": ("microcup", "glass", (7, 12, 15))}
 DOCUMENTS = (
     {"id": "stago-corporate-catalogue-2024-05", "file": "stago-corporate-2024.pdf",
      "title": "Catalogue", "editionMonth": "2024-05", "hostScope": "Corporate website",
@@ -103,94 +96,33 @@ def index_replay(upstream):
     return summarize_index(index["records"], index["source_lists"])
 
 
-def classify(ref, lines, location):
-    """Text-only cue test, scoped to an allowlisted line and never returning source content."""
-    matches = [i for i, line in enumerate(lines) if re.match(r"\s*" + ref + r"\s+", line)]
-    if not matches:
-        return None
-    require(len(matches) == 1, f"{location}/{ref}: ambiguous REF row")
-    i = matches[0]
-    before = lines[:i]
-    anchor = [j for j, line in enumerate(before) if line.strip() == "Disposables"]
-    require(len(anchor) == 1, f"{location}/{ref}: missing exact Disposables section")
-    after = lines[anchor[0] + 1:i]
-    require(i - anchor[0] < 80 and not any("Spare parts" in t or "To order" in t for t in after),
-            f"{location}/{ref}: REF escaped the Disposables block")
-    # The cups' cells wrap onto the next line; for all other REF values only use
-    # the exact REF row. Patterns deliberately stop at broad nontechnical classes.
-    cell = lines[i + 1].strip() if ref == "00741" else lines[i].split(ref, 1)[1].strip()
-    if ref == "00802":
-        cue = re.match(r"Microtubes\s+in\s+\w+\s+glass\b", cell, flags=re.I)
-        return "glass" if cue else None
-    cue = re.match(r"Plastic\s+(?:cups|chimneys)\b", cell, flags=re.I)
-    return "plastic" if cue else None
-
-
-def catalogue_replay(originals):
-    documents, records = [], []
+def verify_document_fingerprints(originals):
+    """Verify bibliography fingerprints only; never open or extract page text."""
     for expected in DOCUMENTS:
         path = originals / expected["file"]
         raw = path.read_bytes()
         require(raw.startswith(b"%PDF-") and len(raw) == expected["bytes"]
                 and sha256(raw).hexdigest() == expected["sha256"],
                 f"{path.name}: original fingerprint not verified")
-        info = subprocess.check_output(["pdfinfo", str(path)], text=True)
-        require(re.search(r"(?m)^Pages:\s+76\s*$", info), f"{path.name}: unexpected page count")
-        def text(*args):
-            return subprocess.check_output(["pdftotext", "-layout", *args, str(path), "-"],
-                                           text=True, stderr=subprocess.DEVNULL)
-        colophon = text("-f", "76", "-l", "76")
-        year, month = expected["editionMonth"].split("-")
-        require(re.search(r"All rights reserved.*" + month + "/" + year + r"\s+-\s+Ref\. 27902\b",
-                          colophon), f"{path.name}: edition and rights statement changed")
-        # Scan REF-row starts for all pages, not just preselected positive pages.
-        # Discard page text immediately; no content is persisted or returned.
-        pages = text().split("\f")
-        require(len(pages) == 77 and not pages[-1].strip(), "PDF page boundary mismatch")
-        for ref, (role, material, expected_pages) in ACCESSORIES.items():
-            matched = []
-            for i, page in enumerate(pages[:-1], 1):
-                result = classify(ref, page.splitlines(), f"{path.name}:p{i}")
-                if result:
-                    require(result == material, f"{path.name}/{ref}: changed material")
-                    matched.append(i)
-            require(tuple(matched) == expected_pages, f"{path.name}/{ref}: changed exact REF/locator coverage")
-            records.append({"id": f"material-observation:{expected['id']}:{ref}",
-                            "sourceDocumentId": expected["id"], "ref": ref,
-                            "grain": "exact-printed-ref-per-edition",
-                            "role": role, "material": material, "pdfPages": matched,
-                            "section": "Disposables", "market": None})
-        safe_document = {key: value for key, value in expected.items() if key != "file"}
-        documents.append({**safe_document, "publisher": "Diagnostica Stago", "language": "English",
-                          "pageCount": 76, "editionLocator": "PDF page 76",
-                          "accessStatus": "original-bytes-verified",
-                          "reuseStatus": "all-rights-reserved-no-source-reproduction",
-                          "market": None})
-    return {"schemaVersion": 1, "observedOn": "2026-12-02", "documents": documents,
-            "records": records, "selectedEditionRefPairs": 10, "verifiedEditionRefPairs": len(records),
-            "uniqueExactRefs": len(ACCESSORIES),
-            "verifiedPageOccurrences": sum(len(r["pdfPages"]) for r in records),
-            "unresolvedEditionRefPairs": 10 - len(records), "rejectedEditionRefPairs": 0,
-            "runtimeAdmission": "pending-independent-rights-and-evidence-review"}
+    return len(DOCUMENTS)
 
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--upstream", required=True)
-    cli.add_argument("--catalogues", type=Path, required=True)
-    cli.add_argument("--write", action="store_true", help="Refresh tracked JSON only after reviewing exact inputs")
+    cli.add_argument("--catalogues", type=Path, help="Optional: verify already-retained original byte fingerprints")
+    cli.add_argument("--write", action="store_true", help="Refresh the tracked index aggregate only after input review")
     args = cli.parse_args()
-    products, index = catalogue_replay(args.catalogues), index_replay(args.upstream)
-    for path, receipt in ((HERE / "material-observations.json", products),
-                          (HERE.parents[1] / "src" / "sds-index-pointer-breakdown.json", index)):
-        if args.write:
-            path.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
-        else:
-            require(json.loads(path.read_text(encoding="utf-8")) == receipt, f"tracked receipt changed: {path.name}")
-    print(json.dumps({"indexPointerRows": index["pointerRows"], "indexDistinctStrings": index["distinctExactStrings"],
-                      "catalogueOriginals": len(products["documents"]),
-                      "verifiedMaterialEditionRefPairs": products["verifiedEditionRefPairs"],
-                      "verifiedPageOccurrences": products["verifiedPageOccurrences"]}))
+    index = index_replay(args.upstream)
+    path = HERE.parents[1] / "src" / "sds-index-pointer-breakdown.json"
+    if args.write:
+        path.write_text(json.dumps(index, indent=2) + "\n", encoding="utf-8")
+    else:
+        require(json.loads(path.read_text(encoding="utf-8")) == index, f"tracked receipt changed: {path.name}")
+    result = {"indexPointerRows": index["pointerRows"], "indexDistinctStrings": index["distinctExactStrings"]}
+    if args.catalogues:
+        result["existingOriginalCatalogueFingerprints"] = verify_document_fingerprints(args.catalogues)
+    print(json.dumps(result))
 
 
 if __name__ == "__main__":

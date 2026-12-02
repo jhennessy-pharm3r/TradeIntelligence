@@ -40,7 +40,7 @@ test('the packaged SDS reader omits repository-only portal probes and lookup ide
   const response=await page.request.get(new URL(script,page.url()).href);
   expect(response.ok()).toBe(true);
   const js=await response.text();
-  for(const marker of ['countrySelection','portalSha256','individualOriginalVerified','tx_sanotices_pi1','mypersonal.stago.com','service-unavailable','00973','00975','catalogue_reference','material-observation:stago-corporate-catalogue-2024-05']){
+  for(const marker of ['countrySelection','portalSha256','individualOriginalVerified','tx_sanotices_pi1','mypersonal.stago.com','service-unavailable','00973','00975','catalogue_reference','stago-corporate-catalogue-2024-05']){
     expect(js).not.toContain(marker);
   }
 });
