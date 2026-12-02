@@ -32,7 +32,7 @@ import {FdaDeNovoEvidence} from './FdaDeNovoEvidence';
 import {TcoagCroHistory} from './TcoagCroHistory';
 import {HemoSonicsCompletion} from './HemoSonicsCompletion';
 import {EofInvimaLotNotices} from './EofInvimaLotNotices';
-import {UtHealthOrderEvidence} from './UtHealthOrderEvidence';
+import {PublicProcurementEvidence} from './PublicProcurementEvidence';
 import {SdsIndexCoverage} from './SdsIndexCoverage';
 import {MarketEvidenceDetails} from './MarketEvidence';
 import {RefusalChargeEvidence} from './RefusalChargeEvidence';
@@ -179,7 +179,7 @@ function App(){
             {route.page==='trade'&&<GermanyRefusalReport/>}
             {route.page==='trade'&&<TradeReferenceEntry returnHref={routeHref(route)}/>}
             {route.page==='evidence'&&<><EvidenceGlossary route={route}/><PartnerLeadEvidence route={route}/></>}
-            {route.page==='products'&&!route.record&&<UtHealthOrderEvidence route={route}/>}
+            {route.page==='products'&&!route.record&&<PublicProcurementEvidence route={route}/>}
             {route.page==='products'&&!route.record&&<FdaDeNovoEvidence route={route}/>}
             {route.page==='products'&&!route.record&&<FdaHistoricalDecisionEvidence route={route}/>}
             <section className="ledger" aria-labelledby="findings"><div className="ledger-title"><div><p className="kicker">TRACEABLE FINDINGS</p><h2 id="findings" ref={findingsHeading} tabIndex={-1}>{route.page==='evidence'?'Public evidence records':'Findings you can verify'}</h2></div><span aria-live="polite">{visible.length} {visible.length===1?'record':'records'} in view</span></div>
