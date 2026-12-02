@@ -186,3 +186,37 @@ for(const width of [1440,320]){
     expect(outbound).toEqual([]);
   });
 }
+
+for(const width of [1440,320]){
+  test(`${width}px native history discards a prior-query draft without taking focus from Search`,async({page,context})=>{
+    const {outbound,requests}=await observe(page,context);
+    await page.setViewportSize({width,height:900});
+    await page.goto('/'+usList);
+    await assertQuery(page,usList,'GIR');
+    await expect(list(page).getByRole('status')).toHaveText('3 selected decisions in view');
+    const loaded=requests.length;
+    await context.setOffline(true);
+    const submit=page.getByRole('search').getByRole('button',{name:'Search',exact:true});
+    await query(page).fill('K132076');
+    await query(page).press('Tab');
+    await expect(submit).toBeFocused();
+    await submit.press('Enter');
+    await assertQuery(page,single,'K132076');
+    await expect(submit).toBeFocused();
+    await expect(list(page).getByRole('status')).toHaveText('1 selected decision in view');
+    await query(page).fill('unsent edit');
+    await query(page).press('Tab');
+    await expect(submit).toBeFocused();
+    await assertQuery(page,single,'unsent edit');
+    await page.goBack();
+    await assertQuery(page,usList,'GIR');
+    await expect(submit).toBeFocused();
+    await expect(list(page).getByRole('status')).toHaveText('3 selected decisions in view');
+    await page.goForward();
+    await assertQuery(page,single,'K132076');
+    await expect(submit).toBeFocused();
+    await expect(list(page).getByRole('status')).toHaveText('1 selected decision in view');
+    expect(requests).toHaveLength(loaded);
+    expect(outbound).toEqual([]);
+  });
+}
