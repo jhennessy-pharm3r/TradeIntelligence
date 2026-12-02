@@ -28,7 +28,7 @@ test('mobile search/filter and unavailable coverage do not fabricate records',as
   await page.screenshot({path:'test-results/mobile-overview.png',fullPage:true});
 });
 test('malformed release is not rendered',async({page})=>{
-  await page.route('**/data/release.json',route=>route.fulfill({json:{schemaVersion:'untrusted'}}));
+  await page.route(/\/data\/release\.json\?v=[a-f0-9]{64}$/,route=>route.fulfill({json:{schemaVersion:'untrusted'}}));
   await page.goto('/');
   await expect(page.getByRole('alert')).toContainText('could not be loaded');
   await expect(page.getByText('FDP Assay-20 Test Kit')).toHaveCount(0);

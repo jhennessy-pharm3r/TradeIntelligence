@@ -9,7 +9,7 @@ test('production browser downloads the same publicly visible scoped findings as 
     outbound.push(url.href);return route.abort();
   });
   await page.setViewportSize({width:320,height:820});
-  const released=page.waitForResponse(/\/data\/release\.json$/);
+  const released=page.waitForResponse(/\/data\/release\.json\?v=[a-f0-9]{64}$/);
   await page.goto('/#/evidence?q=00801&country=VN');
   const {releaseId}=await(await released).json();
   const panel=page.getByRole('region',{name:'Download evidence in view'});
