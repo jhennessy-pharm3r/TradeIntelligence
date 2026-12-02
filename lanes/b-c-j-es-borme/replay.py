@@ -66,6 +66,7 @@ def verify_rights(raw):
         ATTRIBUTION,
         "Debe mencionarse la fecha de la última actualización",
         "Toda modificación o adaptación llevada a cabo sobre los documentos deberá identificarse como tal",
+        "Cuando los documentos contengan datos de carácter personal, su reutilización",
     ):
         require(fragment in text, "expected AEBOE reuse scope and attribution not found")
 
@@ -133,7 +134,7 @@ def build(roster, originals):
         "historicalObservation": obs, "gazetteNotices": notices,
         "reuse": {"url": RIGHTS_URL, "archiveFile": "rights", "bytes": RIGHTS_PIN[0], "sha256": RIGHTS_PIN[1],
                   "locators": ["Condiciones de reutilización: Primera.1, Tercera.1 and Tercera.3.2",
-                               "Cuarta.1–8 and Quinta", "Sobre el diario oficial BORME (electronic edition since 2009)"],
+                               "Cuarta.1–9 and Quinta", "Sobre el diario oficial BORME (electronic edition since 2009)"],
                   "attribution": ATTRIBUTION, "publisherHomepage": "https://www.boe.es",
                   "adaptation": "Minimal fields extracted and dates normalized; not an official republication."},
         "limits": [
