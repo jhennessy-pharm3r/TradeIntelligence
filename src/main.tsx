@@ -12,6 +12,7 @@ import {OriginalFdaRefusalArchiveAudit} from './OriginalFdaRefusalArchiveAudit';
 import {FdaRoleScreen} from './FdaRoleScreen';
 import {FdaRegistrationReference} from './FdaRegistrationReference';
 import {MhraPardGuidance} from './MhraPardGuidance';
+import {CaLicenceReference} from './CaLicenceReference';
 import {ProductPassports} from './ProductPassports';
 import {ProductRegisterCoverage} from './ProductRegisterCoverage';
 import {EvidenceExport} from './EvidenceExport';
@@ -223,6 +224,7 @@ function App(){
             {route.page==='regulation'&&!route.record&&<EofInvimaLotNotices route={route}/>}
             {route.page==='regulation'&&!route.record&&<FdaRegistrationReference route={route}/>}
             {route.page==='regulation'&&!route.record&&<MhraPardGuidance route={route}/>}
+            {route.page==='regulation'&&!route.record&&<CaLicenceReference route={route}/>}
             {route.page==='regulation'&&<FdaRoleScreen/>}
             {route.page==='trade'&&<GermanyRefusalReport/>}
             {route.page==='trade'&&<TradeReferenceEntry returnHref={routeHref(route)}/>}
