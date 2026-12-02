@@ -1,4 +1,4 @@
-import React, {useEffect,useState} from 'react';
+import React, {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {flushSync} from 'react-dom';
 import {parseRoute,routeHref,selectClaims,validateRelease,summarizeEvidence,catalogueFileClaims,topics, type Route,type Release,type Topic} from './model';
@@ -54,6 +54,7 @@ import {OrganizationAnalytics} from './OrganizationAnalytics';
 import {DashboardTradeRegister} from './DashboardTradeRegister';
 import {ProductAnalytics} from './ProductAnalytics';
 import {GeographicAtlas} from './atlas/GeographicAtlas';
+import {readAtlasWorkspace,writeAtlasWorkspace} from './atlas/atlas-location';
 import {atlasIsAvailable,dashboardGeography,dashboardRouteHref,dashboardScopeHref} from './dashboard-route';
 
 const sections: Record<'overview'|Topic,string>={overview:'Executive brief',organization:'Organization',products:'Products & materials',trade:'Global trade',partners:'Trading partners',regulation:'Regulatory exposure',evidence:'Evidence library'};
@@ -79,7 +80,6 @@ function App(){
     const target={...route,page:moved.topic};
     window.history.replaceState(window.history.state,'',routeHref(target));setRoute(target);
   },[route,release,setRoute]);
-  useEffect(()=>{document.title=sections[route.page]+' · Pharm3r Trade Intelligence';},[route.page]);
   const go=(next:Partial<Route>,submitted=false)=>{
     // The visible URL may already have moved before its hashchange is delivered.
     const target={...parseRoute(location.hash),record:'',...next};
@@ -108,7 +108,22 @@ function App(){
   },[rememberFindingOpener,setRoute]);
   const source=detail&&release?.sources.find(s=>s.id===detail.sourceId);
   const filtering=!!(route.q||route.jurisdiction);
-  const layoutLink=(page:Route['page'],record='')=>dashboardRouteHref({...route,page,record},geography);
+  const workspaceRequested=atlasIsAvailable(route.page)&&readAtlasWorkspace(dashboardHash).workspace;
+  const atlasWorkspace=workspaceRequested&&!route.record;
+  useEffect(()=>{document.title=(atlasWorkspace?'Geographic workspace':sections[route.page])+' · Pharm3r Trade Intelligence';},[atlasWorkspace,route.page]);
+  const previousWorkspace=useRef({page:route.page,record:route.record,active:atlasWorkspace});
+  const workspaceTitle=useRef<HTMLHeadingElement>(null);
+  const workspaceEntry=useRef<HTMLAnchorElement>(null);
+  useLayoutEffect(()=>{
+    const prior=previousWorkspace.current;
+    previousWorkspace.current={page:route.page,record:route.record,active:atlasWorkspace};
+    // Do not supersede exact record opener restoration on native Back.
+    if(prior.page===route.page&&!prior.record&&!route.record&&prior.active!==atlasWorkspace)
+      (atlasWorkspace?workspaceTitle.current:workspaceEntry.current)?.focus();
+  },[atlasWorkspace,route.page,route.record]);
+
+  const layoutLink=(page:Route['page'],record='')=>workspaceRequested&&route.record&&!record&&page===route.page?
+    dashboardScopeHref({...route,page,record},dashboardHash):dashboardRouteHref({...route,page,record},geography);
   const selectGeography=(value:string)=>{
     const href=carryAnalysisParams(dashboardRouteHref(parseRoute(location.hash),value),location.hash);
     if(href!==location.hash)location.hash=href;
@@ -137,8 +152,9 @@ function App(){
       <div className="workspace">
         <header><div>INTELLIGENCE WORKSPACE <span>/</span> STAGO</div><div className="badge">PUBLIC DATA PILOT</div></header>
         <main id="content" ref={mainNode} tabIndex={-1} onClickCapture={onFindingLink}>
-          <div className="hero"><p className="kicker">STAGO PUBLIC INTELLIGENCE</p><h1>{route.page==='overview'?'Executive brief':sections[route.page]}</h1>
-          <p>{route.page==='overview'?'What public records show about Stago’s products, operations and trade. Follow each finding to its source, and see what is still unknown.':questions[route.page]}</p></div>
+          <div className="hero"><p className="kicker">STAGO PUBLIC INTELLIGENCE</p><h1 ref={workspaceTitle} tabIndex={atlasWorkspace?-1:undefined}>{atlasWorkspace?'Geographic workspace':route.page==='overview'?'Executive brief':sections[route.page]}</h1>
+          <p>{atlasWorkspace?'Explore eligible country and address evidence without assuming a facility or trade route.':route.page==='overview'?'What public records show about Stago’s products, operations and trade. Follow each finding to its source, and see what is still unknown.':questions[route.page]}</p>
+          {release&&atlasIsAvailable(route.page)&&!route.record&&!atlasWorkspace&&<p><a ref={workspaceEntry} className="atlas-view-link" href={writeAtlasWorkspace(dashboardHash,{workspace:true})}>Open geographic workspace</a></p>}</div>
           {problem&&<div className="notice" role="alert"><strong>The evidence release could not be loaded.</strong> No records are shown until it passes validation. <button onClick={()=>retry(attempt+1)}>Try again</button></div>}
           {!problem&&!release&&<p role="status">Loading the documented public release…</p>}
           {release&&<>
@@ -152,6 +168,7 @@ function App(){
             </form>
 
 
+            {atlasWorkspace?atlas:<>
             <EnterpriseDashboard release={release} route={route} visible={visible} geography={geography}
               atlas={route.page!=='overview'?atlas:undefined}
               analysis={route.page==='organization'?<OrganizationAnalytics release={release} route={route} visible={visible} hrefFor={target=>dashboardRouteHref(target,geography)}/>:route.page==='products'?<ProductAnalytics release={release} route={route}/>:undefined}
@@ -197,7 +214,7 @@ function App(){
             {route.page==='organization'&&!route.record&&<EsBormeRegisteredOffice route={route}/>}
             {route.page==='organization'&&!route.record&&<OrganizationCandidateRoster route={route}/>}
             {route.page==='organization'&&!route.record&&<OrganizationStructure claims={visible} route={route} renderLink={relatedLink}/>}
-            {route.page==='organization'&&(!route.record||facilityRecord)&&<FdaFacilityEvidence route={route} record={facilityRecord}/>}
+            {route.page==='organization'&&(!route.record||facilityRecord)&&<FdaFacilityEvidence route={route} record={facilityRecord} closeHref={workspaceRequested?dashboardScopeHref({...route,record:''},dashboardHash):undefined}/>}
             {route.page==='products'&&!route.record&&<ProductRegisterCoverage route={route}/>}
             {route.page==='products'&&!route.record&&<ProductPassports release={release} route={route} renderLink={relatedLink}/>}
             {route.page==='regulation'&&!route.record&&<EofInvimaLotNotices route={route}/>}
@@ -243,6 +260,7 @@ function App(){
               const records=recordsBySource.get(s.id)!;
               return <li key={s.id}><a data-finding-opener={'source:'+s.id} href={layoutLink('evidence',records[0].id)} aria-label={records[0].catalogueScope?s.title+' · Read REF '+records[0].relatedKey+' in app':undefined}><div><small>{s.publisher} · {s.accessMethod==='original-bytes'?'Original bytes verified':s.accessMethod==='official-index'?'Official indexed record':'First-party record'}</small><strong>{s.title}</strong></div><span>{records.length} {records.length===1?'finding':'findings'} ↗</span></a></li>;
             })}</ul>:<p className="empty">No public sources match these filters.</p>}</section>}
+            </>}
             <footer>Release {release.releaseId} <span>·</span> Evidence through {release.asOf} <span>·</span> <a href={layoutLink('evidence')}>Evidence and definitions</a></footer>
           </>}
         </main>

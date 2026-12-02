@@ -1,0 +1,44 @@
+{
+  "dataset": "Natural Earth 1:50m Populated Places (simple) v5.1.2",
+  "publisherPage": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-populated-places/",
+  "terms": "https://www.naturalearthdata.com/about/terms-of-use/",
+  "rights": "Public domain",
+  "publisherArchive": {
+    "url": "https://naturalearth.s3.amazonaws.com/50m_cultural/ne_50m_populated_places_simple.zip",
+    "bytes": 133631,
+    "sha256": "a6ebb4be4672de4cd2b94b04cdc9a1bd5a5cb684d28c0e75f535152e5f07a296",
+    "members": {
+      "ne_50m_populated_places_simple.README.html": {
+        "bytes": 39371,
+        "sha256": "a6fce92e9054b9b8e91f6a7a5ce53a0a0d596d19d6357db383fbf91f9ee58af7"
+      },
+      "ne_50m_populated_places_simple.VERSION.txt": {
+        "bytes": 7,
+        "sha256": "e8ef5da9b7349aba6cf129a53a5e5367e56b3b734c03e0377b8b700e97b669e1"
+      },
+      "ne_50m_populated_places_simple.cpg": {
+        "bytes": 5,
+        "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824"
+      },
+      "ne_50m_populated_places_simple.dbf": {
+        "bytes": 1900044,
+        "sha256": "73ffbcb50c46a7de88c136e928eb1169799d3d0c1ffe8e73d5cbc14f2b20e102"
+      },
+      "ne_50m_populated_places_simple.prj": {
+        "bytes": 145,
+        "sha256": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4"
+      },
+      "ne_50m_populated_places_simple.shp": {
+        "bytes": 35128,
+        "sha256": "7905159f310ba6e803ea4a44fe1e279cab517b90ee199a265ad3e1a3ba3751b7"
+      },
+      "ne_50m_populated_places_simple.shx": {
+        "bytes": 10108,
+        "sha256": "339fcc9d4637a346ff1ec82880e7507ffd89dad2f86f902f715d997d6e54faed"
+      }
+    }
+  },
+  "immutableParserCommit": "f1890d9f152c896d250a77557a5751a93d494776",
+  "sourceCount": 1251,
+  "selection": "Scale rank 0–2, Admin-0 capital, or Germany (DE); general place labels only."
+}

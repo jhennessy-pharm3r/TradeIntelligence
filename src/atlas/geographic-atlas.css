@@ -100,3 +100,40 @@
   .atlas-table-wrap { max-height: none; }
 }
 .atlas-row-name{display:block;margin-bottom:.15rem}
+
+.atlas-view-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; }
+.atlas-view-link {
+  display:inline-flex; align-items:center; min-height:2.4rem; border-radius:.55rem;
+  padding:.25rem .73rem; background:#255655; color:#fff; border:1px solid #255655;
+  font-size:.86rem; font-weight:670; text-decoration:none;
+}
+.atlas-view-link:hover { background:#1b4442; color:#fff; }
+.atlas-view-link:focus-visible { outline:3px solid #ac542f; outline-offset:2px; }
+.atlas-panel-closed .atlas-main { grid-template-columns:minmax(0,1fr); }
+.geographic-atlas-workspace .atlas-main { grid-template-columns:minmax(0,2.05fr) minmax(15rem,1fr); }
+.geographic-atlas-workspace .atlas-panel-closed .atlas-main { grid-template-columns:minmax(0,1fr); }
+.geographic-atlas-workspace .atlas-map { height:clamp(26rem,63vh,48rem); }
+.atlas-side[hidden] { display:none; }
+.atlas-selection { margin:.5rem 0; padding:.5rem; background:#f5ebe5; border-radius:.5rem; }
+.atlas-locate { margin:.35rem 0; }
+.atlas-legend .atlas-legend-point { border-radius:50%; border-color:#5b3126; }
+.atlas-map .leaflet-pane > svg path.atlas-address-point { pointer-events:auto; cursor:pointer; }
+.atlas-map .leaflet-tooltip {
+  position:absolute; top:0; left:0; white-space:nowrap; pointer-events:none;
+  user-select:none; z-index:640;
+}
+.atlas-map .atlas-context-label { font-size:.76rem; color:#26464d; text-shadow:1px 1px 1px #edf4f3,-1px -1px 1px #edf4f3; }
+.atlas-map .atlas-context-country { font-weight:700; }
+.atlas-map .atlas-context-place { font-weight:520; }
+.atlas-map .atlas-point-tooltip {
+  padding:.32rem .5rem; background:#fbf1ea; color:#4f2e21; border:1px solid #b27e65;
+  white-space:normal; width:max-content; max-width:min(220px,80vw); border-radius:.35rem; font-size:.77rem;
+}
+@media (max-width:760px) {
+  .geographic-atlas-workspace .atlas-main { grid-template-columns:minmax(0,1fr); }
+  .geographic-atlas-workspace .atlas-map { height:clamp(17rem,53vh,31rem); }
+}
+
+.atlas-map .atlas-point-tooltip strong, .atlas-map .atlas-point-tooltip strong+span { display:block; }
+.atlas-map path.atlas-address-point:focus:not(:focus-visible) { outline:none; }
+.atlas-map path.atlas-address-point:focus-visible { outline:3px solid #ac542f; outline-offset:2px; }

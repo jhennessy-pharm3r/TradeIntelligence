@@ -1,0 +1,15 @@
+{
+  "id": "fda-facility-3003943960",
+  "country": "DE",
+  "oid": "DENW17HK0000Rpgl",
+  "sourceArchiveSHA256": "ff62bfc23a798f67a2371fa241ceec716a2275297a2706f88e94912a28043fce",
+  "sourceCRS": "EPSG:25832",
+  "easting": "488839.640",
+  "northing": "5764645.735",
+  "displayCRS": "OGC:CRS84 (WGS 84 longitude, latitude)",
+  "displayOperation": "EPSG:1149",
+  "longitude": 8.83732,
+  "latitude": 52.03232,
+  "horizontalAccuracyMetres": null,
+  "role": "public mapped business address"
+}

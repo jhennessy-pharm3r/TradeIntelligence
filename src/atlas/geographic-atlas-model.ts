@@ -1,17 +1,19 @@
 import {facilityArchive,selectFacilityEvidence} from '../fda-facility-evidence.ts';
 import {productRegisterCoverage} from '../product-register-coverage.ts';
 import {routeHref,selectClaims,type Release,type Route} from '../model.ts';
+import {mappedAddressAtlasRows,type AtlasPoint} from './mapped-address-atlas.ts';
 import {ft900ContextScope} from '../ft900-context-scope.ts';
 import issues2026 from '../../lanes/k-i-ft900-2026-vintage-cohort/runtime.json' with {type:'json'};
 import q4Issues from '../ft900-q4-2025.runtime.json' with {type:'json'};
 import janSep2025Issues from '../ft900-jan-sep-2025.runtime.json' with {type:'json'};
 
-export const atlasLayerIds=['filed-address','market-register','reported-market-role','refusal-jurisdiction','national-context',
-  'operating-site','company-trade','upstream-reported','hazard'] as const;
+export const atlasLayerIds=['filed-address','mapped-business-address','market-register','reported-market-role','refusal-jurisdiction','national-context',
+  'operating-site','external-partner','company-trade','upstream-reported','hazard'] as const;
 export type AtlasLayerId=typeof atlasLayerIds[number];
 export type AtlasRow={
   id:string;country:string|null;label:string;role:string;grain:string;publisher:string;
   date:string|null;dateLabel:string;limit:string;href:string;locator:string;
+  point?:AtlasPoint;searchAliases?:string[];
   measure?:{matching:number;reviewed:number;unit:string};
 };
 export type AtlasLayer={
@@ -25,7 +27,7 @@ export const defaultAtlasLayer=(page:Route['page']):AtlasLayerId=>page==='trade'
 const ftLatest=issues2026.at(-1)!;
 const us='US';
 
-export function selectAtlasCohort(release:Release,route:Route,country:string):AtlasLayer[]{
+export function selectAtlasCohort(release:Release,route:Route,country:string,releaseHash=''):AtlasLayer[]{
   if(!atlasPages.some(p=>p===route.page)||route.record)return [];
   const allowed=(code:string)=>!route.jurisdiction||route.jurisdiction===code;
   const as=(page:Route['page'],jurisdiction=route.jurisdiction):Route=>({...route,page,jurisdiction,record:''});
@@ -80,6 +82,9 @@ export function selectAtlasCohort(release:Release,route:Route,country:string):At
   return [
     layer('filed-address','FDA filed addresses','Colors show countries on FDA-filed addresses, not site positions. Unassigned FEIs are table-only.',
       allowed(us)?'available':'outside-filter',addresses),
+    layer('mapped-business-address','Mapped business addresses',
+      'A separately checked German address matches an exact U.S. FDA filing. Neither source locates a verified operating site, proves occupancy or assesses hazard.',
+      allowed(us)?'available':'outside-filter',mappedAddressAtlasRows(route,releaseHash)),
     layer('market-register','Market register observations','Separate filing/register observations; row units differ by authority and are never added together. Not current sales or authorization.',
       !route.jurisdiction||['CA','BR','IT','TW'].includes(route.jurisdiction)?'available':'outside-filter',registers),
     layer('reported-market-role','Reported market roles','Saudi SFDA notice jurisdiction only; combined roles do not establish actual distribution, trade or a verified external partner.',
@@ -89,6 +94,7 @@ export function selectAtlasCohort(release:Release,route:Route,country:string):At
     layer('national-context','National trade context','As-issued, national aggregate publications; no company values or routes. Independent national statistics do not support a company search.',
       ftScope==='visible'?'available':'outside-filter',context),
     layer('operating-site','Verified operating sites','No eligible operating-site coordinates admitted. A public address does not prove occupancy or onsite activity.','not-assessed'),
+    layer('external-partner','Verified external partners','A point requires exact legal identity, dated independent affiliation, documented commercial role, and verified public location. No point qualifies.','not-assessed'),
     layer('company-trade','Verified company trade','No independently admitted company shipment observations with verified endpoints; unknown is not no trade.','not-assessed'),
     layer('upstream-reported','Upstream-reported trade','The archive calendar records upstream availability, not eligible country flows or endpoints.','not-assessed'),
     layer('hazard','Facility hazard evidence','No verified site-to-hazard linkage in this atlas; absence of a layer is not absence of exposure.','not-assessed'),

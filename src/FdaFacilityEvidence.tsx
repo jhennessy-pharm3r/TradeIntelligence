@@ -12,7 +12,7 @@ import {facilityArchive,selectFacilityEvidence,type FacilityEvidenceRecord} from
 
 declare const __RELEASE_CONTENT_SHA256__: string;
 
-export function FdaFacilityEvidence({route,record}:{route:Route;record?:FacilityEvidenceRecord}){
+export function FdaFacilityEvidence({route,record,closeHref}:{route:Route;record?:FacilityEvidenceRecord;closeHref?:string}){
   const detailRef=useRef<HTMLElement>(null);
   useEffect(()=>{
     const detail=detailRef.current;
@@ -36,7 +36,7 @@ export function FdaFacilityEvidence({route,record}:{route:Route;record?:Facility
     {!record&&<FacilityCountryCoverage records={matches} selection={selection} choose={selection=>setCountryView({scope,selection})}
       outlinesOpen={outlinesOpen} setOutlinesOpen={setOutlinesOpen}/>}
     {record?<article key={record.id} ref={detailRef} tabIndex={-1} className="detail" aria-labelledby="fda-facility-record-title">
-      <a className="close" href={routeHref({...route,record:''})}>Close facility detail</a>
+      <a className="close" href={closeHref??routeHref({...route,record:''})}>Close facility detail</a>
       <p className="kicker">FDA ESTABLISHMENT ID · {record.fei}</p>
       <h3 id="fda-facility-record-title">{record.kind==='facility'?record.name:'Unresolved in this snapshot'}</h3>
       {record.kind==='facility'?<>
