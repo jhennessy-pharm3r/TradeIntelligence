@@ -1,0 +1,37 @@
+{
+  "releaseAnchor": {
+    "claimId": "org-hemosonics",
+    "sourceId": "stago-ato",
+    "year": "2017"
+  },
+  "statement": {
+    "publisher": "HemoSonics",
+    "groupAsNamed": "Stago Group",
+    "targetAsNamed": "HemoSonics LLC",
+    "announcedOn": "2017-05-30",
+    "locator": "Company news article 436: heading, displayed date and first paragraph",
+    "exactLegalClosingDate": null,
+    "exactLegalBuyerVehicle": null,
+    "url": "https://hemosonics.com/news/stago-group-acquires-hemosonics-llc/",
+    "captures": [
+      {
+        "retrievedUtc": "2026-12-02T02:24:45Z",
+        "sha256": "64d87b088dc32b125a293ad85dd7dfa79bf7bd81f440c7d05682ec6f5b71ef59"
+      },
+      {
+        "retrievedUtc": "2026-12-02T02:25:09Z",
+        "sha256": "242cc953c87ff93702394c5ac8cdb68681278042fa67f39846c7635ca7869e1a"
+      }
+    ]
+  },
+  "advisor": {
+    "publisher": "Ferghana Partners",
+    "physicalPage": 1,
+    "locator": "News release heading, dated opening and completion clause",
+    "url": "https://www.ferghanapartners.com/wp-content/uploads/2017/05/StagoGroupAcquiresHemoSonicsLLC.pdf",
+    "capture": {
+      "retrievedUtc": "2026-12-02T02:24:43Z",
+      "sha256": "23be1055d80db719ad132f59edf8e46c620125d2cae5b76fb8a45ee6ad8b3bda"
+    }
+  }
+}
