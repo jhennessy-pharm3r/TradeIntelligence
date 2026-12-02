@@ -59,7 +59,7 @@ export function MdallLicenceReferenceLink({scope}:{scope:MdallScope}){
     return ()=>window.removeEventListener('popstate',forward,true);
   },[hash,id]);
   if(!id)return null;
-  return <p><a data-mdall-licence-bridge={id} href={cleanDocumentHref(canadianLicenceReferenceHref)}
+  return <p><a data-mdall-licence-bridge={id} rel="noreferrer" href={cleanDocumentHref(canadianLicenceReferenceHref)}
     onClick={event=>followReference(event,id)}>Compare Canadian device and establishment record types</a>.{' '}
     This general reference does not evaluate this device or establish a company’s establishment licence.</p>;
 }

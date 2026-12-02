@@ -62,7 +62,7 @@ export function CaLicenceReference({route}:{route:Route}){
         <p><a href={display.rightsLinks.federalLaw} target="_blank" rel="noreferrer">Federal law reproduction terms (new tab)</a>
           {' · '}<a href={display.rightsLinks.guidance} target="_blank" rel="noreferrer">Canada.ca content terms (new tab)</a></p>
       </details>
-      {productReturn&&<p><a href={productReturn.href} onClick={productReturn.goBack}>Back to the Health Canada licence–device evidence</a></p>}
+      {productReturn&&<p><a href={productReturn.href} onClick={productReturn.goBack} rel="noreferrer">Back to the Health Canada licence–device evidence</a></p>}
       <p><a href={routeHref({...route,jurisdiction:''})}>Return to all evidence jurisdictions</a></p>
     </>}
   </section>;

@@ -16,6 +16,7 @@ const resolved=(link:Locator)=>link.evaluate((a:HTMLAnchorElement)=>a.href);
 const clean=(origin:string,path:string,hash:string)=>origin+path+hash;
 
 let subpathServer:Server, subpathOrigin:string;
+const documentRequests:{path:string;referer:string|undefined}[]=[];
 test.beforeAll(async()=>{
   // Run the exact dist bytes at a real Pages-style HTTP mount. Request
   // interception would change document/history semantics in some browsers.
@@ -25,6 +26,7 @@ test.beforeAll(async()=>{
     const pathname=new URL(request.url??'/', 'http://127.0.0.1').pathname;
     const asset=pathname===mount?'index.html':pathname.startsWith(mount)?pathname.slice(mount.length):'';
     if(!Object.hasOwn(assets,asset)){response.writeHead(404).end();return;}
+    if(pathname===mount)documentRequests.push({path:request.url??'',referer:request.headers.referer});
     const type=asset.split('.').at(-1) as keyof typeof media;
     response.writeHead(200,{'Content-Type':media[type]}).end(readFileSync('dist/'+asset));
   });
@@ -117,22 +119,43 @@ test('shared target is generic, and neither unrelated scopes nor a same-device o
   await expect(page.getByRole('link',{name:backName})).toHaveCount(0);
 });
 
-test('modifier navigation uses the clean absolute targets without adding a local bridge entry',async({page,context})=>{
-  await page.goto('/'+outerSentinel+'#/products?q=DIAGNOSTICA+STAGO&country=CA&record='+first);
-  const origin=new URL(page.url()).origin;
+test('modifier new tabs share clean absolute targets and send no Referer',async({page,context})=>{
+  const sourceUrl=clean(subpathOrigin,mount+outerSentinel,'#/products?q=DIAGNOSTICA+STAGO&country=CA&record='+first);
+  await page.goto(sourceUrl);
   const opener=page.getByRole('link',{name:openingName});
+  await expect(opener).toHaveAttribute('rel','noreferrer');
+  // Positive control: this same-origin HTTP collector observes a source outer
+  // query when a normal browser new tab has no referrer protection.
+  const controlLabel='Test collector positive control';
+  await page.evaluate(({href,label})=>{
+    const control=document.createElement('a');
+    control.href=href;control.textContent=label;document.body.append(control);
+  },{href:clean(subpathOrigin,mount+'?control=default-policy',referenceHref),label:controlLabel});
+  const control=page.getByRole('link',{name:controlLabel});
+  const [controlTab]=await Promise.all([context.waitForEvent('page'),control.click({modifiers:['Control']})]);
+  await control.evaluate(node=>node.remove());
+  await expect(controlTab.getByRole('region',{name:refTitle,exact:true})).toBeVisible();
+  expect(documentRequests.at(-1)).toEqual({path:mount+'?control=default-policy',referer:subpathOrigin+mount+outerSentinel});
+  await controlTab.close();
+
+  const beforeReference=documentRequests.length;
   const [referenceTab]=await Promise.all([context.waitForEvent('page'),opener.click({modifiers:['Control']})]);
   const reference=referenceTab.getByRole('region',{name:refTitle,exact:true});
   await expect(reference).toBeVisible();
-  expect(referenceTab.url()).toBe(clean(origin,'/',referenceHref));
+  expect(referenceTab.url()).toBe(clean(subpathOrigin,mount,referenceHref));
+  expect(documentRequests.slice(beforeReference)).toEqual([{path:mount,referer:undefined}]);
   await expect(referenceTab.getByRole('link',{name:backName})).toHaveCount(0);
-  expect(page.url()).toContain(outerSentinel);
+  expect(page.url()).toBe(sourceUrl);
   await expect.poll(()=>page.evaluate(k=>history.state?.[k],stateKey)).toBeUndefined();
   await referenceTab.close();
+
   await opener.press('Enter');
   const back=page.getByRole('link',{name:backName});
+  await expect(back).toHaveAttribute('rel','noreferrer');
+  const beforeProduct=documentRequests.length;
   const [productTab]=await Promise.all([context.waitForEvent('page'),back.click({modifiers:['Control']})]);
   await expect(productTab.getByRole('region',{name:details})).toContainText('2017-03-29');
-  expect(productTab.url()).toBe(clean(origin,'/','#/products?country=CA&record='+first));
-  expect(page.url()).toBe(clean(origin,'/',referenceHref));
+  expect(productTab.url()).toBe(clean(subpathOrigin,mount,'#/products?country=CA&record='+first));
+  expect(documentRequests.slice(beforeProduct)).toEqual([{path:mount,referer:undefined}]);
+  expect(page.url()).toBe(clean(subpathOrigin,mount,referenceHref));
 });
