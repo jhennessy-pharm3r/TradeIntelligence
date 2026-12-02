@@ -1,6 +1,6 @@
 {
   "channel": "public-demo",
-  "source_commit": "1eeb224c6c7ff0223d48bb4c5643934492176d77",
+  "source_commit": "e653d0410c18857fc1bc3a01b7e609b04b94352c",
   "demonstration_release": "integrated-2026-12-02-1c67106a88e6",
-  "build_manifest_sha256": "9e58d6a64735292faea31652d5df8e4e2e3b17590b7d67e9e687346c8ff849ec"
+  "build_manifest_sha256": "d98b7e34ddbdfed0426d774433845f5743a7c69c6921753b7aca304bf47d9915"
 }
