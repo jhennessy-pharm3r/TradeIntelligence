@@ -1,0 +1,66 @@
+{
+  "schema": "fda-510k-record-reading-reference-v1",
+  "capturedOnUtc": "2026-12-02",
+  "sources": [
+    {
+      "fileName": "fda-layout.html",
+      "url": "https://www.fda.gov/medical-devices/510k-clearances/file-layout-releasable-510ks",
+      "byteLength": 33869,
+      "sha256": "5a6337a697c4bfdf4afdaf83b020ef8d5f4235fb6e6de94a68154cc27cfae432",
+      "locator": "Main content, File Layout for Releasable 510(k)s; format dateline, field-order list and Substantially Equivalent Codes block",
+      "publisher": "U.S. Food and Drug Administration"
+    },
+    {
+      "fileName": "openfda-fields.pdf",
+      "url": "https://open.fda.gov/fields/deviceclearance_reference.pdf",
+      "byteLength": 54523,
+      "sha256": "29a58040fa83d41c38dc4f1c8614de3d36a6874aaadad8f0d9b55ec5803f3dca",
+      "locator": "Physical page 1, k_number, date_received, decision_date and decision_code rows",
+      "publisher": "U.S. Food and Drug Administration"
+    }
+  ],
+  "archiveFormat": {
+    "source": "fda-layout.html",
+    "displayedFormatUpdatedOn": "2023-03-08",
+    "recordLocatorField": "510(K) NUMBER",
+    "separateFieldsAsPrinted": [
+      "DATE RECEIVED",
+      "DECISION DATE",
+      "DECISION"
+    ],
+    "selectedLiteralCode": {
+      "code": "SE",
+      "labelAsPrinted": "Substantially Equivalent"
+    }
+  },
+  "apiFieldsReference": {
+    "source": "openfda-fields.pdf",
+    "printedPublicationDate": null,
+    "embeddedCreationDateUtc": "2020-05-04",
+    "physicalPage": 1,
+    "recordLocatorField": "k_number",
+    "dateFields": {
+      "date_received": "FDA received the submission",
+      "decision_date": "FDA made the submission decision"
+    },
+    "selectedLiteralCodes": [
+      {
+        "code": "SESE",
+        "labelAsPrinted": "Substantially Equivalent"
+      },
+      {
+        "code": "SESR",
+        "labelAsPrinted": "Potential Recall"
+      }
+    ],
+    "bareSeDefinedInCapturedDecisionCodeRow": false
+  },
+  "recordGrain": "One FDA premarket submission record, keyed by notification number; no item or event records were ingested.",
+  "scopeLimits": [
+    "Literal codes belong to the identified documentation and field; a bare code with no known source is not resolved.",
+    "No generic prefixing, suffixing or recoding; selected PDF codes and the archive-format shorthand are not a crosswalk.",
+    "A potential-recall label in a decision-code reference is not a recall record or FDA enforcement action.",
+    "Format-update, embedded file-creation, capture, submission receipt and FDA decision are separate dates.",
+    "No present status, legal advice, regulatory obligations, applicant role, device linkage or trade conclusions."
+  ]
+}
