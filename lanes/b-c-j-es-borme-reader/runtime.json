@@ -1,0 +1,47 @@
+{
+  "historicalObservation": {
+    "jurisdiction": "ES",
+    "registry": "Registro Mercantil de Barcelona",
+    "registrySheetAsFiled": "H B 414823",
+    "legalNameAsFiled": "DIAGNOSTICA STAGO SL.",
+    "historicalRegisteredOfficeAsCorrected": "EDIFICIO TORRE INBISA DE LA PLAZA EUROPA, 9-11, L'HOSPITALET DE LLOBREGAT",
+    "correctionOf": {
+      "noticeNumber": "451417",
+      "entryNumber": "10"
+    }
+  },
+  "publisher": "Agencia Estatal Boletín Oficial del Estado",
+  "capturedOnUtc": "2026-12-02",
+  "notices": [
+    {
+      "cve": "BORME-A-2011-216-08",
+      "issueNumber": "216",
+      "physicalPage": 12,
+      "printedPage": "64296",
+      "publishedOn": "2011-11-15",
+      "noticeNumber": "451417",
+      "entryNumber": "10",
+      "recordedOn": "2011-10-31",
+      "bytes": 348143,
+      "sha256": "8a2792043816cb07bca1710138d769fee5f9a25322b049c1b6ad4038e0eca9c0",
+      "documentRole": "original_office_entry",
+      "url": "https://www.boe.es/borme/dias/2011/11/15/pdfs/BORME-A-2011-216-08.pdf"
+    },
+    {
+      "cve": "BORME-A-2012-3-08",
+      "issueNumber": "3",
+      "physicalPage": 2,
+      "printedPage": "542",
+      "publishedOn": "2012-01-04",
+      "noticeNumber": "4990",
+      "entryNumber": "12",
+      "recordedOn": "2011-12-22",
+      "bytes": 330440,
+      "sha256": "0e7a4cb6badcd6f1f5e804cfdeea0893c1a6de376637814e1f7ec2e212fa3ad1",
+      "documentRole": "correction_of_office_entry",
+      "url": "https://www.boe.es/borme/dias/2012/01/04/pdfs/BORME-A-2012-3-08.pdf"
+    }
+  ],
+  "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado",
+  "publisherHomepage": "https://www.boe.es"
+}
