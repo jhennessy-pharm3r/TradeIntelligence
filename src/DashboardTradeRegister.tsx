@@ -7,7 +7,7 @@ const columns:AnalyticalColumn[]=[
   {key:'record',label:'FDA reported manufacturer',primary:true},
   {key:'recordDate',label:'FDA refusal date'},
   {key:'manufacturerFei',label:'Reported manufacturer FEI'},
-  {key:'evidenceJurisdiction',label:'Evidence jurisdiction'},
+  {key:'evidenceJurisdiction',label:'Reporting jurisdiction'},
   {key:'publisher',label:'Publisher',defaultVisible:false},
   {key:'locator',label:'Archive locator',defaultVisible:false},
 ];

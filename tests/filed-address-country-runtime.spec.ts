@@ -50,7 +50,7 @@ for(const width of [1440,320]){
   });
 }
 
-test('production ships one outline projection, not the raw geographic payload or projector',()=>{
+test('production ships approved inline outlines and atlas projection, not the raw geometry or projector',()=>{
   const files=readdirSync('dist',{recursive:true}).map(String);
   const scripts=files.filter(p=>p.endsWith('.js'));
   expect(scripts).toHaveLength(1);
@@ -66,5 +66,13 @@ test('production ships one outline projection, not the raw geographic payload or
   const geo=JSON.parse(readFileSync('lanes/cim-public-country-boundary/country-boundaries.geojson','utf8'));
   for(const feature of geo.features)
     expect(js).not.toContain(JSON.stringify(feature.geometry.coordinates).slice(0,100));
-  expect(js).not.toContain('FeatureCollection');
+  // The independent full offline atlas is intentionally compiled into the
+  // same allowlisted JS asset; absence of a generic GeoJSON type is no longer
+  // a valid guard. Keep the raw archived outline and publisher inputs absent.
+  expect(js).toContain('FeatureCollection');
+  expect(js).toContain('Natural Earth');
+  for(const raw of ['NE_ID','SOVEREIGNT','ne_110m_admin_0_countries.shp'])expect(js).not.toContain(raw);
+  const atlas=JSON.parse(readFileSync('src/atlas/world-boundaries.json','utf8'));
+  expect(atlas.features).toHaveLength(177);
+  expect(atlas.features.every((f:{properties:Record<string,unknown>})=>Object.keys(f.properties).join(',')==='country')).toBe(true);
 });

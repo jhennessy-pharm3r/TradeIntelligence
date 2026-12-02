@@ -65,6 +65,8 @@ test('atlas location preserves native evidence URLs and validates only its own o
   assert.match(atlasEvidenceHref('#/trade?country=US&record=example','DE',updated),
     /country=US&record=example&geo=DE&at-atlas-layer=refusal-jurisdiction&at-atlas-search=Tcoag$/);
   assert.equal(atlasEvidenceHref('#/products?country=TW','DE',updated),'#/products?country=TW');
+  assert.equal(atlasEvidenceHref('#/organization?q=Lemgo&country=US&record=example','',origin,'filed-address'),
+    '#/organization?q=Lemgo&country=US&record=example&at-atlas-layer=filed-address');
   assert.deepEqual(readAtlasLocation('#/trade?at-atlas-layer=unsupported&at-atlas-search='+'x'.repeat(192),'trade'),
     {layer:'refusal-jurisdiction',search:'x'.repeat(160)});
   assert.equal(writeAtlasLocation(updated,'overview',{layer:'filed-address',search:' '}),origin);

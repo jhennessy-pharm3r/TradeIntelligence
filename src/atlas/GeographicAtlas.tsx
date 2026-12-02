@@ -113,7 +113,9 @@ export function GeographicAtlas({release,route,country,onCountryChange}:Props){
                 <th scope="row">{row.country?
                   <button type="button" aria-pressed={country===row.country} onClick={()=>apply(row.country!)}>{geographyName(row.country)}</button>
                   :'Unassigned'}<small>{row.role}</small></th>
-                <td><a href={atlasEvidenceHref(row.href,country,hash)} data-finding-opener={'atlas:'+layer.id+':'+row.id}>{row.label}</a>
+                <td><strong className="atlas-row-name">{row.label}</strong>
+                  <a href={atlasEvidenceHref(row.href,country,hash,layer.id)} data-finding-opener={'atlas:'+layer.id+':'+row.id}
+                    aria-label={'Read atlas evidence for '+row.id}>Read atlas evidence <span aria-hidden="true">↗</span></a>
                   {row.measure&&<small>{row.measure.matching} of {row.measure.reviewed} reviewed {row.measure.unit}</small>}
                   <details>
                     <summary>Source and scope</summary>

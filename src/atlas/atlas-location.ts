@@ -25,13 +25,16 @@ export function writeAtlasLocation(hash:string,page:Route['page'],state:Partial<
   return base+(params.size?'?'+params.toString():'');
 }
 
-export function atlasEvidenceHref(href:string,country:string,atlasHash:string){
+export function atlasEvidenceHref(href:string,country:string,atlasHash:string,activeLayer?:AtlasLayerId){
   const [route,query]=parse(href);
   if(route!=='#/organization'&&route!=='#/trade')return href;
   const params=new URLSearchParams(query);
   if(/^[A-Z]{2}$/.test(country))params.set('geo',country);
   const source=new URLSearchParams(parse(atlasHash)[1]);
-  const requested=source.get(layerParam);
+  // A drill from a named Atlas layer retains that explicit provenance, even
+  // when the Atlas list URL uses its implicit default. Canonical hrefs remain
+  // distinguishable from the same record opened by the map's evidence table.
+  const requested=activeLayer??source.get(layerParam);
   if(atlasLayerIds.some(key=>key===requested))params.set(layerParam,requested!);
   const search=searchValue(source.get(searchParam)??'');
   if(search)params.set(searchParam,search);

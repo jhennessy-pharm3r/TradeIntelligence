@@ -46,8 +46,8 @@ for(const width of [320,1440])test(`offline atlas map, table and drill-back at $
   await atlas.getByRole('button',{name:'Expand map',exact:true}).press('Enter');
   await expect(atlas.getByRole('button',{name:'Compact view',exact:true})).toBeVisible();
   await atlas.getByRole('button',{name:'Compact view',exact:true}).press('Enter');
-  const link=table.getByRole('link',{name:/tcoag|lemgo/i});
-  await expect(link).toHaveAttribute('href',/country=US&record=fda-facility-3003943960/);
+  const link=table.getByRole('row',{name:/tcoag|lemgo/i}).getByRole('link',{name:/Read atlas evidence/});
+  await expect(link).toHaveAttribute('href',/country=US&record=fda-facility-3003943960&geo=DE&at-atlas-layer=filed-address$/);
   await atlas.screenshot({path:testInfo.outputPath('atlas-germany.png')});
   await link.press('Enter');
   await expect(page).toHaveURL(/record=fda-facility-3003943960/);
@@ -102,7 +102,7 @@ test('submitted atlas-only search and nondefault layer are native-history and re
   await expect(page).toHaveURL(/at-atlas-search=Tcoag/);
   const rows=atlas.getByRole('table',{name:'Geography, role and source evidence'});
   await expect(rows.locator('tbody tr')).toHaveCount(1);
-  const detail=rows.getByRole('link',{name:'Tcoag Ireland Limited',exact:true});
+  const detail=rows.getByRole('row',{name:/Tcoag Ireland Limited/}).getByRole('link',{name:/Read atlas evidence/});
   await expect(detail).toHaveAttribute('href',/record=fda-refusal-line-ca5a98fe036e92e7ea23&at-atlas-layer=refusal-jurisdiction&at-atlas-search=Tcoag/);
   await detail.press('Enter');
   await expect(atlas).toHaveCount(0);
