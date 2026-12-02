@@ -1,0 +1,329 @@
+{
+  "schemaVersion": "0.1",
+  "jurisdiction": "CA",
+  "publisher": "Health Canada",
+  "retrievedOn": "2026-12-02",
+  "guideUrl": "https://health-products.canada.ca/api/documentation/mdall-documentation-en.html",
+  "datasetUrl": "https://open.canada.ca/data/en/dataset/c801a084-210b-4cd2-8513-26a00b66eb6f",
+  "licenceUrl": "https://open.canada.ca/open-government-licence-canada",
+  "attribution": "Health Canada — Medical Devices Active Licence Listing. Contains information licensed under the Open Government Licence – Canada.",
+  "sources": {
+    "company.json": {
+      "url": "https://health-products.canada.ca/api/medical-devices/company/?id=103099&type=json",
+      "bytes": 230,
+      "sha256": "4af6120fa64e6c4ef4d6486be104619c28b7fd8d4272c07890012a6b314b6c40",
+      "capturedAtUtc": "2026-12-02T00:40:49Z"
+    },
+    "model-rmax3.json": {
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?device_name=STA%20R%20MAX%203&type=json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "capturedAtUtc": "2026-12-02T00:41:05Z"
+    },
+    "model-compactmax3.json": {
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?device_name=STA%20Compact%20Max%203&type=json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "capturedAtUtc": "2026-12-02T00:41:05Z"
+    },
+    "dn-sta-r-max.json": {
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?device_name=STA+R+MAX&type=json",
+      "bytes": 501,
+      "sha256": "626b0965ce6a919c778305c1fcfd0391945ca7e292a41a6e39fe6c92e664d9d2",
+      "capturedAtUtc": "2026-12-02T00:42:24Z"
+    },
+    "dn-sta-r-max-archived.json": {
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?device_name=STA+R+MAX&state=archived&type=json",
+      "bytes": 131,
+      "sha256": "481205e293600576bb18a12000791b083fbca89c97fbfc40de3c8c850f4a6e58",
+      "capturedAtUtc": "2026-12-02T00:42:59Z"
+    },
+    "dn-sta-compact-max.json": {
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?device_name=STA+COMPACT+MAX&type=json",
+      "bytes": 400,
+      "sha256": "f92aa69737caa355cf75d1838ba188f608db8c9cd640bee1f84d3a37630fa72b",
+      "capturedAtUtc": "2026-12-02T00:42:24Z"
+    },
+    "licence-14320.json": {
+      "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=14320&lang=en&type=json",
+      "bytes": 261,
+      "sha256": "954d491c6bc1249c9e9b5446dd25721739b0e606694e9c3cf7a628b300b36f74",
+      "capturedAtUtc": "2026-12-02T00:41:36Z"
+    },
+    "licence-14329.json": {
+      "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=14329&lang=en&type=json",
+      "bytes": 267,
+      "sha256": "4d66006bb7e460b012d766442d6871be918c5e6b365292fb0794b907e02d6b39",
+      "capturedAtUtc": "2026-12-02T00:41:36Z"
+    },
+    "licence-69138.json": {
+      "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=69138&lang=en&type=json",
+      "bytes": 267,
+      "sha256": "3b750df71a20fcd7497fe637c69c539a0a6e49070316da2767856f3629936cfa",
+      "capturedAtUtc": "2026-12-02T00:42:48Z"
+    },
+    "licence-97027.json": {
+      "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=97027&lang=en&type=json",
+      "bytes": 253,
+      "sha256": "1b21a304262b4e990b081b808af6380d319ff8e7c03b8210e82ade7b721c77e3",
+      "capturedAtUtc": "2026-12-02T00:41:05Z"
+    },
+    "device-591477.json": {
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?id=591477&type=json",
+      "bytes": 127,
+      "sha256": "283c80ec16dce4b3e710c42313eb35969b2b5ee3aec18e4555aba40fecacd09a",
+      "capturedAtUtc": "2026-12-02T00:41:36Z"
+    },
+    "deviceidentifier-591477.json": {
+      "url": "https://health-products.canada.ca/api/medical-devices/deviceidentifier/?id=591477&type=json",
+      "bytes": 376,
+      "sha256": "695b1dc45bcb96a9473c840b21b14e10c4d1e48e725daecb8de3d3bfcfb84e73",
+      "capturedAtUtc": "2026-12-02T00:41:36Z"
+    },
+    "device-812253.json": {
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?id=812253&type=json",
+      "bytes": 121,
+      "sha256": "09f1d6098e949c4c1ea0b9bd9dc96452d8a25c22dc7043036a17322051e6cc26",
+      "capturedAtUtc": "2026-12-02T00:41:49Z"
+    },
+    "deviceidentifier-812253.json": {
+      "url": "https://health-products.canada.ca/api/medical-devices/deviceidentifier/?id=812253&type=json",
+      "bytes": 517,
+      "sha256": "84d85e55ec4fff6d62e5cab775f75b295ac326926f0df62793db63b4766075d4",
+      "capturedAtUtc": "2026-12-02T00:41:49Z"
+    },
+    "device-1007616.json": {
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?id=1007616&type=json",
+      "bytes": 128,
+      "sha256": "2a754a552429603d5ffb28c971326475b9cf986d4441b051833095bf58301107",
+      "capturedAtUtc": "2026-12-02T00:41:36Z"
+    },
+    "deviceidentifier-1007616.json": {
+      "url": "https://health-products.canada.ca/api/medical-devices/deviceidentifier/?id=1007616&type=json",
+      "bytes": 253,
+      "sha256": "793f8934a446fdb9a927ce6b02e3a6d20cc536bfb7f2b627ca387c8b9e9837a1",
+      "capturedAtUtc": "2026-12-02T00:41:36Z"
+    }
+  },
+  "projection": {
+    "company": {
+      "company_id": 103099,
+      "company_name": "DIAGNOSTICA STAGO SAS"
+    },
+    "licences": [
+      {
+        "original_licence_no": 14320,
+        "company_id": 103099,
+        "licence_name": "STAGO STA SYSTEM",
+        "first_licence_status_dt": "1999-11-10",
+        "last_refresh_dt": "2026-11-30",
+        "end_date": null
+      },
+      {
+        "original_licence_no": 14329,
+        "company_id": 103099,
+        "licence_name": "STA COAGULATION SYSTEM",
+        "first_licence_status_dt": "1999-11-10",
+        "last_refresh_dt": "2026-11-30",
+        "end_date": null
+      },
+      {
+        "original_licence_no": 69138,
+        "company_id": 103099,
+        "licence_name": "STA-R EVOLUTION SYSTEM",
+        "first_licence_status_dt": "2005-08-22",
+        "last_refresh_dt": "2026-11-30",
+        "end_date": null
+      },
+      {
+        "original_licence_no": 97027,
+        "company_id": 103099,
+        "licence_name": "STAR MAX",
+        "first_licence_status_dt": "2016-06-17",
+        "last_refresh_dt": "2026-11-30",
+        "end_date": null
+      }
+    ],
+    "equipment": [
+      {
+        "device": {
+          "original_licence_no": 14320,
+          "device_id": 1007616,
+          "trade_name": "STA COMPACT MAX",
+          "first_licence_dt": "2019-01-04",
+          "end_date": null
+        },
+        "searchLocator": {
+          "source": "dn-sta-compact-max.json",
+          "recordIndex": 0
+        },
+        "independentLocator": {
+          "source": "device-1007616.json",
+          "recordIndex": null
+        },
+        "identifiers": [
+          {
+            "original_licence_no": 14320,
+            "device_id": 1007616,
+            "device_identifier": "58989",
+            "first_licence_dt": "2019-01-04",
+            "end_date": null,
+            "source": "deviceidentifier-1007616.json",
+            "recordIndex": 0
+          },
+          {
+            "original_licence_no": 14320,
+            "device_id": 1007616,
+            "device_identifier": "58990",
+            "first_licence_dt": "2019-01-04",
+            "end_date": null,
+            "source": "deviceidentifier-1007616.json",
+            "recordIndex": 1
+          }
+        ]
+      },
+      {
+        "device": {
+          "original_licence_no": 14329,
+          "device_id": 591477,
+          "trade_name": "STA COMPACT MAX",
+          "first_licence_dt": "2013-07-31",
+          "end_date": null
+        },
+        "searchLocator": {
+          "source": "dn-sta-compact-max.json",
+          "recordIndex": 1
+        },
+        "independentLocator": {
+          "source": "device-591477.json",
+          "recordIndex": null
+        },
+        "identifiers": [
+          {
+            "original_licence_no": 14329,
+            "device_id": 591477,
+            "device_identifier": "58989",
+            "first_licence_dt": "2013-07-31",
+            "end_date": null,
+            "source": "deviceidentifier-591477.json",
+            "recordIndex": 0
+          },
+          {
+            "original_licence_no": 14329,
+            "device_id": 591477,
+            "device_identifier": "58990",
+            "first_licence_dt": "2013-07-31",
+            "end_date": null,
+            "source": "deviceidentifier-591477.json",
+            "recordIndex": 1
+          },
+          {
+            "original_licence_no": 14329,
+            "device_id": 591477,
+            "device_identifier": "59023",
+            "first_licence_dt": "2020-02-03",
+            "end_date": null,
+            "source": "deviceidentifier-591477.json",
+            "recordIndex": 2
+          }
+        ]
+      },
+      {
+        "device": {
+          "original_licence_no": 69138,
+          "device_id": 812253,
+          "trade_name": "STA R MAX",
+          "first_licence_dt": "2015-12-31",
+          "end_date": "2017-03-29"
+        },
+        "searchLocator": {
+          "source": "dn-sta-r-max.json",
+          "recordIndex": 1
+        },
+        "independentLocator": {
+          "source": "dn-sta-r-max-archived.json",
+          "recordIndex": 0
+        },
+        "identifiers": [
+          {
+            "original_licence_no": 69138,
+            "device_id": 812253,
+            "device_identifier": "59010",
+            "first_licence_dt": "2015-12-31",
+            "end_date": "2017-03-29",
+            "source": "deviceidentifier-812253.json",
+            "recordIndex": 0
+          },
+          {
+            "original_licence_no": 69138,
+            "device_id": 812253,
+            "device_identifier": "59013",
+            "first_licence_dt": "2015-12-31",
+            "end_date": "2017-03-29",
+            "source": "deviceidentifier-812253.json",
+            "recordIndex": 1
+          }
+        ]
+      },
+      {
+        "device": {
+          "original_licence_no": 97027,
+          "device_id": 812253,
+          "trade_name": "STA R MAX",
+          "first_licence_dt": "2020-01-06",
+          "end_date": null
+        },
+        "searchLocator": {
+          "source": "dn-sta-r-max.json",
+          "recordIndex": 0
+        },
+        "independentLocator": {
+          "source": "device-812253.json",
+          "recordIndex": null
+        },
+        "identifiers": [
+          {
+            "original_licence_no": 97027,
+            "device_id": 812253,
+            "device_identifier": "59030",
+            "first_licence_dt": "2020-01-06",
+            "end_date": null,
+            "source": "deviceidentifier-812253.json",
+            "recordIndex": 2
+          },
+          {
+            "original_licence_no": 97027,
+            "device_id": 812253,
+            "device_identifier": "59031",
+            "first_licence_dt": "2020-01-06",
+            "end_date": null,
+            "source": "deviceidentifier-812253.json",
+            "recordIndex": 3
+          }
+        ]
+      }
+    ],
+    "nameSearchReceipts": {
+      "dn-sta-compact-max.json": {
+        "returnedRows": 3,
+        "matchedRows": 2
+      },
+      "dn-sta-r-max.json": {
+        "returnedRows": 4,
+        "matchedRows": 2
+      }
+    },
+    "emptyQueryControls": [
+      {
+        "query": "STA Compact Max 3",
+        "source": "model-compactmax3.json",
+        "returnedRows": 0
+      },
+      {
+        "query": "STA R MAX 3",
+        "source": "model-rmax3.json",
+        "returnedRows": 0
+      }
+    ]
+  }
+}
