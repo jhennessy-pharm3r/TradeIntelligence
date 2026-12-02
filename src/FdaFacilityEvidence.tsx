@@ -14,7 +14,12 @@ declare const __RELEASE_CONTENT_SHA256__: string;
 
 export function FdaFacilityEvidence({route,record}:{route:Route;record?:FacilityEvidenceRecord}){
   const detailRef=useRef<HTMLElement>(null);
-  useEffect(()=>{if(record)detailRef.current?.focus();},[record]);
+  useEffect(()=>{
+    const detail=detailRef.current;
+    // Native Back can restore a nested opener in the shared layout effect.
+    // The article is the entry fallback, not a replacement for that focus.
+    if(record&&detail&&!detail.contains(document.activeElement))detail.focus();
+  },[record]);
   const matches=selectFacilityEvidence(route);
   const listing=record?selectFdaListingEvidence(record,facilityArchive.sha256):undefined;
   const mappedAddress=record?selectMappedBusinessAddress(route,record,facilityArchive.sha256,__RELEASE_CONTENT_SHA256__):undefined;

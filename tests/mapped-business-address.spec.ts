@@ -13,12 +13,14 @@ for(const width of [320,1440]){
     await page.goto('/#/organization?q=Lemgo&country=US');
     const facility=page.getByRole('region',{name:'FDA facility address records',exact:true});
     const source=page.getByRole('region',{name:title,exact:true});
+    const detail=facility.getByRole('article');
     const opener=facility.getByRole('link',{name:/3003943960/});
     await expect(opener).toBeVisible();
     await expect(source).toHaveCount(0);
     await context.setOffline(true);
     await opener.press('Enter');
     await expect(page).toHaveURL(/#\/organization\?q=Lemgo&country=US&record=fda-facility-3003943960$/);
+    await expect(detail).toBeFocused();
     await expect(source).toContainText('Lehbrinksweg 59, Lemgo');
     await expect(source).toContainText('class A: an official house-number point inside the source’s mapped building geometry');
     await expect(source).toContainText('The match uses municipality, street and house number; the NRW point record does not give a postal code.');
@@ -49,13 +51,15 @@ for(const width of [320,1440]){
     await expect(source).toHaveCount(0);
     await page.goBack();
     await expect(source).toBeVisible();
+    await expect(company).toBeFocused();
     await expect(page.getByRole('search').getByLabel('Search published evidence')).toHaveValue('Lemgo');
     await expect(page.getByLabel('Evidence jurisdiction')).toHaveValue('US');
     await page.goBack();
-    await expect(opener).toBeVisible();
+    await expect(opener).toBeFocused();
     await expect(source).toHaveCount(0);
     await page.goForward();
     await expect(source).toBeVisible();
+    await expect(detail).toBeFocused();
 
     for(const [hash,visible] of [
       ['#/organization?country=US&record=fda-facility-3001573851','Diagnostica Stago - Gennevilliers'],
