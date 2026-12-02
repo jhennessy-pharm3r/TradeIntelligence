@@ -2,6 +2,13 @@
 
 Snapshot: **2026-12-02 UTC**, assessed main [`7640535`](https://github.com/jhennessy-pharm3r/TradeIntelligence/commit/764053531b9cdb08e46dfb0d24fbbd802b92b131). [Issue #1](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1) is the live checklist; [claim](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7331963078). Use the [project guide](../../PROJECT_GUIDE.md), [backlog](../../BACKLOG.md), [data contract](../DATA_CONTRACT.md), and [status history](../../STATUS.md) for the definitions and earlier snapshots. **All A–M gates remain open.** Verified examples establish only the tested scope, not complete migration or launch. A filtered empty set, an unresolved identity, a missing period, an access failure, and an expressly excluded record are different outcomes. None proves zero in the underlying world.
 
+## Latest verified demonstration cutoff: December 2, 13:44 UTC
+
+- [Live Products → Taiwan](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/products?country=TW) is exact application source `e582713f8f460fa5bbb84cf261036b7ee13cfd2d`, immutable stage `5912f4f6c843015eecf22516ea54475328943210`, manifest SHA-256 `67e378bb2eda55491e2aa35193f591825bb6e27f941b3acd9d97812b44c67bcd`. [Manual Pages run](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/46894523573) and [public verification receipt](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7347398487) separately identify deploy success and matching public HTTPS bytes.
+- **D/I/J:** Six historical instrument licence records are searchable by full source ID with the issue dates and source locators. They are supporting presentation only, not current authorization, an exact cross-market identity, shipments, or additional canonical findings. Exports remain scoped to the 110 canonical findings from 40 sources.
+- **M:** Actual live Chromium and independent Firefox, including desktop and 320px viewports, checked production. That closes this demo verification only. Physical-device and real, uncoached 60-second participant acceptance remain open; no final client-facing release. See [current STATUS](../../STATUS.md) for the ongoing work and [issue #1](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1) for exact receipts and next actions.
+- **H:** The [Roche and HNL source cohort](h-roche-stago-service-source-cohort.md) verified separate source-attributed roles or legal-name context, not independence covering a dated exact commercial relationship. The evidence does not qualify a new Trading Partner and is not an assertion of current control or absence.
+
 ## Artifact identities at the original snapshot
 
 | Layer | Exact identity | Verification and limit |
