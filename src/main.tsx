@@ -48,6 +48,7 @@ import {PartnerLeadEvidence} from './PartnerLeadEvidence';
 import {UdiLabelerScreen} from './UdiLabelerScreen';
 import {useFindingFocus} from './finding-focus';
 import {useEvidenceSearchRoute} from './route-search';
+import {evidenceJurisdictionOptions} from './evidence-jurisdiction-options';
 
 const sections: Record<'overview'|Topic,string>={overview:'Executive brief',organization:'Organization',products:'Products & materials',trade:'Global trade',partners:'Trading partners',regulation:'Regulatory exposure',evidence:'Evidence library'};
 const questions: Record<Topic,string>={organization:'Who is in the group, and where do they operate?',products:'What does the group make and sell?',trade:'Where is trade publicly observable?',partners:'Which external partners are verified?',regulation:'Which obligations may apply?',evidence:'How much of the picture can we verify?'};
@@ -107,7 +108,7 @@ function App(){
   };
   const affiliation=detail?.roleProfile?.affiliationClaimId?release?.claims.find(c=>c.id===detail.roleProfile?.affiliationClaimId):undefined;
   const site=detail?.facilityClaimId?release?.claims.find(c=>c.id===detail.facilityClaimId):undefined;
-  const countries=[...new Set((release?.claims.map(c=>c.jurisdiction)??[]).filter((c):c is string=>c!==null))].sort();
+  const jurisdictions=evidenceJurisdictionOptions(release?.claims.map(c=>c.jurisdiction)??[],route.page,route.jurisdiction);
   return <>
     <a className="skip" href="#content" onClick={e=>{e.preventDefault();document.getElementById('content')?.focus();}}>Skip to content</a>
     <div className="frame">
@@ -126,7 +127,10 @@ function App(){
           {release&&<>
             <form className="filters" role="search" autoComplete="off" onSubmit={e=>{e.preventDefault();const input=searchInput.current;if(input)go({q:input.value.trim().slice(0,160)},true);}}>
               <label>Search published evidence<input ref={searchInput} value={searchText} autoComplete="off" maxLength={160} onChange={e=>setDraft(e.currentTarget.value)} placeholder="Product, applicant or record ID"/></label><button type="submit">Search</button>
-              <label>Evidence jurisdiction<select value={route.jurisdiction} onChange={e=>go({jurisdiction:e.target.value})}><option value="">All in this release</option>{[...new Set([...countries,...(route.jurisdiction?[route.jurisdiction]:[])])].map(c=><option key={c} value={c}>{countryName(c)}</option>)}</select></label>
+              <label>Evidence jurisdiction<select value={route.jurisdiction} onChange={e=>go({jurisdiction:e.target.value})}><option value="">{route.page==='products'?'All evidence jurisdictions':'All in this release'}</option>
+                {jurisdictions.published.map(c=><option key={c} value={c}>{countryName(c)}</option>)}
+                {!!jurisdictions.supporting.length&&<optgroup label="Supporting product records">{jurisdictions.supporting.map(c=><option key={c} value={c}>{countryName(c)}</option>)}</optgroup>}
+                {jurisdictions.retained&&<option value={jurisdictions.retained}>{countryName(jurisdictions.retained)}</option>}</select></label>
               {filtering&&<a href={routeHref({...route,q:'',jurisdiction:'',record:''})}>Clear filters</a>}
             </form>
             {route.page==='evidence'&&<EvidenceExport release={release} route={route}/>}
