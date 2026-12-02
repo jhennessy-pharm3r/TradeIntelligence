@@ -1,6 +1,5 @@
 {
-  "schema": "tradeintelligence.udi-ordinary-equipment-screen.v1",
-  "captured_on": "2026-12-02",
+  "schema": "tradeintelligence.udi-ordinary-equipment-screen.v2",
   "publisher": "National Library of Medicine, AccessGUDID (FDA device data)",
   "terms": "https://accessgudid.nlm.nih.gov/terms",
   "discovery": {
@@ -28,198 +27,183 @@
     "instrument_code": "GKP",
     "instrument_logical_record": 2546
   },
-  "population": {
-    "previously_verified": 17,
-    "newly_verified": 1,
-    "scope_unresolved": 1,
+  "publication_partition": {
+    "previously_approved": 17,
+    "held_review_leads": 2,
     "previously_excluded": 3,
-    "now_excluded_as_kits": 18,
-    "outside_or_excluded_total": 21,
+    "operator_screen_only": 18,
     "unassessed_for_publication": 122,
-    "exact_original_pairs_checked": 20,
-    "http_originals_checked": 40,
-    "unavailable": 0,
-    "conflicting_exact_pairs": 0
+    "total": 162
   },
-  "selector_receipts": [
-    {
-      "ordinal": 16,
-      "bytes_per_selector": 2817,
-      "sha256_per_selector": "843299860ffeb085cc008f49c1574a1d97acd2b81b65bf72a36bd0226c958163",
-      "di_http": 200,
-      "record_key_http": 200,
-      "disposition": "excluded_filed_as_kit"
-    },
-    {
-      "ordinal": 25,
-      "bytes_per_selector": 2705,
-      "sha256_per_selector": "cee216a5da23d568982ee650718303318bf4971d98a08465c52e2a126e380b3d",
-      "di_http": 200,
-      "record_key_http": 200,
-      "disposition": "admitted_ordinary_instrument"
-    },
-    {
-      "ordinal": 35,
-      "bytes_per_selector": 2768,
-      "sha256_per_selector": "521364863c9fd45b794451a582551710b57e04f0582f24fa709ed501685e062f",
-      "di_http": 200,
-      "record_key_http": 200,
-      "disposition": "scope_unresolved"
-    },
-    {
-      "ordinal": 54,
-      "bytes_per_selector": 2609,
-      "sha256_per_selector": "34668c100cd6ef04e31bb2a689c823d10f5bf9504081e7b1c2ac349a194224a6",
-      "di_http": 200,
-      "record_key_http": 200,
-      "disposition": "excluded_filed_as_kit"
-    },
-    {
-      "ordinal": 93,
-      "bytes_per_selector": 3336,
-      "sha256_per_selector": "27789abb7b26dfe5a7c4f6480d347ef294d8eed6eab333eb2812717dac458a79",
-      "di_http": 200,
-      "record_key_http": 200,
-      "disposition": "excluded_filed_as_kit"
-    },
-    {
-      "ordinal": 94,
-      "bytes_per_selector": 2707,
-      "sha256_per_selector": "ac9d7f2367aec1f77af45a63cad3404f2c386c02c83687c25b3b41c2c92c7dff",
-      "di_http": 200,
-      "record_key_http": 200,
-      "disposition": "excluded_filed_as_kit"
-    },
-    {
-      "ordinal": 95,
-      "bytes_per_selector": 2525,
-      "sha256_per_selector": "498a7784b8a39469b947a052157f2b69dd115efda29705d75aa877586042f107",
-      "di_http": 200,
-      "record_key_http": 200,
-      "disposition": "excluded_filed_as_kit"
-    },
-    {
-      "ordinal": 96,
-      "bytes_per_selector": 2525,
-      "sha256_per_selector": "bf1789015818f424d9c4112967c08e847366cf8c6230c7c353cd93c6059f24cf",
-      "di_http": 200,
-      "record_key_http": 200,
-      "disposition": "excluded_filed_as_kit"
-    },
-    {
-      "ordinal": 97,
-      "bytes_per_selector": 3434,
-      "sha256_per_selector": "d1386d19f731e7d6551ddff23a8f7869600c5c31a070fe0593fc7c0e7541429c",
-      "di_http": 200,
-      "record_key_http": 200,
-      "disposition": "excluded_filed_as_kit"
-    },
-    {
-      "ordinal": 98,
-      "bytes_per_selector": 3396,
-      "sha256_per_selector": "af0006ed4ca590c7b29d47cbdbdf5df808d5a66e70e73d9cd17364b92e0f5c73",
-      "di_http": 200,
-      "record_key_http": 200,
-      "disposition": "excluded_filed_as_kit"
-    },
-    {
-      "ordinal": 101,
-      "bytes_per_selector": 3434,
-      "sha256_per_selector": "66290b090ec7819c6b7e28d8f301a66a8d4022434e3288201b01c614c5cc1bef",
-      "di_http": 200,
-      "record_key_http": 200,
-      "disposition": "excluded_filed_as_kit"
-    },
-    {
-      "ordinal": 102,
-      "bytes_per_selector": 3242,
-      "sha256_per_selector": "0da6bd19e7c5b6df940d4dac4f757e211fe8db2ba7599efe2f6699c3539d304d",
-      "di_http": 200,
-      "record_key_http": 200,
-      "disposition": "excluded_filed_as_kit"
-    },
-    {
-      "ordinal": 103,
-      "bytes_per_selector": 3204,
-      "sha256_per_selector": "20f6bcd145051acc4d774bc8950f7612c9068db98ba449f02ae89b907e0aef56",
-      "di_http": 200,
-      "record_key_http": 200,
-      "disposition": "excluded_filed_as_kit"
-    },
-    {
-      "ordinal": 104,
-      "bytes_per_selector": 3204,
-      "sha256_per_selector": "26f51a90cd9a23990a8ce875c7614c5fbc99391837d0c5b6b011e183fe13b9dd",
-      "di_http": 200,
-      "record_key_http": 200,
-      "disposition": "excluded_filed_as_kit"
-    },
-    {
-      "ordinal": 116,
-      "bytes_per_selector": 2720,
-      "sha256_per_selector": "eb50a5fc6d57350a948ac9aeaa357dd95b4b92655e12bcc0a7236e3b07b3c5c7",
-      "di_http": 200,
-      "record_key_http": 200,
-      "disposition": "excluded_filed_as_kit"
-    },
-    {
-      "ordinal": 143,
-      "bytes_per_selector": 2726,
-      "sha256_per_selector": "28b93ff438f777a378fcc2e426ab4709b318de4f5977a374d977375d71f6f875",
-      "di_http": 200,
-      "record_key_http": 200,
-      "disposition": "excluded_filed_as_kit"
-    },
-    {
-      "ordinal": 144,
-      "bytes_per_selector": 2534,
-      "sha256_per_selector": "302abcb5ee72175fd433993b7c8cfd4a0eb45c2c73569459ef42622196c3e1f2",
-      "di_http": 200,
-      "record_key_http": 200,
-      "disposition": "excluded_filed_as_kit"
-    },
-    {
-      "ordinal": 145,
-      "bytes_per_selector": 2726,
-      "sha256_per_selector": "4078eee296ed8fba2538674b01e763ab49d4bc90a05fbbf961caef3416eb57cc",
-      "di_http": 200,
-      "record_key_http": 200,
-      "disposition": "excluded_filed_as_kit"
-    },
-    {
-      "ordinal": 151,
-      "bytes_per_selector": 2728,
-      "sha256_per_selector": "b750c274bc38f766cb1d239a9a0d143edf0295731f87a3787c44ac36b8dc2974",
-      "di_http": 200,
-      "record_key_http": 200,
-      "disposition": "excluded_filed_as_kit"
-    },
-    {
-      "ordinal": 152,
-      "bytes_per_selector": 2728,
-      "sha256_per_selector": "0e4b3c23a7962333582ca252880e5c38d51f8ac6f536fbf51f282bc956037c5c",
-      "di_http": 200,
-      "record_key_http": 200,
-      "disposition": "excluded_filed_as_kit"
-    }
-  ],
-  "admitted": [
-    {
-      "discovery_ordinal": 25,
-      "primary_di": "03607450582307",
-      "public_record_key": "9f0d0195-cd64-41d6-b391-425a3da26565",
-      "issuer": "GS1",
-      "filed_brand": "ST art®",
-      "filed_model": "58230",
-      "labeler_as_filed": "DIAGNOSTICA STAGO",
-      "record_publication": "2016-09-15",
-      "public_version_on": "2018-07-06",
-      "public_version": 3,
-      "fda_product_code": "GKP",
-      "catalogue_ref": null,
-      "audit_url": "https://accessgudid.nlm.nih.gov/devices/03607450582307",
-      "di_original": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=03607450582307",
-      "record_key_original": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?record_key=9f0d0195-cd64-41d6-b391-425a3da26565"
-    }
-  ]
+  "historical_capture": {
+    "captured_on": "2026-12-02",
+    "author_reported_exact_pairs": 20,
+    "author_reported_http_originals": 40,
+    "author_reported_unavailable": 0,
+    "author_reported_conflicting_pairs": 0,
+    "independently_verified_originals_for_this_capture": 0,
+    "status": "operator observation only; no retained eligible originals were available to independent review",
+    "packets": [
+      {
+        "ordinal": 16,
+        "bytes_per_selector": 2817,
+        "sha256_per_selector": "843299860ffeb085cc008f49c1574a1d97acd2b81b65bf72a36bd0226c958163",
+        "di_http": 200,
+        "record_key_http": 200,
+        "disposition": "operator_screen_only"
+      },
+      {
+        "ordinal": 25,
+        "bytes_per_selector": 2705,
+        "sha256_per_selector": "cee216a5da23d568982ee650718303318bf4971d98a08465c52e2a126e380b3d",
+        "di_http": 200,
+        "record_key_http": 200,
+        "disposition": "held_review_lead"
+      },
+      {
+        "ordinal": 35,
+        "bytes_per_selector": 2768,
+        "sha256_per_selector": "521364863c9fd45b794451a582551710b57e04f0582f24fa709ed501685e062f",
+        "di_http": 200,
+        "record_key_http": 200,
+        "disposition": "held_review_lead"
+      },
+      {
+        "ordinal": 54,
+        "bytes_per_selector": 2609,
+        "sha256_per_selector": "34668c100cd6ef04e31bb2a689c823d10f5bf9504081e7b1c2ac349a194224a6",
+        "di_http": 200,
+        "record_key_http": 200,
+        "disposition": "operator_screen_only"
+      },
+      {
+        "ordinal": 93,
+        "bytes_per_selector": 3336,
+        "sha256_per_selector": "27789abb7b26dfe5a7c4f6480d347ef294d8eed6eab333eb2812717dac458a79",
+        "di_http": 200,
+        "record_key_http": 200,
+        "disposition": "operator_screen_only"
+      },
+      {
+        "ordinal": 94,
+        "bytes_per_selector": 2707,
+        "sha256_per_selector": "ac9d7f2367aec1f77af45a63cad3404f2c386c02c83687c25b3b41c2c92c7dff",
+        "di_http": 200,
+        "record_key_http": 200,
+        "disposition": "operator_screen_only"
+      },
+      {
+        "ordinal": 95,
+        "bytes_per_selector": 2525,
+        "sha256_per_selector": "498a7784b8a39469b947a052157f2b69dd115efda29705d75aa877586042f107",
+        "di_http": 200,
+        "record_key_http": 200,
+        "disposition": "operator_screen_only"
+      },
+      {
+        "ordinal": 96,
+        "bytes_per_selector": 2525,
+        "sha256_per_selector": "bf1789015818f424d9c4112967c08e847366cf8c6230c7c353cd93c6059f24cf",
+        "di_http": 200,
+        "record_key_http": 200,
+        "disposition": "operator_screen_only"
+      },
+      {
+        "ordinal": 97,
+        "bytes_per_selector": 3434,
+        "sha256_per_selector": "d1386d19f731e7d6551ddff23a8f7869600c5c31a070fe0593fc7c0e7541429c",
+        "di_http": 200,
+        "record_key_http": 200,
+        "disposition": "operator_screen_only"
+      },
+      {
+        "ordinal": 98,
+        "bytes_per_selector": 3396,
+        "sha256_per_selector": "af0006ed4ca590c7b29d47cbdbdf5df808d5a66e70e73d9cd17364b92e0f5c73",
+        "di_http": 200,
+        "record_key_http": 200,
+        "disposition": "operator_screen_only"
+      },
+      {
+        "ordinal": 101,
+        "bytes_per_selector": 3434,
+        "sha256_per_selector": "66290b090ec7819c6b7e28d8f301a66a8d4022434e3288201b01c614c5cc1bef",
+        "di_http": 200,
+        "record_key_http": 200,
+        "disposition": "operator_screen_only"
+      },
+      {
+        "ordinal": 102,
+        "bytes_per_selector": 3242,
+        "sha256_per_selector": "0da6bd19e7c5b6df940d4dac4f757e211fe8db2ba7599efe2f6699c3539d304d",
+        "di_http": 200,
+        "record_key_http": 200,
+        "disposition": "operator_screen_only"
+      },
+      {
+        "ordinal": 103,
+        "bytes_per_selector": 3204,
+        "sha256_per_selector": "20f6bcd145051acc4d774bc8950f7612c9068db98ba449f02ae89b907e0aef56",
+        "di_http": 200,
+        "record_key_http": 200,
+        "disposition": "operator_screen_only"
+      },
+      {
+        "ordinal": 104,
+        "bytes_per_selector": 3204,
+        "sha256_per_selector": "26f51a90cd9a23990a8ce875c7614c5fbc99391837d0c5b6b011e183fe13b9dd",
+        "di_http": 200,
+        "record_key_http": 200,
+        "disposition": "operator_screen_only"
+      },
+      {
+        "ordinal": 116,
+        "bytes_per_selector": 2720,
+        "sha256_per_selector": "eb50a5fc6d57350a948ac9aeaa357dd95b4b92655e12bcc0a7236e3b07b3c5c7",
+        "di_http": 200,
+        "record_key_http": 200,
+        "disposition": "operator_screen_only"
+      },
+      {
+        "ordinal": 143,
+        "bytes_per_selector": 2726,
+        "sha256_per_selector": "28b93ff438f777a378fcc2e426ab4709b318de4f5977a374d977375d71f6f875",
+        "di_http": 200,
+        "record_key_http": 200,
+        "disposition": "operator_screen_only"
+      },
+      {
+        "ordinal": 144,
+        "bytes_per_selector": 2534,
+        "sha256_per_selector": "302abcb5ee72175fd433993b7c8cfd4a0eb45c2c73569459ef42622196c3e1f2",
+        "di_http": 200,
+        "record_key_http": 200,
+        "disposition": "operator_screen_only"
+      },
+      {
+        "ordinal": 145,
+        "bytes_per_selector": 2726,
+        "sha256_per_selector": "4078eee296ed8fba2538674b01e763ab49d4bc90a05fbbf961caef3416eb57cc",
+        "di_http": 200,
+        "record_key_http": 200,
+        "disposition": "operator_screen_only"
+      },
+      {
+        "ordinal": 151,
+        "bytes_per_selector": 2728,
+        "sha256_per_selector": "b750c274bc38f766cb1d239a9a0d143edf0295731f87a3787c44ac36b8dc2974",
+        "di_http": 200,
+        "record_key_http": 200,
+        "disposition": "operator_screen_only"
+      },
+      {
+        "ordinal": 152,
+        "bytes_per_selector": 2728,
+        "sha256_per_selector": "0e4b3c23a7962333582ca252880e5c38d51f8ac6f536fbf51f282bc956037c5c",
+        "di_http": 200,
+        "record_key_http": 200,
+        "disposition": "operator_screen_only"
+      }
+    ]
+  }
 }

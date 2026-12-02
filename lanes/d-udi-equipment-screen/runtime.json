@@ -70,30 +70,11 @@
     }
   ],
   "scope": {
-    "admitted": 18,
-    "scopeUnresolved": 1,
-    "excluded": 21,
+    "admitted": 17,
+    "scopeUnresolved": 2,
+    "previouslyExcluded": 3,
+    "operatorOnly": 18,
     "unassessed": 122,
     "discoveryPairs": 162
-  },
-  "newInstrument": {
-    "primaryDi": "03607450582307",
-    "publicRecordKey": "9f0d0195-cd64-41d6-b391-425a3da26565",
-    "issuer": "GS1",
-    "brand": "ST art®",
-    "model": "58230",
-    "labeler": "DIAGNOSTICA STAGO",
-    "publishedOn": "2016-09-15",
-    "versionOn": "2018-07-06",
-    "version": 3,
-    "publisher": "National Library of Medicine, AccessGUDID (FDA device data)",
-    "sourceCode": "GKP",
-    "termsUrl": "https://accessgudid.nlm.nih.gov/terms",
-    "retrievedOn": "2026-12-02",
-    "diUrl": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=03607450582307",
-    "keyUrl": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?record_key=9f0d0195-cd64-41d6-b391-425a3da26565",
-    "bytes": 2705,
-    "sha256": "cee216a5da23d568982ee650718303318bf4971d98a08465c52e2a126e380b3d",
-    "locator": "gudid.device; one identifiers.identifier with deviceIdType=Primary"
   }
 }

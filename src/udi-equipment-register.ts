@@ -5,7 +5,7 @@ import type {Release,Route} from './model.ts';
 type RegisterIdentity=Omit<SupportingLabel['identity'],'publicVersionNumber'>&{publicVersionNumber:number|null};
 type RegisterAccess=Omit<SupportingLabel['access'],'keyUrl'|'bytes'>&{keyUrl:string|null;bytes:number|null};
 export type RegisterRow=Omit<SupportingLabel,'identity'|'access'>&{
-  identity:RegisterIdentity;access:RegisterAccess;publishedClaimId?:string;sourceCode?:string;
+  identity:RegisterIdentity;access:RegisterAccess;publishedClaimId?:string;
 };
 const terms='https://accessgudid.nlm.nih.gov/terms';
 const diURL=(di:string)=>'https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di='+di;
@@ -39,15 +39,7 @@ function exactRoster(release:Release):RegisterRow[]{
   const pairs=prior.map(row=>pair(row.identity.primaryDi,row.identity.publicDeviceRecordKey));
   if(expectedPrior.size!==17||pairs.length!==17||new Set(pairs).size!==17||
       pairs.some(key=>!expectedPrior.has(key)))return [];
-  const n=scope.newInstrument;
-  if(scope.scope.admitted!==18||!sha(n.sha256)||n.diUrl!==diURL(n.primaryDi)||
-    n.keyUrl!=='https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?record_key='+n.publicRecordKey||
-    prior.some(row=>[row.identity.primaryDi,row.identity.publicDeviceRecordKey].some(v=>v===n.primaryDi||v===n.publicRecordKey)))return [];
-  return [...prior,{identity:{primaryDi:n.primaryDi,publicDeviceRecordKey:n.publicRecordKey,issuingAgency:n.issuer,
-     brand:n.brand,reportedLabeler:n.labeler,versionModelNumber:n.model,catalogNumber:null,
-     devicePublishDate:n.publishedOn,publicVersionNumber:n.version,publicVersionDate:n.versionOn},
-    publisher:n.publisher,observedOn:n.retrievedOn,termsUrl:n.termsUrl,sourceCode:n.sourceCode,
-    access:{diUrl:n.diUrl,keyUrl:n.keyUrl,bytes:n.bytes,locator:n.locator,sha256:n.sha256}}];
+  return scope.scope.admitted===17?prior:[];
 }
 
 export function udiRegister(release:Release,route:Route,filedLabeler=''){

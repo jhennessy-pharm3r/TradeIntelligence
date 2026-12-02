@@ -21,9 +21,9 @@ for(const width of [1440,320]){
     const result=region.getByRole('status');
     const query=page.getByRole('search').getByLabel('Search published evidence');
     const cards=region.getByRole('article');
-    await expect(result).toHaveText('18 selected label records in view');
+    await expect(result).toHaveText('17 selected label records in view');
     const roster=region.getByRole('list',{name:'Individual AccessGUDID label records'});
-    await expect(roster.getByRole('listitem')).toHaveCount(18);
+    await expect(roster.getByRole('listitem')).toHaveCount(17);
     await expect(roster.locator('summary').first()).toContainText('Destiny MAX Analyzer');
     await context.setOffline(true);
     for(const [brand,di,key,model,version,sha] of labels){

@@ -16,7 +16,6 @@ function LabelRecord({view,route}:{view:RegisterRow;route:Route}){
       <dt>Catalogue number</dt><dd>{view.identity.catalogNumber??'Explicitly null in the original record'}</dd>
       <dt>Device publication date</dt><dd><time dateTime={view.identity.devicePublishDate}>{view.identity.devicePublishDate}</time></dd>
       <dt>Public version</dt><dd>{view.identity.publicVersionNumber===null?'Date only in this release: ':`${view.identity.publicVersionNumber}, dated `}<time dateTime={view.identity.publicVersionDate}>{view.identity.publicVersionDate}</time></dd>
-      {view.sourceCode&&<><dt>FDA product code as filed</dt><dd>{view.sourceCode}</dd></>}
       <dt>Publisher</dt><dd>{view.publisher}</dd>
     </dl>
     {view.scopeLabel?
@@ -49,9 +48,10 @@ export function AccessGudidDestiny({route,release}:{route:Route;release:Release}
     <p><a href={routeHref({...route,jurisdiction:entry?'US':'',record:''})}>
       {entry?'View AccessGUDID label evidence':'Return to all evidence jurisdictions'}
     </a></p>
+    <p>This application uses AccessGUDID data provided by the National Library of Medicine (NLM), part of the National Institutes of Health (NIH) within the U.S. Department of Health and Human Services (HHS). NLM is not responsible for and does not endorse this application. <a href="https://accessgudid.nlm.nih.gov/terms" target="_blank" rel="noreferrer">AccessGUDID Terms of Use (new tab)</a></p>
     {!entry&&available===0&&<p role="status">This register cannot reconcile its exact source records in the current release. No records are shown here.</p>}
     {!entry&&available>0&&<>
-      <p>Search by exact DI or record key, or use the literal fields as filed. This register brings together records already verified; it does not add to published findings, counts or exports.</p>
+      <p>Search by exact DI or record key, or use the literal fields as filed. This register brings together only previously approved records; it adds nothing to published findings, counts or exports.</p>
       <label>Filter by labeler as filed
         <select value={filedLabeler} onChange={e=>setFiledLabeler(e.currentTarget.value)}>
           <option value="">All filed labelers</option>
@@ -69,7 +69,7 @@ export function AccessGudidDestiny({route,release}:{route:Route;release:Release}
         </ul>}
       <details>
         <summary>Read the checked scope and gaps</summary>
-        <p>{udiRegisterScope.admitted} verified label records in a frozen {udiRegisterScope.discoveryPairs}-record discovery list: 17 previously verified and 1 newly verified. {udiRegisterScope.scopeUnresolved} has unresolved scope, {udiRegisterScope.excluded} are outside the reviewed equipment scope or deliberately excluded, and {udiRegisterScope.unassessed} were not assessed for publication. This is not a product count or a complete portfolio.</p>
+        <p>{udiRegisterScope.admitted} previously approved label records in a frozen {udiRegisterScope.discoveryPairs}-record discovery list. No new identity was approved for this register. {udiRegisterScope.scopeUnresolved} leads remain held; {udiRegisterScope.previouslyExcluded} were previously excluded; {udiRegisterScope.operatorOnly} were screened by the operator only and lack independent verification; {udiRegisterScope.unassessed} were not assessed for publication. This is not a product count or a complete portfolio.</p>
         <p>Device publication, public version and capture dates are separate. A record does not establish authorization, availability, product equivalence, a shipment or material content.</p>
       </details>
     </>}
