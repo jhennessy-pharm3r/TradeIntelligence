@@ -1,0 +1,194 @@
+{
+  "schema": "ft900-historical-editions-q4-2025-v1",
+  "scope": {
+    "market": "United States national imports",
+    "item": "Medical equipment",
+    "group": "Capital goods, except automotive",
+    "publishers": [
+      "U.S. Census Bureau",
+      "U.S. Bureau of Economic Analysis"
+    ],
+    "basis": "Census basis, seasonally adjusted",
+    "units": "millions of U.S. dollars",
+    "valuation": "CBP-appraised merchandise value, excluding import duties, freight, insurance and other import charges.",
+    "editionTreatment": "Each historical issue stands alone; as printed, potentially rounded, not recomputed or combined as one revised series.",
+    "notEvidenceOf": [
+      "company",
+      "product",
+      "HTS",
+      "origin or destination",
+      "shipment",
+      "payable duty",
+      "current estimate"
+    ]
+  },
+  "counts": {
+    "fixedIssues": 3,
+    "originalFiles": 6,
+    "matchedPublishedCells": 18
+  },
+  "issues": [
+    {
+      "issuePeriod": "2025-10",
+      "issued": "2026-01-08",
+      "publisherIssueUrl": "https://www.bea.gov/news/2026/us-international-trade-goods-and-services-october-2025",
+      "periodGrain": "year-to-date",
+      "columns": [
+        {
+          "label": "October 2025",
+          "period": "2025-10",
+          "value": 5102
+        },
+        {
+          "label": "September 2025 (R)",
+          "period": "2025-09",
+          "value": 5191
+        },
+        {
+          "label": "Monthly Change",
+          "period": null,
+          "value": -90
+        },
+        {
+          "label": "Year-to-Date 2025",
+          "period": "2025-10",
+          "value": 55728
+        },
+        {
+          "label": "Year-to-Date 2024",
+          "period": "2024-10",
+          "value": 51772
+        },
+        {
+          "label": "Year-to-Date Change",
+          "period": null,
+          "value": 3956
+        }
+      ],
+      "sources": [
+        {
+          "format": "PDF",
+          "url": "https://www.bea.gov/sites/default/files/2026-01/trad1025.pdf",
+          "bytes": 2869916,
+          "sha256": "42658d77365aa5eae6c8c868266251c85c2539b2c87a5da3f6599bf32e8bc3cd",
+          "locator": "PDF page 23, Exhibit 8 Part A; explanatory notes PDF page 6"
+        },
+        {
+          "format": "XLSX",
+          "url": "https://www.bea.gov/sites/default/files/2026-01/trad1025.xlsx",
+          "bytes": 384127,
+          "sha256": "4cb47b299fd4b6ad3c7d78a9df348188062298a91321d8e9643f8f245fedd1af",
+          "locator": "Sheet 8, A111:G111; periods and notes A2:G7, basis A154"
+        }
+      ]
+    },
+    {
+      "issuePeriod": "2025-11",
+      "issued": "2026-01-29",
+      "publisherIssueUrl": "https://www.bea.gov/news/2026/us-international-trade-goods-and-services-november-2025",
+      "periodGrain": "year-to-date",
+      "columns": [
+        {
+          "label": "November 2025",
+          "period": "2025-11",
+          "value": 5194
+        },
+        {
+          "label": "October 2025 (R)",
+          "period": "2025-10",
+          "value": 5095
+        },
+        {
+          "label": "Monthly Change",
+          "period": null,
+          "value": 99
+        },
+        {
+          "label": "Year-to-Date 2025",
+          "period": "2025-11",
+          "value": 60916
+        },
+        {
+          "label": "Year-to-Date 2024",
+          "period": "2024-11",
+          "value": 57115
+        },
+        {
+          "label": "Year-to-Date Change",
+          "period": null,
+          "value": 3800
+        }
+      ],
+      "sources": [
+        {
+          "format": "PDF",
+          "url": "https://www.bea.gov/sites/default/files/2026-01/trad1125.pdf",
+          "bytes": 3357775,
+          "sha256": "97f6793e52100ed3eeb67b46bf040e99b5badc457cc9e5dc618738fec08cb5a8",
+          "locator": "PDF page 22, Exhibit 8 Part A; explanatory notes PDF page 5"
+        },
+        {
+          "format": "XLSX",
+          "url": "https://www.bea.gov/sites/default/files/2026-01/trad1125.xlsx",
+          "bytes": 385291,
+          "sha256": "5404601e728b8b193b37dbaab6a4bf25cf552a235d69818dec11214afa953e01",
+          "locator": "Sheet 8, A89:G89; periods and notes A2:G7, basis A154"
+        }
+      ]
+    },
+    {
+      "issuePeriod": "2025-12",
+      "issued": "2026-02-19",
+      "publisherIssueUrl": "https://www.bea.gov/news/2026/us-international-trade-goods-and-services-december-and-annual-2025",
+      "periodGrain": "annual",
+      "columns": [
+        {
+          "label": "December 2025",
+          "period": "2025-12",
+          "value": 5122
+        },
+        {
+          "label": "November 2025 (R)",
+          "period": "2025-11",
+          "value": 5189
+        },
+        {
+          "label": "Monthly Change",
+          "period": null,
+          "value": -67
+        },
+        {
+          "label": "Annual 2025",
+          "period": "2025",
+          "value": 65978
+        },
+        {
+          "label": "Annual 2024",
+          "period": "2024",
+          "value": 62584
+        },
+        {
+          "label": "Annual Change",
+          "period": null,
+          "value": 3394
+        }
+      ],
+      "sources": [
+        {
+          "format": "PDF",
+          "url": "https://www.bea.gov/sites/default/files/2026-02/trad1225.pdf",
+          "bytes": 2156270,
+          "sha256": "39b8845425b707380e7b4640b1b69992573b5fffb0049b53d866b4006fb6351c",
+          "locator": "PDF page 25, Exhibit 8 Part A; explanatory notes PDF page 8"
+        },
+        {
+          "format": "XLSX",
+          "url": "https://www.bea.gov/sites/default/files/2026-02/trad1225.xlsx",
+          "bytes": 647110,
+          "sha256": "f98f887573ffbecb9cc3795e7c4438651637f11b216473ada9d1b027b59a025b",
+          "locator": "Sheet 8, A87:G87; periods and notes A2:G7, basis A154"
+        }
+      ]
+    }
+  ]
+}
