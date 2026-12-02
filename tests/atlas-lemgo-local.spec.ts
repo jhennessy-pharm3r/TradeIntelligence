@@ -1,0 +1,76 @@
+import {test,expect} from '@playwright/test';
+for(const width of [320,1440])test(`offline Lemgo neutral settlement context at ${width}px`,async({page,context},info)=>{
+  const unexpected:string[]=[];
+  const errors:string[]=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await context.route('**/*',req=>{
+    if(new URL(req.request().url()).hostname==='127.0.0.1')return req.continue();
+    unexpected.push(req.request().url());return req.abort();
+  });
+  await page.setViewportSize({width,height:900});
+  await page.goto('/#/organization?geo=DE&at-atlas-layer=mapped-business-address&at-atlas-view=workspace');
+  const atlas=page.getByRole('region',{name:'Global evidence atlas',exact:true});
+  const map=atlas.getByRole('region',{name:/· map$/});
+  const table=atlas.getByRole('table',{name:'Geography, role and source evidence'});
+  const button=atlas.getByRole('button',{name:'Lemgo area context',exact:true});
+  const point=map.locator('[data-atlas-address]');
+  const local=map.locator('.atlas-local-settlement');
+  await expect(point).toHaveCount(1);
+  await expect(button).toHaveCount(0);
+  await expect(local).toHaveCount(0);
+  await context.setOffline(true);
+  await point.press('Enter');
+  await expect(point).toBeFocused();
+  await button.press('Enter');
+  await expect(button).toHaveAttribute('aria-pressed','true');
+  await expect(button).toBeFocused();
+  await expect(page).toHaveURL(/at-atlas-local=lemgo-town/);
+  await expect(local).toHaveCount(6);
+  await expect.poll(()=>local.evaluateAll(paths=>{
+    const shapes=paths.map(path=>path.getBoundingClientRect());
+    const canvas=paths[0]?.closest('.atlas-map')?.getBoundingClientRect();
+    if(!canvas||!shapes.length)return Infinity;
+    return Math.abs((Math.min(...shapes.map(p=>p.top))+Math.max(...shapes.map(p=>p.bottom)))/2-(canvas.top+canvas.bottom)/2);
+  })).toBeLessThan(30);
+  for(const path of await local.all()){
+    await expect(path).toHaveAttribute('aria-hidden','true');
+    await expect(path).toHaveCSS('pointer-events','none');
+  }
+  await expect(map.locator('.atlas-local-label').filter({hasText:/^Lemgo$/})).toBeVisible();
+  await expect(point).toHaveCount(1);
+  await expect(map.locator('.atlas-local-label').filter({hasText:/^Lieme$/})).toHaveCount(0);
+  await atlas.getByText('Place names in this view',{exact:true}).press('Enter');
+  await expect(atlas.getByText('Lemgo · Lieme · Leese · Hörstmar · Entrup · Voßheide',{exact:true})).toBeVisible();
+  await atlas.getByText('Place names in this view',{exact:true}).press('Enter');
+  await expect(table.locator('tbody tr')).toHaveCount(1);
+  await expect(atlas.getByText('Generalized settlement outline; not a company location')).toBeVisible();
+  await expect(atlas.getByText(/6 selected settlement outlines.*2026-12-02/)).toBeVisible();
+  await expect(atlas.getByRole('link',{name:'DL-DE Zero 2.0',exact:true})).toHaveAttribute('href','https://www.govdata.de/dl-de/zero-2-0');
+  await map.screenshot({path:info.outputPath(`lemgo-${width}-map.png`)});
+  await atlas.screenshot({path:info.outputPath(`lemgo-${width}-atlas.png`)});
+
+  await atlas.getByText('Public permalink',{exact:true}).press('Enter');
+  const pub=atlas.getByLabel('Public workspace URL');
+  await expect(pub).toHaveValue(/at-atlas-address=fda-facility-3003943960$/);
+  expect(await pub.inputValue()).not.toContain('at-atlas-local');
+  const link=table.getByRole('link',{name:'Read atlas evidence for fda-facility-3003943960'});
+  await link.press('Enter');
+  await expect(page.getByRole('heading',{name:'Mapped business-address evidence'})).toBeVisible();
+  await page.goBack();
+  await expect(link).toBeFocused();
+  await expect(button).toHaveAttribute('aria-pressed','true');
+  await expect(local).toHaveCount(6);
+  await button.press('Enter');
+  await expect(local).toHaveCount(0);
+  await page.goBack();
+  await expect(local).toHaveCount(6);
+  await atlas.getByLabel('Evidence layer',{exact:true}).selectOption('operating-site');
+  await expect(local).toHaveCount(0);
+  await expect(point).toHaveCount(0);
+  await expect(button).toHaveCount(0);
+  await expect(page).not.toHaveURL(/at-atlas-local=/);
+  await expect(atlas.getByText('Not assessed. No eligible geographic rows to map.')).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  expect(unexpected).toEqual([]);
+  expect(errors).toEqual([]);
+});
