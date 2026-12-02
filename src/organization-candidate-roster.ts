@@ -35,8 +35,13 @@ export function rosterQuery(route:Route){
   const selected=byCandidate.get(q.toUpperCase());
   if(selected)return {selected,candidates:[]};
   if(q){
-    const exact=roster.observations.filter(o=>[o.observationId,o.recordKey.value].some(value=>value.toLowerCase()===q));
+    const qualified=/^(siren|siret|fei) +([0-9]+)$/.exec(q);
+    const namespace=qualified&&({'siren':'fr-sirene:siren','siret':'fr-sirene:siret','fei':'us-fda:fei'} as Record<string,string>)[qualified[1]];
+    const exact=roster.observations.filter(o=>o.observationId.toLowerCase()===q||
+      [o.recordKey,o.legalUnitKey].some(key=>key&&(qualified?
+        key.namespace===namespace&&key.value===qualified[2]:key.value.toLowerCase()===q)));
     if(exact.length===1)return {observation:exact[0],candidates:[]};
+    if(exact.length>1)return {keyMatches:exact,candidates:[]};
   }
   const candidates=roster.candidateDispositions.filter(row=>!q||
     [row.candidateId,row.inventoryCountry,dispositions[row.disposition as Disposition],

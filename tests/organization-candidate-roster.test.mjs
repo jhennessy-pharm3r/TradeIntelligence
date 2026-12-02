@@ -24,6 +24,10 @@ test('Organization roster model preserves one exact disposition per lead and sep
   assert.deepEqual(rosterCandidatesFor('ie-cro:company:482053').map(r=>r.candidateId),['STAGO-007','STAGO-009']);
   assert.deepEqual(rosterCandidatesFor('us-fda:fei:3009022753:refusal').map(r=>r.candidateId),['STAGO-007']);
   assert.equal(rosterQuery({...all,q:'51160398700021'}).observation.recordKey.namespace,'fr-sirene:siret');
+  assert.equal(rosterQuery({...all,q:'SIREN 304578438'}).observation.recordKey.value,'30457843800026');
+  assert.equal(rosterQuery({...all,q:'FEI 304578438'}).observation,undefined);
+  assert.equal(rosterQuery({...all,q:'305151409'}).keyMatches.length,5);
+  assert.equal(rosterQuery({...all,q:'305151409'}).observation,undefined);
   assert.equal(rosterQuery({...all,q:'STAGO-022'}).selected.joins,'no_address_bridge');
   assert.equal(rosterQuery({...all,q:'STAGO-019'}).selected.observationRefs,undefined);
 });

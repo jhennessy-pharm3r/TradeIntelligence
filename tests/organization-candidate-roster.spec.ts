@@ -96,3 +96,33 @@ test('stable exact key distinguishes FEI filings, historical name context and no
   await expect(page.getByRole('button',{name:'Download JSON'})).toBeDisabled();
   await expect(page.getByRole('button',{name:'Download CSV'})).toBeDisabled();
 });
+
+for(const width of [1440,320]){
+  test(`${width}px direct SIRET and in-form SIREN reveal exact records without stealing Search focus`,async({page,context})=>{
+    await page.setViewportSize({width,height:860});
+    await page.goto('/#/organization?q=30457843800026');
+    const panel=page.getByRole('region',{name:title});
+    const detail=panel.getByRole('article',{name:'Reviewed administrative observation'});
+    await expect(detail).toBeVisible();
+    await expect(detail).toContainText('SIRET · 30457843800026');
+    await context.setOffline(true);
+    await panel.getByText('Review roster evidence and gaps',{exact:true}).press('Space');
+    await expect(detail).toBeHidden();
+    const field=page.getByRole('search').getByLabel('Search published evidence');
+    await field.fill('304578438');
+    await field.press('Enter');
+    await expect(page).toHaveURL(/#\/organization\?q=304578438$/);
+    await expect(detail).toContainText('SIRET · 30457843800026');
+    await expect(field).toBeFocused();
+    await field.fill('305151409');
+    await field.press('Enter');
+    await expect(page).toHaveURL(/#\/organization\?q=305151409$/);
+    const related=panel.getByRole('region',{name:'Separate records for this key'});
+    await expect(related.getByRole('listitem')).toHaveCount(5);
+    await expect(related).toContainText('They are not one establishment');
+    await expect(detail).toHaveCount(0);
+    await expect(field).toBeFocused();
+    await page.goBack();
+    await expect(detail).toContainText('30457843800026');
+  });
+}

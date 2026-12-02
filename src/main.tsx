@@ -6,6 +6,7 @@ import './style.css';
 import {TradeReferenceEntry,TradeReferenceSwitch} from './TradeReference';
 import {Ft900MarketContext} from './Ft900MarketContext';
 import {GermanyRefusalReport} from './GermanyRefusalReport';
+import {ShipmentReceiptCalendar} from './ShipmentReceiptCalendar';
 import {OriginalFdaRefusalArchiveAudit} from './OriginalFdaRefusalArchiveAudit';
 import {FdaRoleScreen} from './FdaRoleScreen';
 import {FdaRegistrationReference} from './FdaRegistrationReference';
@@ -138,6 +139,7 @@ function App(){
             </section>}
             {route.page!=='overview'&&route.page!=='evidence'&&<div className="notice">{route.page==='regulation'?'No company-specific regulatory assessments are published in this evidence release. The optional scenario tool below is separate.':release.coverage.find(c=>c.topic===route.page)?.scope}</div>}
             {route.page==='trade'&&<section className="ledger" aria-labelledby="trade-coverage"><p className="kicker">SOURCE COVERAGE · ALL PERIODS</p><h2 id="trade-coverage">What the FDA records cover</h2><ul><li><strong>Refusal archives:</strong> {release.tradeCoverage.refusalGroupsReplayed} of {release.tradeCoverage.refusalGroupsAttempted} attempted archive groups replayed. The {release.tradeCoverage.refusalMissing.join(' and ')} groups were unavailable in this run.</li><li><strong>Shipment Details:</strong> {release.tradeCoverage.shipmentMonthsWithUpstreamReceipts} of {release.tradeCoverage.shipmentMonthsListed} listed months have upstream receipts. This project has not yet replayed those originals. No Shipment Details records are shown.</li></ul><p>Search and country filters apply to findings below, not to archive availability. The evidence jurisdiction is the regulator's jurisdiction, not the shipment origin.</p><a href="https://github.com/jhennessy-pharm3r/TradeIntelligence/blob/9bbfb44c5735c6523f52647215c1f96e558b1d2c/docs/lanes/g.md" target="_blank" rel="noreferrer">Review the pinned coverage receipt (new tab)</a>
+              {!route.record&&<ShipmentReceiptCalendar/>}
               <OriginalFdaRefusalArchiveAudit route={route}/>
             </section>}
             {route.page==='trade'&&scopedReport&&<section className="ledger" aria-labelledby="scoped-report">

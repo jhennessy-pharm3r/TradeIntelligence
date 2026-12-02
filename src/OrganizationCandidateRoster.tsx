@@ -85,14 +85,17 @@ function ObservationFacts({entry}:{entry:Observation}){
 
 export function OrganizationCandidateRoster({route}:{route:Route}){
   const mode=rosterMode(route);
-  const {selected,observation,candidates}=rosterQuery(route);
+  const {selected,observation,keyMatches,candidates}=rosterQuery(route);
   const [open,setOpen]=useState(false);
   const [filter,setFilter]=useState<Disposition|''>('');
   const heading=useRef<HTMLHeadingElement>(null);
   const explicitObservation=observation&&route.q.trim().toLowerCase()===observation.observationId.toLowerCase();
   const detail=selected?.candidateId??(explicitObservation?observation?.observationId:undefined);
-  useEffect(()=>{if(detail)setOpen(true);},[detail]);
-  useEffect(()=>{if(detail&&open)heading.current?.focus();},[detail,open]);
+  const reveal=selected?.candidateId??observation?.observationId??(keyMatches?.length?route.q:undefined);
+  useEffect(()=>{if(reveal)setOpen(true);},[reveal,route.q]);
+  useEffect(()=>{
+    if(detail&&open&&!document.activeElement?.closest('[role="search"]'))heading.current?.focus();
+  },[detail,open]);
   if(mode==='none')return null;
   const link=(q:string)=>routeHref({...route,q,jurisdiction:'',record:''});
   const rows=filter?candidates.filter(row=>row.disposition===filter):candidates;
@@ -130,7 +133,15 @@ export function OrganizationCandidateRoster({route}:{route:Route}){
                 <p>This observation has no exact roster link.</p>}
               <ObservationFacts entry={observation}/>
             </>}
-          </article>:
+          </article>:keyMatches?
+          <section aria-labelledby="org-roster-key-matches">
+            <h3 id="org-roster-key-matches">Separate records for this key</h3>
+            <p>{keyMatches.length} reviewed observations share this key. They are not one establishment.</p>
+            <ul>{keyMatches.map(o=><li key={o.observationId}><a href={link(o.observationId)}>
+              {o.nameAsFiled} · {namespaces[o.recordKey.namespace]} {o.recordKey.value}
+            </a></li>)}</ul>
+            <a href={link('')}>Return to the discovery roster</a>
+          </section>:
           <>
             <p>{Object.entries(dispositions).map(([key,label])=>
               `${rosterScope.counts[key as Disposition]} ${label.toLowerCase()}`).join(' · ')}.</p>

@@ -1,0 +1,6 @@
+.shipment-receipt-calendar table{width:100%;border-collapse:collapse;margin:0.7rem 0;table-layout:fixed}
+.shipment-receipt-calendar caption{text-align:left;font-weight:700}
+.shipment-receipt-calendar th,.shipment-receipt-calendar td{text-align:left;vertical-align:top;padding:.45rem .3rem;border-bottom:1px solid currentColor}
+.shipment-receipt-calendar tbody th{font-weight:600}
+.shipment-receipt-calendar th:first-child{width:34%}
+.shipment-receipt-calendar code{overflow-wrap:anywhere}
