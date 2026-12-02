@@ -14,6 +14,7 @@ import {FdaFacilityEvidence} from './FdaFacilityEvidence';
 import {selectedFacilityEvidence} from './fda-facility-evidence';
 import {VnEquipmentInsert} from './VnEquipmentInsert';
 import {DecisionEvidence} from './DecisionEvidence';
+import {TcoagCroHistory} from './TcoagCroHistory';
 import {CanadaEquipmentEvidence} from './CanadaEquipmentEvidence';
 import {BrazilEquipmentEvidence} from './BrazilEquipmentEvidence';
 import {SdsIndexCoverage} from './SdsIndexCoverage';
@@ -137,6 +138,7 @@ function App(){
             {detail.grain==='FDA refusal line'&&<RefusalChargeEvidence claim={detail} source={source}/>}
             {detail.insertScope&&<VnEquipmentInsert claim={detail}/>}
             {detail.decisionScope&&<DecisionEvidence claim={detail} source={source}/>}
+            {route.page==='organization'&&detail.id==='org-tcoag-ie'&&<TcoagCroHistory route={route} claim={detail} source={source}/>}
             {detail.udiScope&&<section className="catalogue-reader" aria-labelledby="udi-record-title">
               <h4 id="udi-record-title">AccessGUDID device identity</h4>
               <dl><dt>Primary device identifier (DI)</dt><dd>{detail.originalId}</dd><dt>Brand</dt><dd>{detail.udiScope.brand}</dd>
