@@ -1,0 +1,17 @@
+# D/E/I — exact FDA named analyzer review companion
+
+[Issue #1 claim](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7330733937) · branch `dot/fda-review-named-model-reader` · baseline `6193664f9e6ceaa454ad2679563a40a8f8363f28` (#64 source receipt merged). No source pin, release data/count, deployment, stage or upstream change.
+
+## Scope and navigation
+
+Open Products & materials, search `K212183`, and open the exact public FDA decision finding for STA R Max 3 and STA Compact Max 3. The decision's existing FDA archive grain, status limits and source provenance stay intact. A separate **FDA review: named analyzer** block records what FDA states in `K260214`, review page 1, section II, item 3: **STA R Max 3** was the only analyzer named in that item. `K212183` co-lists **STA Compact Max 3**; the scoped item does not address it, so no compatibility or incompatibility is asserted for that analyzer.
+
+**Read K260214 review evidence in app** opens the supporting document item, the exact name as filed and the two distinct FDA decision dates (2026-09-24 and 2023-06-07), separate HTML last-updated dates (2026-11-30), retrieval, and optional PDF byte fingerprint/creation and modification metadata. Neither source supplies a review-item/publication/effective date for the claimed association. The nested disclosure and **Return to K212183 decision facts** keep navigation local; browser Back returns from the original finding to its opening link. The optional FDA review audit link opens page 1 in a new tab and is not required to read these facts. `K260214` is **supporting evidence only**, not a standalone release record, source-register addition or synthetic route; its search retains the same results as before.
+
+The selected item does not establish use with another analyzer or any current status, instructions, methods, materials, or product identities outside the checked grain. The reader adds no family-, REF-, UDI-, decision-number- or similarity-based join. The existing K212183 claim must match exact canonical claim/decision identifiers, source fingerprint/access and locator before rendering the supplement. Other FDA decisions and mismatched scopes do not show it.
+
+## Runtime boundary and verification
+
+`lanes/d-e-fda-model-compatibility/runtime.json` is a tested minimal field projection of the [source-only receipt](d-e-fda-model-compatibility.md). Only locator, explicit analyzers, names needed to identify the decisions, two dates per decision and the checked PDF's URL/date/size/fingerprint are bundled. The full receipt, original PDF, original decision HTML, and HTML original hashes are not shipped. No runtime fetch for this evidence. Integrated public release JSON remains byte-identical (`a4ab936f91fd823804dbda53def04f88d7bbd6227c2a0cd46a99ed04aa83085d`); no added metrics, global counts, export records or claim IDs.
+
+Production build, focused Node units for exact source projection and claim/source mismatch, and 320px production-preview Chromium cases passed. Browser cases exercise keyboard activation/return and Back, no additional local document or third-party requests, bundle negatives, date and source labels, no standalone K260214 or unrelated/mismatched context. To rerun: `npm run build`; `node --test tests/fda-named-model-review.test.mjs`; `npx playwright test tests/fda-named-model-review.spec.ts`. The full original replay remains in the unchanged #64 source lane. Independent review must precede integration and published access.

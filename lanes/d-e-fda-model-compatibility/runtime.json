@@ -1,0 +1,36 @@
+{
+  "namedAnalyzer": "STA R Max 3",
+  "analyzerDecision": "K212183",
+  "notNamedAnalyzer": "STA Compact Max 3",
+  "reviewDecision": "K260214",
+  "reviewSubject": "STA Liquid Anti-Xa",
+  "page": 1,
+  "item": "II, item 3",
+  "reviewFile": {
+    "url": "https://www.accessdata.fda.gov/cdrh_docs/reviews/K260214.pdf",
+    "sha256": "2c9019fa188e8f377fcd54bb2ec30f63b99b7c25eeca3064f0aa94790c814235",
+    "bytes": 193440,
+    "createdAt": "2026-09-30T19:09:29Z",
+    "modifiedAt": "2026-09-30T19:09:30Z",
+    "retrievedOn": "2026-12-02"
+  },
+  "decisionEntries": [
+    {
+      "decision": "K260214",
+      "date": "2026-09-24",
+      "pageUpdated": "2026-11-30",
+      "asFiledNames": [
+        "STA® - Liquid Anti-Xa"
+      ]
+    },
+    {
+      "decision": "K212183",
+      "date": "2023-06-07",
+      "pageUpdated": "2026-11-30",
+      "asFiledNames": [
+        "STA R Max 3",
+        "STA Compact Max 3"
+      ]
+    }
+  ]
+}
