@@ -1,0 +1,7 @@
+# Products: choose a supporting register without leaving the main filter
+
+Products has two different types of evidence: published findings in the public release, and supporting register records that keep their own source, dates, identifiers and limits. Previously the jurisdiction selector was populated only from the published findings. Brazil, Canada, Italy and Taiwan could be reached through their feature links, but not from that selector before opening them. A jurisdiction selected in Products now reaches the corresponding supporting in-app reader even if no published finding has that jurisdiction.
+
+The Products-only **Supporting product records** option group includes exactly the four currently wired register readers, with any code already available in the published list shown only once. Other app sections preserve the existing published options and retain an explicitly selected route jurisdiction without suggesting the Products-only list. Country and search state still travel together and survive Back/Forward. Supporting records have not become published findings or export rows. A query with no matching published finding does not imply that a supporting register or a country has no evidence.
+
+The filter operates on evidence jurisdiction, not sales, shipments, company site or a statement of current authorization. No source content or canon was changed. Verification includes option policy and a 320px browser pass entering all four jurisdictions with the same query and returning with Back/Forward.

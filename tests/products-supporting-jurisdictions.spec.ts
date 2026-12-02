@@ -1,0 +1,35 @@
+import {test,expect} from '@playwright/test';
+
+test('Products jurisdiction filter opens all four supporting registers and keeps query and scope',async({page,context})=>{
+  const outbound:string[]=[];
+  await context.route('**/*',route=>{
+    if(new URL(route.request().url()).hostname==='127.0.0.1')return route.continue();
+    outbound.push(route.request().url());return route.abort();
+  });
+  await page.setViewportSize({width:320,height:850});
+  const filter=page.getByLabel('Evidence jurisdiction');
+  await page.goto('/#/products?q=STA');
+  const choices=filter.locator('optgroup[label="Supporting product records"] option');
+  await expect(choices).toHaveText(['Brazil','Canada','Italy','Taiwan']);
+  for(const [code,region] of [
+    ['BR','Brazil supporting equipment evidence'],['CA','Canada supporting equipment evidence'],
+    ['IT','Italy Ministry of Health instrument register records'],
+    ['TW','Taiwan FDA instrument licence records'],
+  ] as const){
+    await filter.selectOption(code);
+    await expect(page).toHaveURL(new RegExp('q=STA&country='+code+'$'));
+    await expect(page.getByRole('heading',{name:region,exact:true})).toBeVisible();
+    await expect(page.getByLabel('Search published evidence')).toHaveValue('STA');
+    if(code==='IT'||code==='TW')await expect(page.getByText('No standalone product records match these filters.',{exact:false})).toBeVisible();
+    await page.goBack();
+    await expect(filter).toHaveValue('');
+  }
+  await page.goForward();
+  await expect(filter).toHaveValue('TW');
+  await expect(page.getByRole('region',{name:'Taiwan FDA instrument licence records'})).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.goto('/#/evidence');
+  await expect(choices).toHaveCount(0);
+  await expect(page.getByRole('heading',{name:'Public evidence records'})).toBeVisible();
+  expect(outbound).toEqual([]);
+});

@@ -133,7 +133,11 @@ test('catalogue passports retain existing leading-zero refs and separate edition
   await expect(detail.getByRole('region',{name:'Facts recorded for this reference'}).getByText('PDF page(s) 21',{exact:true})).toBeVisible();
   await expect(detail.getByText(/no local authorization, lot, shipment/)).toBeVisible();
   await expect(detail.getByRole('link',{name:/open original source/i})).toHaveAttribute('href',/^https:\/\/www\.stago-br\.com\//);
-  await expect(page.getByLabel('Evidence jurisdiction').locator('option[value="BR"]')).toHaveCount(0);
+  const jurisdictions=page.getByLabel('Evidence jurisdiction');
+  // Brazil's publication label is still not a jurisdiction for this canonical claim.
+  // The independently sourced Anvisa reader has its own supporting option.
+  await expect(jurisdictions.locator(':scope > option[value="BR"]')).toHaveCount(0);
+  await expect(jurisdictions.locator('optgroup[label="Supporting product records"] option[value="BR"]')).toHaveCount(1);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await page.goBack();
   await expect(pass.getByRole('article',{name:'Catalogue reference 58833'})).toBeVisible();
