@@ -48,7 +48,7 @@ test('overview drill and native Back preserve the filtered exact canonical topic
 test('six scoped executive KPIs distinguish evidence from unmeasured scope and drill to their pages',async({page,context})=>{
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/#/overview');
-  const decisions=page.getByRole('region',{name:'Six executive questions'});
+  const decisions=page.getByRole('region',{name:'Executive decision KPIs'});
   await expect(decisions.getByRole('link')).toHaveCount(6);
   const priorities=page.getByRole('table',{name:'Investigation priorities'});
   await expect(priorities.getByRole('row')).toHaveCount(4);

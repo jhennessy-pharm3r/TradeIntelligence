@@ -63,7 +63,7 @@ export function EnterpriseDashboard({route,release,visible,geography='',table,at
       <p>{model.summary}</p>
     </div><div className="dash-vintage"><span>Evidence through</span><time dateTime={release.asOf}>{release.asOf}</time></div></div>
     {model.decisionMetrics?<section className="dash-business" aria-labelledby="business-questions">
-      <h3 id="business-questions">Six executive questions</h3>
+      <h3 id="business-questions">Executive decision KPIs</h3>
       <ul>{model.decisionMetrics.map(metric=><li key={metric.topic}>
         <a href={carryAnalysisParams(dashboardRouteHref(parseRoute(metric.href),geography),metric.href)}>
           <span className="dash-business-label">{metric.label}</span>
