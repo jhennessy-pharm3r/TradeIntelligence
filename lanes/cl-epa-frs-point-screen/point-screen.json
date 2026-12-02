@@ -1,0 +1,104 @@
+{
+  "epa_archives": {
+    "NC": {
+      "bytes": 28961315,
+      "sha256": "85da4c6d1ba033aee120e34fb6c759f65c6531f7fc359f808d6e336f889d1e82",
+      "tables": {
+        "NC_ALTERNATIVE_NAME_FILE.CSV": {
+          "bytes": 9900716,
+          "crc32": "0e1b778a",
+          "records": 127680
+        },
+        "NC_FACILITY_FILE.CSV": {
+          "bytes": 50309513,
+          "crc32": "d0723075",
+          "records": 118663
+        }
+      }
+    },
+    "NJ": {
+      "bytes": 92858501,
+      "sha256": "ec63501b4b240083006c4628138ebd86d6299ac4ba8a50037f53fc14465c98dc",
+      "tables": {
+        "NJ_ALTERNATIVE_NAME_FILE.CSV": {
+          "bytes": 27771962,
+          "crc32": "08ec63c2",
+          "records": 367333
+        },
+        "NJ_FACILITY_FILE.CSV": {
+          "bytes": 150880985,
+          "crc32": "0d5f0974",
+          "records": 335181
+        }
+      }
+    }
+  },
+  "fda_address_candidates": {
+    "2245451": {
+      "alternate_name_candidates": [],
+      "primary_name_candidates": [],
+      "shared_street_candidates": [
+        {
+          "accuracy_value_as_reported": "30",
+          "address_screen": "same_printed_address_tokens",
+          "data_record": 14585,
+          "method_as_reported": "ADDRESS MATCHING-HOUSE NUMBER"
+        },
+        {
+          "accuracy_value_as_reported": "30",
+          "address_screen": "same_printed_address_tokens",
+          "data_record": 236126,
+          "method_as_reported": "ADDRESS MATCHING-HOUSE NUMBER"
+        }
+      ],
+      "state": "NJ"
+    },
+    "3004737529": {
+      "alternate_name_candidates": [],
+      "primary_name_candidates": [],
+      "shared_street_candidates": [
+        {
+          "accuracy_value_as_reported": "30",
+          "address_screen": "different_or_incomplete_locality_postal_or_suite",
+          "data_record": 198601,
+          "method_as_reported": "ADDRESS MATCHING-HOUSE NUMBER"
+        }
+      ],
+      "state": "NJ"
+    },
+    "3014240198": {
+      "alternate_name_candidates": [],
+      "primary_name_candidates": [],
+      "shared_street_candidates": [
+        {
+          "accuracy_value_as_reported": "30",
+          "address_screen": "different_or_incomplete_locality_postal_or_suite",
+          "data_record": 5758,
+          "method_as_reported": "ADDRESS MATCHING-HOUSE NUMBER"
+        },
+        {
+          "accuracy_value_as_reported": "30",
+          "address_screen": "different_or_incomplete_locality_postal_or_suite",
+          "data_record": 10049,
+          "method_as_reported": "ADDRESS MATCHING-HOUSE NUMBER"
+        },
+        {
+          "accuracy_value_as_reported": "30",
+          "address_screen": "different_or_incomplete_locality_postal_or_suite",
+          "data_record": 91774,
+          "method_as_reported": "ADDRESS MATCHING-HOUSE NUMBER"
+        },
+        {
+          "accuracy_value_as_reported": "30",
+          "address_screen": "different_or_incomplete_locality_postal_or_suite",
+          "data_record": 98202,
+          "method_as_reported": "ADDRESS MATCHING-HOUSE NUMBER"
+        }
+      ],
+      "state": "NC"
+    }
+  },
+  "fda_receipt_sha256": "4cfc1199efdb4e17220d8900397e969ce69adbf0396e25ce0708335af740ccfd",
+  "hazard_joins": 0,
+  "verified_coordinates": 0
+}
