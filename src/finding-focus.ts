@@ -63,15 +63,13 @@ export function useFindingFocus(route:Route, detailId:string|undefined, ready:bo
   const rememberFindingOpener=useCallback((event:HashChangeEvent)=>{
     const clicked=pending.current;
     if(!clicked)return;
-    if(clicked.oldUrl!==event.oldURL||clicked.newUrl!==event.newURL) {
-      // A just-completed search may have queued the notification that brought
-      // us to this exact opener. It must not consume the subsequent click.
-      if(event.newURL===clicked.oldUrl&&location.href===clicked.newUrl)return;
-      pending.current=undefined;
-      return;
-    }
+    const notifiedClick=event.oldURL===clicked.oldUrl&&event.newURL===clicked.newUrl;
+    // A queued hash notification can bring the app to the opener's origin
+    // after native navigation has already reached its destination. The caller
+    // renders the live URL below, so bind before that detail can accept Back.
+    const notifiedOrigin=event.newURL===clicked.oldUrl;
     pending.current=undefined;
-    if(clicked.newUrl!==location.href)return;
+    if(clicked.newUrl!==location.href||(!notifiedClick&&!notifiedOrigin))return;
     const entry=writeFindingEntry({id:newEntryId(),opener:clicked.opener});
     // The preceding notification can already have rendered the actual target.
     // Bind the verified metadata to that exact rendered detail if so.
