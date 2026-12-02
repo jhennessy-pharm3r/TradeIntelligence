@@ -1,12 +1,13 @@
 import {expect,test} from '@playwright/test';
 
 for(const width of [1440,320]){
-  test(`${width}px trade keeps archive-source receipts and national market vintages separate offline`,async({page,context})=>{
+  test(`${width}px trade keeps archive-source receipts and national market vintages separate offline`,async({page,context,baseURL})=>{
+    const origin=new URL(baseURL!).origin;
     const requested:string[]=[];
     await context.route('**/*',route=>{
       const url=new URL(route.request().url());
       requested.push(url.href);
-      return url.origin==='http://127.0.0.1:4173'?route.continue():route.abort();
+      return url.origin===origin?route.continue():route.abort();
     });
     await page.setViewportSize({width,height:900});
     await page.goto('/#/trade');
@@ -20,22 +21,22 @@ for(const width of [1440,320]){
     await expect(calendar).not.toHaveAttribute('open','');
     await expect(archive).not.toHaveAttribute('open','');
     await expect(older).toHaveValue('2026-08');
-    expect(requested.every(url=>new URL(url).origin==='http://127.0.0.1:4173')).toBeTruthy();
+    expect(requested.every(url=>new URL(url).origin===origin)).toBeTruthy();
     const loaded=[...requested];
     await context.setOffline(true);
     const historyLength=await page.evaluate(()=>history.length);
-    const calendarOpener=calendar.locator('summary');
+    const calendarOpener=calendar.locator(':scope > summary');
     await calendarOpener.press('Enter');
     await expect(calendarOpener).toBeFocused();
-    await expect(calendar).toContainText('67 of 130 listed archive months with member receipts');
-    await expect(calendar).toContainText('63 listed months remain unknown, not zero');
+    await expect(calendar).toContainText('128 of 130 listed archive months have upstream-reported whole ZIP hashes and member receipts');
+    await expect(calendar).toContainText('2 listed months remain unknown, not zero');
     await expect(calendar).toContainText('independently replayed none');
     await expect(calendar).not.toContainText(/103,953|7,679|248,068,055/);
     const years=calendar.getByLabel('Archive year');
     await expect(years).toHaveValue('2026');
     const row=(scope:typeof calendar,name:string)=>scope.getByRole('row').filter({has:page.getByRole('rowheader',{name,exact:true})});
-    await expect(row(calendar,'October 2026')).toContainText('Upstream member receipts only · 4 member receipts');
-    await expect(row(calendar,'January 2026')).toContainText('Unknown (no verified upstream receipt)');
+    await expect(row(calendar,'October 2026')).toContainText('Upstream ZIP and member receipts · 4 member receipts');
+    await expect(row(calendar,'January 2026')).toContainText('Upstream ZIP and member receipts');
     await expect(row(calendar,'November 2026')).toHaveCount(0);
     await years.press('Home');
     await expect(years).toHaveValue('2016');
@@ -43,7 +44,7 @@ for(const width of [1440,320]){
     await expect(calendar.getByRole('table',{name:'2016 archive months in the pinned inventory'}).getByRole('row')).toHaveCount(13);
     await archive.locator('summary').press('Enter');
     await expect(archive).toContainText('129,639 unique source lines screened.');
-    await expect(archive).not.toContainText('67 of 130 listed archive months with member receipts');
+    await expect(archive).not.toContainText('128 of 130 listed archive months have upstream-reported whole ZIP hashes and member receipts');
     await expect(calendar).not.toContainText('129,639');
 
     await expect(older.getByRole('option')).toHaveText([

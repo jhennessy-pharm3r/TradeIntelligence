@@ -1,3 +1,4 @@
+import {shipmentArchiveCurrent} from './shipment-archive-current.ts';
 import {routeHref,topics,type Claim,type Release,type Route,type Topic} from './model.ts';
 import {selectFacilityEvidence} from './fda-facility-evidence.ts';
 import {executiveQuestionCohorts} from './executive-question-cohorts.ts';
@@ -93,12 +94,12 @@ export function getDashboardScope(release:Release,route:Route,visible:Claim[]):D
           stat('products-materials','Formulation coverage',null,'No company-wide formulation denominator is established. Do not infer ingredients from product or assay names.','#dashboard-methodology')],
         chart:{id:'product-cohorts',title:'Product evidence by record type',scope:'Published records only. This is not the product master or market coverage.',rows:groups(productGroups,visible)}});
     case 'trade': {
-      const coverage=release.tradeCoverage;
+      const coverage=shipmentArchiveCurrent.counts;
       const years=new Map<string,number>();
       for(const c of visible.filter(isRefusal)){const year=c.date?.slice(0,4)??'Undated';years.set(year,(years.get(year)??0)+1);}
       return scoped({summary:inView+' FDA refusal lines are not shipments, volumes or rates.',
         metrics:[stat('trade-refusals','FDA refusal lines',count(visible,isRefusal),'One count per exact published FDA refusal line matching the evidence filters.','#dashboard-analytical-register'),
-          stat('trade-receipts','Upstream archive months',coverage.shipmentMonthsWithUpstreamReceipts,'Release-wide upstream archive receipts; not an independent replay, not affected by company filters.','#trade-coverage',`of ${coverage.shipmentMonthsListed}`),
+          stat('trade-receipts','Upstream archive months',coverage.upstreamWholeZipMonths,'Current ImportDemo report of whole archive hashes; not an independent replay or company coverage. Unchanged by company filters.','#trade-coverage',`of ${coverage.listedMonths}`),
           stat('trade-volumes','Company shipment volumes',null,'No independently admitted Shipment Details rows or verified denominator.','#trade-coverage')],
         chart:{id:'trade-dates',title:'Observed FDA refusal lines by year',scope:'Calendar year of the exact recorded FDA refusal date; years without observations are not plotted as zero.',rows:Array.from(years).sort(([a],[b])=>a.localeCompare(b)).map(([id,count])=>({id,label:id,count,note:'Published FDA refusal lines for this record year, within the current evidence filters.'}))}}); }
     case 'partners': {

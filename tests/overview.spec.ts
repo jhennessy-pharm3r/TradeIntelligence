@@ -55,7 +55,7 @@ test('catalogue reference drills into distinct documented roles, not shipments',
 test('trade view separates record counts, rejected entry and archive availability',async({page})=>{
   await page.goto('/#/trade');
   await expect(page.getByText(/4 of 6 attempted archive groups/)).toBeVisible();
-  await expect(page.getByText(/67 of 130 listed months/)).toBeVisible();
+  await expect(page.getByText(/128 of 130 archive months have a whole-archive hash reported by ImportDemo/)).toBeVisible();
   await page.getByRole('region',{name:'Findings you can verify'}).getByRole('link',{name:/Tcoag Ireland Limited/}).click();
   await expect(page.getByText(/no evidence of physical shipment/)).toBeVisible();
   await expect(page.getByRole('link',{name:/open original source/i})).toHaveAttribute('href',/Import_Refusal_2024-present.zip$/);

@@ -1,0 +1,704 @@
+{
+  "schemaVersion": 2,
+  "scope": "importdemo_upstream_archive_receipt_only",
+  "upstream": {
+    "repo": "https://github.com/jhennessy-pharm3r/ImportDemo",
+    "commit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+    "path": "data/stago/historical/coverage.json",
+    "sha256": "17cd21a99abd66aa5c0ce48f2bb68cbaa13437802f12949f221c13a7f6d69379",
+    "reportedAsOf": "2026-12-02"
+  },
+  "counts": {
+    "listedMonths": 130,
+    "upstreamWholeZipMonths": 128,
+    "upstreamMemberReceipts": 556,
+    "distinctUpstreamMemberPayloads": 555,
+    "unknownMonths": 2,
+    "independentlyReplayedShipmentMonths": 0,
+    "independentlyAdmittedShipmentLines": 0
+  },
+  "archiveScopedCounts": {
+    "scannedRows": 618060224,
+    "manufacturerFeiSelectedLines": 13239,
+    "manufacturerNameReviewLines": 2257
+  },
+  "unknownMonths": [
+    "2021-07",
+    "2025-03"
+  ],
+  "overlappingPayloadMonths": [
+    "2024-10",
+    "2024-11"
+  ],
+  "historical": {
+    "upstream": {
+      "repo": "https://github.com/jhennessy-pharm3r/ImportDemo",
+      "commit": "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf",
+      "path": "data/stago/historical/coverage.json",
+      "sha256": "523b911ed7246feed527dd28ad0c5488a11e3fd47e0f3355492634f5ae9b39a8",
+      "reportedAsOf": "2026-12-01"
+    },
+    "counts": {
+      "listedMonths": 130,
+      "upstreamReceiptMonths": 67,
+      "upstreamWholeZipMonths": 66,
+      "upstreamMembersOnlyMonths": 1,
+      "upstreamMemberReceipts": 291,
+      "unknownMonths": 63,
+      "independentlyReplayedShipmentMonths": 0
+    },
+    "upgradedMonth": "2026-10"
+  },
+  "months": [
+    {
+      "month": "2016-01",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2016-02",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2016-03",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2016-04",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2016-05",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2016-06",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2016-07",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2016-08",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2016-09",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2016-10",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2016-11",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2016-12",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2017-01",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2017-02",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2017-03",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2017-04",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2017-05",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2017-06",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2017-07",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2017-08",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2017-09",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2017-10",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2017-11",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2017-12",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2018-01",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2018-02",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2018-03",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2018-04",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2018-05",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2018-06",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2018-07",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2018-08",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2018-09",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2018-10",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2018-11",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2018-12",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2019-01",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2019-02",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2019-03",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2019-04",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2019-05",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2019-06",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2019-07",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2019-08",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2019-09",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2019-10",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2019-11",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2019-12",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2020-01",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2020-02",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2020-03",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2020-04",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2020-05",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2020-06",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2020-07",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2020-08",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2020-09",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2020-10",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2020-11",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2020-12",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2021-01",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2021-02",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2021-03",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2021-04",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2021-05",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2021-06",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2021-07",
+      "status": "unknown",
+      "memberReceipts": null
+    },
+    {
+      "month": "2021-08",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2021-09",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2021-10",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2021-11",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2021-12",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2022-01",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2022-02",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2022-03",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2022-04",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2022-05",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2022-06",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2022-07",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2022-08",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2022-09",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2022-10",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2022-11",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2022-12",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2023-01",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2023-02",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2023-03",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2023-04",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2023-05",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2023-06",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2023-07",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2023-08",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2023-09",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2023-10",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2023-11",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2023-12",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2024-01",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2024-02",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2024-03",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2024-04",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2024-05",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2024-06",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2024-07",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2024-08",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2024-09",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2024-10",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2024-11",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2024-12",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2025-01",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2025-02",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2025-03",
+      "status": "unknown",
+      "memberReceipts": null
+    },
+    {
+      "month": "2025-04",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2025-05",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2025-06",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2025-07",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2025-08",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2025-09",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2025-10",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2025-11",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2025-12",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2026-01",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2026-02",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2026-03",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2026-04",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2026-05",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2026-06",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2026-07",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2026-08",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 5
+    },
+    {
+      "month": "2026-09",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    },
+    {
+      "month": "2026-10",
+      "status": "upstream_zip_and_members",
+      "memberReceipts": 4
+    }
+  ]
+}
