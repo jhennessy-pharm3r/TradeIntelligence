@@ -1,7 +1,9 @@
-import {routeHref,type Route} from './model';
-import {supportingAccessGudidEvidence,supportingAccessGudidMode,type SupportingLabel} from './accessgudid-destiny';
+import {useState} from 'react';
+import {routeHref,type Release,type Route} from './model';
+import {udiRegister,udiRegisterScope,type RegisterRow} from './udi-equipment-register';
+import './udi-equipment-register.css';
 
-function LabelRecord({view}:{view:SupportingLabel}){
+function LabelRecord({view,route}:{view:RegisterRow;route:Route}){
   const titleId='supporting-label-'+view.identity.primaryDi;
   return <article className="catalogue-reader" aria-labelledby={titleId}>
     <h3 id={titleId}>{view.identity.brand}{view.scopeLabel&&<> · {view.scopeLabel}</>}</h3>
@@ -13,43 +15,63 @@ function LabelRecord({view}:{view:SupportingLabel}){
       <dt>Version or model text as filed</dt><dd>{view.identity.versionModelNumber}</dd>
       <dt>Catalogue number</dt><dd>{view.identity.catalogNumber??'Explicitly null in the original record'}</dd>
       <dt>Device publication date</dt><dd><time dateTime={view.identity.devicePublishDate}>{view.identity.devicePublishDate}</time></dd>
-      <dt>Public version</dt><dd>{view.identity.publicVersionNumber}, dated <time dateTime={view.identity.publicVersionDate}>{view.identity.publicVersionDate}</time></dd>
+      <dt>Public version</dt><dd>{view.identity.publicVersionNumber===null?'Date only in this release: ':`${view.identity.publicVersionNumber}, dated `}<time dateTime={view.identity.publicVersionDate}>{view.identity.publicVersionDate}</time></dd>
+      {view.sourceCode&&<><dt>FDA product code as filed</dt><dd>{view.sourceCode}</dd></>}
       <dt>Publisher</dt><dd>{view.publisher}</dd>
     </dl>
     {view.scopeLabel?
       <p>The filed brand does not link this record to another label or show compatibility. The labeler is not a verified legal-entity match or manufacturer role. The model and catalogue fields are shown as filed, not as a SKU or cross-market identity. These dates do not show authorization, availability, or trade.</p>:
       <p>The labeler string is not a verified legal-entity match or manufacturer role. The model text and missing catalogue number do not establish a SKU, cross-market identity or compatibility. Source dates do not show authorization, current availability, or a shipment.</p>}
+    {view.publishedClaimId&&<p><a data-finding-opener={'udi-register:'+view.publishedClaimId} href={routeHref({...route,q:view.identity.primaryDi,record:view.publishedClaimId})}>Open this existing published DI finding</a></p>}
     <details>
       <summary>Audit the original record</summary>
       <dl>
         <dt>Original locator</dt><dd>{view.access.locator}</dd>
         <dt>Retrieved on (UTC)</dt><dd><time dateTime={view.observedOn}>{view.observedOn}</time></dd>
-        <dt>Original-byte check</dt><dd>Both exact selectors returned the same {view.access.bytes.toLocaleString('en-US')} bytes.</dd>
+        <dt>Original-byte check</dt><dd>{view.access.bytes===null?'Original returned by the primary DI selector is pinned in the published record.':`Both exact selectors returned the same ${view.access.bytes.toLocaleString('en-US')} bytes.`}</dd>
         <dt>Original SHA-256</dt><dd><code>{view.access.sha256}</code></dd>
       </dl>
-      <p><a href={view.access.diUrl} target="_blank" rel="noreferrer">Open original by primary DI (new tab)</a> · <a href={view.access.keyUrl} target="_blank" rel="noreferrer">Open original by public record key (new tab)</a></p>
+      <p><a href={view.access.diUrl} target="_blank" rel="noreferrer">Open original by primary DI (new tab)</a>{view.access.keyUrl&&<> · <a href={view.access.keyUrl} target="_blank" rel="noreferrer">Open original by public record key (new tab)</a></>}</p>
       <p>Selected public facts only. No original body or agency endorsement. <a href={view.termsUrl} target="_blank" rel="noreferrer">NLM terms (new tab)</a></p>
     </details>
   </article>;
 }
 
-export function AccessGudidDestiny({route}:{route:Route}){
-  const mode=supportingAccessGudidMode(route);
+export function AccessGudidDestiny({route,release}:{route:Route;release:Release}){
+  const [filedLabeler,setFiledLabeler]=useState('');
+  const {mode,rows,labelers,available}=udiRegister(release,route,filedLabeler);
   if(mode==='none')return null;
   const entry=mode==='entry';
-  const rows=supportingAccessGudidEvidence(route);
-  return <section className="ledger" aria-labelledby="supporting-labels-title">
-    <p className="kicker">SUPPORTING SOURCE EVIDENCE · NOT IN PUBLISHED COUNTS</p>
+  return <section className="ledger udi-register" aria-labelledby="supporting-labels-title">
+    <p className="kicker">PUBLIC SOURCE READER · U.S. DEVICE IDENTIFIERS</p>
     <h2 id="supporting-labels-title">AccessGUDID equipment and software labels</h2>
-    <p>Selected U.S. public device identifier records. They are not linked here to Stago group entities, vendors, sites or market observations.</p>
+    <p>A selected register of exact published device identifier records. The labeler is the name filed in the source, not an inferred company match, manufacturing role, vendor or site.</p>
     <p><a href={routeHref({...route,jurisdiction:entry?'US':'',record:''})}>
       {entry?'View AccessGUDID label evidence':'Return to all evidence jurisdictions'}
     </a></p>
-    {!entry&&<>
-      <p>Search compares the displayed identifier, issuing agency, key, brand, as-filed labeler, model text, catalogue number when provided, publisher and record dates literally. These records are not included in the published findings, counts or exports.</p>
+    {!entry&&available===0&&<p role="status">This register cannot reconcile its exact source records in the current release. No records are shown here.</p>}
+    {!entry&&available>0&&<>
+      <p>Search by exact DI or record key, or use the literal fields as filed. This register brings together records already verified; it does not add to published findings, counts or exports.</p>
+      <label>Filter by labeler as filed
+        <select value={filedLabeler} onChange={e=>setFiledLabeler(e.currentTarget.value)}>
+          <option value="">All filed labelers</option>
+          {labelers.map(labeler=><option key={labeler} value={labeler}>{labeler}</option>)}
+        </select>
+      </label>
       <p role="status">{rows.length} selected {rows.length===1?'label record':'label records'} in view</p>
       {!rows.length?<p className="empty">No selected AccessGUDID records match this search. This is not evidence of absence from AccessGUDID.</p>:
-        rows.map(row=><LabelRecord key={row.identity.primaryDi} view={row}/>)}
+        rows.length<=3?rows.map(row=><LabelRecord key={row.identity.primaryDi} view={row} route={route}/>):
+        <ul className="udi-register-list" aria-label="Individual AccessGUDID label records">
+          {rows.map(row=><li key={row.identity.primaryDi}><details>
+            <summary>{row.identity.brand} · {row.identity.primaryDi} · {row.identity.reportedLabeler}</summary>
+            <LabelRecord view={row} route={route}/>
+          </details></li>)}
+        </ul>}
+      <details>
+        <summary>Read the checked scope and gaps</summary>
+        <p>{udiRegisterScope.admitted} verified label records in a frozen {udiRegisterScope.discoveryPairs}-record discovery list: 17 previously verified and 1 newly verified. {udiRegisterScope.scopeUnresolved} has unresolved scope, {udiRegisterScope.excluded} are outside the reviewed equipment scope or deliberately excluded, and {udiRegisterScope.unassessed} were not assessed for publication. This is not a product count or a complete portfolio.</p>
+        <p>Device publication, public version and capture dates are separate. A record does not establish authorization, availability, product equivalence, a shipment or material content.</p>
+      </details>
     </>}
   </section>;
 }

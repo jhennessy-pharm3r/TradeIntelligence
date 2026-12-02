@@ -1,0 +1,99 @@
+{
+  "previousExactPairs": [
+    {
+      "primaryDi": "03607450000047",
+      "publicRecordKey": "25671578-699e-491f-8bb0-0eddaa3688eb"
+    },
+    {
+      "primaryDi": "03607450867657",
+      "publicRecordKey": "9426bea3-7492-48c8-9f9d-a37a78e03b49"
+    },
+    {
+      "primaryDi": "03607450871111",
+      "publicRecordKey": "aa92c69b-52aa-48df-a33b-7fd4db4000b3"
+    },
+    {
+      "primaryDi": "03607450000030",
+      "publicRecordKey": "57e84874-be8c-49d2-95c0-5a167427e574"
+    },
+    {
+      "primaryDi": "03607450589900",
+      "publicRecordKey": "e3cceeea-2c45-4ce7-9b7b-feb99bb9ca4b"
+    },
+    {
+      "primaryDi": "03607450589894",
+      "publicRecordKey": "475d4cc6-524d-44c8-9970-0592ae27b50e"
+    },
+    {
+      "primaryDi": "03607450590265",
+      "publicRecordKey": "d6ff690a-4515-4d03-93c8-3e084dcccd9f"
+    },
+    {
+      "primaryDi": "03607450590135",
+      "publicRecordKey": "c16c4828-7b0c-4239-8162-085c94c8c963"
+    },
+    {
+      "primaryDi": "03607450590104",
+      "publicRecordKey": "dcdcf756-fcf4-436d-9c2a-bf5031712dae"
+    },
+    {
+      "primaryDi": "03607450590272",
+      "publicRecordKey": "88533a1f-4c25-42b9-b2f0-8723bafad02a"
+    },
+    {
+      "primaryDi": "03607450581041",
+      "publicRecordKey": "9449a7e5-6de9-4029-899b-c844c0166d14"
+    },
+    {
+      "primaryDi": "00850003761039",
+      "publicRecordKey": "5f0f1bbe-1ce6-4c9a-a6c7-ee33cf69ab80"
+    },
+    {
+      "primaryDi": "00850003761107",
+      "publicRecordKey": "1dbed37e-118f-4610-8af3-060cf7af7255"
+    },
+    {
+      "primaryDi": "05391521421081",
+      "publicRecordKey": "615eaf5a-e567-46db-9cb0-291253395b04"
+    },
+    {
+      "primaryDi": "05391521421029",
+      "publicRecordKey": "9ab81f03-ba11-49cd-9896-013c2f2459d4"
+    },
+    {
+      "primaryDi": "05391521421005",
+      "publicRecordKey": "0115ba91-3a29-426a-b0be-d4059fb16af3"
+    },
+    {
+      "primaryDi": "05391521421012",
+      "publicRecordKey": "7e1a7306-3a70-4a60-9f41-9f8a4f404c27"
+    }
+  ],
+  "scope": {
+    "admitted": 18,
+    "scopeUnresolved": 1,
+    "excluded": 21,
+    "unassessed": 122,
+    "discoveryPairs": 162
+  },
+  "newInstrument": {
+    "primaryDi": "03607450582307",
+    "publicRecordKey": "9f0d0195-cd64-41d6-b391-425a3da26565",
+    "issuer": "GS1",
+    "brand": "ST art®",
+    "model": "58230",
+    "labeler": "DIAGNOSTICA STAGO",
+    "publishedOn": "2016-09-15",
+    "versionOn": "2018-07-06",
+    "version": 3,
+    "publisher": "National Library of Medicine, AccessGUDID (FDA device data)",
+    "sourceCode": "GKP",
+    "termsUrl": "https://accessgudid.nlm.nih.gov/terms",
+    "retrievedOn": "2026-12-02",
+    "diUrl": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=03607450582307",
+    "keyUrl": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?record_key=9f0d0195-cd64-41d6-b391-425a3da26565",
+    "bytes": 2705,
+    "sha256": "cee216a5da23d568982ee650718303318bf4971d98a08465c52e2a126e380b3d",
+    "locator": "gudid.device; one identifiers.identifier with deviceIdType=Primary"
+  }
+}
