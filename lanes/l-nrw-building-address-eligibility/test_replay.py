@@ -19,11 +19,13 @@ class PointGateTest(unittest.TestCase):
         self.assertEqual((p["oid"],p["source_quality_code"],p["crs"]),("DENW17HK0000Rpgl","A","EPSG:25832"))
         self.assertEqual((p["source_easting"],p["source_northing"]),("488839.640","5764645.735"))
         self.assertIsNone(p["horizontal_accuracy_metres"])
+        self.assertEqual(p["alkis_secondary_data_revision_date"],"2026-10-01")
+        self.assertNotIn("alkis_object_revision_date",p)
         self.assertNotIn("latitude",p)
         self.assertNotIn("longitude",p)
 
     def test_excludes_same_road_wrong_number_or_suffix_and_other_locality(self):
-        for index,value in [(9,"045"),(10,"Other name"),(14,"Other street"),(15,"61"),(16,"A")]:
+        for index,value in [(9,"045"),(10,"Other name"),(14,"Other street"),(15,"999"),(16,"A")]:
             a=self.target();a[index]=value
             self.assertIsNone(replay.parse_address(a,1247688))
 

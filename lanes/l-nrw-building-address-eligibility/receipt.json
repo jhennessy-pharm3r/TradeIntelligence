@@ -93,7 +93,7 @@
     "street_key": "04374",
     "source_quality_code": "A",
     "placement_class": "official house-number point within the mapped building geometry",
-    "alkis_object_revision_date": "2026-10-01",
+    "alkis_secondary_data_revision_date": "2026-10-01",
     "crs": "EPSG:25832",
     "datum": "ETRS89",
     "projected_grid": "UTM zone 32N",
@@ -110,6 +110,7 @@
     "operating_site_extent": "Not assessed",
     "current_operation_or_occupancy": "Not assessed",
     "wgs84_transformation": "Not performed",
-    "hazard_or_loss": "Unknown; not evaluated"
+    "hazard_or_loss": "Unknown; not evaluated",
+    "secondary_source_date": "Source field for last revision of the ALKIS secondary dataset used to derive the building references; not an individual point, building, company, or use date."
   }
 }

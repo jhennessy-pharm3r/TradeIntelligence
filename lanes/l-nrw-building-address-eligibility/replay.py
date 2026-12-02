@@ -19,6 +19,10 @@ RELEASE_SHA="ac39e06fb10e47ce14a5e444659dcc628f0b8eaf7f5fbfc928a5ae39bda4a644"
 FDA_RECEIPT_SHA="4cfc1199efdb4e17220d8900397e969ce69adbf0396e25ce0708335af740ccfd"
 ADDRESS=("05","7","66","044","Lemgo","04374","Lehbrinksweg","59","")
 KEY="DENW17HK0000Rpgl"
+CONTROL_PINS={
+    "c2bf5021ef484c3935a81dc548568aea0223517d37361d2752680f30f0331b42":("A","different_number_inside_building"),
+    "6f071a30bab0c54f5bf56b6bff9d949ed1a599e2730bcce8fa69bab3d257d7e2":("B","different_number_parcel_only")
+}
 FDA_FEI="3003943960"
 COMPANY_SOURCE="https://www.stago.com/stago-group/stago-worldwide/research-development-centers/"
 ROOT=Path(__file__).resolve().parents[2]
@@ -95,7 +99,7 @@ def parse_address(fields,record,*,expected_address=ADDRESS,expected_oid=KEY,expe
     return {"oid":fields[1],"logical_data_record_no_header":record,"municipality_code":"".join(fields[i] for i in (3,5,7,9)),
             "street_key":fields[13],"source_quality_code":"A",
             "placement_class":"official house-number point within the mapped building geometry",
-            "alkis_object_revision_date":fields[20],"crs":"EPSG:25832","datum":"ETRS89",
+            "alkis_secondary_data_revision_date":fields[20],"crs":"EPSG:25832","datum":"ETRS89",
             "projected_grid":"UTM zone 32N","coordinate_units":"metres",
             "source_easting":fields[18],"source_northing":fields[19],
             "encoded_decimal_places":3,"horizontal_accuracy_metres":None,
@@ -118,10 +122,13 @@ def sample_member(stream):
         if fields[15]=="59":
             match=parse_address(fields,count)
             if match is not None:matches.append(match)
-        elif fields[15] in {"57","61"} and fields[16]=="":
-            # Retain only group counts; never emit the control addresses, IDs or coordinates.
-            controls[("different_number_inside_building" if fields[2]=="A" else
-                      "different_number_parcel_only" if fields[2]=="B" else "different_number_other")]+=1
+        else:
+            pinned=CONTROL_PINS.get(sha256(line).hexdigest())
+            if pinned:
+                require(fields[15]!=ADDRESS[7] and fields[16]=="" and fields[2]==pinned[0],
+                        "control must be a different house number with the pinned quality class")
+                # No neighboring address, identifier or coordinate is emitted.
+                controls[pinned[1]]+=1
     return count,lemgo_count,member_hash.hexdigest(),matches,controls
 
 
@@ -167,6 +174,7 @@ def replay(archive_path,release_path,fda_receipt):
         "limits":{"point_grain":"public mapped building address, not a parcel-only placement or verified operating footprint",
             "postal_code":"Not present in the NRW coordinate record. Exact normalization uses municipality, street and house number.",
             "operating_site_extent":"Not assessed",
+            "secondary_source_date":"Source field for last revision of the ALKIS secondary dataset used to derive the building references; not an individual point, building, company, or use date.",
             "current_operation_or_occupancy":"Not assessed",
             "wgs84_transformation":"Not performed",
             "hazard_or_loss":"Unknown; not evaluated"}}
