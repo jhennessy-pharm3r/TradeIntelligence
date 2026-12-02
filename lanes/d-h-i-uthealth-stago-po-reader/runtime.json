@@ -1,0 +1,28 @@
+{
+  "buyerAsPrinted": "The University of Texas Health Science Center at San Antonio",
+  "supplierAsPrinted": "DIAGNOSTICA STAGO INC",
+  "equipmentDescriptorAsPrinted": "STA-R Max3 with Cap Piercing",
+  "evidenceJurisdiction": "US",
+  "reportMonth": "2024-01",
+  "approvedOn": "2024-01-11",
+  "poNumberAsPrinted": "0001360170",
+  "lineNumber": 1,
+  "orderedQuantity": 2,
+  "unitAsPrinted": "EA",
+  "excludedNonEquipmentLines": [
+    {
+      "lineNumber": 2,
+      "exclusion": "freight"
+    },
+    {
+      "lineNumber": 3,
+      "exclusion": "discount"
+    }
+  ],
+  "source": {
+    "url": "https://wp.uthscsa.edu/purchasing/wp-content/uploads/sites/184/2024/02/JAN-PO-Transp-Report.pdf",
+    "sha256": "3255195b043cdb458cd597ee8fa55eb98dc0455a07b76d0967ed94c87fc97189",
+    "physicalPage": 79,
+    "retrievedOnUtc": "2026-12-02"
+  }
+}
