@@ -39,6 +39,7 @@ import {MarketEvidenceDetails} from './MarketEvidence';
 import {RefusalChargeEvidence} from './RefusalChargeEvidence';
 import {corporateKinds} from './partner-policy';
 import {ExecutiveCoverage} from './ExecutiveCoverage';
+import {executiveQuestionCohorts} from './executive-question-cohorts';
 import {EvidenceGlossary} from './EvidenceGlossary';
 import {UdiLabelerScreen} from './UdiLabelerScreen';
 import {useFindingFocus} from './finding-focus';
@@ -77,6 +78,7 @@ function App(){
   const visible=release?selectClaims(release,route):[];
   const scopedReport=release?.tradeCoverage.scopedRefusalReport;
   const visibleMetrics=summarizeEvidence(visible);
+  const executiveAnswers=route.page==='overview'?executiveQuestionCohorts(visible,route):null;
   const recordsBySource=new Map<string,typeof visible>();
   for(const claim of visible){
     const same=recordsBySource.get(claim.sourceId);
@@ -134,8 +136,14 @@ function App(){
               </div>
             </section>}
             {route.page==='overview'&&<ExecutiveCoverage release={release} route={route} visible={visible}/>}
-            {route.page==='overview'&&<section aria-label="Executive questions" className="questions">
-             {topics.map((t,i)=>{const bucket=t==='evidence'?visible:visible.filter(x=>x.topic===t);const scope=release.coverage.find(c=>c.topic===t);return <a className="question" key={t} href={layoutLink(t)}><div className="question-top"><span>{String(i+1).padStart(2,'0')} · {sections[t]}</span><span aria-hidden="true">↗</span></div><h2>{questions[t]}</h2><p>{t==='evidence'?'Inspect source dates, reported facts and the limits of public coverage.':scope?.status==='not_assessed'?scope.scope:bucket.length?bucket[0].finding:filtering?'No documented records match these filters.':scope?.scope??'Source coverage is not yet established.'}</p><span className="status">{scope?.status==='not_assessed'?'Not assessed':bucket.length===1?'1 documented record':bucket.length+' documented records'}</span></a>;})}
+            {executiveAnswers&&<section aria-label="Executive questions" className="questions">
+              {topics.map((topic,i)=>{
+                const answer=executiveAnswers[topic];
+                return <a className="question" key={topic} href={layoutLink(topic)}>
+                  <div className="question-top"><span>{String(i+1).padStart(2,'0')} · {sections[topic]}</span><span aria-hidden="true">↗</span></div>
+                  <h2>{questions[topic]}</h2><p>{answer.summary}</p><span className="status">{answer.metric}</span>
+                </a>;
+              })}
             </section>}
             {route.page!=='overview'&&route.page!=='evidence'&&<div className="notice">{route.page==='regulation'?'No company-specific regulatory assessments are published in this evidence release. The optional scenario tool below is separate.':release.coverage.find(c=>c.topic===route.page)?.scope}</div>}
             {route.page==='trade'&&<section className="ledger" aria-labelledby="trade-coverage"><p className="kicker">SOURCE COVERAGE · ALL PERIODS</p><h2 id="trade-coverage">What the FDA records cover</h2><ul><li><strong>Refusal archives:</strong> {release.tradeCoverage.refusalGroupsReplayed} of {release.tradeCoverage.refusalGroupsAttempted} attempted archive groups replayed. The {release.tradeCoverage.refusalMissing.join(' and ')} groups were unavailable in this run.</li><li><strong>Shipment Details:</strong> {release.tradeCoverage.shipmentMonthsWithUpstreamReceipts} of {release.tradeCoverage.shipmentMonthsListed} listed months have upstream receipts. This project has not yet replayed those originals. No Shipment Details records are shown.</li></ul><p>Search and country filters apply to findings below, not to archive availability. The evidence jurisdiction is the regulator's jurisdiction, not the shipment origin.</p><a href="https://github.com/jhennessy-pharm3r/TradeIntelligence/blob/9bbfb44c5735c6523f52647215c1f96e558b1d2c/docs/lanes/g.md" target="_blank" rel="noreferrer">Review the pinned coverage receipt (new tab)</a>
