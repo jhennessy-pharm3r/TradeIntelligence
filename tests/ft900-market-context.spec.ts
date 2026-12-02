@@ -66,7 +66,7 @@ test('Trade desktop reads the fixed FT900 aggregate and audited four-asset previ
   }
   const manifestHash=createHash('sha256').update(manifestBytes).digest('hex');
   console.log('FT900 BUILD MANIFEST SHA-256 '+manifestHash);
-  await info.attach('ft900-qualified-build-manifest',{body:manifestBytes,contentType:'application/json'});
+  await info.attach('ft900-qualified-build-manifest',{path:'dist/build-manifest.json',contentType:'application/json'});
 
   const loaded=requests.length;
   await context.setOffline(true);
