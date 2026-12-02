@@ -2,6 +2,7 @@ import {Fragment} from 'react';
 import {mdallLicenceUrl,mdallPair,type MdallScope} from './mdall-policy';
 import {routeHref} from './model';
 import {MdallDate} from './CanadaAdditionalInstrumentEvidence';
+import {MdallLicenceReferenceLink} from './MdallLicenceBridge';
 
 export function MdallCanonicalDetail({scope}:{scope:MdallScope}){
   const pair=mdallPair(scope.licenceNumber,scope.deviceId);
@@ -25,6 +26,7 @@ export function MdallCanonicalDetail({scope}:{scope:MdallScope}){
         <Fragment key={label}><dt>{label}</dt><dd>{witness.locator}; retrieved {witness.retrievedAt}. SHA-256: <code>{witness.sha256}</code>.{' '}
           <a href={witness.url} target="_blank" rel="noreferrer">Open {label} original (new tab)</a></dd></Fragment>)}</dl></details>
     <p><a href={companion}>Read the existing source companion for {pair}</a>. It explains the same record and is not another finding.</p>
+    <MdallLicenceReferenceLink scope={scope}/>
     <p>Health Canada — Medical Devices Active Licence Listing. Contains information licensed under the <a href={mdallLicenceUrl} target="_blank" rel="noreferrer">Open Government Licence – Canada</a>.</p>
   </section>;
 }
