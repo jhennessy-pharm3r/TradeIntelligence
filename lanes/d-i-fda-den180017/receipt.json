@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-02",
+  "grain": "one historical FDA De Novo decision detail",
+  "authority": "U.S. Food and Drug Administration",
+  "pathway": "De Novo",
+  "sources": {
+    "fda": {
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/denovo.cfm?id=DEN180017",
+      "bytes": 38875,
+      "sha256": "4f88cc5a43b316bc6c3630badfd5e5f9da71b1a5b1f6bc30e186e387844313ae",
+      "locator": "De Novo Number DEN180017; Device Name, Requester (organization cell only), Classification Product Code, Decision Date and Decision"
+    },
+    "legacyDiscoveryOnly": {
+      "url": "https://raw.githubusercontent.com/jhennessy-pharm3r/ImportDemo/d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf/data/stago/published/510k.json",
+      "bytes": 11758,
+      "sha256": "16c8c581176c83303d4f134db76fd9f0d2777443d23a33fec09ad11938fa0e85",
+      "commit": "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf",
+      "path": "data/stago/published/510k.json",
+      "jsonPointer": "/records/11/record",
+      "keyFieldAsStored": "k_number"
+    }
+  },
+  "official": {
+    "decisionKey": "DEN180017",
+    "requesterAsPrinted": "hemosonics, llc",
+    "deviceNameAsPrinted": "Quantra Hemostasis Analyzer, QPlus Cartridge",
+    "decisionDate": "2019-03-12",
+    "decisionAsPrinted": "granted (DENG)",
+    "productCodeAsPrinted": "QFR"
+  },
+  "legacy": {
+    "decisionKey": "DEN180017",
+    "applicantAsPrinted": "Hemosonics, LLC",
+    "deviceNameAsPrinted": "Quantra Hemostasis Analyzer, QPlus Cartridge",
+    "decisionDate": "2019-03-12",
+    "productCodeAsPrinted": "QFR"
+  },
+  "comparison": {
+    "decisionKey": "exact",
+    "organizationLabel": "case_only_text_difference",
+    "deviceName": "exact",
+    "decisionDate": "exact",
+    "productCode": "exact",
+    "decision": "official_only",
+    "pathway": "official_de_novo; legacy field name k_number is not pathway evidence"
+  },
+  "coverage": {
+    "inventoryRows": 35,
+    "kNumberPattern": 34,
+    "denNumberPattern": 1,
+    "officialDeNovoDecisionsVerified": 1,
+    "decisionsAdmittedToApp": 0
+  },
+  "limits": [
+    "Organization strings differ only in case. They are comparison labels, not legal-identity, ownership, affiliation or role crosswalks.",
+    "Historical decision outcome only, not a 510(k) decision or current approval, marketing, safety or operating status.",
+    "No exact REF, DI, catalog/other-device relationships, site, partner, shipment or trade inference.",
+    "No contacts, addresses, operational details or clinical/review documents in the projection."
+  ]
+}
