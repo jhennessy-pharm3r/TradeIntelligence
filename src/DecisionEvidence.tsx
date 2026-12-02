@@ -4,6 +4,7 @@ import {decisionLabels,decisionRecordUrl} from './decision-policy';
 import {modelReviewForDecision} from './fda-named-model-review';
 import {FdaNamedModelReview} from './FdaNamedModelReview';
 import {decisionLetterFor} from './fda-k212183-letter';
+import {Fda510kTerminology} from './Fda510kTerminology';
 import {FdaDecisionLetterAudit} from './FdaDecisionLetterAudit';
 
 export function DecisionEvidence({claim,source,route}:{claim:Claim;source:Source;route:Route}){
@@ -20,6 +21,7 @@ export function DecisionEvidence({claim,source,route}:{claim:Claim;source:Source
       <dt>Submission type</dt><dd>{row.submissionType}</dd></dl>
     <details><summary>Show source archive fingerprint</summary><p>SHA-256: <code>{source.sha256}</code></p></details>
     <p><a href={decisionRecordUrl(row.kNumber)} target="_blank" rel="noreferrer">Open FDA record for {row.kNumber} (new tab)</a></p>
+    {route.page==='products'&&<Fda510kTerminology/>}
   </section>
     {letter&&<FdaDecisionLetterAudit letter={letter}/>}
     {review&&<FdaNamedModelReview review={review} returnToDecision={()=>heading.current?.focus()}/>}
