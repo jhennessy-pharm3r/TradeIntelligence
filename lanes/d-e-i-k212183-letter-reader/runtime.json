@@ -1,0 +1,16 @@
+{
+  "publisher": "U.S. Food and Drug Administration",
+  "reviewedOn": "2026-12-02",
+  "reference": "K212183",
+  "letterDate": "2023-06-07",
+  "deviceNamesAsPrinted": "STA R Max 3, STA Compact Max 3",
+  "pdfPage": 1,
+  "decisionDate": "2023-06-07",
+  "decisionCode": "SESE",
+  "productCode": "JPA",
+  "existingArchiveLogicalRecord": 68441,
+  "letter": {
+    "sha256": "e3dd4745d14353ea80574a66d81757811752a03fcb1fe5b5fc6f0a73d46e3823",
+    "locator": "physical page 1: printed date, reference and Trade/Device Name line"
+  }
+}
