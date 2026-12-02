@@ -1,6 +1,38 @@
 import {expect,test} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 
+for(const width of [320,1440])test(`MDALL IDs and dates fit on one line and company names wrap by word at ${width}px`,async({page})=>{
+  await page.setViewportSize({width,height:900});
+  await page.goto('/#/products?country=CA');
+  const register=page.getByRole('region',{name:'Canada · MDALL register'});
+  const rows=register.locator('[data-analytical-row]');
+  await expect(rows).toHaveCount(12);
+  const measured=await rows.evaluateAll(all=>all.map(row=>{
+    const spans=Array.from(row.querySelectorAll('td > span:last-child'));
+    const measure=(text:ChildNode,start:number,end:number)=>{
+      const range=document.createRange();
+      range.setStart(text,start);range.setEnd(text,end);
+      return new Set(Array.from(range.getClientRects(),rect=>rect.top)).size;
+    };
+    const pair=spans.find(cell=>/^\d+\/\d+$/.test(cell.textContent??''))!.firstChild!;
+    const date=spans.find(cell=>/^\d{4}-\d{2}-\d{2}$/.test(cell.textContent??''))!.firstChild!;
+    const company=spans.find(cell=>/^(DIAGNOSTICA|TCOAG) /.test(cell.textContent??''))!.firstChild!;
+    return {
+      pair:measure(pair,0,pair.textContent!.length),
+      date:measure(date,0,date.textContent!.length),
+      words:[...company.textContent!.matchAll(/\S+/g)].map(m=>measure(company,m.index,m.index+m[0].length)),
+    };
+  }));
+  expect(measured).toHaveLength(12);
+  for(const {pair,date,words} of measured){
+    expect(pair).toBe(1);
+    expect(date).toBe(1);
+    expect(words.length).toBeGreaterThan(1);
+    expect(words.every(lines=>lines===1)).toBe(true);
+  }
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+});
+
 for(const width of [320,1440])test(`Canada MDALL published pairs preserve exact scope and no extra device count at ${width}px`,async({page,context})=>{
   const attempted:string[]=[];
   await context.route('**/*',route=>{

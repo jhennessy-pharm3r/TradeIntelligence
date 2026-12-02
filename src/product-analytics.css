@@ -22,3 +22,13 @@
 .product-analytics-detail dd { margin:0; }
 @media(max-width:540px){ .product-analytics-detail dl { grid-template-columns:1fr; } .product-analytics-detail dd { margin-bottom:.4rem; } }
 .product-analytics > header > p:not(.kicker) { margin:.2rem 0 .75rem; font-size:.96rem; }
+/* Preserve the full value width in narrow MDALL cards only. */
+@media (max-width:480px) {
+  .product-analytics .analytical-scroll tbody [data-analytical-row^="product-ca-mdall-"] td {
+    grid-template-columns:minmax(0,1fr);
+    gap:.12rem;
+  }
+  .product-analytics .analytical-scroll tbody [data-analytical-row^="product-ca-mdall-"] td > span:last-child {
+    overflow-wrap:break-word;
+  }
+}
