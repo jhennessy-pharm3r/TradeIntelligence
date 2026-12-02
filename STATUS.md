@@ -1,15 +1,18 @@
 # Current status — 2026-12-02
 
-**Phase: updated bounded public demo independently verified live; not client-ready V1.**
+**Phase: cumulative public demo independently verified live; not client-ready V1.**
 
 ## Current release and coverage
 
-- [Live Stago public demo](https://jhennessy-pharm3r.github.io/TradeIntelligence/) independently verified December 2 at **11:50 UTC**: source `1eeb224c6c7ff0223d48bb4c5643934492176d77`, release `integrated-2026-12-02-1c67106a88e6`, 110 canonical findings, 40 public sources, 27 original-byte receipts. [Exact receipt](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7344502993).
-- [Pages run 46875033889](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/46875033889) deployed immutable stage `e1b8eba02654186658fc50ab5e8216e3f18c72b5` from manual workflow commit `0237d9385998cf8637b2b23543ef627fa0a0149d`. Manifest SHA-256 `9e58d6a64735292faea31652d5df8e4e2e3b17590b7d67e9e687346c8ff849ec`. The verified normal URL opens the executive brief and Trade, Organization and Products evidence; the stale-cache fix versions requests by the unchanged JSON hash. This verifies a demo, not coverage completeness, a physical phone, a second engine or uncoached acceptance.
-- At this checkpoint main workflow, pinned artifact and served bytes reconcile. The previous stage `abe0da3` is retained with its known stale-cache risk, not a validated rollback. Any rollback needs an independently tested exact package and the approved manual workflow.
-- Next: [coherent coverage batches and acceptance gates](docs/LAWRENCE_NEXT_PHASE_2026-12-02.md) across eligible catalogue and registry cohorts, evidence, trade and app integration. [Issue #1](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1) is canonical; do not treat missing shipments, unverified affiliations or coverage gaps as zeros.
+- [Live Stago public demo](https://jhennessy-pharm3r.github.io/TradeIntelligence/) independently verified December 2 at **12:39 UTC**: application source `fcd5a632e6fbe0b6611498cf1c37fbe33baec4f2`, release `integrated-2026-12-02-1c67106a88e6`, 110 canonical findings, 40 public sources, 27 original-byte receipts. [Exact public verification receipt](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7345698686).
+- [Pages run 46883036361](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/46883036361) deployed immutable stage `95c42cb26ab8e54cb6764737b1cd210bdbdf740c` from manual workflow commit `31e8597e0cffbb240b5f3c44bbfbd0f05224a5ce`. Manifest SHA-256 `a107723f8c384b6b74e1b6c7edec953aef6c3264927badbbc612a06332ced39e`. The Organization disclosure fix preserves focus during exact-key search and reopens evidence after an exact query. The release JSON remains content-versioned; canonical counts/exports are unchanged.
+- Supporting scope includes the 41-lead Organization discovery roster (not a site or entity count), 11 added FDA listing observations for two filed establishments, seven FDA-authored document audits of existing decisions, and the SDS index reconciliation of 118 pointers across 73 strings (no individual original SDS). Separately, Trade shows 130 listed archive months with upstream receipt status (63 unknown and no independently verified shipment volumes) and nine historical U.S. national market issues. These supporting views are not additional canonical findings.
+- [Next-phase work](docs/LAWRENCE_NEXT_PHASE_2026-12-02.md) remains open in [issue #1](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1): product/material originals and identity, dated corporate and external trading relationships, authorized shipment sources, and actual physical-device and uncoached participant acceptance. Regulatory scenarios are hypothetical evidence checks, not assessments of Stago or legal conclusions.
 
 ## Earlier implementation and deployment receipts
+
+- The earlier cache-corrected public demo was independently verified in Chromium and Firefox at 1440px and 320px: [Pages run 46875033889](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/46875033889), source `1eeb224c6c7ff0223d48bb4c5643934492176d77`, stage `e1b8eba02654186658fc50ab5e8216e3f18c72b5`. [Exact historic receipt](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7344502993). The interim stage `f383a7c` was withheld after a reproducible roster bug, never published, and is not a rollback candidate.
+
 
 The checkpoints below are dated historical snapshots and do not supersede the current release above.
 
