@@ -1,0 +1,54 @@
+{
+  "publisher": "U.S. Food and Drug Administration",
+  "capturedOn": "2026-12-02",
+  "archive": {
+    "url": "https://www.accessdata.fda.gov/premarket/ftparea/pmn96cur.zip",
+    "sha256": "3c2819d5eb34fab0ac349e9816e4dcbc6f1a4b2533aae5d30c484bf358749db7",
+    "member": "pmn96cur.txt",
+    "memberDate": "2026-11-30"
+  },
+  "decisions": [
+    {
+      "kNumber": "K010324",
+      "applicantAsFiled": "Diagnostica Stago, Inc.",
+      "deviceNameAsFiled": "STA-QUALITY HBPM/LMWH KIT",
+      "decisionDate": "2001-04-09",
+      "decisionCode": "SESE",
+      "submissionType": "Traditional",
+      "productCode": "GGN",
+      "archiveRecordNumber": 3563,
+      "source": {
+        "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K010324",
+        "sha256": "736d74fe3757738cf3202954261b411856f2dfecb8f9dac29edf68cfbb3fe3aa"
+      }
+    },
+    {
+      "kNumber": "K010350",
+      "applicantAsFiled": "Diagnostica Stago, Inc.",
+      "deviceNameAsFiled": "STA -CALIBRATOR HBPM/LMWH KIT",
+      "decisionDate": "2001-04-09",
+      "decisionCode": "SESE",
+      "submissionType": "Traditional",
+      "productCode": "GGN",
+      "archiveRecordNumber": 3586,
+      "source": {
+        "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K010350",
+        "sha256": "b5db8b177f27a004bb95ba62ad6673b0ac62c9a938ed240a8a576932ac841bb4"
+      }
+    },
+    {
+      "kNumber": "K120014",
+      "applicantAsFiled": "Diagnostica Stago, Inc.",
+      "deviceNameAsFiled": "STA- COAG CONTROL (N+ABN) PLUS",
+      "decisionDate": "2013-03-14",
+      "decisionCode": "SESE",
+      "submissionType": "Traditional",
+      "productCode": "GGN",
+      "archiveRecordNumber": 39069,
+      "source": {
+        "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K120014",
+        "sha256": "89d48a2c1f04db4231ea10099448184811f9888b65ada648ee316eff55e6737d"
+      }
+    }
+  ]
+}

@@ -85,6 +85,10 @@
 - [Reader QA receipt](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7333947123): revised [PR Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/46802724467) passed 123 JavaScript and 115 production Chromium, including desktop and 320px. The PR integration manifest `5c826824fc27a30b4598de5e82d3fcf786689eb063b88743a6fdc3e7090840b0` is build QA, not a deployment or the human-comprehension test.
 - The UK and national-context readers are on main only. The manual Pages pin remains stage `82a1fcc` (release `integrated-2026-12-01-d16077fff5d9`). A separate December 2 read-only public check matched all four live asset hashes to manifest `37035168457739ec9336c7a05d562fcba788d62d611b357a6e950428a36d6c85`, release `integrated-2026-12-01-142fb2ff0651` from source `3ce989d`. Neither reader is in that live demo.
 
+## Historical transition services and FDA metadata
+- [#101](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/101) is source-only on main: two Trinity 20-Fs corroborate one issuer-reported historical transition-services role, separate from the divestiture. Conflicting sale months and distinct legal-name strings remain unresolved; no exact TSA counterparties or dated independence proven and no Trading Partner admitted.
+- [#102](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/102) is source-only on main: three exact historical FDA GGN decisions, with an archive and official records from one publisher. The [Products supporting reader](docs/lanes/fda-ggn-decisions-reader.md) shows their dated evidence in the local candidate without changing canonical findings, sources or downloads. No current status, site, product crosswalk or shipment inferred. Not in queued stage `82a1fcc` or public demo `3ce989d`.
+
 ## Next actions
 1. Review the latest exact branches and CI from issue #1 before making new changes.
 2. Publish the presently pinned demo via its manual workflow, then verify exact live assets and the in-app views. Keep publishing status separate from the newer main-branch source.
