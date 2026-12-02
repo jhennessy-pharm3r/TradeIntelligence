@@ -1,5 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
 import {FdaListingEvidence} from './FdaListingEvidence';
+import {selectFdaListingEvidence} from './fda-listing-evidence';
 import {FdaRecallEvidence} from './FdaRecallEvidence';
 import {FdaDeclaredPairEvidence} from './FdaDeclaredPairEvidence';
 import {FacilityCountryCoverage} from './FacilityCountryCoverage';
@@ -11,6 +12,7 @@ export function FdaFacilityEvidence({route,record}:{route:Route;record?:Facility
   const detailRef=useRef<HTMLElement>(null);
   useEffect(()=>{if(record)detailRef.current?.focus();},[record]);
   const matches=selectFacilityEvidence(route);
+  const listing=record?selectFdaListingEvidence(record,facilityArchive.sha256):undefined;
   const scope=JSON.stringify([route.q,route.jurisdiction]);
   const [countryView,setCountryView]=useState<{scope:string;selection:FiledCountrySelection}>();
   const [outlinesOpen,setOutlinesOpen]=useState(false);
@@ -23,7 +25,7 @@ export function FdaFacilityEvidence({route,record}:{route:Route;record?:Facility
     {record&&<p>The evidence jurisdiction is the United States. A record’s address may be in another country.</p>}
     {!record&&<FacilityCountryCoverage records={matches} selection={selection} choose={selection=>setCountryView({scope,selection})}
       outlinesOpen={outlinesOpen} setOutlinesOpen={setOutlinesOpen}/>}
-    {record?<article ref={detailRef} tabIndex={-1} className="detail" aria-labelledby="fda-facility-record-title">
+    {record?<article key={record.id} ref={detailRef} tabIndex={-1} className="detail" aria-labelledby="fda-facility-record-title">
       <a className="close" href={routeHref({...route,record:''})}>Close facility detail</a>
       <p className="kicker">FDA ESTABLISHMENT ID · {record.fei}</p>
       <h3 id="fda-facility-record-title">{record.kind==='facility'?record.name:'Unresolved in this snapshot'}</h3>
@@ -42,7 +44,7 @@ export function FdaFacilityEvidence({route,record}:{route:Route;record?:Facility
           <dt>Source location</dt><dd>{record.locator}</dd>
         </dl>
         <p>The as-filed expiry year is not a registration date or proof of current registration status. One returned device-listing record in openFDA (dataset date {record.corroborationDate}) corroborated the selected identity and address fields. This address cross-check did not verify product listings or roles.</p>
-        <FdaListingEvidence key={record.id} record={record}/>
+        {listing&&<FdaListingEvidence evidence={listing}/>}
         <FdaRecallEvidence record={record}/>
         <FdaDeclaredPairEvidence key={record.id} record={record} route={route}/>
       </>:<p>No exact facility address row was found in the weekly file, and the matching openFDA query returned no record. This does not show that the facility is unregistered, inactive, or nonexistent.</p>}

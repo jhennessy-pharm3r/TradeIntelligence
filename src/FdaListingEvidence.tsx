@@ -1,10 +1,8 @@
 import "./fda-listing-evidence.css";
-import {facilityArchive,type FacilityEvidenceRecord} from './fda-facility-evidence';
-import {selectFdaListingEvidence} from './fda-listing-evidence';
+import type {selectFdaListingEvidence} from './fda-listing-evidence';
 
-export function FdaListingEvidence({record}:{record:FacilityEvidenceRecord}){
-  const evidence=selectFdaListingEvidence(record,facilityArchive.sha256);
-  if(!evidence)return null;
+type Evidence=NonNullable<ReturnType<typeof selectFdaListingEvidence>>;
+export function FdaListingEvidence({evidence}:{evidence:Evidence}){
   const {fei,rows,registrationKey,totalLinks,labelRows,labelStrings,productCode,legacyCodeRows}=evidence;
   return <section className="fda-listing-evidence" aria-labelledby="fda-listing-title">
     <h4 id="fda-listing-title">FDA device listings: selected equipment</h4>
