@@ -1,3 +1,4 @@
+import {execFileSync} from "node:child_process";
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
@@ -46,4 +47,38 @@ test('each vintage is a national reference-only row with permitted fields and se
     assert.equal(issue.pdf.exhibit,8);
     assert.equal(issue.pdf.part,'A');
   }
+});
+test('the three Q4 2025 issues replay as separate national reference-only projections, never an export',()=>{
+  const runtime=read('src/ft900-q4-2025.runtime.json');
+  const receipt=read('lanes/k-i-ft900-q4-2025/receipt.json');
+  const release=read('public/data/release.json');
+  const exports=JSON.stringify(evidenceExportRows(release,{page:'evidence',q:'',jurisdiction:'',record:''}));
+  assert.deepEqual(runtime.map(x=>x.statisticalMonth),['2025-10','2025-11','2025-12']);
+  assert.deepEqual(runtime.map(x=>x.periodGrain),['year-to-date','year-to-date','annual']);
+  assert.ok(runtime.every(r=>!series.some(v=>v.statisticalMonth===r.statisticalMonth)));
+  for(const [i,row] of runtime.entries()){
+    const original=receipt.issues[i];
+    assert.deepEqual(row.periods.map(p=>[p.printedLabel,p.value]),original.columns.map(p=>[p.label,p.value]));
+    assert.equal(row.periods[1].revisedMarkerPrinted,true);
+    assert.equal(row.periods[1].period,original.columns[1].period);
+    assert.equal(row.releaseDate,original.issued);
+    assert.equal(row.item,'Medical equipment');
+    assert.equal(row.seasonallyAdjusted,true);
+    assert.equal(row.unit,'millions of U.S. dollars');
+    assert.equal(row.accountingBasis,'Census basis (not balance of payments)');
+    assert.deepEqual(Object.keys(row.xlsx).sort(),['cells','sha256','sheet','url']);
+    for(const [index,source] of [row.pdf,row.xlsx].entries()){
+      assert.equal(source.sha256,original.sources[index].sha256);
+      assert.equal(source.url,original.sources[index].url);
+      assert.equal(new URL(source.url).hostname,'www.bea.gov');
+      assert.ok(!release.sources.some(s=>s.url===source.url));
+      assert.ok(!exports.includes(source.url)&&!exports.includes(source.sha256));
+    }
+  }
+  assert.equal(runtime[2].periods[5].printedLabel,'Annual Change');
+  assert.equal(runtime[2].periods[3].value,65978);
+  assert.equal(runtime[2].periods[0].value,5122);
+  assert.equal(series[0].periods[1].printedLabel,'December 2025 (R)');
+  assert.notEqual(series[0].periods[1].value,runtime[2].periods[0].value);
+  execFileSync(process.execPath,[new URL('../scripts/build-ft900-q4-2025-runtime.mjs',import.meta.url).pathname,'--check']);
 });
