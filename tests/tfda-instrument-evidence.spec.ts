@@ -11,7 +11,7 @@ test('Taiwan FDA supporting records stay separate and are searchable and readabl
   await page.setViewportSize({width:320,height:850});
   await page.goto('/#/products?q=STA%20Compact');
   const card=page.getByRole('region',{name:'Taiwan FDA instrument licence records'});
-  const entry=card.getByRole('link',{name:'View Taiwan FDA instrument records'});
+  const entry=page.getByRole('region',{name:'Equipment records by regulator'}).getByRole('link',{name:'View Taiwan FDA instrument records'});
   await entry.press('Enter');
   await expect(page).toHaveURL(/country=TW/);
   await expect(page.getByLabel('Evidence jurisdiction')).toHaveValue('TW');

@@ -1,0 +1,13 @@
+.product-register-coverage { overflow-wrap:anywhere; }
+.product-register-coverage > ul {
+  display:grid;
+  gap:.75rem;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));
+  list-style:none;
+  padding:0;
+}
+.product-register-coverage > ul > li { border:1px solid var(--line,#ccd6dd); border-radius:.5rem; padding:.75rem; }
+.product-register-coverage > ul > li h3 { margin:0; }
+.product-register-coverage > ul > li p { margin:.5rem 0; }
+.product-register-dates { margin:.5rem 0; padding-inline-start:1.2rem; }
+.product-register-target:focus-visible { outline:2px solid currentColor; outline-offset:3px; }

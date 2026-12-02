@@ -13,7 +13,7 @@ test('CA MDALL reader keeps dated licence, device and identifier rows separate o
   const panel=page.getByRole('region',{name:'Canada supporting equipment evidence'});
   const rows=panel.getByRole('region',{name:'Reviewed MDALL equipment rows'});
   const controls=panel.getByRole('region',{name:'Checked Max 3 name searches'});
-  const entry=panel.getByRole('link',{name:'View Canada supporting equipment evidence'});
+  const entry=page.getByRole('region',{name:'Equipment records by regulator'}).getByRole('link',{name:'View Canada supporting equipment evidence'});
   const search=page.getByRole('search');
   const jurisdiction=search.getByLabel('Evidence jurisdiction');
   const q=search.getByLabel('Search published evidence');
