@@ -11,6 +11,7 @@ import {CatalogueSourceReader} from './CatalogueSourceReader';
 import {OrganizationStructure,FunctionalRoleDetails} from './OrganizationStructure';
 import {PakistanReportedRoles} from './PakistanReportedRoles';
 import {FrSireneEstablishments} from './FrSireneEstablishments';
+import {UkStagoCompanyRegister} from './UkStagoCompanyRegister';
 import {FdaFacilityEvidence} from './FdaFacilityEvidence';
 import {selectedFacilityEvidence} from './fda-facility-evidence';
 import {VnEquipmentInsert} from './VnEquipmentInsert';
@@ -129,6 +130,7 @@ function App(){
             </section>}
             {route.page==='organization'&&!route.record&&<PakistanReportedRoles route={route}/>}
             {route.page==='organization'&&!route.record&&<FrSireneEstablishments route={route}/>}
+            {route.page==='organization'&&!route.record&&<UkStagoCompanyRegister route={route}/>}
             {route.page==='organization'&&!route.record&&<OrganizationStructure claims={visible} renderLink={relatedLink}/>}
             {route.page==='organization'&&(!route.record||facilityRecord)&&<FdaFacilityEvidence route={route} record={facilityRecord}/>}
             {route.page==='products'&&!route.record&&<ProductPassports release={release} route={route} renderLink={relatedLink}/>}
