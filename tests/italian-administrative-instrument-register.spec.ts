@@ -11,7 +11,7 @@ test('Italy register is offline and keeps both ST GENESIA keys, dates and search
   await page.setViewportSize({width:320,height:800});
   await page.goto('/#/products?q=ST%20GENESIA');
   const section=page.getByRole('region',{name:'Italy Ministry of Health instrument register records'});
-  const entry=section.getByRole('link',{name:'View Italy Ministry of Health instrument register records'});
+  const entry=page.getByRole('region',{name:'Equipment records by regulator'}).getByRole('link',{name:'View Italy Ministry of Health instrument register records'});
   await entry.press('Enter');
   await expect(page).toHaveURL(/country=IT/);
   await expect(page.getByLabel('Evidence jurisdiction')).toHaveValue('IT');

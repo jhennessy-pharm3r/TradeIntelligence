@@ -12,6 +12,7 @@ import {FdaRoleScreen} from './FdaRoleScreen';
 import {FdaRegistrationReference} from './FdaRegistrationReference';
 import {MhraPardGuidance} from './MhraPardGuidance';
 import {ProductPassports} from './ProductPassports';
+import {ProductRegisterCoverage} from './ProductRegisterCoverage';
 import {EvidenceExport} from './EvidenceExport';
 import {catalogueLabel} from './catalogue-policy';
 import {CatalogueSourceReader} from './CatalogueSourceReader';
@@ -30,12 +31,7 @@ import {FdaHistoricalDecisionEvidence} from './FdaHistoricalDecisionEvidence';
 import {FdaDeNovoEvidence} from './FdaDeNovoEvidence';
 import {TcoagCroHistory} from './TcoagCroHistory';
 import {HemoSonicsCompletion} from './HemoSonicsCompletion';
-import {CanadaEquipmentEvidence} from './CanadaEquipmentEvidence';
 import {EofInvimaLotNotices} from './EofInvimaLotNotices';
-import {BrazilEquipmentEvidence} from './BrazilEquipmentEvidence';
-import {TfdaInstrumentEvidence} from './TfdaInstrumentEvidence';
-import {AdministrativeInstrumentRegister} from './AdministrativeInstrumentRegister';
-import italyInstruments from '../lanes/d-j-it-rdm-instruments/runtime.json';
 import {UtHealthOrderEvidence} from './UtHealthOrderEvidence';
 import {SdsIndexCoverage} from './SdsIndexCoverage';
 import {MarketEvidenceDetails} from './MarketEvidence';
@@ -174,6 +170,7 @@ function App(){
             {route.page==='organization'&&!route.record&&<OrganizationCandidateRoster route={route}/>}
             {route.page==='organization'&&!route.record&&<OrganizationStructure claims={visible} route={route} renderLink={relatedLink}/>}
             {route.page==='organization'&&(!route.record||facilityRecord)&&<FdaFacilityEvidence route={route} record={facilityRecord}/>}
+            {route.page==='products'&&!route.record&&<ProductRegisterCoverage route={route}/>}
             {route.page==='products'&&!route.record&&<ProductPassports release={release} route={route} renderLink={relatedLink}/>}
             {route.page==='regulation'&&!route.record&&<EofInvimaLotNotices route={route}/>}
             {route.page==='regulation'&&!route.record&&<FdaRegistrationReference route={route}/>}
@@ -182,10 +179,6 @@ function App(){
             {route.page==='trade'&&<GermanyRefusalReport/>}
             {route.page==='trade'&&<TradeReferenceEntry returnHref={routeHref(route)}/>}
             {route.page==='evidence'&&<><EvidenceGlossary route={route}/><PartnerLeadEvidence route={route}/></>}
-            {route.page==='products'&&!route.record&&<CanadaEquipmentEvidence route={route}/>}
-            {route.page==='products'&&!route.record&&<BrazilEquipmentEvidence route={route}/>}
-            {route.page==='products'&&!route.record&&<TfdaInstrumentEvidence route={route}/>}
-            {route.page==='products'&&!route.record&&<AdministrativeInstrumentRegister route={route} register={italyInstruments}/>}
             {route.page==='products'&&!route.record&&<UtHealthOrderEvidence route={route}/>}
             {route.page==='products'&&!route.record&&<FdaDeNovoEvidence route={route}/>}
             {route.page==='products'&&!route.record&&<FdaHistoricalDecisionEvidence route={route}/>}

@@ -14,8 +14,8 @@ test('Brazil source rows and exact controls remain separate at 320px without out
   const canada=page.getByRole('region',{name:'Canada supporting equipment evidence'});
   const rows=brazil.getByRole('region',{name:'Reviewed Anvisa registration rows'});
   const controls=brazil.getByRole('region',{name:'Checked exact commercial labels'});
-  const entry=brazil.getByRole('link',{name:'View Brazil supporting equipment evidence'});
-  const canadaEntry=canada.getByRole('link',{name:'View Canada supporting equipment evidence'});
+  const entry=page.getByRole('region',{name:'Equipment records by regulator'}).getByRole('link',{name:'View Brazil supporting equipment evidence'});
+  const canadaEntry=page.getByRole('region',{name:'Equipment records by regulator'}).getByRole('link',{name:'View Canada supporting equipment evidence'});
   const search=page.getByRole('search');
   const q=search.getByLabel('Search published evidence');
   const country=search.getByLabel('Evidence jurisdiction');
@@ -99,11 +99,11 @@ test('Brazil and Canada keep their own records on the same page and neither ente
   const brazil=page.getByRole('region',{name:'Brazil supporting equipment evidence'});
   const canada=page.getByRole('region',{name:'Canada supporting equipment evidence'});
   await page.goto('/#/products?q=STA+Compact+Max');
-  await canada.getByRole('link',{name:'View Canada supporting equipment evidence'}).click();
+  await page.getByRole('region',{name:'Equipment records by regulator'}).getByRole('link',{name:'View Canada supporting equipment evidence'}).click();
   await expect(canada.getByRole('article')).toHaveCount(2);
   await expect(brazil).toHaveCount(0);
   await page.goBack();
-  await brazil.getByRole('link',{name:'View Brazil supporting equipment evidence'}).click();
+  await page.getByRole('region',{name:'Equipment records by regulator'}).getByRole('link',{name:'View Brazil supporting equipment evidence'}).click();
   await expect(brazil.getByRole('article')).toHaveCount(2);
   await expect(canada).toHaveCount(0);
   await expect(page.getByText('0 records in view',{exact:true})).toBeVisible();
