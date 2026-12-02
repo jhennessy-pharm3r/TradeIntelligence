@@ -71,6 +71,11 @@
 - Exact new canonical release `integrated-2026-12-02-1126c277b2e0`: 107 findings, 37 source records, 24 original-byte receipts; JSON `d12e977a850735201d11d27d7dafcea330d8b923f3fb9bfe5d5d922cd04fba35`. Prior 103 findings and 33 source objects remain unchanged. [Local QA](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7332777511) includes 107 JavaScript and 90 production Chromium; no new live or human acceptance verification.
 - This release postdates the acceptance matrix snapshot and the existing manual queue `82a1fcc`, and is not in the public site.
 
+## Supporting corporate, purchase-order and French register evidence
+- [#88/#90](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/90) add the dated HemoSonics completion statement to the existing Organization record. May 30, 2017 is the report date, not a verified legal closing date or ownership chain.
+- [#89/#91](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/91) show the university’s historical San Antonio order line for two units, with freight and discount excluded. This is not delivery, trade, an exact DI/REF crosswalk, or a current Trading Partner. [Combined QA](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7333114575): 117 JavaScript and 94 production Chromium.
+- [#92/#93](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/93) distinguish three French SIRET observations from their shared SIREN, including two distinct Gennevilliers registry keys. They do not resolve physical sites, FDA FEIs, operations or ownership. [Exact hosted QA](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/46799664818): 119 JavaScript and 96 production Chromium, local manifest `9d6d281ee4834f4e2b0f8b5ad638d46f7bc10d35238953ff3248dbdc37ff41c9`. Canonical findings/exports, queue and live unchanged.
+
 ## Next actions
 1. Review the latest exact branches and CI from issue #1 before making new changes.
 2. Publish the presently pinned demo via its manual workflow, then verify exact live assets and the in-app views. Keep publishing status separate from the newer main-branch source.
