@@ -1,0 +1,1026 @@
+{
+  "schema": "tradeintelligence.statcan-cimt-bilateral-equipment.v1",
+  "capturedOnUtc": "2026-12-02",
+  "publisher": "Statistics Canada",
+  "licence": {
+    "name": "Open Government Licence – Canada",
+    "url": "https://open.canada.ca/en/open-government-licence-canada/"
+  },
+  "metadataOriginals": [
+    {
+      "url": "https://open.canada.ca/data/en/dataset/2909a648-5753-4924-878a-b069392d9cde",
+      "file": "catalogue.html",
+      "bytes": 86695,
+      "sha256": "7a6552217c459cba4e9f196610b9b6339dcb5433b1a068dc46063c59b6111727"
+    },
+    {
+      "url": "https://www150.statcan.gc.ca/n1/pub/13-605-x/2025001/article/00003-eng.htm",
+      "file": "reference.html",
+      "bytes": 101171,
+      "sha256": "376bb01379bac685279999049a2f7b4c3da475b7f633a34906911203224f974e"
+    }
+  ],
+  "sourceArchives": [
+    {
+      "referenceYear": 2024,
+      "originalUrl": "https://www150.statcan.gc.ca/n1/pub/71-607-x/2021004/zip/CIMT-CICM_Imp_2024.zip",
+      "file": "imports2024.zip",
+      "bytes": 81564708,
+      "sha256": "3f1dfb08f58cb20403bcfe9c876dfe60ca1a199741a8b5290d86ffd0ef36cbed",
+      "httpLastModifiedUtcAtCapture": "2026-02-19T13:31:16Z",
+      "dictionaryCodeDateAsPrinted": "202512",
+      "members": [
+        {
+          "path": "CIMT-CICM_Imp_2024/ODPFN015_202412N.csv",
+          "bytes": 192014083,
+          "sha256": "b74cd2ccb87a262db0ef74c7f37d078f1670ae52bfad299d63139f8dce9319b9",
+          "crc32": "4a4f0b62",
+          "zipMemberTimeWithoutTimezone": "2026-02-02T12:11:48"
+        },
+        {
+          "path": "CIMT-CICM_Imp_2024/ODPFN014_202412N.csv",
+          "bytes": 294635168,
+          "sha256": "578d77d93d788c195179368b3a81e6991788857d8755f136b3c7aa48e6b8e870",
+          "crc32": "16208955",
+          "zipMemberTimeWithoutTimezone": "2026-02-02T12:05:18"
+        },
+        {
+          "path": "CIMT-CICM_Imp_2024/ODPF_3_HS6MDesc.TXT",
+          "bytes": 1957575,
+          "sha256": "9bf7acec4c14e86eba1f864fc26c612e520bd3488fc37fce9443acf75b0abdf6",
+          "crc32": "00849d8e",
+          "zipMemberTimeWithoutTimezone": "2026-01-30T12:08:04"
+        },
+        {
+          "path": "CIMT-CICM_Imp_2024/ODPF_6_CtyDesc.TXT",
+          "bytes": 58658,
+          "sha256": "458357b8b20d42c3a8d3000911c83439797ac29362d976d3cd4b1a2f340a56a9",
+          "crc32": "95d69062",
+          "zipMemberTimeWithoutTimezone": "2026-01-30T12:09:50"
+        },
+        {
+          "path": "CIMT-CICM_Imp_2024/ODPF_8_ProvDesc.TXT",
+          "bytes": 3376,
+          "sha256": "c0c69ed100ce3aaa9fa06d94f9a6e47f07e1acf69b5fa9e2a443d55142f50fa5",
+          "crc32": "ec30962d",
+          "zipMemberTimeWithoutTimezone": "2026-01-30T12:09:48"
+        },
+        {
+          "path": "CIMT-CICM_Imp_2024/Note to User.docx",
+          "bytes": 15882,
+          "sha256": "b4b607ceaecfb503ec40cdcb5117c89b0bc10c1eda0727a88394fd76c24c7be5",
+          "crc32": "1f378c50",
+          "zipMemberTimeWithoutTimezone": "2021-09-17T14:54:34"
+        }
+      ],
+      "checkedRows": {
+        "hs6": {
+          "allSourceRows": 4194801,
+          "selectedSourceRows": 111,
+          "reportedZeroRows": 0,
+          "reportedNegativeRows": 0
+        },
+        "hs10": {
+          "allSourceRows": 5925035,
+          "selectedSourceRows": 134,
+          "reportedZeroRows": 0,
+          "reportedNegativeRows": 0
+        }
+      },
+      "matchingClearanceCells": 111
+    },
+    {
+      "referenceYear": 2025,
+      "originalUrl": "https://www150.statcan.gc.ca/n1/pub/71-607-x/2021004/zip/CIMT-CICM_Imp_2025.zip",
+      "file": "imports2025.zip",
+      "bytes": 86840318,
+      "sha256": "b4e36e0cfd5e8a3927cf76a7a16fc820dd599320757f134891c7494990f6f777",
+      "httpLastModifiedUtcAtCapture": "2026-11-04T13:30:55Z",
+      "dictionaryCodeDateAsPrinted": "202609",
+      "members": [
+        {
+          "path": "CIMT-CICM_Imp_2025/ODPFN015_202512N.csv",
+          "bytes": 191757950,
+          "sha256": "b7ac6c2e03cfb4cbd95e2d51c72825e52bcfd7206eb772b7f44b08c3841b35d7",
+          "crc32": "f9e17c00",
+          "zipMemberTimeWithoutTimezone": "2026-10-14T09:33:52"
+        },
+        {
+          "path": "CIMT-CICM_Imp_2025/ODPFN014_202512N.csv",
+          "bytes": 294577113,
+          "sha256": "b1878286a738fefd56d296b7a595ffb1ab6e38291d0080830ee143463d5a5d4a",
+          "crc32": "03dbd228",
+          "zipMemberTimeWithoutTimezone": "2026-10-14T09:33:38"
+        },
+        {
+          "path": "CIMT-CICM_Imp_2025/ODPF_3_HS6MDesc.TXT",
+          "bytes": 1957575,
+          "sha256": "5ccb01a7debaacc1aabe549e7d1c858cb33e72072ebed58780a3375689dabfe7",
+          "crc32": "1db940be",
+          "zipMemberTimeWithoutTimezone": "2026-10-14T14:26:46"
+        },
+        {
+          "path": "CIMT-CICM_Imp_2025/ODPF_6_CtyDesc.TXT",
+          "bytes": 58869,
+          "sha256": "88890bb9f5d49d2561330dce5cdf185a86b617dfcc6e6062051e36af69d5d315",
+          "crc32": "2ac907f2",
+          "zipMemberTimeWithoutTimezone": "2026-10-14T14:27:16"
+        },
+        {
+          "path": "CIMT-CICM_Imp_2025/ODPF_8_ProvDesc.TXT",
+          "bytes": 3376,
+          "sha256": "304e4db193dddd1b094e7390aa61fe4c465c67dbd853f0e9e42f2ada30f5d04c",
+          "crc32": "38baab5b",
+          "zipMemberTimeWithoutTimezone": "2026-10-14T14:27:18"
+        },
+        {
+          "path": "CIMT-CICM_Imp_2025/Note to User.docx",
+          "bytes": 15882,
+          "sha256": "b4b607ceaecfb503ec40cdcb5117c89b0bc10c1eda0727a88394fd76c24c7be5",
+          "crc32": "1f378c50",
+          "zipMemberTimeWithoutTimezone": "2021-09-17T15:54:34"
+        }
+      ],
+      "checkedRows": {
+        "hs6": {
+          "allSourceRows": 4192509,
+          "selectedSourceRows": 104,
+          "reportedZeroRows": 0,
+          "reportedNegativeRows": 0
+        },
+        "hs10": {
+          "allSourceRows": 5928762,
+          "selectedSourceRows": 122,
+          "reportedZeroRows": 0,
+          "reportedNegativeRows": 0
+        }
+      },
+      "matchingClearanceCells": 104
+    }
+  ],
+  "scope": {
+    "reportingArea": "Canada",
+    "flow": "imports",
+    "originRole": "reported country of origin, not country of export/shipping",
+    "origins": {
+      "DE": "Germany",
+      "FR": "France"
+    },
+    "publishedHs6Descriptions": {
+      "901811": {
+        "labelAsPrinted": "Instruments & appl, of electro-cardiographs,used in med/surg/dental/vet sciences",
+        "labelFromMonth": "202201",
+        "labelThroughMonth": "999912"
+      },
+      "901812": {
+        "labelAsPrinted": "Instruments & appl, of ultrasonic scanning, used in med/surg/dental/vet sciences",
+        "labelFromMonth": "202201",
+        "labelThroughMonth": "999912"
+      }
+    },
+    "valueUnit": "CAD, unscaled nominal dollars",
+    "valuation": "customs basis; FOB at place of direct shipment",
+    "derivation": "sum of exact published province/territory of clearance value rows; not publisher-printed national totals",
+    "annualRule": "annual value only when all twelve selected month cells are observed"
+  },
+  "counts": {
+    "monthlyExpected": 96,
+    "monthlyObserved": 95,
+    "monthlyUnknown": 1,
+    "annualObserved": 7,
+    "annualUnknown": 1
+  },
+  "months": [
+    {
+      "month": "2024-01",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 84428,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-01",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 2260,
+      "reportedClearanceRows": 1,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-01",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 43034,
+      "reportedClearanceRows": 1,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-01",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 63037,
+      "reportedClearanceRows": 1,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-02",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 46743,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-02",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 3173,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-02",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 9999,
+      "reportedClearanceRows": 1,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-02",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 73164,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-03",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 109188,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-03",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 20492,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-03",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 41681,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-03",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 36626,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-04",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 37796,
+      "reportedClearanceRows": 5,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-04",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 6762,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-04",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 5052,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-04",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 223226,
+      "reportedClearanceRows": 1,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-05",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 37414,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-05",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 40815,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-05",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 6005,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-05",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 70405,
+      "reportedClearanceRows": 1,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-06",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 41054,
+      "reportedClearanceRows": 4,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-06",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 11668,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-06",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 14717,
+      "reportedClearanceRows": 1,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-06",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 289215,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-07",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 54604,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-07",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 64645,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-07",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 33372,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-07",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 83738,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-08",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 43101,
+      "reportedClearanceRows": 4,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-08",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 4179,
+      "reportedClearanceRows": 1,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-08",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 1818,
+      "reportedClearanceRows": 1,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-08",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 104201,
+      "reportedClearanceRows": 4,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-09",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 39198,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-09",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 34230,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-09",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 40381,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-09",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 162547,
+      "reportedClearanceRows": 4,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-10",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 46022,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-10",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 2897,
+      "reportedClearanceRows": 1,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-10",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 34282,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-10",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 119786,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-11",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 16581,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-11",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 3631,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-11",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": null,
+      "reportedClearanceRows": null,
+      "status": "noSelectedSourceRow"
+    },
+    {
+      "month": "2024-11",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 177736,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-12",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 43113,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-12",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 57638,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-12",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 37305,
+      "reportedClearanceRows": 1,
+      "status": "observedSum"
+    },
+    {
+      "month": "2024-12",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 27878,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-01",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 49924,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-01",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 4265,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-01",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 7841,
+      "reportedClearanceRows": 1,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-01",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 61618,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-02",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 52445,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-02",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 17638,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-02",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 55671,
+      "reportedClearanceRows": 1,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-02",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 89223,
+      "reportedClearanceRows": 4,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-03",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 31138,
+      "reportedClearanceRows": 4,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-03",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 56837,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-03",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 14617,
+      "reportedClearanceRows": 1,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-03",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 179208,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-04",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 13948,
+      "reportedClearanceRows": 1,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-04",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 10104,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-04",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 4349,
+      "reportedClearanceRows": 1,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-04",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 108168,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-05",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 39891,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-05",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 5745,
+      "reportedClearanceRows": 1,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-05",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 54754,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-05",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 50619,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-06",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 31496,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-06",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 4693,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-06",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 30336,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-06",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 213634,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-07",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 79491,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-07",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 53163,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-07",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 30863,
+      "reportedClearanceRows": 1,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-07",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 105721,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-08",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 25901,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-08",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 5276,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-08",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 1093,
+      "reportedClearanceRows": 1,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-08",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 128133,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-09",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 24950,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-09",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 11650,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-09",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 28601,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-09",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 80238,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-10",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 62746,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-10",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 33970,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-10",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 9787,
+      "reportedClearanceRows": 1,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-10",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 45583,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-11",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 44978,
+      "reportedClearanceRows": 1,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-11",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 98091,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-11",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 19867,
+      "reportedClearanceRows": 1,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-11",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 102367,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-12",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 60703,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-12",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 5285,
+      "reportedClearanceRows": 1,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-12",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 26751,
+      "reportedClearanceRows": 3,
+      "status": "observedSum"
+    },
+    {
+      "month": "2025-12",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 98841,
+      "reportedClearanceRows": 2,
+      "status": "observedSum"
+    }
+  ],
+  "years": [
+    {
+      "year": 2024,
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "monthsObserved": 12,
+      "valueCad": 599242
+    },
+    {
+      "year": 2024,
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "monthsObserved": 12,
+      "valueCad": 252390
+    },
+    {
+      "year": 2024,
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "monthsObserved": 11,
+      "valueCad": null
+    },
+    {
+      "year": 2024,
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "monthsObserved": 12,
+      "valueCad": 1431559
+    },
+    {
+      "year": 2025,
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "monthsObserved": 12,
+      "valueCad": 517611
+    },
+    {
+      "year": 2025,
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "monthsObserved": 12,
+      "valueCad": 306717
+    },
+    {
+      "year": 2025,
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "monthsObserved": 12,
+      "valueCad": 284530
+    },
+    {
+      "year": 2025,
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "monthsObserved": 12,
+      "valueCad": 1263353
+    }
+  ],
+  "limits": [
+    "Not company trade, shipping country, route, shipment count, product mapping or tariff evidence.",
+    "An absent selected key is unknown, not zero. Other equipment, countries and years were not assessed.",
+    "Distinct archival dataset snapshots, not as-issued monthly observations or a shared series with U.S. FT900 or Eurostat."
+  ]
+}
