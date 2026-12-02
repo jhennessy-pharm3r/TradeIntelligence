@@ -1,0 +1,552 @@
+[
+  {
+    "item": "Medical equipment",
+    "statisticalMonth": "2025-01",
+    "releaseDate": "2025-03-06",
+    "releaseIds": [
+      "CB 25–34",
+      "BEA 25–07"
+    ],
+    "publishers": [
+      "U.S. Census Bureau",
+      "U.S. Bureau of Economic Analysis"
+    ],
+    "periodGrain": "year-to-date",
+    "seasonallyAdjusted": true,
+    "unit": "millions of U.S. dollars",
+    "accountingBasis": "Census basis (not balance of payments)",
+    "valuationBasis": "CBP-appraised merchandise value, excluding import duties, freight, insurance and other import charges",
+    "periods": [
+      {
+        "printedLabel": "January 2025",
+        "value": 5431,
+        "period": "2025-01"
+      },
+      {
+        "printedLabel": "December 2024 (R)",
+        "value": 5505,
+        "period": "2024-12",
+        "revisedMarkerPrinted": true
+      },
+      {
+        "printedLabel": "Monthly Change",
+        "value": -74
+      },
+      {
+        "printedLabel": "Year-to-Date 2025",
+        "value": 5431
+      },
+      {
+        "printedLabel": "Year-to-Date 2024 (R)",
+        "value": 5037,
+        "revisedMarkerPrinted": true
+      },
+      {
+        "printedLabel": "Year-to-Date Change",
+        "value": 394
+      }
+    ],
+    "pdf": {
+      "url": "https://www.bea.gov/sites/default/files/2025-03/trad0125.pdf",
+      "sha256": "d1f2d5b75c5f438f8ef8096421e93afd0cb2e874ac0c39e082c1e9c1f5818428",
+      "exhibit": 8,
+      "part": "A",
+      "section": "Seasonally Adjusted (by Commodity/Service)",
+      "pdfPage": 24
+    },
+    "xlsx": {
+      "url": "https://www.bea.gov/sites/default/files/2025-03/trad0125.xlsx",
+      "sha256": "6e7943c0a6a2fbc482589d327b3a4938f20409ed32cc8231f16d71f3cd44c4df",
+      "sheet": "8",
+      "cells": "A108:G108"
+    }
+  },
+  {
+    "item": "Medical equipment",
+    "statisticalMonth": "2025-02",
+    "releaseDate": "2025-04-03",
+    "releaseIds": [
+      "CB 25–51",
+      "BEA 25–14"
+    ],
+    "publishers": [
+      "U.S. Census Bureau",
+      "U.S. Bureau of Economic Analysis"
+    ],
+    "periodGrain": "year-to-date",
+    "seasonallyAdjusted": true,
+    "unit": "millions of U.S. dollars",
+    "accountingBasis": "Census basis (not balance of payments)",
+    "valuationBasis": "CBP-appraised merchandise value, excluding import duties, freight, insurance and other import charges",
+    "periods": [
+      {
+        "printedLabel": "February 2025",
+        "value": 5893,
+        "period": "2025-02"
+      },
+      {
+        "printedLabel": "January 2025 (R)",
+        "value": 5431,
+        "period": "2025-01",
+        "revisedMarkerPrinted": true
+      },
+      {
+        "printedLabel": "Monthly Change",
+        "value": 462
+      },
+      {
+        "printedLabel": "Year-to-Date 2025",
+        "value": 11324
+      },
+      {
+        "printedLabel": "Year-to-Date 2024",
+        "value": 10172
+      },
+      {
+        "printedLabel": "Year-to-Date Change",
+        "value": 1152
+      }
+    ],
+    "pdf": {
+      "url": "https://www.bea.gov/sites/default/files/2025-04/trad0225.pdf",
+      "sha256": "285f0abc3034e29758a1885d872fcff228a90f698f77e9ac99be588e4bfa70bb",
+      "exhibit": 8,
+      "part": "A",
+      "section": "Seasonally Adjusted (by Commodity/Service)",
+      "pdfPage": 23
+    },
+    "xlsx": {
+      "url": "https://www.bea.gov/sites/default/files/2025-04/trad0225.xlsx",
+      "sha256": "79f6243e44d1b7b658b69973f4b2deb68614196a769f8f25913a91444d431d76",
+      "sheet": "8",
+      "cells": "A83:G83"
+    }
+  },
+  {
+    "item": "Medical equipment",
+    "statisticalMonth": "2025-03",
+    "releaseDate": "2025-05-06",
+    "releaseIds": [
+      "CB 25–66",
+      "BEA 25–17"
+    ],
+    "publishers": [
+      "U.S. Census Bureau",
+      "U.S. Bureau of Economic Analysis"
+    ],
+    "periodGrain": "year-to-date",
+    "seasonallyAdjusted": true,
+    "unit": "millions of U.S. dollars",
+    "accountingBasis": "Census basis (not balance of payments)",
+    "valuationBasis": "CBP-appraised merchandise value, excluding import duties, freight, insurance and other import charges",
+    "periods": [
+      {
+        "printedLabel": "March 2025",
+        "value": 5666,
+        "period": "2025-03"
+      },
+      {
+        "printedLabel": "February 2025 (R)",
+        "value": 5892,
+        "period": "2025-02",
+        "revisedMarkerPrinted": true
+      },
+      {
+        "printedLabel": "Monthly Change",
+        "value": -226
+      },
+      {
+        "printedLabel": "Year-to-Date 2025",
+        "value": 16989
+      },
+      {
+        "printedLabel": "Year-to-Date 2024",
+        "value": 15162
+      },
+      {
+        "printedLabel": "Year-to-Date Change",
+        "value": 1827
+      }
+    ],
+    "pdf": {
+      "url": "https://www.bea.gov/sites/default/files/2025-05/trad0325.pdf",
+      "sha256": "14cd8c4d5bd814fe1b4c87bafc4f190c8b9aac347d09401f7908c762293d1e1d",
+      "exhibit": 8,
+      "part": "A",
+      "section": "Seasonally Adjusted (by Commodity/Service)",
+      "pdfPage": 23
+    },
+    "xlsx": {
+      "url": "https://www.bea.gov/sites/default/files/2025-05/trad0325.xlsx",
+      "sha256": "ab44efbec068b9cdf1254bd671d04bb8a5bdacf7680f853ad49990fe2ed4b5d0",
+      "sheet": "8",
+      "cells": "A113:G113"
+    }
+  },
+  {
+    "item": "Medical equipment",
+    "statisticalMonth": "2025-04",
+    "releaseDate": "2025-06-05",
+    "releaseIds": [
+      "CB 25–84",
+      "BEA 25–20"
+    ],
+    "publishers": [
+      "U.S. Census Bureau",
+      "U.S. Bureau of Economic Analysis"
+    ],
+    "periodGrain": "year-to-date",
+    "annualRevisionNoticePdfPage": 5,
+    "seasonallyAdjusted": true,
+    "unit": "millions of U.S. dollars",
+    "accountingBasis": "Census basis (not balance of payments)",
+    "valuationBasis": "CBP-appraised merchandise value, excluding import duties, freight, insurance and other import charges",
+    "periods": [
+      {
+        "printedLabel": "April 2025",
+        "value": 5680,
+        "period": "2025-04"
+      },
+      {
+        "printedLabel": "March 2025",
+        "value": 5722,
+        "period": "2025-03"
+      },
+      {
+        "printedLabel": "Monthly Change",
+        "value": -42
+      },
+      {
+        "printedLabel": "Year-to-Date 2025",
+        "value": 22694
+      },
+      {
+        "printedLabel": "Year-to-Date 2024",
+        "value": 20105
+      },
+      {
+        "printedLabel": "Year-to-Date Change",
+        "value": 2588
+      }
+    ],
+    "pdf": {
+      "url": "https://www.bea.gov/sites/default/files/2025-06/trad0425.pdf",
+      "sha256": "67909d5333ca0a6a30ddf53447aab6eac1a2288cc142422c6984e6f2f898f42b",
+      "exhibit": 8,
+      "part": "A",
+      "section": "Seasonally Adjusted (by Commodity/Service)",
+      "pdfPage": 24
+    },
+    "xlsx": {
+      "url": "https://www.bea.gov/sites/default/files/2025-06/trad0425.xlsx",
+      "sha256": "7aeee89e64497d20a20b8164f44db60a429d5c21614c5c424938ff1fb73370ca",
+      "sheet": "8",
+      "cells": "A96:G96"
+    }
+  },
+  {
+    "item": "Medical equipment",
+    "statisticalMonth": "2025-05",
+    "releaseDate": "2025-07-03",
+    "releaseIds": [
+      "CB 25–102",
+      "BEA 25–28"
+    ],
+    "publishers": [
+      "U.S. Census Bureau",
+      "U.S. Bureau of Economic Analysis"
+    ],
+    "periodGrain": "year-to-date",
+    "seasonallyAdjusted": true,
+    "unit": "millions of U.S. dollars",
+    "accountingBasis": "Census basis (not balance of payments)",
+    "valuationBasis": "CBP-appraised merchandise value, excluding import duties, freight, insurance and other import charges",
+    "periods": [
+      {
+        "printedLabel": "May 2025",
+        "value": 5700,
+        "period": "2025-05"
+      },
+      {
+        "printedLabel": "April 2025 (R)",
+        "value": 5667,
+        "period": "2025-04",
+        "revisedMarkerPrinted": true
+      },
+      {
+        "printedLabel": "Monthly Change",
+        "value": 33
+      },
+      {
+        "printedLabel": "Year-to-Date 2025",
+        "value": 28381
+      },
+      {
+        "printedLabel": "Year-to-Date 2024",
+        "value": 25281
+      },
+      {
+        "printedLabel": "Year-to-Date Change",
+        "value": 3100
+      }
+    ],
+    "pdf": {
+      "url": "https://www.bea.gov/sites/default/files/2025-07/trad0525.pdf",
+      "sha256": "d774ec2af703284209daa3b82a42cbeedb482e3542f026140b40ba2496fe1bbd",
+      "exhibit": 8,
+      "part": "A",
+      "section": "Seasonally Adjusted (by Commodity/Service)",
+      "pdfPage": 22
+    },
+    "xlsx": {
+      "url": "https://www.bea.gov/sites/default/files/2025-07/trad0525.xlsx",
+      "sha256": "6d3e86af85d416f914c3e9e32fbc2fc6bfd65953e9bf4bbc329280c19f496eec",
+      "sheet": "8",
+      "cells": "A88:G88"
+    }
+  },
+  {
+    "item": "Medical equipment",
+    "statisticalMonth": "2025-06",
+    "releaseDate": "2025-08-05",
+    "releaseIds": [
+      "CB 25–118",
+      "BEA 25–33"
+    ],
+    "publishers": [
+      "U.S. Census Bureau",
+      "U.S. Bureau of Economic Analysis"
+    ],
+    "periodGrain": "year-to-date",
+    "seasonallyAdjusted": true,
+    "unit": "millions of U.S. dollars",
+    "accountingBasis": "Census basis (not balance of payments)",
+    "valuationBasis": "CBP-appraised merchandise value, excluding import duties, freight, insurance and other import charges",
+    "periods": [
+      {
+        "printedLabel": "June 2025",
+        "value": 5722,
+        "period": "2025-06"
+      },
+      {
+        "printedLabel": "May 2025 (R)",
+        "value": 5699,
+        "period": "2025-05",
+        "revisedMarkerPrinted": true
+      },
+      {
+        "printedLabel": "Monthly Change",
+        "value": 23
+      },
+      {
+        "printedLabel": "Year-to-Date 2025",
+        "value": 34101
+      },
+      {
+        "printedLabel": "Year-to-Date 2024",
+        "value": 30449
+      },
+      {
+        "printedLabel": "Year-to-Date Change",
+        "value": 3653
+      }
+    ],
+    "pdf": {
+      "url": "https://www.bea.gov/sites/default/files/2025-08/trad0625_0.pdf",
+      "sha256": "95fbc3091876dedb0e06a74988fd2203f51f6fe102f30ed3ff9c8955145312f0",
+      "exhibit": 8,
+      "part": "A",
+      "section": "Seasonally Adjusted (by Commodity/Service)",
+      "pdfPage": 22
+    },
+    "xlsx": {
+      "url": "https://www.bea.gov/sites/default/files/2025-08/trad0625_0.xlsx",
+      "sha256": "b9a6a1c35393b340b3f096913ae27a8fbb8f13d753c006cfadc933ab0fad47b1",
+      "sheet": "8",
+      "cells": "A94:G94"
+    }
+  },
+  {
+    "item": "Medical equipment",
+    "statisticalMonth": "2025-07",
+    "releaseDate": "2025-09-04",
+    "releaseIds": [
+      "CB 25–135",
+      "BEA 25–37"
+    ],
+    "publishers": [
+      "U.S. Census Bureau",
+      "U.S. Bureau of Economic Analysis"
+    ],
+    "periodGrain": "year-to-date",
+    "seasonallyAdjusted": true,
+    "unit": "millions of U.S. dollars",
+    "accountingBasis": "Census basis (not balance of payments)",
+    "valuationBasis": "CBP-appraised merchandise value, excluding import duties, freight, insurance and other import charges",
+    "periods": [
+      {
+        "printedLabel": "July 2025",
+        "value": 5876,
+        "period": "2025-07"
+      },
+      {
+        "printedLabel": "June 2025 (R)",
+        "value": 5719,
+        "period": "2025-06",
+        "revisedMarkerPrinted": true
+      },
+      {
+        "printedLabel": "Monthly Change",
+        "value": 157
+      },
+      {
+        "printedLabel": "Year-to-Date 2025",
+        "value": 39975
+      },
+      {
+        "printedLabel": "Year-to-Date 2024",
+        "value": 35725
+      },
+      {
+        "printedLabel": "Year-to-Date Change",
+        "value": 4250
+      }
+    ],
+    "pdf": {
+      "url": "https://www.bea.gov/sites/default/files/2025-09/trad0725.pdf",
+      "sha256": "43658781ab5d5013b6eea298af8adc59f8efde2df8e3542f4d040205c4c7a7c3",
+      "exhibit": 8,
+      "part": "A",
+      "section": "Seasonally Adjusted (by Commodity/Service)",
+      "pdfPage": 23
+    },
+    "xlsx": {
+      "url": "https://www.bea.gov/sites/default/files/2025-09/trad0725.xlsx",
+      "sha256": "27af395609da78b9c501a3f91d6647df4cad1e1bc59b173f4c80fa0190932ab5",
+      "sheet": "8",
+      "cells": "A91:G91"
+    }
+  },
+  {
+    "item": "Medical equipment",
+    "statisticalMonth": "2025-08",
+    "releaseDate": "2025-11-19",
+    "releaseIds": [
+      "CB 25–153",
+      "BEA 25–44"
+    ],
+    "publishers": [
+      "U.S. Census Bureau",
+      "U.S. Bureau of Economic Analysis"
+    ],
+    "periodGrain": "year-to-date",
+    "seasonallyAdjusted": true,
+    "unit": "millions of U.S. dollars",
+    "accountingBasis": "Census basis (not balance of payments)",
+    "valuationBasis": "CBP-appraised merchandise value, excluding import duties, freight, insurance and other import charges",
+    "periods": [
+      {
+        "printedLabel": "August 2025",
+        "value": 5460,
+        "period": "2025-08"
+      },
+      {
+        "printedLabel": "July 2025 (R)",
+        "value": 5875,
+        "period": "2025-07",
+        "revisedMarkerPrinted": true
+      },
+      {
+        "printedLabel": "Monthly Change",
+        "value": -415
+      },
+      {
+        "printedLabel": "Year-to-Date 2025",
+        "value": 45433
+      },
+      {
+        "printedLabel": "Year-to-Date 2024",
+        "value": 41035
+      },
+      {
+        "printedLabel": "Year-to-Date Change",
+        "value": 4398
+      }
+    ],
+    "pdf": {
+      "url": "https://www.bea.gov/sites/default/files/2025-11/trad0825.pdf",
+      "sha256": "24b57d5642c665927fcf1b8926acc18a4adc6ad0bddee309f31dbf2760ce5209",
+      "exhibit": 8,
+      "part": "A",
+      "section": "Seasonally Adjusted (by Commodity/Service)",
+      "pdfPage": 22
+    },
+    "xlsx": {
+      "url": "https://www.bea.gov/sites/default/files/2025-11/trad0825.xlsx",
+      "sha256": "07b159f7258d1a09ffb377fc569c39eb06479df6568cfcc5eed4794d48236002",
+      "sheet": "8",
+      "cells": "A84:G84"
+    }
+  },
+  {
+    "item": "Medical equipment",
+    "statisticalMonth": "2025-09",
+    "releaseDate": "2025-12-11",
+    "releaseIds": [
+      "CB 25–160",
+      "BEA 25–47"
+    ],
+    "publishers": [
+      "U.S. Census Bureau",
+      "U.S. Bureau of Economic Analysis"
+    ],
+    "periodGrain": "year-to-date",
+    "seasonallyAdjusted": true,
+    "unit": "millions of U.S. dollars",
+    "accountingBasis": "Census basis (not balance of payments)",
+    "valuationBasis": "CBP-appraised merchandise value, excluding import duties, freight, insurance and other import charges",
+    "periods": [
+      {
+        "printedLabel": "September 2025",
+        "value": 5186,
+        "period": "2025-09"
+      },
+      {
+        "printedLabel": "August 2025 (R)",
+        "value": 5462,
+        "period": "2025-08",
+        "revisedMarkerPrinted": true
+      },
+      {
+        "printedLabel": "Monthly Change",
+        "value": -275
+      },
+      {
+        "printedLabel": "Year-to-Date 2025",
+        "value": 50621
+      },
+      {
+        "printedLabel": "Year-to-Date 2024",
+        "value": 46459
+      },
+      {
+        "printedLabel": "Year-to-Date Change",
+        "value": 4163
+      }
+    ],
+    "pdf": {
+      "url": "https://www.bea.gov/sites/default/files/2025-12/trad0925.pdf",
+      "sha256": "dfd6fe66cb35c1595c80b5908585604279fa82d12dff41109f957c3053cc7cfb",
+      "exhibit": 8,
+      "part": "A",
+      "section": "Seasonally Adjusted (by Commodity/Service)",
+      "pdfPage": 22
+    },
+    "xlsx": {
+      "url": "https://www.bea.gov/sites/default/files/2025-12/trad0925.xlsx",
+      "sha256": "32220e9bc4e33c178807d50afd5593cb6ebbab465dcce5af43634cde26cf94f0",
+      "sheet": "8",
+      "cells": "A87:G87"
+    }
+  }
+]

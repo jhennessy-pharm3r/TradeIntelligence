@@ -48,14 +48,15 @@ for(const width of [1440,320]){
 
     await expect(older.getByRole('option')).toHaveText([
       'August 2026','July 2026','June 2026','May 2026','April 2026','March 2026','February 2026','January 2026',
-      'December 2025','November 2025','October 2025',
+      'December 2025','November 2025','October 2025','September 2025','August 2025','July 2025','June 2025',
+      'May 2025','April 2025','March 2025','February 2025','January 2025',
     ]);
     const latest=market.getByRole('article',{name:'September 2026 FT900 issue'});
     await expect(row(latest,'August 2026 (R)')).toContainText('5,643');
     await expect(market.getByRole('article',{name:'August 2026 FT900 issue'})).toContainText('5,645');
     await older.press('End');
-    await expect(older).toHaveValue('2025-10');
-    for(let i=0;i<3;i++)await older.press('ArrowUp');
+    await expect(older).toHaveValue('2025-01');
+    await older.selectOption('2026-01');
     await expect(older).toHaveValue('2026-01');
     const january=market.getByRole('article',{name:'January 2026 FT900 issue'});
     await expect(row(january,'January 2026')).toContainText('5,157');
