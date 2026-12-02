@@ -28,5 +28,5 @@ export function ProductPassports({release,route,renderLink}:{release:Release;rou
       </article>;
     })}</div>:<p className="passport-empty">No catalogue-reference evidence matches these filters. Other product records may appear below.</p>}
     <p className="passport-scope">Each catalogue row records one reference in one edition. Publication region and language describe that edition, not a regulatory jurisdiction. A catalogue reference is not a UDI or market authorization. These records do not establish a shipment, full material composition, or current product availability.</p>
-  </section><AccessGudidDestiny route={route}/></>;
+  </section><AccessGudidDestiny route={route} release={release}/></>;
 }
