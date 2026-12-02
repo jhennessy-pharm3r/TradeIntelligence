@@ -1,0 +1,139 @@
+{
+  "schema_version": "0.1",
+  "jurisdiction": "PK",
+  "retrieved_on": "2026-12-02",
+  "sources": {
+    "auditors.pdf": {
+      "url": "https://www.secp.gov.pk/document/list-of-companies-by-auditors-file-2-of-2/?wpdmdl=40505",
+      "original_captures": [
+        {
+          "bytes": 4209652,
+          "sha256": "49bba15dd1c4db77acd1a702f617165411032bb546a9e155c11499661608fb01"
+        }
+      ]
+    },
+    "company-about.html": {
+      "url": "https://www.martindowspecialities.com/about-us",
+      "original_captures": [
+        {
+          "bytes": 181058,
+          "sha256": "9e41dfab34a30a05a62d0bd94215cd31cb9a0e1b999355716e0d97c3319b40cd"
+        },
+        {
+          "bytes": 181058,
+          "sha256": "4ee8319e747508a5a8e5766bb8228cbf113408d36da1673bcf457525958bb8c2"
+        }
+      ],
+      "content_pin_excluding_single_xid": {
+        "bytes": 181058,
+        "sha256": "f73229f9af989f70d0805d19c2836ccf50b31a55a902c4d57aa110d9e31f2254"
+      }
+    },
+    "secp-form.pdf": {
+      "url": "https://www.secp.gov.pk/wp-content/uploads/2026/04/Companies-Regulations-2024-updated-upto-25.07.2025-Reviewed-14042026.pdf",
+      "original_captures": [
+        {
+          "bytes": 4074883,
+          "sha256": "0f6dadf61cf80c065319cc239692df37a2ddc755c5a4073f325ad1315744a8e8"
+        }
+      ]
+    },
+    "ccp-report.pdf": {
+      "url": "https://cc.gov.pk/assets/images/Downloads/annual_report/annual_report_2017.pdf",
+      "original_captures": [
+        {
+          "bytes": 8658713,
+          "sha256": "5af5eab33a28b290180334c1e8f3cf351a2cb1003c65eb3bd33157c184f9a9e5"
+        }
+      ]
+    },
+    "group-about.html": {
+      "url": "https://www.martindow.com/about-us/",
+      "original_captures": [
+        {
+          "bytes": 151186,
+          "sha256": "561fee4ae91f9077e9040749067ff4ce65f0ffefbf33c8cbfb98751ae7c2c3b3"
+        },
+        {
+          "bytes": 151186,
+          "sha256": "6fbe7f8539199a05fb4de5ae24f25a05b79bedb9550245611650e1e35ab11526"
+        }
+      ],
+      "content_pin_excluding_single_xid": {
+        "bytes": 151186,
+        "sha256": "3000d1390f62c351fe934afee6d5748f14fe9ed83f59f7964b9fedb090a471a0"
+      }
+    }
+  },
+  "projection": {
+    "registry_archive": {
+      "file": "auditors.pdf",
+      "page": 38,
+      "column_header_page": 1,
+      "cuin_as_shown": "63262",
+      "name_as_shown": "MARTIN DOW MARKER SPECIALITIES (PRIVATE) LIMITED",
+      "auditor_appointment_date_as_shown": "2019-04-30"
+    },
+    "company_self_report": {
+      "file": "company-about.html",
+      "section": "Legal information",
+      "cuin_as_shown": "0063262",
+      "name_as_shown": "Martin Dow Specialities (Private) Limited",
+      "incorporation_date_as_self_reported": "2007-10-29"
+    },
+    "format_reference": {
+      "file": "secp-form.pdf",
+      "page": 129,
+      "form": "Form 4, section 1.1",
+      "cuin_boxes": 7
+    },
+    "bounded_link": {
+      "kind": "same identifier after reviewed left padding for this pair",
+      "comparison_key": "0063262",
+      "entity_link_to_drap_role_resolved": false,
+      "legal_rename_effective_date": null,
+      "dated_ownership_resolved": false,
+      "present_status_resolved": false,
+      "verified_external_partners_added": 0
+    },
+    "registry_nonmatches": [
+      {
+        "cuin_as_shown": "437",
+        "name_as_shown": "MARTIN DOW MARKER LIMITED"
+      },
+      {
+        "cuin_as_shown": "3558",
+        "name_as_shown": "MARTIN DOW MARKERS LIMITED"
+      }
+    ],
+    "historical_context": {
+      "competition_report": {
+        "file": "ccp-report.pdf",
+        "page": 47,
+        "report_year": 2017,
+        "chapter_header_page": 46,
+        "entries": [
+          {
+            "number": 24,
+            "named_target": "Merck Specialities (Private) Limited",
+            "named_acquirer": "Martin Dow Limited"
+          },
+          {
+            "number": 25,
+            "named_target": "Merck (Private) Limited",
+            "named_acquirer": "Martin Dow Limited"
+          }
+        ],
+        "transaction_date_established": false,
+        "cuin_link_established": false
+      },
+      "group_timeline": {
+        "file": "group-about.html",
+        "section": "Our Journey",
+        "year_as_reported": 2021,
+        "description": "Group reports an identity launch for Martin Dow Specialities Ltd.",
+        "legal_rename_documented": false
+      }
+    }
+  }
+}
