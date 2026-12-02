@@ -1,4 +1,4 @@
-import React, {useEffect,useRef,useState} from 'react';
+import React, {useEffect,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {parseRoute,routeHref,selectClaims,validateRelease,summarizeEvidence,catalogueFileClaims,topics, type Route,type Release,type Topic} from './model';
 import './style.css';
@@ -19,6 +19,7 @@ import {corporateKinds} from './partner-policy';
 import {ExecutiveCoverage} from './ExecutiveCoverage';
 import {EvidenceGlossary} from './EvidenceGlossary';
 import {UdiLabelerScreen} from './UdiLabelerScreen';
+import {useFindingFocus} from './finding-focus';
 
 const sections: Record<'overview'|Topic,string>={overview:'Executive brief',organization:'Organization',products:'Products & materials',trade:'Global trade',partners:'Trading partners',regulation:'Regulatory exposure',evidence:'Evidence library'};
 const questions: Record<Topic,string>={organization:'Who is in the group, and where do they operate?',products:'What does the group make and sell?',trade:'Where is trade publicly observable?',partners:'Which external partners are verified?',regulation:'Which obligations may apply?',evidence:'How much of the picture can we verify?'};
@@ -29,7 +30,6 @@ function App(){
   const [release,setRelease]=useState<Release>();
   const [problem,setProblem]=useState(false);
   const [attempt,retry]=useState(0);
-  useEffect(()=>{const sync=()=>setRoute(parseRoute(location.hash));window.addEventListener('hashchange',sync);return()=>window.removeEventListener('hashchange',sync);},[]);
   useEffect(()=>{setQ(route.q);},[route.q]);
   useEffect(()=>{const controller=new AbortController();setProblem(false);fetch(import.meta.env.BASE_URL+'data/release.json',{signal:controller.signal})
     .then(res=>{if(!res.ok)throw Error('Public release unavailable');return res.json();})
@@ -56,15 +56,19 @@ function App(){
   const sourceRecords=release?.sources.filter(s=>recordsBySource.has(s.id))??[];
   const detail=route.record?visible.find(x=>x.id===route.record):undefined;
   const facilityRecord=selectedFacilityEvidence(route);
-  const detailNode=useRef<HTMLElement>(null);
-  useEffect(()=>{if(detail)detailNode.current?.focus();},[detail]);
+  const {mainNode,detailNode,findingsHeading,onFindingLink,rememberFindingOpener}=useFindingFocus(route,detail?.id,!!release,!!facilityRecord);
+  useEffect(()=>{
+    const sync=(event:HashChangeEvent)=>{rememberFindingOpener(event);setRoute(parseRoute(location.hash));};
+    window.addEventListener('hashchange',sync);
+    return()=>window.removeEventListener('hashchange',sync);
+  },[rememberFindingOpener]);
   const source=detail&&release?.sources.find(s=>s.id===detail.sourceId);
   const filtering=!!(route.q||route.jurisdiction);
   const layoutLink=(page:Route['page'],record='')=>routeHref({...route,page,record});
   const relatedLink=(c:Release['claims'][number],label?:string)=>{
     const allowed=!!release&&selectClaims(release,{...route,page:c.topic}).some(x=>x.id===c.id);
     const broadened={...route,page:c.topic,record:c.id,q:c.relatedKey,jurisdiction:route.jurisdiction===c.jurisdiction?route.jurisdiction:''};
-    return <><a href={allowed?layoutLink(c.topic,c.id):routeHref(broadened)}>{label??(c.catalogueScope?c.title+' · REF '+c.relatedKey+' · '+catalogueLabel(c.catalogueScope):c.title)}</a>{!allowed&&<small> · Outside your filters; opens in its documented scope</small>}</>;
+    return <><a data-finding-opener={'related:'+c.id+':'+(label??'')} href={allowed?layoutLink(c.topic,c.id):routeHref(broadened)}>{label??(c.catalogueScope?c.title+' · REF '+c.relatedKey+' · '+catalogueLabel(c.catalogueScope):c.title)}</a>{!allowed&&<small> · Outside your filters; opens in its documented scope</small>}</>;
   };
   const affiliation=detail?.roleProfile?.affiliationClaimId?release?.claims.find(c=>c.id===detail.roleProfile?.affiliationClaimId):undefined;
   const site=detail?.facilityClaimId?release?.claims.find(c=>c.id===detail.facilityClaimId):undefined;
@@ -79,7 +83,7 @@ function App(){
       </aside>
       <div className="workspace">
         <header><div>INTELLIGENCE WORKSPACE <span>/</span> STAGO</div><div className="badge">PUBLIC DATA PILOT</div></header>
-        <main id="content" tabIndex={-1}>
+        <main id="content" ref={mainNode} tabIndex={-1} onClickCapture={onFindingLink}>
           <div className="hero"><p className="kicker">STAGO PUBLIC INTELLIGENCE</p><h1>{route.page==='overview'?'Executive brief':sections[route.page]}</h1>
           <p>{route.page==='overview'?'What public records show about Stago’s products, operations and trade. Follow each finding to its source, and see what is still unknown.':questions[route.page]}</p></div>
           {problem&&<div className="notice" role="alert"><strong>The evidence release could not be loaded.</strong> No records are shown until it passes validation. <button onClick={()=>retry(attempt+1)}>Try again</button></div>}
@@ -119,8 +123,8 @@ function App(){
             {route.page==='regulation'&&<FdaRoleScreen/>}
             {route.page==='trade'&&<TradeReferenceEntry returnHref={routeHref(route)}/>}
             {route.page==='evidence'&&<EvidenceGlossary route={route}/>}
-            <section className="ledger" aria-labelledby="findings"><div className="ledger-title"><div><p className="kicker">TRACEABLE FINDINGS</p><h2 id="findings">{route.page==='evidence'?'Public evidence records':'Findings you can verify'}</h2></div><span aria-live="polite">{visible.length} {visible.length===1?'record':'records'} in view</span></div>
-            {visible.length?<ul className="records">{visible.map(c=><li key={c.id}><a href={layoutLink(route.page,c.id)} aria-current={c.id===route.record?'true':undefined}><div><small>{c.grain} · {c.catalogueScope?catalogueLabel(c.catalogueScope):(c.jurisdiction||'No specific jurisdiction asserted')}</small><strong>{c.title}</strong></div><span>{c.originalId} ↗</span></a></li>)}</ul>:<p className="empty">{filtering?(route.page==='products'?'No standalone product records match these filters.':'No published records match these filters.'):'No evidence for this topic has been published in the pilot.'} This is not evidence of absence.</p>}
+            <section className="ledger" aria-labelledby="findings"><div className="ledger-title"><div><p className="kicker">TRACEABLE FINDINGS</p><h2 id="findings" ref={findingsHeading} tabIndex={-1}>{route.page==='evidence'?'Public evidence records':'Findings you can verify'}</h2></div><span aria-live="polite">{visible.length} {visible.length===1?'record':'records'} in view</span></div>
+            {visible.length?<ul className="records">{visible.map(c=><li key={c.id}><a data-finding-opener={'finding:'+c.id} href={layoutLink(route.page,c.id)} aria-current={c.id===route.record?'true':undefined}><div><small>{c.grain} · {c.catalogueScope?catalogueLabel(c.catalogueScope):(c.jurisdiction||'No specific jurisdiction asserted')}</small><strong>{c.title}</strong></div><span>{c.originalId} ↗</span></a></li>)}</ul>:<p className="empty">{filtering?(route.page==='products'?'No standalone product records match these filters.':'No published records match these filters.'):'No evidence for this topic has been published in the pilot.'} This is not evidence of absence.</p>}
             {detail&&source&&<article key={detail.id} ref={detailNode} tabIndex={-1} className="detail" aria-labelledby="detail-title"><a className="close" href={layoutLink(route.page)}>Close detail</a><p className="kicker">{detail.grain==='FDA refusal line'?'REPORTED MANUFACTURER FEI':'SOURCE RECORD'} · {detail.originalId}</p><h3 id="detail-title">{detail.title}</h3>{detail.catalogueScope?<CatalogueSourceReader claim={detail} scope={detail.catalogueScope} source={source} editionRows={catalogueFileClaims(release,source.id)} renderLink={relatedLink}/>:<><p>{detail.finding}</p><p><strong>What it does not show:</strong> {detail.limit}</p><dl>{!detail.roleProfile&&!detail.corporateProfile&&!detail.marketEvidence&&!detail.decisionScope&&!detail.insertScope&&<><dt>Record date</dt><dd>{detail.date??'No exact date reported'}</dd></>}{detail.corporateProfile&&<><dt>Corporate category</dt><dd>{corporateKinds[detail.corporateProfile.kind]}</dd><dt>Documented date</dt><dd>{detail.corporateProfile.date??'Not stated'}</dd>{detail.corporateProfile.through&&<><dt>Through</dt><dd>{detail.corporateProfile.through}</dd></>}</>}<dt>Evidence jurisdiction</dt><dd>{detail.jurisdiction?countryName(detail.jurisdiction):'Not asserted'}</dd><dt>Publisher</dt><dd>{source.publisher}</dd><dt>Source location</dt><dd>{detail.locator}</dd><dt>Reviewed / retrieved</dt><dd>{source.retrievedAt}</dd><dt>Source access</dt><dd>{source.accessMethod==='official-index'?'Official indexed record; direct-file download not verified':source.accessMethod==='original-bytes'?'Original bytes checked and hashed':'First-party record; no original byte hash in this release'}</dd></dl><a href={source.url} target="_blank" rel="noreferrer">Open original source (new tab)</a></>}{detail.marketEvidence&&<MarketEvidenceDetails claim={detail} source={source}/>}
             {detail.grain==='FDA refusal line'&&<RefusalChargeEvidence claim={detail} source={source}/>}
             {detail.insertScope&&<VnEquipmentInsert claim={detail}/>}
@@ -140,7 +144,7 @@ function App(){
             {route.page==='evidence'&&!filtering&&!route.record&&<SdsIndexCoverage/>}
             {route.page==='evidence'&&<section className="ledger" aria-labelledby="source-coverage"><div className="ledger-title"><div><p className="kicker">SOURCE REGISTER</p><h2 id="source-coverage">Public sources in view</h2></div><span>{visibleMetrics.sources} {visibleMetrics.sources===1?'source':'sources'}</span></div>{sourceRecords.length?<ul className="records">{sourceRecords.map(s=>{
               const records=recordsBySource.get(s.id)!;
-              return <li key={s.id}><a href={layoutLink('evidence',records[0].id)} aria-label={records[0].catalogueScope?s.title+' · Read REF '+records[0].relatedKey+' in app':undefined}><div><small>{s.publisher} · {s.accessMethod==='original-bytes'?'Original bytes verified':s.accessMethod==='official-index'?'Official indexed record':'First-party record'}</small><strong>{s.title}</strong></div><span>{records.length} {records.length===1?'finding':'findings'} ↗</span></a></li>;
+              return <li key={s.id}><a data-finding-opener={'source:'+s.id} href={layoutLink('evidence',records[0].id)} aria-label={records[0].catalogueScope?s.title+' · Read REF '+records[0].relatedKey+' in app':undefined}><div><small>{s.publisher} · {s.accessMethod==='original-bytes'?'Original bytes verified':s.accessMethod==='official-index'?'Official indexed record':'First-party record'}</small><strong>{s.title}</strong></div><span>{records.length} {records.length===1?'finding':'findings'} ↗</span></a></li>;
             })}</ul>:<p className="empty">No public sources match these filters.</p>}</section>}
             <footer>Release {release.releaseId} <span>·</span> Source retrieved {release.asOf} <span>·</span> <a href={layoutLink('evidence')}>Evidence and definitions</a></footer>
           </>}
