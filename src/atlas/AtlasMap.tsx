@@ -60,6 +60,11 @@ export function AtlasMap({countries,country,color,onSelect,expanded,workspace,re
       }).addTo(engine);
       const tooltipPane=engine.getPane('tooltipPane');
       if(tooltipPane)tooltipPane.style.zIndex='640';
+      // Reference labels can be redrawn after the focused address tooltip.
+      // A separate, higher pane keeps evidence above labels regardless of DOM order.
+      const evidenceTooltipPane=engine.createPane('atlasEvidenceTooltip');
+      evidenceTooltipPane.style.zIndex='650';
+      evidenceTooltipPane.style.pointerEvents='none';
       const baseDetail=engine.createPane('atlasRegional');
       baseDetail.style.zIndex='410';
       baseDetail.style.pointerEvents='none';
@@ -146,7 +151,7 @@ export function AtlasMap({countries,country,color,onSelect,expanded,workspace,re
       const agency=document.createElement('span');
       agency.textContent='Mapped business address only · '+p.publisher;
       content.append(headline,agency);
-      mark.bindTooltip(content,{direction:'top',offset:[0,-8],className:'atlas-point-tooltip'});
+      mark.bindTooltip(content,{pane:'atlasEvidenceTooltip',direction:'top',offset:[0,-8],opacity:1,className:'atlas-point-tooltip'});
       mark.on('click',()=>live.current.onAddressSelect(p.id));
       node?.setAttribute('tabindex','0');
       node?.setAttribute('role','button');
