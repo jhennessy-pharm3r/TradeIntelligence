@@ -36,17 +36,16 @@ import {ExecutiveCoverage} from './ExecutiveCoverage';
 import {EvidenceGlossary} from './EvidenceGlossary';
 import {UdiLabelerScreen} from './UdiLabelerScreen';
 import {useFindingFocus} from './finding-focus';
+import {useEvidenceSearchRoute} from './route-search';
 
 const sections: Record<'overview'|Topic,string>={overview:'Executive brief',organization:'Organization',products:'Products & materials',trade:'Global trade',partners:'Trading partners',regulation:'Regulatory exposure',evidence:'Evidence library'};
 const questions: Record<Topic,string>={organization:'Who is in the group, and where do they operate?',products:'What does the group make and sell?',trade:'Where is trade publicly observable?',partners:'Which external partners are verified?',regulation:'Which obligations may apply?',evidence:'How much of the picture can we verify?'};
 const countryName=(id:string)=>new Intl.DisplayNames(['en'],{type:'region'}).of(id)||id;
 function App(){
-  const [route,setRoute]=useState(()=>parseRoute(location.hash));
-  const [q,setQ]=useState(route.q);
+  const {route,setRoute,searchText,setDraft,searchInput}=useEvidenceSearchRoute(()=>parseRoute(location.hash));
   const [release,setRelease]=useState<Release>();
   const [problem,setProblem]=useState(false);
   const [attempt,retry]=useState(0);
-  useEffect(()=>{setQ(route.q);},[route.q]);
   useEffect(()=>{const controller=new AbortController();setProblem(false);fetch(import.meta.env.BASE_URL+'data/release.json',{signal:controller.signal})
     .then(res=>{if(!res.ok)throw Error('Public release unavailable');return res.json();})
     .then(raw=>setRelease(validateRelease(raw)))
@@ -58,7 +57,7 @@ function App(){
     if(!moved)return;
     const target={...route,page:moved.topic};
     window.history.replaceState(window.history.state,'',routeHref(target));setRoute(target);
-  },[route,release]);
+  },[route,release,setRoute]);
   useEffect(()=>{document.title=sections[route.page]+' · Pharm3r Trade Intelligence';},[route.page]);
   const go=(next:Partial<Route>)=>{location.hash=routeHref({...route,record:'',...next});};
   const visible=release?selectClaims(release,route):[];
@@ -77,7 +76,7 @@ function App(){
     const sync=(event:HashChangeEvent)=>{rememberFindingOpener(event);setRoute(parseRoute(location.hash));};
     window.addEventListener('hashchange',sync);
     return()=>window.removeEventListener('hashchange',sync);
-  },[rememberFindingOpener]);
+  },[rememberFindingOpener,setRoute]);
   const source=detail&&release?.sources.find(s=>s.id===detail.sourceId);
   const filtering=!!(route.q||route.jurisdiction);
   const layoutLink=(page:Route['page'],record='')=>routeHref({...route,page,record});
@@ -105,8 +104,8 @@ function App(){
           {problem&&<div className="notice" role="alert"><strong>The evidence release could not be loaded.</strong> No records are shown until it passes validation. <button onClick={()=>retry(attempt+1)}>Try again</button></div>}
           {!problem&&!release&&<p role="status">Loading the documented public release…</p>}
           {release&&<>
-            <form className="filters" role="search" onSubmit={e=>{e.preventDefault();go({q:q.trim().slice(0,160)});}}>
-              <label>Search published evidence<input value={q} autoComplete="off" maxLength={160} onChange={e=>setQ(e.target.value)} placeholder="Product, applicant or record ID"/></label><button type="submit">Search</button>
+            <form className="filters" role="search" onSubmit={e=>{e.preventDefault();const q=searchText.trim().slice(0,160);if(q===route.q)setDraft(null);go({q});}}>
+              <label>Search published evidence<input key={route.q} ref={searchInput} value={searchText} autoComplete="off" maxLength={160} onChange={e=>setDraft(e.target.value)} placeholder="Product, applicant or record ID"/></label><button type="submit">Search</button>
               <label>Evidence jurisdiction<select value={route.jurisdiction} onChange={e=>go({jurisdiction:e.target.value})}><option value="">All in this release</option>{[...new Set([...countries,...(route.jurisdiction?[route.jurisdiction]:[])])].map(c=><option key={c} value={c}>{countryName(c)}</option>)}</select></label>
               {filtering&&<a href={routeHref({...route,q:'',jurisdiction:'',record:''})}>Clear filters</a>}
             </form>
