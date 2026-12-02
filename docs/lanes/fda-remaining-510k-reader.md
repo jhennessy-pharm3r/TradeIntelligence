@@ -2,7 +2,7 @@
 
 [Issue #1 claim](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7334267311) · `dot/fda-510k-archive-supporting-reader` · base `a1f89209a80a64484c5c8b9e729514a245dd8dc4`.
 
-**Products & materials → View U.S. FDA 510(k) decisions**, or `#/products?country=US`. This extends the existing [#104 path](fda-ggn-decisions-reader.md), not a second panel. Search is case-insensitive and literal across selected FDA fields, including key, date and classification code. Each exact K number is counted once; the same existing URL country/query semantics preserve Back and Forward.
+**Products & materials → View U.S. FDA decision evidence**, or `#/products?country=US`. This extends the existing [#104 path](fda-ggn-decisions-reader.md). The same scope switch also reveals the [separate De Novo reader](fda-den180017-reader.md) when its own literal filter matches; it never adds to the 510(k) list. Search is case-insensitive and literal across selected FDA fields, including key, date and classification code. Each exact K number is counted once; the same existing URL country/query semantics preserve Back and Forward.
 
 | Scope | Verified records in the supporting reader | Original evidence shown |
 | --- | ---: | --- |

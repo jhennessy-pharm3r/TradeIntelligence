@@ -30,11 +30,11 @@ export function FdaHistoricalDecisionEvidence({route}:{route:Route}){
   const archived=view?.rows.filter(r=>r.source===null)??[];
   return <section className="ledger" aria-labelledby="fda-historical-decisions">
     <p className="kicker">SUPPORTING SOURCE EVIDENCE · NOT IN PUBLISHED COUNTS</p>
-    <h2 id="fda-historical-decisions">Selected historical FDA 510(k) decisions</h2>
-    {mode==='entry'?<p>Read selected U.S. decision records and their original-source evidence.</p>:
+    <h2 id="fda-historical-decisions">{mode==='entry'?'Historical U.S. FDA decisions':'Selected historical FDA 510(k) decisions'}</h2>
+    {mode==='entry'?<p>View selected historical 510(k) decisions and a separate De Novo decision. The two pathways are not combined.</p>:
       <p>Search matches selected FDA fields as written, including key, date and product code. This evidence is separate from published findings, totals and exports.</p>}
     <p><a href={routeHref({...route,jurisdiction:mode==='entry'?'US':'',record:''})}>
-      {mode==='entry'?'View U.S. FDA 510(k) decisions':'Return to all evidence jurisdictions'}
+      {mode==='entry'?'View U.S. FDA decision evidence':'Return to all evidence jurisdictions'}
     </a></p>
     {mode==='support'&&(!view?<p>The reviewed historical decision evidence is unavailable.</p>:<>
       <p role="status">{view.rows.length} selected {view.rows.length===1?'decision':'decisions'} in view</p>
