@@ -5,9 +5,9 @@ import re
 import sys
 from pathlib import Path
 
-SOURCE = '5e95283a1a7750207eb76fa4f57ac1e518a6660b'
+SOURCE = '8beb32c2ad315898b63761988e1fbf669d6461bb'
 RELEASE = 'integrated-2026-12-02-1c67106a88e6'
-MANIFEST = '74436c3b084239f132d1d44eac2928ed0664de8c05fbf15868a5664eb6ca1e04'
+MANIFEST = 'bbf6ef308abe5c8f78b9613fe0c626d70f93dce7305e5d430045f317ccb91a10'
 BASE_ASSETS = {'index.html', 'data/release.json'}
 AUX = {'deployment.json', 'build-manifest.json', '.nojekyll'}
 ASSET_NAME = re.compile(r'assets/index-[A-Za-z0-9_-]+\.(?:css|js)')
