@@ -1,0 +1,133 @@
+{
+  "schema": "ordinary-packaging-material-examples.v1",
+  "source": {
+    "sourceId": "uk-defra-ordinary-packaging-examples",
+    "title": "Recyclability assessment methodology: assessing materials",
+    "publisher": "Department for Environment, Food & Rural Affairs",
+    "publisherJurisdiction": "GB",
+    "url": "https://www.gov.uk/government/publications/recycling-assessment-methodology-materials-and-outputs/recycling-assessment-methodology-assessing-materials",
+    "sourceUpdatedDate": "2025-09-04",
+    "dateBasis": "visible publisher update, not effective date",
+    "access": {
+      "kind": "original-bytes",
+      "capturesUtc": [
+        "2026-12-02T22:35:56Z",
+        "2026-12-02T22:35:58Z"
+      ],
+      "bytes": 199129,
+      "sha256": "ba91d8d3cbfe284e27d2a917a3c8c3fbd0ff33e14c358cc049c5eb5ee1c0c5b3",
+      "matchingBytes": true
+    },
+    "reuse": {
+      "title": "Open Government Licence v3.0",
+      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "basis": "publication-specific OGL notice, licence terms officially indexed",
+      "attribution": "Department for Environment, Food & Rural Affairs, Recyclability assessment methodology: assessing materials (4 September 2025). Adapted factual examples only.",
+      "separateLicenceOriginal": "not-retained-http-403"
+    }
+  },
+  "coverage": {
+    "selectedPackagingExamples": 5,
+    "documentedReferenceExamples": 5,
+    "heldSelectedExamples": 0,
+    "verifiedProductMaterialAssociations": 0,
+    "assessments": 0
+  },
+  "examples": [
+    {
+      "materialId": "corrugated-cardboard",
+      "canonicalName": "Corrugated cardboard",
+      "abbreviation": null,
+      "materialClass": "paperboard",
+      "packagingFamily": "Shipping packaging",
+      "associationKind": "generic-published-example",
+      "evidenceStatus": "documented-reference",
+      "sourceId": "uk-defra-ordinary-packaging-examples",
+      "locator": {
+        "section": "Paper and board: Classification",
+        "anchor": "classification"
+      },
+      "sourceUpdatedDate": "2025-09-04",
+      "exactProductAssociation": null,
+      "regulatoryAssessment": "not-assessed",
+      "limit": "Generic formed packaging example only. No particular object, product, organization, or market is identified. No composition, grade, safety, or regulatory assessment is made."
+    },
+    {
+      "materialId": "pet",
+      "canonicalName": "Polyethylene terephthalate",
+      "abbreviation": "PET",
+      "materialClass": "polymer",
+      "packagingFamily": "Packaging bottles",
+      "associationKind": "generic-published-example",
+      "evidenceStatus": "documented-reference",
+      "sourceId": "uk-defra-ordinary-packaging-examples",
+      "locator": {
+        "section": "Plastic (rigids): reprocessing",
+        "anchor": "plastic-rigids-reprocessing"
+      },
+      "sourceUpdatedDate": "2025-09-04",
+      "exactProductAssociation": null,
+      "regulatoryAssessment": "not-assessed",
+      "limit": "Generic formed packaging example only. No particular object, product, organization, or market is identified. No composition, grade, safety, or regulatory assessment is made."
+    },
+    {
+      "materialId": "glass",
+      "canonicalName": "Glass",
+      "abbreviation": null,
+      "materialClass": "glass",
+      "packagingFamily": "Bottles and jars",
+      "associationKind": "generic-published-example",
+      "evidenceStatus": "documented-reference",
+      "sourceId": "uk-defra-ordinary-packaging-examples",
+      "locator": {
+        "section": "Glass: classification",
+        "anchor": "glass-classification"
+      },
+      "sourceUpdatedDate": "2025-09-04",
+      "exactProductAssociation": null,
+      "regulatoryAssessment": "not-assessed",
+      "limit": "Generic formed packaging example only. No particular object, product, organization, or market is identified. No composition, grade, safety, or regulatory assessment is made."
+    },
+    {
+      "materialId": "aluminium",
+      "canonicalName": "Aluminium",
+      "abbreviation": null,
+      "materialClass": "metal",
+      "packagingFamily": "Food tins",
+      "associationKind": "generic-published-example",
+      "evidenceStatus": "documented-reference",
+      "sourceId": "uk-defra-ordinary-packaging-examples",
+      "locator": {
+        "section": "Aluminium: classification",
+        "anchor": "aluminium-classification"
+      },
+      "sourceUpdatedDate": "2025-09-04",
+      "exactProductAssociation": null,
+      "regulatoryAssessment": "not-assessed",
+      "limit": "Generic formed packaging example only. No particular object, product, organization, or market is identified. No composition, grade, safety, or regulatory assessment is made."
+    },
+    {
+      "materialId": "steel",
+      "canonicalName": "Steel",
+      "abbreviation": null,
+      "materialClass": "metal",
+      "packagingFamily": "Food tins",
+      "associationKind": "generic-published-example",
+      "evidenceStatus": "documented-reference",
+      "sourceId": "uk-defra-ordinary-packaging-examples",
+      "locator": {
+        "section": "Steel: classification",
+        "anchor": "steel-classification"
+      },
+      "sourceUpdatedDate": "2025-09-04",
+      "exactProductAssociation": null,
+      "regulatoryAssessment": "not-assessed",
+      "limit": "Generic formed packaging example only. No particular object, product, organization, or market is identified. No composition, grade, safety, or regulatory assessment is made."
+    }
+  ],
+  "limits": [
+    "The five selected examples are not a material universe, product inventory, or assessment cohort for Stago.",
+    "Regulatory, logistics, manufacturing, hazard, ingredient, machinery and market attributes are not projected.",
+    "Material names identify ordinary broad types only; no grade, composition, component testing or substance-identifier crosswalk is inferred."
+  ]
+}
