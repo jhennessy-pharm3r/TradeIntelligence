@@ -1,8 +1,8 @@
 # I/M: Canonical evidence-class path checks
 
-[Issue #1 claim](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7332187318) · [V1 open-gate matrix](m-v1-open-gate-reconciliation.md) · baseline main `aca99fbbd89320cbf44bace42cc59282ef2231e9`.
+[Issue #1 claim](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7332187318) · [V1 open-gate matrix](m-v1-open-gate-reconciliation.md) · original inventory baseline main `aca99fbbd89320cbf44bace42cc59282ef2231e9`; updated for the four reviewed AccessGUDID equipment records (Issue #1 [claim 7332604822](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7332604822)).
 
-This test-only inventory covers the evidence published in release `integrated-2026-12-01-d16077fff5d9`, canonical JSON SHA-256 `a4ab936f91fd823804dbda53def04f88d7bbd6227c2a0cd46a99ed04aa83085d`. It partitions **33 canonical source IDs used by 103 findings** into **18 explicit source classes**: 20 original-byte, 6 official-index, and 7 first-party-record sources. Classification is by the record and access grain, not by legal effect, issuer endorsement, availability of a current URL, or how many findings a source supports.
+This test-only inventory covers the evidence published in release `integrated-2026-12-02-1126c277b2e0`, canonical JSON SHA-256 `d12e977a850735201d11d27d7dafcea330d8b923f3fb9bfe5d5d922cd04fba35`. It partitions **37 canonical source IDs used by 107 findings** into **18 explicit source classes**: 24 original-byte, 6 official-index, and 7 first-party-record sources. Classification is by the record and access grain, not by legal effect, issuer endorsement, availability of a current URL, or how many findings a source supports.
 
 The [exact inventory](../../tests/fixtures/canonical-evidence-paths.json) lists every source ID once, a representative source/record, an exact filtered entry URL and detail URL, and the date or known date scope to check. Each browser path opens the representative from its topic or the Evidence Library by keyboard at 320px, reads issuer, locator, exact date meaning or unknown, retrieval date, access status and the finding's scope limit, checks the unchanged optional original audit link, then uses Back to restore the filter and focused opener. The normal static page loads before the test switches Chromium offline; it never requests any regulator or document in the evidence path. One path **per class**, not one path per source/finding, is asserted.
 
@@ -24,7 +24,7 @@ The [exact inventory](../../tests/fixtures/canonical-evidence-paths.json) lists 
 | Original company shareholder or market chronology | 2 | `org-tr-direct-operations-2016` | Documented date: `2016` |
 | Original historical company ethics annex | 1 | `org-tr-albio-subsidiary-2017` | Documented date: `2017-12` |
 | Original SFDA combined-role notice | 2 | `evidence-sfda-sa-07-09-25-1038` | Published: `2025-09-14` |
-| Original AccessGUDID public identity response | 4 | `gudid-03607450000030` | Record date: `2022-12-09` |
+| Original AccessGUDID public identity response | 8 | `gudid-03607450000030` | Device publication date: `2022-12-09` |
 | Officially indexed equipment insert | 1 | `product-vn-indexed-insert-39430` | Displayed signature date: `2022-11-02` |
 
 ## Coverage, exclusions and replay
@@ -39,4 +39,4 @@ npm run validate && npm test && npm run build
 npx playwright test tests/canonical-evidence-path-inventory.spec.ts
 ```
 
-Use the [stage/live operator checklist](m-public-pages-verification.md) only after a separately reviewed deployment decision. No runtime, release-data, workflow, queue or deployment changes.
+Use the [stage/live operator checklist](m-public-pages-verification.md) only after a separately reviewed deployment decision. This path inventory is test-only. The reviewed equipment increment advances canonical data only on main once integrated; it does not change the workflow, queue or live deployment.

@@ -1,7 +1,7 @@
 import {insertSource,insertRows,insertClaim} from '../src/vn-equipment-insert-policy.ts';
 import {orderCatalogueClaims,orderCatalogueSource2024,orderCatalogueSource2025} from '../src/catalogue-order-policy.ts';
 import {decisionSource,decisionRows,decisionClaim} from '../src/decision-policy.ts';
-import {marketSources,marketClaims} from '../src/market-evidence.ts';
+import {marketSources,marketClaims,sameProjection} from '../src/market-evidence.ts';
 import {ownershipSources,ownershipClaims} from '../src/ownership-history.ts';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
@@ -9,7 +9,7 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {catalogueDesignations,catalogueEditions} from '../src/catalogue-policy.ts';
 import {corporateKinds,corporatePolicy,roleActors,rolePolicy,roleTopic} from '../src/partner-policy.ts';
 import {corporateSources,corporateSupplement} from './corporate-supplement.mjs';
-import {accessGudiD,udiId,udiUrl,udiLocator,udiScope} from '../src/udi-policy.ts';
+import {accessGudiDEquipment,equipmentReceiptPin,udiRecords,udiClaim,udiSource,udiPublisher,udiUrl} from '../src/udi-policy.ts';
 const h=x=>createHash('sha256').update(x).digest('hex');
 const manifest=JSON.parse(readFileSync('scripts/integration-inputs.json'));
 function pinned(x) {
@@ -181,14 +181,29 @@ for(const c of marketClaims){
    throw Error('Invalid market projection '+c.id);
  claims.push(c);
 }
-for (const row of Object.values(accessGudiD)){
- const id=udiId(row.di);
- sourceMap.set(id,{id,title:'AccessGUDID primary DI '+row.di,publisher:'NLM AccessGUDID (FDA GUDID)',url:udiUrl(row.di),
-   retrievedAt:'2026-12-01',sha256:row.sha256,rights:'link-only',accessMethod:'original-bytes'});
- claims.push({id,title:row.b+' '+row.model,topic:'products',jurisdiction:'US',date:row.recordPublished,status:'documented',
-   grain:'AccessGUDID primary DI',finding:row.labeler+' reported catalogue number '+row.catalog+' for '+row.b+' '+row.model+' with primary DI '+row.di+'.',
-   limit:'A labeler-submitted U.S. identifier record is not a purchase, a shipment, a manufacturing site, a material or formulation claim, a premarket decision, or proof of current availability.',
-   sourceId:id,locator:udiLocator,originalId:row.di,relatedKey:row.catalog,facilityClaimId:'',udiScope:udiScope(row)});
+// #85 is already committed in this checkout. Verify the reviewed artifact bytes before
+// comparing the browser allowlist; no original or Git network lookup during assembly.
+const equipmentRaw=readFileSync(equipmentReceiptPin.path);
+if(h(equipmentRaw)!==equipmentReceiptPin.sha256)throw Error('AccessGUDID equipment receipt hash mismatch');
+const equipmentReceipt=JSON.parse(equipmentRaw);
+if(equipmentReceipt.publisher!==udiPublisher||equipmentReceipt.jurisdiction!=='US'||
+   equipmentReceipt.records.length!==Object.keys(accessGudiDEquipment).length)
+  throw Error('Unexpected AccessGUDID equipment cohort');
+const reviewedEquipment=Object.fromEntries(equipmentReceipt.records.map(({identity:i,captures})=>{
+  if(captures.di.url!==udiUrl(i.primaryDi)||captures.di.sha256!==captures.record_key.sha256||
+     captures.di.bytes!==captures.record_key.bytes||i.catalogNumber!==null)
+    throw Error('AccessGUDID equipment identity/capture mismatch');
+  return [i.primaryDi,{di:i.primaryDi,b:i.brand,model:i.versionModelNumber,catalog:i.catalogNumber,
+    labeler:i.reportedLabeler,agency:i.issuingAgency,recordKey:i.publicDeviceRecordKey,
+    recordPublished:i.devicePublishDate,publicVersionDate:i.publicVersionDate,
+    publicVersionNumber:i.publicVersionNumber,retrievedAt:equipmentReceipt.capturedOnUtc,sha256:captures.di.sha256}];
+}));
+if(!sameProjection(accessGudiDEquipment,reviewedEquipment))throw Error('AccessGUDID equipment projection drift');
+for (const row of udiRecords){
+  const source=udiSource(row),claim=udiClaim(row);
+  if(sourceMap.has(source.id)||claims.some(c=>c.id===claim.id))throw Error('Duplicate AccessGUDID record '+claim.id);
+  sourceMap.set(source.id,source);
+  claims.push(claim);
 }
 if(sourceMap.has(decisionSource.id)||decisionSource.accessMethod!=='original-bytes'||decisionSource.rights!=='link-only'||!/^[a-f0-9]{64}$/.test(decisionSource.sha256))throw Error('Ineligible FDA decision source');
 sourceMap.set(decisionSource.id,decisionSource);
@@ -232,12 +247,13 @@ const coverage=baseline.coverage.map(x=>({
  status:claims.some(c=>c.topic===x.topic)?'pilot':'not_assessed',
  scope:({
   organization:'Pilot evidence: dated Stago Group ownership milestones, selected group affiliations, subsidiaries, acquisitions, a merger, a former name, market history and product-specific group roles. Not a full ownership, corporate or facility registry.',
-  products:'Pilot evidence: 30 distinct references in 57 selected observations across four catalogue files plus four selected U.S. AccessGUDID identity records across two different catalogue numbers and nine dated U.S. FDA decision records (one historical pilot and eight reviewed JPA records), and three indexed Vietnam product inserts. Publication regions are not regulatory jurisdictions or evidence of local sale or authorization.',
+  products:'Pilot evidence: 30 distinct references in 57 selected observations across four catalogue files plus eight selected U.S. AccessGUDID identity records (four software records across two catalogue numbers and four equipment records with no catalogue number in the source) and nine dated U.S. FDA decision records (one historical pilot and eight reviewed JPA records), and three indexed Vietnam product inserts. Publication regions are not regulatory jurisdictions or evidence of local sale or authorization.',
   trade:'Two FDA refusal lines independently replayed from original archives. No Shipment Details observations or refusal rates are published.',
   partners:'No verified external partners are admitted yet. A role in a filing or distribution listing does not establish group affiliation or independence. Group roles are in Organization; roles with unverified affiliation remain in Product Passports or the Evidence Library.'
  })[x.topic]??x.scope
 }));
-const release={...baseline,schemaVersion:'0.10',tradeCoverage,sources,claims,coverage,receipt:{sourceRecords:sources.length,downloaded:sources.filter(s=>s.accessMethod==='original-bytes').length,parsed:claims.length,rejected:0,published:claims.length,command:'node scripts/build-integrated-pilot.mjs'},inputs:Object.values(manifest)};
+const asOf=[baseline.asOf,...sources.map(s=>s.retrievedAt.slice(0,10))].sort().at(-1);
+const release={...baseline,schemaVersion:'0.11',asOf,tradeCoverage,sources,claims,coverage,receipt:{sourceRecords:sources.length,downloaded:sources.filter(s=>s.accessMethod==='original-bytes').length,parsed:claims.length,rejected:0,published:claims.length,command:'node scripts/build-integrated-pilot.mjs'},inputs:[...Object.values(manifest),equipmentReceiptPin]};
 release.releaseId='integrated-'+release.asOf+'-'+h(JSON.stringify(release)).slice(0,12);
 writeFileSync(ref,JSON.stringify(release,null,2)+'\n');
 console.log(release.releaseId,release.receipt);
