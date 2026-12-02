@@ -11,7 +11,7 @@ for(const width of [1440,320]){
     await page.setViewportSize({width,height:900});
     await page.goto('/#/products?q=2001-04-09');
     const reader=page.getByRole('region',{name:'Selected historical FDA 510(k) decisions'});
-    const entry=reader.getByRole('link',{name:'View U.S. FDA 510(k) decisions'});
+    const entry=page.getByRole('region',{name:'Historical U.S. FDA decisions',exact:true}).getByRole('link',{name:'View U.S. FDA decision evidence',exact:true});
     const query=page.getByLabel('Search published evidence');
     const country=page.getByLabel('Evidence jurisdiction');
     await expect(entry).toHaveAttribute('href','#/products?q=2001-04-09&country=US');

@@ -1,0 +1,15 @@
+# D/I: FDA De Novo decision DEN180017 in Products
+
+[Issue #1 claim](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7334361888). This is a supporting reader derived from the [exact FDA detail verified in #108](d-i-fda-den180017.md), not another canonical FDA decision, registry identity, or legacy row copied into the app.
+
+**How to open:** Products & materials → search `DEN180017` → **View U.S. FDA decision evidence**, or open `#/products?q=DEN180017&country=US`. There is one shared scope switch for historical FDA decision evidence, not separate navigation for De Novo and 510(k). The De Novo card appears before the 510(k) list on the US Products list and follows literal, case-insensitive matching of its approved fields. It is suppressed outside that scope or while a finding is selected. Back and Forward use the existing hash and filter state.
+
+The card shows only exact historical detail metadata: FDA pathway, key, as-printed requester and device name, decision date / `granted (DENG)`, and FDA classification product code. The FDA name is a source requester label, not a separately verified role, ownership, legal identity, crosswalk, or affiliation. The historical outcome does not establish current approval, availability, status, safety, product catalogue/REF/DI links, site, partner or shipment. The single optional audit link leads to the original FDA HTML detail, with capture date and fingerprint; no original HTML, addresses, persons, attachments, legacy label, or broader receipt shipped or fetched. The FDA may update the linked page after our capture.
+
+The existing list still shows 26 selected supporting 510(k) records in its unfiltered US scope, and eight separate canonical JPA decisions remain in the pinned data. DEN180017 adds to neither set, to no canonical source or record count, and to no library/export scope. The same query can therefore legitimately return no canonical downloadable record while the supporting card appears in Products. No pin, workflow, stage, live or upstream change.
+
+## Verification
+
+- Two Node checks independently pin the exact #108 source receipt and reconcile a strictly allowlisted output. They cover empty/literal query, matched and mismatched keys, other jurisdictions/routes and record scopes, and unchanged 510(k), release and export counts.
+- Production Chromium at 1440px and 320px: one keyboard scope switch preserving lowercase query and jurisdiction, exact source facts and optional audit, Back/Forward, changing to a known K number, no horizontal overflow, offline after initial load and zero extra network requests. Separate negative coverage checks unfiltered 26 vs 1, incompatible jurisdictions/details and disabled canonical exports for DEN180017.
+- Desktop preview validates the four production asset digests and the unchanged release SHA; verifies the production bundle excludes unprojected provenance and technical links. Browser QA artifact contains the verified build manifest and 1440px/320px card images. These are build checks, not public deployment or human-comprehension verification.
