@@ -1,0 +1,52 @@
+[
+  {
+    "scopeLabel": "analyzer",
+    "identity": {
+      "primaryDi": "00850003761039",
+      "issuingAgency": "GS1",
+      "publicDeviceRecordKey": "5f0f1bbe-1ce6-4c9a-a6c7-ee33cf69ab80",
+      "brand": "Quantra QPlus System",
+      "reportedLabeler": "HEMOSONICS, LLC",
+      "versionModelNumber": "HS-002",
+      "catalogNumber": null,
+      "devicePublishDate": "2019-04-24",
+      "publicVersionNumber": 2,
+      "publicVersionDate": "2020-09-29"
+    },
+    "publisher": "National Library of Medicine (AccessGUDID), FDA GUDID data",
+    "observedOn": "2026-12-02",
+    "termsUrl": "https://accessgudid.nlm.nih.gov/terms",
+    "access": {
+      "diUrl": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=00850003761039",
+      "keyUrl": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?record_key=5f0f1bbe-1ce6-4c9a-a6c7-ee33cf69ab80",
+      "locator": "gudid.device; exact public record key and one Primary identifier",
+      "bytes": 3172,
+      "sha256": "255733fb7ba79afcadf954ee20de377def58a5fcf044f5c4f5d4b89a63e98b76"
+    }
+  },
+  {
+    "scopeLabel": "desktop viewer software",
+    "identity": {
+      "primaryDi": "00850003761107",
+      "issuingAgency": "GS1",
+      "publicDeviceRecordKey": "1dbed37e-118f-4610-8af3-060cf7af7255",
+      "brand": "Quantra QPlus System",
+      "reportedLabeler": "HEMOSONICS, LLC",
+      "versionModelNumber": "KT-0039",
+      "catalogNumber": "KT-0039",
+      "devicePublishDate": "2021-02-11",
+      "publicVersionNumber": 2,
+      "publicVersionDate": "2026-06-11"
+    },
+    "publisher": "National Library of Medicine (AccessGUDID), FDA GUDID data",
+    "observedOn": "2026-12-02",
+    "termsUrl": "https://accessgudid.nlm.nih.gov/terms",
+    "access": {
+      "diUrl": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=00850003761107",
+      "keyUrl": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?record_key=1dbed37e-118f-4610-8af3-060cf7af7255",
+      "locator": "gudid.device; exact public record key and one Primary identifier",
+      "bytes": 3231,
+      "sha256": "4383a3d35483613474d6fae0196bd71edee88b1631a6b32d9445c05c74487a0f"
+    }
+  }
+]

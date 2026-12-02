@@ -17,12 +17,12 @@ for(const width of [1440,320]){
     });
     await page.setViewportSize({width,height:900});
     await page.goto(home);
-    const region=page.getByRole('region',{name:'AccessGUDID equipment labels'});
+    const region=page.getByRole('region',{name:'AccessGUDID equipment and software labels'});
     const result=region.getByRole('status');
     const query=page.getByRole('search').getByLabel('Search published evidence');
     const cards=region.getByRole('article');
-    await expect(result).toHaveText('4 selected label records in view');
-    await expect(cards).toHaveCount(4);
+    await expect(result).toHaveText('6 selected label records in view');
+    await expect(cards).toHaveCount(6);
     await expect(cards.first()).toHaveAccessibleName('Destiny MAX Analyzer');
     await context.setOffline(true);
     for(const [brand,di,key,model,version,sha] of labels){
