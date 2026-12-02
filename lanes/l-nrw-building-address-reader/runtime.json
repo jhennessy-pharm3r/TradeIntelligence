@@ -1,0 +1,49 @@
+{
+  "scope": {
+    "expectedFda": {
+      "fei": "3003943960",
+      "registeredName": "TCOAG DEUTSCHLAND GMBH",
+      "registration": "3003943960",
+      "archiveSha256": "6b6f3f62e4cbb101bf6d52a90087dbeb6314138e4de4dd7a58c75dbde5976cfd",
+      "locator": "Registration.txt, record 1413 (header included)",
+      "line1": "LEHBRINKSWEG 59,",
+      "line2": "",
+      "locality": "LEMGO North Rhine-Westphalia",
+      "country": "DE",
+      "postal": "32657"
+    },
+    "separateCompanyRecordId": "stago-lemgo-site",
+    "companyWitnessReleaseSha": "ac39e06fb10e47ce14a5e444659dcc628f0b8eaf7f5fbfc928a5ae39bda4a644",
+    "country": "DE",
+    "municipality": "Lemgo",
+    "street": "Lehbrinksweg",
+    "houseNumber": "59"
+  },
+  "point": {
+    "oid": "DENW17HK0000Rpgl",
+    "record": 1247688,
+    "placementCode": "A",
+    "crs": "EPSG:25832",
+    "datum": "ETRS89",
+    "grid": "UTM zone 32N",
+    "unit": "metres",
+    "easting": "488839.640",
+    "northing": "5764645.735",
+    "decimals": 3,
+    "horizontalAccuracyMetres": null
+  },
+  "source": {
+    "publisher": "Bezirksregierung Köln, Geobasis NRW",
+    "archiveURL": "https://www.opengeodata.nrw.de/produkte/geobasis/lk/akt/gebref_txt/gebref_EPSG25832_ASCII.zip",
+    "catalogueURL": "https://www.opengeodata.nrw.de/produkte/geobasis/lk/akt/gebref_txt/",
+    "formatURL": "https://www.bezreg-koeln.nrw.de/system/files/media/document/file/geobasis_lk_hist_dfb_gebref_ab_2025.pdf",
+    "licence": "Datenlizenz Deutschland - Zero - Version 2.0",
+    "licenceURL": "https://www.govdata.de/dl-de/zero-2-0",
+    "archiveSHA256": "ff62bfc23a798f67a2371fa241ceec716a2275297a2706f88e94912a28043fce",
+    "member": "gebref.txt",
+    "memberSHA256": "32abb24657dc47bed7cafcdbed0ad269443aaf35fdffce19130845247a88499c",
+    "memberPackagingDate": "2026-10-15",
+    "capturedOn": "2026-12-02",
+    "secondaryDatasetRevision": "2026-10-01"
+  }
+}
