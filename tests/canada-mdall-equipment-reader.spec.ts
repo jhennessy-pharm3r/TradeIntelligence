@@ -81,6 +81,8 @@ test('CA MDALL reader keeps dated licence, device and identifier rows separate o
   expect(bundle).toBeTruthy();
   const text=await (await page.request.get(bundle!)).text();
   expect(text).not.toMatch(/nameSearchReceipts|capturedAtUtc|company_status|addr_line_1/);
+  expect(text).not.toMatch(/first_licence_status_cd|DESTINY MAX - CUVETTE TRAYS|DESTINY MAX - SYSTEM FLUID|ST GENESIA\&type=json|unselectedResponseRows|rightsSources/);
+  expect(text).toContain("DESTINY MAX - INSTRUMENT");
 });
 
 test('Canada support does not appear outside the exact Products scope or enter exports',async({page})=>{
@@ -95,4 +97,72 @@ test('Canada support does not appear outside the exact Products scope or enter e
       await expect(page.getByRole('button',{name:'Download JSON'})).toBeDisabled();
     }
   }
+});
+
+test('CA scope adds eight explicit instruments without blending the twelve tuple records',async({page,context},info)=>{
+  const outbound:string[]=[];
+  await context.route('**/*',r=>{
+    if(new URL(r.request().url()).hostname==='127.0.0.1')return r.continue();
+    outbound.push(r.request().url());return r.abort();
+  });
+  await page.setViewportSize({width:320,height:850});
+  await page.goto('/#/products?q=STA+SATELLITE');
+  const nav=page.getByRole('region',{name:'Equipment records by regulator',exact:true});
+  const entry=nav.getByRole('link',{name:'View Canada supporting equipment evidence'});
+  const panel=page.getByRole('region',{name:'Canada supporting equipment evidence'});
+  const region=panel.getByRole('region',{name:'Additional MDALL instrument records'});
+  const legacy=panel.getByRole('region',{name:'Reviewed MDALL equipment rows'});
+  const search=page.getByRole('search').getByRole('textbox');
+  await expect(nav).toContainText('2 of 12 reviewed licence–device records match this search');
+  await context.setOffline(true);
+  await entry.press('Enter');
+  await expect(page.getByRole('group',{name:'Selected supporting register'})).toBeFocused();
+  await expect(panel).toContainText('2 of 12 reviewed licence–device records in view');
+  await expect(region.getByRole('article')).toHaveCount(2);
+  await expect(legacy).toHaveCount(0);
+  const a=region.getByRole('article',{name:'STA SATELLITE - ANALYZER · licence 81122'});
+  const b=region.getByRole('article',{name:'STA SATELLITE - ANALYZER · licence 83441'});
+  await expect(a).toContainText('MDALL internal device ID540434');
+  await expect(b).toContainText('MDALL internal device ID543568');
+  await expect(a).toContainText('Company on parent licenceDIAGNOSTICA STAGO SAS (MDALL company ID 103099)');
+  await expect(a).toContainText('Device removal from this licence2019-01-10');
+  await expect(a).toContainText('Licence end-date fieldNot shown in this row');
+  await expect(b).toContainText('Device removal from this licence2019-03-05');
+  await expect(a.getByRole('list',{name:'Label identifiers'})).toHaveCount(0);
+  await a.getByText('Audit licence 81122, device 540434',{exact:true}).press('Enter');
+  await expect(a.getByRole('link',{name:'Open exact device-ID response (new tab)'})).toHaveAttribute('href',/id=540434&type=json$/);
+  await expect(a.getByRole('link',{name:'Open exact MDALL company-ID response (new tab)'})).toHaveAttribute('href',/id=103099&type=json$/);
+  await expect(a).toContainText('Name response result 3 (1-based)');
+  await expect(a).toContainText('SHA-256');
+  await expect(panel).toContainText('not included in published findings, totals or downloads');
+  await expect(page.getByRole('region',{name:'Findings you can verify'})).toContainText('0 records');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await panel.screenshot({path:info.outputPath('canada-satellite-cohort.png')});
+  await page.goBack();
+  await expect(entry).toBeFocused();
+  await expect(search).toHaveValue('STA SATELLITE');
+  await page.goForward();
+  await expect(page.getByRole('group',{name:'Selected supporting register'})).toBeFocused();
+  const q=async (value:string)=>{await search.fill(value);await search.press('Enter');};
+  await q('131868');
+  await expect(legacy).toHaveCount(0);
+  await expect(region.getByRole('article')).toHaveCount(2);
+  const tcoag=region.getByRole('article',{name:/DESTINY MAX - INSTRUMENT/});
+  await expect(tcoag).toContainText('Company on parent licenceTCOAG IRELAND LIMITED (MDALL company ID 131868)');
+  await expect(tcoag).toContainText('Licence first-issue date2010-03-02');
+  await expect(tcoag).toContainText('Licence end-date field2020-09-30');
+  await q('14329');
+  await expect(legacy.getByRole('article')).toHaveCount(1);
+  await expect(region.getByRole('article')).toHaveCount(1);
+  await expect(region.getByRole('article')).toContainText('Device removal from this licenceNot shown in this row');
+  await expect(region).toContainText('part of two printed names, not risk-class assessments');
+  await q('');
+  await expect(legacy.getByRole('article')).toHaveCount(4);
+  await expect(legacy.getByRole('list',{name:'Label identifiers'}).getByRole('listitem')).toHaveCount(9);
+  await expect(region.getByRole('article')).toHaveCount(8);
+  await expect(panel).toContainText('12 of 12 reviewed licence–device records in view');
+  await q('cuvette');
+  await expect(region).toHaveCount(0);
+  await expect(panel).toContainText('No supporting equipment rows match this search');
+  expect(outbound).toEqual([]);
 });

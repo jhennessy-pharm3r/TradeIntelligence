@@ -19,7 +19,7 @@ for(const fixture of [
     const cards=nav.getByRole('list',{name:'Reviewed supporting registers'});
     const listItems=cards.locator(':scope > li');
     await expect(listItems).toHaveCount(4);
-    for(const grain of ['4 reviewed licence–device records','3 reviewed registration rows','10 reviewed type-and-identifier records','6 reviewed licence IDs']){
+    for(const grain of ['12 reviewed licence–device records','3 reviewed registration rows','10 reviewed type-and-identifier records','6 reviewed licence IDs']){
       await expect(cards.getByText(new RegExp(grain))).toBeVisible();
     }
     await expect(nav).toContainText('not included in published counts or exports');
