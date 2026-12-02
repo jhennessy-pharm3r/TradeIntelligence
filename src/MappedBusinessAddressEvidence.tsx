@@ -21,7 +21,7 @@ export function MappedBusinessAddressEvidence({view}:{view:MappedBusinessAddress
         <dt>Original projected grid</dt><dd>{point.datum} / {point.grid} ({point.crs}), {point.unit}</dd>
         <dt>Easting (source)</dt><dd>{point.easting}</dd>
         <dt>Northing (source)</dt><dd>{point.northing}</dd>
-        <dt>Positional limits</dt><dd>{point.decimals} decimal places are the source encoding, not positional accuracy. Measured horizontal accuracy is not supplied. This point was not converted to latitude and longitude.</dd>
+        <dt>Positional limits</dt><dd>{point.decimals} decimal places are the source encoding, not positional accuracy. Measured horizontal accuracy is not supplied. This source panel preserves the original grid. The Atlas uses a separately checked display transformation, not a new survey.</dd>
         <dt>ALKIS secondary dataset revision</dt><dd><time dateTime={source.secondaryDatasetRevision}>{source.secondaryDatasetRevision}</time>. This dates the underlying data used for the building reference, not this point, building or its use.</dd>
         <dt>ZIP member packaging date</dt><dd><time dateTime={source.memberPackagingDate}>{source.memberPackagingDate}</time> (timezone not stated)</dd>
         <dt>Original captured</dt><dd><time dateTime={source.capturedOn}>{source.capturedOn}</time> UTC</dd>

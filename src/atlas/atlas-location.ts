@@ -1,7 +1,9 @@
-import type {Route} from '../model.ts';
+import {parseRoute,routeHref,type Route} from '../model.ts';
+import {atlasIsAvailable,dashboardGeography,dashboardRouteHref} from '../dashboard-route.ts';
+import {admittedAddressId} from './mapped-address-atlas.ts';
 import {atlasLayerIds,defaultAtlasLayer,type AtlasLayerId} from './geographic-atlas-model.ts';
 
-const layerParam='at-atlas-layer',searchParam='at-atlas-search';
+const layerParam='at-atlas-layer',searchParam='at-atlas-search',viewParam='at-atlas-view',addressParam='at-atlas-address';
 const parse=(hash:string)=>hash.split('?',2);
 const searchValue=(query:string)=>query.trim().slice(0,160);
 export type AtlasLocation={layer:AtlasLayerId;search:string};
@@ -38,5 +40,47 @@ export function atlasEvidenceHref(href:string,country:string,atlasHash:string,ac
   if(atlasLayerIds.some(key=>key===requested))params.set(layerParam,requested!);
   const search=searchValue(source.get(searchParam)??'');
   if(search)params.set(searchParam,search);
+  const scope=readAtlasWorkspace(atlasHash);
+  if(scope.workspace)params.set(viewParam,'workspace');
+  if(activeLayer==='mapped-business-address'&&params.get('record')===admittedAddressId&&scope.address===admittedAddressId)params.set(addressParam,admittedAddressId);
   return route+(params.size?'?'+params.toString():'');
+}
+
+export function readAtlasWorkspace(hash:string){
+  const params=new URLSearchParams(parse(hash)[1]);
+  return {workspace:params.getAll(viewParam).length===1&&params.get(viewParam)==='workspace',
+    address:params.getAll(addressParam).length===1&&params.get(addressParam)===admittedAddressId?admittedAddressId:''};
+}
+
+export function writeAtlasWorkspace(hash:string,state:Partial<{workspace:boolean;address:string}>){
+  const [base,query]=parse(hash);
+  const params=new URLSearchParams(query);
+  if(state.workspace!==undefined){
+    if(state.workspace)params.set(viewParam,'workspace');else params.delete(viewParam);
+  }
+  if(state.address!==undefined){
+    if(state.address===admittedAddressId)params.set(addressParam,admittedAddressId);else params.delete(addressParam);
+  }
+  return base+(params.size?'?'+params.toString():'');
+}
+
+
+/** A deliberate public copy target; never use the current URL as the share text. */
+export function atlasWorkspacePermalink(href:string,visibleSelectedAddress:string){
+  let url:URL;try{url=new URL(href);}catch{return '';}
+  if(url.protocol!=='https:'&&url.protocol!=='http:')return '';
+  const scope=readAtlasWorkspace(url.hash);
+  const page=parseRoute(url.hash).page;
+  if(!scope.workspace||!atlasIsAvailable(page))return '';
+  const route:Route={page,q:'',jurisdiction:'',record:''};
+  const geography=dashboardGeography(url.hash);
+  const source=new URLSearchParams(parse(url.hash)[1]);
+  const requested=source.getAll(layerParam);
+  const layer=atlasLayerIds.find(key=>requested.length===1&&requested[0]===key)??defaultAtlasLayer(page);
+  const address=layer==='mapped-business-address'&&(!geography||geography==='DE')&&
+    scope.address===admittedAddressId&&visibleSelectedAddress===admittedAddressId?admittedAddressId:'';
+  const base=geography?dashboardRouteHref(route,geography):routeHref(route);
+  url.hash=writeAtlasWorkspace(writeAtlasLocation(base,page,{layer}),{workspace:true,address});
+  url.search='';url.username='';url.password='';
+  return url.href;
 }

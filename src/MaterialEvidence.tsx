@@ -1,0 +1,16 @@
+import {AnalyticalTable} from './analytics/AnalyticalTable';
+import {materialColumns,materialEvidence,materialFacets,materialTableId} from './material-evidence';
+import {insertSource} from './vn-equipment-insert-policy';
+import type {Release,Route} from './model';
+
+export function MaterialEvidence({release,route}:{release:Release;route:Route}){
+  const rows=materialEvidence(release,route);
+  if(!rows.length)return null;
+  return <div data-hardware-material-register><AnalyticalTable id={materialTableId} title="Documented hardware materials"
+    rows={rows} columns={materialColumns} facets={materialFacets}
+    scope={{cohort:'supporting',grain:'One exact accessory REF × documented material × indexed source page',
+      releaseId:release.releaseId,context:{evidenceJurisdiction:'VN',publisher:insertSource.publisher,
+        sourceAccess:'official-index',sourceRetrieved:insertSource.retrievedAt,
+        originalFingerprint:null,verifiedIssueOrRevisionDate:null,qualifiedRequirementLink:null},
+      limit:'A separate view of already published findings, not additional findings. General material names only; exact grades and complete composition are unknown. The official index is not a retrieved original or catalogue edition. No qualified product-specific requirement link; not assessed.'}}/></div>;
+}

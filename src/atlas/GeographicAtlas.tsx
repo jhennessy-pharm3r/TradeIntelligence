@@ -1,11 +1,12 @@
-import {useId,useRef,useState,useSyncExternalStore} from 'react';
+import {useId,useMemo,useRef,useState,useSyncExternalStore} from 'react';
 import type {Release,Route} from '../model';
 import {AtlasMap} from './AtlasMap';
 import {atlasPages,geographyName,selectAtlasCohort,type AtlasLayerId,type AtlasRow} from './geographic-atlas-model';
-import {atlasEvidenceHref,readAtlasLocation,writeAtlasLocation,type AtlasLocation} from './atlas-location';
+import {atlasEvidenceHref,atlasWorkspacePermalink,readAtlasLocation,readAtlasWorkspace,writeAtlasLocation,writeAtlasWorkspace,type AtlasLocation} from './atlas-location';
 import leafletNotice from './leaflet-notice.txt?raw';
 import './geographic-atlas.css';
 
+declare const __RELEASE_CONTENT_SHA256__: string;
 const noColor='#91a3a3';
 const exactRows=(rows:AtlasRow[],item:string,plural:string)=>rows.length+' '+(rows.length===1?item:plural);
 function scopedLabel(id:AtlasLayerId,rows:AtlasRow[]){
@@ -14,6 +15,7 @@ function scopedLabel(id:AtlasLayerId,rows:AtlasRow[]){
     return [filed.length?exactRows(filed,'filed address row','filed address rows'):'',
       unassigned.length?exactRows(unassigned,'unassigned candidate FEI','unassigned candidate FEIs'):''].filter(Boolean).join(' · ');
   }
+  if(id==='mapped-business-address')return exactRows(rows,'mapped business address','mapped business addresses');
   if(id==='market-register')return exactRows(rows,'register source group','register source groups');
   if(id==='reported-market-role')return exactRows(rows,'regulatory notice','regulatory notices');
   if(id==='refusal-jurisdiction')return exactRows(rows,'FDA refusal line','FDA refusal lines');
@@ -22,10 +24,10 @@ function scopedLabel(id:AtlasLayerId,rows:AtlasRow[]){
 }
 
 const paints:Record<AtlasLayerId,string>={
-  'filed-address':'#70a6a3','market-register':'#6385a9','reported-market-role':'#a58ab1','refusal-jurisdiction':'#ce8c70',
-  'national-context':'#baac79','operating-site':noColor,'company-trade':noColor,'upstream-reported':noColor,'hazard':noColor,
+  'filed-address':'#70a6a3','mapped-business-address':'#bd674c','market-register':'#6385a9','reported-market-role':'#a58ab1','refusal-jurisdiction':'#ce8c70',
+  'national-context':'#baac79','operating-site':noColor,'external-partner':noColor,'company-trade':noColor,'upstream-reported':noColor,'hazard':noColor,
 };
-const matches=(row:AtlasRow,query:string)=>!query||[row.label,row.country??'',geographyName(row.country),row.id,row.publisher].some(x=>x.toLowerCase().includes(query));
+const matches=(row:AtlasRow,query:string)=>!query||[row.label,row.country??'',geographyName(row.country),row.id,row.publisher,...(row.searchAliases??[])].some(x=>x.toLowerCase().includes(query));
 
 function subscribeHash(change:()=>void){
   window.addEventListener('hashchange',change);
@@ -38,38 +40,62 @@ type Props={release:Release;route:Route;country:string;onCountryChange:(country:
 export function GeographicAtlas({release,route,country,onCountryChange}:Props){
   const id=useId();
   const field=useRef<HTMLInputElement>(null);
+  const publicField=useRef<HTMLInputElement>(null);
   const hash=useSyncExternalStore(subscribeHash,getHash,()=> '');
   const [expanded,setExpanded]=useState(false);
+  const [panelOpen,setPanelOpen]=useState(true);
   const [draft,setDraft]=useState<{hash:string;value:string}>();
   const {layer:activeLayer,search}=readAtlasLocation(hash,route.page);
+  const {workspace,address}=readAtlasWorkspace(hash);
   const searchInput=draft?.hash===hash?draft.value:search;
   const applyAtlas=(updater:Partial<AtlasLocation>)=>{
     const current=getHash();
     const target=writeAtlasLocation(current,route.page,updater);
     if(target!==current)window.location.hash=target;
   };
-  if(!atlasPages.some(page=>page===route.page)||route.record)return null;
-  const layers=selectAtlasCohort(release,route,country);
-  const layer=layers.find(l=>l.id===activeLayer)!;
+  const layers=useMemo(()=>selectAtlasCohort(release,route,country,__RELEASE_CONTENT_SHA256__),[release,route,country]);
+  const layer=layers.find(l=>l.id===activeLayer);
   const query=search.trim().toLowerCase();
+  const displayed=useMemo(()=>layer?.inCountry.filter(row=>matches(row,query))??[],[layer,query]);
+  const points=useMemo(()=>displayed.flatMap(row=>row.point?[row.point]:[]),[displayed]);
+  const selectedPoint=points.find(point=>point.id===address);
+  const publicPermalink=workspace?atlasWorkspacePermalink(window.location.href,selectedPoint?.id??''):'';
+  if(!atlasPages.some(page=>page===route.page)||route.record||!layer)return null;
   const searched=layer.rows.filter(row=>matches(row,query));
-  const displayed=layer.inCountry.filter(row=>matches(row,query));
   const keys=[...new Set(searched.flatMap(row=>row.country?[row.country]:[]))].sort((a,b)=>geographyName(a).localeCompare(geographyName(b)));
   const mapped=new Set(keys);
   const apply=(value:string)=>onCountryChange(country===value?'':value);
 
-  return <section className="geographic-atlas" aria-labelledby={id+'heading'}>
+  const selectPoint=(next:string)=>{
+    setPanelOpen(true);
+    const current=getHash();
+    const target=writeAtlasWorkspace(current,{address:next});
+    if(current!==target)window.location.hash=target;
+  };
+  return <section className={'geographic-atlas'+(workspace?' geographic-atlas-workspace':'')} aria-labelledby={id+'heading'}>
     <div className="atlas-heading">
       <div>
         <p className="atlas-kicker">GEOGRAPHIC INTELLIGENCE</p>
         <h2 id={id+'heading'}>Global evidence atlas</h2>
         <p>Compare what the sources document. A shaded country is not a site, shipment or sales market.</p>
       </div>
-      <button type="button" aria-expanded={expanded} aria-controls={id+'atlas-body'} onClick={()=>setExpanded(!expanded)}>
-        {expanded?'Compact view':'Expand map'}
-      </button>
+      <div className="atlas-view-actions">
+        <a className="atlas-view-link" href={writeAtlasWorkspace(hash,{workspace:!workspace})}>{workspace?'Return to dashboard':'Open full map workspace'}</a>
+        {workspace?<button type="button" aria-expanded={panelOpen} aria-controls={id+'atlas-side'} onClick={()=>setPanelOpen(!panelOpen)}>
+          {panelOpen?'Hide evidence table':'Show evidence table'}
+        </button>:<button type="button" aria-expanded={expanded} aria-controls={id+'atlas-body'} onClick={()=>setExpanded(!expanded)}>
+          {expanded?'Compact view':'Expand map'}
+        </button>}
+      </div>
     </div>
-    <div id={id+'atlas-body'} className={'atlas-body'+(expanded?' atlas-expanded':'')}>
+    {publicPermalink&&<details className="atlas-permalink">
+      <summary>Public permalink</summary>
+      <p>This link excludes searches and other analysis filters. Copying your current browser address includes any submitted searches.</p>
+      <label htmlFor={id+'public-permalink'}>Public workspace URL</label>
+      <div><input id={id+'public-permalink'} ref={publicField} value={publicPermalink} readOnly/>
+        <button type="button" onClick={()=>{publicField.current?.focus();publicField.current?.select();}}>Select permalink</button></div>
+    </details>}
+    <div id={id+'atlas-body'} className={'atlas-body'+(expanded?' atlas-expanded':'')+(workspace&&!panelOpen?' atlas-panel-closed':'')}>
       <div className="atlas-controls">
         <label><span id={id+'layer-label'}>Evidence layer</span> <select aria-labelledby={id+'layer-label'} value={activeLayer} onChange={e=>applyAtlas({layer:e.currentTarget.value as AtlasLayerId})}>
           {layers.map(l=><option key={l.id} value={l.id}>{l.label}{l.state==='not-assessed'?' · not assessed':''}</option>)}
@@ -83,17 +109,19 @@ export function GeographicAtlas({release,route,country,onCountryChange}:Props){
       <div className="atlas-main">
         <div>
           <h3 className="atlas-kicker" id={id+'map-assisted'}>{layer.label} · map</h3>
-          <AtlasMap countries={mapped} country={country} color={paints[layer.id]} expanded={expanded}
+          <AtlasMap countries={mapped} country={country} color={paints[layer.id]} expanded={expanded||workspace} workspace={workspace} points={points} address={selectedPoint?.id??''} onAddressSelect={selectPoint}
             labelledBy={id+'map-assisted'} describedBy={id+'map-help'} onSelect={apply}/>
           <div className="atlas-legend">
-            <span><i style={{background:paints[layer.id]}}/> {layer.label}</span>
+            <span><i className={layer.id==='mapped-business-address'?'atlas-legend-point':undefined} style={{background:paints[layer.id]}}/> {layer.id==='mapped-business-address'?'Mapped address point only':layer.label}</span>
             <span><i className="atlas-legend-neutral"/> No qualifying evidence in this view, not absence</span>
           </div>
-          <p className="atlas-help" id={id+'map-help'}>Pan by dragging or using arrow keys; + and − zoom. Country buttons and the table work without the map.</p>
+          <p className="atlas-help" id={id+'map-help'}>Pan by dragging or using arrow keys; + and − zoom. {workspace&&'When the map is focused, you can also use the wheel. '}Country buttons and the table work without the map.</p>
         </div>
-        <div className="atlas-side">
+        <div className="atlas-side" id={id+'atlas-side'} hidden={workspace&&!panelOpen}>
           <h3>Evidence by country</h3>
           <p className="atlas-scope">{layer.note}</p>
+          {selectedPoint&&<p className="atlas-selection" role="status"><strong>Selected: {selectedPoint.label}</strong>
+            {' · '}<button type="button" onClick={()=>selectPoint('')}>Clear address selection</button></p>}
           <div className="atlas-country-buttons" role="group" aria-label="Atlas country selection">
             <button type="button" aria-pressed={!country} onClick={()=>onCountryChange('')}>All countries</button>
             {keys.map(key=><button key={key} type="button" aria-pressed={country===key} onClick={()=>apply(key)}>{geographyName(key)}</button>)}
@@ -114,6 +142,8 @@ export function GeographicAtlas({release,route,country,onCountryChange}:Props){
                   <button type="button" aria-pressed={country===row.country} onClick={()=>apply(row.country!)}>{geographyName(row.country)}</button>
                   :'Unassigned'}<small>{row.role}</small></th>
                 <td><strong className="atlas-row-name" id={id+'atlas-record-'+row.id}>{row.label}</strong>
+                  {row.point&&<p className="atlas-locate"><button type="button" aria-pressed={row.id===selectedPoint?.id}
+                    onClick={()=>selectPoint(row.id===selectedPoint?.id?'':row.id)}>Locate mapped business address</button></p>}
                   <a href={atlasEvidenceHref(row.href,country,hash,layer.id)} data-finding-opener={'atlas:'+layer.id+':'+row.id}
                     aria-label={'Read atlas evidence for '+row.id} aria-describedby={id+'atlas-record-'+row.id}>Read atlas evidence <span aria-hidden="true">↗</span></a>
                   {row.measure&&<small>{row.measure.matching} of {row.measure.reviewed} reviewed {row.measure.unit}</small>}
@@ -129,7 +159,8 @@ export function GeographicAtlas({release,route,country,onCountryChange}:Props){
         </div>
       </div>
     </div>
-    <p className="atlas-attribution">Made with <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/" target="_blank" rel="noreferrer">Natural Earth</a> v5.1.1 · public domain, generalized de facto boundaries, not legal borders. Shading France includes its source’s separate French Guiana shape; the address rows themselves do not indicate a site there. Map engine: Leaflet 1.9.4.</p>
+    <p className="atlas-attribution">Made with <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/" target="_blank" rel="noreferrer">Natural Earth</a> v5.1.1 · public domain, generalized de facto boundaries, not legal borders. Shading France includes its source’s separate French Guiana shape; the address rows themselves do not indicate a site there. Map engine: Leaflet 1.9.4. <a href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-populated-places/" target="_blank" rel="noreferrer">Natural Earth place labels</a> v5.1.2 are public-domain geographic context, not evidence records. There is no street or building map.</p>
+    {layer.id==='mapped-business-address'&&<p className="atlas-attribution">Public address point: GeoBasis NRW / Bezirksregierung Köln · <a href="https://www.opengeodata.nrw.de/produkte/geobasis/lk/akt/gebref_txt/" target="_blank" rel="noreferrer">official catalogue and DL-DE Zero 2.0 terms</a>. ETRS89 / UTM 32N displayed on the global map in WGS 84; measured positional accuracy is unknown.</p>}
     <details className="atlas-licence"><summary>Read the map engine licence</summary><pre>{leafletNotice}</pre></details>
   </section>;
 }
