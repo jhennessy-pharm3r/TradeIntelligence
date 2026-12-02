@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "verifiedOn": "2026-12-02",
+  "grain": "one dated MHRA device-registration interpretation statement in GOV.UK guidance",
+  "publisher": "Medicines and Healthcare products Regulatory Agency",
+  "title": "Register medical devices to place on the market",
+  "firstPublishedDate": "2020-12-31",
+  "guidanceLastUpdatedDate": "2026-11-11",
+  "provenance": {
+    "originalContentApi": {
+      "url": "https://www.gov.uk/api/content/guidance/register-medical-devices-to-place-on-the-market",
+      "bytes": 78642,
+      "sha256": "b8ab35efb0405b819b1f41e15b6cc7b85e3f818afa353781be13e7251bd0e5e9",
+      "locator": "details.body; introductory disclaimer before Registration for the Great Britain Market; Public register of manufacturers"
+    },
+    "visibleGuidance": {
+      "url": "https://www.gov.uk/guidance/register-medical-devices-to-place-on-the-market",
+      "registerSectionUrl": "https://www.gov.uk/guidance/register-medical-devices-to-place-on-the-market#public-register-of-manufacturers",
+      "validation": "visible publication dates and bounded statement fingerprints; volatile page wrapper not pinned"
+    },
+    "normalizedStatementSha256": {
+      "disclaimer": "2007fa753f8eff6315e1272e8318f67a7af02499565a6f7990e14fce80b2d6ee",
+      "registerRelationship": "68aa0ecb5b9b972ea0865a990e6158baa3839a9d8e8df5bf688fc3c6216a3ba2"
+    },
+    "reuse": {
+      "scope": "GOV.UK guidance facts only; not PARD records, nomenclature, logos or third-party material",
+      "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "attribution": "Medicines and Healthcare products Regulatory Agency / GOV.UK"
+    }
+  },
+  "observations": [
+    "The MHRA guidance distinguishes device registration from accreditation, certification, approval and endorsement by MHRA.",
+    "The same guidance describes PARD as the public listing of registration information. Listing therefore records registration information, not those four determinations."
+  ],
+  "coverage": {
+    "guidancePublicationsVerified": 1,
+    "individualRegistersQueried": 0,
+    "companyOrProductClaims": 0
+  },
+  "limits": [
+    "Guidance revision and capture dates are not statutory or provision-effective dates, a statement of current law, or the date of an individual listing.",
+    "No individual register, manufacturer or device was queried; absent or present listing results are not assessed.",
+    "No marketing licence, eligibility to place on a market, certification validity, compliance, shipment or country-of-operation determination.",
+    "The landing-page shell was not admitted as separate dated evidence. No application procedures, raw documents or registry data are redistributed."
+  ]
+}
