@@ -39,7 +39,7 @@ test('same group, unresolved facility, wrong key, archive, or filed anchor canno
   assert.equal(lookup('3009022753'),undefined);
   assert.equal(selectFdaListingEvidence(resolved,'0'.repeat(64)),undefined);
   for(const mismatched of [
-    {registrationKey:'117876'},{archiveRecord:1413},{locator:'Registration.txt, record 1413 (header included)'},
+    {registration:'8043723-but-invalid'},{locator:'Registration.txt, record 1413 (header included)'},
     {address:{...resolved.address,country:'DE'}},{fei:'3003943960'},
     {name:'DIAGNOSTICA STAGO, INC.'}
   ])assert.equal(selectFdaListingEvidence({...resolved,...mismatched},archiveHash),undefined);

@@ -1,5 +1,6 @@
 import type {FacilityEvidenceRecord} from './fda-facility-evidence.ts';
 import baseline from '../lanes/d-fda-listings/receipt.json' with {type:'json'};
+import identity from '../lanes/c-fda-identity/registration-identity-receipt.json' with {type:'json'};
 import cohort from '../lanes/d-ordinary-equipment-cohort/receipt.json' with {type:'json'};
 
 const weekly=cohort.weekly;
@@ -19,11 +20,17 @@ function reconciledSnapshot(){
 
 export function selectFdaListingEvidence(record:FacilityEvidenceRecord, archiveSha256:string){
   if(record.kind!=='facility'||!registrationSource||archiveSha256!==registrationSource.sha256||!reconciledSnapshot())return;
+  if(identity.primary.sha256!==archiveSha256||identity.primary.member!==registrationSource.member)return;
+  const filed=identity.projection.rows.find(row=>
+    row.address_type_as_filed==='F'&&row.fei===record.fei&&row.establishment_name_as_filed===record.name&&
+    row.country===record.address.country&&row.registration_number===record.registration&&
+    record.locator===`${registrationSource.member}, record ${row.logical_record_including_header} (header included)`
+  );
+  if(!filed)return;
   const anchor=weekly.facilities.find(f=>
-    f.fei===record.fei && f.registration_key===record.registrationKey &&
-    f.registration_logical_record_including_header===record.archiveRecord &&
-    f.filed_establishment_name===record.name && f.filed_address_country===record.address.country &&
-    record.locator===`${registrationSource.member}, record ${record.archiveRecord} (header included)`
+    f.fei===filed.fei && f.registration_key===filed.registration_key &&
+    f.registration_logical_record_including_header===filed.logical_record_including_header &&
+    f.filed_establishment_name===filed.establishment_name_as_filed && f.filed_address_country===filed.country
   );
   if(!anchor)return;
   const legacy=anchor.fei===baseline.scope.fei;
