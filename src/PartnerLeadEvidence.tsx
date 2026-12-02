@@ -23,7 +23,10 @@ export function PartnerLeadEvidence({route}:{route:Route}){
           <details>
             <summary>Source details for {lead.name}</summary>
             <ul>{lead.sources.map(source=><li key={source.locator}>
-              <strong>{source.type}</strong>
+              <strong>{source.publisher} · {source.type}</strong>
+              {('portal' in source)&&<span>Hosted by {source.portal}</span>}
+              <span>{source.access==='official-index'?'Official index only; original not verified':
+                source.access==='original-bytes'?'Original verified':'Reviewed first-party record'}</span>
               <span>{source.dateMeaning}{source.date&&<>: <time dateTime={source.date}>{source.date}</time></>}</span>
               <span>{source.locator}</span>
             </li>)}</ul>

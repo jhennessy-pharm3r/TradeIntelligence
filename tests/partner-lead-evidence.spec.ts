@@ -28,7 +28,7 @@ for(const width of [1440,320]){
     const examples=[
       ['Martin Dow Specialities','physical page 6, row 6','ELI-00160'],
       ['MediServ','SA-07-09-25-1038','not appointment'],
-      ['Medigroup Vietnam','official index, not an original','Declaration 701567'],
+      ['Medigroup Vietnam','Official index only; original not verified','Declaration 701567'],
       ['SD Innovation','SIREN 451465231','993815505; not a role match'],
       ['Triolab Oy','both relationship registrations are lapsed','Last relationship-record update'],
       ['Akers Biosciences','CIK 0001321834','RNS 8393I'],
@@ -46,6 +46,17 @@ for(const width of [1440,320]){
       await expect(lead.getByText(b,{exact:false}).first()).toBeVisible();
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     }
+    const medigroup=region.getByRole('article',{name:'Medigroup Vietnam',exact:true});
+    await expect(medigroup.getByText('Official index only; original not verified',{exact:true})).toHaveCount(3);
+    await expect(medigroup.getByText('Hosted by Vietnam Ministry of Health',{exact:true})).toHaveCount(3);
+    await expect(medigroup.getByText('Stago · Filed authorization',{exact:true})).toBeVisible();
+    await expect(medigroup.getByText('Medigroup Vietnam · Submitted declaration',{exact:true})).toHaveCount(2);
+    const sd=region.getByRole('article',{name:'SD Innovation',exact:true});
+    await expect(sd.getByText(/Frouard registration is an administrative lead.*link.*has not been verified/)).toBeVisible();
+    await expect(sd.getByText('SD Innovation · First-party family page',{exact:true})).toBeVisible();
+    await expect(sd.getByText('Medigroup Vietnam · Submitted declaration',{exact:true})).toBeVisible();
+    await expect(sd.getByText('Official index only; original not verified',{exact:true})).toBeVisible();
+    await expect(region.getByText(/Publications Office of the European Union.*Tenders Electronic Daily/)).toBeVisible();
     const link=region.getByRole('link',{name:'Open the reviewed cohort receipt (new tab)',exact:true});
     await expect(link).toHaveAttribute('href',/\/3adb1698af55f662b1f98a00215190a064a41642\//);
     await expect(link).toHaveAttribute('target','_blank');
