@@ -1,0 +1,126 @@
+{
+  "schema": "accessgudid-three-equipment-option-identities-v1",
+  "publisher": "National Library of Medicine (AccessGUDID), FDA GUDID data",
+  "jurisdiction": "US",
+  "capturedOnUtc": "2026-12-02",
+  "coverage": {
+    "legacyIndexRows": 162,
+    "selected": 3,
+    "originalResponsesPerCaptureSet": 6,
+    "matchingCaptureSets": 2,
+    "accepted": 3,
+    "unresolved": 0,
+    "publishedToApp": 0
+  },
+  "discovery": {
+    "commit": "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf",
+    "path": "data/stago/udi/catalogue.json",
+    "sha256": "b5452db01fd99db00983a2c53ffe9ac27e5d04d9ccfa1229e72232a523e69b0c",
+    "previousEquipmentReceiptSha256": "e5ab71b8487bac38ba95d8eaa3392b77adb46437708804aafeef4279969afadf"
+  },
+  "references": {
+    "officialDeviceLookupApi": "https://accessgudid.nlm.nih.gov/resources/developers/v3/device_lookup_api",
+    "terms": "https://accessgudid.nlm.nih.gov/terms"
+  },
+  "records": [
+    {
+      "upstreamRecordOrdinal": 29,
+      "identity": {
+        "primaryDi": "03607450589894",
+        "issuingAgency": "GS1",
+        "publicDeviceRecordKey": "475d4cc6-524d-44c8-9970-0592ae27b50e",
+        "reportedLabeler": "DIAGNOSTICA STAGO",
+        "brand": "STA Compact Max® (with cap piercing option)",
+        "versionModelNumber": "58989",
+        "catalogNumber": null,
+        "devicePublishDate": "2016-09-15",
+        "publicVersionDate": "2024-01-22",
+        "publicVersionNumber": 5
+      },
+      "captures": {
+        "di": {
+          "fileName": "03607450589894-di.json",
+          "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=03607450589894",
+          "bytes": 2564,
+          "sha256": "174d013aa2e42d351214c1d35e1643340dd537a204693ba2b45906eca200850d",
+          "locator": "gudid.device; identifiers.identifier[type=Primary]"
+        },
+        "record_key": {
+          "fileName": "03607450589894-record_key.json",
+          "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?record_key=475d4cc6-524d-44c8-9970-0592ae27b50e",
+          "bytes": 2564,
+          "sha256": "174d013aa2e42d351214c1d35e1643340dd537a204693ba2b45906eca200850d",
+          "locator": "gudid.device; identifiers.identifier[type=Primary]"
+        }
+      }
+    },
+    {
+      "upstreamRecordOrdinal": 32,
+      "identity": {
+        "primaryDi": "03607450590104",
+        "issuingAgency": "GS1",
+        "publicDeviceRecordKey": "dcdcf756-fcf4-436d-9c2a-bf5031712dae",
+        "reportedLabeler": "DIAGNOSTICA STAGO",
+        "brand": "STA R Max® (with cap piercing option)",
+        "versionModelNumber": "59010",
+        "catalogNumber": null,
+        "devicePublishDate": "2016-09-15",
+        "publicVersionDate": "2022-09-16",
+        "publicVersionNumber": 4
+      },
+      "captures": {
+        "di": {
+          "fileName": "03607450590104-di.json",
+          "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=03607450590104",
+          "bytes": 2831,
+          "sha256": "78cb493f26f260240ba7901fd42b5f44cacc711332576ac7eb431a00ef5629cd",
+          "locator": "gudid.device; identifiers.identifier[type=Primary]"
+        },
+        "record_key": {
+          "fileName": "03607450590104-record_key.json",
+          "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?record_key=dcdcf756-fcf4-436d-9c2a-bf5031712dae",
+          "bytes": 2831,
+          "sha256": "78cb493f26f260240ba7901fd42b5f44cacc711332576ac7eb431a00ef5629cd",
+          "locator": "gudid.device; identifiers.identifier[type=Primary]"
+        }
+      }
+    },
+    {
+      "upstreamRecordOrdinal": 33,
+      "identity": {
+        "primaryDi": "03607450590272",
+        "issuingAgency": "GS1",
+        "publicDeviceRecordKey": "88533a1f-4c25-42b9-b2f0-8723bafad02a",
+        "reportedLabeler": "DIAGNOSTICA STAGO",
+        "brand": "STA R Max® (with cap piercing option)",
+        "versionModelNumber": "59027",
+        "catalogNumber": null,
+        "devicePublishDate": "2018-10-30",
+        "publicVersionDate": "2023-08-02",
+        "publicVersionNumber": 3
+      },
+      "captures": {
+        "di": {
+          "fileName": "03607450590272-di.json",
+          "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=03607450590272",
+          "bytes": 2887,
+          "sha256": "b4e18dc9bcf56e5cbb1a3023041b110d6042282eff8e412f52ba12e67fd1473c",
+          "locator": "gudid.device; identifiers.identifier[type=Primary]"
+        },
+        "record_key": {
+          "fileName": "03607450590272-record_key.json",
+          "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?record_key=88533a1f-4c25-42b9-b2f0-8723bafad02a",
+          "bytes": 2887,
+          "sha256": "b4e18dc9bcf56e5cbb1a3023041b110d6042282eff8e412f52ba12e67fd1473c",
+          "locator": "gudid.device; identifiers.identifier[type=Primary]"
+        }
+      }
+    }
+  ],
+  "limits": [
+    "Three exact administrative identity observations; selectors are two captures of each same record, not two observations or independent publishers.",
+    "The literal label text names an option. It does not verify configuration, compatibility, procedure, performance, safety or current authorization.",
+    "The source version/model field is text; the catalogue number is explicitly null in all six originals. No REF or another model/market/site/trade identity is inferred.",
+    "Source dates describe publications and versions. No commercial status, clinical or technical content, restricted GMDN or D&B fields, contacts, paperwork or raw source is published."
+  ]
+}
