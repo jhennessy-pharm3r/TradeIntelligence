@@ -8,6 +8,8 @@ const search=(page:Page)=>page.getByRole('search').getByLabel('Search published 
 const hashIs=async(page:Page,hash:string)=>await expect.poll(()=>new URL(page.url()).hash).toBe(hash);
 const target='/#/trade';
 const tableName='As published · millions of U.S. dollars · seasonally adjusted';
+const august=(p:Page)=>region(p).getByRole('article',{name:'August 2026 FT900 issue'});
+const september=(p:Page)=>region(p).getByRole('article',{name:'September 2026 FT900 issue'});
 
 async function openTrade(page:Page,context:BrowserContext,width:number,height:number){
   const external:string[]=[],requests:string[]=[];
@@ -28,10 +30,10 @@ async function openTrade(page:Page,context:BrowserContext,width:number,height:nu
 test('Trade desktop reads the fixed FT900 aggregate and audited four-asset preview without external requests',async({page,context},info)=>{
   const {external,requests}=await openTrade(page,context,1440,900);
   const panel=region(page);
-  const table=panel.getByRole('table',{name:tableName,exact:true});
+  const table=august(page).getByRole('table',{name:tableName,exact:true});
   await expect(panel).toContainText('one fixed historical release, not a current estimate');
-  await expect(panel.locator('time')).toHaveAttribute('datetime','2026-10-06');
-  await expect(panel.locator('time')).toHaveText('October 6, 2026');
+  await expect(august(page).locator('time')).toHaveAttribute('datetime','2026-10-06');
+  await expect(august(page).locator('time')).toHaveText('October 6, 2026');
   await expect(panel).toContainText('These national figures do not show Stago or any other company’s imports');
   await expect(panel).toContainText('the evidence jurisdiction filter does not select an origin or destination');
   await expect(panel).toContainText('Census basis (not balance of payments)');
@@ -62,7 +64,7 @@ test('Trade desktop reads the fixed FT900 aggregate and audited four-asset previ
     const bytes=await asset.body();
     expect(bytes.length).toBe(pin.bytes);
     expect(createHash('sha256').update(bytes).digest('hex')).toBe(pin.sha256);
-    if(path.endsWith('.js'))expect(bytes.toString()).not.toMatch(/same statistical release, alternate official format|additionalRowsAdmitted|headerCells|censusBasisCell|memberBytes|ft900_2608\.pdf#page=27/);
+    if(path.endsWith('.js'))expect(bytes.toString()).not.toMatch(/same statistical release, alternate official format|additionalRowsAdmitted|headerCells|censusBasisCell|memberBytes|earlierAugustComparisonContext|matchingCaptureSets|ft900_2608\.pdf#page=27|ft900_2609\.pdf#page=27/);
   }
   const manifestHash=createHash('sha256').update(manifestBytes).digest('hex');
   console.log('FT900 BUILD MANIFEST SHA-256 '+manifestHash);
@@ -70,7 +72,7 @@ test('Trade desktop reads the fixed FT900 aggregate and audited four-asset previ
 
   const loaded=requests.length;
   await context.setOffline(true);
-  const audit=panel.locator('summary');
+  const audit=august(page).locator('summary');
   await audit.focus();
   await audit.press('Enter');
   await expect(audit).toBeFocused();
@@ -78,10 +80,10 @@ test('Trade desktop reads the fixed FT900 aggregate and audited four-asset previ
   await expect(panel).toContainText('Exhibit 8, Part A');
   await expect(panel).toContainText('PDF page 29 (printed 10)');
   await expect(panel).toContainText('exh8.xlsx, sheet 8, A86:G86');
-  await expect(panel.getByRole('link',{name:'Open original PDF (new tab)',exact:true})).toHaveAttribute('href','https://www.census.gov/foreign-trade/Press-Release/ft900/ft900_2608.pdf#page=29');
-  await expect(panel.getByRole('link',{name:'Open original workbook ZIP (new tab)',exact:true})).toHaveAttribute('href','https://www.census.gov/foreign-trade/Press-Release/ft900/ft900xlsx_2608.zip');
+  await expect(august(page).getByRole('link',{name:'Open original PDF (new tab)',exact:true})).toHaveAttribute('href','https://www.census.gov/foreign-trade/Press-Release/ft900/ft900_2608.pdf#page=29');
+  await expect(august(page).getByRole('link',{name:'Open original workbook ZIP (new tab)',exact:true})).toHaveAttribute('href','https://www.census.gov/foreign-trade/Press-Release/ft900/ft900xlsx_2608.zip');
   await audit.press('Enter');
-  await expect(panel.getByRole('link',{name:'Open original PDF (new tab)',exact:true})).not.toBeVisible();
+  await expect(august(page).getByRole('link',{name:'Open original PDF (new tab)',exact:true})).not.toBeVisible();
   expect(requests).toHaveLength(loaded);
   expect(external).toEqual([]);
 });
@@ -89,10 +91,11 @@ test('Trade desktop reads the fixed FT900 aggregate and audited four-asset previ
 test('320px Trade preserves scope and native Back offline; national figures never follow a finding or search',async({page,context})=>{
   const {external,requests}=await openTrade(page,context,320,850);
   const panel=region(page);
-  const table=panel.getByRole('table',{name:tableName,exact:true});
+  const table=august(page).getByRole('table',{name:tableName,exact:true});
   await hashIs(page,'#/trade');
   await expect(jurisdiction(page)).toHaveValue('');
   await expect(table).toBeVisible();
+  await expect(september(page).getByRole('table')).toBeVisible();
   const loaded=requests.length;
   await context.setOffline(true);
 
@@ -100,17 +103,20 @@ test('320px Trade preserves scope and native Back offline; national figures neve
   await hashIs(page,'#/trade?country=US');
   await expect(jurisdiction(page)).toHaveValue('US');
   await expect(table).toBeVisible();
+  await expect(september(page).getByRole('table')).toBeVisible();
   await expect(table.getByRole('cell',{name:'5,645',exact:true})).toBeVisible();
   await expect(findings(page)).toContainText('2 records in view');
   await jurisdiction(page).selectOption('FR');
   await hashIs(page,'#/trade?country=FR');
   await expect(jurisdiction(page)).toHaveValue('FR');
   await expect(panel.getByRole('status')).toContainText('Choose All in this release or United States');
-  await expect(table).toHaveCount(0);
+  await expect(panel.getByRole('table')).toHaveCount(0);
+  await expect(panel.locator('summary')).toHaveCount(0);
   await page.goBack();
   await hashIs(page,'#/trade?country=US');
   await expect(jurisdiction(page)).toHaveValue('US');
   await expect(table).toBeVisible();
+  await expect(september(page).getByRole('table')).toBeVisible();
 
   const link=findings(page).locator('a[data-finding-opener="finding:fda-refusal-line-ca5a98fe036e92e7ea23"]');
   await expect(link).toBeVisible();
@@ -119,13 +125,15 @@ test('320px Trade preserves scope and native Back offline; national figures neve
   await hashIs(page,'#/trade?country=US&record=fda-refusal-line-ca5a98fe036e92e7ea23');
   await expect(page.getByRole('article',{name:'Tcoag Ireland Limited',exact:true})).toBeFocused();
   await expect(panel.getByRole('status')).toContainText('Close the selected finding');
-  await expect(table).toHaveCount(0);
+  await expect(panel.getByRole('table')).toHaveCount(0);
+  await expect(panel.locator('summary')).toHaveCount(0);
   await page.goBack();
   await hashIs(page,'#/trade?country=US');
   await expect(link).toBeFocused();
   await expect(jurisdiction(page)).toHaveValue('US');
   await expect(search(page)).toHaveValue('');
   await expect(table).toBeVisible();
+  await expect(september(page).getByRole('table')).toBeVisible();
 
   await search(page).fill('medical equipment');
   await search(page).press('Enter');
@@ -133,19 +141,21 @@ test('320px Trade preserves scope and native Back offline; national figures neve
   await expect(search(page)).toHaveValue('medical equipment');
   await expect(jurisdiction(page)).toHaveValue('US');
   await expect(panel.getByRole('status')).toContainText('Clear the published evidence search');
-  await expect(table).toHaveCount(0);
+  await expect(panel.getByRole('table')).toHaveCount(0);
+  await expect(panel.locator('summary')).toHaveCount(0);
   await expect(findings(page)).not.toContainText('5,645');
   await page.goBack();
   await hashIs(page,'#/trade?country=US');
   await expect(search(page)).toHaveValue('');
   await expect(jurisdiction(page)).toHaveValue('US');
   await expect(table).toBeVisible();
+  await expect(september(page).getByRole('table')).toBeVisible();
 
-  const audit=panel.locator('summary');
+  const audit=august(page).locator('summary');
   await audit.focus();
   await audit.press('Enter');
   await expect(audit).toBeFocused();
-  await expect(panel.getByRole('link',{name:'Open original workbook ZIP (new tab)',exact:true})).toBeVisible();
+  await expect(august(page).getByRole('link',{name:'Open original workbook ZIP (new tab)',exact:true})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   const evidence=page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:/Evidence library/});
   await evidence.focus();
@@ -157,6 +167,71 @@ test('320px Trade preserves scope and native Back offline; national figures neve
   await hashIs(page,'#/trade?country=US');
   await expect(jurisdiction(page)).toHaveValue('US');
   await expect(table).toBeVisible();
+  await expect(september(page).getByRole('table')).toBeVisible();
   expect(requests).toHaveLength(loaded);
   expect(external).toEqual([]);
 });
+
+for(const width of [1440,320]){
+  test(`${width}px September issue deep link and offline audit keep original and revised August separate`,async({page,context},info)=>{
+    const external:string[]=[],requests:string[]=[];
+    page.on('request',r=>requests.push(r.url()));
+    await context.route('**/*',r=>{
+      const u=new URL(r.request().url());
+      if(u.hostname==='127.0.0.1')return r.continue();
+      external.push(u.href);return r.abort();
+    });
+    await page.setViewportSize({width,height:900});
+    await page.goto('/#/trade?country=US');
+    const panel=region(page), latest=september(page), earlier=august(page);
+    await expect(panel.getByRole('table')).toHaveCount(2);
+    await expect(jurisdiction(page)).toHaveValue('US');
+    await expect(findings(page)).toContainText('2 records in view');
+    const table=latest.getByRole('table',{name:tableName,exact:true});
+    const lookup=(article:ReturnType<typeof august>,label:string)=>article.getByRole('row')
+      .filter({has:page.getByRole('rowheader',{name:label,exact:true})}).getByRole('cell');
+    await expect(latest.locator('time')).toHaveAttribute('datetime','2026-11-04');
+    await expect(latest.locator('time')).toHaveText('November 4, 2026');
+    await expect(latest).toContainText('January through September in each year');
+    await expect(latest).toContainText('marks the August column revised in this release');
+    await expect(latest).toContainText('not calculated from the displayed rounded values');
+    await expect(latest).toContainText('Census basis (not balance of payments)');
+    await expect(table.getByRole('row')).toHaveCount(7);
+    for(const [label,value] of [
+      ['September 2026','5,543'],['August 2026 (R)','5,643'],['Monthly Change','−99'],
+      ['Year-to-Date 2026','47,805'],['Year-to-Date 2025','50,293'],['Year-to-Date Change','−2,488'],
+    ])await expect(lookup(latest,label)).toHaveText(value);
+    await expect(lookup(earlier,'August 2026')).toHaveText('5,645');
+    await expect(latest.getByRole('cell',{name:'−100',exact:true})).toHaveCount(0);
+    const count=requests.length;
+    await context.setOffline(true);
+    const fold=latest.locator('summary');
+    await fold.press('Enter');
+    await expect(fold).toBeFocused();
+    await expect(latest).toContainText('CB 26-178 / BEA 26-47');
+    await expect(latest).toContainText('Two formats from the same release, not two observations');
+    await expect(latest).toContainText('PDF page 29 (printed 10)');
+    await expect(latest).toContainText('exh8.xlsx, sheet 8, A108:G108');
+    await expect(latest.getByRole('link',{name:'Open original PDF (new tab)',exact:true}))
+      .toHaveAttribute('href','https://www.census.gov/foreign-trade/Press-Release/ft900/ft900_2609.pdf#page=29');
+    await expect(latest.getByRole('link',{name:'Open original workbook ZIP (new tab)',exact:true}))
+      .toHaveAttribute('href','https://www.census.gov/foreign-trade/Press-Release/ft900/ft900xlsx_2609.zip');
+    await expect(earlier.getByRole('link',{name:'Open original PDF (new tab)',exact:true})).not.toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await latest.screenshot({path:info.outputPath('ft900-september-'+width+'.png')});
+    await search(page).fill('2026-09');
+    await search(page).press('Enter');
+    await hashIs(page,'#/trade?q=2026-09&country=US');
+    await expect(panel.getByRole('table')).toHaveCount(0);
+    await expect(panel.locator('summary')).toHaveCount(0);
+    await page.goBack();
+    await hashIs(page,'#/trade?country=US');
+    await expect(search(page)).toHaveValue('');
+    await expect(panel.getByRole('table')).toHaveCount(2);
+    await page.goForward();
+    await hashIs(page,'#/trade?q=2026-09&country=US');
+    await expect(panel.getByRole('table')).toHaveCount(0);
+    expect(requests).toHaveLength(count);
+    expect(external).toEqual([]);
+  });
+}
