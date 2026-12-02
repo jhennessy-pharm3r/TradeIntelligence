@@ -1,0 +1,4 @@
+.udi-register { overflow-wrap:anywhere; }
+.udi-register select { display:block; max-width:100%; min-width:0; margin-block:.25rem .75rem; }
+.udi-register summary { cursor:pointer; }
+.udi-register-list > li { margin-block:.45rem; }
