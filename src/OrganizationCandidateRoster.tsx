@@ -1,5 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {routeHref,type Route} from './model';
+import {OrganizationRegistryDossier} from './OrganizationRegistryDossier';
+import {registryDossiersFor,registryEvidenceNote} from './organization-registry-dossiers';
 import {dispositions,rosterCandidatesFor,rosterMode,rosterObservation,rosterProvenance,rosterQuery,rosterScope,
   unlinkedRosterObservations,type Candidate,type Disposition,type Observation,type ProvenanceKey} from './organization-candidate-roster';
 
@@ -85,15 +87,16 @@ function ObservationFacts({entry}:{entry:Observation}){
 
 export function OrganizationCandidateRoster({route}:{route:Route}){
   const mode=rosterMode(route);
-  const {selected,observation,keyMatches,candidates}=rosterQuery(route);
+  const {selected,observation,keyMatches,candidates,dossier}=rosterQuery(route);
   const routeKey=routeHref(route);
   const [listOpen,setListOpen]=useState(false);
   const [manual,setManual]=useState<{routeKey:string;open:boolean}|null>(null);
   const [filter,setFilter]=useState<Disposition|''>('');
   const heading=useRef<HTMLHeadingElement>(null);
   const explicitObservation=observation&&route.q.trim().toLowerCase()===observation.observationId.toLowerCase();
-  const detail=selected?.candidateId??(explicitObservation?observation?.observationId:undefined);
-  const reveal=Boolean(selected||observation||keyMatches?.length);
+  const explicitDossier=dossier&&route.q.trim().toLowerCase()===dossier.id;
+  const detail=selected?.candidateId??(explicitDossier?dossier.id:undefined)??(explicitObservation?observation?.observationId:undefined);
+  const reveal=Boolean(selected||observation||dossier||keyMatches?.length);
   // An exact result defaults open on this render, not after an asynchronous native
   // toggle event. A manual choice applies only to the current visit, including on Back.
   const currentOverride=manual?.routeKey===routeKey?manual:undefined;
@@ -109,7 +112,8 @@ export function OrganizationCandidateRoster({route}:{route:Route}){
     const record=rosterObservation(row.observationRefs?.[0]??'');
     return <li key={row.candidateId}><a href={link(row.candidateId)}>{row.candidateId}</a>
       {' · '}{countries.of(row.inventoryCountry)} · {dispositions[row.disposition as Disposition]}
-      {record&&' · '+record.nameAsFiled}</li>;
+      {record&&' · '+record.nameAsFiled}
+      {registryDossiersFor(row.candidateId).length>0&&' · Registry follow-up available'}</li>;
   };
   return <section className="ledger" aria-labelledby="org-roster-title">
     <p className="kicker">SUPPORTING EVIDENCE · NOT IN PUBLISHED COUNTS</p>
@@ -125,22 +129,28 @@ export function OrganizationCandidateRoster({route}:{route:Route}){
           else setListOpen(!open);
         }}>Review roster evidence and gaps</summary>
         <p>This optional view separates public administrative records from historical context and holds. No operating site, coordinate, parent, external partner, shipment or rate is established by these entries.</p>
-        {selected||observation?
+        {selected||observation||dossier?
           <article aria-labelledby="org-roster-detail">
-            <h3 id="org-roster-detail" ref={heading} tabIndex={-1}>{selected?selected.candidateId+' · '+dispositions[selected.disposition as Disposition]:'Reviewed administrative observation'}</h3>
+            <h3 id="org-roster-detail" ref={heading} tabIndex={-1}>{selected?selected.candidateId+' · '+dispositions[selected.disposition as Disposition]:dossier?'Reviewed registry dossier':'Reviewed administrative observation'}</h3>
             <a href={link('')} onClick={()=>setListOpen(true)}>Return to the discovery roster</a>
             {selected&&<>
-              <p>Inventory country: {countries.of(selected.inventoryCountry)}. {reason[selected.basis]}</p>
-              {selected.nextCriterion&&<p><strong>Evidence still needed:</strong> {selected.nextCriterion}</p>}
+              <p>Inventory country: {countries.of(selected.inventoryCountry)}. {registryDossiersFor(selected.candidateId).length?'The disposition above is from the frozen roster review.':reason[selected.basis]}</p>
+              {registryEvidenceNote(selected.candidateId)&&<p>{registryEvidenceNote(selected.candidateId)}</p>}
+              {selected.nextCriterion&&!registryDossiersFor(selected.candidateId).length&&<p><strong>Evidence still needed:</strong> {selected.nextCriterion}</p>}
               {selected.priorScopeRef&&<p><a href={selected.priorScopeRef} target="_blank" rel="noreferrer">Open previous scope or access receipt (new tab)</a></p>}
               {selected.issuerContextRef&&<p><a href={handoff+selected.issuerContextRef} target="_blank" rel="noreferrer">Open separate issuer context (new tab)</a></p>}
               {selected.separateIssuerContextProvenance&&<p><a href="#/organization?country=CA">Read separate Canada issuer statements</a> (not register evidence).</p>}
+              {registryDossiersFor(selected.candidateId).map(entry=><div key={entry.id}>
+                <p><a href={link(entry.id)}>{entry.kind==='brazil'?'Open exact CNPJ '+entry.facts.cnpjAsPublished:'Open exact Zefix dossier '+entry.facts.identifiers.EHRAID}</a></p>
+                <OrganizationRegistryDossier entry={entry} link={link}/>
+              </div>)}
               {selected.observationRefs?.map(id=>{const entry=rosterObservation(id);return entry&&<ObservationFacts key={id} entry={entry}/>;})}
               {selected.administrativeContextRefs?.map(id=>{const entry=rosterObservation(id);return entry&&<div key={id}>
                 <p><strong>Separate legal context only. No FEI-to-company join.</strong></p><ObservationFacts entry={entry}/>
               </div>;})}
             </>}
-                {observation&&<>
+            {dossier&&<OrganizationRegistryDossier entry={dossier} link={link}/>}
+            {observation&&<>
               {rosterCandidatesFor(observation.observationId).length?<p>Read associated discovery context: {rosterCandidatesFor(observation.observationId).map((row,i)=><span key={row.candidateId}>{i?', ':''}<a href={link(row.candidateId)}>{row.candidateId}</a></span>)}.</p>:
                 <p>This observation has no exact roster link.</p>}
               <ObservationFacts entry={observation}/>
@@ -157,6 +167,7 @@ export function OrganizationCandidateRoster({route}:{route:Route}){
           <>
             <p>{Object.entries(dispositions).map(([key,label])=>
               `${rosterScope.counts[key as Disposition]} ${label.toLowerCase()}`).join(' · ')}.</p>
+            <p>These disposition counts describe the frozen review. Separate registry follow-up is available for two leads without changing those counts.</p>
             <p>Search can match shown candidate IDs, inventory country codes, dispositions or selected source names/keys.</p>
             <label>Roster disposition <select value={filter} onChange={e=>setFilter(e.target.value as Disposition|'')}>
               <option value="">All dispositions</option>

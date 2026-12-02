@@ -1,5 +1,6 @@
 import roster from '../lanes/b-c-h-organization-eligibility/ledger.json' with {type:'json'};
 import type {Route} from './model.ts';
+import {registryDossierForExactQuery} from './organization-registry-dossiers.ts';
 
 export type Candidate=(typeof roster.candidateDispositions)[number];
 export type Observation=(typeof roster.observations)[number];
@@ -35,6 +36,8 @@ export function rosterQuery(route:Route){
   const selected=byCandidate.get(q.toUpperCase());
   if(selected)return {selected,candidates:[]};
   if(q){
+    const dossier=registryDossierForExactQuery(q);
+    if(dossier)return {dossier,candidates:[]};
     const qualified=/^(siren|siret|fei) +([0-9]+)$/.exec(q);
     const namespace=qualified&&({'siren':'fr-sirene:siren','siret':'fr-sirene:siret','fei':'us-fda:fei'} as Record<string,string>)[qualified[1]];
     const exact=roster.observations.filter(o=>o.observationId.toLowerCase()===q||
@@ -43,6 +46,7 @@ export function rosterQuery(route:Route){
     if(exact.length===1)return {observation:exact[0],candidates:[]};
     if(exact.length>1)return {keyMatches:exact,candidates:[]};
   }
+  if(q==='stago brasil')return {selected:byCandidate.get('STAGO-026'),candidates:[]};
   const candidates=roster.candidateDispositions.filter(row=>!q||
     [row.candidateId,row.inventoryCountry,dispositions[row.disposition as Disposition],
      ...links(row).flatMap(id=>{const o=byObservation.get(id);return o?[o.nameAsFiled,o.recordKey.value]:[];})]
