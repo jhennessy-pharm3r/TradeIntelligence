@@ -1,0 +1,98 @@
+{
+  "schema": "tradeintelligence.ca-licence-record-scope.source.v1",
+  "capturedOnUtc": "2026-12-02",
+  "consolidation": {
+    "issuer": "Government of Canada; consolidation published by Department of Justice Canada",
+    "authority": "Medical Devices Regulations (SOR/98-282)",
+    "provisions": [
+      {
+        "file": "law-s26.html",
+        "anchor": "s-26"
+      },
+      {
+        "file": "law-s44.html",
+        "anchor": "s-44"
+      }
+    ],
+    "currentTo": "2026-11-12",
+    "lastAmended": "2026-10-01",
+    "pageModified": "2026-11-26",
+    "effectiveFrom": null,
+    "effectiveUntil": null
+  },
+  "guidance": {
+    "publisher": "Health Canada",
+    "mdallPageDetailsDate": "2009-02-05",
+    "mdelStructuredPageModified": "2021-03-30",
+    "recordValidity": null,
+    "rights": "Links and newly written factual scope summaries only; no guidance text or record redistributed."
+  },
+  "sources": {
+    "law-s26.html": {
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-98-282/page-2.html",
+      "finalUrl": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-98-282/page-2.html",
+      "bytes": 61701,
+      "sha256": "9deccfe768b63e934f81c8762dc1700099d1fef3eed898d525030e539e8708b1",
+      "httpStatus": 200,
+      "locator": "SOR/98-282 section 26: device-licence object"
+    },
+    "law-s44.html": {
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-98-282/section-44.html",
+      "finalUrl": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-98-282/section-44.html",
+      "bytes": 34942,
+      "sha256": "112a3e63e9f3661c5db8413f69c5f037c7cf7021d5ee9e5b7bdca3f24c8df623",
+      "httpStatus": 200,
+      "locator": "SOR/98-282 subsection 44(1): establishment-licence object"
+    },
+    "mdall.html": {
+      "url": "https://www.canada.ca/en/health-canada/services/drugs-health-products/medical-devices/licences/overview.html",
+      "finalUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/medical-devices/licences/overview.html",
+      "bytes": 23308,
+      "sha256": "fe6ad9e743fac173bec3bf18338564b9cab7fbe4620dc4c4131c2384ebfbb183",
+      "httpStatus": 200,
+      "locator": "Health Canada MDALL overview: product listing; active and archive search surfaces"
+    },
+    "mdel.html": {
+      "url": "https://health-products.canada.ca/mdel-leim/?wbdisable=false",
+      "finalUrl": "https://health-products.canada.ca/mdel-leim/?wbdisable=false",
+      "bytes": 75191,
+      "sha256": "eadc5974e04b16f7ef2c481c19707ffae42b5de23a3e1210348d57f833c76f32",
+      "httpStatus": 200,
+      "locator": "Health Canada MDEL listing introduction: establishment scope, no device product list"
+    },
+    "law-reuse.html": {
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/SI-97-5/page-1.html",
+      "finalUrl": "https://laws-lois.justice.gc.ca/eng/regulations/SI-97-5/page-1.html",
+      "bytes": 16475,
+      "sha256": "f2053908447655ee61b631431cbfa0c5ddd0c82ef4ca13575003f996af157add",
+      "httpStatus": 200,
+      "locator": "Reproduction of Federal Law Order SI/97-5: accuracy and no official representation"
+    },
+    "guidance-reuse.html": {
+      "url": "https://www.canada.ca/en/transparency/terms.html",
+      "finalUrl": "https://www.canada.ca/en/transparency/terms.html",
+      "bytes": 35425,
+      "sha256": "211dbdc7c9ff9fdcdbc7fecfdd988c52eb4c9abe0ff48df1d5d620b66fe00ab5",
+      "httpStatus": 200,
+      "locator": "Canada.ca terms: verify distinct content reuse limits; link and original factual paraphrase only"
+    }
+  },
+  "scope": [
+    {
+      "recordKind": "device-record",
+      "supports": "Device-licence listing grain; active and archival lookup surfaces are separate.",
+      "doesNotSupport": "An establishment licence or continued status beyond the exact source observation."
+    },
+    {
+      "recordKind": "establishment-record",
+      "supports": "Establishment-licence listing grain.",
+      "doesNotSupport": "A list of specific devices or product approval."
+    }
+  ],
+  "limits": [
+    "Scope recognition for hypothetical ordinary nonhazardous equipment only.",
+    "No person, establishment or product lookup, class or activity assessment, permission, legality, current status, procurement or procedure determination.",
+    "Consolidation cutoff, last amendment, page dates and retrieval do not create an effective or record-validity interval.",
+    "No company linkage, external outreach, raw republication, runtime, canonical/export or deployment change."
+  ]
+}
