@@ -1,0 +1,114 @@
+[
+  {
+    "siren": "401011168",
+    "presentedName": "GOSTA",
+    "timeline": [
+      {
+        "kind": "published-name",
+        "date": "2025-07-24",
+        "name": "STAGO INTERNATIONAL",
+        "office": "Asnières-sur-Seine",
+        "register": "Nanterre",
+        "sources": [
+          "B202501402276"
+        ]
+      },
+      {
+        "kind": "registered-seat-transfer",
+        "date": "2026-10-28",
+        "from": {
+          "siret": "40101116800028",
+          "municipality": "Asnières-sur-Seine"
+        },
+        "to": {
+          "siret": "40101116800036",
+          "municipality": "Paris"
+        },
+        "sources": [
+          "A202602263205",
+          "inpi-entry"
+        ]
+      },
+      {
+        "kind": "indexed-deposits",
+        "date": "2026-11-02",
+        "documentCount": 3,
+        "sources": [
+          "inpi-entry"
+        ]
+      },
+      {
+        "kind": "profile-update",
+        "date": "2026-11-18",
+        "sources": [
+          "inpi-entry"
+        ]
+      },
+      {
+        "kind": "published-name",
+        "date": "2026-11-25",
+        "name": "GOSTA",
+        "office": "Paris",
+        "register": "Paris",
+        "sources": [
+          "A202602263205"
+        ]
+      },
+      {
+        "kind": "register-capture",
+        "date": "2026-12-02",
+        "name": "GOSTA",
+        "sources": [
+          "search-401011168"
+        ]
+      }
+    ],
+    "unknownRenameDates": {
+      "decisionAdoptionDate": null,
+      "documentSignatureDate": null,
+      "legalNameEffectiveDate": null
+    },
+    "sourceAudits": [
+      {
+        "id": "B202501402276",
+        "publisher": "DILA / BODACC",
+        "locator": "BODACC B issue 20250140, notice 2276",
+        "auditUrl": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202501402276",
+        "originalUrl": "https://bodacc-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/annonces-commerciales/records?where=id+%3D+%22B202501402276%22&limit=1",
+        "capturedOn": "2026-12-02",
+        "bytes": 2354,
+        "sha256": "0fe55e7f1c4e6f2ddc916c42ee98cda76ab76bb1c489255298bbdf78c67a0fca"
+      },
+      {
+        "id": "A202602263205",
+        "publisher": "DILA / BODACC",
+        "locator": "BODACC A issue 20260226, notice 3205",
+        "auditUrl": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:A202602263205",
+        "originalUrl": "https://bodacc-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/annonces-commerciales/records?where=id+%3D+%22A202602263205%22&limit=1",
+        "capturedOn": "2026-12-02",
+        "bytes": 2913,
+        "sha256": "767e883f6b75bfdb8d3f4257a7ad749fb7deb1c604df7af05c9c8994ad39052b"
+      },
+      {
+        "id": "inpi-entry",
+        "publisher": "INPI / RNE",
+        "locator": "RNE profile: registered-seat entries, displayed update and November 2 filed-act index",
+        "auditUrl": "https://data.inpi.fr/entreprises/401011168",
+        "originalUrl": "https://data.inpi.fr/entreprises/401011168",
+        "capturedOn": "2026-12-02",
+        "bytes": 155224,
+        "sha256": "0ced78528d1f83e03ae1ec865093034760968268f17c834714c84034921cbc16"
+      },
+      {
+        "id": "search-401011168",
+        "publisher": "DINUM / API Recherche d’entreprises",
+        "locator": "Exact SIREN query, one matching legal unit",
+        "auditUrl": "https://recherche-entreprises.api.gouv.fr/search?q=401011168",
+        "originalUrl": "https://recherche-entreprises.api.gouv.fr/search?q=401011168",
+        "capturedOn": "2026-12-02",
+        "bytes": 3593,
+        "sha256": "b06c86fcfc319b05a04e842d8f51b588cf685513acfd418bd8b74671ae5d4c94"
+      }
+    ]
+  }
+]
