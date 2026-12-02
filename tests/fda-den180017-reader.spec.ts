@@ -61,7 +61,7 @@ for(const width of [1440,320]){
     await expect(row).toBeVisible();
     await expect(k(page).getByRole('status')).toHaveText('0 selected decisions in view');
     await expect(findings(page)).toContainText('0 records in view');
-    await expect(panel).toContainText('separate from the 26 supporting and 8 canonical 510(k) decisions');
+    await expect(panel).toContainText('This De Novo record is not counted in the supporting 510(k) list or in published findings, source counts, or exports.');
     const v=(label:string)=>row.getByText(label,{exact:true}).and(row.locator('dt')).locator('xpath=following-sibling::dd[1]');
     await expect(v('FDA pathway')).toHaveText('De Novo (not 510(k))');
     await expect(v('Device name as printed')).toHaveText('Quantra Hemostasis Analyzer, QPlus Cartridge');

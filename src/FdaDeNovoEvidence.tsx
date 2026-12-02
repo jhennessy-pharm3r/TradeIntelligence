@@ -8,7 +8,7 @@ export function FdaDeNovoEvidence({route}:{route:Route}){
   return <section className="ledger" aria-labelledby="fda-denovo-title">
     <p className="kicker">SEPARATE FDA PATHWAY · SUPPORTING EVIDENCE</p>
     <h2 id="fda-denovo-title">Historical FDA De Novo decision</h2>
-    <p>This record is separate from the 26 supporting and 8 canonical 510(k) decisions. It is not included in published findings, source counts, or exports.</p>
+    <p>This De Novo record is not counted in the supporting 510(k) list or in published findings, source counts, or exports.</p>
     <article className="catalogue-reader" aria-labelledby="fda-denovo-key">
       <h3 id="fda-denovo-key">{d.decisionKey}</h3>
       <dl>
