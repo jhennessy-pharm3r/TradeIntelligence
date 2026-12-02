@@ -1,0 +1,306 @@
+{
+  "schema": "ft900-2026-historical-vintage-cohort-1",
+  "index": "https://www.census.gov/foreign-trade/Press-Release/ft900_index.html",
+  "grain": "One U.S. national, seasonally adjusted, Census-basis Medical equipment goods-import row per fixed FT900 issue",
+  "scope": {
+    "firstIssue": "2026-01",
+    "lastIssue": "2026-09",
+    "expectedIssues": 9,
+    "matchedIssues": 9,
+    "newIssues": 7,
+    "existingControls": 2,
+    "sameIssueCellsReconciled": 54,
+    "outsideCohort": "Not measured here; do not read as zero."
+  },
+  "issues": [
+    {
+      "month": "2026-01",
+      "releaseDate": "2026-03-12",
+      "releaseIds": [
+        "CB 26-43",
+        "BEA 26-14"
+      ],
+      "pdf": {
+        "url": "https://www.census.gov/foreign-trade/Press-Release/ft900/ft900_2601.pdf",
+        "sha256": "3c18b43ee3e6e91a9a90dc159ef44f33972745ea38b892ebbc77823b1bf418d9",
+        "exhibit": 8,
+        "part": "A",
+        "pdfPage": 32,
+        "printedPage": 10,
+        "section": "Capital goods, except automotive",
+        "bytes": 1719702,
+        "releasePage": 1,
+        "valuationPage": 8
+      },
+      "xlsx": {
+        "url": "https://www.census.gov/foreign-trade/Press-Release/ft900/ft900xlsx_2601.zip",
+        "sha256": "ce55f1b57a23feb8e7829331ea0972a02e22885b217199005b604bd65ea24339",
+        "member": "exh8.xlsx",
+        "memberSha256": "d025fa954e4c80d342db28fa83093b236dbc0418625db2157a10038f1d9f6420",
+        "sheet": "8",
+        "cells": "A89:G89",
+        "bytes": 7092622,
+        "memberBytes": 479385,
+        "headerCells": "A6:G7",
+        "censusBasisCell": "A154"
+      }
+    },
+    {
+      "month": "2026-02",
+      "releaseDate": "2026-04-02",
+      "releaseIds": [
+        "CB 26-58",
+        "BEA 26-18"
+      ],
+      "pdf": {
+        "url": "https://www.census.gov/foreign-trade/Press-Release/ft900/ft900_2602.pdf",
+        "sha256": "96c04f834b91c12887264c81590e5bc614f4d6f6b6b2d3bcd9345365de79a2d0",
+        "exhibit": 8,
+        "part": "A",
+        "pdfPage": 31,
+        "printedPage": 10,
+        "section": "Capital goods, except automotive",
+        "bytes": 1741412,
+        "releasePage": 1,
+        "valuationPage": 6
+      },
+      "xlsx": {
+        "url": "https://www.census.gov/foreign-trade/Press-Release/ft900/ft900xlsx_2602.zip",
+        "sha256": "52717790c294293174e82bc330fa1b058ef1444a243be8a72fb3e172de9d9123",
+        "member": "exh8.xlsx",
+        "memberSha256": "e29671d4cd673903136b6ca131ad3fb134d1281d8904eda088681284d6930799",
+        "sheet": "8",
+        "cells": "A86:G86",
+        "bytes": 7093325,
+        "memberBytes": 478516,
+        "headerCells": "A6:G7",
+        "censusBasisCell": "A154"
+      }
+    },
+    {
+      "month": "2026-03",
+      "releaseDate": "2026-05-05",
+      "releaseIds": [
+        "CB 26-72",
+        "BEA 26-23"
+      ],
+      "pdf": {
+        "url": "https://www.census.gov/foreign-trade/Press-Release/ft900/ft900_2603.pdf",
+        "sha256": "9f71de167044d2d4c5d3d81271a5311173be1e67c9eda4c52779b2bf8de22b72",
+        "exhibit": 8,
+        "part": "A",
+        "pdfPage": 30,
+        "printedPage": 10,
+        "section": "Capital goods, except automotive",
+        "bytes": 1745935,
+        "releasePage": 1,
+        "valuationPage": 6
+      },
+      "xlsx": {
+        "url": "https://www.census.gov/foreign-trade/Press-Release/ft900/ft900xlsx_2603.zip",
+        "sha256": "37f3b07097198211672cc2cf3b9a63c907bc993c5d47365589b6b3dd236538e9",
+        "member": "exh8.xlsx",
+        "memberSha256": "a3f9fdbbf372214ebda2444b389f3a5744840710dcab88c28a0c10c59eadefda",
+        "sheet": "8",
+        "cells": "A108:G108",
+        "bytes": 7105700,
+        "memberBytes": 478995,
+        "headerCells": "A6:G7",
+        "censusBasisCell": "A154"
+      }
+    },
+    {
+      "month": "2026-04",
+      "releaseDate": "2026-06-09",
+      "releaseIds": [
+        "CB 26-87",
+        "BEA 26-26"
+      ],
+      "pdf": {
+        "url": "https://www.census.gov/foreign-trade/Press-Release/ft900/ft900_2604.pdf",
+        "sha256": "11947b2eed8dc87414cfc2ec89b73d7f01282a1d10c70452684b9736ee284b87",
+        "exhibit": 8,
+        "part": "A",
+        "pdfPage": 31,
+        "printedPage": 10,
+        "section": "Capital goods, except automotive",
+        "bytes": 1754536,
+        "releasePage": 1,
+        "valuationPage": 7,
+        "annualRevisionNoticePage": 5
+      },
+      "xlsx": {
+        "url": "https://www.census.gov/foreign-trade/Press-Release/ft900/ft900xlsx_2604.zip",
+        "sha256": "daa668d792bb19e022b1b2ce54d5b466f465741b54b8f3f48d22b741cecad025",
+        "member": "exh8.xlsx",
+        "memberSha256": "892aa9636e80674810813d0bba170a11ad0a3d43c91fcb742ba0580745f7569b",
+        "sheet": "8",
+        "cells": "A113:G113",
+        "bytes": 7109605,
+        "memberBytes": 479039,
+        "headerCells": "A6:G7",
+        "censusBasisCell": "A154"
+      }
+    },
+    {
+      "month": "2026-05",
+      "releaseDate": "2026-07-07",
+      "releaseIds": [
+        "CB 26-111",
+        "BEA 26-32"
+      ],
+      "pdf": {
+        "url": "https://www.census.gov/foreign-trade/Press-Release/ft900/ft900_2605.pdf",
+        "sha256": "9ab9737e0c84a679dec653de9ca1223de3004e0d0d074ef3a2dec33cb63c70ec",
+        "exhibit": 8,
+        "part": "A",
+        "pdfPage": 29,
+        "printedPage": 10,
+        "section": "Capital goods, except automotive",
+        "bytes": 1798284,
+        "releasePage": 1,
+        "valuationPage": 5
+      },
+      "xlsx": {
+        "url": "https://www.census.gov/foreign-trade/Press-Release/ft900/ft900xlsx_2605.zip",
+        "sha256": "4908379f891cdd8f12ab2cbf958cc85c2d84f643d20eb8f236f4d14976f6c09d",
+        "member": "exh8.xlsx",
+        "memberSha256": "50b6d4e8ee6c708e6f297dd1536d93aa7e2a9f0cd07f47d1a2581105941387c0",
+        "sheet": "8",
+        "cells": "A95:G95",
+        "bytes": 7111115,
+        "memberBytes": 479108,
+        "headerCells": "A6:G7",
+        "censusBasisCell": "A154"
+      }
+    },
+    {
+      "month": "2026-06",
+      "releaseDate": "2026-08-04",
+      "releaseIds": [
+        "CB 26-125",
+        "BEA 26-37"
+      ],
+      "pdf": {
+        "url": "https://www.census.gov/foreign-trade/Press-Release/ft900/ft900_2606.pdf",
+        "sha256": "a67052e2f6f97dcd8a4fb46530464dc093eea26251b9ca153f658a09957e7eef",
+        "exhibit": 8,
+        "part": "A",
+        "pdfPage": 29,
+        "printedPage": 10,
+        "section": "Capital goods, except automotive",
+        "bytes": 1817223,
+        "releasePage": 1,
+        "valuationPage": 5
+      },
+      "xlsx": {
+        "url": "https://www.census.gov/foreign-trade/Press-Release/ft900/ft900xlsx_2606.zip",
+        "sha256": "114b468186861c064ccc71737edfdc2d58c5cba78c2390c8117eecfe038008d5",
+        "member": "exh8.xlsx",
+        "memberSha256": "de44aec0988027274f19680334b02e25c2c1b9e04013b6cbad0602b3ccf0f81e",
+        "sheet": "8",
+        "cells": "A111:G111",
+        "bytes": 7111782,
+        "memberBytes": 479070,
+        "headerCells": "A6:G7",
+        "censusBasisCell": "A154"
+      }
+    },
+    {
+      "month": "2026-07",
+      "releaseDate": "2026-09-03",
+      "releaseIds": [
+        "CB 26-142",
+        "BEA 26-40"
+      ],
+      "pdf": {
+        "url": "https://www.census.gov/foreign-trade/Press-Release/ft900/ft900_2607.pdf",
+        "sha256": "c122b8ccee947c58859597a7549bb5dcb6691add3e405180ab915d43f6c43aa0",
+        "exhibit": 8,
+        "part": "A",
+        "pdfPage": 30,
+        "printedPage": 10,
+        "section": "Capital goods, except automotive",
+        "bytes": 1826911,
+        "releasePage": 1,
+        "valuationPage": 6
+      },
+      "xlsx": {
+        "url": "https://www.census.gov/foreign-trade/Press-Release/ft900/ft900xlsx_2607.zip",
+        "sha256": "e3e6a48ea767eaba17d4ab0e6d852e0b14a247a9ac1b418151e00a040bbe0aea",
+        "member": "exh8.xlsx",
+        "memberSha256": "a3927a90d5a1825dfa92c6778aac4dd33362576d555f87744891f2c5884617fb",
+        "sheet": "8",
+        "cells": "A113:G113",
+        "bytes": 7113049,
+        "memberBytes": 479123,
+        "headerCells": "A6:G7",
+        "censusBasisCell": "A154"
+      }
+    },
+    {
+      "month": "2026-08",
+      "releaseDate": "2026-10-06",
+      "releaseIds": [
+        "CB 26-160",
+        "BEA 26-44"
+      ],
+      "pdf": {
+        "url": "https://www.census.gov/foreign-trade/Press-Release/ft900/ft900_2608.pdf",
+        "sha256": "77f2632c996c1545827eac6be06fc0f0f730876f8711afb4a1f001f9c1ea2826",
+        "exhibit": 8,
+        "part": "A",
+        "pdfPage": 29,
+        "printedPage": 10,
+        "section": "Capital goods, except automotive",
+        "bytes": 1824760,
+        "releasePage": 1,
+        "valuationPage": 5
+      },
+      "xlsx": {
+        "url": "https://www.census.gov/foreign-trade/Press-Release/ft900/ft900xlsx_2608.zip",
+        "sha256": "81b496ab7bee5b548e71df83fbf7de0ec2670d1e143f64733ec9c5a3932fdb01",
+        "member": "exh8.xlsx",
+        "memberSha256": "02270018f2c70c6188a5192c912bba92efa0419c6d2894048cb2ea6366201f6b",
+        "sheet": "8",
+        "cells": "A86:G86",
+        "bytes": 7113830,
+        "memberBytes": 479145,
+        "headerCells": "A6:G7",
+        "censusBasisCell": "A154"
+      }
+    },
+    {
+      "month": "2026-09",
+      "releaseDate": "2026-11-04",
+      "releaseIds": [
+        "CB 26-178",
+        "BEA 26-47"
+      ],
+      "pdf": {
+        "url": "https://www.census.gov/foreign-trade/Press-Release/ft900/ft900_2609.pdf",
+        "sha256": "38c8892c745c38c9a32c680ae9e1c379d5e2593f9df98932714690db557745de",
+        "exhibit": 8,
+        "part": "A",
+        "pdfPage": 29,
+        "printedPage": 10,
+        "section": "Capital goods, except automotive",
+        "bytes": 1750808,
+        "releasePage": 1,
+        "valuationPage": 5
+      },
+      "xlsx": {
+        "url": "https://www.census.gov/foreign-trade/Press-Release/ft900/ft900xlsx_2609.zip",
+        "sha256": "c6d761c14dc6e7a4b557bc747d1d10cb456cdbb0b18bc537d0f0b157839fe711",
+        "member": "exh8.xlsx",
+        "memberSha256": "ec347c5aef54c1d84d30b9ded0fd14360f98bbf9431259d785d262f9ea58fad9",
+        "sheet": "8",
+        "cells": "A108:G108",
+        "bytes": 7113924,
+        "memberBytes": 479089,
+        "headerCells": "A6:G7",
+        "censusBasisCell": "A154"
+      }
+    }
+  ]
+}

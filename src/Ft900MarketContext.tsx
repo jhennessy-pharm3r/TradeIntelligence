@@ -1,7 +1,7 @@
+import {useState} from 'react';
 import type {Route} from './model';
 import {ft900ContextScope} from './ft900-context-scope';
-import august from '../lanes/k-i-ft900-medical-equipment/runtime.json';
-import september from './ft900-sept-2026.runtime.json';
+import issues from '../lanes/k-i-ft900-2026-vintage-cohort/runtime.json';
 import './ft900-market-context.css';
 
 const digitGroups=new Intl.NumberFormat('en-US');
@@ -11,12 +11,17 @@ const dateLabel=new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year
 const date=(value:string)=>new Date(value+'T00:00:00Z');
 const printedValue=(value:number,isChange:boolean)=>
   (isChange&&value>0?'+':value<0?'−':'')+digitGroups.format(Math.abs(value));
-type Issue=typeof august;
+type Issue=(typeof issues)[number];
+const september=issues[issues.length-1];
+const earlierIssues=issues.slice(0,-1).reverse();
+const defaultEarlier=earlierIssues[0];
+const issueLabel=(row:Issue)=>monthLabel.format(date(row.statisticalMonth+'-01'));
 
 function Ft900Issue({row}:{row:Issue}){
-  const label=monthLabel.format(date(row.statisticalMonth+'-01'));
+  const label=issueLabel(row);
   const id='ft900-issue-'+row.statisticalMonth;
   const revised=row.periods.find(p=>p.revisedMarkerPrinted&&p.period);
+  const revisedYearToDate=row.periods.filter(p=>p.revisedMarkerPrinted&&p.printedLabel.startsWith('Year-to-Date'));
   return <article className="catalogue-reader" aria-labelledby={id}>
     <h3 id={id}>{label} FT900 issue</h3>
     <p>Published <time dateTime={row.releaseDate}>{dateLabel.format(date(row.releaseDate))}</time>. This is one fixed historical release, not a current estimate.</p>
@@ -28,6 +33,8 @@ function Ft900Issue({row}:{row:Issue}){
       </tr>)}</tbody>
     </table>
     <p>{revised?.period&&<>“(R)” marks the {monthOnly.format(date(revised.period+'-01'))} column revised in this release. </>}
+      {revisedYearToDate.length>0&&<>The prior-year year-to-date column also prints “(R)”. </>}
+      {!revised?.period&&<>No prior-month “(R)” appears in this table; that does not establish that the value is unchanged from the previous issue. </>}
       Year-to-date means January through {monthOnly.format(date(row.statisticalMonth+'-01'))} in each year. Both changes are shown as published, not calculated from the displayed rounded values.</p>
     <p><strong>Basis:</strong> {row.accountingBasis}. {row.valuationBasis}.</p>
     <details>
@@ -42,6 +49,8 @@ function Ft900Issue({row}:{row:Issue}){
 }
 
 export function Ft900MarketContext({route}:{route:Route}){
+  const [earlierMonth,setEarlierMonth]=useState(defaultEarlier.statisticalMonth);
+  const earlier=earlierIssues.find(issue=>issue.statisticalMonth===earlierMonth)??defaultEarlier;
   const scope=ft900ContextScope(route);
   if(scope==='other-page')return null;
   const hiddenReason=scope==='finding-selected'?'Close the selected finding.':
@@ -51,10 +60,13 @@ export function Ft900MarketContext({route}:{route:Route}){
     <p className="kicker">SEPARATE HISTORICAL MARKET CONTEXT</p>
     <h2 id="ft900-market-context">U.S. national import context</h2>
     {hiddenReason?<p role="status">National figures are hidden in this view. {hiddenReason} These figures do not describe the selected company evidence.</p>:<>
-      <p><strong>{august.item}</strong> is a broad end-use goods category. These two historical FT900 issues are shown as published. The September issue revises August; the original August issue remains available below.</p>
+      <p><strong>{september.item}</strong> is a broad end-use goods category. Nine fixed January–September 2026 FT900 issues are available as published. Compare September with one earlier issue; these vintages are not a continuous, revised series. The September issue revises August; its original August issue remains available below.</p>
       <p>These national figures do not show Stago or any other company’s imports, individual shipments, countries of origin or destination markets, products or SKUs, tariff classifications or duty rates. All in this release and United States show the same national figures; the evidence jurisdiction filter does not select an origin or destination.</p>
+      <label>Earlier published issue <select value={earlierMonth} onChange={event=>setEarlierMonth(event.target.value)}>
+        {earlierIssues.map(issue=><option key={issue.statisticalMonth} value={issue.statisticalMonth}>{issueLabel(issue)}</option>)}
+      </select></label>
       <Ft900Issue row={september}/>
-      <Ft900Issue row={august}/>
+      <Ft900Issue key={earlier.statisticalMonth} row={earlier}/>
     </>}
   </section>;
 }

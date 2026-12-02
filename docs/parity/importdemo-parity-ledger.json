@@ -1,0 +1,1219 @@
+{
+  "schemaVersion": 1,
+  "reviewedTradeIntelligenceMain": "1eeb224c6c7ff0223d48bb4c5643934492176d77",
+  "upstream": {
+    "repository": "https://github.com/jhennessy-pharm3r/ImportDemo",
+    "commit": "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf",
+    "lockPath": "docs/parity/importdemo-runtime-lock.json",
+    "lockSha256": "8536dbe8e09aa2aa502f40359196063bae24c7222eed76565b6651537efcb28b"
+  },
+  "historical": {
+    "path": "docs/parity/importdemo-path-disposition.md",
+    "dispositionSha256": "962f7b27cb929f021f17422b98ca226efbdfe4b65affd4318aa3fbf78498c9c6",
+    "counts": {
+      "Excluded": 3,
+      "Open": 11,
+      "Projected subset": 11,
+      "Reference only": 9
+    }
+  },
+  "scope": "Frozen comparator paths plus a dated TradeIntelligence review; not live deployment, source coverage percentage, or release counts.",
+  "uniquePathCount": 34,
+  "reviewPath": "docs/parity/importdemo-current-review.txt",
+  "tradeEvidenceScopes": {
+    "originalRefusals": {
+      "canonicalLines": 2,
+      "attemptedGroups": 6,
+      "replayedGroups": 4,
+      "unrecoveredGroups": [
+        "2014–2018",
+        "2019–2023"
+      ]
+    },
+    "separateLegacyReportChecks": [
+      {
+        "reportedCountrySelection": [
+          "FR",
+          "IE"
+        ],
+        "checkedCountryMonthBins": 240,
+        "screenedReportLines": 4014
+      },
+      {
+        "reportedCountrySelection": [
+          "DE"
+        ],
+        "periods": "2014–2018",
+        "checkedCountryMonthBins": 60,
+        "screenedReportLines": 2360
+      },
+      {
+        "reportedCountrySelection": [
+          "DE"
+        ],
+        "periods": "2019–2023",
+        "checkedCountryMonthBins": 60,
+        "screenedReportLines": 1752
+      }
+    ],
+    "shipmentDetails": {
+      "scope": "upstream receipt metadata only; not observations or shipments",
+      "listedMonths": 130,
+      "upstreamReceiptMonths": 67,
+      "upstreamWholeZipMonths": 66,
+      "unknownMonths": 63,
+      "independentlyReplayedMonths": 0,
+      "independentlyAdmittedLines": 0
+    }
+  },
+  "paths": [
+    {
+      "path": "data/geo/countries_110m.geojson",
+      "upstreamFingerprint": {
+        "bytes": 318650,
+        "sha256": "7cda9f8a7cf4faa3bf00434cfbe8a0fc3134aefb21226d0a3de83bc0e5633bae",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/stago.html",
+            "surface": "runtime"
+          },
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Open",
+      "current": {
+        "relation": "scoped_alternative",
+        "verification": "independent_source",
+        "publicationLayers": [
+          "supplemental"
+        ],
+        "scope": "Four independent rights-checked country outlines support filed-address filtering only; not a transfer of the legacy basemap or boundary equivalence.",
+        "nextGate": "Resolve applicable rights and geography before wider maps; no coordinate or route inference.",
+        "evidence": [
+          {
+            "repoPath": "docs/lanes/cim-filed-address-country-navigator.md",
+            "sha256": "4fb4822aee9115960a6884e7b35614f7d8d4595eebcdda48102ee4f004b5c420"
+          },
+          {
+            "repoPath": "lanes/cim-public-country-boundary/receipt.json",
+            "sha256": "6a39b2c8ceadd0d32655f3bb70d5c7d62097963a39c7c1c140c05e77fc5e5993"
+          },
+          {
+            "repoPath": "docs/lanes/a-m-static-outline-projection.md",
+            "sha256": "e47bdbc57a73691f1176f63f68e3000853a11974a6fe1ad655ca04c9b775f24f"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/regulated/hts_normalized_history.json",
+      "upstreamFingerprint": {
+        "bytes": 430857,
+        "sha256": "0edcfdf668f73123901cf375a60215db14d894928f6ae78a7a880559721a92c4",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Reference only",
+      "current": {
+        "relation": "exact_key_subset",
+        "verification": "independent_source",
+        "publicationLayers": [
+          "reference"
+        ],
+        "scope": "470 of 470 fixed edition and statistical-code keys, across five historical editions; bounded code context only.",
+        "nextGate": "Do not infer current rates, a duty amount, or company or product attribution.",
+        "evidence": [
+          {
+            "repoPath": "docs/lanes/gk-usitc-reference-parity.md",
+            "sha256": "e22f84e5ec1797b3af72f846fccc1d19f4dfc20073478347258da8676708b845"
+          },
+          {
+            "repoPath": "docs/lanes/k-usitc-reference-reader.md",
+            "sha256": "a07a0d218872637f2a2afbac8e021df9654df003a61ca87a4e62d6e7cb359215"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/regulated/hts_reference.json",
+      "upstreamFingerprint": {
+        "bytes": 175629,
+        "sha256": "e127f018d63cc7ff57f45d66080181c47415f897148728112fadece12fc57e2d",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Reference only",
+      "current": {
+        "relation": "context_only",
+        "verification": "independent_source",
+        "publicationLayers": [
+          "reference"
+        ],
+        "scope": "The separately verified historical edition reader is not a projection of the comparator current-reference dataset.",
+        "nextGate": "Obtain and validate the exact edition and original bytes for any later reference.",
+        "evidence": [
+          {
+            "repoPath": "docs/lanes/k-usitc-reference-reader.md",
+            "sha256": "a07a0d218872637f2a2afbac8e021df9654df003a61ca87a4e62d6e7cb359215"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/regulated/materials_reference.json",
+      "upstreamFingerprint": {
+        "bytes": 10799,
+        "sha256": "05bc145b4ddd1a00a4e239a1b883d7117dab72295142f2ff7e7d9c29b05c29f5",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Reference only",
+      "current": {
+        "relation": "context_only",
+        "verification": "independent_source",
+        "publicationLayers": [
+          "reference"
+        ],
+        "scope": "Ordinary equipment insert facts are a separate limited source; the legacy vocabulary is not adopted.",
+        "nextGate": "Review eligible primary documents and coverage at the actual evidence grain.",
+        "evidence": [
+          {
+            "repoPath": "docs/lanes/vn-equipment-insert-evidence.md",
+            "sha256": "389e31bdd2bf5742d7ce529a308f39938288c577f5d2059d14711a057f5823c0"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/regulated/refusal_charge_reference.json",
+      "upstreamFingerprint": {
+        "bytes": 3441,
+        "sha256": "e2f32dbcda4d515d1699310e1ba30e1d75b8424548d0f83fe6208f4e5991bc78",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Reference only",
+      "current": {
+        "relation": "exact_key_subset",
+        "verification": "independent_source",
+        "publicationLayers": [
+          "reference"
+        ],
+        "scope": "Four exact numeric charge references on two existing FDA refusal records; the dictionary is not necessarily the refusal-date text.",
+        "nextGate": "Keep historical interpretation unassessed without a date-matched dictionary.",
+        "evidence": [
+          {
+            "repoPath": "lanes/g/charge-reference-receipt.json",
+            "sha256": "ee5769968b8d6f10dd494c755f1d4f805290911ba9db7c39ad03cd081ea2d6b5"
+          },
+          {
+            "repoPath": "docs/lanes/g-fda-charge-reader.md",
+            "sha256": "026cfa00c69626c362658ba1763b5b62934316c13d661e1ebbdb1a8b268390af"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/regulated/regulatory_rules.json",
+      "upstreamFingerprint": {
+        "bytes": 3688,
+        "sha256": "a6dd1dd939f50e8efef9ec3c1f6c8c25a53e9f86e3957667c4d2505f2b1db40e",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Reference only",
+      "current": {
+        "relation": "scoped_alternative",
+        "verification": "independent_source",
+        "publicationLayers": [
+          "reference"
+        ],
+        "scope": "Bounded dated FDA screens and context; no legacy assertion coverage, eligibility or compliance determination.",
+        "nextGate": "Keep other predicates and pathways unassessed without exact source and scope.",
+        "evidence": [
+          {
+            "repoPath": "docs/lanes/f-screen-demo-ui.md",
+            "sha256": "18d1d550b82780a45fd79ce196a554196b0984b28221c9f77881121e716f17bf"
+          },
+          {
+            "repoPath": "docs/lanes/f-udi-labeler.md",
+            "sha256": "a9fb53b781d0957bcee506e6d4db758ae5053aca20ed9b40f8cbae313a7a718c"
+          },
+          {
+            "repoPath": "docs/lanes/f-i-cfr-807-39-reader.md",
+            "sha256": "804bf2367a3fb880f636584e41f08977be50d7a51259ef3e3ebfa216ec7ffa5e"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/regulated/source_expansion_status.json",
+      "upstreamFingerprint": {
+        "bytes": 12263,
+        "sha256": "6b94d1d750b1b3e6bcb8663c15bf32c88b1743dbe106151a961298bb14691a3a",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Reference only",
+      "current": {
+        "relation": "context_only",
+        "verification": "upstream_receipt_only",
+        "publicationLayers": [
+          "reference"
+        ],
+        "scope": "Upstream audit entries are discovery or probe provenance, not verified app source coverage.",
+        "nextGate": "Classify each new source by access, rights, and validated evidence independently.",
+        "evidence": [
+          {
+            "repoPath": "docs/lanes/importdemo-parity.md",
+            "sha256": "f50df766fad42ffaa4653364224cfca66333d1f2598be5b68ff77016634b7aea"
+          },
+          {
+            "repoPath": "docs/lanes/i-a-evidence-source-limits.md",
+            "sha256": "4c84a0c5292abe621a564b84aae2ee29f80e558262ac3f8f63b31ea903f36522"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/regulated/source_registry.json",
+      "upstreamFingerprint": {
+        "bytes": 24719,
+        "sha256": "0be9da78b794091dfe092ccb94fffc92dcb98edf5229c34f0a802f6e78972def",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Reference only",
+      "current": {
+        "relation": "scoped_alternative",
+        "verification": "release_observation",
+        "publicationLayers": [
+          "reference"
+        ],
+        "scope": "The app register is deduplicated within its own canonical snapshot; the legacy registry is a different scope.",
+        "nextGate": "No count ratio or one-to-one source equivalence.",
+        "evidence": [
+          {
+            "repoPath": "public/data/release.json",
+            "sha256": "ac39e06fb10e47ce14a5e444659dcc628f0b8eaf7f5fbfc928a5ae39bda4a644"
+          },
+          {
+            "repoPath": "docs/lanes/i-m-canonical-evidence-path-inventory.md",
+            "sha256": "6db59979e4579ad4496b9b7d2da744a6946ad7e8f7ee625420107f4168dd3ff0"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/regulated/stago_candidate_registry_review.json",
+      "upstreamFingerprint": {
+        "bytes": 8785,
+        "sha256": "a074690afd73ddeb6e6b8abe467443904c327326629b6f27f350d88ba59f994e",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Open",
+      "current": {
+        "relation": "not_adopted",
+        "verification": "held",
+        "publicationLayers": [
+          "held"
+        ],
+        "scope": "The separate nine-key FDA replay does not validate this candidate registry.",
+        "nextGate": "Exact party, FEI, source date and role are required before any record can move.",
+        "evidence": [
+          {
+            "repoPath": "docs/lanes/c-fda-identity-receipt.md",
+            "sha256": "0b3d0381ec291d58398c99d34721f55754aed01f2934621dfb03a11da3b69095"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/regulated/stago_catalogue_history.json",
+      "upstreamFingerprint": {
+        "bytes": 504198,
+        "sha256": "01f73b3283f6dd9df7024a48916a4514c93fac0dc9a7fb80290184e8b072d811",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Projected subset",
+      "current": {
+        "relation": "scoped_alternative",
+        "verification": "independent_source",
+        "publicationLayers": [
+          "canonical"
+        ],
+        "scope": "57 original edition observations across 30 REF strings; different grain from legacy candidate observations.",
+        "nextGate": "Validate remaining edition, page and REF combinations without treating candidates as a denominator.",
+        "evidence": [
+          {
+            "repoPath": "docs/lanes/catalogue-expansion.md",
+            "sha256": "921bb822f68152ec1210afb7704360acb6562f4912ac40867584c5ccc431581c"
+          },
+          {
+            "repoPath": "lanes/d-catalogue-order/receipt.json",
+            "sha256": "a7bf02b36d2b831e24cf6634253694ebd6a4db92d383e28cf74fc95ca8caa501"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/regulated/stago_fda_code_crosswalk.json",
+      "upstreamFingerprint": {
+        "bytes": 4779895,
+        "sha256": "03b62a28c25bc9492a7d3cf149239f04304829257d90fffe6a5ccb5fae8a8a8e",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Excluded",
+      "current": {
+        "relation": "not_adopted",
+        "verification": "excluded",
+        "publicationLayers": [
+          "excluded"
+        ],
+        "scope": "A manufacturer establishment and FDA product code overlap does not identify a transaction, product, or customs classification.",
+        "nextGate": "No migration; only separate verified transaction and product evidence can support a future link.",
+        "evidence": [
+          {
+            "repoPath": "docs/lanes/gk-usitc-reference-parity.md",
+            "sha256": "e22f84e5ec1797b3af72f846fccc1d19f4dfc20073478347258da8676708b845"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/regulated/stago_fda_family_material_evidence.json",
+      "upstreamFingerprint": {
+        "bytes": 5444,
+        "sha256": "342a0bfd061bc006368c145d940559493243e3ba284b17a6cc8b683ae85ce7ad",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Open",
+      "current": {
+        "relation": "not_adopted",
+        "verification": "held",
+        "publicationLayers": [
+          "held"
+        ],
+        "scope": "The exact FDA decision keys do not independently verify the comparator family evidence.",
+        "nextGate": "Any future eligible fact needs an exact primary page, scope, redistribution rights and publication review.",
+        "evidence": [
+          {
+            "repoPath": "docs/lanes/fda-premarket-identities.md",
+            "sha256": "9b6757cd9ff6be84036b9fd2bf9e452220c749724473791aada2571a5c2b965e"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/regulated/stago_historical_fda_composition.json",
+      "upstreamFingerprint": {
+        "bytes": 3336,
+        "sha256": "12ddbb632cb3e92d3143e4ddbb4a79db9af3bd2ced0a6ac77ac8623b894c87fe",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Excluded",
+      "current": {
+        "relation": "not_adopted",
+        "verification": "excluded",
+        "publicationLayers": [
+          "excluded"
+        ],
+        "scope": "Historical legacy associations are not represented as current composition, product or shipment evidence.",
+        "nextGate": "No bulk import, inherited product mapping, or current-coverage claim.",
+        "evidence": [
+          {
+            "repoPath": "docs/lanes/importdemo-parity.md",
+            "sha256": "f50df766fad42ffaa4653364224cfca66333d1f2598be5b68ff77016634b7aea"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/regulated/stago_historical_fei_review.json",
+      "upstreamFingerprint": {
+        "bytes": 66690,
+        "sha256": "d0a90a95e8bb31cfaafab137266059baccb4f362eb1fe698efeb12448dc18b89",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Open",
+      "current": {
+        "relation": "not_adopted",
+        "verification": "held",
+        "publicationLayers": [
+          "held"
+        ],
+        "scope": "Name-review candidates are not confirmed establishments; independent refusal-address evidence is a different source.",
+        "nextGate": "Require an authorized original Shipment Details replay and separate identity validation.",
+        "evidence": [
+          {
+            "repoPath": "docs/lanes/gk-usitc-reference-parity.md",
+            "sha256": "e22f84e5ec1797b3af72f846fccc1d19f4dfc20073478347258da8676708b845"
+          },
+          {
+            "repoPath": "docs/lanes/c-historical-refusal-reader.md",
+            "sha256": "5f78d00616e94f5b7fbe1245d99f4a5c1b763f877cc9d88cad6f758d7c55942e"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/regulated/stago_import_lines.json",
+      "upstreamFingerprint": {
+        "bytes": 12960387,
+        "sha256": "a6383b1852a644cfc0c171e21f56c7190c611e3ecfb88a6fade766461196f221",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Open",
+      "current": {
+        "relation": "not_adopted",
+        "verification": "held",
+        "publicationLayers": [
+          "held"
+        ],
+        "scope": "Zero Shipment Details lines admitted; upstream receipt metadata and local FDA refusals stay separate.",
+        "nextGate": "Independent original access remains blocked; no republished matched or candidate rows.",
+        "evidence": [
+          {
+            "repoPath": "docs/lanes/gk-usitc-reference-parity.md",
+            "sha256": "e22f84e5ec1797b3af72f846fccc1d19f4dfc20073478347258da8676708b845"
+          },
+          {
+            "repoPath": "docs/lanes/g-scoped-coverage-ui.md",
+            "sha256": "4558d881bd88eacdb67bf477c069c49cf87444286a46b628d20c161fcb538dbd"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/regulated/stago_product_material_evidence.json",
+      "upstreamFingerprint": {
+        "bytes": 7452,
+        "sha256": "fa85b161411fc7c0478460c3b86d2d4c9a01a9354c24313c8370d9835cc4906c",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Open",
+      "current": {
+        "relation": "not_adopted",
+        "verification": "held",
+        "publicationLayers": [
+          "held"
+        ],
+        "scope": "Independently reviewed equipment insert facts do not validate these legacy evidence relationships.",
+        "nextGate": "Match eligible original document, identity, version and source rights before admission.",
+        "evidence": [
+          {
+            "repoPath": "docs/lanes/vn-equipment-insert-evidence.md",
+            "sha256": "389e31bdd2bf5742d7ce529a308f39938288c577f5d2059d14711a057f5823c0"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/regulated/stago_recent_fda_composition.json",
+      "upstreamFingerprint": {
+        "bytes": 2701,
+        "sha256": "0afa6a6812493efe4ab62cecad9282c0319ca2aa1512f977217d7dec9ec187cc",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Excluded",
+      "current": {
+        "relation": "not_adopted",
+        "verification": "excluded",
+        "publicationLayers": [
+          "excluded"
+        ],
+        "scope": "Legacy lineage does not support an automatic exact variant, formulation or regulatory status link.",
+        "nextGate": "No bulk import or transfer to current product or shipment grain.",
+        "evidence": [
+          {
+            "repoPath": "docs/lanes/importdemo-parity.md",
+            "sha256": "f50df766fad42ffaa4653364224cfca66333d1f2598be5b68ff77016634b7aea"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/regulated/stago_regulatory_site_evidence.json",
+      "upstreamFingerprint": {
+        "bytes": 34374,
+        "sha256": "5a1de02f8cf485a5dda9b23e0ead6830a78d64a5566ba276e476975ab5377d97",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Open",
+      "current": {
+        "relation": "not_adopted",
+        "verification": "held",
+        "publicationLayers": [
+          "held"
+        ],
+        "scope": "Three official dated report-role observations are separate; no exact validation of the 22 legacy site rows or two conflicts.",
+        "nextGate": "Reconcile exact identity, date and role with accessible original records and preserve conflicts.",
+        "evidence": [
+          {
+            "repoPath": "lanes/b-c-h-j-drap-role/receipt.json",
+            "sha256": "3fa1bc9e89f65065bf60b51de5a159ff16d5505f585d4c03bb4b38cb324904c0"
+          },
+          {
+            "repoPath": "docs/lanes/b-h-i-pakistan-reported-roles-reader.md",
+            "sha256": "cb937d5ff3c3ead1681fc9c87d88c29340528fb7105a3f2ba64e29b837d539c8"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/stago/catalogues/product_master.json",
+      "upstreamFingerprint": {
+        "bytes": 87976,
+        "sha256": "3fdbaa23e1a42bd1549b090e989fda6d42895190c3c9a9e081607e719490fb33",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Projected subset",
+      "current": {
+        "relation": "scoped_alternative",
+        "verification": "independent_source",
+        "publicationLayers": [
+          "canonical"
+        ],
+        "scope": "28 exact REF strings overlap the 129-string comparator; this is not edition or name equivalence.",
+        "nextGate": "Reconcile exact edition, market, page, and product identity separately.",
+        "evidence": [
+          {
+            "repoPath": "docs/lanes/catalogue-expansion.md",
+            "sha256": "921bb822f68152ec1210afb7704360acb6562f4912ac40867584c5ccc431581c"
+          },
+          {
+            "repoPath": "lanes/d-catalogue-order/receipt.json",
+            "sha256": "a7bf02b36d2b831e24cf6634253694ebd6a4db92d383e28cf74fc95ca8caa501"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/stago/corporate_history.json",
+      "upstreamFingerprint": {
+        "bytes": 4755,
+        "sha256": "74ad9776af8120a862a6cd1d3a2dbd0e4ead8e17bc26da7cdfddde8d40097993",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/stago.html",
+            "surface": "runtime"
+          },
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Projected subset",
+      "current": {
+        "relation": "scoped_alternative",
+        "verification": "independent_source",
+        "publicationLayers": [
+          "canonical",
+          "supplemental"
+        ],
+        "scope": "Dated company evidence and historical entities have independent scoped observations; not an exact or full migration of legacy events.",
+        "nextGate": "Close original party, ownership interval, or site gaps without inheriting informal roles.",
+        "evidence": [
+          {
+            "repoPath": "docs/lanes/b-stago-ownership.md",
+            "sha256": "c57dcd16433d41a7960c274c0aa062ba2f21cbf58cd682a1631e2699110a8933"
+          },
+          {
+            "repoPath": "docs/lanes/b-i-hemosonics-completion.md",
+            "sha256": "6d400880b7a1532c452b9fdbe4f1bdae2318a834b5603012266bea9f544c64e8"
+          },
+          {
+            "repoPath": "docs/lanes/b-i-thrombinoscope-acquisition.md",
+            "sha256": "5bd73dc98fbd926bd677f449c722b878511df46f7578341a1d8885b70cce51e7"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/stago/facility_registry.json",
+      "upstreamFingerprint": {
+        "bytes": 28236,
+        "sha256": "1683bf718570305bf22a6d6c8e56eeb71cc433b3db613312a723ee9227cde997",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/stago.html",
+            "surface": "runtime"
+          },
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Projected subset",
+      "current": {
+        "relation": "exact_key_subset",
+        "verification": "independent_source",
+        "publicationLayers": [
+          "supplemental"
+        ],
+        "scope": "Seven of nine scoped candidate FEI keys supported at checked vintage; the 41 legacy facility rows are not the denominator.",
+        "nextGate": "Verify outstanding candidates at their exact type and vintage; do not infer physical sites.",
+        "evidence": [
+          {
+            "repoPath": "lanes/c-fda-identity/registration-identity-receipt.json",
+            "sha256": "4cfc1199efdb4e17220d8900397e969ce69adbf0396e25ce0708335af740ccfd"
+          },
+          {
+            "repoPath": "docs/lanes/c-fda-facility-reader.md",
+            "sha256": "32f8e3716ae2e35fcd4c762b2ea030b674c3e25b1f71947cdbbeb00d652d0163"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/stago/historical/2016-01.json",
+      "upstreamFingerprint": {
+        "bytes": 5197,
+        "sha256": "2249096404e5ef4c82e7fb2ad598b383062aaea578fbc046eb9edd7c917005d7",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Open",
+      "current": {
+        "relation": "not_adopted",
+        "verification": "held",
+        "publicationLayers": [
+          "held"
+        ],
+        "scope": "Month listed with an upstream receipt only; no original corresponding Shipment Details line independently admitted.",
+        "nextGate": "No change until authorized direct original access and per-member validation.",
+        "evidence": [
+          {
+            "repoPath": "docs/lanes/gk-usitc-reference-parity.md",
+            "sha256": "e22f84e5ec1797b3af72f846fccc1d19f4dfc20073478347258da8676708b845"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/stago/historical/2026-10.json",
+      "upstreamFingerprint": {
+        "bytes": 4233,
+        "sha256": "58fac33f74684b4f8078d85a3a7e7afed43736b07752d9c3be50f22a22e0f055",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Open",
+      "current": {
+        "relation": "not_adopted",
+        "verification": "held",
+        "publicationLayers": [
+          "held"
+        ],
+        "scope": "The latest comparator month is a receipt, not an independently checked historical row set.",
+        "nextGate": "No change until authorized original and member-level reconciliation.",
+        "evidence": [
+          {
+            "repoPath": "docs/lanes/gk-usitc-reference-parity.md",
+            "sha256": "e22f84e5ec1797b3af72f846fccc1d19f4dfc20073478347258da8676708b845"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/stago/historical/coverage.json",
+      "upstreamFingerprint": {
+        "bytes": 296477,
+        "sha256": "523b911ed7246feed527dd28ad0c5488a11e3fd47e0f3355492634f5ae9b39a8",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Reference only",
+      "current": {
+        "relation": "context_only",
+        "verification": "upstream_receipt_only",
+        "publicationLayers": [
+          "reference"
+        ],
+        "scope": "67 of 130 months have upstream member receipts, 66 have whole ZIP hashes, 63 are unknown; zero independent Shipment Details months or lines.",
+        "nextGate": "Unknown is not zero; retain the official-access gate and do not use refusals as shipment replacement.",
+        "evidence": [
+          {
+            "repoPath": "docs/lanes/gk-usitc-reference-parity.md",
+            "sha256": "e22f84e5ec1797b3af72f846fccc1d19f4dfc20073478347258da8676708b845"
+          },
+          {
+            "repoPath": "docs/lanes/g-scoped-coverage-ui.md",
+            "sha256": "4558d881bd88eacdb67bf477c069c49cf87444286a46b628d20c161fcb538dbd"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/stago/importer_relationships/normalized.json",
+      "upstreamFingerprint": {
+        "bytes": 5918,
+        "sha256": "d7cb94ac5d234b56e173d4d4fc3f4aae6c9c0f319d509e2ddae338b8e9370522",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Open",
+      "current": {
+        "relation": "exact_key_subset",
+        "verification": "independent_source",
+        "publicationLayers": [
+          "supplemental"
+        ],
+        "scope": "One of four comparator pairs is represented by two directed official role reports, not two pairs.",
+        "nextGate": "Remain at role grain; no importer-of-record, current-status, partnership or shipment inference.",
+        "evidence": [
+          {
+            "repoPath": "lanes/gh-fda-declared-pair/receipt.json",
+            "sha256": "95bbfb295a76a511d9a7b499b4f6fd6b262e5e07da2ad06e8c87853d5b7508a0"
+          },
+          {
+            "repoPath": "docs/lanes/gh-fda-declared-pair-reader.md",
+            "sha256": "98ae03ad7384e64bc284c63a66a2616a105be1656d8fbfc5f05a6e4614f04e3f"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/stago/published/510k.json",
+      "upstreamFingerprint": {
+        "bytes": 11758,
+        "sha256": "16c8c581176c83303d4f134db76fd9f0d2777443d23a33fec09ad11938fa0e85",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/stago.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Projected subset",
+      "current": {
+        "relation": "exact_key_subset",
+        "verification": "independent_source",
+        "publicationLayers": [
+          "canonical",
+          "supplemental"
+        ],
+        "scope": "All 35 fixed decision keys have exact scoped readings: eight canonical 510(k), 26 supporting 510(k), one separate supporting De Novo.",
+        "nextGate": "No device-population completeness or inferred variant or product identity.",
+        "evidence": [
+          {
+            "repoPath": "lanes/d-e-decisions/decision-receipt.json",
+            "sha256": "4db4d04ff4e98d0e14c35c4a9f5473ebf7bc99e8ae081d7260ef165be277392d"
+          },
+          {
+            "repoPath": "docs/lanes/fda-remaining-510k-reader.md",
+            "sha256": "9477346273a93a733880b9c95fd1892792bbbcbd3e10fa8afae0417ad8eb2117"
+          },
+          {
+            "repoPath": "docs/lanes/fda-den180017-reader.md",
+            "sha256": "d5944f789a2a86aea2cebb163f83de27a3c6ae06ce03e8475f63ca4df9a6eee0"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/stago/published/enforcement.json",
+      "upstreamFingerprint": {
+        "bytes": 22618,
+        "sha256": "f7ab1325e8f7d48ae9475b75f0ba8f71deffb888e55ae8abe71c07f03031b174",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/stago.html",
+            "surface": "runtime"
+          },
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Open",
+      "current": {
+        "relation": "exact_key_subset",
+        "verification": "independent_source",
+        "publicationLayers": [
+          "supplemental"
+        ],
+        "scope": "Seven of 27 exact legacy keys are enforcement companions, not additional recall events.",
+        "nextGate": "Twenty keys remain unassessed; no establishment or current-status inference.",
+        "evidence": [
+          {
+            "repoPath": "lanes/c-g-fda-enforcement/enforcement-report-receipt.json",
+            "sha256": "5ab741a71a5a688bcaae42ced77811edd2418e2d255586377fa2fbf33cbe27f7"
+          },
+          {
+            "repoPath": "docs/lanes/c-g-fda-enforcement-reader.md",
+            "sha256": "16463642eb5ed2700273778f12f81282ab2dc20b18b10b36da5e3cae8d047600"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/stago/published/recall.json",
+      "upstreamFingerprint": {
+        "bytes": 37353,
+        "sha256": "6e8f69be0cb8f6039528c12458260d562b77b93c06163e7df21a30bd451e76de",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/stago.html",
+            "surface": "runtime"
+          },
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Projected subset",
+      "current": {
+        "relation": "exact_key_subset",
+        "verification": "independent_source",
+        "publicationLayers": [
+          "supplemental"
+        ],
+        "scope": "Seven exact inventory rows across four reported event IDs; not four additional enforcement events or a group-wide count.",
+        "nextGate": "Retain distinct report and event grain; verify the uncovered inventory keys.",
+        "evidence": [
+          {
+            "repoPath": "lanes/c-g-fda-recall/recall-receipt.json",
+            "sha256": "90ecbfe42d068bfe0ef58a3ef923270e2e6a4872ee2261667780d98ab05e9944"
+          },
+          {
+            "repoPath": "docs/lanes/c-g-fda-recall-reader.md",
+            "sha256": "16cb0c605b2533aef8cfb42970b5d0132fa5dd3813c49d59b9ea5a00255817a7"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/stago/published/registrationlisting.json",
+      "upstreamFingerprint": {
+        "bytes": 176407,
+        "sha256": "2d226fcf7bb3ab11d4ac881b68a6ee54ccadccc824b7313215ed206c183485e2",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/stago.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Projected subset",
+      "current": {
+        "relation": "scoped_alternative",
+        "verification": "independent_source",
+        "publicationLayers": [
+          "supplemental"
+        ],
+        "scope": "Twelve of 117 scoped weekly listings; the 288 legacy rows use a different snapshot or grain.",
+        "nextGate": "Match stable keys to each original and capture vintage, rather than using an aggregate fraction.",
+        "evidence": [
+          {
+            "repoPath": "lanes/d-fda-listings/receipt.json",
+            "sha256": "eb6f76ba0ed7ab378834c98a58b4c2bd052710bb8ca0b2ae22b0887b139a7f5b"
+          },
+          {
+            "repoPath": "docs/lanes/fda-exact-listing-cohort.md",
+            "sha256": "a1d6ecd740553b4406eb03bc3dae4ab694360eccefcb516ba213bd1333658e4f"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/stago/refusals/public_evidence.json",
+      "upstreamFingerprint": {
+        "bytes": 3894,
+        "sha256": "9629577aa47bffba43f2005402cbf597564dc62adcb55e0486ea3f198e51c6e0",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Projected subset",
+      "current": {
+        "relation": "exact_key_subset",
+        "verification": "independent_source",
+        "publicationLayers": [
+          "canonical",
+          "supplemental"
+        ],
+        "scope": "Two exact canonical FDA refusal lines. Four of six original groups replayed; FR/IE and two separately dated Germany-selected report scopes do not replace the two missing national ZIPs.",
+        "nextGate": "Hold missing ZIPs; no company-wide zero, route, shipment, rate, or combined period denominator.",
+        "evidence": [
+          {
+            "repoPath": "public/data/release.json",
+            "sha256": "ac39e06fb10e47ce14a5e444659dcc628f0b8eaf7f5fbfc928a5ae39bda4a644"
+          },
+          {
+            "repoPath": "docs/lanes/g-original-2024-fixed-audit-reader.md",
+            "sha256": "1854ae0f44508afb6e64f859ab123880e9b5f0568c84a49c323dea897bb979fc"
+          },
+          {
+            "repoPath": "docs/lanes/g-scoped-coverage-ui.md",
+            "sha256": "4558d881bd88eacdb67bf477c069c49cf87444286a46b628d20c161fcb538dbd"
+          },
+          {
+            "repoPath": "docs/lanes/g-de-legacy-refusal-period-reader.md",
+            "sha256": "736cf6b3a0aedc155afbb45b00f311c936228f2bc115b962b251d0a6a1daefe5"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/stago/regulatory/product_index.json",
+      "upstreamFingerprint": {
+        "bytes": 350309,
+        "sha256": "e0ec3d710102dc40d7cff852aad4391cafc4da8fa7b72941b41cca848088f24c",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/stago.html",
+            "surface": "linked"
+          },
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Projected subset",
+      "current": {
+        "relation": "scoped_alternative",
+        "verification": "independent_source",
+        "publicationLayers": [
+          "canonical",
+          "supplemental"
+        ],
+        "scope": "Exact decision keys and limited weekly listings use different scope than the 386 legacy FEI, name, code, and application combinations.",
+        "nextGate": "Do not join merely on a name or code; require stable evidence-specific identity.",
+        "evidence": [
+          {
+            "repoPath": "docs/lanes/fda-remaining-510k-reader.md",
+            "sha256": "9477346273a93a733880b9c95fd1892792bbbcbd3e10fa8afae0417ad8eb2117"
+          },
+          {
+            "repoPath": "docs/lanes/fda-exact-listing-cohort.md",
+            "sha256": "a1d6ecd740553b4406eb03bc3dae4ab694360eccefcb516ba213bd1333658e4f"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/stago/sds/index.json",
+      "upstreamFingerprint": {
+        "bytes": 89646,
+        "sha256": "92bbf41c5ae7f61a143d8211902b87692243db8b3c4da44289a9d826788e5117",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Reference only",
+      "current": {
+        "relation": "context_only",
+        "verification": "independent_source",
+        "publicationLayers": [
+          "reference"
+        ],
+        "scope": "Both original indexes checked; 118 pointers across 73 REF strings are inventory counts, not checked originals. No individual sheets admitted by this audit.",
+        "nextGate": "Confirm exact original sheet, date and reuse eligibility before interpreting or publishing.",
+        "evidence": [
+          {
+            "repoPath": "lanes/e-sds-coverage/receipt.json",
+            "sha256": "3d4c5674352bfe311b209f63bf2980c35c7893cb464a8b14904909c93a610990"
+          },
+          {
+            "repoPath": "docs/lanes/sds-index-coverage.md",
+            "sha256": "ec7f4fc2210c2f6dbb8d86b52ccd81b9bbd430ea15f68abdeaf6f372a0e345f6"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/stago/udi/catalogue.json",
+      "upstreamFingerprint": {
+        "bytes": 182456,
+        "sha256": "b5452db01fd99db00983a2c53ffe9ac27e5d04d9ccfa1229e72232a523e69b0c",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/stago.html",
+            "surface": "runtime"
+          },
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/stago.html",
+            "surface": "linked"
+          },
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Projected subset",
+      "current": {
+        "relation": "exact_key_subset",
+        "verification": "independent_source",
+        "publicationLayers": [
+          "canonical",
+          "supplemental"
+        ],
+        "scope": "17 exact DI and public record-key pairs of 162: 11 canonical and six supporting, no overlap.",
+        "nextGate": "The other 145 comparator pairs lack an exact reader match in this release, not proof of absent devices; no label or REF conflation.",
+        "evidence": [
+          {
+            "repoPath": "scripts/audit-importdemo-udi-parity.mjs",
+            "sha256": "4cc7c6d98fab1629ad7033070d9a26a48657eecdd23b1f287114e737148988e4"
+          },
+          {
+            "repoPath": "docs/lanes/d-i-accessgudid-analyzer-software-reader.md",
+            "sha256": "67a4de101be7380bf237c9449698b8ed977e8210f3e4215256d6a572488b605d"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/stago/verified_510k_examples.json",
+      "upstreamFingerprint": {
+        "bytes": 4430,
+        "sha256": "eebce8cae057f51cbed1c45d889ab57c6e929d1360c6a17bfc81b141a836a293",
+        "appearances": [
+          {
+            "entryPoint": "https://jhennessy-pharm3r.github.io/ImportDemo/stago.html",
+            "surface": "runtime"
+          }
+        ]
+      },
+      "historicalDisposition": "Projected subset",
+      "current": {
+        "relation": "exact_key_subset",
+        "verification": "independent_source",
+        "publicationLayers": [
+          "canonical",
+          "supplemental"
+        ],
+        "scope": "All nine fixed example K-number keys intersect the current decision views: six canonical, three supporting.",
+        "nextGate": "This is key-only comparison, not document, product, or association parity.",
+        "evidence": [
+          {
+            "repoPath": "lanes/d-e-decisions/decision-receipt.json",
+            "sha256": "4db4d04ff4e98d0e14c35c4a9f5473ebf7bc99e8ae081d7260ef165be277392d"
+          },
+          {
+            "repoPath": "lanes/d-i-fda-ggn-reader/runtime.json",
+            "sha256": "f55d4b1659e8029e2de552ccdfb76623f6685525a817236021dd6d32328e8380"
+          },
+          {
+            "repoPath": "lanes/d-i-fda-other-510k-reader/runtime.json",
+            "sha256": "6895ebe1a5d35015043fb4a38294599b20e5798f743d81c5105b01ffd5a82366"
+          }
+        ]
+      }
+    }
+  ]
+}
