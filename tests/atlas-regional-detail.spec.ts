@@ -18,6 +18,8 @@ for(const width of [320,1440])test(`offline regional basemap and exact evidence 
   const point=map.locator('path[data-atlas-address]');
   const basemap=atlas.getByRole('checkbox',{name:'Regional basemap detail'});
   await expect(basemap).toBeChecked();
+  // Do not inherit the app-wide full-size review input geometry for this native checkbox.
+  expect((await basemap.boundingBox())?.width).toBeLessThanOrEqual(24);
   await expect(map.locator('svg path')).toHaveCount(177);
   await expect(reference).toHaveCount(0);
   await atlas.getByRole('button',{name:'Fit to cohort',exact:true}).press('Enter');
