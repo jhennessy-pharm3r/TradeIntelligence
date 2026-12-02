@@ -1,0 +1,723 @@
+{
+  "snapshot": {
+    "publisher": "Statistics Canada",
+    "capturedOnUtc": "2026-12-02",
+    "licence": {
+      "name": "Open Government Licence – Canada",
+      "url": "https://open.canada.ca/en/open-government-licence-canada/"
+    },
+    "sourceSha256": "a3e63760eeb17633358446058282339dc624783257421bafe10d893e05b2fce4",
+    "reportingArea": "Canada",
+    "originRole": "reported country of origin, not country of export/shipping",
+    "valueUnit": "CAD, unscaled nominal dollars",
+    "valuation": "customs basis; FOB at place of direct shipment",
+    "derivation": "sum of exact published province/territory of clearance value rows; not publisher-printed national totals",
+    "origins": {
+      "DE": "Germany",
+      "FR": "France"
+    },
+    "categories": {
+      "901811": {
+        "labelAsPrinted": "Instruments & appl, of electro-cardiographs,used in med/surg/dental/vet sciences",
+        "labelFromMonth": "202201",
+        "labelThroughMonth": "999912"
+      },
+      "901812": {
+        "labelAsPrinted": "Instruments & appl, of ultrasonic scanning, used in med/surg/dental/vet sciences",
+        "labelFromMonth": "202201",
+        "labelThroughMonth": "999912"
+      }
+    },
+    "counts": {
+      "monthlyExpected": 96,
+      "monthlyObserved": 95,
+      "monthlyUnknown": 1,
+      "annualObserved": 7,
+      "annualUnknown": 1
+    }
+  },
+  "archives": [
+    {
+      "referenceYear": 2024,
+      "href": "https://www150.statcan.gc.ca/n1/pub/71-607-x/2021004/zip/CIMT-CICM_Imp_2024.zip",
+      "bytes": 81564708,
+      "sha256": "3f1dfb08f58cb20403bcfe9c876dfe60ca1a199741a8b5290d86ffd0ef36cbed",
+      "httpLastModifiedUtcAtCapture": "2026-02-19T13:31:16Z",
+      "dictionaryCodeDateAsPrinted": "202512",
+      "members": [
+        {
+          "path": "CIMT-CICM_Imp_2024/ODPFN015_202412N.csv",
+          "sha256": "b74cd2ccb87a262db0ef74c7f37d078f1670ae52bfad299d63139f8dce9319b9"
+        },
+        {
+          "path": "CIMT-CICM_Imp_2024/ODPFN014_202412N.csv",
+          "sha256": "578d77d93d788c195179368b3a81e6991788857d8755f136b3c7aa48e6b8e870"
+        }
+      ]
+    },
+    {
+      "referenceYear": 2025,
+      "href": "https://www150.statcan.gc.ca/n1/pub/71-607-x/2021004/zip/CIMT-CICM_Imp_2025.zip",
+      "bytes": 86840318,
+      "sha256": "b4e36e0cfd5e8a3927cf76a7a16fc820dd599320757f134891c7494990f6f777",
+      "httpLastModifiedUtcAtCapture": "2026-11-04T13:30:55Z",
+      "dictionaryCodeDateAsPrinted": "202609",
+      "members": [
+        {
+          "path": "CIMT-CICM_Imp_2025/ODPFN015_202512N.csv",
+          "sha256": "b7ac6c2e03cfb4cbd95e2d51c72825e52bcfd7206eb772b7f44b08c3841b35d7"
+        },
+        {
+          "path": "CIMT-CICM_Imp_2025/ODPFN014_202512N.csv",
+          "sha256": "b1878286a738fefd56d296b7a595ffb1ab6e38291d0080830ee143463d5a5d4a"
+        }
+      ]
+    }
+  ],
+  "metadata": [
+    {
+      "url": "https://open.canada.ca/data/en/dataset/2909a648-5753-4924-878a-b069392d9cde",
+      "sha256": "7a6552217c459cba4e9f196610b9b6339dcb5433b1a068dc46063c59b6111727"
+    },
+    {
+      "url": "https://www150.statcan.gc.ca/n1/pub/13-605-x/2025001/article/00003-eng.htm",
+      "sha256": "376bb01379bac685279999049a2f7b4c3da475b7f633a34906911203224f974e"
+    }
+  ],
+  "months": [
+    {
+      "month": "2024-01",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 84428
+    },
+    {
+      "month": "2024-01",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 2260
+    },
+    {
+      "month": "2024-01",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 43034
+    },
+    {
+      "month": "2024-01",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 63037
+    },
+    {
+      "month": "2024-02",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 46743
+    },
+    {
+      "month": "2024-02",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 3173
+    },
+    {
+      "month": "2024-02",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 9999
+    },
+    {
+      "month": "2024-02",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 73164
+    },
+    {
+      "month": "2024-03",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 109188
+    },
+    {
+      "month": "2024-03",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 20492
+    },
+    {
+      "month": "2024-03",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 41681
+    },
+    {
+      "month": "2024-03",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 36626
+    },
+    {
+      "month": "2024-04",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 37796
+    },
+    {
+      "month": "2024-04",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 6762
+    },
+    {
+      "month": "2024-04",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 5052
+    },
+    {
+      "month": "2024-04",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 223226
+    },
+    {
+      "month": "2024-05",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 37414
+    },
+    {
+      "month": "2024-05",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 40815
+    },
+    {
+      "month": "2024-05",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 6005
+    },
+    {
+      "month": "2024-05",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 70405
+    },
+    {
+      "month": "2024-06",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 41054
+    },
+    {
+      "month": "2024-06",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 11668
+    },
+    {
+      "month": "2024-06",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 14717
+    },
+    {
+      "month": "2024-06",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 289215
+    },
+    {
+      "month": "2024-07",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 54604
+    },
+    {
+      "month": "2024-07",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 64645
+    },
+    {
+      "month": "2024-07",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 33372
+    },
+    {
+      "month": "2024-07",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 83738
+    },
+    {
+      "month": "2024-08",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 43101
+    },
+    {
+      "month": "2024-08",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 4179
+    },
+    {
+      "month": "2024-08",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 1818
+    },
+    {
+      "month": "2024-08",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 104201
+    },
+    {
+      "month": "2024-09",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 39198
+    },
+    {
+      "month": "2024-09",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 34230
+    },
+    {
+      "month": "2024-09",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 40381
+    },
+    {
+      "month": "2024-09",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 162547
+    },
+    {
+      "month": "2024-10",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 46022
+    },
+    {
+      "month": "2024-10",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 2897
+    },
+    {
+      "month": "2024-10",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 34282
+    },
+    {
+      "month": "2024-10",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 119786
+    },
+    {
+      "month": "2024-11",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 16581
+    },
+    {
+      "month": "2024-11",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 3631
+    },
+    {
+      "month": "2024-11",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": null
+    },
+    {
+      "month": "2024-11",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 177736
+    },
+    {
+      "month": "2024-12",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 43113
+    },
+    {
+      "month": "2024-12",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 57638
+    },
+    {
+      "month": "2024-12",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 37305
+    },
+    {
+      "month": "2024-12",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 27878
+    },
+    {
+      "month": "2025-01",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 49924
+    },
+    {
+      "month": "2025-01",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 4265
+    },
+    {
+      "month": "2025-01",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 7841
+    },
+    {
+      "month": "2025-01",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 61618
+    },
+    {
+      "month": "2025-02",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 52445
+    },
+    {
+      "month": "2025-02",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 17638
+    },
+    {
+      "month": "2025-02",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 55671
+    },
+    {
+      "month": "2025-02",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 89223
+    },
+    {
+      "month": "2025-03",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 31138
+    },
+    {
+      "month": "2025-03",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 56837
+    },
+    {
+      "month": "2025-03",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 14617
+    },
+    {
+      "month": "2025-03",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 179208
+    },
+    {
+      "month": "2025-04",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 13948
+    },
+    {
+      "month": "2025-04",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 10104
+    },
+    {
+      "month": "2025-04",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 4349
+    },
+    {
+      "month": "2025-04",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 108168
+    },
+    {
+      "month": "2025-05",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 39891
+    },
+    {
+      "month": "2025-05",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 5745
+    },
+    {
+      "month": "2025-05",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 54754
+    },
+    {
+      "month": "2025-05",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 50619
+    },
+    {
+      "month": "2025-06",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 31496
+    },
+    {
+      "month": "2025-06",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 4693
+    },
+    {
+      "month": "2025-06",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 30336
+    },
+    {
+      "month": "2025-06",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 213634
+    },
+    {
+      "month": "2025-07",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 79491
+    },
+    {
+      "month": "2025-07",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 53163
+    },
+    {
+      "month": "2025-07",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 30863
+    },
+    {
+      "month": "2025-07",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 105721
+    },
+    {
+      "month": "2025-08",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 25901
+    },
+    {
+      "month": "2025-08",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 5276
+    },
+    {
+      "month": "2025-08",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 1093
+    },
+    {
+      "month": "2025-08",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 128133
+    },
+    {
+      "month": "2025-09",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 24950
+    },
+    {
+      "month": "2025-09",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 11650
+    },
+    {
+      "month": "2025-09",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 28601
+    },
+    {
+      "month": "2025-09",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 80238
+    },
+    {
+      "month": "2025-10",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 62746
+    },
+    {
+      "month": "2025-10",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 33970
+    },
+    {
+      "month": "2025-10",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 9787
+    },
+    {
+      "month": "2025-10",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 45583
+    },
+    {
+      "month": "2025-11",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 44978
+    },
+    {
+      "month": "2025-11",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 98091
+    },
+    {
+      "month": "2025-11",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 19867
+    },
+    {
+      "month": "2025-11",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 102367
+    },
+    {
+      "month": "2025-12",
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "valueCad": 60703
+    },
+    {
+      "month": "2025-12",
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "valueCad": 5285
+    },
+    {
+      "month": "2025-12",
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "valueCad": 26751
+    },
+    {
+      "month": "2025-12",
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "valueCad": 98841
+    }
+  ],
+  "years": [
+    {
+      "year": 2024,
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "monthsObserved": 12,
+      "valueCad": 599242
+    },
+    {
+      "year": 2024,
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "monthsObserved": 12,
+      "valueCad": 252390
+    },
+    {
+      "year": 2024,
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "monthsObserved": 11,
+      "valueCad": null
+    },
+    {
+      "year": 2024,
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "monthsObserved": 12,
+      "valueCad": 1431559
+    },
+    {
+      "year": 2025,
+      "reportedOrigin": "DE",
+      "productCode": "901811",
+      "monthsObserved": 12,
+      "valueCad": 517611
+    },
+    {
+      "year": 2025,
+      "reportedOrigin": "DE",
+      "productCode": "901812",
+      "monthsObserved": 12,
+      "valueCad": 306717
+    },
+    {
+      "year": 2025,
+      "reportedOrigin": "FR",
+      "productCode": "901811",
+      "monthsObserved": 12,
+      "valueCad": 284530
+    },
+    {
+      "year": 2025,
+      "reportedOrigin": "FR",
+      "productCode": "901812",
+      "monthsObserved": 12,
+      "valueCad": 1263353
+    }
+  ]
+}
