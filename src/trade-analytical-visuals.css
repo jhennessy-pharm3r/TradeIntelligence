@@ -1,0 +1,31 @@
+.trade-analysis{min-width:0}
+.trade-analysis-controls{display:flex;flex-wrap:wrap;gap:.55rem 1rem;border:0;margin:1.05rem 0 .7rem;padding:0}
+.trade-analysis-controls legend{font-weight:650;margin-bottom:.45rem}
+.trade-analysis-controls label{display:flex;gap:.38rem;align-items:center;min-height:2rem}
+.trade-analysis-controls input{accent-color:var(--teal)}
+.trade-value-chart{background:#f2f7f6;border:1px solid #bfd1cf;border-radius:.7rem;margin:.5rem 0 1.1rem;padding:clamp(.7rem,2.5vw,1.15rem);max-width:44rem}
+.trade-value-chart figcaption{display:grid;gap:.2rem}
+.trade-value-chart figcaption span,.trade-value-chart small{color:#385556;font-size:.875rem}
+.trade-value-chart ul{margin:.95rem 0 0;padding:0;list-style:none}
+.trade-value-chart li+li{margin-top:.8rem}
+.trade-value-line{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;line-height:1.45;font-variant-numeric:tabular-nums}
+.trade-value-track{background:#dbe6e4;height:.72rem;border-radius:.2rem;margin:.26rem 0}
+.trade-value-track span{display:block;background:#27716d;block-size:100%;border-radius:.2rem}
+.trade-value-track span[data-index="1"]{background:#a64e38}
+.trade-value-axis{display:flex;justify-content:space-between;font-size:.8rem;color:#385556;border-top:1px solid #96adaa;margin-top:.65rem;padding-top:.2rem}
+.trade-value-chart p{font-size:.9rem;margin:.45rem 0 0;color:#304849}
+.trade-coverage-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.4rem;margin:.5rem 0 .8rem;padding:0;list-style:none}
+.trade-coverage-grid li{margin:0;min-width:0}
+.trade-coverage-tile{box-sizing:border-box;display:flex;width:100%;height:100%;min-height:3.4rem;flex-direction:column;align-items:flex-start;justify-content:center;gap:.15rem;border:1px solid #abc2bf;border-radius:.4rem;padding:.35rem .42rem;text-align:left;line-height:1.28;color:#173d3a;background:#e0eeeb;font:inherit}
+button.trade-coverage-tile{cursor:pointer}
+.trade-coverage-tile[data-status="upstream_members_only"]{background:#f7e7de;border-color:#c49882;color:#613521}
+.trade-coverage-tile[data-status="unknown"]{background:#eef0f2;border-color:#b6bec6;color:#2d3c48}
+.trade-coverage-tile[data-status="not-listed"]{background:none;border-style:dashed;border-color:#8d9aa4;color:#45535f}
+.trade-coverage-tile[aria-pressed="true"]{outline:2px solid #154e49;outline-offset:1px}
+.trade-coverage-tile:focus-visible{outline:3px solid #7f3b2b;outline-offset:2px}
+.trade-coverage-tile small{font-size:.76rem}
+.trade-year-breakdown{display:flex;flex-wrap:wrap;gap:.35rem .8rem;margin:.65rem 0;padding:0;list-style:none;font-size:.9rem}
+.trade-year-breakdown li{border:1px solid var(--line);border-radius:.35rem;padding:.2rem .42rem}
+.trade-month-view{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem;margin:.65rem 0}
+.trade-month-view button{min-height:2rem}
+@media(max-width:650px){.trade-coverage-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}

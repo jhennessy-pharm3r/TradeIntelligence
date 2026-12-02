@@ -1,9 +1,11 @@
 import {useState} from 'react';
 import type {Route} from './model';
 import {ft900ContextScope} from './ft900-context-scope';
-import issues from '../lanes/k-i-ft900-2026-vintage-cohort/runtime.json';
-import q4Issues from './ft900-q4-2025.runtime.json';
-import janSep2025Issues from './ft900-jan-sep-2025.runtime.json';
+import {tradeFt900Comparison,type Ft900ComparisonMode} from './trade-analytics';
+import {TradeVintageComparison} from './TradeVintageComparison';
+import issues from '../lanes/k-i-ft900-2026-vintage-cohort/runtime.json' with {type:'json'};
+import q4Issues from './ft900-q4-2025.runtime.json' with {type:'json'};
+import janSep2025Issues from './ft900-jan-sep-2025.runtime.json' with {type:'json'};
 import './ft900-market-context.css';
 
 const digitGroups=new Intl.NumberFormat('en-US');
@@ -18,6 +20,7 @@ type Issue=(typeof issues)[number]|(typeof q4Issues)[number]|(typeof janSep2025I
 const september=issues[issues.length-1];
 const earlierIssues=[...issues.slice(0,-1).reverse(),...q4Issues.slice().reverse(),...janSep2025Issues.slice().reverse()];
 const defaultEarlier=earlierIssues[0];
+const allIssues=[...earlierIssues,september];
 const issueLabel=(row:Issue)=>monthLabel.format(date(row.statisticalMonth+'-01'));
 
 function Ft900Issue({row}:{row:Issue}){
@@ -62,8 +65,11 @@ function Ft900Issue({row}:{row:Issue}){
 
 export function Ft900MarketContext({route}:{route:Route}){
   const [earlierMonth,setEarlierMonth]=useState(defaultEarlier.statisticalMonth);
+  const [comparisonMode,setComparisonMode]=useState<Ft900ComparisonMode>('first-prints');
   const earlier=earlierIssues.find(issue=>issue.statisticalMonth===earlierMonth)??defaultEarlier;
   const scope=ft900ContextScope(route);
+  const comparison=scope==='visible'?tradeFt900Comparison(allIssues,september.statisticalMonth,earlier.statisticalMonth,comparisonMode):undefined;
+  const referenceIssue=comparisonMode==='first-prints'?september:allIssues.find(row=>row.statisticalMonth===comparison?.prints[1].issueMonth);
   if(scope==='other-page')return null;
   const hiddenReason=scope==='finding-selected'?'Close the selected finding.':
     scope==='search-active'?'Clear the published evidence search.':
@@ -72,12 +78,13 @@ export function Ft900MarketContext({route}:{route:Route}){
     <p className="kicker">SEPARATE HISTORICAL MARKET CONTEXT</p>
     <h2 id="ft900-market-context">U.S. national import context</h2>
     {hiddenReason?<p role="status">National figures are hidden in this view. {hiddenReason} These figures do not describe the selected company evidence.</p>:<>
-      <p><strong>{september.item}</strong> is a broad end-use goods category. Twenty-one fixed FT900 issues from January 2025 through September 2026 are available as published. Compare September with one earlier issue; these vintages are not a continuous, revised series. The September issue revises August; its original August issue remains available below.</p>
+      <p><strong>{september.item}</strong> is a broad end-use goods category. Twenty-one fixed FT900 issues from January 2025 through September 2026 are available as published. The default compares September 2026 with August’s original value. You can also compare the same statistical month across successive issues. These vintages are not a continuous revised series.</p>
       <p>These national figures do not show Stago or any other company’s imports, individual shipments, countries of origin or destination markets, products or SKUs, tariff classifications or duty rates. All in this release and United States show the same national figures; the evidence jurisdiction filter does not select an origin or destination.</p>
       <label>Earlier published issue <select value={earlierMonth} onChange={event=>setEarlierMonth(event.target.value)}>
         {earlierIssues.map(issue=><option key={issue.statisticalMonth} value={issue.statisticalMonth}>{issueLabel(issue)}</option>)}
       </select></label>
-      <Ft900Issue row={september}/>
+      <TradeVintageComparison view={comparison} mode={comparisonMode} setMode={setComparisonMode}/>
+      {referenceIssue&&<Ft900Issue key={referenceIssue.statisticalMonth} row={referenceIssue}/>}
       <Ft900Issue key={earlier.statisticalMonth} row={earlier}/>
     </>}
   </section>;

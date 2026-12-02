@@ -1,0 +1,107 @@
+import {expect,test,type Locator,type Page} from '@playwright/test';
+import {readFile} from 'node:fs/promises';
+
+async function download(page:Page,button:Locator){
+  const [file]=await Promise.all([page.waitForEvent('download'),button.click()]);
+  const path=await file.path();
+  if(!path)throw Error('No local download');
+  return readFile(path,'utf8');
+}
+for(const width of [320,1440]){
+  test(`evidence analytical register filters, exports and drill-back at ${width}px`,async({page,context},info)=>{
+    test.setTimeout(75_000);
+    const external:string[]=[], errors:string[]=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    await context.route('**/*',r=>{
+      if(new URL(r.request().url()).hostname==='127.0.0.1')return r.continue();
+      external.push(r.request().url());return r.abort();
+    });
+    await page.setViewportSize({width,height:900});
+    await page.goto('/#/evidence');
+    const host=page.getByRole('region',{name:'Evidence registers',exact:true});
+    const views=host.getByRole('navigation',{name:'Evidence register view'});
+    const canonical=host.getByRole('region',{name:'Published findings',exact:true});
+    const sources=host.getByRole('region',{name:'Published source records',exact:true});
+    const held=host.getByRole('region',{name:'Held role leads',exact:true});
+    await expect(canonical).toContainText('110 of 110 rows match');
+    await context.setOffline(true);
+    const only=canonical.getByRole('combobox',{name:'Section',exact:true});
+    await only.selectOption({label:'Global trade'});
+    await expect(canonical).toContainText('2 of 110 rows match');
+    const field=canonical.getByLabel('Search this table',{exact:true});
+    await field.fill('DIAGNOSTICA');await field.press('Enter');
+    await expect(canonical).toContainText('1 of 110 rows match');
+    const columns=canonical.getByText('Columns',{exact:true});
+    await columns.press('Space');
+    await canonical.getByRole('checkbox',{name:'Publisher',exact:true}).uncheck();
+    await expect(canonical.getByRole('checkbox',{name:'Publisher',exact:true})).not.toBeChecked();
+    await columns.press('Space');
+    const before=page.url();
+    const row=canonical.locator('[data-analytical-row] a').first();
+    const exactRow=await row.getAttribute('data-finding-opener');
+    expect(exactRow).toMatch(/^analytics:/);
+    await row.press('Enter');
+    expect(new URL(page.url()).hash).toContain('record=');
+    await expect(page.getByRole('article').filter({has:page.getByRole('link',{name:'Close detail',exact:true})})).toBeFocused();
+    await page.goBack();
+    await expect(page).toHaveURL(before);
+    await expect(row).toBeFocused();
+    await expect(field).toHaveValue('DIAGNOSTICA');
+    const tableJson=JSON.parse(await download(page,canonical.getByRole('button',{name:'Export table JSON'})));
+    expect(tableJson.cohort).toBe('canonical');expect(tableJson.row_count).toBe(1);
+    expect(tableJson.rows[0].row_id).toBe(exactRow!.replace(/^analytics:/,''));
+    expect(tableJson.filters.facets.topic).toBe('Global trade');
+    expect(tableJson.filters.tableSearchApplied).toBe(true);
+    expect(tableJson.fields).not.toContain('publisher');
+    expect(tableJson.rows[0].detail_route).not.toContain('at-published');
+    const c=await download(page,canonical.getByRole('button',{name:'Export table CSV'}));
+    expect(c).toContain(tableJson.rows[0].row_id);expect(c).toContain('"Global trade"'.replaceAll('"','""'));
+    const legacy=JSON.parse(await download(page,page.getByRole('button',{name:'Download JSON',exact:true})));
+    expect(legacy.row_count).toBe(110);expect(legacy.schema_version).toBe('1');
+    await views.getByRole('link',{name:'Published source records'}).press('Enter');
+    await expect(sources).toContainText('40 of 40 rows match');
+    const verification=sources.getByRole('combobox',{name:'Source validation',exact:true});
+    await verification.selectOption({label:'Original bytes verified'});
+    await expect(sources).toContainText('27 of 40 rows match');
+    const sort=sources.getByRole('combobox',{name:'Sort by',exact:true});
+    if(width===320)await sort.selectOption('findings:desc');
+    else {const header=sources.getByRole('columnheader',{name:/Findings in this page scope/});await header.getByRole('button').press('Enter');await header.getByRole('button').press('Enter');}
+    await sources.getByRole('combobox',{name:'Rows per page',exact:true}).selectOption('10');
+    const srcExport=JSON.parse(await download(page,sources.getByRole('button',{name:'Export table JSON'})));
+    expect(srcExport.row_count).toBe(27);
+    expect(srcExport.rows[0].values.findings).toBe(Math.max(...srcExport.rows.map((r:{values:{findings:number}})=>r.values.findings)));
+    await expect(sources.locator('[data-analytical-row]')).toHaveCount(10);
+    await sources.getByRole('button',{name:'Next page',exact:true}).press('Enter');
+    await expect(sources).toContainText('Page 2 of 3');
+    const sourceRow=sources.locator('[data-analytical-row] a').first();
+    await sourceRow.press('Enter');
+    await page.goBack();
+    await expect(sourceRow).toBeFocused();
+    await expect(sources).toContainText('Page 2 of 3');
+    await views.getByRole('link',{name:'Held role leads'}).press('Enter');
+    await expect(held).toContainText('6 of 6 rows match');
+    await expect(held).toContainText('did not qualify as external partners');
+    const lead=held.getByRole('link',{name:'Read supporting source checks for Medigroup Vietnam'});
+    await lead.press('Enter');
+    const leadDetail=host.getByRole('article',{name:'Medigroup Vietnam · review detail',exact:true});
+    await expect(leadDetail).toBeFocused();
+    await expect(leadDetail).toContainText('not a parent or shareholder');
+    await page.goBack();await expect(lead).toBeFocused();
+    const heldExport=JSON.parse(await download(page,held.getByRole('button',{name:'Export table JSON'})));
+    expect(heldExport.cohort).toBe('candidate');expect(heldExport.row_count).toBe(6);
+    expect(heldExport.rows.every((r:{detail_route:string})=>r.detail_route.includes('at-lead='))).toBe(true);
+    await page.goForward();await expect(leadDetail).toBeFocused();
+    const globalSearch=page.getByLabel('Search published evidence',{exact:true});
+    await globalSearch.fill('Medic');await globalSearch.press('Enter');
+    // Global scope narrows the currently selected register without changing tabs.
+    await expect(views.getByRole('link',{name:'Held role leads'})).toHaveAttribute('aria-current','page');
+    await expect(host).toContainText('cannot be filtered by evidence jurisdiction or page search');
+    await expect(held).toHaveCount(0);
+    await views.getByRole('link',{name:'Published findings'}).press('Enter');
+    await expect(host.getByRole('region',{name:'Published findings',exact:true})).toBeVisible();
+    await page.goBack();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    expect(errors).toEqual([]);expect(external).toEqual([]);
+    await host.screenshot({path:info.outputPath('evidence-register-'+width+'.png')});
+  });
+}

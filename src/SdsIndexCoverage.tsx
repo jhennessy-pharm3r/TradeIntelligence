@@ -1,5 +1,5 @@
 import pointerBreakdown from './sds-index-pointer-breakdown.json';
-import receipt from './sds-coverage-public.json';
+import receipt from './sds-coverage-public.json' with {type:'json'};
 import './catalogue-source-reader.css';
 
 export function SdsIndexCoverage(){

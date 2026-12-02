@@ -1,0 +1,140 @@
+import {useEffect,useRef,type ReactNode} from 'react';
+import {routeHref,type Claim,type Release,type Route} from './model';
+import {analyticalFacets,analyticalSelection,parseAnalysisView,type AnalyticalColumn,
+  type AnalyticalFacet,type AnalyticalRow} from './analytics/analytical-table';
+import {AnalyticalTable,useAnalyticalHash} from './analytics/AnalyticalTable';
+import {productAnalytics,type ProductObservation,type ProductObservationKind} from './product-analytics';
+import './product-analytics.css';
+
+type Props={release:Release;route:Route;renderLink?:(claim:Claim,label?:string)=>ReactNode};
+const cohortKey='at-products-cohort', observationKey='at-products-observation';
+const tableId=(kind:ProductObservationKind)=>'product-'+kind;
+const params=(hash:string)=>new URLSearchParams(hash.split('?',2)[1]);
+function patchHash(hash:string,values:Record<string,string>){
+  const query=params(hash);
+  for(const [key,value] of Object.entries(values))value?query.set(key,value):query.delete(key);
+  return hash.split('?',2)[0]+(query.size?'?'+query.toString():'');
+}
+function recordsForTable(rows:readonly ProductObservation[],route:Route,kind:ProductObservationKind):AnalyticalRow[]{
+  return rows.map(r=>({
+    id:r.id,
+    cells:{title:r.title,identifier:r.sourceIdentifier,edition_or_model:r.identityContext,
+      catalogue:r.catalogueNumberAsFiled,party:r.asFiledParty,party_role:r.asFiledRole,
+      jurisdiction:r.evidenceJurisdiction,date:r.eventDate,date_type:r.eventDateRole,
+      publisher:r.publisher,capture:r.captureDate,locator:r.locator},
+    detail:r.canonicalClaimId?
+      {href:patchHash(r.detailHref,{[cohortKey]:kind}),label:'Open evidence for '+r.sourceIdentifier+(r.kind==='catalogue'&&r.identityContext?' · '+r.identityContext:''),
+        openerKey:'product-analytics:'+r.canonicalClaimId}:
+      {href:patchHash(routeHref(route),{[cohortKey]:kind,[observationKey]:r.id}),
+        label:'Read source details for '+r.sourceIdentifier},
+  }));
+}
+
+function columnsForTable(kind:ProductObservationKind):AnalyticalColumn[]{
+  const columns:AnalyticalColumn[]=[
+    {key:'title',label:'Printed label',primary:true},
+    {key:'identifier',label:kind==='catalogue'?'Exact REF':kind.includes('di')?'Primary DI':
+      kind==='decision'?'510(k) number':'Register identifier'},
+  ];
+  if(kind==='catalogue'||kind.includes('di')||kind==='decision')columns.push({
+    key:'edition_or_model',label:kind==='catalogue'?'Publication edition':kind.includes('di')?'Model as filed':'FDA code',
+    defaultVisible:kind!=='decision'
+  });
+  if(kind.includes('di'))columns.push({key:'catalogue',label:'Catalogue number as filed',defaultVisible:false});
+  if(kind!=='catalogue')columns.push({key:'party',label:'Party as filed'},
+    {key:'party_role',label:'Reported role',defaultVisible:false},
+    {key:'date',label:kind.includes('di')?'Device publication':kind==='decision'?'FDA decision':kind==='canada'?'Device added':kind==='brazil'?'Registration publication':kind==='italy'?'Initial notification':'Licence issue'},{key:'date_type',label:'Date denotes',defaultVisible:false});
+  columns.push({key:'jurisdiction',label:'Issuer jurisdiction',defaultVisible:false},
+    {key:'publisher',label:'Publisher',defaultVisible:kind==='catalogue'},
+    {key:'capture',label:'Retrieved date',defaultVisible:false},{key:'locator',label:'Original locator',defaultVisible:false});
+  return columns;
+}
+function facetsForTable(kind:ProductObservationKind):AnalyticalFacet[]{
+  if(kind==='catalogue')return [{key:'edition_or_model',label:'Publication edition'}];
+  return [{key:'party',label:'Party as filed'}];
+}
+
+export function ProductAnalytics({release,route}:Props){
+  const hash=useAnalyticalHash(), routeHash=routeHref(route);
+  const inputs=params(hash);
+  const view=productAnalytics(release,route);
+  const cohorts=(view?.cohorts??[]).map(c=>{
+    const rows=recordsForTable(c.rows,route,c.id), columns=columnsForTable(c.id),facets=facetsForTable(c.id);
+    const tableView=parseAnalysisView(hash,tableId(c.id),columns,analyticalFacets(rows,facets));
+    const filtered=analyticalSelection(rows,columns,tableView).filtered;
+    return {...c,table:{rows,columns,facets},filtered,ids:new Set(filtered.map(r=>r.id))};
+  });
+  const selected=inputs.get(cohortKey);
+  const active=cohorts.find(c=>c.id===selected)??cohorts.find(c=>c.filtered.length>0)??cohorts[0];
+  const catalogue=cohorts.find(c=>c.id==='catalogue');
+  const exactRefs=new Set(catalogue?.filtered.map(r=>r.cells.identifier)).size;
+  const detail=active?.rows.find(r=>r.cohort==='supporting'&&r.id===inputs.get(observationKey)&&active.ids.has(r.id));
+  const detailNode=useRef<HTMLElement>(null);
+  const anchorById=useRef<string|null>(null);
+  useEffect(()=>{
+    if(detail){detailNode.current?.focus();anchorById.current=detail.id;}
+    else if(anchorById.current){
+      const id=anchorById.current;
+      const row=Array.from(document.querySelectorAll('[data-analytical-row]')).find(node=>node.getAttribute('data-analytical-row')===id);
+      row?.querySelector('a')?.focus();
+      anchorById.current=null;
+    }
+  },[detail?.id]);
+  if(!view)return null;
+  const choose=(kind:ProductObservationKind)=>{
+    const next=patchHash(hash||routeHash,{[cohortKey]:kind,[observationKey]:''});
+    if(next!==hash)window.location.hash=next;
+  };
+  const decision=cohorts.find(c=>c.id==='decision');
+  const docs=decision?view.documentContext.auditedDecisionReferences.filter(id=>decision.filtered.some(row=>row.cells.identifier===id)).length:0;
+  const tableTitle=active?active.title+' register':'Selected cohort';
+  return <section className="product-analytics" aria-labelledby="product-analytics-title">
+    <header>
+      <p className="kicker">PRODUCT COVERAGE</p>
+      <h2 id="product-analytics-title">Product identity and registration evidence</h2>
+      <p>Choose a source cohort to inspect its records. Selected public records, not a product census. Identification does not establish material composition.</p>
+    </header>
+    {catalogue&&<p><strong>{exactRefs} exact catalogue reference{exactRefs===1?'':'s'}</strong> across {catalogue.filtered.length} edition observation{catalogue.filtered.length===1?'':'s'} in view. A REF shown in multiple editions is counted once in the reference total, but each source edition remains visible.</p>}
+    <div className="product-analytics-note">Each bar compares matching selected rows with that cohort’s reviewed total. Unlike counts are not added together.</div>
+    {cohorts.length>0?<ul className="product-analytics-cohorts" aria-label="Product evidence cohorts">
+      {cohorts.map(c=>{
+        const count=c.filtered.length;
+        return <li key={c.id} data-cohort={c.cohort}>
+          <button type="button" aria-pressed={active?.id===c.id} onClick={()=>choose(c.id)}>
+            <span><strong>{c.title}</strong></span>
+            <small>{c.cohort==='canonical'?'Published evidence':'Supporting observations'}</small>
+            <span><strong>{count}</strong> of {c.reviewed} reviewed rows</span>
+            <span className="product-analytics-bar" aria-hidden="true"><span style={{width:(c.reviewed?count/c.reviewed*100:0)+'%'}}/></span>
+          </button>
+        </li>;
+      })}
+    </ul>:<p className="empty">No selected analytical cohort is indexed for this evidence jurisdiction. This is not evidence that products are absent.</p>}
+    {active&&<div className="product-analytics-focus" key={active.id}>
+      <AnalyticalTable id={tableId(active.id)} title={tableTitle} {...active.table}
+        scope={{cohort:active.cohort,grain:active.grain,releaseId:release.releaseId,
+          context:{evidenceJurisdiction:route.jurisdiction||null,reviewedRows:active.reviewed},
+          limit:active.limits}}/>
+      {detail&&<article ref={detailNode} tabIndex={-1} className="product-analytics-detail" aria-labelledby="analytics-product-detail">
+        <p className="kicker">SUPPORTING SOURCE DETAIL</p><h3 id="analytics-product-detail">{detail.title}</h3>
+        <dl><dt>Exact source identifier</dt><dd>{detail.sourceIdentifier}</dd>
+          <dt>Publisher</dt><dd>{detail.publisher}</dd>
+          <dt>Evidence jurisdiction</dt><dd>{detail.evidenceJurisdiction}</dd>
+          <dt>Original locator</dt><dd>{detail.locator}</dd>
+          <dt>Source retrieved</dt><dd><time dateTime={detail.captureDate}>{detail.captureDate}</time></dd>
+          <dt>{detail.eventDateRole??'Record date'}</dt><dd>{detail.eventDate??'Not reported'}</dd>
+          {detail.asFiledRole&&<><dt>{detail.asFiledRole}</dt><dd>{detail.asFiledParty??'Not reported'}</dd></>}
+        </dl>
+        <p>{active.limits}</p>
+        <a href={detail.detailHref}>Open the full country reader for this identifier</a>
+        <a href={patchHash(hash,{[observationKey]:''})}>Close supporting detail</a>
+      </article>}
+    </div>}
+    <details className="product-analytics-context">
+      <summary>Document coverage and identity limits</summary>
+      {decision&&<p><strong>{docs} FDA administrative document audits</strong> linked to {decision.filtered.length} historical instrument decision{decision.filtered.length===1?'':'s'} in view. Original audits are not additional decisions, and missing documents have not been assumed absent.</p>}
+      {view.documentContext.showSds?<p><strong>{view.documentContext.sdsIndexFiles} SDS indexes</strong>; {view.documentContext.sdsPointers} pointer rows across {view.documentContext.sdsRefStrings} distinct strings, with <strong>{view.documentContext.sdsOriginals} individual SDS originals verified</strong> in this separate check on {view.documentContext.sdsCheckedOn}. No material or composition determination follows.</p>:
+        <p>The separate SDS index check does not support searching by product or evidence jurisdiction here.</p>}
+      <p>Only a reviewed ordinary-equipment and software slice is plotted. Unverified associations, other records and restricted content are not charted. A shared trade name is not a family, model, material or legal entity match across regulators. No coverage of complete company inventory or any current authorization is claimed.</p>
+    </details>
+  </section>;
+}

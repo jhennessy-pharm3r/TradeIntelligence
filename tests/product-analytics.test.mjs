@@ -1,0 +1,60 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import release from '../public/data/release.json' with {type:'json'};
+import {productAnalytics} from '../src/product-analytics.ts';
+
+const route={page:'products',q:'',jurisdiction:'',record:''};
+const cohort=(v,key)=>v.cohorts.find(c=>c.id===key);
+
+test('eight explicit evidence grains reconcile independently; catalogue REF is not an edition or DI',()=>{
+  const view=productAnalytics(release,route);
+  assert.deepEqual(view.cohorts.map(c=>[c.id,c.cohort,c.reviewed,c.rows.length]),[
+    ['catalogue','canonical',39,39],['primary-di','canonical',11,11],['decision','canonical',8,8],
+    ['supporting-di','supporting',6,6],['canada','supporting',12,12],['brazil','supporting',3,3],
+    ['italy','supporting',10,10],['taiwan','supporting',6,6]
+  ]);
+  assert.equal(view.exactRefCount,19);
+  assert.equal(view.documentContext.auditedDecisionReferences.length,7);
+  assert.equal(view.documentContext.sdsIndexFiles,2);
+  assert.equal(view.documentContext.sdsOriginals,0);
+  const catalogue=cohort(view,'catalogue').rows;
+  const refRows=catalogue.filter(r=>r.sourceIdentifier==='00801');
+  assert.equal(refRows.length,3);
+  assert(refRows.every(r=>r.evidenceJurisdiction===null&&r.eventDate===null));
+  const di=[...cohort(view,'primary-di').rows,...cohort(view,'supporting-di').rows];
+  assert.equal(new Set(di.map(r=>r.sourceIdentifier)).size,17);
+  assert.equal(new Set(view.cohorts.flatMap(c=>c.rows.map(r=>r.id))).size,
+    view.cohorts.reduce((sum,c)=>sum+c.rows.length,0));
+  assert(cohort(view,'primary-di').rows.every(r=>r.asFiledRole==='Labeler as filed'));
+  assert(!JSON.stringify(view).includes('K852848'));
+});
+
+test('jurisdiction, date and certain identity types never imply current approval, family or another market',()=>{
+  const italian=productAnalytics(release,{...route,jurisdiction:'IT',q:'ST GENESIA'});
+  assert.deepEqual(italian.cohorts.map(c=>c.id),['italy']);
+  const r=cohort(italian,'italy').rows;
+  assert.equal(r.length,2);
+  assert.deepEqual(r.map(row=>row.sourceIdentifier),['1/2172798','1/2294393']);
+  assert(r.every(x=>x.eventDateRole==='Initial notification completed'&&x.canonicalClaimId===undefined));
+  const canada=cohort(productAnalytics(release,{...route,jurisdiction:'CA',q:'97027/812253'}),'canada');
+  assert.equal(canada.rows.length,1);
+  assert.equal(canada.rows[0].asFiledRole,'Company on parent licence');
+  assert.equal(cohort(productAnalytics(release,{...route,jurisdiction:'TW',q:'024009'}),'taiwan').rows.length,0);
+  assert.equal(cohort(productAnalytics(release,{...route,jurisdiction:'BR',q:'STA Compact Max'}),'brazil').rows.length,2);
+  assert.equal(productAnalytics(release,{...route,jurisdiction:'NZ'}).cohorts.length,0);
+  assert.equal(productAnalytics(release,{...route,page:'evidence'}),undefined);
+  assert.equal(productAnalytics(release,{...route,record:'gudid-03607450590265'}),undefined);
+});
+
+test('product scopes and negative document controls stay independent',()=>{
+  const ref=productAnalytics(release,{...route,q:'00801'});
+  assert.equal(ref.exactRefCount,1);
+  assert.equal(cohort(ref,'catalogue').rows.length,3);
+  assert.equal(ref.documentContext.showSds,false);
+  const decision=productAnalytics(release,{...route,q:'K082248',jurisdiction:'US'});
+  assert.deepEqual(decision.documentContext.auditedDecisionReferences,['K082248']);
+  assert.equal(cohort(decision,'decision').rows[0].eventDateRole,'FDA decision');
+  const noPdf=productAnalytics(release,{...route,q:'K212183',jurisdiction:'US'});
+  assert.equal(cohort(noPdf,'decision').rows.length,1);
+  assert.equal(noPdf.documentContext.auditedDecisionReferences.length,0);
+});
