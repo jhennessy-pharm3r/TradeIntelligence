@@ -1,0 +1,60 @@
+{
+  "schema": "g-de-legacy-refusals-ui-1",
+  "captureDate": "2026-12-02",
+  "firstMonth": "2019-01",
+  "lastMonth": "2023-12",
+  "target": {
+    "fei": "3003943960",
+    "name": "TCOAG DEUTSCHLAND GMBH"
+  },
+  "country": "DE",
+  "months": 60,
+  "attempted": 60,
+  "lines": 1752,
+  "exactMatches": 0,
+  "years": [
+    {
+      "year": 2019,
+      "months": 12,
+      "lines": 288
+    },
+    {
+      "year": 2020,
+      "months": 12,
+      "lines": 369
+    },
+    {
+      "year": 2021,
+      "months": 12,
+      "lines": 377
+    },
+    {
+      "year": 2022,
+      "months": 12,
+      "lines": 374
+    },
+    {
+      "year": 2023,
+      "months": 12,
+      "lines": 344
+    }
+  ],
+  "report": {
+    "url": "https://www.accessdata.fda.gov/scripts/ImportRefusals/index.cfm?action=facades.intro",
+    "sha256": "91900604a118806102356e740404fbae0ea5bff21fc3f08ee345e64f894c3024"
+  },
+  "missingArchive": {
+    "file": "Import_Refusal_2019-2023.zip",
+    "status": 404,
+    "responseBytes": 17737,
+    "responseSha256": "e49125b35874947bf03fcee5bfc055000b543c7c38d17077056582e3e8d336c6"
+  },
+  "control": {
+    "month": "2024-01",
+    "lines": 42,
+    "zipUrl": "https://www.accessdata.fda.gov/scripts/ImportRefusals/downloads/Import_Refusal_2024-present.zip",
+    "member": "REFUSAL_ENTRY_2024-Oct2026.csv",
+    "zipSha256": "3600b9473c27352272a1abb58593331681cda5f3bf6260fdd5438212e33b164a",
+    "memberCrc32": "87d108f3"
+  }
+}
