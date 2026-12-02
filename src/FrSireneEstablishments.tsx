@@ -1,3 +1,4 @@
+import {FrLegalHistory} from './FrLegalHistory';
 import {routeHref,type Route} from './model';
 import {frSireneEvidence,frSireneEvidenceMode,frRegisterTypeLabel,type FrSireneCapture} from './fr-sirene-establishments';
 
@@ -29,13 +30,14 @@ export function FrSireneEstablishments({route}:{route:Route}){
   return <section className="ledger" aria-labelledby="fr-sirene-title">
     <p className="kicker">SUPPORTING SOURCE EVIDENCE · NOT IN PUBLISHED COUNTS</p>
     <h2 id="fr-sirene-title">French Sirene register evidence</h2>
-    {mode==='entry'?<p>See selected French establishment entries and their separately identified legal unit. This is not a site inventory.</p>:
+    {mode==='entry'?<p>See selected French establishment entries and separately identified legal-unit histories. This is not a site inventory.</p>:
       <p>The jurisdiction is France. Search here is a literal match on selected registry fields. These records do not enter published findings, totals or exports.</p>}
     <p><a href={routeHref({...route,jurisdiction:mode==='entry'?'FR':'',record:''})}>
       {mode==='entry'?'View French Sirene evidence':'Return to all evidence jurisdictions'}
     </a></p>
+    {mode==='support'&&<FrLegalHistory route={route}/>}
     {mode==='support'&&(!view?<p>The reviewed French register evidence is unavailable.</p>:
-      view.rows.length===0?<p className="empty">No selected Sirene records match this search. This does not establish absence from the register.</p>:
+      view.rows.length===0?<p className="empty">No selected Sirene records match this search in the separate establishment cohort. This does not establish absence from the register.</p>:
       <>
         <p>A SIRET identifies a registry establishment; its first nine digits are the SIREN of the legal unit. A registered municipality and creation date do not establish a physical site or its start of operations. Common municipality does not resolve co-location or separate facilities. A registered seat is a registry designation, not evidence of physical presence, relocation or when operations began. No company ownership, current activity, trade, partner or FDA FEI match is established.</p>
         <p>NAF 2008 was the classification in use at capture. NAF 2025 was shown in advance; the edition applies from <time dateTime={view.naf2025EditionFrom}>{view.naf2025EditionFrom}</time>. Neither code is proof of site operations or its start date. <a href={view.sources.nafEditionReference} target="_blank" rel="noreferrer">Insee classification reference (new tab)</a></p>
