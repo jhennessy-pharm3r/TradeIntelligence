@@ -3,6 +3,7 @@ import {createRoot} from 'react-dom/client';
 import {parseRoute,routeHref,selectClaims,validateRelease,summarizeEvidence,catalogueFileClaims,topics, type Route,type Release,type Topic} from './model';
 import './style.css';
 import {TradeReferenceEntry,TradeReferenceSwitch} from './TradeReference';
+import {Ft900MarketContext} from './Ft900MarketContext';
 import {FdaRoleScreen} from './FdaRoleScreen';
 import {ProductPassports} from './ProductPassports';
 import {EvidenceExport} from './EvidenceExport';
@@ -165,6 +166,7 @@ function App(){
             {route.record&&!detail&&!facilityRecord&&<div role="status" className="notice">This evidence record is unavailable in the current view. <a href={layoutLink(route.page)}>Clear record selection</a></div>}
             </section>
 
+            {route.page==='trade'&&<Ft900MarketContext route={route}/>}
             {route.page==='evidence'&&!filtering&&!route.record&&<SdsIndexCoverage/>}
             {route.page==='evidence'&&<section className="ledger" aria-labelledby="source-coverage"><div className="ledger-title"><div><p className="kicker">SOURCE REGISTER</p><h2 id="source-coverage">Public sources in view</h2></div><span>{visibleMetrics.sources} {visibleMetrics.sources===1?'source':'sources'}</span></div>{sourceRecords.length?<ul className="records">{sourceRecords.map(s=>{
               const records=recordsBySource.get(s.id)!;
