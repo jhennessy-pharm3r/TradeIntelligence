@@ -1,0 +1,79 @@
+{
+  "schema_version": "0.1",
+  "publisher": "Drug Regulatory Authority of Pakistan",
+  "body": "Medical Device Board",
+  "jurisdiction": "PK",
+  "retrieved_on": "2026-12-02",
+  "sources": [
+    {
+      "file": "DRAP-92.pdf",
+      "url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
+      "bytes": 3331352,
+      "sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738",
+      "pages": 227,
+      "meeting": 92,
+      "meeting_date": "2025-06-30",
+      "agenda_item": "III(a)",
+      "agenda_header_page": 4,
+      "row_page": 6
+    },
+    {
+      "file": "DRAP-93.pdf",
+      "url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document-2.pdf",
+      "bytes": 3195888,
+      "sha256": "de1b5c121be1f0832876d61d78913d9790f265671f30465058857fc9de72162b",
+      "pages": 209,
+      "meeting": 93,
+      "meeting_date": "2025-07-16",
+      "agenda_item": "III",
+      "agenda_header_page": 18,
+      "row_page": 27
+    }
+  ],
+  "observations": [
+    {
+      "id": "drap-mdb-92-p6-r6-roles",
+      "meeting": 92,
+      "meeting_date": "2025-06-30",
+      "agenda_item": "III(a)",
+      "page": 6,
+      "row": 6,
+      "importer_label_as_reported": "M/s Martin Dow Specialties (Pvt) Limited",
+      "reported_establishment_key": "ELI-00160",
+      "legal_manufacturer_label_as_reported": "Diagnostic Stago S.A.S.",
+      "manufacturing_site_label_as_reported": "DIAGNOSTICA STAGO S.A.S.",
+      "site_city_as_reported": "Taverny",
+      "site_country_as_reported": null
+    },
+    {
+      "id": "drap-mdb-93-p27-r20-roles",
+      "meeting": 93,
+      "meeting_date": "2025-07-16",
+      "agenda_item": "III",
+      "page": 27,
+      "row": 20,
+      "importer_label_as_reported": "M/s Martin Dow Specialties (Pvt) Limited",
+      "reported_establishment_key": "ELI-00160",
+      "legal_manufacturer_label_as_reported": "Diagnostic Stago S.A.S.",
+      "manufacturing_site_label_as_reported": "DIAGNOSTICA STAGO S.A.S.",
+      "site_city_as_reported": "Taverny",
+      "site_country_as_reported": null
+    },
+    {
+      "id": "drap-mdb-93-p27-r21-roles",
+      "meeting": 93,
+      "meeting_date": "2025-07-16",
+      "agenda_item": "III",
+      "page": 27,
+      "row": 21,
+      "importer_label_as_reported": "M/s Martin Dow Specialties (Pvt) Limited",
+      "reported_establishment_key": "ELI-00160",
+      "legal_manufacturer_label_as_reported": "Diagnostic Stago S.A.S.",
+      "manufacturing_site_label_as_reported": "DIAGNOSTICA STAGO S.A.S.",
+      "site_city_as_reported": "Taverny",
+      "site_country_as_reported": null
+    }
+  ],
+  "admitted_role_rows": 3,
+  "verified_external_partners_added": 0
+}
