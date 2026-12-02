@@ -33,6 +33,7 @@ import {HemoSonicsCompletion} from './HemoSonicsCompletion';
 import {CanadaEquipmentEvidence} from './CanadaEquipmentEvidence';
 import {EofInvimaLotNotices} from './EofInvimaLotNotices';
 import {BrazilEquipmentEvidence} from './BrazilEquipmentEvidence';
+import {TfdaInstrumentEvidence} from './TfdaInstrumentEvidence';
 import {UtHealthOrderEvidence} from './UtHealthOrderEvidence';
 import {SdsIndexCoverage} from './SdsIndexCoverage';
 import {MarketEvidenceDetails} from './MarketEvidence';
@@ -177,6 +178,7 @@ function App(){
             {route.page==='evidence'&&<><EvidenceGlossary route={route}/><PartnerLeadEvidence route={route}/></>}
             {route.page==='products'&&!route.record&&<CanadaEquipmentEvidence route={route}/>}
             {route.page==='products'&&!route.record&&<BrazilEquipmentEvidence route={route}/>}
+            {route.page==='products'&&!route.record&&<TfdaInstrumentEvidence route={route}/>}
             {route.page==='products'&&!route.record&&<UtHealthOrderEvidence route={route}/>}
             {route.page==='products'&&!route.record&&<FdaDeNovoEvidence route={route}/>}
             {route.page==='products'&&!route.record&&<FdaHistoricalDecisionEvidence route={route}/>}

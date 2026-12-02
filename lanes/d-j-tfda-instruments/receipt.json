@@ -1,0 +1,20 @@
+{
+  "archiveBytes": 16423835,
+  "memberBytes": 71070976,
+  "memberCRC32": "6b6e2179",
+  "memberPackagingTimestampUnzoned": [
+    2026,
+    11,
+    30,
+    9,
+    40,
+    28
+  ],
+  "scope": {
+    "logicalDataRows": 105218,
+    "selectedSourceRows": 12,
+    "selectedPermitKeys": 6,
+    "suffixOnlyUnrelatedRowsExcluded": 5,
+    "unselectedRows": 105206
+  }
+}

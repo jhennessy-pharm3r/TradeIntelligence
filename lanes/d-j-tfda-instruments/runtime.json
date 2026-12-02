@@ -1,0 +1,118 @@
+{
+  "publisher": "Taiwan Food and Drug Administration",
+  "datasetTitle": "Medical Device License Data Set",
+  "datasetId": "9576",
+  "jurisdiction": "TW",
+  "retrievedOn": "2026-12-02",
+  "archivePackagingDate": "2026-11-30",
+  "sourceUrl": "https://data.fda.gov.tw/data/opendata/export/68/csv",
+  "datasetUrl": "https://data.gov.tw/en/datasets/9576",
+  "licenceUrl": "https://data.gov.tw/license",
+  "archiveSha256": "d15bca2326b94c937af84e4b9cbf4871e63fdde2e47323d1eee94d3c0059e502",
+  "member": "68_2.csv",
+  "attribution": "Taiwan Food and Drug Administration, 2026, Medical Device License Data Set (dataset 9576; 2026-11-30 CSV archive vintage). This open data is made available under the Open Government Data License, version 1.0, subject to its conditions and obligations. TradeIntelligence selected six records and normalized issue-date formatting.",
+  "records": [
+    {
+      "licenceIdAsFiled": "衛署醫器輸字第020967號",
+      "englishLabelAsFiled": "“Stago” STA-R Evolution",
+      "issueDateAsFiled": "2010/04/12",
+      "issueDate": "2010-04-12",
+      "manufacturerAsFiled": "DIAGNOSTICA STAGO S.A.S.",
+      "locators": [
+        {
+          "logicalRecordIncludingHeader": 75449,
+          "physicalLineAtEnd": 114550
+        },
+        {
+          "logicalRecordIncludingHeader": 75450,
+          "physicalLineAtEnd": 114551
+        }
+      ]
+    },
+    {
+      "licenceIdAsFiled": "衛署醫器輸字第020970號",
+      "englishLabelAsFiled": "“Stago” STA Compact",
+      "issueDateAsFiled": "2010/04/13",
+      "issueDate": "2010-04-13",
+      "manufacturerAsFiled": "DIAGNOSTICA STAGO S.A.S.",
+      "locators": [
+        {
+          "logicalRecordIncludingHeader": 75453,
+          "physicalLineAtEnd": 114556
+        },
+        {
+          "logicalRecordIncludingHeader": 75454,
+          "physicalLineAtEnd": 114557
+        }
+      ]
+    },
+    {
+      "licenceIdAsFiled": "衛署醫器輸字第024009號",
+      "englishLabelAsFiled": "“Stago”STA Satellite",
+      "issueDateAsFiled": "2012/09/10",
+      "issueDate": "2012-09-10",
+      "manufacturerAsFiled": "DIAGNOSTICA STAGO S.A.S.",
+      "locators": [
+        {
+          "logicalRecordIncludingHeader": 43211,
+          "physicalLineAtEnd": 69739
+        },
+        {
+          "logicalRecordIncludingHeader": 43212,
+          "physicalLineAtEnd": 69740
+        }
+      ]
+    },
+    {
+      "licenceIdAsFiled": "衛部醫器輸字第025849號",
+      "englishLabelAsFiled": "“Stago” STA Compact Max",
+      "issueDateAsFiled": "2014/01/13",
+      "issueDate": "2014-01-13",
+      "manufacturerAsFiled": "DIAGNOSTICA STAGO S.A.S.",
+      "locators": [
+        {
+          "logicalRecordIncludingHeader": 11501,
+          "physicalLineAtEnd": 18590
+        },
+        {
+          "logicalRecordIncludingHeader": 11502,
+          "physicalLineAtEnd": 18595
+        }
+      ]
+    },
+    {
+      "licenceIdAsFiled": "衛部醫器輸字第028469號",
+      "englishLabelAsFiled": "“Stago” STA R Max",
+      "issueDateAsFiled": "2016/08/04",
+      "issueDate": "2016-08-04",
+      "manufacturerAsFiled": "DIAGNOSTICA STAGO S.A.S.",
+      "locators": [
+        {
+          "logicalRecordIncludingHeader": 17795,
+          "physicalLineAtEnd": 29618
+        },
+        {
+          "logicalRecordIncludingHeader": 17796,
+          "physicalLineAtEnd": 29621
+        }
+      ]
+    },
+    {
+      "licenceIdAsFiled": "衛部醫器輸字第033286號",
+      "englishLabelAsFiled": "Stago STA-Satellite Max",
+      "issueDateAsFiled": "2020/03/06",
+      "issueDate": "2020-03-06",
+      "manufacturerAsFiled": "DIAGNOSTICA STAGO S.A.S.",
+      "locators": [
+        {
+          "logicalRecordIncludingHeader": 27710,
+          "physicalLineAtEnd": 46463
+        },
+        {
+          "logicalRecordIncludingHeader": 27711,
+          "physicalLineAtEnd": 46464
+        }
+      ]
+    }
+  ]
+}
