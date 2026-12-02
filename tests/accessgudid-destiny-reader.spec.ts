@@ -1,7 +1,8 @@
 import {expect,test} from '@playwright/test';
 
 const di='05391521421081',key='615eaf5a-e567-46db-9cb0-291253395b04';
-const title='AccessGUDID: Destiny MAX Analyzer';
+const title='AccessGUDID: Destiny MAX Analyzer',alias='Tcoag Ireland Ltd';
+const href=(q:string,country='')=>'/#/products?'+new URLSearchParams(country?{q,country}:{q});
 for(const width of [1440,320]){
   test(`${width}px exact Destiny source record works offline, with dates, keyboard audit and native Back`,async({page,context})=>{
     const outbound:string[]=[];
@@ -22,6 +23,7 @@ for(const width of [1440,320]){
     await context.setOffline(true);
     await link.focus();
     await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(href(key,'US'));
     await expect(query).toHaveValue(key);
     await expect(country).toHaveValue('US');
     const row=region.getByRole('article',{name:'Destiny MAX Analyzer'});
@@ -45,23 +47,40 @@ for(const width of [1440,320]){
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     await query.fill(di);
     await query.press('Enter');
+    await expect(page).toHaveURL(href(di,'US'));
+    await expect(query).toHaveValue(di);
     await expect(row).toBeVisible();
-    await query.fill('Tcoag Ireland Ltd');
+    await query.fill(alias);
     await query.press('Enter');
+    await expect(page).toHaveURL(href(alias,'US'));
+    await expect(query).toHaveValue(alias);
     await expect(region).toContainText('does not match this search');
     await expect(row).toHaveCount(0);
     await page.goBack();
+    await expect(page).toHaveURL(href(di,'US'));
     await expect(query).toHaveValue(di);
     await expect(row).toBeVisible();
     await page.goBack();
+    await expect(page).toHaveURL(href(key,'US'));
     await expect(query).toHaveValue(key);
     await expect(row).toBeVisible();
     await page.goBack();
+    await expect(page).toHaveURL(href(key));
     await expect(country).toHaveValue('');
     await expect(link).toBeVisible();
     await page.goForward();
+    await expect(page).toHaveURL(href(key,'US'));
     await expect(country).toHaveValue('US');
     await expect(row).toBeVisible();
+    await page.goForward();
+    await expect(page).toHaveURL(href(di,'US'));
+    await expect(query).toHaveValue(di);
+    await expect(row).toBeVisible();
+    await page.goForward();
+    await expect(page).toHaveURL(href(alias,'US'));
+    await expect(query).toHaveValue(alias);
+    await expect(region).toContainText('does not match this search');
+    await expect(row).toHaveCount(0);
     expect(outbound).toEqual([]);
   });
 }
