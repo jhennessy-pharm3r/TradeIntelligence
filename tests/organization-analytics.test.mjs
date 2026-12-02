@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import {evidenceExportRows} from '../src/evidence-export.ts';
-import {parseRoute,selectClaims,validateRelease} from '../src/model.ts';
+import {parseRoute,routeHref,selectClaims,validateRelease} from '../src/model.ts';
 import {selectOrganizationAnalytics} from '../src/organization-analytics.ts';
 
 const canonical=validateRelease(JSON.parse(readFileSync(new URL('../public/data/release.json',import.meta.url))));
@@ -80,4 +80,16 @@ test('canonical query/country selectors bound every chart, table and route; no a
   for(const hash of ['#/partners','#/products','#/evidence','#/organization?record=org-tcoag-de'])assert.equal(view(parseRoute(hash)),undefined);
   assert.equal(evidenceExportRows(canonical,parseRoute('#/evidence')).length,110);
   assert.equal(selectClaims(canonical,parseRoute('#/partners')).length,0);
+});
+
+
+test('the dashboard can preserve its separate geographic context without filtering corporate evidence',()=>{
+  const route=parseRoute('#/organization?country=VN');
+  const unadorned=view(route);
+  const geographyAware=selectOrganizationAnalytics(canonical,route,undefined,target=>routeHref(target)+'&geo=CH');
+  assert.equal(geographyAware.roles.length,unadorned.roles.length);
+  assert.equal(geographyAware.roles[0].address.href,'#/organization?country=DE&record=stago-lemgo-site&geo=CH');
+  assert.equal(geographyAware.roles[0].address.outsideFilter,true);
+  assert.deepEqual(geographyAware.dated,unadorned.dated);
+  assert.equal(geographyAware.addresses.length,0);
 });

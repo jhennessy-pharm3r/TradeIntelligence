@@ -49,7 +49,8 @@ const exactAddressAnchor=(c:Claim|undefined)=>c&&isAddress(c)?c:undefined;
 const exactAffiliationAnchor=(c:Claim|undefined)=>c?.topic==='organization'&&c.corporateProfile&&
   affiliateKinds.has(c.corporateProfile.kind)?c:undefined;
 
-export function selectOrganizationAnalytics(release:Release,route:Route,visible:readonly Claim[]=selectClaims(release,route)){
+export function selectOrganizationAnalytics(release:Release,route:Route,visible:readonly Claim[]=selectClaims(release,route),
+  hrefFor:(target:Route)=>string=routeHref){
   if(route.page!=='organization'||route.record)return;
   const allowed=new Set(visible.map(c=>c.id));
   // The supplied view can narrow the canonical filter, not inject a look-alike claim or widen it.
@@ -62,7 +63,7 @@ export function selectOrganizationAnalytics(release:Release,route:Route,visible:
     if(!src)return;
     const outsideFilter=!inScope.has(claim.id);
     return {claimId:claim.id,title:claim.title,outsideFilter,
-      href:routeHref(outsideFilter?{page:'organization',q:'',jurisdiction:claim.jurisdiction??'',record:claim.id}:{...route,record:claim.id}),
+      href:hrefFor(outsideFilter?{page:'organization',q:'',jurisdiction:claim.jurisdiction??'',record:claim.id}:{...route,record:claim.id}),
       source:{id:src.id,publisher:src.publisher,title:src.title,locator:claim.locator}};
   };
   const corporate:CorporateObservation[]=[];

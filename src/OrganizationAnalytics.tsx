@@ -13,8 +13,10 @@ function DateLabel({date}:{date:ObservationDate}){
     <small>{date.meaning}{date.precision==='not stated'?'':' · '+date.precision+' precision'}</small></>;
 }
 
-export function OrganizationAnalytics({release,route,visible}:{release:Release;route:Route;visible:readonly Claim[]}){
-  const view=selectOrganizationAnalytics(release,route,visible);
+export function OrganizationAnalytics({release,route,visible,hrefFor}:{
+  release:Release;route:Route;visible:readonly Claim[];hrefFor?:(target:Route)=>string
+}){
+  const view=selectOrganizationAnalytics(release,route,visible,hrefFor);
   const [newestFirst,setNewestFirst]=useState(false);
   if(!view)return null;
   const {dated,undated,bands,affiliationObservations,addresses,roles}=view;
