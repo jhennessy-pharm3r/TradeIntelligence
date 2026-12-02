@@ -9,6 +9,11 @@ test('read the exact FDA facility snapshot and unresolved keys at 320px without 
     return route.abort();
   });
   await page.goto('/#/organization?country=US');
+  const listUrl=page.url();
+  const search=page.getByRole('search').getByLabel('Search published evidence');
+  const jurisdiction=page.getByRole('search').getByLabel('Evidence jurisdiction');
+  await expect(search).toHaveValue('');
+  await expect(jurisdiction).toHaveValue('US');
   const reader=page.getByRole('region',{name:'FDA facility address records'});
   const list=reader.getByRole('list',{name:'FDA establishment IDs in view'});
   await expect(list.getByRole('listitem')).toHaveCount(9);
@@ -27,10 +32,28 @@ test('read the exact FDA facility snapshot and unresolved keys at 320px without 
   await expect(detail.locator(':scope > details').getByText('6b6f3f62e4cbb101bf6d52a90087dbeb6314138e4de4dd7a58c75dbde5976cfd',{exact:true})).toBeVisible();
   await expect(detail.getByRole('link',{name:/Open FDA registration ZIP/})).toHaveAttribute('href',/premarket\/ftparea\/Registration\.zip$/);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
-  await page.reload();
-  await expect(detail).toBeVisible();
+  const detailUrl=page.url();
+  const historyEntry=()=>page.evaluate(()=>({length:history.length,state:history.state}));
+  const beforeReload=await historyEntry();
+  // Playwright's Firefox page.reload() can add a same-URL navigation rather than
+  // reload the current hash entry. Exercise a real document reload and verify it.
+  await Promise.all([
+    page.waitForEvent('load'),
+    page.evaluate(()=>{setTimeout(()=>location.reload(),0);}),
+  ]);
+  expect(await page.evaluate(()=>(performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming).type)).toBe('reload');
+  await expect(page).toHaveURL(detailUrl);
+  await expect(detail).toBeFocused();
+  await expect(search).toHaveValue('');
+  await expect(jurisdiction).toHaveValue('US');
+  expect(await historyEntry()).toEqual(beforeReload);
   await page.goBack();
+  await expect(page).toHaveURL(listUrl);
   await expect(detail).toHaveCount(0);
+  await expect(list.getByRole('listitem')).toHaveCount(9);
+  await expect(search).toHaveValue('');
+  await expect(jurisdiction).toHaveValue('US');
+  await expect(french).toBeFocused();
   await list.getByRole('link',{name:/3009022753/}).click();
   const missing=reader.getByRole('article',{name:'Unresolved in this snapshot'});
   await expect(missing).toBeVisible();
