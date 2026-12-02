@@ -1,0 +1,176 @@
+{
+  "$schema": "fr-insee-statistical-geocode-evidence-v1",
+  "source": {
+    "publisher": "Institut national de la statistique et des études économiques (Insee)",
+    "catalogue": "https://www.data.gouv.fr/datasets/geolocalisation-des-etablissements-du-repertoire-sirene-pour-les-etudes-statistiques?resource_id=672007af-0146-491f-835c-8314d63fa44e",
+    "stableResource": "https://www.data.gouv.fr/api/1/datasets/r/672007af-0146-491f-835c-8314d63fa44e",
+    "versionedFile": "https://static.data.gouv.fr/resources/geolocalisation-des-etablissements-du-repertoire-sirene-pour-les-etudes-statistiques/20261123-064215/geoloc-geolocalisationetablissement-sirene-pour-etudes-statistiques-parquet.parquet",
+    "resourceId": "672007af-0146-491f-835c-8314d63fa44e",
+    "fileBytes": 825094777,
+    "publisherReportedFullFileSha1": "cc8091f10f5cd636f5eed9c1cb4111c81ca72dc0",
+    "fullFileReplayed": false,
+    "etag": "\"3989c00dfdc345ec8bd71dd6d0fec862-99\"",
+    "artifactMonth": "2026-11",
+    "snapshotStockDay": "2026-11-01",
+    "resourceUpdatedUtc": "2026-11-23T06:43:21.764000+00:00",
+    "fileLastModifiedUtc": "2026-11-23T06:43:20Z",
+    "observedOnUtc": "2026-12-02",
+    "rangeResponseStatus": 206,
+    "independentColumnChunkRepeatCompletedUtc": "2026-12-02T18:26:06.184805Z",
+    "identicalRepeatedRanges": 48,
+    "headerMagicObservedOnce": true,
+    "licence": "Licence Ouverte / Open Licence 2.0",
+    "licenceUrl": "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0",
+    "catalogueMetadataBodySha256": "ec129905e23d5c3f004c891759ecdf755a89207f67763ddb02b630eeb6709da2"
+  },
+  "dictionary": {
+    "versionedFile": "https://static.data.gouv.fr/resources/geolocalisation-des-etablissements-du-repertoire-sirene-pour-les-etudes-statistiques/20260123-143212/documentation-geolocalisationetablissements-sirene-pouretudesstatistiques-v8.pdf",
+    "resourceId": "9f6c2157-3c89-4e8d-8473-9894348c84cb",
+    "locator": "PDF pages 2–4, sections 2.1–2.3 and 3.1",
+    "bytes": 189985,
+    "publisherReportedChecksumSha1": "14205b7dc275391e914852a8f7f728645b1cf622",
+    "capturedChecksumSha1": "b23d5de6d0954fc56b93626bc695d6fe3bee6519",
+    "capturedBodySha256": "541bec41c2359ad9fe310bf0493ba450bde3c5ff2be538cc5b0ca6114d08a3cf",
+    "matchingOfficialResponses": 2,
+    "catalogueDigestMatched": false,
+    "capturedFileLastModifiedUtc": "2026-10-20T10:22:38Z"
+  },
+  "coverage": {
+    "nationalRowsInFooter": 38136337,
+    "nationalRowGroupsInFooter": 308,
+    "candidateSiretGroups": 7,
+    "selectedCoordinateGroups": 5,
+    "targetCorporateSirets": 6,
+    "matchedExactSirets": 6,
+    "missed": 0,
+    "ambiguous": 0,
+    "mapPrepared": 0,
+    "scoped206RangesIncludingHeader": 49,
+    "scoped206BytesIncludingHeader": 13141962,
+    "otherSiretsDisclosed": 0
+  },
+  "observations": [
+    {
+      "siret": "30515140900078",
+      "communeCode": "95607",
+      "qualityCode": "11",
+      "epsg": "2154",
+      "randomPlacementDistanceFieldSupplied": false,
+      "locator": {
+        "rowGroup0": 22,
+        "rowWithinGroup0": 64697,
+        "fileRow0": 2788822
+      }
+    },
+    {
+      "siret": "30515140900086",
+      "communeCode": "95572",
+      "qualityCode": "11",
+      "epsg": "2154",
+      "randomPlacementDistanceFieldSupplied": false,
+      "locator": {
+        "rowGroup0": 17,
+        "rowWithinGroup0": 104957,
+        "fileRow0": 2211807
+      }
+    },
+    {
+      "siret": "30515140900094",
+      "communeCode": "92036",
+      "qualityCode": "11",
+      "epsg": "2154",
+      "randomPlacementDistanceFieldSupplied": false,
+      "locator": {
+        "rowGroup0": 18,
+        "rowWithinGroup0": 12440,
+        "fileRow0": 2243361
+      }
+    },
+    {
+      "siret": "30515140900128",
+      "communeCode": "92036",
+      "qualityCode": "11",
+      "epsg": "2154",
+      "randomPlacementDistanceFieldSupplied": true,
+      "locator": {
+        "rowGroup0": 18,
+        "rowWithinGroup0": 12435,
+        "fileRow0": 2243356
+      }
+    },
+    {
+      "siret": "30515140900136",
+      "communeCode": "92004",
+      "qualityCode": "11",
+      "epsg": "2154",
+      "randomPlacementDistanceFieldSupplied": false,
+      "locator": {
+        "rowGroup0": 23,
+        "rowWithinGroup0": 30557,
+        "fileRow0": 2877598
+      }
+    },
+    {
+      "siret": "30515140900144",
+      "communeCode": "95607",
+      "qualityCode": "11",
+      "epsg": "2154",
+      "randomPlacementDistanceFieldSupplied": false,
+      "locator": {
+        "rowGroup0": 21,
+        "rowWithinGroup0": 66445,
+        "fileRow0": 2667533
+      }
+    }
+  ],
+  "distinctKeyControls": [
+    {
+      "sameCommuneCode": "95607",
+      "exactKeys": [
+        "30515140900078",
+        "30515140900144"
+      ],
+      "context": "Distinct Taverny street labels; same park does not move inspection metadata or bind an entrance."
+    },
+    {
+      "sameCommuneCode": "92036",
+      "exactKeys": [
+        "30515140900094",
+        "30515140900128"
+      ],
+      "context": "Same Gennevilliers avenue, distinct exact address descriptors and records; no building or occupancy crosswalk."
+    }
+  ],
+  "qualityPolicy": "Provisional statistical geocode only. Code 11 is the publisher’s secure street and number-found category; not a point survey or measured accuracy. The distance field describes random street/locality assignment and does not establish zero positional error.",
+  "municipalReference": {
+    "scope": "Separate municipal civic-address entrance witness, not a statistical-geocode replacement or map admission.",
+    "siretLinkContext": "30515140900136 exact register witness; municipal BAL entry contains no SIRET",
+    "publisher": "Commune d’Asnières-sur-Seine, publication via Base Adresse Locale / Base Adresse Nationale",
+    "terms": "https://www.data.gouv.fr/datasets/base-adresse-nationale",
+    "original": "https://plateforme-bal.adresse.data.gouv.fr/api-depot/communes/92004/current-revision/files/bal/download",
+    "bytes": 1834569,
+    "snapshotSha256": "cd00d6039adb70f7211350c27c1c4eb1adb5cc62d76d0cb753981d0962ffa6e0",
+    "identicalCaptures": 2,
+    "capturedOnUtc": "2026-12-02",
+    "sourceRowUpdate": "2024-07-01",
+    "row1IncludingHeader": 646,
+    "rowsInspected": 7326,
+    "exactCivicRows": 1,
+    "addressKey": "3ad1218a-8c0e-48de-a720-19f7a94287a6",
+    "interopKey": "92004_xxxx_00003",
+    "certified": true,
+    "positionCode": "entrée",
+    "municipalityCode": "92004",
+    "selectedCoordinateValuesPublished": false,
+    "disagreement": "The published points differ; the two positions are not interchangeable. Neither is a measurement of source accuracy, and no average was computed."
+  },
+  "disclosure": {
+    "preciseCoordinatesPublished": false,
+    "physicalSites": false,
+    "currentActivity": false,
+    "hazards": false,
+    "feisJoined": false,
+    "companyTrade": false,
+    "unrelatedOrPersonalAddressFieldsPublished": false
+  }
+}
