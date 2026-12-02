@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "verifiedOn": "2026-12-02",
+  "citation": "21 CFR § 807.39",
+  "scope": "U.S. device establishment registration or assignment or possession of a registration number",
+  "sources": [
+    {
+      "kind": "govinfo-xhtml",
+      "filename": "govinfo-807-39.html",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title21-vol8/xhtml/CFR-2025-title21-vol8-sec807-39.html",
+      "bytes": 29232,
+      "sha256": "151d13075165ee98adb5f3606164a5d4e9c679f932b16d35b53b20fe3819775b",
+      "annualEditionAsOf": "2025-04-01",
+      "locator": "§ 807.39, sole section"
+    },
+    {
+      "kind": "govinfo-pdf",
+      "filename": "govinfo-807-39.pdf",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title21-vol8/pdf/CFR-2025-title21-vol8-sec807-39.pdf",
+      "bytes": 148248,
+      "sha256": "5b94df0bdee4609e579f35cdf7660e466bc5dc37a3515951905cd7ab456f1a00",
+      "annualEditionAsOf": "2025-04-01",
+      "locator": "§ 807.39, PDF page 1 (printed 94), right column"
+    },
+    {
+      "kind": "ecfr-date-point",
+      "filename": "ecfr-2025-04-01-807-39.xml",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-04-01/title-21.xml?section=807.39",
+      "bytes": 663,
+      "sha256": "e916e1eb5e277eaa39291d17897851d7bc85cf06e960fc66e599f060240583d9",
+      "requestedAsOf": "2025-04-01",
+      "locator": "§ 807.39, sole section"
+    },
+    {
+      "kind": "ecfr-date-point",
+      "filename": "ecfr-2026-11-27-807-39.xml",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-27/title-21.xml?section=807.39",
+      "bytes": 663,
+      "sha256": "e916e1eb5e277eaa39291d17897851d7bc85cf06e960fc66e599f060240583d9",
+      "requestedAsOf": "2026-11-27",
+      "locator": "§ 807.39, sole section"
+    }
+  ],
+  "normalizedTextSha256": {
+    "heading": "6caf1fbdfd5fff324e1fb792ca33147327ffb4e4f1a549d81770b1a9110e3115",
+    "paragraph": "2f717e855a41746ad2439f1fc5e00d2cceeb1c4341a941fa4d2fa4a211598179"
+  },
+  "observations": [
+    "Registration of a device establishment or an assigned registration number does not itself indicate approval of the establishment or its products.",
+    "The provision describes a representation creating an impression of official approval because of registration or possession of a registration number as misleading and constituting misbranding."
+  ],
+  "coverage": {
+    "provisionsAdmitted": 1,
+    "annualEditionFormats": 2,
+    "datePointChecks": 2,
+    "companyFindings": 0
+  },
+  "limits": [
+    "Annual edition revision date is not this provision's adoption or effective date.",
+    "eCFR is an editorial compilation. Date-point provenance comes from the requested URLs, not an embedded date in the identical XML bodies.",
+    "Agreement at the sampled dates does not establish an uninterrupted effective interval or current legal status.",
+    "No applicant, filer, individual entity, product approval, marketing status, compliance outcome or shipment evaluated."
+  ]
+}
