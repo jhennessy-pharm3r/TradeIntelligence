@@ -79,6 +79,8 @@ test('French supporting evidence stays out of other jurisdictions, source routes
   for(const url of [
     '/organization?country=US','/organization?country=FR&record=30515140900128',
     '/partners?country=FR','/evidence?country=FR&q=30515140900128',
+    '/organization?country=US&q=30515140900136','/organization?country=FR&record=30515140900086',
+    '/partners?country=FR&q=30515140900136','/evidence?country=FR&q=30515140900136',
   ]){
     await page.goto('/#'+url);
     await expect(page.getByRole('heading',{name:/Findings you can verify|Public evidence records/})).toBeVisible();
@@ -87,3 +89,65 @@ test('French supporting evidence stays out of other jurisdictions, source routes
   await expect(page.getByRole('button',{name:/Download CSV/})).toBeDisabled();
   await expect(page.getByRole('button',{name:/Download JSON/})).toBeDisabled();
 });
+
+const additional=[
+  ['30515140900136','Registered seat','ASNIERES-SUR-SEINE','2014-04-14','614a4dd0','4,154'],
+  ['30515140900086','Secondary establishment',"SAINT-OUEN-L'AUMONE",'2003-12-01','51466388','4,180'],
+] as const;
+
+for(const width of [1440,320]){
+  test(`${width}px exact French registry expansions stay independent, searchable and auditable offline`,async({page,context},info)=>{
+    const outbound:string[]=[];
+    await context.route('**/*',r=>{
+      const url=new URL(r.request().url());
+      if(url.hostname==='127.0.0.1')return r.continue();
+      outbound.push(url.href);return r.abort();
+    });
+    await page.setViewportSize({width,height:900});
+    const href=(siret:string)=>'/#/organization?'+new URLSearchParams({q:siret,country:'FR'});
+    await page.goto(href(additional[0][0]));
+    const reader=page.getByRole('region',{name:'French Sirene register evidence'});
+    const rows=reader.getByRole('region',{name:'Selected establishment entries'});
+    const cards=rows.getByRole('article');
+    const common=reader.getByRole('article',{name:'Common legal unit: SIREN 305151409'});
+    const query=page.getByRole('search').getByLabel('Search published evidence');
+    await expect(common).toHaveCount(1);
+    await expect(cards).toHaveCount(1);
+    await context.setOffline(true);
+    for(const [siret,type,city,date,digest,size] of additional){
+      if(siret!==additional[0][0]){await query.fill(siret);await query.press('Enter');}
+      await expect(page).toHaveURL(href(siret));
+      await expect(query).toHaveValue(siret);
+      await expect(cards).toHaveCount(1);
+      const card=rows.getByRole('article',{name:'SIRET '+siret});
+      await expect(card).toContainText(type);
+      await expect(card).toContainText(city);
+      await expect(card.getByText('Registry creation date',{exact:true}).locator('xpath=following-sibling::dd[1]//time')).toHaveAttribute('datetime',date);
+      await expect(card.getByText(/NAF 2008|NAF 2025|FEI|current legal status/)).toHaveCount(0);
+      const foldout=card.locator('summary');
+      await foldout.press('Space');
+      await expect(foldout).toBeFocused();
+      await expect(card).toContainText('Two matching responses on 2026-12-02');
+      await expect(card).toContainText(size+' bytes');
+      await expect(card.getByText(/matching_etablissements\[0\]/)).toBeVisible();
+      await expect(card.locator('code').nth(1)).toHaveText(new RegExp('^'+digest+'[0-9a-f]{56}$'));
+      await expect(card.getByRole('link',{name:'Open exact API endpoint (new tab)'}))
+        .toHaveAttribute('href','https://recherche-entreprises.api.gouv.fr/search?q='+siret);
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      if(siret===additional[0][0])await card.screenshot({path:info.outputPath('fr-sirene-seat-'+width+'.png')});
+    }
+    await page.goBack();
+    await expect(page).toHaveURL(href(additional[0][0]));
+    await expect(query).toHaveValue(additional[0][0]);
+    await expect(cards).toHaveCount(1);
+    await page.goForward();
+    await expect(page).toHaveURL(href(additional[1][0]));
+    await expect(query).toHaveValue(additional[1][0]);
+    await expect(cards).toHaveCount(1);
+    await query.fill('3009022753');await query.press('Enter');
+    await expect(page).toHaveURL(href('3009022753'));
+    await expect(reader).toContainText('No selected Sirene records match this search');
+    await expect(cards).toHaveCount(0);
+    expect(outbound).toEqual([]);
+  });
+}

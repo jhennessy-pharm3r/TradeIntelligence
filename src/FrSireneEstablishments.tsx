@@ -1,5 +1,5 @@
 import {routeHref,type Route} from './model';
-import {frSireneEvidence,frSireneEvidenceMode,type FrSireneCapture} from './fr-sirene-establishments';
+import {frSireneEvidence,frSireneEvidenceMode,frRegisterTypeLabel,type FrSireneCapture} from './fr-sirene-establishments';
 
 function Capture({source}:{source:FrSireneCapture}){
   return <details>
@@ -7,10 +7,12 @@ function Capture({source}:{source:FrSireneCapture}){
     <dl>
       <dt>Original API locator</dt><dd><code>{source.sourceLocator}</code></dd>
       <dt>API SHA-256</dt><dd><code>{source.sha256}</code></dd>
+      {source.capturedOnUtc&&<><dt>Original captures (UTC)</dt><dd>Two matching responses on <time dateTime={source.capturedOnUtc}>{source.capturedOnUtc}</time></dd></>}
+      {source.bytes!==undefined&&<><dt>Original response size</dt><dd>{source.bytes.toLocaleString('en-US')} bytes</dd></>}
     </dl>
     <ul>
       <li><a href={source.url} target="_blank" rel="noreferrer">Open exact API endpoint (new tab)</a></li>
-      <li><a href={source.indexedAuditPage} target="_blank" rel="noreferrer">Open indexed Annuaire locator (new tab)</a></li>
+      {source.indexedAuditPage&&<li><a href={source.indexedAuditPage} target="_blank" rel="noreferrer">Open indexed Annuaire locator (new tab)</a></li>}
     </ul>
   </details>;
 }
@@ -35,7 +37,7 @@ export function FrSireneEstablishments({route}:{route:Route}){
     {mode==='support'&&(!view?<p>The reviewed French register evidence is unavailable.</p>:
       view.rows.length===0?<p className="empty">No selected Sirene records match this search. This does not establish absence from the register.</p>:
       <>
-        <p>A SIRET identifies a registry establishment; its first nine digits are the SIREN of the legal unit. A registered municipality and creation date do not establish a physical site or its start of operations. Common municipality does not resolve co-location or separate facilities. No company ownership, current activity or FDA FEI match is established.</p>
+        <p>A SIRET identifies a registry establishment; its first nine digits are the SIREN of the legal unit. A registered municipality and creation date do not establish a physical site or its start of operations. Common municipality does not resolve co-location or separate facilities. A registered seat is a registry designation, not evidence of physical presence, relocation or when operations began. No company ownership, current activity, trade, partner or FDA FEI match is established.</p>
         <p>NAF 2008 was the classification in use at capture. NAF 2025 was shown in advance; the edition applies from <time dateTime={view.naf2025EditionFrom}>{view.naf2025EditionFrom}</time>. Neither code is proof of site operations or its start date. <a href={view.sources.nafEditionReference} target="_blank" rel="noreferrer">Insee classification reference (new tab)</a></p>
         <article className="catalogue-reader" aria-labelledby="fr-sirene-unit">
           <h3 id="fr-sirene-unit">Common legal unit: SIREN {view.legalUnit.siren}</h3>
@@ -51,16 +53,16 @@ export function FrSireneEstablishments({route}:{route:Route}){
             <h4 id={'siret-'+row.siret}>SIRET {row.siret}</h4>
             <dl>
               <dt>NIC</dt><dd>{row.nic}</dd>
-              <dt>Register entry type</dt><dd>Secondary establishment</dd>
+              <dt>Register entry type</dt><dd>{frRegisterTypeLabel(row.registryType)}</dd>
               <dt>Registered municipality</dt><dd>{row.registryMunicipalityLabel}</dd>
               <dt>Registry creation date</dt><dd><time dateTime={row.registryCreationDate}>{row.registryCreationDate}</time></dd>
-              <ActivityCode value={row.activityCode}/>
+              {row.activityCode&&<ActivityCode value={row.activityCode}/>}
             </dl>
             <Capture source={source}/>
           </article>)}
         </section>
         <p>{view.sources.source}, published by {view.sources.publisher}, reports Sirene data from {view.sources.registryProducer}. <a href={view.sources.sireneDataset} target="_blank" rel="noreferrer">{view.sources.sireneDataLicence} (new tab)</a>. Only selected registry facts are displayed, not the response bodies or directory pages.</p>
-        <p>Exact original API response bytes were hashed on two matching captures beginning {view.sources.downloadStartedUtc.map((date,i)=><span key={date}>{i?' and ':''}<time dateTime={date}>{date}</time></span>)}. Annuaire directory pages were checked in the official index only; their HTML was not captured or hashed.</p>
+        <p>For the legal unit and the three earlier establishment entries, exact original API bytes were hashed on two matching captures beginning {view.sources.downloadStartedUtc.map((date,i)=><span key={date}>{i?' and ':''}<time dateTime={date}>{date}</time></span>)}. The additional entry audits give their own original capture date and digest. Annuaire directory pages were checked in the official index only; their HTML was not captured or hashed.</p>
       </>)}
   </section>;
 }

@@ -1,0 +1,40 @@
+[
+  {
+    "row": {
+      "siret": "30515140900136",
+      "nic": "00136",
+      "siren": "305151409",
+      "legalNameAsFiled": "DIAGNOSTICA STAGO",
+      "registryType": "registered_seat",
+      "registryMunicipalityLabel": "ASNIERES-SUR-SEINE",
+      "registryCreationDate": "2014-04-14"
+    },
+    "source": {
+      "queryKey": "30515140900136",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=30515140900136",
+      "sourceLocator": "results[0].matching_etablissements[0] for exact SIRET and parent results[0].siren",
+      "sha256": "614a4dd0749c13b67040859a0c636f42c5672425612bef14744d3cdc556223af",
+      "bytes": 4154,
+      "capturedOnUtc": "2026-12-02"
+    }
+  },
+  {
+    "row": {
+      "siret": "30515140900086",
+      "nic": "00086",
+      "siren": "305151409",
+      "legalNameAsFiled": "DIAGNOSTICA STAGO",
+      "registryType": "secondary_establishment",
+      "registryMunicipalityLabel": "SAINT-OUEN-L'AUMONE",
+      "registryCreationDate": "2003-12-01"
+    },
+    "source": {
+      "queryKey": "30515140900086",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=30515140900086",
+      "sourceLocator": "results[0].matching_etablissements[0] for exact SIRET and parent results[0].siren",
+      "sha256": "51466388742d2d54aeb8c6433d69034fd319bf0a63c4b7bf3594676d4dfa1659",
+      "bytes": 4180,
+      "capturedOnUtc": "2026-12-02"
+    }
+  }
+]
