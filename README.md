@@ -10,4 +10,4 @@ Public-source-only executive intelligence for life sciences groups; Stago is the
 - [Workstream backlog](BACKLOG.md) and [current status](STATUS.md)
 - [Data contract](docs/DATA_CONTRACT.md) and [decisions](docs/DECISIONS.md)
 
-**Live:** [Stago public demo](https://jhennessy-pharm3r.github.io/TradeIntelligence/), independently verified December 2, 2026 at 12:39 UTC. The executive brief shows 110 canonical findings from 40 public sources; the separate Organization, product, trade, and regulatory readers show additional reviewed evidence. Not client-ready V1. See [current status and deployment receipt](STATUS.md) and [next-phase priorities](docs/LAWRENCE_NEXT_PHASE_2026-12-02.md).
+**Live:** [Stago public demo](https://jhennessy-pharm3r.github.io/TradeIntelligence/), independently verified December 2, 2026 at 12:58 UTC. The executive brief shows 110 canonical findings from 40 public sources; the separate Products register makes 17 previously verified device identities searchable in-app. Not client-ready V1. See [current status and deployment receipt](STATUS.md) and [next-phase priorities](docs/LAWRENCE_NEXT_PHASE_2026-12-02.md).
