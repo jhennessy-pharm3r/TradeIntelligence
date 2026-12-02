@@ -41,7 +41,7 @@ function columnsForTable(kind:ProductObservationKind):AnalyticalColumn[]{
     defaultVisible:kind!=='decision'
   });
   if(kind.includes('di'))columns.push({key:'catalogue',label:'Catalogue number as filed',defaultVisible:false});
-  if(kind!=='catalogue')columns.push({key:'party',label:'Party as filed'},
+  if(kind!=='catalogue')columns.push({key:'party',label:kind==='canada'?'Name from MDALL company record':'Party as filed'},
     {key:'party_role',label:'Reported role',defaultVisible:false},
     {key:'date',label:kind.includes('di')?'Device publication':kind==='decision'?'FDA decision':kind==='canada'?'Device added':kind==='brazil'?'Registration publication':kind==='italy'?'Initial notification':'Licence issue'},{key:'date_type',label:'Date denotes',defaultVisible:false});
   columns.push({key:'jurisdiction',label:'Issuer jurisdiction',defaultVisible:false},
@@ -51,7 +51,7 @@ function columnsForTable(kind:ProductObservationKind):AnalyticalColumn[]{
 }
 function facetsForTable(kind:ProductObservationKind):AnalyticalFacet[]{
   if(kind==='catalogue')return [{key:'edition_or_model',label:'Publication edition'}];
-  return [{key:'party',label:'Party as filed'}];
+  return [{key:'party',label:kind==='canada'?'Name from MDALL company record':'Party as filed'}];
 }
 
 export function ProductAnalytics({release,route}:Props){
@@ -69,6 +69,14 @@ export function ProductAnalytics({release,route}:Props){
   const catalogue=cohorts.find(c=>c.id==='catalogue');
   const exactRefs=new Set(catalogue?.filtered.map(r=>r.cells.identifier)).size;
   const detail=active?.rows.find(r=>r.cohort==='supporting'&&r.id===inputs.get(observationKey)&&active.ids.has(r.id));
+  // Old CSV/JSON links from the supporting Canada table land on the exact promoted pair.
+  // No redirects for unknown or filtered-out rows or any other register.
+  const legacyCanada=selected==='canada'&&inputs.getAll(cohortKey).length===1&&inputs.getAll(observationKey).length===1
+    ?active?.rows.find(r=>r.kind==='canada'&&r.cohort==='canonical'&&active.ids.has(r.id)&&'mdall:'+r.sourceIdentifier===inputs.get(observationKey))
+    :undefined;
+  useEffect(()=>{
+    if(legacyCanada&&hash===location.hash&&legacyCanada.detailHref!==hash)location.replace(legacyCanada.detailHref);
+  },[legacyCanada?.detailHref,hash]);
   const detailNode=useRef<HTMLElement>(null);
   const anchorById=useRef<string|null>(null);
   useEffect(()=>{

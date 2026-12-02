@@ -11,11 +11,11 @@ test('Brazil source rows and exact controls remain separate at 320px without out
   await page.setViewportSize({width:320,height:850});
   await page.goto('/#/products?q=STA+Compact+Max');
   const brazil=page.getByRole('region',{name:'Brazil supporting equipment evidence'});
-  const canada=page.getByRole('region',{name:'Canada supporting equipment evidence'});
+  const canada=page.getByRole('region',{name:'Canada equipment source companions'});
   const rows=brazil.getByRole('region',{name:'Reviewed Anvisa registration rows'});
   const controls=brazil.getByRole('region',{name:'Checked exact commercial labels'});
   const entry=page.getByRole('region',{name:'Equipment records by regulator'}).getByRole('link',{name:'View Brazil supporting equipment evidence'});
-  const canadaEntry=page.getByRole('region',{name:'Equipment records by regulator'}).getByRole('link',{name:'View Canada supporting equipment evidence'});
+  const canadaEntry=page.getByRole('region',{name:'Equipment records by regulator'}).getByRole('link',{name:'View Canada equipment source companions'});
   const search=page.getByRole('search');
   const q=search.getByLabel('Search published evidence');
   const country=search.getByLabel('Evidence jurisdiction');
@@ -95,11 +95,11 @@ test('Brazil source rows and exact controls remain separate at 320px without out
   expect(script).not.toMatch(/CLASSE_RISCO|CNPJ_DETENTOR|NUMERO_PROCESSO|VALIDADE_REGISTRO_CADASTRO|catalogueMetadataHttpStatus|f211416c959c5d466389dc709b27d51f180428b5883d8c89180207054c68c3bc/);
 });
 
-test('Brazil and Canada keep their own records on the same page and neither enters exports',async({page})=>{
+test('Brazil and Canada stay distinct and Brazil stays out of canonical exports',async({page})=>{
   const brazil=page.getByRole('region',{name:'Brazil supporting equipment evidence'});
-  const canada=page.getByRole('region',{name:'Canada supporting equipment evidence'});
+  const canada=page.getByRole('region',{name:'Canada equipment source companions'});
   await page.goto('/#/products?q=STA+Compact+Max');
-  await page.getByRole('region',{name:'Equipment records by regulator'}).getByRole('link',{name:'View Canada supporting equipment evidence'}).click();
+  await page.getByRole('region',{name:'Equipment records by regulator'}).getByRole('link',{name:'View Canada equipment source companions'}).click();
   await expect(canada.getByRole('article')).toHaveCount(2);
   await expect(brazil).toHaveCount(0);
   await page.goBack();

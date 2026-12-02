@@ -16,14 +16,14 @@ for(const fixture of [
     await page.setViewportSize({width:fixture.width,height:840});
     await page.goto('/#/products');
     const nav=page.getByRole('region',{name:'Equipment records by regulator',exact:true});
-    const cards=nav.getByRole('list',{name:'Reviewed supporting registers'});
+    const cards=nav.getByRole('list',{name:'Reviewed source registers'});
     const listItems=cards.locator(':scope > li');
     await expect(listItems).toHaveCount(4);
     for(const grain of ['12 reviewed licence–device records','3 reviewed registration rows','10 reviewed type-and-identifier records','6 reviewed licence IDs']){
       await expect(cards.getByText(new RegExp(grain))).toBeVisible();
     }
-    await expect(nav).toContainText('not included in published counts or exports');
-    await expect(nav).toContainText('Do not add these counts together');
+    await expect(nav).toContainText('Other registers here contain supporting records outside published counts and exports');
+    await expect(nav).toContainText('Do not add unlike register units');
     await expect(page.getByRole('region',{name:fixture.reader,exact:true})).toHaveCount(0);
     const search=page.getByRole('search').getByLabel('Search published evidence');
     await context.setOffline(true);
@@ -69,7 +69,7 @@ for(const fixture of [
   });
 }
 
-test('product coverage navigation changes no canonical distribution bytes',()=>{
+test('product coverage navigation still serves the committed canonical distribution bytes',()=>{
   expect(readFileSync('dist/data/release.json')).toEqual(readFileSync('public/data/release.json'));
 });
 

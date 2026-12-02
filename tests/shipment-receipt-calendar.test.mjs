@@ -67,7 +67,7 @@ test('calendar rejects skipped or tampered upstream evidence instead of turning 
 
 test('existing canonical shipment count and output stay unchanged',()=>{
   const release=read('public/data/release.json');
-  assert.equal(createHash('sha256').update(release).digest('hex'),'ac39e06fb10e47ce14a5e444659dcc628f0b8eaf7f5fbfc928a5ae39bda4a644');
+  assert.equal(createHash('sha256').update(release).digest('hex'),'ce78d4e9a1db6e8b9040de3550693e6165c41e178059b5b5f9d94bc148d990d9');
   const data=JSON.parse(release);
   assert.equal(data.claims.filter(c=>c.topic==='trade').length,2);
   assert.ok(data.claims.filter(c=>c.topic==='trade').every(c=>c.grain==='FDA refusal line'));

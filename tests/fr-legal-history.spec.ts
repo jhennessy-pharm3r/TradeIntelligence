@@ -110,9 +110,9 @@ test('France exact deep links and exports expose no alternate identity, global a
   await expect(page.getByRole('button',{name:'Download JSON'})).toBeDisabled();
   await page.evaluate(()=>{location.hash='/evidence';});
   const exporter=page.getByRole('region',{name:'Download evidence in view'});
-  await expect(exporter.getByRole('status')).toHaveText('110 findings available to download.');
+  await expect(exporter.getByRole('status')).toHaveText('122 findings available to download.');
   const [download]=await Promise.all([page.waitForEvent('download'),exporter.getByRole('button',{name:'Download JSON'}).press('Enter')]);
   const text=readFileSync(await download.path(),'utf8');
-  expect(JSON.parse(text).row_count).toBe(110);
+  expect(JSON.parse(text).row_count).toBe(122);
   expect(text).not.toMatch(/401011168|GOSTA|A202602263205/);
 });

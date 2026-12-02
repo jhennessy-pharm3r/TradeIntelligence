@@ -79,7 +79,7 @@ test('Canada records stay scoped to Organization and do not replace MDALL, other
     ['/organization?country=GB','United Kingdom company register evidence'],
     ['/organization?country=PK','Pakistan supporting source evidence'],
     ['/organization?country=CA&record=org-hemosonics',''],
-    ['/products?country=CA','Canada supporting equipment evidence'],
+    ['/products?country=CA','Canada equipment source companions'],
     ['/partners?country=CA',''],['/trade?country=CA',''],['/overview?country=CA',''],
     ['/evidence?q=2016-07-04&country=CA',''],
   ]){

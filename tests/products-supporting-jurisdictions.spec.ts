@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 
-test('Products jurisdiction filter opens all four supporting registers and keeps query and scope',async({page,context})=>{
+test('Products jurisdiction filter opens the Canada source companion and other supporting registers and keeps query and scope',async({page,context})=>{
   const outbound:string[]=[];
   await context.route('**/*',route=>{
     if(new URL(route.request().url()).hostname==='127.0.0.1')return route.continue();
@@ -10,9 +10,10 @@ test('Products jurisdiction filter opens all four supporting registers and keeps
   const filter=page.getByLabel('Evidence jurisdiction');
   await page.goto('/#/products?q=STA');
   const choices=filter.locator('optgroup[label="Supporting product records"] option');
-  await expect(choices).toHaveText(['Brazil','Canada','Italy','New Zealand','Taiwan']);
+  await expect(choices).toHaveText(['Brazil','Italy','New Zealand','Taiwan']);
+  await expect(filter.locator('option[value=CA]')).toHaveCount(1);
   for(const [code,region] of [
-    ['BR','Brazil supporting equipment evidence'],['CA','Canada supporting equipment evidence'],
+    ['BR','Brazil supporting equipment evidence'],['CA','Canada equipment source companions'],
     ['IT','Italy Ministry of Health instrument register records'],
     ['TW','Taiwan FDA instrument licence records'],
   ] as const){

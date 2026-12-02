@@ -56,7 +56,7 @@ for(const width of [320,1440]){
     await page.evaluate(()=>location.hash='#/evidence');
     await expect(page.getByRole('button',{name:'Download JSON',exact:true})).toBeEnabled();
     const [dl]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Download JSON',exact:true}).press('Enter')]);
-    expect(JSON.parse(readFileSync((await dl.path())!,'utf8')).row_count).toBe(110);
+    expect(JSON.parse(readFileSync((await dl.path())!,'utf8')).row_count).toBe(122);
     expect(outward).toEqual([]);expect(errors).toEqual([]);
   });
 }

@@ -16,14 +16,14 @@ const newIds=new Set(all.map(di=>'gudid-'+di));
 const sha=b=>createHash('sha256').update(b).digest('hex');
 
 test('prior 107 claims, 37 sources and five inputs preserve exact field identity and ordering',()=>{
-  assert.equal(sha(JSON.stringify(r.claims.filter(c=>!newIds.has(c.id)))),'1213a8c9b3d2e65496a009b20a726a0e4ad97aa120622de82eec0be9733ef9f2');
-  assert.equal(sha(JSON.stringify(r.sources.filter(s=>!newIds.has(s.id)))),'fa48e9a3083f371ea51351ccc758ac6f1f03fd0b816019c1bebc033ed90723cb');
-  assert.equal(sha(JSON.stringify(r.inputs.filter(p=>p.path!==equipmentOptionReceiptPin.path))),'baef855a51f23da30cf96832a89fc5adf5dd485c01f45059f8a0cd75c7eb9c2e');
-  assert.deepEqual(r.inputs.at(-1),equipmentOptionReceiptPin);
+  assert.equal(sha(JSON.stringify(r.claims.slice(0,110).filter(c=>!newIds.has(c.id)))),'1213a8c9b3d2e65496a009b20a726a0e4ad97aa120622de82eec0be9733ef9f2');
+  assert.equal(sha(JSON.stringify(r.sources.slice(0,40).filter(s=>!newIds.has(s.id)))),'fa48e9a3083f371ea51351ccc758ac6f1f03fd0b816019c1bebc033ed90723cb');
+  assert.equal(sha(JSON.stringify(r.inputs.slice(0,6).filter(p=>p.path!==equipmentOptionReceiptPin.path))),'baef855a51f23da30cf96832a89fc5adf5dd485c01f45059f8a0cd75c7eb9c2e');
+  assert.deepEqual(r.inputs[5],equipmentOptionReceiptPin);
   assert.equal(sha(pin),equipmentOptionReceiptPin.sha256);
-  assert.equal(r.claims.length,110);
-  assert.equal(r.sources.length,40);
-  assert.equal(r.receipt.downloaded,27);
+  assert.equal(r.claims.length,122);
+  assert.equal(r.sources.length,50);
+  assert.equal(r.receipt.downloaded,37);
   const udi=r.claims.filter(c=>c.udiScope);
   assert.equal(new Set(udi.map(c=>c.originalId)).size,11);
   assert.equal(new Set(udi.map(c=>c.udiScope.publicRecordKey)).size,11);

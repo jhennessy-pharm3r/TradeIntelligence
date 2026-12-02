@@ -1,3 +1,4 @@
+import {mdallClaims,mdallSources,mdallProjectionPin,mdallReceiptPins} from '../src/mdall-policy.ts';
 import {insertSource,insertRows,insertClaim} from '../src/vn-equipment-insert-policy.ts';
 import {orderCatalogueClaims,orderCatalogueSource2024,orderCatalogueSource2025} from '../src/catalogue-order-policy.ts';
 import {decisionSource,decisionRows,decisionClaim} from '../src/decision-policy.ts';
@@ -238,6 +239,19 @@ for(const row of insertRows){
     throw Error('No distinct matched catalogue identifier for indexed insert '+row.ref);
   claims.push(claim);
 }
+// Previously captured original responses, not new acquisition by release assembly.
+if(h(readFileSync(mdallProjectionPin.path))!==mdallProjectionPin.sha256||
+   mdallReceiptPins.some(pin=>h(readFileSync(pin.path))!==pin.sha256))throw Error('MDALL reviewed projection or receipt changed');
+for(const source of mdallSources){
+  if(sourceMap.has(source.id)||[...sourceMap.values()].some(s=>s.url===source.url&&s.sha256===source.sha256))
+    throw Error('Duplicate MDALL source '+source.id);
+  sourceMap.set(source.id,source);
+}
+for(const row of mdallClaims){
+  if(claims.some(c=>c.id===row.id||c.grain===row.grain&&c.originalId===row.originalId)||
+     !mdallSources.some(s=>s.id===row.sourceId))throw Error('Duplicate or unpinned MDALL pair '+row.id);
+  claims.push(row);
+}
 const sources=[...sourceMap.values()];
 const refusalArchives=g.import_refusals.archives;
 const shipmentPeriods=g.shipment_details.periods;
@@ -255,13 +269,13 @@ const coverage=baseline.coverage.map(x=>({
  status:claims.some(c=>c.topic===x.topic)?'pilot':'not_assessed',
  scope:({
   organization:'Pilot evidence: dated Stago Group ownership milestones, selected group affiliations, subsidiaries, acquisitions, a merger, a former name, market history and product-specific group roles. Not a full ownership, corporate or facility registry.',
-  products:'Pilot evidence: 30 distinct references in 57 selected observations across four catalogue files plus eleven selected U.S. AccessGUDID identity records (four software records across two catalogue numbers and seven equipment records with no catalogue number in the source) and nine dated U.S. FDA decision records (one historical pilot and eight reviewed JPA records), and three indexed Vietnam product inserts. Publication regions are not regulatory jurisdictions or evidence of local sale or authorization.',
+  products:'Pilot evidence: 30 distinct references in 57 selected observations across four catalogue files plus eleven selected U.S. AccessGUDID identity records (four software records across two catalogue numbers and seven equipment records with no catalogue number in the source) and nine dated U.S. FDA decision records (one historical pilot and eight reviewed JPA records), three indexed Vietnam product inserts and twelve equipment licence–device observations from nine Health Canada parent licences. MDALL pairs are not current authorization and are not added to REF or device totals. Publication regions are not regulatory jurisdictions or evidence of local sale or authorization.',
   trade:'Two FDA refusal lines independently replayed from original archives. No Shipment Details observations or refusal rates are published.',
   partners:'No verified external partners are admitted yet. A role in a filing or distribution listing does not establish group affiliation or independence. Group roles are in Organization; roles with unverified affiliation remain in Product Passports or the Evidence Library.'
  })[x.topic]??x.scope
 }));
 const asOf=[baseline.asOf,...sources.map(s=>s.retrievedAt.slice(0,10))].sort().at(-1);
-const release={...baseline,schemaVersion:'0.11',asOf,tradeCoverage,sources,claims,coverage,receipt:{sourceRecords:sources.length,downloaded:sources.filter(s=>s.accessMethod==='original-bytes').length,parsed:claims.length,rejected:0,published:claims.length,command:'node scripts/build-integrated-pilot.mjs'},inputs:[...Object.values(manifest),...udiReceiptPins]};
+const release={...baseline,schemaVersion:'0.12',asOf,tradeCoverage,sources,claims,coverage,receipt:{sourceRecords:sources.length,downloaded:sources.filter(s=>s.accessMethod==='original-bytes').length,parsed:claims.length,rejected:0,published:claims.length,command:'node scripts/build-integrated-pilot.mjs'},inputs:[...Object.values(manifest),...udiReceiptPins,...mdallReceiptPins]};
 release.releaseId='integrated-'+release.asOf+'-'+h(JSON.stringify(release)).slice(0,12);
 writeFileSync(ref,JSON.stringify(release,null,2)+'\n');
 console.log(release.releaseId,release.receipt);

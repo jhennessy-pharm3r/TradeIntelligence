@@ -62,17 +62,17 @@ test('table exports exact filtered rows and visible columns with metadata, null,
   assert.match(csv,/"supporting","One exact receipt row","pin","1"/);
 });
 
-test('actual release: 110 published findings, 40 distinct matching source rows and six unpooled reviewed leads',()=>{
+test('actual release: 122 published findings, 50 distinct matching source rows and six unpooled reviewed leads',()=>{
   const selected=selectClaims(frozen,route);
   const findings=canonicalFindingRows(frozen,route,selected), sources=canonicalSourceRows(frozen,route,selected), held=heldEvidenceRows(route);
-  assert.equal(findings.length,110);
-  assert.equal(sources.length,40);
-  assert.equal(sources.filter(x=>x.cells.source_class==='Original bytes verified').length,27);
+  assert.equal(findings.length,122);
+  assert.equal(sources.length,50);
+  assert.equal(sources.filter(x=>x.cells.source_class==='Original bytes verified').length,37);
   assert.equal(sources.reduce((sum,x)=>sum+x.cells.findings,0),findings.length);
   assert.equal(held.length,6);
   assert(held.every(x=>!findings.some(y=>y.id===x.id)));
   assert(held.every(x=>String(x.cells.status).startsWith('Held')));
-  assert.equal(new Set(findings.map(x=>x.id)).size,110);
+  assert.equal(new Set(findings.map(x=>x.id)).size,122);
   assert(findings.some(x=>x.cells.record_date===null));
   assert.deepEqual(evidenceExportRows(frozen,route).map(r=>r.claim_id),findings.map(x=>x.id));
   const registered={...route,jurisdiction:'FR',q:'STAGO'};

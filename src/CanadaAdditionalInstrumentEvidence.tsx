@@ -20,7 +20,7 @@ export function CanadaAdditionalInstrumentEvidence({rows,companies,capturedOn}:{
   return <section aria-labelledby="canada-mdall-instruments">
     <h3 id="canada-mdall-instruments">Additional MDALL instrument records</h3>
     <p>These are separately reviewed licence–device records, captured <MdallDate date={capturedOn}/>. Each filed label identifies an instrument or analyzer. “CLASS 2” and “CLASS 3” are part of two printed names, not risk-class assessments. No label identifiers were reviewed in this cohort.</p>
-    <p>The named company is listed on the parent licence. This does not establish who manufactured or owns a device. A repeated label or parent licence is not a device match.</p>
+    <p>The parent licence records a company ID; the separate MDALL company record provides the name. This does not establish who manufactured or owns a device. A repeated label or parent licence is not a device match.</p>
     {rows.map(row=>{
       const {device:d,licence:l}=row;
       const company=companyById.get(row.filedCompanyId);
@@ -29,7 +29,8 @@ export function CanadaAdditionalInstrumentEvidence({rows,companies,capturedOn}:{
         <h4 id={id}>{d.trade_name} · licence {l.original_licence_no}</h4>
         <dl>
           <dt>MDALL internal device ID</dt><dd>{d.device_id}</dd>
-          <dt>Company on parent licence</dt><dd>{company?.company_name} (MDALL company ID {l.company_id})</dd>
+          <dt>Company ID recorded on parent licence</dt><dd>{l.company_id}</dd>
+          <dt>Name in separate company record</dt><dd>{company?.company_name??'Not shown in the reviewed company record'}</dd>
           <dt>Licence first-issue date</dt><dd><MdallDate date={l.first_licence_status_dt}/></dd>
           <dt>Licence end-date field</dt><dd><MdallDate date={l.end_date}/></dd>
           <dt>Device added to this licence</dt><dd><MdallDate date={d.first_licence_dt}/></dd>

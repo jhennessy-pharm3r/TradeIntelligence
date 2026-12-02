@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "releaseId": "integrated-2026-12-02-1c67106a88e6",
-  "releaseSha256": "ac39e06fb10e47ce14a5e444659dcc628f0b8eaf7f5fbfc928a5ae39bda4a644",
+  "releaseId": "integrated-2026-12-02-5a2bebfabeba",
+  "releaseSha256": "ce78d4e9a1db6e8b9040de3550693e6165c41e178059b5b5f9d94bc148d990d9",
   "rightsPolicy": "link-only",
-  "sourceCount": 40,
-  "claimCount": 110,
+  "sourceCount": 50,
+  "claimCount": 122,
   "classes": [
     {
       "id": "fda-historical-decision",
@@ -332,6 +332,32 @@
         "dateField": "Displayed signature date",
         "dateValue": "2022-11-02",
         "readerHeading": "Indexed product insert facts"
+      }
+    },
+    {
+      "id": "canadian-licence-device-api",
+      "label": "Original Health Canada equipment licence–device response",
+      "accessMethod": "original-bytes",
+      "sourceIds": [
+        "mdall-ca-name-sta-compact-max",
+        "mdall-ca-name-sta-r-max",
+        "mdall-ca-device-546856",
+        "mdall-ca-device-550269",
+        "mdall-ca-device-240324",
+        "mdall-ca-device-217551",
+        "mdall-ca-device-225745",
+        "mdall-ca-device-540434",
+        "mdall-ca-device-531221",
+        "mdall-ca-device-543568"
+      ],
+      "representative": {
+        "sourceId": "mdall-ca-name-sta-r-max",
+        "claimId": "product-ca-mdall-69138-812253",
+        "entryRoute": "#/products?q=69138%2F812253&country=CA",
+        "recordRoute": "#/products?q=69138%2F812253&country=CA&record=product-ca-mdall-69138-812253",
+        "dateField": "Device added to the parent licence",
+        "dateValue": "2015-12-31",
+        "readerHeading": "Health Canada licence and device evidence"
       }
     }
   ]

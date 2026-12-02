@@ -17,7 +17,7 @@ type Definition={
 
 const registers:Definition[]=[
   {
-    jurisdiction:'CA',country:'Canada',entry:'View Canada supporting equipment evidence',
+    jurisdiction:'CA',country:'Canada',entry:'View Canada equipment source companions',
     dataset:'Medical Devices Active Licence Listing (MDALL)',grain:'One exact licence and device pair',
     singular:'licence–device record',plural:'licence–device records',
     limit:'Licence and device dates are separate; a removal does not establish licence end or current status.',

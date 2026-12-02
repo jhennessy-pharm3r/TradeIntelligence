@@ -20,8 +20,8 @@ test('preserves separate grain, fixed receipt date, null vs known zero, and cano
   assert.deepEqual(rows.map(x=>[x.cells.jurisdiction,x.cells.records_assessed,x.cells.admitted]),[
     ['Singapore',20860,0],['Hong Kong',null,0],['South Korea',null,0],
   ]);
-  assert.equal(release.sources.length,40);
-  assert.equal(release.claims.length,110);
+  assert.equal(release.sources.length,50);
+  assert.equal(release.claims.length,122);
   for(const r of rows){
     assert(!release.claims.some(c=>c.id===r.id));
     assert(!release.sources.some(s=>s.id===r.id));

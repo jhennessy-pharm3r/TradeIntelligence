@@ -23,6 +23,7 @@ const productGroups=[
   ['udi','AccessGUDID identities','One published primary DI on an exact reported device record.',c=>!!c.udiScope],
   ['decision','FDA 510(k) decisions','One historical FDA 510(k) decision record.',c=>c.grain==='FDA 510(k) decision'],
   ['other-decision','Other FDA decision','One separate historical FDA premarket decision.',c=>c.grain==='FDA premarket decision'],
+  ['mdall','Canadian licence–device records','One original Health Canada licence/device pair, not one product or current authorization.',c=>!!c.mdallScope],
   ['insert','Officially indexed inserts','One source-indexed attachment observation, not a verified original attachment.',c=>!!c.insertScope],
 ] satisfies [string,string,string,(c:Claim)=>boolean][];
 const orgGroups=[
@@ -86,7 +87,7 @@ export function getDashboardScope(release:Release,route:Route,visible:Claim[]):D
           stat('org-geography','Evidence jurisdictions',new Set(visible.flatMap(c=>c.jurisdiction?[c.jurisdiction]:[])).size,'Unique named issuer/evidence jurisdictions; not locations or current footprint.')],
         chart:{id:'org-grains',title:'Organization evidence by type',scope:'Mutually exclusive groups of scoped claims.',rows:groups(orgGroups,visible)}});
     case 'products':
-      return scoped({summary:inView+' Catalogue references, device identifiers, decisions and supporting country registers remain distinct.',
+      return scoped({summary:inView+' Catalogue references, device identifiers, decisions and country registers remain distinct.',
         metrics:[stat('products-docs','Product findings',visible.length,'Distinct approved Products findings in the current view.','#dashboard-analytical-register'),
           stat('products-refs','Catalogue REF strings',new Set(visible.filter(c=>!!c.catalogueScope).map(c=>c.relatedKey)).size,'One count per distinct exact REF among scoped catalogue observations, across editions.'),
           stat('products-materials','Formulation coverage',null,'No company-wide formulation denominator is established. Do not infer ingredients from product or assay names.','#dashboard-methodology')],

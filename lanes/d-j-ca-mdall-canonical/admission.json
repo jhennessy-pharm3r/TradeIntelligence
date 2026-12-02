@@ -1,0 +1,432 @@
+{
+  "schema": "ca-mdall-canonical-ordinary-1",
+  "licenceUrl": "https://open.canada.ca/open-government-licence-canada",
+  "sources": [
+    {
+      "id": "mdall-ca-name-sta-compact-max",
+      "title": "MDALL captured device name response",
+      "publisher": "Health Canada — Medical Devices Active Licence Listing",
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?device_name=STA+COMPACT+MAX&type=json",
+      "retrievedAt": "2026-12-02T00:42:24Z",
+      "sha256": "f92aa69737caa355cf75d1838ba188f608db8c9cd640bee1f84d3a37630fa72b",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "mdall-ca-name-sta-r-max",
+      "title": "MDALL captured device name response",
+      "publisher": "Health Canada — Medical Devices Active Licence Listing",
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?device_name=STA+R+MAX&type=json",
+      "retrievedAt": "2026-12-02T00:42:24Z",
+      "sha256": "626b0965ce6a919c778305c1fcfd0391945ca7e292a41a6e39fe6c92e664d9d2",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "mdall-ca-device-546856",
+      "title": "MDALL captured exact device response",
+      "publisher": "Health Canada — Medical Devices Active Licence Listing",
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?id=546856&type=json",
+      "retrievedAt": "2026-12-02",
+      "sha256": "269bf3e9e957cb656a031256f3ccba90a129cc3ecc0fd661955d4af4698d5cd8",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "mdall-ca-device-550269",
+      "title": "MDALL captured exact device response",
+      "publisher": "Health Canada — Medical Devices Active Licence Listing",
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?id=550269&type=json",
+      "retrievedAt": "2026-12-02",
+      "sha256": "eb45a0d10cd596d8392c1d950687a872f858303a5d7542af73bd00fd341cd508",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "mdall-ca-device-240324",
+      "title": "MDALL captured exact device response",
+      "publisher": "Health Canada — Medical Devices Active Licence Listing",
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?id=240324&type=json",
+      "retrievedAt": "2026-12-02",
+      "sha256": "5bd45c4f38c6adda0111d6b2cf3a4fb1830842ac73f3bec38fdf4fe03e5161d4",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "mdall-ca-device-217551",
+      "title": "MDALL captured exact device response",
+      "publisher": "Health Canada — Medical Devices Active Licence Listing",
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?id=217551&type=json",
+      "retrievedAt": "2026-12-02",
+      "sha256": "651a28166630b3951a71083b4f7abf92aefa77ab94a6d17da538942a6a418acd",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "mdall-ca-device-225745",
+      "title": "MDALL captured exact device response",
+      "publisher": "Health Canada — Medical Devices Active Licence Listing",
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?id=225745&type=json",
+      "retrievedAt": "2026-12-02",
+      "sha256": "7bd0120bef68946091e1391b33ed3598dd30cd63c42d4afe8ecdb5c326f692b2",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "mdall-ca-device-540434",
+      "title": "MDALL captured exact device response",
+      "publisher": "Health Canada — Medical Devices Active Licence Listing",
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?id=540434&type=json",
+      "retrievedAt": "2026-12-02",
+      "sha256": "e151c35df374a43a3a182a70eccffae1c6548c25a4c9cdcebf0a0ac9f4edcef1",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "mdall-ca-device-531221",
+      "title": "MDALL captured exact device response",
+      "publisher": "Health Canada — Medical Devices Active Licence Listing",
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?id=531221&type=json",
+      "retrievedAt": "2026-12-02",
+      "sha256": "926415a3fe094d67d39d29bd1df1e76873e82946315f0018f481ec208f4fe3d6",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    },
+    {
+      "id": "mdall-ca-device-543568",
+      "title": "MDALL captured exact device response",
+      "publisher": "Health Canada — Medical Devices Active Licence Listing",
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?id=543568&type=json",
+      "retrievedAt": "2026-12-02",
+      "sha256": "495de0bcd330a02f043a9926092afd90e6cb9a34e79c07fe500b2495db09a98c",
+      "rights": "link-only",
+      "accessMethod": "original-bytes"
+    }
+  ],
+  "rows": [
+    {
+      "licenceNumber": 14320,
+      "deviceId": 1007616,
+      "deviceLabel": "STA COMPACT MAX",
+      "filedCompanyId": 103099,
+      "filedCompanyName": "DIAGNOSTICA STAGO SAS",
+      "deviceAdded": "2019-01-04",
+      "deviceRemoved": null,
+      "parentFirstIssue": "1999-11-10",
+      "parentEnd": null,
+      "parentRefresh": "2026-11-30",
+      "sourceId": "mdall-ca-name-sta-compact-max",
+      "locator": "Device name response; zero-based result index 0",
+      "companion": "four-prior-records",
+      "parentAudit": {
+        "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=14320&lang=en&type=json",
+        "sha256": "954d491c6bc1249c9e9b5446dd25721739b0e606694e9c3cf7a628b300b36f74",
+        "retrievedAt": "2026-12-02T00:41:36Z",
+        "locator": "Exact parent licence response, root object"
+      },
+      "companyAudit": {
+        "url": "https://health-products.canada.ca/api/medical-devices/company/?id=103099&type=json",
+        "sha256": "4af6120fa64e6c4ef4d6486be104619c28b7fd8d4272c07890012a6b314b6c40",
+        "retrievedAt": "2026-12-02T00:40:49Z",
+        "locator": "Exact company response, root object"
+      }
+    },
+    {
+      "licenceNumber": 14329,
+      "deviceId": 591477,
+      "deviceLabel": "STA COMPACT MAX",
+      "filedCompanyId": 103099,
+      "filedCompanyName": "DIAGNOSTICA STAGO SAS",
+      "deviceAdded": "2013-07-31",
+      "deviceRemoved": null,
+      "parentFirstIssue": "1999-11-10",
+      "parentEnd": null,
+      "parentRefresh": "2026-11-30",
+      "sourceId": "mdall-ca-name-sta-compact-max",
+      "locator": "Device name response; zero-based result index 1",
+      "companion": "four-prior-records",
+      "parentAudit": {
+        "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=14329&lang=en&type=json",
+        "sha256": "4d66006bb7e460b012d766442d6871be918c5e6b365292fb0794b907e02d6b39",
+        "retrievedAt": "2026-12-02T00:41:36Z",
+        "locator": "Exact parent licence response, root object"
+      },
+      "companyAudit": {
+        "url": "https://health-products.canada.ca/api/medical-devices/company/?id=103099&type=json",
+        "sha256": "4af6120fa64e6c4ef4d6486be104619c28b7fd8d4272c07890012a6b314b6c40",
+        "retrievedAt": "2026-12-02T00:40:49Z",
+        "locator": "Exact company response, root object"
+      }
+    },
+    {
+      "licenceNumber": 69138,
+      "deviceId": 812253,
+      "deviceLabel": "STA R MAX",
+      "filedCompanyId": 103099,
+      "filedCompanyName": "DIAGNOSTICA STAGO SAS",
+      "deviceAdded": "2015-12-31",
+      "deviceRemoved": "2017-03-29",
+      "parentFirstIssue": "2005-08-22",
+      "parentEnd": null,
+      "parentRefresh": "2026-11-30",
+      "sourceId": "mdall-ca-name-sta-r-max",
+      "locator": "Device name response; zero-based result index 1",
+      "companion": "four-prior-records",
+      "parentAudit": {
+        "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=69138&lang=en&type=json",
+        "sha256": "3b750df71a20fcd7497fe637c69c539a0a6e49070316da2767856f3629936cfa",
+        "retrievedAt": "2026-12-02T00:42:48Z",
+        "locator": "Exact parent licence response, root object"
+      },
+      "companyAudit": {
+        "url": "https://health-products.canada.ca/api/medical-devices/company/?id=103099&type=json",
+        "sha256": "4af6120fa64e6c4ef4d6486be104619c28b7fd8d4272c07890012a6b314b6c40",
+        "retrievedAt": "2026-12-02T00:40:49Z",
+        "locator": "Exact company response, root object"
+      }
+    },
+    {
+      "licenceNumber": 97027,
+      "deviceId": 812253,
+      "deviceLabel": "STA R MAX",
+      "filedCompanyId": 103099,
+      "filedCompanyName": "DIAGNOSTICA STAGO SAS",
+      "deviceAdded": "2020-01-06",
+      "deviceRemoved": null,
+      "parentFirstIssue": "2016-06-17",
+      "parentEnd": null,
+      "parentRefresh": "2026-11-30",
+      "sourceId": "mdall-ca-name-sta-r-max",
+      "locator": "Device name response; zero-based result index 0",
+      "companion": "four-prior-records",
+      "parentAudit": {
+        "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=97027&lang=en&type=json",
+        "sha256": "1b21a304262b4e990b081b808af6380d319ff8e7c03b8210e82ade7b721c77e3",
+        "retrievedAt": "2026-12-02T00:41:05Z",
+        "locator": "Exact parent licence response, root object"
+      },
+      "companyAudit": {
+        "url": "https://health-products.canada.ca/api/medical-devices/company/?id=103099&type=json",
+        "sha256": "4af6120fa64e6c4ef4d6486be104619c28b7fd8d4272c07890012a6b314b6c40",
+        "retrievedAt": "2026-12-02T00:40:49Z",
+        "locator": "Exact company response, root object"
+      }
+    },
+    {
+      "licenceNumber": 14320,
+      "deviceId": 546856,
+      "deviceLabel": "STA SYSTEM - STA COMPACT INSTRUMENT CLASS 2",
+      "filedCompanyId": 103099,
+      "filedCompanyName": "DIAGNOSTICA STAGO SAS",
+      "deviceAdded": "2010-03-15",
+      "deviceRemoved": "2019-01-04",
+      "parentFirstIssue": "1999-11-10",
+      "parentEnd": null,
+      "parentRefresh": "2026-12-01",
+      "sourceId": "mdall-ca-device-546856",
+      "locator": "Exact device-ID response, root object",
+      "companion": "eight-prior-records",
+      "parentAudit": {
+        "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=14320&lang=en&type=json",
+        "sha256": "7be96f51d303dd3a8a867c523bf5f620f5c520414047874bdfc5f74cc9a51cfb",
+        "retrievedAt": "2026-12-02",
+        "locator": "Exact parent licence response, root object"
+      },
+      "companyAudit": {
+        "url": "https://health-products.canada.ca/api/medical-devices/company/?id=103099&type=json",
+        "sha256": "4af6120fa64e6c4ef4d6486be104619c28b7fd8d4272c07890012a6b314b6c40",
+        "retrievedAt": "2026-12-02",
+        "locator": "Exact company response, root object"
+      }
+    },
+    {
+      "licenceNumber": 14329,
+      "deviceId": 550269,
+      "deviceLabel": "STA COAGULATION SYSTEM - STA COMPACT INSTRUMENT CLASS 3",
+      "filedCompanyId": 103099,
+      "filedCompanyName": "DIAGNOSTICA STAGO SAS",
+      "deviceAdded": "2010-06-03",
+      "deviceRemoved": null,
+      "parentFirstIssue": "1999-11-10",
+      "parentEnd": null,
+      "parentRefresh": "2026-12-01",
+      "sourceId": "mdall-ca-device-550269",
+      "locator": "Exact device-ID response, root object",
+      "companion": "eight-prior-records",
+      "parentAudit": {
+        "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=14329&lang=en&type=json",
+        "sha256": "342cee920df6e14536c0687e6e39826514bbdb8b4e78584064eab321a0ea0b7f",
+        "retrievedAt": "2026-12-02",
+        "locator": "Exact parent licence response, root object"
+      },
+      "companyAudit": {
+        "url": "https://health-products.canada.ca/api/medical-devices/company/?id=103099&type=json",
+        "sha256": "4af6120fa64e6c4ef4d6486be104619c28b7fd8d4272c07890012a6b314b6c40",
+        "retrievedAt": "2026-12-02",
+        "locator": "Exact company response, root object"
+      }
+    },
+    {
+      "licenceNumber": 63771,
+      "deviceId": 240324,
+      "deviceLabel": "AMAX DESTINY PLUS COAGULATION ANALYZER",
+      "filedCompanyId": 131868,
+      "filedCompanyName": "TCOAG IRELAND LIMITED",
+      "deviceAdded": "2007-12-27",
+      "deviceRemoved": "2019-09-06",
+      "parentFirstIssue": "2004-02-16",
+      "parentEnd": "2019-09-06",
+      "parentRefresh": "2026-12-01",
+      "sourceId": "mdall-ca-device-240324",
+      "locator": "Exact device-ID response, root object",
+      "companion": "eight-prior-records",
+      "parentAudit": {
+        "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=63771&lang=en&type=json",
+        "sha256": "fc071203e6ece4ff8f4995a07b7e51589f98db23a4608c54fc3f5ef3b813ff42",
+        "retrievedAt": "2026-12-02",
+        "locator": "Exact parent licence response, root object"
+      },
+      "companyAudit": {
+        "url": "https://health-products.canada.ca/api/medical-devices/company/?id=131868&type=json",
+        "sha256": "f56f67c25c5f865afe51c14a3a07a0556a6d80ff50b341ee9b0c30a519c6706f",
+        "retrievedAt": "2026-12-02",
+        "locator": "Exact company response, root object"
+      }
+    },
+    {
+      "licenceNumber": 69138,
+      "deviceId": 217551,
+      "deviceLabel": "STA-R EVOLUTION SYSTEM - ANALYSER",
+      "filedCompanyId": 103099,
+      "filedCompanyName": "DIAGNOSTICA STAGO SAS",
+      "deviceAdded": "2005-08-22",
+      "deviceRemoved": "2024-11-19",
+      "parentFirstIssue": "2005-08-22",
+      "parentEnd": null,
+      "parentRefresh": "2026-12-01",
+      "sourceId": "mdall-ca-device-217551",
+      "locator": "Exact device-ID response, root object",
+      "companion": "eight-prior-records",
+      "parentAudit": {
+        "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=69138&lang=en&type=json",
+        "sha256": "97f192ae9e03fb38fa7cd7ebd85901c944cea88cbebaae6b6a824e43c576af4f",
+        "retrievedAt": "2026-12-02",
+        "locator": "Exact parent licence response, root object"
+      },
+      "companyAudit": {
+        "url": "https://health-products.canada.ca/api/medical-devices/company/?id=103099&type=json",
+        "sha256": "4af6120fa64e6c4ef4d6486be104619c28b7fd8d4272c07890012a6b314b6c40",
+        "retrievedAt": "2026-12-02",
+        "locator": "Exact company response, root object"
+      }
+    },
+    {
+      "licenceNumber": 72389,
+      "deviceId": 225745,
+      "deviceLabel": "STA-R EVOLUTION SYSTEM - INSTRUMENT",
+      "filedCompanyId": 103099,
+      "filedCompanyName": "DIAGNOSTICA STAGO SAS",
+      "deviceAdded": "2006-09-26",
+      "deviceRemoved": "2025-05-26",
+      "parentFirstIssue": "2006-09-26",
+      "parentEnd": null,
+      "parentRefresh": "2026-12-01",
+      "sourceId": "mdall-ca-device-225745",
+      "locator": "Exact device-ID response, root object",
+      "companion": "eight-prior-records",
+      "parentAudit": {
+        "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=72389&lang=en&type=json",
+        "sha256": "19c2063558adfad3e45572bae373019561da6e52b66b8c12da4bf9e52ab7af19",
+        "retrievedAt": "2026-12-02",
+        "locator": "Exact parent licence response, root object"
+      },
+      "companyAudit": {
+        "url": "https://health-products.canada.ca/api/medical-devices/company/?id=103099&type=json",
+        "sha256": "4af6120fa64e6c4ef4d6486be104619c28b7fd8d4272c07890012a6b314b6c40",
+        "retrievedAt": "2026-12-02",
+        "locator": "Exact company response, root object"
+      }
+    },
+    {
+      "licenceNumber": 81122,
+      "deviceId": 540434,
+      "deviceLabel": "STA SATELLITE - ANALYZER",
+      "filedCompanyId": 103099,
+      "filedCompanyName": "DIAGNOSTICA STAGO SAS",
+      "deviceAdded": "2009-11-04",
+      "deviceRemoved": "2019-01-10",
+      "parentFirstIssue": "2009-11-04",
+      "parentEnd": null,
+      "parentRefresh": "2026-12-01",
+      "sourceId": "mdall-ca-device-540434",
+      "locator": "Exact device-ID response, root object",
+      "companion": "eight-prior-records",
+      "parentAudit": {
+        "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=81122&lang=en&type=json",
+        "sha256": "40a48e04003215e3b4656ecc8454ae1d4af203e2ec5ffeb48952335205669ba0",
+        "retrievedAt": "2026-12-02",
+        "locator": "Exact parent licence response, root object"
+      },
+      "companyAudit": {
+        "url": "https://health-products.canada.ca/api/medical-devices/company/?id=103099&type=json",
+        "sha256": "4af6120fa64e6c4ef4d6486be104619c28b7fd8d4272c07890012a6b314b6c40",
+        "retrievedAt": "2026-12-02",
+        "locator": "Exact company response, root object"
+      }
+    },
+    {
+      "licenceNumber": 82155,
+      "deviceId": 531221,
+      "deviceLabel": "DESTINY MAX - INSTRUMENT",
+      "filedCompanyId": 131868,
+      "filedCompanyName": "TCOAG IRELAND LIMITED",
+      "deviceAdded": "2010-03-02",
+      "deviceRemoved": "2020-09-30",
+      "parentFirstIssue": "2010-03-02",
+      "parentEnd": "2020-09-30",
+      "parentRefresh": "2026-12-01",
+      "sourceId": "mdall-ca-device-531221",
+      "locator": "Exact device-ID response, root object",
+      "companion": "eight-prior-records",
+      "parentAudit": {
+        "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=82155&lang=en&type=json",
+        "sha256": "0adee3aba39c3b47a9c1eb4bd3ea55c737335b8b68c4ec0e09d9fa107031fead",
+        "retrievedAt": "2026-12-02",
+        "locator": "Exact parent licence response, root object"
+      },
+      "companyAudit": {
+        "url": "https://health-products.canada.ca/api/medical-devices/company/?id=131868&type=json",
+        "sha256": "f56f67c25c5f865afe51c14a3a07a0556a6d80ff50b341ee9b0c30a519c6706f",
+        "retrievedAt": "2026-12-02",
+        "locator": "Exact company response, root object"
+      }
+    },
+    {
+      "licenceNumber": 83441,
+      "deviceId": 543568,
+      "deviceLabel": "STA SATELLITE - ANALYZER",
+      "filedCompanyId": 103099,
+      "filedCompanyName": "DIAGNOSTICA STAGO SAS",
+      "deviceAdded": "2010-07-22",
+      "deviceRemoved": "2019-03-05",
+      "parentFirstIssue": "2010-07-22",
+      "parentEnd": null,
+      "parentRefresh": "2026-12-01",
+      "sourceId": "mdall-ca-device-543568",
+      "locator": "Exact device-ID response, root object",
+      "companion": "eight-prior-records",
+      "parentAudit": {
+        "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=83441&lang=en&type=json",
+        "sha256": "44e69480e31bbfef44ffc94d57594a2b11a1cb64311ede6e471d2b7c7f19e6fc",
+        "retrievedAt": "2026-12-02",
+        "locator": "Exact parent licence response, root object"
+      },
+      "companyAudit": {
+        "url": "https://health-products.canada.ca/api/medical-devices/company/?id=103099&type=json",
+        "sha256": "4af6120fa64e6c4ef4d6486be104619c28b7fd8d4272c07890012a6b314b6c40",
+        "retrievedAt": "2026-12-02",
+        "locator": "Exact company response, root object"
+      }
+    }
+  ]
+}

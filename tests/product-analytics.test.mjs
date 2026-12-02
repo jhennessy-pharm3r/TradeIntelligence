@@ -10,7 +10,7 @@ test('eight explicit evidence grains reconcile independently; catalogue REF is n
   const view=productAnalytics(release,route);
   assert.deepEqual(view.cohorts.map(c=>[c.id,c.cohort,c.reviewed,c.rows.length]),[
     ['catalogue','canonical',39,39],['primary-di','canonical',11,11],['decision','canonical',8,8],
-    ['supporting-di','supporting',6,6],['canada','supporting',12,12],['brazil','supporting',3,3],
+    ['supporting-di','supporting',6,6],['canada','canonical',12,12],['brazil','supporting',3,3],
     ['italy','supporting',10,10],['taiwan','supporting',6,6]
   ]);
   assert.equal(view.exactRefCount,19);
@@ -38,7 +38,7 @@ test('jurisdiction, date and certain identity types never imply current approval
   assert(r.every(x=>x.eventDateRole==='Initial notification completed'&&x.canonicalClaimId===undefined));
   const canada=cohort(productAnalytics(release,{...route,jurisdiction:'CA',q:'97027/812253'}),'canada');
   assert.equal(canada.rows.length,1);
-  assert.equal(canada.rows[0].asFiledRole,'Company on parent licence');
+  assert.equal(canada.rows[0].asFiledRole,'Company ID on parent licence; name from company record');
   assert.equal(cohort(productAnalytics(release,{...route,jurisdiction:'TW',q:'024009'}),'taiwan').rows.length,0);
   assert.equal(cohort(productAnalytics(release,{...route,jurisdiction:'BR',q:'STA Compact Max'}),'brazil').rows.length,2);
   assert.equal(productAnalytics(release,{...route,jurisdiction:'NZ'}).cohorts.length,0);

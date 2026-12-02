@@ -22,7 +22,7 @@ test('executive answers count each supported record at only its documented grain
   assert.match(actual.trade.summary,/Shipment volumes, routes and refusal rates are not measured/);
   assert.equal(actual.partners.metric,'Not assessed');
   assert.equal(actual.regulation.metric,'Not assessed');
-  assert.equal(actual.evidence.metric,'40 contributing public sources');
+  assert.equal(actual.evidence.metric,'50 contributing public sources');
 });
 
 test('the same query and jurisdiction filter affects each document type separately',()=>{

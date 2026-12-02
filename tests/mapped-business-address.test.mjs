@@ -6,7 +6,7 @@ import release from '../public/data/release.json' with {type:'json'};
 import runtime from '../lanes/l-nrw-building-address-reader/runtime.json' with {type:'json'};
 import receipt from '../lanes/l-nrw-building-address-eligibility/receipt.json' with {type:'json'};
 import {facilityArchive,selectedFacilityEvidence} from '../src/fda-facility-evidence.ts';
-import {selectMappedBusinessAddress} from '../src/mapped-business-address.ts';
+import {selectMappedBusinessAddress,mdallReleaseWithSameCompanyWitness} from '../src/mapped-business-address.ts';
 
 const route={page:'organization',q:'3003943960',jurisdiction:'US',record:'fda-facility-3003943960'};
 const record=selectedFacilityEvidence(route);
@@ -18,7 +18,8 @@ test('runtime is exactly the single source point and publication witness, not a 
   assert.deepEqual(runtime.point,{oid:p.oid,record:p.logical_data_record_no_header,placementCode:p.source_quality_code,
     crs:p.crs,datum:p.datum,grid:p.projected_grid,unit:p.coordinate_units,easting:p.source_easting,northing:p.source_northing,
     decimals:p.encoded_decimal_places,horizontalAccuracyMetres:p.horizontal_accuracy_metres});
-  assert.equal(runtime.scope.companyWitnessReleaseSha,releaseSha);
+  assert.equal(mdallReleaseWithSameCompanyWitness,releaseSha);
+  assert.deepEqual(pick(route,record,facilityArchive.sha256,runtime.scope.companyWitnessReleaseSha),pick());
   assert.equal(runtime.scope.companyWitnessReleaseSha,receipt.scope.company_observation.canonical_release_sha256);
   assert.equal(runtime.scope.separateCompanyRecordId,receipt.scope.company_observation.claim_id);
   const c=release.claims.find(x=>x.id===runtime.scope.separateCompanyRecordId);

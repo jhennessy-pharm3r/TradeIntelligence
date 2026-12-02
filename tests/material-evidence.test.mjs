@@ -21,7 +21,7 @@ test('three exact hardware accessories produce four member observations without 
   assert.deepEqual(materialEvidence(release,{...route,q:'00741'}),[]);
   assert.deepEqual(materialEvidence(release,{...route,q:'00801'}).map(r=>r.id),['00801-plastic']);
   assert.deepEqual(materialEvidence(release,{...route,record:'product-vn-indexed-insert-00801'}),[]);
-  assert.equal(release.claims.length,110);
+  assert.equal(release.claims.length,122);
 });
 test('rejects changed page, source access, unreviewed REF and mismatched source witness',()=>{
   const corrupt=structuredClone(release);

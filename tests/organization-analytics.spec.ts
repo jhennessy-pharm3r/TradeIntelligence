@@ -89,9 +89,9 @@ test('the Organization analytics module adds no canonical or external-partner ex
   await expect(dash).toHaveCount(0);
   await page.evaluate(()=>{location.hash='/evidence';});
   const exporter=page.getByRole('region',{name:'Download evidence in view'});
-  await expect(exporter.getByRole('status')).toHaveText('110 findings available to download.');
+  await expect(exporter.getByRole('status')).toHaveText('122 findings available to download.');
   const [d]=await Promise.all([page.waitForEvent('download'),exporter.getByRole('button',{name:'Download JSON'}).press('Enter')]);
   const result=JSON.parse(readFileSync((await d.path())!,'utf8'));
-  expect(result.row_count).toBe(110);
+  expect(result.row_count).toBe(122);
   expect(JSON.stringify(result)).not.toMatch(/currentDirectLegalParent|Company-reported address records|No reviewed corporate records/);
 });
