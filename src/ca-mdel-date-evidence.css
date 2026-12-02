@@ -1,0 +1,23 @@
+.ca-mdel-date{margin-block:1.4rem .25rem;padding:clamp(.75rem,2vw,1.25rem);border:1px solid #c9ded0;border-radius:10px;background:#f4f8f4;min-width:0}
+.ca-mdel-date h3{margin:0;font-size:clamp(1.15rem,2.2vw,1.42rem);line-height:1.22}
+.ca-mdel-date .ca-mdel-date-lead{margin:.45rem 0 .8rem}
+.ca-mdel-date-timeline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.48rem}
+.ca-mdel-date-timeline li{min-width:0;padding:.55rem .65rem;border:1px solid var(--line);border-inline-start:3px solid #558975;border-radius:7px;background:var(--paper)}
+.ca-mdel-date-timeline time{display:block;white-space:nowrap;font-size:.81rem;font-weight:730;color:var(--soft);font-variant-numeric:tabular-nums}
+.ca-mdel-date-timeline h4{margin:.13rem 0 0;font-size:.9rem;line-height:1.25}
+.ca-mdel-date-timeline p{margin:.2rem 0;font-size:.87rem;line-height:1.39}
+.ca-mdel-date-timeline a{font-size:.82rem;font-weight:650}
+.ca-mdel-date-question{margin-top:.85rem;border:1px solid var(--line);border-radius:7px;padding:.65rem;background:var(--paper)}
+.ca-mdel-date-question summary{color:var(--teal);font-weight:750;cursor:pointer}
+.ca-mdel-date-question summary:focus-visible{outline:3px solid #af592b;outline-offset:3px}
+.ca-mdel-date-question p{margin:.3rem 0 .65rem;font-size:.88rem}
+.ca-mdel-date-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+.ca-mdel-date-question label{min-width:0;display:flex;flex-direction:column;font-size:.84rem;font-weight:650;gap:.2rem}
+.ca-mdel-date-question select,.ca-mdel-date-question button{min-height:40px;border:1px solid #a5b9aa;border-radius:6px;background:var(--paper);padding:.3rem;color:var(--ink);min-width:0;width:100%}
+.ca-mdel-date-question button{width:auto;margin-top:.65rem;background:var(--teal);color:white;font-weight:650;cursor:pointer;padding:.32rem .65rem}
+.ca-mdel-date-result:not(:empty){margin-top:.58rem;padding:.5rem .65rem;background:#eaf3ed;border-inline-start:3px solid var(--teal);border-radius:4px}
+.ca-mdel-date-result p{margin:.12rem 0}
+.ca-mdel-date .ca-mdel-date-note{margin:.65rem 0 0;font-size:.81rem;color:var(--soft)}
+@media(max-width:680px){
+  .ca-mdel-date-timeline,.ca-mdel-date-inputs{grid-template-columns:minmax(0,1fr)}
+}

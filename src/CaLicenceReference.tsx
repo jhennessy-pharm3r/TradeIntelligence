@@ -2,6 +2,7 @@ import {useLayoutEffect,useRef,type MouseEvent} from 'react';
 import {routeHref,type Route} from './model';
 import {caLicenceReferenceMode,caLicenceReferenceTitle,getCaLicenceReference} from './ca-licence-reference';
 import {useMdallLicenceReferenceReturn} from './MdallLicenceBridge';
+import {CaMdelDateEvidence} from './CaMdelDateEvidence';
 
 const labels={'device-record':'Medical device licence listing (MDALL)',
   'establishment-record':'Medical device establishment licence listing (MDEL)'} as const;
@@ -64,6 +65,7 @@ export function CaLicenceReference({route}:{route:Route}){
       </details>
       {productReturn&&<p><a href={productReturn.href} onClick={productReturn.goBack} rel="noreferrer">Back to the Health Canada licence–device evidence</a></p>}
       <p><a href={routeHref({...route,jurisdiction:''})}>Return to all evidence jurisdictions</a></p>
+      <CaMdelDateEvidence key={href}/>
     </>}
   </section>;
 }
