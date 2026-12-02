@@ -1,0 +1,433 @@
+{
+  "schema": "tradeintelligence.ordinary-equipment-cohort.v1",
+  "weekly": {
+    "publisher": "U.S. Food and Drug Administration",
+    "projection_grain": "One archived FDA registration-listing relationship keyed by REG_KEY, REGISTRATION_LISTING_ID and FILE ID",
+    "original_capture_date": "2026-12-01",
+    "layout_url": "https://www.fda.gov/medical-devices/medical-device-establishment-registration-device-registration-and-listing/establishment-registration-and-medical-device-listing-files-download",
+    "rights_url": "https://www.fda.gov/about-fda/about-website/website-policies",
+    "classification_reference_url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=JPA",
+    "archive_sources": [
+      {
+        "kind": "registration",
+        "url": "https://www.accessdata.fda.gov/premarket/ftparea/Registration.zip",
+        "sha256": "6b6f3f62e4cbb101bf6d52a90087dbeb6314138e4de4dd7a58c75dbde5976cfd",
+        "archive_bytes": 2094568,
+        "member": "Registration.txt",
+        "member_bytes": 5340701,
+        "member_crc32": "d854d109",
+        "member_packaging_timestamp_unzoned": [
+          2026,
+          11,
+          30,
+          0,
+          47,
+          20
+        ],
+        "data_records": 45129
+      },
+      {
+        "kind": "listing",
+        "url": "https://www.accessdata.fda.gov/premarket/ftparea/registration_listing.zip",
+        "sha256": "a1f858ff7b5d155c2cf1d5182f83a6d23b906a616f933aa1142e9688c2c12a2d",
+        "archive_bytes": 3140317,
+        "member": "registration_listing.txt",
+        "member_bytes": 9965612,
+        "member_crc32": "024f27c8",
+        "member_packaging_timestamp_unzoned": [
+          2026,
+          11,
+          30,
+          1,
+          25,
+          46
+        ],
+        "data_records": 339783
+      },
+      {
+        "kind": "code",
+        "url": "https://www.accessdata.fda.gov/premarket/ftparea/Listing_PCD.zip",
+        "sha256": "ddce2cca4931cd576a113b1c99f5a0b730dba89c7d62879d369ec2c2479fdbff",
+        "archive_bytes": 3652993,
+        "member": "Listing_PCD.txt",
+        "member_bytes": 12095263,
+        "member_crc32": "4de24581",
+        "member_packaging_timestamp_unzoned": [
+          2026,
+          11,
+          30,
+          4,
+          57,
+          6
+        ],
+        "data_records": 331020
+      },
+      {
+        "kind": "name",
+        "url": "https://www.accessdata.fda.gov/premarket/ftparea/Listing_Proprietary_Name.zip",
+        "sha256": "c0d406095edf807d4891f2e635ed1fad4b71ec31d65a9bf1a5930def65536d0e",
+        "archive_bytes": 10234307,
+        "member": "Listing_Proprietary_Name.txt",
+        "member_bytes": 38396827,
+        "member_crc32": "486bd26f",
+        "member_packaging_timestamp_unzoned": [
+          2026,
+          11,
+          30,
+          4,
+          22,
+          28
+        ],
+        "data_records": 739644
+      }
+    ],
+    "facilities": [
+      {
+        "fei": "2245451",
+        "registration_key": "12815",
+        "filed_address_country": "US",
+        "filed_establishment_name": "DIAGNOSTICA STAGO, INC.",
+        "registration_logical_record_including_header": 71,
+        "coverage": {
+          "mixed_jpa_outside_scope": 1,
+          "other_classification_not_assessed": 103,
+          "previously_admitted": 12,
+          "sole_jpa_scope_unresolved": 1
+        },
+        "total_links": 117
+      },
+      {
+        "fei": "3001573851",
+        "registration_key": "79431",
+        "filed_address_country": "FR",
+        "filed_establishment_name": "Diagnostica Stago - Gennevilliers",
+        "registration_logical_record_including_header": 29207,
+        "coverage": {
+          "admitted_new": 7,
+          "mixed_jpa_outside_scope": 1,
+          "other_classification_not_assessed": 3
+        },
+        "total_links": 11
+      },
+      {
+        "fei": "3003565434",
+        "registration_key": "79594",
+        "filed_address_country": "FR",
+        "filed_establishment_name": "Diagnostica Stago - Taverny",
+        "registration_logical_record_including_header": 6731,
+        "coverage": {
+          "other_classification_not_assessed": 116
+        },
+        "total_links": 116
+      },
+      {
+        "fei": "3003943960",
+        "registration_key": "117876",
+        "filed_address_country": "DE",
+        "filed_establishment_name": "TCOAG DEUTSCHLAND GMBH",
+        "registration_logical_record_including_header": 1413,
+        "coverage": {
+          "admitted_new": 4
+        },
+        "total_links": 4
+      },
+      {
+        "fei": "3004737529",
+        "registration_key": "76857",
+        "filed_address_country": "US",
+        "filed_establishment_name": "DSRV, INC.",
+        "registration_logical_record_including_header": 6754,
+        "coverage": {
+          "other_classification_not_assessed": 9
+        },
+        "total_links": 9
+      },
+      {
+        "fei": "3008386529",
+        "registration_key": "117413",
+        "filed_address_country": "IE",
+        "filed_establishment_name": "TCOAG IRELAND LIMITED",
+        "registration_logical_record_including_header": 40935,
+        "coverage": {
+          "other_classification_not_assessed": 27,
+          "sole_jpa_scope_unresolved": 1
+        },
+        "total_links": 28
+      },
+      {
+        "fei": "3014240198",
+        "registration_key": "219665",
+        "filed_address_country": "US",
+        "filed_establishment_name": "HemoSonics, LLC (SC)",
+        "registration_logical_record_including_header": 19780,
+        "coverage": {
+          "other_classification_not_assessed": 3
+        },
+        "total_links": 3
+      }
+    ],
+    "total_listing_links": 288,
+    "distinct_file_ids": 286,
+    "distinct_file_ids_shared_across_links": 2,
+    "classification_pairs": 313,
+    "coverage": {
+      "admitted_new": 11,
+      "mixed_jpa_outside_scope": 2,
+      "other_classification_not_assessed": 261,
+      "previously_admitted": 12,
+      "sole_jpa_scope_unresolved": 2
+    },
+    "new_listings": [
+      {
+        "fei": "3003943960",
+        "registration_key": "117876",
+        "listing_id": "254064",
+        "file_id": "1773037061",
+        "product_code": "JPA",
+        "listing_logical_record_including_header": 28751,
+        "code_logical_record_including_header": 87464,
+        "labels": [
+          {
+            "proprietary_name_id": "400912",
+            "raw_file_id": "1773037061.0",
+            "name_as_filed": "KC1 Delta",
+            "logical_record_including_header": 21441
+          }
+        ],
+        "other_label_rows_not_projected": 0
+      },
+      {
+        "fei": "3003943960",
+        "registration_key": "117876",
+        "listing_id": "254065",
+        "file_id": "1653080037",
+        "product_code": "JPA",
+        "listing_logical_record_including_header": 28752,
+        "code_logical_record_including_header": 87465,
+        "labels": [
+          {
+            "proprietary_name_id": "400913",
+            "raw_file_id": "1653080037.0",
+            "name_as_filed": "Destiny Plus",
+            "logical_record_including_header": 21442
+          }
+        ],
+        "other_label_rows_not_projected": 0
+      },
+      {
+        "fei": "3003943960",
+        "registration_key": "117876",
+        "listing_id": "254066",
+        "file_id": "1443549524",
+        "product_code": "JPA",
+        "listing_logical_record_including_header": 28753,
+        "code_logical_record_including_header": 252869,
+        "labels": [
+          {
+            "proprietary_name_id": "400914",
+            "raw_file_id": "1443549524.0",
+            "name_as_filed": "Destiny MAX Analyzer",
+            "logical_record_including_header": 21443
+          }
+        ],
+        "other_label_rows_not_projected": 0
+      },
+      {
+        "fei": "3003943960",
+        "registration_key": "117876",
+        "listing_id": "254070",
+        "file_id": "1001867870",
+        "product_code": "JPA",
+        "listing_logical_record_including_header": 28754,
+        "code_logical_record_including_header": 45886,
+        "labels": [
+          {
+            "proprietary_name_id": "400921",
+            "raw_file_id": "1001867870.0",
+            "name_as_filed": "KC4 Delta",
+            "logical_record_including_header": 21444
+          }
+        ],
+        "other_label_rows_not_projected": 0
+      },
+      {
+        "fei": "3001573851",
+        "registration_key": "79431",
+        "listing_id": "882053",
+        "file_id": "1626399463",
+        "product_code": "JPA",
+        "listing_logical_record_including_header": 225451,
+        "code_logical_record_including_header": 95063,
+        "labels": [
+          {
+            "proprietary_name_id": "4706588",
+            "raw_file_id": "1626399463.0",
+            "name_as_filed": "STA R Max",
+            "logical_record_including_header": 461409
+          }
+        ],
+        "other_label_rows_not_projected": 1
+      },
+      {
+        "fei": "3001573851",
+        "registration_key": "79431",
+        "listing_id": "882055",
+        "file_id": "1030805939",
+        "product_code": "JPA",
+        "listing_logical_record_including_header": 225453,
+        "code_logical_record_including_header": 85055,
+        "labels": [
+          {
+            "proprietary_name_id": "4706591",
+            "raw_file_id": "1030805939.0",
+            "name_as_filed": "STA-R Evolution",
+            "logical_record_including_header": 461412
+          }
+        ],
+        "other_label_rows_not_projected": 1
+      },
+      {
+        "fei": "3001573851",
+        "registration_key": "79431",
+        "listing_id": "882056",
+        "file_id": "2072652490",
+        "product_code": "JPA",
+        "listing_logical_record_including_header": 225454,
+        "code_logical_record_including_header": 44729,
+        "labels": [
+          {
+            "proprietary_name_id": "4706594",
+            "raw_file_id": "2072652490.0",
+            "name_as_filed": "STA-R Evolution",
+            "logical_record_including_header": 461415
+          }
+        ],
+        "other_label_rows_not_projected": 1
+      },
+      {
+        "fei": "3001573851",
+        "registration_key": "79431",
+        "listing_id": "882057",
+        "file_id": "1339043652",
+        "product_code": "JPA",
+        "listing_logical_record_including_header": 225455,
+        "code_logical_record_including_header": 211233,
+        "labels": [
+          {
+            "proprietary_name_id": "4706595",
+            "raw_file_id": "1339043652.0",
+            "name_as_filed": "STA Satellite",
+            "logical_record_including_header": 461416
+          }
+        ],
+        "other_label_rows_not_projected": 0
+      },
+      {
+        "fei": "3001573851",
+        "registration_key": "79431",
+        "listing_id": "882058",
+        "file_id": "1530208348",
+        "product_code": "JPA",
+        "listing_logical_record_including_header": 225456,
+        "code_logical_record_including_header": 45797,
+        "labels": [
+          {
+            "proprietary_name_id": "4706596",
+            "raw_file_id": "1530208348.0",
+            "name_as_filed": "STA-R Evolution",
+            "logical_record_including_header": 461417
+          }
+        ],
+        "other_label_rows_not_projected": 1
+      },
+      {
+        "fei": "3001573851",
+        "registration_key": "79431",
+        "listing_id": "882059",
+        "file_id": "1905576860",
+        "product_code": "JPA",
+        "listing_logical_record_including_header": 225457,
+        "code_logical_record_including_header": 128499,
+        "labels": [
+          {
+            "proprietary_name_id": "4706601",
+            "raw_file_id": "1905576860.0",
+            "name_as_filed": "STA Compact Max",
+            "logical_record_including_header": 461422
+          }
+        ],
+        "other_label_rows_not_projected": 1
+      },
+      {
+        "fei": "3001573851",
+        "registration_key": "79431",
+        "listing_id": "882060",
+        "file_id": "1475389071",
+        "product_code": "JPA",
+        "listing_logical_record_including_header": 225458,
+        "code_logical_record_including_header": 174275,
+        "labels": [
+          {
+            "proprietary_name_id": "4706602",
+            "raw_file_id": "1475389071.0",
+            "name_as_filed": "STA Compact Max",
+            "logical_record_including_header": 461423
+          }
+        ],
+        "other_label_rows_not_projected": 1
+      }
+    ],
+    "new_label_rows": 11,
+    "new_distinct_label_strings": 8,
+    "other_label_rows_on_new_listings_not_projected": 6
+  },
+  "udi_comparator": {
+    "commit": "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf",
+    "path": "data/stago/udi/catalogue.json",
+    "sha256": "b5452db01fd99db00983a2c53ffe9ac27e5d04d9ccfa1229e72232a523e69b0c",
+    "bytes": 182456,
+    "denominator": "Distinct exact FDA DI and public record-key pairs in one frozen discovery artefact, not a company portfolio",
+    "discovery_pairs": 162,
+    "exact_previous_canonical": 11,
+    "exact_previous_supplementary": 6,
+    "exact_previous_ordinals": [
+      12,
+      13,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      99,
+      100,
+      108,
+      109,
+      111,
+      112
+    ],
+    "scope_unresolved_ordinals": [
+      16,
+      35
+    ],
+    "deliberately_excluded_ordinals": [
+      36,
+      110,
+      117
+    ],
+    "not_assessed": 140,
+    "admitted_by_this_batch": 0,
+    "exact_key_conflicts_in_published_overlap": 0
+  },
+  "limits": [
+    "Selected equipment listing observations are not new products, inferred commercial identities, current authorizations, approval, market availability, site activities or trade evidence.",
+    "A filed establishment and registration link do not prove physical manufacture, regulatory role, or ownership.",
+    "A product classification may include multiple kinds of items. Scope was separately reviewed against exact filed administrative labels, with configuration-only and unreviewed text excluded.",
+    "Names are administrative observations, not equivalence or crosswalks among listings, variants, UDI, catalogue REF or 510(k).",
+    "Packaging date is a snapshot of archived member bytes, not the effective or individual listing date.",
+    "This source cohort is reviewed separately from the published app; it is not included in current released company metrics."
+  ]
+}
