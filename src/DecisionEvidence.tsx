@@ -6,6 +6,8 @@ import {FdaNamedModelReview} from './FdaNamedModelReview';
 import {decisionLetterFor} from './fda-k212183-letter';
 import {Fda510kTerminology} from './Fda510kTerminology';
 import {FdaDecisionLetterAudit} from './FdaDecisionLetterAudit';
+import {instrumentDocumentFor} from './fda-instrument-documents';
+import {FdaInstrumentDocumentAudit} from './FdaInstrumentDocumentAudit';
 
 export function DecisionEvidence({claim,source,route}:{claim:Claim;source:Source;route:Route}){
   const heading=useRef<HTMLHeadingElement>(null);
@@ -13,6 +15,7 @@ export function DecisionEvidence({claim,source,route}:{claim:Claim;source:Source
   if(!row)return null;
   const review=modelReviewForDecision(claim,source);
   const letter=decisionLetterFor(route,claim,source);
+  const document=instrumentDocumentFor(route,claim,source);
   return <><section className="catalogue-reader" aria-labelledby="decision-record-title">
     <h4 id="decision-record-title" tabIndex={-1} ref={heading}>FDA decision facts in app</h4>
     <dl><dt>510(k) number</dt><dd>{row.kNumber}</dd><dt>Device as named</dt><dd>{row.deviceName}</dd>
@@ -24,6 +27,7 @@ export function DecisionEvidence({claim,source,route}:{claim:Claim;source:Source
     {route.page==='products'&&<Fda510kTerminology/>}
   </section>
     {letter&&<FdaDecisionLetterAudit letter={letter}/>}
+    {document&&<FdaInstrumentDocumentAudit document={document}/>}
     {review&&<FdaNamedModelReview review={review} returnToDecision={()=>heading.current?.focus()}/>}
   </>;
 }

@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "publisher": "U.S. Food and Drug Administration",
+  "reviewedOn": "2026-12-02",
+  "archiveSha256": "3c2819d5eb34fab0ac349e9816e4dcbc6f1a4b2533aae5d30c484bf358749db7",
+  "documents": [
+    {
+      "reference": "K082248",
+      "record": 28602,
+      "decisionDate": "2008-12-12",
+      "type": "decision-summary",
+      "locator": "Physical PDF page 1: administrative heading",
+      "identityEvidence": "printed-510k-and-register-link",
+      "pdfBytes": 102599,
+      "pdfSha256": "d4c326a5cb67479fcce09c1f744455dfc1c7948e8edd70d76d54e329a7b7077a",
+      "pdfPages": 12
+    },
+    {
+      "reference": "K082675",
+      "record": 28955,
+      "decisionDate": "2008-10-10",
+      "type": "ode-review-memorandum",
+      "locator": "Physical PDF page 1: administrative heading",
+      "identityEvidence": "exact-register-link",
+      "pdfBytes": 10802,
+      "pdfSha256": "7371487e556f1fd3ac9c80739318b024579d356ccc2cbd712729e4ccc5de1ed7",
+      "pdfPages": 1
+    },
+    {
+      "reference": "K093001",
+      "record": 32262,
+      "decisionDate": "2009-12-18",
+      "type": "ode-review-memorandum",
+      "locator": "Physical PDF page 1: administrative heading",
+      "identityEvidence": "exact-register-link",
+      "pdfBytes": 16932,
+      "pdfSha256": "cf4a866bb5c91bf0c1d804e5710f7e7d6716fd46a33d9d06c85534c01104fdaf",
+      "pdfPages": 1
+    },
+    {
+      "reference": "K093167",
+      "record": 32378,
+      "decisionDate": "2009-12-22",
+      "type": "ode-review-memorandum",
+      "locator": "Physical PDF page 1: administrative heading",
+      "identityEvidence": "exact-register-link",
+      "pdfBytes": 14877,
+      "pdfSha256": "4d18d8303912fd8ca645a2f637a45627bcb37cf7bbd92453c6b3514800b9a800",
+      "pdfPages": 1
+    },
+    {
+      "reference": "K130090",
+      "record": 42347,
+      "decisionDate": "2013-02-12",
+      "type": "ode-review-memorandum",
+      "locator": "Physical PDF page 1: administrative heading",
+      "identityEvidence": "exact-register-link",
+      "pdfBytes": 65921,
+      "pdfSha256": "e8b34ea0aabb7a1902be5416c85fcbe1e2bba896228803c5e21276ba8c8e86ab",
+      "pdfPages": 1
+    },
+    {
+      "reference": "K151867",
+      "record": 50031,
+      "decisionDate": "2015-08-07",
+      "type": "oir-decision-memorandum",
+      "locator": "Physical PDF page 1: administrative heading",
+      "identityEvidence": "exact-register-link",
+      "pdfBytes": 16088,
+      "pdfSha256": "92c8b1ea6df26f16665e1c6a4d39fa29cc38523dedd9b47c9366171b93f7e3eb",
+      "pdfPages": 1
+    },
+    {
+      "reference": "K253658",
+      "record": 82146,
+      "decisionDate": "2026-04-27",
+      "type": "decision-summary",
+      "locator": "Physical PDF page 1: administrative heading",
+      "identityEvidence": "printed-510k-and-register-link",
+      "pdfBytes": 387703,
+      "pdfSha256": "d2f2ee41ab117c1117a6bac3e8128901397f4f43345adbb7caf228dc65081585",
+      "pdfPages": 12
+    }
+  ]
+}
