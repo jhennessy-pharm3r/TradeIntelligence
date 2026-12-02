@@ -1,0 +1,97 @@
+{
+  "drap": {
+    "retrievedOn": "2026-12-02",
+    "sources": [
+      {
+        "meeting": 92,
+        "meeting_date": "2025-06-30",
+        "agenda_item": "III(a)",
+        "agenda_header_page": 4,
+        "row_page": 6,
+        "url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
+        "sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738"
+      },
+      {
+        "meeting": 93,
+        "meeting_date": "2025-07-16",
+        "agenda_item": "III",
+        "agenda_header_page": 18,
+        "row_page": 27,
+        "url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document-2.pdf",
+        "sha256": "de1b5c121be1f0832876d61d78913d9790f265671f30465058857fc9de72162b"
+      }
+    ],
+    "observations": [
+      {
+        "id": "drap-mdb-92-p6-r6-roles",
+        "meeting": 92,
+        "meeting_date": "2025-06-30",
+        "agenda_item": "III(a)",
+        "page": 6,
+        "row": 6,
+        "importer_label_as_reported": "M/s Martin Dow Specialties (Pvt) Limited",
+        "reported_establishment_key": "ELI-00160",
+        "legal_manufacturer_label_as_reported": "Diagnostic Stago S.A.S.",
+        "manufacturing_site_label_as_reported": "DIAGNOSTICA STAGO S.A.S.",
+        "site_city_as_reported": "Taverny",
+        "site_country_as_reported": null
+      },
+      {
+        "id": "drap-mdb-93-p27-r20-roles",
+        "meeting": 93,
+        "meeting_date": "2025-07-16",
+        "agenda_item": "III",
+        "page": 27,
+        "row": 20,
+        "importer_label_as_reported": "M/s Martin Dow Specialties (Pvt) Limited",
+        "reported_establishment_key": "ELI-00160",
+        "legal_manufacturer_label_as_reported": "Diagnostic Stago S.A.S.",
+        "manufacturing_site_label_as_reported": "DIAGNOSTICA STAGO S.A.S.",
+        "site_city_as_reported": "Taverny",
+        "site_country_as_reported": null
+      },
+      {
+        "id": "drap-mdb-93-p27-r21-roles",
+        "meeting": 93,
+        "meeting_date": "2025-07-16",
+        "agenda_item": "III",
+        "page": 27,
+        "row": 21,
+        "importer_label_as_reported": "M/s Martin Dow Specialties (Pvt) Limited",
+        "reported_establishment_key": "ELI-00160",
+        "legal_manufacturer_label_as_reported": "Diagnostic Stago S.A.S.",
+        "manufacturing_site_label_as_reported": "DIAGNOSTICA STAGO S.A.S.",
+        "site_city_as_reported": "Taverny",
+        "site_country_as_reported": null
+      }
+    ]
+  },
+  "comparison": {
+    "retrievedOn": "2026-12-02",
+    "reviewedComparison": "0063262",
+    "archive": {
+      "page": 38,
+      "column_header_page": 1,
+      "cuin_as_shown": "63262",
+      "name_as_shown": "MARTIN DOW MARKER SPECIALITIES (PRIVATE) LIMITED",
+      "auditor_appointment_date_as_shown": "2019-04-30",
+      "url": "https://www.secp.gov.pk/document/list-of-companies-by-auditors-file-2-of-2/?wpdmdl=40505",
+      "sha256": "49bba15dd1c4db77acd1a702f617165411032bb546a9e155c11499661608fb01"
+    },
+    "selfReport": {
+      "section": "Legal information",
+      "cuin_as_shown": "0063262",
+      "name_as_shown": "Martin Dow Specialities (Private) Limited",
+      "incorporation_date_as_self_reported": "2007-10-29",
+      "url": "https://www.martindowspecialities.com/about-us",
+      "sha256": "9e41dfab34a30a05a62d0bd94215cd31cb9a0e1b999355716e0d97c3319b40cd"
+    },
+    "format": {
+      "page": 129,
+      "form": "Form 4, section 1.1",
+      "cuin_boxes": 7,
+      "url": "https://www.secp.gov.pk/wp-content/uploads/2026/04/Companies-Regulations-2024-updated-upto-25.07.2025-Reviewed-14042026.pdf",
+      "sha256": "0f6dadf61cf80c065319cc239692df37a2ddc755c5a4073f325ad1315744a8e8"
+    }
+  }
+}
