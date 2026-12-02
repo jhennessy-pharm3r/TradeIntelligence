@@ -1,12 +1,10 @@
 import {useId} from 'react';
-import boundaries from '../lanes/cim-public-country-boundary/country-boundaries.geojson?raw';
+import outlinePaths from './filed-address-country-outlines.runtime.json';
 import type {filedCountryChoices,FiledCountrySelection} from './facility-country-coverage';
-import {boundaryOutlines,filedCountryOutlineChoices} from './filed-address-country-outlines';
+import {filedCountryOutlineChoices} from './filed-address-country-outlines';
 import './filed-address-country-navigator.css';
 
-const outlines=(()=>{
-  try{return boundaryOutlines(JSON.parse(boundaries));}catch{return new Map();}
-})();
+const outlines=new Map(Object.entries(outlinePaths));
 
 export function FiledAddressCountryNavigator({choices,selection,choose,open,setOpen}:{
   choices:ReturnType<typeof filedCountryChoices>;
