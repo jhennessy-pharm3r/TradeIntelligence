@@ -28,9 +28,16 @@ for(const width of [320,1440]){
     await expect(reference).toContainText('A list of specific devices or product approval');
     await expect(reference).toContainText('not effective dates or licence-validity intervals');
     await expect(reference).toContainText('outside canonical findings, source counts and exports');
-    for(const d of ['2026-11-12','2026-10-01','2026-11-26','2009-02-05','2021-03-30','2026-12-02']){
+    for(const d of ['2026-11-12','2026-10-01','2026-11-26','2009-02-05','2021-03-30']){
       await expect(reference.locator('time[datetime="'+d+'"]')).toHaveText(d);
     }
+    const originalCapture=reference.getByRole('paragraph').filter({hasText:'The MDALL overview displays page date'});
+    await expect(originalCapture).toHaveCount(1);
+    await expect(originalCapture.locator('time[datetime="2026-12-02"]')).toHaveText('2026-12-02');
+    const chronology=reference.getByRole('region',{name:'Why the Gazette and bulletin dates differ',exact:true});
+    const chronologyCapture=chronology.getByRole('paragraph').filter({hasText:'Source snapshot:'});
+    await expect(chronologyCapture).toHaveCount(1);
+    await expect(chronologyCapture.locator('time[datetime="2026-12-02"]')).toHaveText('2 Dec 2026');
     await summary.press('Space');
     await expect(summary).toBeFocused();
     await expect(reference.getByRole('link',{name:/section 26 \(new tab\)/})).toHaveAttribute('href',/#s-26$/);
