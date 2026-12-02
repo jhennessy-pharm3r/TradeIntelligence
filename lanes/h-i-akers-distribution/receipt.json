@@ -1,0 +1,58 @@
+{
+  "schema": "akers-stago-distribution-receipt-v1",
+  "scope": "historical source-attributed distribution announcement and related filing context",
+  "statements": {
+    "announcingIssuer": "Akers Biosciences, Inc.",
+    "announcementDate": "2018-03-26",
+    "namedDistributionEntity": "Diagnostica Stago, Inc.",
+    "reportedRole": "U.S. distributor of an Akers diagnostic test",
+    "announcedTermYears": 3,
+    "q1AlternateDistributionNameAsPrinted": "Diagnostica Stago, SA",
+    "q2PooledSalesIncludeMultipleDistributors": true,
+    "q2FilerJurisdiction": "New Jersey",
+    "q2FilerConsolidatesTwoNamedWhollyOwnedSubsidiaries": true,
+    "counterpartyIdentityAcrossSources": "unresolved",
+    "independenceCoveringObservationDate": "unverified",
+    "partnerAdmission": false
+  },
+  "sources": [
+    {
+      "url": "https://www.lse.co.uk/rns/distribution-agreement-with-diagnostica-stago-mntlkttzp2tcmvi.html?mobile_view=desktop",
+      "fileName": "rns8393i.html",
+      "bytes": 115046,
+      "sha256": "df1f0be80c888134a53e28733f63d847aef4685aaee689bd93e3119180d9ec66",
+      "issuer": "Akers Biosciences, Inc.",
+      "document": "RNS 8393I",
+      "publishedDate": "2018-03-26",
+      "locator": "RNS number and opening paragraph"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1321834/000149315218009983/form10-q.htm",
+      "fileName": "000149315218009983.html",
+      "bytes": 1264153,
+      "sha256": "714aed23a28e68069abe3bc7407658a7d3968ab4dd4684778b2b50d0677bbdc3",
+      "issuer": "Akers Biosciences, Inc.",
+      "document": "10-Q, 0001493152-18-009983",
+      "publishedDate": "2018-07-13",
+      "periodEnded": "2018-03-31",
+      "locator": "Part I Item 2, Distribution and Summary of Statements of Operations"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1321834/000149315218011834/form10-q.htm",
+      "fileName": "000149315218011834.html",
+      "bytes": 1082719,
+      "sha256": "e72900afc33b5b9db5dfbe55eaf10fa40e52aa6c7d82dfbaae845339cce539d7",
+      "issuer": "Akers Biosciences, Inc.",
+      "document": "10-Q, 0001493152-18-011834",
+      "publishedDate": "2018-08-14",
+      "periodEnded": "2018-06-30",
+      "locator": "Part I Item 1 Note 1 and Item 2 pooled distributor sales"
+    }
+  ],
+  "limits": [
+    "Issuer reports; no signed agreement, exact start/end or continuing relationship independently established.",
+    "Do not join the two different legal-name strings or allocate the pooled results to a single distributor.",
+    "Akers reporting its own subsidiaries does not establish either party’s independence from the other at the observation date.",
+    "No exact importer, shipment, facility, product crosswalk, channel volume, or regulatory finding."
+  ]
+}
