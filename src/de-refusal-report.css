@@ -1,0 +1,6 @@
+.de-refusal-report table{width:100%;border-collapse:collapse;margin:1rem 0}
+.de-refusal-report caption{text-align:left;font-weight:600;padding-bottom:.35rem}
+.de-refusal-report th,.de-refusal-report td{text-align:left;padding:.35rem .4rem;border-bottom:1px solid currentColor}
+.de-refusal-report td{font-variant-numeric:tabular-nums}
+.de-refusal-report code,.de-refusal-report dd{overflow-wrap:anywhere}
+.de-refusal-report summary{cursor:pointer}
