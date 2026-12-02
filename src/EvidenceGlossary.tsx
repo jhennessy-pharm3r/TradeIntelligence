@@ -56,6 +56,17 @@ export function EvidenceGlossary({route}:{route:Route}){
         <dd>{note.text}{'href' in note&&note.href&&<><br/><a href={note.href} target="_blank" rel="noreferrer">{note.label} (new tab)</a></>}</dd>
       </div>)}</dl>
     </details>
+    <details>
+      <summary>Why evidence may be missing</summary>
+      <dl>
+        <dt>National archive unavailable</dt>
+        <dd>The Trade page names the FDA refusal archive periods we could not retrieve. It reports narrower searches separately; they do not fill the national gaps. A missing archive is not evidence of zero refusals or shipments. <a href={routeHref({...route,page:'trade',record:''})}>Read FDA archive coverage</a>.</dd>
+        <dt>External affiliation not verified</dt>
+        <dd>A source can document a role without proving that the named company was outside the Stago group at the time. A published role remains a finding, but it does not count as a verified external partner. <a href={routeHref({...route,page:'partners',record:''})}>View Trading Partners</a>.</dd>
+        <dt>Public source, reuse not verified</dt>
+        <dd>Being able to read a source, verify its file or follow a link does not confirm that we can republish its contents. Material held out for that reason adds no published finding or source to the counts.</dd>
+      </dl>
+    </details>
     <p><a href={returnHref}>Back to Executive brief</a></p>
   </section>;
 }
