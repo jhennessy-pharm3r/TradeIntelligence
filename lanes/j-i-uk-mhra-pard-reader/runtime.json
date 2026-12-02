@@ -1,0 +1,21 @@
+{
+  "publisher": "Medicines and Healthcare products Regulatory Agency",
+  "title": "Register medical devices to place on the market",
+  "firstPublishedDate": "2020-12-31",
+  "guidanceLastUpdatedDate": "2026-11-11",
+  "verifiedOn": "2026-12-02",
+  "observations": [
+    "The MHRA guidance distinguishes device registration from accreditation, certification, approval and endorsement by MHRA.",
+    "The same guidance describes PARD as the public listing of registration information. Listing therefore records registration information, not those four determinations."
+  ],
+  "source": {
+    "publicUrl": "https://www.gov.uk/guidance/register-medical-devices-to-place-on-the-market",
+    "apiUrl": "https://www.gov.uk/api/content/guidance/register-medical-devices-to-place-on-the-market",
+    "sha256": "b8ab35efb0405b819b1f41e15b6cc7b85e3f818afa353781be13e7251bd0e5e9",
+    "locator": "details.body; introductory disclaimer before Registration for the Great Britain Market; Public register of manufacturers"
+  },
+  "reuse": {
+    "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "attribution": "Medicines and Healthcare products Regulatory Agency / GOV.UK"
+  }
+}
