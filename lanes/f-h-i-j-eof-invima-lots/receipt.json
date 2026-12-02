@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "0.1",
+  "retrievedOn": "2026-12-02",
+  "reuse": {
+    "scope": "Only attributed factual notice metadata and optional source links; no original redistribution.",
+    "eofTermsUrl": "https://www.eof.gr/oroi-xrisis/",
+    "originalDocumentReuseLicenceAsserted": false
+  },
+  "sources": {
+    "eof.pdf": {
+      "url": "https://www.eof.gr/wp-content/uploads/2026/07/%CE%91%CE%9D%CE%91%CE%9A%CE%9B%CE%97%CE%A3%CE%97-%CE%99%CE%A0-STAGO-89087.pdf",
+      "bytes": 401842,
+      "sha256": "4ab80aadee2a49f29dee4a956a1d1834f436763e93ae0e65342404486eacf001",
+      "capturedAtUtc": "2026-12-02T01:23:00Z"
+    },
+    "eof.html": {
+      "url": "https://www.eof.gr/%CE%B1%CE%BD%CE%AC%CE%BA%CE%BB%CE%B7%CF%83%CE%B7-%CF%84%CE%B7%CF%82-%CF%80%CE%B1%CF%81%CF%84%CE%AF%CE%B4%CE%B1%CF%82-272955-%CF%84%CE%BF%CF%85-%CE%B9%CE%B1%CF%84%CF%81%CE%BF%CF%84%CE%B5%CF%87%CE%BD/",
+      "bytes": 143318,
+      "sha256": "664223a7316304f0796e01d0a1169c82104ff219496f781dd5aabb5bbcf261e7",
+      "capturedAtUtc": "2026-12-02T01:23:00Z"
+    },
+    "invima.pdf": {
+      "url": "https://www.invima.gov.co/alertas-sanitarias/9999/pdf",
+      "bytes": 1140015,
+      "sha256": "aa9baf96f47e5617405554b3ae8f76ed684e80e60e1635a244413d2136d36b70",
+      "capturedAtUtc": "2026-12-02T01:23:01Z"
+    },
+    "invima.html": {
+      "url": "https://www.invima.gov.co/alertas-sanitarias/sta-ck-prest-5",
+      "bytes": 116404,
+      "sha256": "c03a7b8acb874234a785f51f4cdd2d874530a686fc970f5aa86c3b31b8d1af88",
+      "capturedAtUtc": "2026-12-02T01:23:00Z",
+      "additionalExactCaptures": [
+        {
+          "bytes": 116365,
+          "sha256": "796e4ff68420d2a5409acbb0aba30e4008da454759bf9b1d1869037b9dbadac0",
+          "capturedAtUtc": "2026-12-02T01:25:20Z"
+        }
+      ],
+      "normalizedBody": {
+        "bytes": 116365,
+        "sha256": "af57ca6fc2e4ccf1fd719e6b9ff586a8026b99f116de27e4593d827fe0031c4f"
+      }
+    }
+  },
+  "projection": {
+    "greece": {
+      "jurisdiction": "GR",
+      "publisher": "National Organization for Medicines (EOF)",
+      "actionType": "recall decision",
+      "decisionNumberAsPrinted": "89087",
+      "decisionDate": "2026-07-17",
+      "postingDate": "2026-07-20",
+      "postingTimestampAsShown": "2026-07-20T10:39:33+03:00",
+      "printedProductLabel": "Kits STA- C.K. Prest",
+      "printedLot": "272955",
+      "productReferenceFromSource": null,
+      "reportedDistributor": {
+        "nameAsPrinted": "MAGIRAS DIAGNOSTICS S.A.",
+        "roleScope": "distribution on the Greek market as stated on PDF page 1"
+      },
+      "decisionLocator": {
+        "file": "eof.pdf",
+        "physicalPage": 1
+      },
+      "postingLocator": {
+        "file": "eof.html",
+        "fields": [
+          "notice title",
+          "PDF link",
+          "article:published_time"
+        ]
+      }
+    },
+    "colombia": {
+      "jurisdiction": "CO",
+      "publisher": "Instituto Nacional de Vigilancia de Medicamentos y Alimentos (INVIMA)",
+      "actionType": "health alert",
+      "alertNumberAsPrinted": "254-2026",
+      "pdfIssueDate": "2026-08-20",
+      "webPublicationDateAsShown": "20-08-2026",
+      "webPublicationDate": "2026-08-20",
+      "printedProductLabel": "STA® - C.K. PREST® 5",
+      "printedLot": "272955",
+      "productReferenceFromSource": "00597",
+      "marketStatement": {
+        "attributedToListedImporters": [
+          "ANNAR DIAGNOSTICA IMPORT S.A.S",
+          "DISTRIQUIMICOS ALDIR S.A.S"
+        ],
+        "scope": "Colombia",
+        "reportedMeaning": "The importers indicated the affected product had not been marketed in Colombia.",
+        "pdfLocator": {
+          "file": "invima.pdf",
+          "physicalPages": [
+            1,
+            2
+          ]
+        }
+      },
+      "alertFieldsLocator": {
+        "file": "invima.pdf",
+        "physicalPage": 1
+      },
+      "webLocator": {
+        "file": "invima.html",
+        "fields": [
+          "alert header",
+          "publication label",
+          "product",
+          "importer note",
+          "PDF link"
+        ]
+      }
+    },
+    "comparison": {
+      "samePrintedLot": "272955",
+      "basis": "Same literal lot in two distinct notices with related labels.",
+      "combinedEventEstablished": false
+    }
+  }
+}
