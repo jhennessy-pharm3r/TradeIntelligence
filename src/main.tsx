@@ -21,6 +21,7 @@ import {FrSireneEstablishments} from './FrSireneEstablishments';
 import {UkStagoCompanyRegister} from './UkStagoCompanyRegister';
 import {StagoCanadaOrganization} from './StagoCanadaOrganization';
 import {EsBormeRegisteredOffice} from './EsBormeRegisteredOffice';
+import {OrganizationCandidateRoster} from './OrganizationCandidateRoster';
 import {FdaFacilityEvidence} from './FdaFacilityEvidence';
 import {selectedFacilityEvidence} from './fda-facility-evidence';
 import {VnEquipmentInsert} from './VnEquipmentInsert';
@@ -154,6 +155,7 @@ function App(){
             {route.page==='organization'&&!route.record&&<UkStagoCompanyRegister route={route}/>}
             {route.page==='organization'&&!route.record&&<StagoCanadaOrganization route={route}/>}
             {route.page==='organization'&&!route.record&&<EsBormeRegisteredOffice route={route}/>}
+            {route.page==='organization'&&!route.record&&<OrganizationCandidateRoster route={route}/>}
             {route.page==='organization'&&!route.record&&<OrganizationStructure claims={visible} route={route} renderLink={relatedLink}/>}
             {route.page==='organization'&&(!route.record||facilityRecord)&&<FdaFacilityEvidence route={route} record={facilityRecord}/>}
             {route.page==='products'&&!route.record&&<ProductPassports release={release} route={route} renderLink={relatedLink}/>}
