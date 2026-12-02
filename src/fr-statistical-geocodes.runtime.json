@@ -1,0 +1,120 @@
+{
+  "source": {
+    "publisher": "Institut national de la statistique et des études économiques (Insee)",
+    "catalogue": "https://www.data.gouv.fr/datasets/geolocalisation-des-etablissements-du-repertoire-sirene-pour-les-etudes-statistiques?resource_id=672007af-0146-491f-835c-8314d63fa44e",
+    "resourceId": "672007af-0146-491f-835c-8314d63fa44e",
+    "artifactMonth": "2026-11",
+    "snapshotStockDay": "2026-11-01",
+    "resourceUpdatedUtc": "2026-11-23T06:43:21.764000+00:00",
+    "observedOnUtc": "2026-12-02",
+    "licence": "Licence Ouverte / Open Licence 2.0",
+    "licenceUrl": "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0"
+  },
+  "audit": {
+    "scoped206RangesIncludingHeader": 49,
+    "scoped206BytesIncludingHeader": 13141962,
+    "identicalRepeatedRanges": 48,
+    "fullFileReplayed": false,
+    "dictionaryLocator": "PDF pages 2–4, sections 2.1–2.3 and 3.1",
+    "dictionaryCatalogueDigestMatched": false
+  },
+  "observations": [
+    {
+      "siret": "30515140900078",
+      "communeCode": "95607",
+      "qualityCode": "11",
+      "epsg": "2154",
+      "randomPlacementDistanceFieldSupplied": false,
+      "locator": {
+        "rowGroup0": 22,
+        "rowWithinGroup0": 64697,
+        "fileRow0": 2788822
+      },
+      "communeLabel": "Taverny",
+      "limit": "The separate administrative address witness gives a range, not an exact entrance. The statistical row does not locate an inspection or reported activity."
+    },
+    {
+      "siret": "30515140900086",
+      "communeCode": "95572",
+      "qualityCode": "11",
+      "epsg": "2154",
+      "randomPlacementDistanceFieldSupplied": false,
+      "locator": {
+        "rowGroup0": 17,
+        "rowWithinGroup0": 104957,
+        "fileRow0": 2211807
+      },
+      "communeLabel": "Saint-Ouen-l’Aumône",
+      "limit": "The separate registry address witness has no exact number. No entrance has been independently matched."
+    },
+    {
+      "siret": "30515140900094",
+      "communeCode": "92036",
+      "qualityCode": "11",
+      "epsg": "2154",
+      "randomPlacementDistanceFieldSupplied": false,
+      "locator": {
+        "rowGroup0": 18,
+        "rowWithinGroup0": 12440,
+        "fileRow0": 2243361
+      },
+      "communeLabel": "Gennevilliers",
+      "limit": "The separate address witness gives a range. Sharing a municipality and road with the other reviewed SIRET does not join their records."
+    },
+    {
+      "siret": "30515140900128",
+      "communeCode": "92036",
+      "qualityCode": "11",
+      "epsg": "2154",
+      "randomPlacementDistanceFieldSupplied": true,
+      "locator": {
+        "rowGroup0": 18,
+        "rowWithinGroup0": 12435,
+        "fileRow0": 2243356
+      },
+      "communeLabel": "Gennevilliers",
+      "limit": "The separate address witness includes a building label. No position for that specific building was verified."
+    },
+    {
+      "siret": "30515140900136",
+      "communeCode": "92004",
+      "qualityCode": "11",
+      "epsg": "2154",
+      "randomPlacementDistanceFieldSupplied": false,
+      "locator": {
+        "rowGroup0": 23,
+        "rowWithinGroup0": 30557,
+        "fileRow0": 2877598
+      },
+      "communeLabel": "Asnières-sur-Seine",
+      "limit": "The separate registry witness gives an exact civic address. The municipal entrance record below is not interchangeable with the Insee estimate."
+    },
+    {
+      "siret": "30515140900144",
+      "communeCode": "95607",
+      "qualityCode": "11",
+      "epsg": "2154",
+      "randomPlacementDistanceFieldSupplied": false,
+      "locator": {
+        "rowGroup0": 21,
+        "rowWithinGroup0": 66445,
+        "fileRow0": 2667533
+      },
+      "communeLabel": "Taverny",
+      "limit": "The separate registry address witness has no unambiguous number. This same-park SIRET does not inherit the visits or address evidence for 30515140900078."
+    }
+  ],
+  "municipalReference": {
+    "publisher": "Commune d’Asnières-sur-Seine, publication via Base Adresse Locale / Base Adresse Nationale",
+    "terms": "https://www.data.gouv.fr/datasets/base-adresse-nationale",
+    "capturedOnUtc": "2026-12-02",
+    "sourceRowUpdate": "2024-07-01",
+    "row1IncludingHeader": 646,
+    "addressKey": "3ad1218a-8c0e-48de-a720-19f7a94287a6",
+    "certified": true,
+    "positionCode": "entrée",
+    "municipalityCode": "92004",
+    "disagreement": "The published points differ; the two positions are not interchangeable. Neither is a measurement of source accuracy, and no average was computed.",
+    "siret": "30515140900136"
+  }
+}
