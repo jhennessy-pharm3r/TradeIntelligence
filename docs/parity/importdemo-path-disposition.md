@@ -94,6 +94,20 @@ One in-app evidence path per key does not mean 35 independently captured HTML pa
 
 Separately, [#105](../lanes/f-i-cfr-807-39-archive.md) and [#112](../lanes/f-i-cfr-807-39-reader.md) verify and show the FDA registration-versus-approval distinction under Regulatory Exposure, using the 2025 official annual CFR and two dated editorial eCFR checks. This is a historical supporting reference that leaves the optional role screen and legacy rule-disposition row unchanged; neither current law, a continuous effective interval nor a company assessment follows. [Integrated QA](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/112#issuecomment-7334641101) is Git/build evidence, not staged or live verification. This snapshot makes no change to the queued artifact, public demo, or separate human-comprehension gate.
 
+## Exact FDA UDI and Trade checkpoint at main `1d7756d` (2026-12-02)
+
+The same lock passed again at [this exact runtime](https://github.com/jhennessy-pharm3r/TradeIntelligence/commit/1d7756d6c3b79d726487b0017c0dc7ca3f3059dd). The two-entry-point inventory remains **34 unique data paths**; the 34 historical dispositions above are unchanged. The current build and the active Pages workflow pin are different.
+
+- **UDI:** Out of the 162 fixed comparator DI + public record-key pairs, 11 appear in the canonical release (legacy row ordinals 12, 13 and 26–34) and four distinct pairs appear only in the [supporting Products reader](../lanes/d-i-accessgudid-tcoag-equipment-reader.md) (108, 109, 111 and 112). All 15 pair matches require both exact strings, with no canonical/supporting overlap. This is not 15 products, a REF crosswalk, current availability, or a coverage estimate for all Stago labels. The other 147 fixed pairs have no exact reader-pair match in this audit, not a source finding of absence.
+- **Trade:** The [2011–13 archive disclosure](../lanes/g-2011-13-filed-fei-audit-reader.md) presents the archive fingerprint, year counts and exact two-identity screen (129,639 lines, no exact matches). This is not a new company refusal line, group-wide zero, origin, route, rate or shipment evidence. The two Germany-selected monthly report intervals and the France/Ireland selection are separate checks. The two missing national archives and independent FDA Shipment Details replay are still open.
+- **In-app QA:** Exact production build manifest SHA-256 `9764eca8d75ef2bd4703c5085a7a6aed7966110895e0116babe9246d61b71be0`. Forty targeted Chromium checks passed across 18 canonical source classes, supporting Trade, FEI and device labels, and route history. The validated canonical release remains 110 findings, 40 sources, 27 original-byte receipts, and unchanged exports. This check does not verify the live deployment, second browser, or human executive acceptance.
+
+Replay the UDI comparison against local pinned Git objects (read-only; outputs aggregate counts and comparator ordinals only):
+
+```sh
+node scripts/audit-importdemo-udi-parity.mjs /path/to/ImportDemo
+```
+
 ## Reproduce the path count
 
 Run the read-only pin audit and the existing test. The second command checks the inventory, not data eligibility.
