@@ -1,0 +1,47 @@
+import {expect,test} from '@playwright/test';
+
+for(const width of [320,1440])test(`exact reciprocal Organization source navigation at ${width}px`,async({page,context})=>{
+  const requests:string[]=[], errors:string[]=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await context.route('**/*',r=>{
+    if(new URL(r.request().url()).hostname==='127.0.0.1')return r.continue();
+    requests.push(r.request().url());return r.abort();
+  });
+  await page.setViewportSize({width,height:900});
+  await page.goto('/#/organization?q=Tcoag&country=DE&geo=CH');
+  const search=page.getByRole('search').getByLabel('Search published evidence',{exact:true});
+  const affiliate=page.getByRole('region',{name:'Subsidiary and affiliation observations',exact:true});
+  const address=page.getByRole('region',{name:'Company-reported address observations',exact:true});
+  const source=affiliate.getByRole('link',{name:'Tcoag Deutschland GmbH: manufacturing establishment',exact:true});
+  const href='#/organization?country=VN&record=partner-tcoag-makes-00801&geo=CH';
+  await expect(source).toHaveAttribute('href',href);
+  await expect(affiliate).toContainText('Outside current filters');
+  await expect(affiliate).toContainText('does not establish current ownership');
+  await expect(address.getByRole('link',{name:'Tcoag Deutschland GmbH: manufacturing establishment',exact:true})).toHaveCount(0);
+  await context.setOffline(true);
+  const origin=page.url();
+  await source.press('Enter');
+  await expect(page).toHaveURL(href);
+  const detail=page.locator('article.detail');
+  await expect(detail).toBeFocused();
+  await expect(detail).toContainText('Manufacturing establishment and product fields');
+  await page.goBack();
+  await expect(page).toHaveURL(origin);
+  await expect(search).toHaveValue('Tcoag');
+  await expect(source).toBeFocused();
+  await page.goForward();await expect(detail).toBeFocused();
+  await page.evaluate(()=>location.hash='/organization?country=DE&geo=CH');
+  const fromAddress=address.getByRole('link',{name:'Tcoag Deutschland GmbH: manufacturing establishment',exact:true});
+  await expect(fromAddress).toHaveAttribute('href',href);
+  await fromAddress.press('Enter');
+  await expect(detail).toContainText('Manufacturing establishment and product fields');
+  await page.goBack();await expect(fromAddress).toBeFocused();
+  await page.evaluate(()=>location.hash='/organization?country=FR');
+  const device=affiliate.getByRole('link',{name:'Diagnostica Stago S.A.S.: device owner',exact:true});
+  await expect(device).toHaveAttribute('href','#/organization?country=VN&record=partner-stago-owns-device-00801');
+  await device.press('Enter');
+  await expect(detail).toContainText('Device owner and product fields');
+  await page.goBack();await expect(device).toBeFocused();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  expect(requests).toEqual([]);expect(errors).toEqual([]);
+});

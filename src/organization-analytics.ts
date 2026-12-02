@@ -32,6 +32,7 @@ export type OrganizationSource={id:string;publisher:string;title:string;locator:
 export type OrganizationReference={
   claimId:string;title:string;href:string;outsideFilter:boolean;source:OrganizationSource;
 };
+export type ReciprocalEvidenceLink=OrganizationReference&{assertion:'affiliation witness'|'reported address witness'};
 export type CorporateObservation=OrganizationReference&{
   kind:CorporateKind;typeLabel:string;date:ObservationDate;finding:string;limit:string;jurisdiction:string|null;
 };
@@ -48,6 +49,18 @@ const isAddress=(c:Claim)=>c.topic==='organization'&&c.grain==='Company-reported
 const exactAddressAnchor=(c:Claim|undefined)=>c&&isAddress(c)?c:undefined;
 const exactAffiliationAnchor=(c:Claim|undefined)=>c?.topic==='organization'&&c.corporateProfile&&
   affiliateKinds.has(c.corporateProfile.kind)?c:undefined;
+
+// These tuples pin the two already published, explicitly linked filing records.
+// This is navigation over checked evidence, not a new relationship discovery rule.
+const reciprocalWitnesses=[
+  {id:'partner-tcoag-makes-00801',actor:'Tcoag Deutschland GmbH',roleLocator:'Manufacturing establishment and product fields',
+    grain:'Manufacturing establishment named in device declaration',
+    affiliation:{id:'org-tcoag-de',source:'tcoag-subsidiaries',kind:'subsidiary'},
+    address:{id:'stago-lemgo-site',source:'stago-rd'}},
+  {id:'partner-stago-owns-device-00801',actor:'Diagnostica Stago S.A.S.',roleLocator:'Device owner and product fields',
+    grain:'Device owner named in device declaration',
+    affiliation:{id:'org-stago-fr',source:'stago-group',kind:'group-affiliation'},address:null},
+] as const;
 
 export function selectOrganizationAnalytics(release:Release,route:Route,visible:readonly Claim[]=selectClaims(release,route),
   hrefFor:(target:Route)=>string=routeHref){
@@ -102,7 +115,34 @@ export function selectOrganizationAnalytics(release:Release,route:Route,visible:
     return count?[{kind:kind as CorporateKind,label,count}]:[];
   });
   const affiliationObservations=corporate.filter(row=>affiliateKinds.has(row.kind));
-  return {dated,undated,bands,affiliationObservations,addresses,roles,
+  const reciprocal=new Map<string,ReciprocalEvidenceLink[]>();
+  const register=(anchor:Claim,claim:Claim,assertion:ReciprocalEvidenceLink['assertion'])=>{
+    if(!inScope.has(anchor.id)||!bySource.has(anchor.sourceId))return;
+    const reference=ref(claim);
+    if(!reference)return;
+    const href=hrefFor({page:'organization',q:'',jurisdiction:'VN',record:claim.id});
+    const row={...reference,href,assertion};
+    reciprocal.set(anchor.id,[...(reciprocal.get(anchor.id)??[]),row]);
+  };
+  const declaration=bySource.get('vn-declaration-632785');
+  if(declaration?.accessMethod==='official-index'){
+    for(const witness of reciprocalWitnesses){
+      const claim=byId.get(witness.id),role=claim?.roleProfile;
+      if(!claim||claim.topic!=='organization'||claim.sourceId!==declaration.id||claim.originalId!=='632785'||
+         claim.jurisdiction!=='VN'||claim.locator!==witness.roleLocator||claim.grain!==witness.grain||
+         role?.actor!==witness.actor||role.affiliationSubject!==witness.actor||role.affiliation!=='stago-group'||
+         role.affiliationClaimId!==witness.affiliation.id||role.observedOn!=='2026-04-29'||role.observedAs!=='filing'||
+         role.validFrom!==null||role.validUntil!==null)continue;
+      const anchor=exactAffiliationAnchor(byId.get(witness.affiliation.id));
+      if(anchor?.sourceId!==witness.affiliation.source||anchor.corporateProfile?.kind!==witness.affiliation.kind)continue;
+      register(anchor,claim,'affiliation witness');
+      if(witness.address&&claim.facilityClaimId===witness.address.id){
+        const address=exactAddressAnchor(byId.get(witness.address.id));
+        if(address?.sourceId===witness.address.source)register(address,claim,'reported address witness');
+      }
+    }
+  }
+  return {dated,undated,bands,affiliationObservations,addresses,roles,reciprocal,
     currentDirectLegalParent:{status:'not established' as const},
     physicalSiteCount:{status:'not measured' as const}};
 }

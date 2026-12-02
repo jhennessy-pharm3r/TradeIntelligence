@@ -93,3 +93,42 @@ test('the dashboard can preserve its separate geographic context without filteri
   assert.deepEqual(geographyAware.dated,unadorned.dated);
   assert.equal(geographyAware.addresses.length,0);
 });
+
+test('reciprocal witnesses preserve exact targets and strip search from public VN finding URLs',()=>{
+  const de=parseRoute('#/organization?country=DE');
+  const links=selectOrganizationAnalytics(canonical,de,undefined,target=>routeHref(target)+'&geo=CH').reciprocal;
+  assert.deepEqual([...links].map(([anchor,[link]])=>[anchor,link.claimId,link.assertion,link.href,link.outsideFilter]),[
+    ['org-tcoag-de','partner-tcoag-makes-00801','affiliation witness',
+      '#/organization?country=VN&record=partner-tcoag-makes-00801&geo=CH',true],
+    ['stago-lemgo-site','partner-tcoag-makes-00801','reported address witness',
+      '#/organization?country=VN&record=partner-tcoag-makes-00801&geo=CH',true],
+  ]);
+  const scoped=view(parseRoute('#/organization?q=Tcoag&country=DE')).reciprocal;
+  assert.deepEqual([...scoped.keys()],['org-tcoag-de']);
+  assert.equal(scoped.get('org-tcoag-de')[0].href,'#/organization?country=VN&record=partner-tcoag-makes-00801');
+  const fr=view(parseRoute('#/organization?country=FR')).reciprocal;
+  assert.deepEqual([...fr].map(([anchor,[link]])=>[anchor,link.claimId,link.source.locator]),[
+    ['org-stago-fr','partner-stago-owns-device-00801','Device owner and product fields'],
+  ]);
+  assert.equal(view(parseRoute('#/organization?country=VN')).reciprocal.size,0);
+  assert.equal(view(parseRoute('#/organization?q=unrelated-work-term')).reciprocal.size,0);
+  assert.equal(view(org).reciprocal.size,3);
+});
+test('wrong kind, adjacent same-document actors, source and accession cannot create new reverse references',()=>{
+  const changed=(edit)=>{
+    const mod=structuredClone(canonical);
+    const lookup=id=>mod.claims.find(c=>c.id===id);
+    edit(lookup,mod);
+    return selectOrganizationAnalytics(mod,org).reciprocal;
+  };
+  const t='partner-tcoag-makes-00801';
+  assert.equal(changed(find=>{find(t).roleProfile.affiliationClaimId='org-stago-fr'}).size,1);
+  assert.equal(changed(find=>{find(t).roleProfile.actor='Diagnostica Stago S.A.S.'}).size,1);
+  assert.equal(changed(find=>{find(t).originalId='632786'}).size,1);
+  assert.equal(changed(find=>{find(t).facilityClaimId='org-tcoag-de'}).has('stago-lemgo-site'),false);
+  assert.equal(changed(find=>{find('org-tcoag-de').corporateProfile.kind='group-affiliation'}).size,1);
+  assert.equal(changed((_,release)=>{release.sources.find(s=>s.id==='vn-declaration-632785').accessMethod='original-bytes'}).size,0);
+  const narrow=selectOrganizationAnalytics(canonical,org,[canonical.claims.find(c=>c.id==='org-tcoag-de')]);
+  assert.deepEqual([...narrow.reciprocal.keys()],['org-tcoag-de']);
+  assert.equal(evidenceExportRows(canonical,parseRoute('#/evidence')).length,110);
+});
