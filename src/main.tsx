@@ -18,6 +18,7 @@ import {selectedFacilityEvidence} from './fda-facility-evidence';
 import {VnEquipmentInsert} from './VnEquipmentInsert';
 import {DecisionEvidence} from './DecisionEvidence';
 import {FdaHistoricalDecisionEvidence} from './FdaHistoricalDecisionEvidence';
+import {FdaDeNovoEvidence} from './FdaDeNovoEvidence';
 import {TcoagCroHistory} from './TcoagCroHistory';
 import {HemoSonicsCompletion} from './HemoSonicsCompletion';
 import {CanadaEquipmentEvidence} from './CanadaEquipmentEvidence';
@@ -102,7 +103,7 @@ function App(){
           {!problem&&!release&&<p role="status">Loading the documented public release…</p>}
           {release&&<>
             <form className="filters" role="search" onSubmit={e=>{e.preventDefault();go({q:q.trim().slice(0,160)});}}>
-              <label>Search published evidence<input value={q} maxLength={160} onChange={e=>setQ(e.target.value)} placeholder="Product, applicant or record ID"/></label><button type="submit">Search</button>
+              <label>Search published evidence<input value={q} autoComplete="off" maxLength={160} onChange={e=>setQ(e.target.value)} placeholder="Product, applicant or record ID"/></label><button type="submit">Search</button>
               <label>Evidence jurisdiction<select value={route.jurisdiction} onChange={e=>go({jurisdiction:e.target.value})}><option value="">All in this release</option>{[...new Set([...countries,...(route.jurisdiction?[route.jurisdiction]:[])])].map(c=><option key={c} value={c}>{countryName(c)}</option>)}</select></label>
               {filtering&&<a href={routeHref({...route,q:'',jurisdiction:'',record:''})}>Clear filters</a>}
             </form>
@@ -143,6 +144,7 @@ function App(){
             {route.page==='products'&&!route.record&&<CanadaEquipmentEvidence route={route}/>}
             {route.page==='products'&&!route.record&&<BrazilEquipmentEvidence route={route}/>}
             {route.page==='products'&&!route.record&&<UtHealthOrderEvidence route={route}/>}
+            {route.page==='products'&&!route.record&&<FdaDeNovoEvidence route={route}/>}
             {route.page==='products'&&!route.record&&<FdaHistoricalDecisionEvidence route={route}/>}
             <section className="ledger" aria-labelledby="findings"><div className="ledger-title"><div><p className="kicker">TRACEABLE FINDINGS</p><h2 id="findings" ref={findingsHeading} tabIndex={-1}>{route.page==='evidence'?'Public evidence records':'Findings you can verify'}</h2></div><span aria-live="polite">{visible.length} {visible.length===1?'record':'records'} in view</span></div>
             {visible.length?<ul className="records">{visible.map(c=><li key={c.id}><a data-finding-opener={'finding:'+c.id} href={layoutLink(route.page,c.id)} aria-current={c.id===route.record?'true':undefined}><div><small>{c.grain} · {c.catalogueScope?catalogueLabel(c.catalogueScope):(c.jurisdiction||'No specific jurisdiction asserted')}</small><strong>{c.title}</strong></div><span>{c.originalId} ↗</span></a></li>)}</ul>:<p className="empty">{filtering?(route.page==='products'?'No standalone product records match these filters.':'No published records match these filters.'):'No evidence for this topic has been published in the pilot.'} This is not evidence of absence.</p>}

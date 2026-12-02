@@ -1,0 +1,18 @@
+{
+  "publisher": "U.S. Food and Drug Administration",
+  "pathway": "De Novo",
+  "retrievedOn": "2026-12-02",
+  "decision": {
+    "decisionKey": "DEN180017",
+    "requesterAsPrinted": "hemosonics, llc",
+    "deviceNameAsPrinted": "Quantra Hemostasis Analyzer, QPlus Cartridge",
+    "decisionDate": "2019-03-12",
+    "decisionAsPrinted": "granted (DENG)",
+    "productCodeAsPrinted": "QFR"
+  },
+  "source": {
+    "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/denovo.cfm?id=DEN180017",
+    "sha256": "4f88cc5a43b316bc6c3630badfd5e5f9da71b1a5b1f6bc30e186e387844313ae",
+    "locator": "De Novo Number DEN180017; Device Name, Requester (organization cell only), Classification Product Code, Decision Date and Decision"
+  }
+}
