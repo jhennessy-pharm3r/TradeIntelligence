@@ -1,0 +1,1012 @@
+{
+  "schema": "organization-facility-administrative-eligibility-v1",
+  "frozenDiscovery": {
+    "repository": "jhennessy-pharm3r/ImportDemo",
+    "commit": "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf",
+    "path": "data/stago/facility_registry.json",
+    "sha256": "1683bf718570305bf22a6d6c8e56eeb71cc433b3db613312a723ee9227cde997"
+  },
+  "coverage": {
+    "rosterRows": 41,
+    "rosterCountries": 20,
+    "rosterDispositionCounts": {
+      "held_or_unavailable": 6,
+      "historical_or_context_only": 9,
+      "not_admitted": 17,
+      "supported_at_administrative_grain": 9
+    },
+    "distinctPriorAdministrativeObservations": 16,
+    "newAdministrativeObservations": 3,
+    "newOriginalSelections": 6,
+    "confirmedPhysicalSites": 0,
+    "qualifiedCoordinatePoints": 0,
+    "admittedExternalPartners": 0,
+    "runtimeRecordsAdded": 0
+  },
+  "provenanceCatalog": {
+    "fda": {
+      "receipt": "lanes/c-fda-identity/registration-identity-receipt.json",
+      "sha256": "4cfc1199efdb4e17220d8900397e969ce69adbf0396e25ce0708335af740ccfd"
+    },
+    "fr1": {
+      "receipt": "lanes/c-b-i-fr-sirene/receipt.json",
+      "sha256": "0811c29d9980fb21f21714ed8b5bae73cc421e8943418dea9e497f72fa57a3f3"
+    },
+    "fr2": {
+      "receipt": "lanes/c-i-fr-sirene-seat-secondary/receipt.json",
+      "sha256": "7cc423151ef9d740760e8a5ee2654a35b1ad98b256f33bcaf0bcfdfc59aca978"
+    },
+    "gb": {
+      "receipt": "lanes/b-c-i-uk-stago-register/receipt.json",
+      "sha256": "bb982abaee5169022a78953cadf9911b5d138056d7f14fc1a3ae7b5c7c7861af"
+    },
+    "es": {
+      "receipt": "lanes/b-c-j-es-borme/receipt.json",
+      "sha256": "d2f85674ef289f459aa26a331b48b3ab680a4aabb3f0c9a2f8c9310ef64076cf"
+    },
+    "ie": {
+      "receipt": "lanes/b-i-ie-tcoag-cro-history/receipt.json",
+      "sha256": "78c96e0856c408f15edf2c07f9024ddac092e24e6a6f149ec122b21418f16d68"
+    },
+    "ca": {
+      "receipt": "lanes/b-h-i-stago-canada/receipt.json",
+      "sha256": "a0dbd6a11f9b7a972a1db5a5540f263a8ebf018403c35fd27697dc2d9fb79b12"
+    },
+    "ie-refusal": {
+      "receipt": "lanes/c-historical-refusal/refusal-address-runtime.json",
+      "sha256": "6f23c46245c3acc16a6a80ac0481dfeec78489f2972165d06787ccfe39a2dcd7"
+    },
+    "fr_new_exact_selectors": {
+      "producer": "Insee (Sirene)",
+      "distributor": "DINUM (Recherche d’entreprises)",
+      "dataset": "https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret",
+      "licence": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+      "scope": "Licence Ouverte 2.0 for the underlying selected Sirene facts, not API or directory raw content."
+    }
+  },
+  "observations": [
+    {
+      "observationId": "us-fda:fei:2245451",
+      "grain": "regulator_filed_address_label",
+      "recordKey": {
+        "namespace": "us-fda:fei",
+        "value": "2245451"
+      },
+      "evidenceJurisdiction": "US",
+      "nameAsFiled": "DIAGNOSTICA STAGO, INC.",
+      "dateFields": {
+        "memberPackagedOnUnzoned": "2026-11-30",
+        "registrationExpiryYearAsFiled": "2027"
+      },
+      "provenance": "fda",
+      "addressCountryAsFiled": "US",
+      "locator": {
+        "member": "Registration.txt",
+        "logicalRecordIncludingHeader": 71
+      },
+      "separateRegistrationNumberAsFiled": "2245451"
+    },
+    {
+      "observationId": "us-fda:fei:3001573851",
+      "grain": "regulator_filed_address_label",
+      "recordKey": {
+        "namespace": "us-fda:fei",
+        "value": "3001573851"
+      },
+      "evidenceJurisdiction": "US",
+      "nameAsFiled": "Diagnostica Stago - Gennevilliers",
+      "dateFields": {
+        "memberPackagedOnUnzoned": "2026-11-30",
+        "registrationExpiryYearAsFiled": "2027"
+      },
+      "provenance": "fda",
+      "addressCountryAsFiled": "FR",
+      "locator": {
+        "member": "Registration.txt",
+        "logicalRecordIncludingHeader": 29207
+      },
+      "separateRegistrationNumberAsFiled": "8043723"
+    },
+    {
+      "observationId": "us-fda:fei:3003565434",
+      "grain": "regulator_filed_address_label",
+      "recordKey": {
+        "namespace": "us-fda:fei",
+        "value": "3003565434"
+      },
+      "evidenceJurisdiction": "US",
+      "nameAsFiled": "Diagnostica Stago - Taverny",
+      "dateFields": {
+        "memberPackagedOnUnzoned": "2026-11-30",
+        "registrationExpiryYearAsFiled": "2027"
+      },
+      "provenance": "fda",
+      "addressCountryAsFiled": "FR",
+      "locator": {
+        "member": "Registration.txt",
+        "logicalRecordIncludingHeader": 6731
+      },
+      "separateRegistrationNumberAsFiled": "9710666"
+    },
+    {
+      "observationId": "us-fda:fei:3003943960",
+      "grain": "regulator_filed_address_label",
+      "recordKey": {
+        "namespace": "us-fda:fei",
+        "value": "3003943960"
+      },
+      "evidenceJurisdiction": "US",
+      "nameAsFiled": "TCOAG DEUTSCHLAND GMBH",
+      "dateFields": {
+        "memberPackagedOnUnzoned": "2026-11-30",
+        "registrationExpiryYearAsFiled": "2027"
+      },
+      "provenance": "fda",
+      "addressCountryAsFiled": "DE",
+      "locator": {
+        "member": "Registration.txt",
+        "logicalRecordIncludingHeader": 1413
+      },
+      "separateRegistrationNumberAsFiled": "3003943960"
+    },
+    {
+      "observationId": "us-fda:fei:3004737529",
+      "grain": "regulator_filed_address_label",
+      "recordKey": {
+        "namespace": "us-fda:fei",
+        "value": "3004737529"
+      },
+      "evidenceJurisdiction": "US",
+      "nameAsFiled": "DSRV, INC.",
+      "dateFields": {
+        "memberPackagedOnUnzoned": "2026-11-30",
+        "registrationExpiryYearAsFiled": "2027"
+      },
+      "provenance": "fda",
+      "addressCountryAsFiled": "US",
+      "locator": {
+        "member": "Registration.txt",
+        "logicalRecordIncludingHeader": 6754
+      },
+      "separateRegistrationNumberAsFiled": "3004737529"
+    },
+    {
+      "observationId": "us-fda:fei:3008386529",
+      "grain": "regulator_filed_address_label",
+      "recordKey": {
+        "namespace": "us-fda:fei",
+        "value": "3008386529"
+      },
+      "evidenceJurisdiction": "US",
+      "nameAsFiled": "TCOAG IRELAND LIMITED",
+      "dateFields": {
+        "memberPackagedOnUnzoned": "2026-11-30",
+        "registrationExpiryYearAsFiled": "2027"
+      },
+      "provenance": "fda",
+      "addressCountryAsFiled": "IE",
+      "locator": {
+        "member": "Registration.txt",
+        "logicalRecordIncludingHeader": 40935
+      },
+      "separateRegistrationNumberAsFiled": "3008386529"
+    },
+    {
+      "observationId": "us-fda:fei:3014240198",
+      "grain": "regulator_filed_address_label",
+      "recordKey": {
+        "namespace": "us-fda:fei",
+        "value": "3014240198"
+      },
+      "evidenceJurisdiction": "US",
+      "nameAsFiled": "HemoSonics, LLC (SC)",
+      "dateFields": {
+        "memberPackagedOnUnzoned": "2026-11-30",
+        "registrationExpiryYearAsFiled": "2027"
+      },
+      "provenance": "fda",
+      "addressCountryAsFiled": "US",
+      "locator": {
+        "member": "Registration.txt",
+        "logicalRecordIncludingHeader": 19780
+      },
+      "separateRegistrationNumberAsFiled": "3014240198"
+    },
+    {
+      "observationId": "us-fda:fei:3009022753:refusal",
+      "grain": "historical_refusal_manufacturer_address_label",
+      "recordKey": {
+        "namespace": "us-fda:fei",
+        "value": "3009022753"
+      },
+      "evidenceJurisdiction": "US",
+      "nameAsFiled": "Tcoag Ireland Limited",
+      "dateFields": {
+        "refusalRecordedOn": "2026-04-21"
+      },
+      "provenance": "ie-refusal",
+      "locator": {
+        "existingClaimId": "fda-refusal-line-ca5a98fe036e92e7ea23",
+        "logicalDataRecord": 50318
+      }
+    },
+    {
+      "observationId": "fr-sirene:siret:30515140900094",
+      "grain": "registered_establishment_label",
+      "recordKey": {
+        "namespace": "fr-sirene:siret",
+        "value": "30515140900094"
+      },
+      "evidenceJurisdiction": "FR",
+      "nameAsFiled": "DIAGNOSTICA STAGO",
+      "dateFields": {
+        "establishmentCreationAsFiled": "2006-01-01",
+        "capturedOnUtc": "2026-12-02"
+      },
+      "provenance": "fr1",
+      "legalUnitKey": {
+        "namespace": "fr-sirene:siren",
+        "value": "305151409"
+      },
+      "registeredMunicipalityAsFiled": "GENNEVILLIERS",
+      "registeredTypeAsFiled": "secondary_establishment",
+      "locator": {
+        "exactSiretSelector": "30515140900094"
+      }
+    },
+    {
+      "observationId": "fr-sirene:siret:30515140900128",
+      "grain": "registered_establishment_label",
+      "recordKey": {
+        "namespace": "fr-sirene:siret",
+        "value": "30515140900128"
+      },
+      "evidenceJurisdiction": "FR",
+      "nameAsFiled": "DIAGNOSTICA STAGO",
+      "dateFields": {
+        "establishmentCreationAsFiled": "2012-05-01",
+        "capturedOnUtc": "2026-12-02"
+      },
+      "provenance": "fr1",
+      "legalUnitKey": {
+        "namespace": "fr-sirene:siren",
+        "value": "305151409"
+      },
+      "registeredMunicipalityAsFiled": "GENNEVILLIERS",
+      "registeredTypeAsFiled": "secondary_establishment",
+      "locator": {
+        "exactSiretSelector": "30515140900128"
+      }
+    },
+    {
+      "observationId": "fr-sirene:siret:30515140900144",
+      "grain": "registered_establishment_label",
+      "recordKey": {
+        "namespace": "fr-sirene:siret",
+        "value": "30515140900144"
+      },
+      "evidenceJurisdiction": "FR",
+      "nameAsFiled": "DIAGNOSTICA STAGO",
+      "dateFields": {
+        "establishmentCreationAsFiled": "2023-07-17",
+        "capturedOnUtc": "2026-12-02"
+      },
+      "provenance": "fr1",
+      "legalUnitKey": {
+        "namespace": "fr-sirene:siren",
+        "value": "305151409"
+      },
+      "registeredMunicipalityAsFiled": "TAVERNY",
+      "registeredTypeAsFiled": "secondary_establishment",
+      "locator": {
+        "exactSiretSelector": "30515140900144"
+      }
+    },
+    {
+      "observationId": "fr-sirene:siret:30515140900136",
+      "grain": "registered_establishment_label",
+      "recordKey": {
+        "namespace": "fr-sirene:siret",
+        "value": "30515140900136"
+      },
+      "evidenceJurisdiction": "FR",
+      "nameAsFiled": "DIAGNOSTICA STAGO",
+      "dateFields": {
+        "establishmentCreationAsFiled": "2014-04-14",
+        "capturedOnUtc": "2026-12-02"
+      },
+      "provenance": "fr2",
+      "legalUnitKey": {
+        "namespace": "fr-sirene:siren",
+        "value": "305151409"
+      },
+      "registeredMunicipalityAsFiled": "ASNIERES-SUR-SEINE",
+      "registeredTypeAsFiled": "registered_seat",
+      "locator": {
+        "exactSiretSelector": "30515140900136"
+      }
+    },
+    {
+      "observationId": "fr-sirene:siret:30515140900086",
+      "grain": "registered_establishment_label",
+      "recordKey": {
+        "namespace": "fr-sirene:siret",
+        "value": "30515140900086"
+      },
+      "evidenceJurisdiction": "FR",
+      "nameAsFiled": "DIAGNOSTICA STAGO",
+      "dateFields": {
+        "establishmentCreationAsFiled": "2003-12-01",
+        "capturedOnUtc": "2026-12-02"
+      },
+      "provenance": "fr2",
+      "legalUnitKey": {
+        "namespace": "fr-sirene:siren",
+        "value": "305151409"
+      },
+      "registeredMunicipalityAsFiled": "SAINT-OUEN-L'AUMONE",
+      "registeredTypeAsFiled": "secondary_establishment",
+      "locator": {
+        "exactSiretSelector": "30515140900086"
+      }
+    },
+    {
+      "observationId": "gb-companies-house:number:05335357",
+      "grain": "legal_company_registration",
+      "recordKey": {
+        "namespace": "gb-companies-house:number",
+        "value": "05335357"
+      },
+      "evidenceJurisdiction": "GB",
+      "nameAsFiled": "DIAGNOSTICA STAGO UK LTD",
+      "dateFields": {
+        "incorporationAsFiled": "2005-01-18"
+      },
+      "provenance": "gb",
+      "locator": {
+        "certificatePhysicalPage": 1
+      }
+    },
+    {
+      "observationId": "es-barcelona-registry:sheet:H B 414823",
+      "grain": "historical_registered_office_correction",
+      "recordKey": {
+        "namespace": "es-barcelona-registry:sheet",
+        "value": "H B 414823"
+      },
+      "evidenceJurisdiction": "ES",
+      "nameAsFiled": "DIAGNOSTICA STAGO SL.",
+      "dateFields": {
+        "recordedAndPublishedAsFiled": [
+          {
+            "noticeNumber": "451417",
+            "recordedOn": "2011-10-31",
+            "publishedOn": "2011-11-15"
+          },
+          {
+            "noticeNumber": "4990",
+            "recordedOn": "2011-12-22",
+            "publishedOn": "2012-01-04"
+          }
+        ]
+      },
+      "provenance": "es",
+      "locator": {
+        "correctedNotice": "451417",
+        "correctionNotice": "4990"
+      }
+    },
+    {
+      "observationId": "ie-cro:company:482053",
+      "grain": "historical_legal_name_registration",
+      "recordKey": {
+        "namespace": "ie-cro:company",
+        "value": "482053"
+      },
+      "evidenceJurisdiction": "IE",
+      "nameAsFiled": "TCOAG IRELAND LIMITED",
+      "dateFields": {
+        "registeredNameChangeAsFiled": "2010-04-23",
+        "gazettePublishedOn": "2010-04-30"
+      },
+      "provenance": "ie",
+      "previousNameAsFiled": "DSB HEMOSTASIS LIMITED",
+      "locator": {
+        "gazettePage": 3,
+        "rowOnSide": 1
+      }
+    },
+    {
+      "observationId": "fr-sirene:siret:30457843800026",
+      "grain": "registered_establishment_label",
+      "evidenceJurisdiction": "FR",
+      "legalUnitKey": {
+        "namespace": "fr-sirene:siren",
+        "value": "304578438"
+      },
+      "recordKey": {
+        "namespace": "fr-sirene:siret",
+        "value": "30457843800026"
+      },
+      "nameAsFiled": "AGRO BIO",
+      "registeredTypeAsFiled": "registered_seat",
+      "registeredMunicipalityAsFiled": "LA FERTE-SAINT-AUBIN",
+      "dateFields": {
+        "legalUnitCreationAsFiled": "1975-01-01",
+        "establishmentCreationAsFiled": "1997-11-03",
+        "capturedOnUtc": "2026-12-02"
+      },
+      "provenance": "fr_new_exact_selectors",
+      "sources": [
+        {
+          "exactKey": "304578438",
+          "url": "https://recherche-entreprises.api.gouv.fr/search?q=304578438",
+          "bytes": 3520,
+          "sha256": "24e5c250eb222677afb528fad076a804b93f074187a74a2481c1b677480da4e7",
+          "locator": "results[siren].siege"
+        },
+        {
+          "exactKey": "30457843800026",
+          "url": "https://recherche-entreprises.api.gouv.fr/search?q=30457843800026",
+          "bytes": 4335,
+          "sha256": "5e082b2cac5dc5ae2ac655ca87049444c2698f6a52d28c8d2a895c266ab6e0e5",
+          "locator": "results[siren].matching_etablissements[siret]"
+        }
+      ]
+    },
+    {
+      "observationId": "fr-sirene:siret:34789798500045",
+      "grain": "registered_establishment_label",
+      "evidenceJurisdiction": "FR",
+      "legalUnitKey": {
+        "namespace": "fr-sirene:siren",
+        "value": "347897985"
+      },
+      "recordKey": {
+        "namespace": "fr-sirene:siret",
+        "value": "34789798500045"
+      },
+      "nameAsFiled": "BIOCYTEX",
+      "registeredTypeAsFiled": "registered_seat",
+      "registeredMunicipalityAsFiled": "MARSEILLE",
+      "dateFields": {
+        "legalUnitCreationAsFiled": "1988-03-01",
+        "establishmentCreationAsFiled": "1992-11-01",
+        "capturedOnUtc": "2026-12-02"
+      },
+      "provenance": "fr_new_exact_selectors",
+      "sources": [
+        {
+          "exactKey": "347897985",
+          "url": "https://recherche-entreprises.api.gouv.fr/search?q=347897985",
+          "bytes": 3223,
+          "sha256": "ab97da821a54448593dc687e218dd6f066b644b9d0c44142be1f9ef3e222e5b2",
+          "locator": "results[siren].siege"
+        },
+        {
+          "exactKey": "34789798500045",
+          "url": "https://recherche-entreprises.api.gouv.fr/search?q=34789798500045",
+          "bytes": 4020,
+          "sha256": "0a87cf392249212ca794903e78b5847613e556926958a5e153cf1607dab7ded4",
+          "locator": "results[siren].matching_etablissements[siret]"
+        }
+      ]
+    },
+    {
+      "observationId": "fr-sirene:siret:51160398700021",
+      "grain": "registered_establishment_label",
+      "evidenceJurisdiction": "FR",
+      "legalUnitKey": {
+        "namespace": "fr-sirene:siren",
+        "value": "511603987"
+      },
+      "recordKey": {
+        "namespace": "fr-sirene:siret",
+        "value": "51160398700021"
+      },
+      "nameAsFiled": "ARTEION",
+      "registeredTypeAsFiled": "registered_seat",
+      "registeredMunicipalityAsFiled": "PARIS",
+      "dateFields": {
+        "legalUnitCreationAsFiled": "2009-03-01",
+        "establishmentCreationAsFiled": "2011-07-15",
+        "capturedOnUtc": "2026-12-02"
+      },
+      "provenance": "fr_new_exact_selectors",
+      "sources": [
+        {
+          "exactKey": "511603987",
+          "url": "https://recherche-entreprises.api.gouv.fr/search?q=511603987",
+          "bytes": 3486,
+          "sha256": "8eab5b41692e6ad010cc1591d15f50624ad892efeb8183239cbf7dc09c3b6517",
+          "locator": "results[siren].siege"
+        },
+        {
+          "exactKey": "51160398700021",
+          "url": "https://recherche-entreprises.api.gouv.fr/search?q=51160398700021",
+          "bytes": 4269,
+          "sha256": "036ac035c7ed156a24da81ede3a1e8153560d56525780b8e18a03afd1cca603d",
+          "locator": "results[siren].matching_etablissements[siret]"
+        }
+      ]
+    }
+  ],
+  "candidateDispositions": [
+    {
+      "candidateId": "STAGO-001",
+      "ordinal": 1,
+      "inventoryCountry": "US",
+      "inventoryEvidenceClass": "seed",
+      "disposition": "supported_at_administrative_grain",
+      "basis": "exact_fei",
+      "observationRefs": [
+        "us-fda:fei:2245451"
+      ],
+      "joins": "identifier_only"
+    },
+    {
+      "candidateId": "STAGO-002",
+      "ordinal": 2,
+      "inventoryCountry": "US",
+      "inventoryEvidenceClass": "seed",
+      "disposition": "supported_at_administrative_grain",
+      "basis": "exact_fei",
+      "observationRefs": [
+        "us-fda:fei:3014240198"
+      ],
+      "joins": "identifier_only"
+    },
+    {
+      "candidateId": "STAGO-003",
+      "ordinal": 3,
+      "inventoryCountry": "US",
+      "inventoryEvidenceClass": "seed",
+      "disposition": "supported_at_administrative_grain",
+      "basis": "exact_fei",
+      "observationRefs": [
+        "us-fda:fei:3004737529"
+      ],
+      "joins": "identifier_only"
+    },
+    {
+      "candidateId": "STAGO-004",
+      "ordinal": 4,
+      "inventoryCountry": "FR",
+      "inventoryEvidenceClass": "seed",
+      "disposition": "held_or_unavailable",
+      "basis": "fda_snapshot_no_f_record",
+      "nextCriterion": "Exact dated FDA establishment source for unresolved FEI, not a name or nearby SIRET.",
+      "priorScopeRef": "https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7336606444"
+    },
+    {
+      "candidateId": "STAGO-005",
+      "ordinal": 5,
+      "inventoryCountry": "FR",
+      "inventoryEvidenceClass": "seed",
+      "disposition": "supported_at_administrative_grain",
+      "basis": "exact_fei",
+      "observationRefs": [
+        "us-fda:fei:3001573851"
+      ],
+      "joins": "identifier_only"
+    },
+    {
+      "candidateId": "STAGO-006",
+      "ordinal": 6,
+      "inventoryCountry": "DE",
+      "inventoryEvidenceClass": "seed",
+      "disposition": "supported_at_administrative_grain",
+      "basis": "exact_fei",
+      "observationRefs": [
+        "us-fda:fei:3003943960"
+      ],
+      "joins": "identifier_only"
+    },
+    {
+      "candidateId": "STAGO-007",
+      "ordinal": 7,
+      "inventoryCountry": "IE",
+      "inventoryEvidenceClass": "seed",
+      "disposition": "historical_or_context_only",
+      "basis": "historical_refusal_exact_fei_only",
+      "observationRefs": [
+        "us-fda:fei:3009022753:refusal"
+      ],
+      "administrativeContextRefs": [
+        "ie-cro:company:482053"
+      ],
+      "nextCriterion": "Weekly filing remains unresolved; do not substitute an old reported refusal address."
+    },
+    {
+      "candidateId": "STAGO-008",
+      "ordinal": 8,
+      "inventoryCountry": "FR",
+      "inventoryEvidenceClass": "seed",
+      "disposition": "supported_at_administrative_grain",
+      "basis": "exact_fei",
+      "observationRefs": [
+        "us-fda:fei:3003565434"
+      ],
+      "joins": "identifier_only"
+    },
+    {
+      "candidateId": "STAGO-009",
+      "ordinal": 9,
+      "inventoryCountry": "IE",
+      "inventoryEvidenceClass": "seed",
+      "disposition": "supported_at_administrative_grain",
+      "basis": "exact_fei",
+      "observationRefs": [
+        "us-fda:fei:3008386529"
+      ],
+      "joins": "identifier_only",
+      "administrativeContextRefs": [
+        "ie-cro:company:482053"
+      ]
+    },
+    {
+      "candidateId": "STAGO-010",
+      "ordinal": 10,
+      "inventoryCountry": "US",
+      "inventoryEvidenceClass": "official_site",
+      "disposition": "not_admitted",
+      "basis": "frozen_discovery_label_without_exact_public_admission",
+      "nextCriterion": "Exact reusable primary administrative key and dated original; no inferred operations."
+    },
+    {
+      "candidateId": "STAGO-011",
+      "ordinal": 11,
+      "inventoryCountry": "CN",
+      "inventoryEvidenceClass": "official_site",
+      "disposition": "not_admitted",
+      "basis": "frozen_discovery_label_without_exact_public_admission",
+      "nextCriterion": "Exact reusable primary administrative key and dated original; no inferred operations."
+    },
+    {
+      "candidateId": "STAGO-012",
+      "ordinal": 12,
+      "inventoryCountry": "FR",
+      "inventoryEvidenceClass": "official_site",
+      "disposition": "supported_at_administrative_grain",
+      "basis": "exact_siret_and_independent_registered_label_agrees",
+      "observationRefs": [
+        "fr-sirene:siret:30457843800026"
+      ],
+      "joins": "administrative_label_only"
+    },
+    {
+      "candidateId": "STAGO-013",
+      "ordinal": 13,
+      "inventoryCountry": "FR",
+      "inventoryEvidenceClass": "official_site",
+      "disposition": "supported_at_administrative_grain",
+      "basis": "exact_siret_and_independent_registered_label_agrees",
+      "observationRefs": [
+        "fr-sirene:siret:34789798500045"
+      ],
+      "joins": "administrative_label_only"
+    },
+    {
+      "candidateId": "STAGO-014",
+      "ordinal": 14,
+      "inventoryCountry": "NL",
+      "inventoryEvidenceClass": "official_site",
+      "disposition": "not_admitted",
+      "basis": "frozen_discovery_label_without_exact_public_admission",
+      "nextCriterion": "Exact reusable primary administrative key and dated original; no inferred operations."
+    },
+    {
+      "candidateId": "STAGO-015",
+      "ordinal": 15,
+      "inventoryCountry": "FR",
+      "inventoryEvidenceClass": "official_site",
+      "disposition": "historical_or_context_only",
+      "basis": "sirene_context_no_roster_crosswalk",
+      "observationRefs": [
+        "fr-sirene:siret:30515140900086"
+      ],
+      "nextCriterion": "Independent exact correspondence with registered establishment, not the discovery label."
+    },
+    {
+      "candidateId": "STAGO-016",
+      "ordinal": 16,
+      "inventoryCountry": "US",
+      "inventoryEvidenceClass": "official_site",
+      "disposition": "not_admitted",
+      "basis": "frozen_discovery_label_without_exact_public_admission",
+      "nextCriterion": "Exact reusable primary administrative key and dated original; no inferred operations."
+    },
+    {
+      "candidateId": "STAGO-017",
+      "ordinal": 17,
+      "inventoryCountry": "FR",
+      "inventoryEvidenceClass": "official_site",
+      "disposition": "historical_or_context_only",
+      "basis": "sirene_context_no_roster_crosswalk",
+      "observationRefs": [
+        "fr-sirene:siret:30515140900136"
+      ],
+      "nextCriterion": "Independent exact correspondence with registered establishment, not a shared business address."
+    },
+    {
+      "candidateId": "STAGO-018",
+      "ordinal": 18,
+      "inventoryCountry": "FR",
+      "inventoryEvidenceClass": "official_site",
+      "disposition": "not_admitted",
+      "basis": "frozen_discovery_label_without_exact_public_admission",
+      "nextCriterion": "Exact reusable primary administrative key and dated original; no inferred operations."
+    },
+    {
+      "candidateId": "STAGO-019",
+      "ordinal": 19,
+      "inventoryCountry": "FR",
+      "inventoryEvidenceClass": "additional_site",
+      "disposition": "historical_or_context_only",
+      "basis": "near_name_not_same_location",
+      "nextCriterion": "An exact official key for this separate label; do not borrow the other Agro-Bio seat."
+    },
+    {
+      "candidateId": "STAGO-020",
+      "ordinal": 20,
+      "inventoryCountry": "NL",
+      "inventoryEvidenceClass": "official_site",
+      "disposition": "historical_or_context_only",
+      "basis": "issuer_acquisition_context_only",
+      "nextCriterion": "Primary register key plus attributable exact owner/name/date; not operations or address.",
+      "issuerContextRef": "docs/lanes/b-i-thrombinoscope-acquisition.md"
+    },
+    {
+      "candidateId": "STAGO-021",
+      "ordinal": 21,
+      "inventoryCountry": "NL",
+      "inventoryEvidenceClass": "alternate_address",
+      "disposition": "not_admitted",
+      "basis": "frozen_discovery_label_without_exact_public_admission",
+      "nextCriterion": "Exact reusable primary administrative key and dated original; no inferred operations."
+    },
+    {
+      "candidateId": "STAGO-022",
+      "ordinal": 22,
+      "inventoryCountry": "FR",
+      "inventoryEvidenceClass": "official_site",
+      "disposition": "historical_or_context_only",
+      "basis": "registered_address_disagrees",
+      "observationRefs": [
+        "fr-sirene:siret:51160398700021"
+      ],
+      "joins": "no_address_bridge",
+      "nextCriterion": "Keep reported registry label distinct; exact authoritative corroboration of the differing street label."
+    },
+    {
+      "candidateId": "STAGO-023",
+      "ordinal": 23,
+      "inventoryCountry": "FR",
+      "inventoryEvidenceClass": "official_site",
+      "disposition": "not_admitted",
+      "basis": "frozen_discovery_label_without_exact_public_admission",
+      "nextCriterion": "Exact reusable primary administrative key and dated original; no inferred operations."
+    },
+    {
+      "candidateId": "STAGO-024",
+      "ordinal": 24,
+      "inventoryCountry": "AU",
+      "inventoryEvidenceClass": "official_site",
+      "disposition": "held_or_unavailable",
+      "basis": "reuse_not_verified",
+      "nextCriterion": "An applicable licence for the exact Australian ABN lookup facts, not an unrelated bulk licence.",
+      "priorScopeRef": "https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7343118438"
+    },
+    {
+      "candidateId": "STAGO-025",
+      "ordinal": 25,
+      "inventoryCountry": "AT",
+      "inventoryEvidenceClass": "official_site",
+      "disposition": "not_admitted",
+      "basis": "frozen_discovery_label_without_exact_public_admission",
+      "nextCriterion": "Exact reusable primary administrative key and dated original; no inferred operations."
+    },
+    {
+      "candidateId": "STAGO-026",
+      "ordinal": 26,
+      "inventoryCountry": "BR",
+      "inventoryEvidenceClass": "official_site",
+      "disposition": "not_admitted",
+      "basis": "frozen_discovery_label_without_exact_public_admission",
+      "nextCriterion": "Exact reusable primary administrative key and dated original; no inferred operations."
+    },
+    {
+      "candidateId": "STAGO-027",
+      "ordinal": 27,
+      "inventoryCountry": "CA",
+      "inventoryEvidenceClass": "official_site",
+      "disposition": "held_or_unavailable",
+      "basis": "scoped_federal_name_nonmatch",
+      "nextCriterion": "Exact official Canadian incorporation jurisdiction/key and applicable open source.",
+      "priorScopeRef": "https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7343733102",
+      "separateIssuerContextProvenance": "ca"
+    },
+    {
+      "candidateId": "STAGO-028",
+      "ordinal": 28,
+      "inventoryCountry": "CN",
+      "inventoryEvidenceClass": "official_site",
+      "disposition": "not_admitted",
+      "basis": "frozen_discovery_label_without_exact_public_admission",
+      "nextCriterion": "Exact reusable primary administrative key and dated original; no inferred operations."
+    },
+    {
+      "candidateId": "STAGO-029",
+      "ordinal": 29,
+      "inventoryCountry": "HK",
+      "inventoryEvidenceClass": "official_site",
+      "disposition": "not_admitted",
+      "basis": "frozen_discovery_label_without_exact_public_admission",
+      "nextCriterion": "Exact reusable primary administrative key and dated original; no inferred operations."
+    },
+    {
+      "candidateId": "STAGO-030",
+      "ordinal": 30,
+      "inventoryCountry": "DE",
+      "inventoryEvidenceClass": "official_site",
+      "disposition": "not_admitted",
+      "basis": "frozen_discovery_label_without_exact_public_admission",
+      "nextCriterion": "Exact reusable primary administrative key and dated original; no inferred operations."
+    },
+    {
+      "candidateId": "STAGO-031",
+      "ordinal": 31,
+      "inventoryCountry": "IN",
+      "inventoryEvidenceClass": "official_site",
+      "disposition": "not_admitted",
+      "basis": "frozen_discovery_label_without_exact_public_admission",
+      "nextCriterion": "Exact reusable primary administrative key and dated original; no inferred operations."
+    },
+    {
+      "candidateId": "STAGO-032",
+      "ordinal": 32,
+      "inventoryCountry": "IT",
+      "inventoryEvidenceClass": "official_site",
+      "disposition": "not_admitted",
+      "basis": "frozen_discovery_label_without_exact_public_admission",
+      "nextCriterion": "Exact reusable primary administrative key and dated original; no inferred operations."
+    },
+    {
+      "candidateId": "STAGO-033",
+      "ordinal": 33,
+      "inventoryCountry": "AE",
+      "inventoryEvidenceClass": "official_site",
+      "disposition": "not_admitted",
+      "basis": "frozen_discovery_label_without_exact_public_admission",
+      "nextCriterion": "Exact reusable primary administrative key and dated original; no inferred operations."
+    },
+    {
+      "candidateId": "STAGO-034",
+      "ordinal": 34,
+      "inventoryCountry": "PT",
+      "inventoryEvidenceClass": "official_site",
+      "disposition": "held_or_unavailable",
+      "basis": "reuse_restricted",
+      "nextCriterion": "Separately reusable official Portuguese source, not extraction from the IRN portal.",
+      "priorScopeRef": "https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7343678860"
+    },
+    {
+      "candidateId": "STAGO-035",
+      "ordinal": 35,
+      "inventoryCountry": "SA",
+      "inventoryEvidenceClass": "official_site",
+      "disposition": "not_admitted",
+      "basis": "frozen_discovery_label_without_exact_public_admission",
+      "nextCriterion": "Exact reusable primary administrative key and dated original; no inferred operations."
+    },
+    {
+      "candidateId": "STAGO-036",
+      "ordinal": 36,
+      "inventoryCountry": "ES",
+      "inventoryEvidenceClass": "official_site",
+      "disposition": "historical_or_context_only",
+      "basis": "historical_gazette_only",
+      "observationRefs": [
+        "es-barcelona-registry:sheet:H B 414823"
+      ],
+      "nextCriterion": "Contemporary registry reconciliation to roster variant; the 2012 correction proves no current address."
+    },
+    {
+      "candidateId": "STAGO-037",
+      "ordinal": 37,
+      "inventoryCountry": "CH",
+      "inventoryEvidenceClass": "official_site",
+      "disposition": "held_or_unavailable",
+      "basis": "ordinary_public_query_blocked",
+      "nextCriterion": "Exact Swiss primary row through an authorized public route, never a query workaround.",
+      "priorScopeRef": "https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7342819855"
+    },
+    {
+      "candidateId": "STAGO-038",
+      "ordinal": 38,
+      "inventoryCountry": "NL",
+      "inventoryEvidenceClass": "official_site",
+      "disposition": "not_admitted",
+      "basis": "frozen_discovery_label_without_exact_public_admission",
+      "nextCriterion": "Exact reusable primary administrative key and dated original; no inferred operations."
+    },
+    {
+      "candidateId": "STAGO-039",
+      "ordinal": 39,
+      "inventoryCountry": "TR",
+      "inventoryEvidenceClass": "official_site",
+      "disposition": "historical_or_context_only",
+      "basis": "issuer_historical_context_only",
+      "nextCriterion": "Exact eligible Turkish register key and original; the issuer chronology is separate.",
+      "issuerContextRef": "docs/lanes/bh-market-evidence.md"
+    },
+    {
+      "candidateId": "STAGO-040",
+      "ordinal": 40,
+      "inventoryCountry": "GB",
+      "inventoryEvidenceClass": "official_site",
+      "disposition": "historical_or_context_only",
+      "basis": "legal_name_correspondence_only",
+      "observationRefs": [
+        "gb-companies-house:number:05335357"
+      ],
+      "nextCriterion": "Registered-office proof independent of the existing verified company registration."
+    },
+    {
+      "candidateId": "STAGO-041",
+      "ordinal": 41,
+      "inventoryCountry": "US",
+      "inventoryEvidenceClass": "historical_fda_recall",
+      "disposition": "held_or_unavailable",
+      "basis": "historical_recall_lead_not_replayed",
+      "nextCriterion": "Exact original dated FDA recall FEI/name row; no weekly or physical site inference."
+    }
+  ],
+  "nonJoinGuards": [
+    {
+      "candidateIds": [
+        "STAGO-003",
+        "STAGO-016",
+        "STAGO-041"
+      ],
+      "reason": "overlapping_street_labels_not_an_identity_join"
+    },
+    {
+      "candidateIds": [
+        "STAGO-005",
+        "STAGO-015",
+        "STAGO-017"
+      ],
+      "reason": "same_legal_unit_context_is_not_same_establishment_or_fei"
+    },
+    {
+      "candidateIds": [
+        "STAGO-007",
+        "STAGO-009"
+      ],
+      "reason": "separate_exact_feis_in_one_reported_locality"
+    },
+    {
+      "candidateIds": [
+        "STAGO-012",
+        "STAGO-019"
+      ],
+      "reason": "similar_company_labels_not_same_registered_establishment"
+    },
+    {
+      "candidateIds": [
+        "STAGO-017",
+        "STAGO-018"
+      ],
+      "reason": "same_street_label_not_same_legal_unit"
+    }
+  ],
+  "limits": [
+    "Counts are disposition and observation counts, never legal entity or physical footprint size.",
+    "A roster link means exact identifier or corroborated administrative label only. Context is not an identity bridge.",
+    "FDA filed address countries are distinct from evidence jurisdiction. SIRET, SIREN, FEI and registry numbers are disjoint identifier namespaces.",
+    "No corporate continuity, operation, coordinates, ownership, partner, trade, authorisation or current status inferred.",
+    "External partner requires positive independent-control evidence and a precise dated relationship; neither follows from registry identity.",
+    "No unreviewed roster FEI/name/street/role, municipality from seeds, raw government file, technical or personal fields are emitted."
+  ]
+}
