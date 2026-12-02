@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "0.1",
+  "jurisdiction": "US",
+  "capturedOnUtc": "2026-12-02",
+  "publisher": "NLM AccessGUDID (FDA GUDID)",
+  "references": {
+    "lookupApi": "https://accessgudid.nlm.nih.gov/resources/developers/v3/device_lookup_api",
+    "terms": "https://accessgudid.nlm.nih.gov/terms",
+    "publicAccess": "https://www.fda.gov/medical-devices/global-unique-device-identification-database-gudid/accessgudid-public"
+  },
+  "discovery": {
+    "commit": "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf",
+    "path": "data/stago/udi/catalogue.json",
+    "sha256": "b5452db01fd99db00983a2c53ffe9ac27e5d04d9ccfa1229e72232a523e69b0c",
+    "candidateRowsInPinnedIndex": 162
+  },
+  "records": [
+    {
+      "upstreamRecordOrdinal": 28,
+      "identity": {
+        "primaryDi": "03607450589900",
+        "issuingAgency": "GS1",
+        "publicDeviceRecordKey": "e3cceeea-2c45-4ce7-9b7b-feb99bb9ca4b",
+        "reportedLabeler": "DIAGNOSTICA STAGO",
+        "brand": "STA Compact Max®",
+        "versionModelNumber": "58990",
+        "catalogNumber": null,
+        "devicePublishDate": "2016-09-15",
+        "publicVersionDate": "2024-01-22",
+        "publicVersionNumber": 5
+      },
+      "captures": {
+        "di": {
+          "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=03607450589900",
+          "bytes": 2537,
+          "sha256": "675901a437e49da8ccb372df666eb7b0127993009dfcd7cf8e96a1e712420014"
+        },
+        "record_key": {
+          "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?record_key=e3cceeea-2c45-4ce7-9b7b-feb99bb9ca4b",
+          "bytes": 2537,
+          "sha256": "675901a437e49da8ccb372df666eb7b0127993009dfcd7cf8e96a1e712420014"
+        }
+      }
+    },
+    {
+      "upstreamRecordOrdinal": 30,
+      "identity": {
+        "primaryDi": "03607450590265",
+        "issuingAgency": "GS1",
+        "publicDeviceRecordKey": "d6ff690a-4515-4d03-93c8-3e084dcccd9f",
+        "reportedLabeler": "DIAGNOSTICA STAGO",
+        "brand": "STA R Max®",
+        "versionModelNumber": "59026",
+        "catalogNumber": null,
+        "devicePublishDate": "2018-10-30",
+        "publicVersionDate": "2023-08-02",
+        "publicVersionNumber": 3
+      },
+      "captures": {
+        "di": {
+          "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=03607450590265",
+          "bytes": 2860,
+          "sha256": "965094df748e7d50c6def9b3ecf3dac067cf304d44128ce526179e8e415584db"
+        },
+        "record_key": {
+          "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?record_key=d6ff690a-4515-4d03-93c8-3e084dcccd9f",
+          "bytes": 2860,
+          "sha256": "965094df748e7d50c6def9b3ecf3dac067cf304d44128ce526179e8e415584db"
+        }
+      }
+    },
+    {
+      "upstreamRecordOrdinal": 31,
+      "identity": {
+        "primaryDi": "03607450590135",
+        "issuingAgency": "GS1",
+        "publicDeviceRecordKey": "c16c4828-7b0c-4239-8162-085c94c8c963",
+        "reportedLabeler": "DIAGNOSTICA STAGO",
+        "brand": "STA R Max®",
+        "versionModelNumber": "59013",
+        "catalogNumber": null,
+        "devicePublishDate": "2016-09-15",
+        "publicVersionDate": "2022-09-16",
+        "publicVersionNumber": 4
+      },
+      "captures": {
+        "di": {
+          "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=03607450590135",
+          "bytes": 2804,
+          "sha256": "0f648739ea88ff779cd2cfacba77a7a22b144d2ab34359ccf63887fc1e6f2093"
+        },
+        "record_key": {
+          "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?record_key=c16c4828-7b0c-4239-8162-085c94c8c963",
+          "bytes": 2804,
+          "sha256": "0f648739ea88ff779cd2cfacba77a7a22b144d2ab34359ccf63887fc1e6f2093"
+        }
+      }
+    },
+    {
+      "upstreamRecordOrdinal": 34,
+      "identity": {
+        "primaryDi": "03607450581041",
+        "issuingAgency": "GS1",
+        "publicDeviceRecordKey": "9449a7e5-6de9-4029-899b-c844c0166d14",
+        "reportedLabeler": "DIAGNOSTICA STAGO",
+        "brand": "STA Satellite®",
+        "versionModelNumber": "58104",
+        "catalogNumber": null,
+        "devicePublishDate": "2016-09-15",
+        "publicVersionDate": "2022-09-16",
+        "publicVersionNumber": 4
+      },
+      "captures": {
+        "di": {
+          "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=03607450581041",
+          "bytes": 2640,
+          "sha256": "ac09dab13b6210f21345d9421d2e31300249d9fba075d57ee62fceb81dcb5761"
+        },
+        "record_key": {
+          "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?record_key=9449a7e5-6de9-4029-899b-c844c0166d14",
+          "bytes": 2640,
+          "sha256": "ac09dab13b6210f21345d9421d2e31300249d9fba075d57ee62fceb81dcb5761"
+        }
+      }
+    }
+  ]
+}
