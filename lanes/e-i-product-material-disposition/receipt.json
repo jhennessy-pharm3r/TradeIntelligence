@@ -1,0 +1,71 @@
+{
+  "schema": "product-material-evidence-disposition-1",
+  "newCanonicalAdmissions": 0,
+  "upstreamCommit": "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf",
+  "upstreamFileFingerprints": {
+    "data/regulated/stago_catalogue_history.json": "01f73b3283f6dd9df7024a48916a4514c93fac0dc9a7fb80290184e8b072d811",
+    "data/stago/catalogues/product_master.json": "3fdbaa23e1a42bd1549b090e989fda6d42895190c3c9a9e081607e719490fb33",
+    "data/stago/sds/index.json": "92bbf41c5ae7f61a143d8211902b87692243db8b3c4da44289a9d826788e5117"
+  },
+  "releaseSha256": "ac39e06fb10e47ce14a5e444659dcc628f0b8eaf7f5fbfc928a5ae39bda4a644",
+  "tfdaArchiveSha256": "d15bca2326b94c937af84e4b9cbf4871e63fdde2e47323d1eee94d3c0059e502",
+  "priorSdsReceiptSha256": "3d4c5674352bfe311b209f63bf2980c35c7893cb464a8b14904909c93a610990",
+  "priorTfdaProjectionSha256": "c557036857feb3690fa5f70fc4651db162c45e4f96a078343f404a39ea0ac306",
+  "catalogue": {
+    "releasedExactCatalogueObservations": 57,
+    "releasedCatalogueRefStrings": 30,
+    "datedDiscoveryRows": {
+      "rows": 564,
+      "distinctRefStrings": 229,
+      "distinctRefStringsWithExactPointer": 3,
+      "outsideReleasedExactRefFormatNoPromotion": 13,
+      "exactFileRefPageInRelease": 3,
+      "sameFileAndRefDifferentPageNoPromotion": 0,
+      "sameFileWithoutReleasedRefNoPromotion": 140,
+      "noReleasedOriginalFileMatchNoPromotion": 408
+    },
+    "usMasterRows": {
+      "rows": 129,
+      "distinctRefStrings": 129,
+      "distinctRefStringsWithExactPointer": 28,
+      "outsideReleasedExactRefFormatNoPromotion": 8,
+      "exactFileRefPageInRelease": 28,
+      "sameFileAndRefDifferentPageNoPromotion": 0,
+      "sameFileWithoutReleasedRefNoPromotion": 93,
+      "noReleasedOriginalFileMatchNoPromotion": 0
+    }
+  },
+  "sds": {
+    "pointerRows": 118,
+    "distinctRefStrings": 73,
+    "indexOriginalsHistoricallyVerified": 2,
+    "frozenIndexDirectIndividualDocumentUrls": 0,
+    "historicalLookupAttempts": 6,
+    "historicalLookup503": 6,
+    "historicallyProbedExactStringsAcrossAllSelectors": 3,
+    "frozenIndexStringsExactlyProbed": 1,
+    "controlStringsOutsideIndexExactlyProbed": 2,
+    "notIndividuallyProbedByThatCheck": 72,
+    "newProbes": 0,
+    "verifiedIndividualOriginals": 0
+  },
+  "tfdaAdministrativeDisposition": {
+    "allLogicalRowsIncludingOnlyData": 105218,
+    "exactReportedManufacturerRows": 110,
+    "exactReportedManufacturerFullLicenseIds": 57,
+    "priorQualifiedInstrumentRows": 12,
+    "priorQualifiedInstrumentFullLicenseIds": 6,
+    "otherRowsUnassessedForAdmission": 98,
+    "otherFullLicenseIdsUnassessedForAdmission": 51,
+    "fullLicenseIdsWithConflictingPrintedIssueDates": 0,
+    "closedHardwareLabelRowsOutsidePriorInstruments": 0,
+    "closedHardwareLabelFullLicenseIdsOutsidePriorInstruments": 0,
+    "newRecordsAdmitted": 0
+  },
+  "ordinaryHardware": {
+    "previouslyAdmittedExactIndexedObservations": 3,
+    "previouslyAdmittedIndexedSources": 1,
+    "newOriginalDocumentsAdmitted": 0,
+    "newMaterialObservationsAdmitted": 0
+  }
+}
