@@ -1,0 +1,15 @@
+.filed-address-outlines{margin:10px 0 6px}
+.filed-address-outlines button{font:inherit;line-height:1.25;cursor:pointer;color:var(--ink);border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+.filed-address-outlines .outline-disclosure{font-size:13px;padding:6px 9px;min-height:36px}
+.filed-address-outline-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(110px,45%),1fr));gap:8px;max-width:720px}
+.filed-address-outline-grid button{display:grid;gap:3px;justify-items:center;align-content:start;min-width:0;padding:8px 6px;font-size:13px}
+.filed-address-outline-grid svg{display:block;width:100%;max-width:140px;height:64px}
+.filed-address-outline-grid .country-shape{fill:var(--teal)}
+.filed-address-outline-grid .inset-frame{fill:none;stroke:var(--soft);stroke-dasharray:2 2;stroke-width:.8}
+.filed-address-outline-grid button[aria-pressed=true]{font-weight:750;border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.filed-address-outlines button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+@media(forced-colors:active){
+  .filed-address-outline-grid .country-shape{fill:ButtonText}
+  .filed-address-outline-grid .inset-frame{stroke:ButtonText}
+  .filed-address-outline-grid button[aria-pressed=true]{border:2px solid Highlight}
+}

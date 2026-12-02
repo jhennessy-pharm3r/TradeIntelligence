@@ -13,6 +13,7 @@ export function FdaFacilityEvidence({route,record}:{route:Route;record?:Facility
   const matches=selectFacilityEvidence(route);
   const scope=JSON.stringify([route.q,route.jurisdiction]);
   const [countryView,setCountryView]=useState<{scope:string;selection:FiledCountrySelection}>();
+  const [outlinesOpen,setOutlinesOpen]=useState(false);
   const selection=countryView?.scope===scope?countryView.selection:'all';
   const byCountry=facilityRecordsByFiledCountry(matches,selection);
   return <section className="ledger" aria-labelledby="fda-facility-title">
@@ -20,7 +21,8 @@ export function FdaFacilityEvidence({route,record}:{route:Route;record?:Facility
     <h2 id="fda-facility-title">FDA facility address records</h2>
     <p>{facilityArchive.admittedFeis} of {facilityArchive.checkedFeis} candidate FDA establishment IDs (FEIs) have exact facility address records in this weekly file. {facilityArchive.unresolvedFeis} remain unresolved in this snapshot. This is not a count of company sites.</p>
     {record&&<p>The evidence jurisdiction is the United States. A record’s address may be in another country.</p>}
-    {!record&&<FacilityCountryCoverage records={matches} selection={selection} choose={selection=>setCountryView({scope,selection})}/>}
+    {!record&&<FacilityCountryCoverage records={matches} selection={selection} choose={selection=>setCountryView({scope,selection})}
+      outlinesOpen={outlinesOpen} setOutlinesOpen={setOutlinesOpen}/>}
     {record?<article ref={detailRef} tabIndex={-1} className="detail" aria-labelledby="fda-facility-record-title">
       <a className="close" href={routeHref({...route,record:''})}>Close facility detail</a>
       <p className="kicker">FDA ESTABLISHMENT ID · {record.fei}</p>
