@@ -3,9 +3,9 @@ import type {Route} from './model';
 import {ft900ContextScope} from './ft900-context-scope';
 import {tradeFt900Comparison,type Ft900ComparisonMode} from './trade-analytics';
 import {TradeVintageComparison} from './TradeVintageComparison';
-import issues from '../lanes/k-i-ft900-2026-vintage-cohort/runtime.json';
-import q4Issues from './ft900-q4-2025.runtime.json';
-import janSep2025Issues from './ft900-jan-sep-2025.runtime.json';
+import issues from '../lanes/k-i-ft900-2026-vintage-cohort/runtime.json' with {type:'json'};
+import q4Issues from './ft900-q4-2025.runtime.json' with {type:'json'};
+import janSep2025Issues from './ft900-jan-sep-2025.runtime.json' with {type:'json'};
 import './ft900-market-context.css';
 
 const digitGroups=new Intl.NumberFormat('en-US');
