@@ -1,0 +1,45 @@
+{
+  "schema": "fda-k212183-original-letter-v1",
+  "publisher": "U.S. Food and Drug Administration",
+  "reviewedOn": "2026-12-02",
+  "observations": {
+    "letterDate": "2023-06-07",
+    "reference": "K212183",
+    "deviceNamesAsPrinted": "STA R Max 3, STA Compact Max 3",
+    "pdfPage": 1,
+    "decisionDate": "2023-06-07",
+    "decisionCode": "SESE",
+    "productCode": "JPA",
+    "existingArchiveLogicalRecord": 68441,
+    "existingArchiveReceiptSha256": "4db4d04ff4e98d0e14c35c4a9f5473ebf7bc99e8ae081d7260ef165be277392d"
+  },
+  "sources": [
+    {
+      "name": "letter.pdf",
+      "bytes": 2450164,
+      "sha256": "e3dd4745d14353ea80574a66d81757811752a03fcb1fe5b5fc6f0a73d46e3823",
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf21/K212183.pdf",
+      "locator": "physical page 1: printed date, reference and Trade/Device Name line"
+    },
+    {
+      "name": "detail.html",
+      "bytes": 38720,
+      "sha256": "529b340d97157aa9beef9d5e9e7673b598bddd1a29005b7cea403871130187ba",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K212183",
+      "locator": "510(k) Number, Device Name, Decision Date, Decision and Classification Product Code"
+    }
+  ],
+  "coverage": {
+    "originalDocumentPages": 19,
+    "parsedAdministrativePages": 1,
+    "identicalPdfCaptures": 2,
+    "verifiedExistingDecisionKeys": 1,
+    "newDecisionKeys": 0,
+    "appRecordsAdded": 0
+  },
+  "limits": [
+    "FDA letter PDF, detail page and previously reviewed archive represent the same historical K212183 decision.",
+    "Both printed names stay on one decision. No commercial identity, catalogue/REF/DI, site, partner or shipment match.",
+    "No present status, authorization inference, review methods/findings, attachments, individuals, addresses or raw PDF included."
+  ]
+}
