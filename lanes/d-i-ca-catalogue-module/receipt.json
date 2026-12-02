@@ -1,0 +1,49 @@
+{
+  "schema": "stago-ca-hosted-catalogue-label-2025-v1",
+  "capturedOnUtc": "2026-12-02",
+  "publisher": "Stago",
+  "source": {
+    "url": "https://webca.stago.com/sites/stago_ca/files/2025-04/SCL%20Product%20Catalog_0.pdf",
+    "sha256": "6770aa7451821724fe112bfdfff9f8e706adcfc826ff89fb82999a8744b36341",
+    "bytes": 14283619,
+    "physicalPages": 55,
+    "bibliographicTitleOnCover": "Catalog",
+    "labelledHostScope": "Stago Canada-hosted copy",
+    "language": "English",
+    "editionKeyFromComparator": "ca-2025",
+    "embeddedCreationDate": "2025-02-14",
+    "printedEditionDateVerified": null
+  },
+  "row": {
+    "referenceAsPrinted": "87509",
+    "designationAsPrinted": "Instrument Transfer Module",
+    "physicalPdfPage": 8,
+    "sourceLocation": "To order table, exact REF/name line"
+  },
+  "comparison": {
+    "upstream": {
+      "commit": "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf",
+      "path": "data/regulated/stago_catalogue_history.json",
+      "sha256": "01f73b3283f6dd9df7024a48916a4514c93fac0dc9a7fb80290184e8b072d811",
+      "allEditionCandidates": 564,
+      "comparatorEditionPageCount": 29
+    },
+    "admitted": {
+      "commit": "d618bf755530950490c2c85b0cf395c765d1228a",
+      "path": "public/data/release.json",
+      "sha256": "ac39e06fb10e47ce14a5e444659dcc628f0b8eaf7f5fbfc928a5ae39bda4a644",
+      "allCatalogueEditionObservations": 57,
+      "allDistinctRefsInScope": 30,
+      "priorClaimsForRef": [
+        "product-catalogue-order-2024-87509",
+        "product-catalogue-order-2025-87509"
+      ]
+    },
+    "selectedNewEditionPairsVerified": 1
+  },
+  "limits": [
+    "The comparator reports 29 pages for the same PDF hash. The two checked originals each contain 55 physical pages. The reason for the comparator discrepancy was not established; only physical page 8 was checked for the selected item.",
+    "Year key is from the frozen comparator and consistent with embedded file metadata. Host, metadata and path do not establish a printed edition date, geographic sales rights or availability.",
+    "Exact REF/name is an administrative observation within this source, not model equivalence, current product status, device authorization, facility or trade information."
+  ]
+}
