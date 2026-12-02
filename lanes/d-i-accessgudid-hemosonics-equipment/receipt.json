@@ -1,0 +1,128 @@
+{
+  "schema": "accessgudid-exact-analyzer-and-software-labels-v1",
+  "publisher": "National Library of Medicine (AccessGUDID), FDA GUDID data",
+  "jurisdiction": "US",
+  "capturedOnUtc": "2026-12-02",
+  "provenance": {
+    "legacy": {
+      "commit": "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf",
+      "path": "data/stago/udi/catalogue.json",
+      "sha256": "b5452db01fd99db00983a2c53ffe9ac27e5d04d9ccfa1229e72232a523e69b0c"
+    },
+    "priorCanonical": {
+      "commit": "1d7756d6c3b79d726487b0017c0dc7ca3f3059dd",
+      "path": "public/data/release.json",
+      "sha256": "ac39e06fb10e47ce14a5e444659dcc628f0b8eaf7f5fbfc928a5ae39bda4a644"
+    },
+    "priorScopeReceipts": {
+      "d-i-accessgudid-equipment/receipt.json": "e5ab71b8487bac38ba95d8eaa3392b77adb46437708804aafeef4279969afadf",
+      "d-i-accessgudid-options/receipt.json": "e7e67439e67d32a77794544d38b4a4529d3c51bd4dd4235813e3844247fe56d2",
+      "d-i-accessgudid-destiny/receipt.json": "802ebf956f537057fe8421d5a2e95e4172f297275c35a4d7468909197d9aff0e",
+      "d-i-accessgudid-tcoag-equipment/receipt.json": "0332fbcf929e30c49b6556acd40e21559433f0b7b8e3b32e8ebeda29460fccf4"
+    },
+    "api": "https://accessgudid.nlm.nih.gov/resources/developers/v3/device_lookup_api",
+    "terms": "https://accessgudid.nlm.nih.gov/terms"
+  },
+  "coverage": {
+    "legacyIndexRecords": 162,
+    "knownVerifiedPriorPairs": 15,
+    "acceptedNewPairs": 2,
+    "acceptedPhysicalEquipmentRows": 1,
+    "acceptedNonconsumableSoftwareRows": 1,
+    "officialResponsesPerSet": 6,
+    "matchingSets": 2,
+    "newCanonicalFindings": 0
+  },
+  "excluded": {
+    "sharedBrandPeerOrdinalsNotAdmitted": [
+      97,
+      98,
+      101,
+      102,
+      103,
+      104
+    ],
+    "unconfirmedEquipmentOrdinal": 16,
+    "unconfirmedControl": {
+      "fileNames": [
+        "16-di.json",
+        "16-record_key.json"
+      ],
+      "bytesPerFile": 2817,
+      "sha256PerFile": "843299860ffeb085cc008f49c1574a1d97acd2b81b65bf72a36bd0226c958163",
+      "reason": "Exact lookup found no source descriptor confirming ordinary equipment scope."
+    }
+  },
+  "records": [
+    {
+      "legacyOrdinal": 99,
+      "identity": {
+        "primaryDi": "00850003761039",
+        "issuingAgency": "GS1",
+        "publicDeviceRecordKey": "5f0f1bbe-1ce6-4c9a-a6c7-ee33cf69ab80",
+        "brand": "Quantra QPlus System",
+        "reportedLabeler": "HEMOSONICS, LLC",
+        "scopeLabel": "analyzer",
+        "versionModelNumber": "HS-002",
+        "catalogNumber": null,
+        "devicePublishDate": "2019-04-24",
+        "publicVersionNumber": 2,
+        "publicVersionDate": "2020-09-29"
+      },
+      "captures": {
+        "di": {
+          "fileName": "99-di.json",
+          "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=00850003761039",
+          "sha256": "255733fb7ba79afcadf954ee20de377def58a5fcf044f5c4f5d4b89a63e98b76",
+          "bytes": 3172,
+          "locator": "gudid.device; exact public record key and one Primary identifier"
+        },
+        "record_key": {
+          "fileName": "99-record_key.json",
+          "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?record_key=5f0f1bbe-1ce6-4c9a-a6c7-ee33cf69ab80",
+          "sha256": "255733fb7ba79afcadf954ee20de377def58a5fcf044f5c4f5d4b89a63e98b76",
+          "bytes": 3172,
+          "locator": "gudid.device; exact public record key and one Primary identifier"
+        }
+      }
+    },
+    {
+      "legacyOrdinal": 100,
+      "identity": {
+        "primaryDi": "00850003761107",
+        "issuingAgency": "GS1",
+        "publicDeviceRecordKey": "1dbed37e-118f-4610-8af3-060cf7af7255",
+        "brand": "Quantra QPlus System",
+        "reportedLabeler": "HEMOSONICS, LLC",
+        "scopeLabel": "desktop viewer software",
+        "versionModelNumber": "KT-0039",
+        "catalogNumber": "KT-0039",
+        "devicePublishDate": "2021-02-11",
+        "publicVersionNumber": 2,
+        "publicVersionDate": "2026-06-11"
+      },
+      "captures": {
+        "di": {
+          "fileName": "100-di.json",
+          "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=00850003761107",
+          "sha256": "4383a3d35483613474d6fae0196bd71edee88b1631a6b32d9445c05c74487a0f",
+          "bytes": 3231,
+          "locator": "gudid.device; exact public record key and one Primary identifier"
+        },
+        "record_key": {
+          "fileName": "100-record_key.json",
+          "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?record_key=1dbed37e-118f-4610-8af3-060cf7af7255",
+          "sha256": "4383a3d35483613474d6fae0196bd71edee88b1631a6b32d9445c05c74487a0f",
+          "bytes": 3231,
+          "locator": "gudid.device; exact public record key and one Primary identifier"
+        }
+      }
+    }
+  ],
+  "limits": [
+    "Only two administrative label identities. One physical equipment record and one desktop viewer software record, not two analyzers.",
+    "The shared brand is not a model, product-family crosswalk, compatibility or role connection. No legal labeler identity join.",
+    "Record and version dates are source-publication metadata, not current legal status, availability or clearance.",
+    "No functionality/method, technical specs, composition, GMDN, D&B, contacts, regulatory crosswalk, site or trade fields published."
+  ]
+}
