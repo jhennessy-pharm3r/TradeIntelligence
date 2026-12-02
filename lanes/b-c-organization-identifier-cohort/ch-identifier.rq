@@ -1,0 +1,9 @@
+PREFIX s: <http://schema.org/>
+PREFIX a: <https://schema.ld.admin.ch/>
+SELECT DISTINCT ?idnode ?id ?scheme ?street ?postcode ?locality WHERE {
+  VALUES ?company { <https://register.ld.admin.ch/zefix/company/1030571> }
+  ?company a a:ZefixOrganisation; s:identifier ?idnode; s:address ?address.
+  ?address s:streetAddress ?street; s:postalCode ?postcode; s:addressLocality ?locality.
+  OPTIONAL { ?idnode s:value ?id. }
+  OPTIONAL { ?idnode s:propertyID ?scheme. }
+} ORDER BY ?idnode ?id ?scheme ?street ?postcode ?locality LIMIT 10

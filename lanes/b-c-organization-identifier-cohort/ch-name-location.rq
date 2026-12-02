@@ -1,0 +1,10 @@
+PREFIX schema: <http://schema.org/>
+PREFIX admin: <https://schema.ld.admin.ch/>
+SELECT DISTINCT ?company ?name ?municipality ?locality ?postcode WHERE {
+  ?company a admin:ZefixOrganisation; schema:name ?name; admin:municipality ?municipalityCode.
+  ?municipalityCode schema:name ?municipality.
+  ?company schema:address ?address.
+  ?address schema:addressLocality ?locality; schema:postalCode ?postcode.
+  FILTER(UCASE(STR(?name)) = "STAGO CH SA")
+  FILTER(STR(?postcode) = "8152")
+} ORDER BY ?company ?name ?municipality ?locality ?postcode LIMIT 10
