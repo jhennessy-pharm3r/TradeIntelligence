@@ -1,0 +1,52 @@
+{
+  "retrievedOn": "2026-12-02",
+  "greece": {
+    "jurisdiction": "GR",
+    "publisher": "National Organization for Medicines (EOF)",
+    "actionType": "recall decision",
+    "id": "89087",
+    "decisionDate": "2026-07-17",
+    "postingDate": "2026-07-20",
+    "printedLabel": "Kits STA- C.K. Prest",
+    "lot": "272955",
+    "distributor": "MAGIRAS DIAGNOSTICS S.A.",
+    "pdf": {
+      "url": "https://www.eof.gr/wp-content/uploads/2026/07/%CE%91%CE%9D%CE%91%CE%9A%CE%9B%CE%97%CE%A3%CE%97-%CE%99%CE%A0-STAGO-89087.pdf",
+      "sha256": "4ab80aadee2a49f29dee4a956a1d1834f436763e93ae0e65342404486eacf001",
+      "physicalPage": 1
+    },
+    "posting": {
+      "url": "https://www.eof.gr/%CE%B1%CE%BD%CE%AC%CE%BA%CE%BB%CE%B7%CF%83%CE%B7-%CF%84%CE%B7%CF%82-%CF%80%CE%B1%CF%81%CF%84%CE%AF%CE%B4%CE%B1%CF%82-272955-%CF%84%CE%BF%CF%85-%CE%B9%CE%B1%CF%84%CF%81%CE%BF%CF%84%CE%B5%CF%87%CE%BD/",
+      "sha256": "664223a7316304f0796e01d0a1169c82104ff219496f781dd5aabb5bbcf261e7"
+    }
+  },
+  "colombia": {
+    "jurisdiction": "CO",
+    "publisher": "Instituto Nacional de Vigilancia de Medicamentos y Alimentos (INVIMA)",
+    "actionType": "health alert",
+    "id": "254-2026",
+    "pdfIssueDate": "2026-08-20",
+    "webPublicationDate": "2026-08-20",
+    "printedLabel": "STA® - C.K. PREST® 5",
+    "lot": "272955",
+    "ref": "00597",
+    "importers": [
+      "ANNAR DIAGNOSTICA IMPORT S.A.S",
+      "DISTRIQUIMICOS ALDIR S.A.S"
+    ],
+    "reportedMeaning": "The importers indicated the affected product had not been marketed in Colombia.",
+    "pdf": {
+      "url": "https://www.invima.gov.co/alertas-sanitarias/9999/pdf",
+      "sha256": "aa9baf96f47e5617405554b3ae8f76ed684e80e60e1635a244413d2136d36b70",
+      "physicalPage": 1,
+      "statementPages": [
+        1,
+        2
+      ]
+    },
+    "posting": {
+      "url": "https://www.invima.gov.co/alertas-sanitarias/sta-ck-prest-5",
+      "sha256": "c03a7b8acb874234a785f51f4cdd2d874530a686fc970f5aa86c3b31b8d1af88"
+    }
+  }
+}

@@ -16,6 +16,7 @@ import {VnEquipmentInsert} from './VnEquipmentInsert';
 import {DecisionEvidence} from './DecisionEvidence';
 import {TcoagCroHistory} from './TcoagCroHistory';
 import {CanadaEquipmentEvidence} from './CanadaEquipmentEvidence';
+import {EofInvimaLotNotices} from './EofInvimaLotNotices';
 import {BrazilEquipmentEvidence} from './BrazilEquipmentEvidence';
 import {SdsIndexCoverage} from './SdsIndexCoverage';
 import {MarketEvidenceDetails} from './MarketEvidence';
@@ -127,6 +128,7 @@ function App(){
             {route.page==='organization'&&!route.record&&<OrganizationStructure claims={visible} renderLink={relatedLink}/>}
             {route.page==='organization'&&(!route.record||facilityRecord)&&<FdaFacilityEvidence route={route} record={facilityRecord}/>}
             {route.page==='products'&&!route.record&&<ProductPassports release={release} route={route} renderLink={relatedLink}/>}
+            {route.page==='regulation'&&!route.record&&<EofInvimaLotNotices route={route}/>}
             {route.page==='regulation'&&<FdaRoleScreen/>}
             {route.page==='trade'&&<TradeReferenceEntry returnHref={routeHref(route)}/>}
             {route.page==='evidence'&&<EvidenceGlossary route={route}/>}
