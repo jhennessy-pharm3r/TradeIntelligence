@@ -3,6 +3,7 @@ import {readFileSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
 
 const label='Original FDA Refusal Archives audit (2011–2013)';
+const oldLabel='Original FDA Refusal Archives audit (2002–2006)';
 const base='#/trade?q=Tcoag&country=US';
 const historical='#/trade?q=Tcoag&country=US&refusalReport=DE&refusalPeriod=2014-2018';
 const refusal='fda-refusal-line-ca5a98fe036e92e7ea23';
@@ -80,27 +81,121 @@ for(const width of [1440,320]){
     expect(context.pages()).toHaveLength(1);
     expect(requested).toEqual(loaded);
   });
+
+  test(`${width}px both original periods are selectable offline without changing route history`,async({page,context})=>{
+    const requested:string[]=[];
+    await context.route('**/*',route=>{
+      const u=new URL(route.request().url());
+      requested.push(u.href);
+      return u.origin==='http://127.0.0.1:4173'?route.continue():route.abort();
+    });
+    await page.setViewportSize({width,height:880});
+    await page.goto('/'+base);
+    const coverage=page.getByRole('region',{name:'What the FDA records cover',exact:true});
+    const body=coverage.locator('details');
+    const summary=body.locator('summary');
+    const switches=body.getByRole('group',{name:'Original archive period',exact:true});
+    const early=switches.getByRole('button',{name:'2002–2006',exact:true});
+    const late=switches.getByRole('button',{name:'2011–2013',exact:true});
+    const germ=page.getByRole('region',{name:'Germany-selected FDA refusal report',exact:true});
+    const legacy=page.getByRole('region',{name:'FDA legacy report: two manufacturer identities checked',exact:true});
+    const years=body.getByRole('list',{name:'Original FDA refusal lines checked by year'}).getByRole('listitem');
+    await expect(summary).toHaveText(label);
+    await expect(body).not.toHaveAttribute('open','');
+    await expect(switches).toBeHidden();
+    expect(requested.every(u=>new URL(u).origin==='http://127.0.0.1:4173')).toBeTruthy();
+    const loaded=[...requested];
+    await context.setOffline(true);
+    const length=await page.evaluate(()=>history.length);
+    await summary.press('Enter');
+    await expect(late).toHaveAttribute('aria-pressed','true');
+    await expect(body).toContainText('129,639 unique source lines screened.');
+    await expect(body).toContainText('Existing Taverny refusal, control only.');
+    await early.press('Enter');
+    await expect(early).toBeFocused();
+    await expect(early).toHaveAttribute('aria-pressed','true');
+    await expect(late).toHaveAttribute('aria-pressed','false');
+    await expect(summary).toHaveText(oldLabel);
+    await expect(body.getByRole('status')).toHaveText('Selected original archive: 2002–2006. Each period has its own cohort and totals.');
+    await expect(body).toContainText('91,411 unique source lines screened.');
+    await expect(years).toHaveText(['2002: 16,989 source lines','2003: 17,611 source lines',
+      '2004: 20,262 source lines','2005: 19,763 source lines','2006: 16,786 source lines']);
+    for(const day of ['2002-01-01','2006-12-29','2026-11-30'])
+      await expect(body.locator('time[datetime="'+day+'"]')).toHaveText(day);
+    await expect(body).toContainText('DIAGNOSTICA STAGO, INC. · FEI 2245451 · logical record 71');
+    await expect(body).toContainText('Diagnostica Stago - Gennevilliers · FEI 3001573851 · logical record 29207');
+    await expect(body).toContainText('No exact match for either pair in any of the five years.');
+    await expect(body).toContainText('same-name/no-usable-FEI candidates');
+    await expect(body).toContainText('REFUSAL_ENTRY_2002_2006.csv · CRC32 8b9dfd48');
+    await expect(body).toContainText('443c6bdb027cee14e85ce57e5f78e765e05ead8c693bea332f6bb9587d46e2f2');
+    await expect(body).toContainText('febf742c57a64ea9dbbcc7e021459a47f0c940560c0a8cb6652e40a472d485ba');
+    await expect(body.getByRole('link',{name:'Open official FDA archive URL (new tab)',exact:true}))
+      .toHaveAttribute('href','https://www.accessdata.fda.gov/scripts/importrefusals/downloads/Import_Refusal_2002-2006.zip');
+    await expect(body).not.toContainText(/129,639|221,050|Taverny|3003943960|2012-07-13|REFUSAL_ENTRY_2011_2013/);
+    await expect(legacy).toContainText('4,014 refusal lines');
+    await expect(coverage).toContainText('4 of 6 attempted archive groups replayed');
+    await expect(coverage).toContainText('No Shipment Details records are shown');
+    await expect(page.getByLabel('Search published evidence')).toHaveValue('Tcoag');
+    await expect(page.getByLabel('Evidence jurisdiction')).toHaveValue('US');
+    expect(new URL(page.url()).hash).toBe(base);
+    expect(await page.evaluate(()=>history.length)).toBe(length);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await germ.getByRole('link',{name:'Open Germany refusal report evidence',exact:true}).press('Enter');
+    await expect(germ).toContainText('1,752');
+    await expect(germ).not.toContainText('91,411');
+    await page.goBack();
+    await expect.poll(()=>new URL(page.url()).hash).toBe(base);
+    await expect(summary).toHaveText(oldLabel);
+    await expect(body).toHaveAttribute('open','');
+    await late.press('Space');
+    await expect(late).toBeFocused();
+    await expect(late).toHaveAttribute('aria-pressed','true');
+    await expect(summary).toHaveText(label);
+    await expect(body).toContainText('129,639 unique source lines screened.');
+    await expect(body).toContainText('Existing Taverny refusal, control only.');
+    await expect(body).not.toContainText(/91,411|221,050|FEI 2245451|REFUSAL_ENTRY_2002_2006/);
+    const opener=page.locator('a[data-finding-opener="finding:'+refusal+'"]');
+    await early.press('Enter');
+    await opener.press('Enter');
+    await expect.poll(()=>new URL(page.url()).hash).toBe(base+'&record='+refusal);
+    await expect(summary).toHaveCount(0);
+    await page.goBack();
+    await expect(opener).toBeFocused();
+    await expect(summary).toHaveText(label);
+    await expect(body).not.toHaveAttribute('open','');
+    await page.getByLabel('Evidence jurisdiction').selectOption('DE');
+    await expect(summary).toHaveCount(0);
+    expect(context.pages()).toHaveLength(1);
+    expect(requested).toEqual(loaded);
+  });
 }
 
 test('supporting archive proof is absent from evidence exports',async({page})=>{
   await page.goto('/#/evidence');
   await expect(page.getByText(label,{exact:true})).toHaveCount(0);
-  const download=page.waitForEvent('download');
-  await page.getByRole('button',{name:/Download JSON/}).click();
-  const stream=await (await download).createReadStream();
-  const buffers=[];
-  for await(const chunk of stream)buffers.push(Buffer.from(chunk));
-  const payload=JSON.parse(Buffer.concat(buffers).toString('utf8'));
-  expect(JSON.stringify(payload)).not.toMatch(/129639|same_name_no_usable_fei|Original FDA Refusal Archives audit/);
+  await expect(page.getByText(oldLabel,{exact:true})).toHaveCount(0);
+  for(const format of ['JSON','CSV']){
+    const download=page.waitForEvent('download');
+    await page.getByRole('button',{name:new RegExp('Download '+format)}).click();
+    const stream=await (await download).createReadStream();
+    const buffers=[];
+    for await(const chunk of stream)buffers.push(Buffer.from(chunk));
+    const text=Buffer.concat(buffers).toString('utf8');
+    if(format==='JSON')expect(()=>JSON.parse(text)).not.toThrow();
+    expect(text).not.toMatch(/"rows":\s*(91411|129639)|same_name_no_usable_fei|Original FDA Refusal Archives audit/);
+  }
 });
 
 test('production scripts contain supporting allowlist but not original replay internals',()=>{
   const paths=readdirSync('dist',{recursive:true}).map(String).filter(p=>p.endsWith('.js'));
   const js=paths.map(p=>readFileSync(join('dist',p),'utf8')).join('\n');
   expect(paths).toHaveLength(1);
-  expect(js).toContain('Original FDA Refusal Archives audit (2011–2013)');
+  expect(js).toContain('Original FDA Refusal Archives audit (');
+  expect(js).toContain('REFUSAL_ENTRY_2011_2013.csv');
+  expect(js).toContain('REFUSAL_ENTRY_2002_2006.csv');
   for(const marker of ['target_results','same_name_no_usable_fei','historical_refusal_address_join',
-    'MFG_FIRM_FEI_NUM','e6203d89263160fb1491fe71e34904d1fc832bc86356b773dad473c2c9c649a3']){
+    'MFG_FIRM_FEI_NUM','e6203d89263160fb1491fe71e34904d1fc832bc86356b773dad473c2c9c649a3',
+    'a14f6a4d2f98549c483dd6a9b06593848b93b2e12ffe0edb81736d5012d55c06','historical_address_join']){
     expect(js).not.toContain(marker);
   }
 });

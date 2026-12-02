@@ -44,3 +44,35 @@ test('archive disclosure does not readmit the existing control or enter the cano
   assert.equal(controls[0].locator,'REFUSAL_ENTRY_2011_2013.csv, data row 97576 (line 97577 at end of record)');
   assert.equal(claims.filter(c=>c.grain==='FDA refusal line').length,2);
 });
+
+test('2002–2006 disclosure is a separate minimal projection of the landed original screen',()=>{
+  const earlier='../lanes/g-2002-06-filed-fei/';
+  const raw=read(earlier+'receipt.json');
+  assert.equal(createHash('sha256').update(raw).digest('hex'),'a14f6a4d2f98549c483dd6a9b06593848b93b2e12ffe0edb81736d5012d55c06');
+  const r=JSON.parse(raw),a=r.archive;
+  assert.equal(r.unique_source_lines,91411);
+  assert.equal(r.new_refusal_records,0);
+  assert.equal(r.scope.country_filter,null);
+  assert.deepEqual(r.target_results.map(x=>x.fei),['2245451','3001573851']);
+  assert.deepEqual(Object.entries(r.source_lines_by_refusal_year),[['2002',16989],['2003',17611],
+    ['2004',20262],['2005',19763],['2006',16786]]);
+  for(const t of r.target_results){
+    assert.equal(t.historical_address_join,'not_evaluated_no_exact_pair');
+    assert.equal(Object.values(t.results_by_refusal_year).length,5);
+    for(const year of Object.values(t.results_by_refusal_year))assert.deepEqual(year,{
+      exact_pair:0,same_fei_other_name:0,same_name_other_fei:0,same_name_no_usable_fei:0});
+  }
+  const model=JSON.parse(read(earlier+'runtime.json'));
+  assert.deepEqual(model,{
+    archive:{url:a.url,member:a.member,zipSha256:a.zip_sha256,memberSha256:a.member_sha256,
+      memberCrc32:a.member_crc32,firstRefusalDate:a.earliest_refusal_date,lastRefusalDate:a.latest_refusal_date},
+    rows:r.unique_source_lines,
+    years:Object.entries(r.source_lines_by_refusal_year).map(([year,rows])=>({year:Number(year),rows})),
+    filed:{member:r.scope.filed_member,packaged:r.scope.filed_member_packaging_date,
+      targets:r.target_results.map(t=>({fei:t.fei,name:t.name_as_filed,logicalRecord:t.filed_address_logical_record_with_header}))},
+  });
+  const later=JSON.parse(read(folder+'runtime.json'));
+  assert.notEqual(model.archive.zipSha256,later.archive.zipSha256);
+  assert.equal(later.control.refusalDate,'2012-07-13');
+  assert.ok(!('control' in model));
+});
