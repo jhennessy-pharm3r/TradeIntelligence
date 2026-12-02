@@ -131,3 +131,58 @@ for(const width of [1440,320]){
     expect(outbound).toEqual([]);
   });
 }
+
+for(const width of [1440,320]){
+  test(`${width}px two tightly spaced form submissions commit the live field and keep native history`,async({page,context})=>{
+    const {outbound,requests}=await observe(page,context);
+    await page.setViewportSize({width,height:900});
+    await page.goto('/'+usList);
+    await assertQuery(page,usList,'GIR');
+    await expect(list(page).getByRole('status')).toHaveText('3 selected decisions in view');
+    const loaded=requests.length;
+    await context.setOffline(true);
+    const alias='Tcoag Ireland Ltd';
+    const aliasHash='#/products?q=Tcoag+Ireland+Ltd&country=US';
+    await query(page).fill('K132076');
+    // Exercise real Chromium's native form and edit events in one task, before
+    // either of the queued hashchange events can settle the React tree.
+    const immediate=await query(page).evaluate((node,text)=>{
+      if(!(node instanceof HTMLInputElement)||!node.form)throw Error('Missing search form');
+      const form=node.form;
+      const productsHref=()=>document.querySelector('nav a[aria-current="page"]')?.getAttribute('href');
+      const snapshot=()=>({hash:location.hash,href:productsHref(),value:node.value,focused:document.activeElement===node});
+      const events:string[]=[];
+      const observe=(e:Event)=>events.push(e.type);
+      for(const type of ['beforeinput','input','submit'])form.addEventListener(type,observe,true);
+      form.requestSubmit();
+      const first=snapshot();
+      node.select();
+      if(!document.execCommand('insertText',false,text))throw Error('Native edit failed');
+      form.requestSubmit();
+      const second=snapshot();
+      for(const type of ['beforeinput','input','submit'])form.removeEventListener(type,observe,true);
+      return {first,second,events};
+    },alias);
+    expect(immediate.events).toContain('input');
+    expect(immediate.events.filter(x=>x==='submit')).toHaveLength(2);
+    expect(immediate.first).toEqual({hash:single,href:single,value:'K132076',focused:true});
+    expect(immediate.second).toEqual({hash:aliasHash,href:aliasHash,value:alias,focused:true});
+    await assertQuery(page,aliasHash,alias);
+    await expect(list(page).getByRole('status')).toHaveText('0 selected decisions in view');
+    await page.goBack();
+    await assertQuery(page,single,'K132076');
+    await expect(query(page)).toBeFocused();
+    await expect(list(page).getByRole('status')).toHaveText('1 selected decision in view');
+    await page.goBack();
+    await assertQuery(page,usList,'GIR');
+    await expect(query(page)).toBeFocused();
+    await expect(list(page).getByRole('status')).toHaveText('3 selected decisions in view');
+    await page.goForward();
+    await assertQuery(page,single,'K132076');
+    await page.goForward();
+    await assertQuery(page,aliasHash,alias);
+    await expect(query(page)).toBeFocused();
+    expect(requests).toHaveLength(loaded);
+    expect(outbound).toEqual([]);
+  });
+}
