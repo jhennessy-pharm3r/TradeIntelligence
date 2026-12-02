@@ -1,0 +1,91 @@
+{
+  "schema": "fda-ggn-decisions-source-receipt-v1",
+  "capturedOn": "2026-12-02",
+  "coverage": {
+    "legacyRows": 35,
+    "selected": 3,
+    "excludedOtherScopes": 32,
+    "scannedArchiveRecords": 101425,
+    "accepted": 3,
+    "rejected": 0,
+    "unresolved": 0,
+    "publishedToApp": 0
+  },
+  "legacyCandidateFile": {
+    "fileName": "legacy-510k.json",
+    "url": "https://github.com/jhennessy-pharm3r/ImportDemo/blob/d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf/data/stago/published/510k.json",
+    "bytes": 11758,
+    "sha256": "16c8c581176c83303d4f134db76fd9f0d2777443d23a33fec09ad11938fa0e85",
+    "commit": "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf",
+    "path": "data/stago/published/510k.json"
+  },
+  "originalArchive": {
+    "fileName": "pmn96cur.zip",
+    "url": "https://www.accessdata.fda.gov/premarket/ftparea/pmn96cur.zip",
+    "bytes": 6967539,
+    "sha256": "3c2819d5eb34fab0ac349e9816e4dcbc6f1a4b2533aae5d30c484bf358749db7",
+    "matchingRetrievals": 2,
+    "member": "pmn96cur.txt",
+    "memberDate": "2026-11-30",
+    "memberCrc32": "eca16ee2",
+    "memberBytes": 20769872,
+    "locator": "logical delimited record number, counting the header as 1"
+  },
+  "originalRecordPages": {
+    "K010324": {
+      "fileName": "K010324.html",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K010324",
+      "bytes": 38366,
+      "sha256": "736d74fe3757738cf3202954261b411856f2dfecb8f9dac29edf68cfbb3fe3aa"
+    },
+    "K010350": {
+      "fileName": "K010350.html",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K010350",
+      "bytes": 38370,
+      "sha256": "b5db8b177f27a004bb95ba62ad6673b0ac62c9a938ed240a8a576932ac841bb4"
+    },
+    "K120014": {
+      "fileName": "K120014.html",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K120014",
+      "bytes": 38888,
+      "sha256": "89d48a2c1f04db4231ea10099448184811f9888b65ada648ee316eff55e6737d"
+    }
+  },
+  "selectedDecisions": [
+    {
+      "kNumber": "K010324",
+      "applicantAsFiled": "Diagnostica Stago, Inc.",
+      "deviceNameAsFiled": "STA-QUALITY HBPM/LMWH KIT",
+      "decisionDate": "2001-04-09",
+      "decisionCode": "SESE",
+      "submissionType": "Traditional",
+      "productCode": "GGN",
+      "archiveRecordNumber": 3563
+    },
+    {
+      "kNumber": "K010350",
+      "applicantAsFiled": "Diagnostica Stago, Inc.",
+      "deviceNameAsFiled": "STA -CALIBRATOR HBPM/LMWH KIT",
+      "decisionDate": "2001-04-09",
+      "decisionCode": "SESE",
+      "submissionType": "Traditional",
+      "productCode": "GGN",
+      "archiveRecordNumber": 3586
+    },
+    {
+      "kNumber": "K120014",
+      "applicantAsFiled": "Diagnostica Stago, Inc.",
+      "deviceNameAsFiled": "STA- COAG CONTROL (N+ABN) PLUS",
+      "decisionDate": "2013-03-14",
+      "decisionCode": "SESE",
+      "submissionType": "Traditional",
+      "productCode": "GGN",
+      "archiveRecordNumber": 39069
+    }
+  ],
+  "limits": [
+    "Each finding is one historical U.S. FDA 510(k) decision at the exact printed key; no current market or regulatory status.",
+    "Applicant text is as filed and does not identify a subsidiary, physical site, legal ownership, shipment or trading partner.",
+    "No product-code-to-tariff, catalogue, REF or DI match, clinical advice, technical method, dose, ingredients or external authorization."
+  ]
+}
