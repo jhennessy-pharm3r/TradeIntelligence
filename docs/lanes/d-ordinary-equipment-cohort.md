@@ -1,6 +1,6 @@
 # Lane D/I: FDA weekly ordinary-equipment cohort and UDI overlap
 
-[Tracker claim](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7344235708) · `dot/ordinary-device-cohort-d2` · source/model batch, not a new app release.
+[Tracker claim](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7344235708) · `dot/ordinary-device-cohort-d2` · archived source cohort and Organization equipment reader, not a deployment receipt.
 
 ## Verified weekly coverage
 
@@ -42,4 +42,4 @@ FDA_COHORT_ARCHIVES=/path/to/verified/fda-weekly IMPORTDEMO_EXACT_CHECKOUT=/path
   PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s "$lane" -v
 ```
 
-Without original archives, the unit/projection invariants still run and the expensive replay is marked skipped. Reproducibility uses the exact archived vintage, not whatever the current FDA weekly endpoints serve. Future refresh must find and report updated bytes/schema/deletions separately, then re-review new scope, rather than overriding the pinned identities. The output contract is a stable, reusable per-FEI listing relationship plus independent source/coverage arrays. An in-app integration should extend the existing FDA listing reader once, rather than make per-device cards; retain supporting-only grain, add source-local drill-through and FEI filtering, and never add these to canonical product or trade totals. No app, public release, workflow, Pages, status or upstream changes in this batch.
+Without original archives, the unit/projection invariants still run and the expensive replay is marked skipped. Reproducibility uses the exact archived vintage, not whatever the current FDA weekly endpoints serve. Future refresh must find and report updated bytes/schema/deletions separately, then re-review new scope, rather than overriding the pinned identities. The output contract is a stable, reusable per-FEI listing relationship plus independent source/coverage arrays. The shared Organization listing reader now shows the original 12 U.S. rows and the two newly admitted equipment cohorts under resolved, exact FDA FEI details. It checks the registration ZIP digest, FEI, registration key, F-row locator, filed country and filed name before rendering. No cohort is shown on unassessed or unresolved facilities; no zero listings are inferred. Package and retrieval dates are shown separately. Selected filed labels and locators are readable offline; optional audit links preserve the exact source path. There is no product crosswalk, new route, canonical metric/export change, workflow, Pages or upstream change. The app integration is not a production deployment claim.

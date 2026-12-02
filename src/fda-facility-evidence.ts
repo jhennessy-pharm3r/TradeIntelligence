@@ -13,7 +13,7 @@ export const facilityArchive=Object.freeze({
 const id=(fei:string)=>'fda-facility-'+fei;
 const facilities=projections.rows.filter(r=>r.address_type_as_filed==='F').map(r=>({
   kind:'facility' as const, id:id(r.fei), fei:r.fei, name:r.establishment_name_as_filed,
-  registration:r.registration_number, expiryYear:r.registration_expiry_year_as_filed,
+  registration:r.registration_number, registrationKey:r.registration_key, archiveRecord:r.logical_record_including_header, expiryYear:r.registration_expiry_year_as_filed,
   address:{line1:r.address_line_1,line2:r.address_line_2,locality:r.locality_as_filed,state:r.state_as_filed,
     country:r.country,zip:r.zip_as_filed,postal:r.postal_code_as_filed},
   locator:`${archive.member}, record ${r.logical_record_including_header} (header included)`,
