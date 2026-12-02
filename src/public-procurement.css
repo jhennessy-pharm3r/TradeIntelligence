@@ -1,0 +1,5 @@
+.procurement-evidence { overflow-wrap:anywhere; }
+.procurement-evidence-body { display:grid; gap:1rem; }
+.procurement-evidence-body > section > h3 { margin-block:1rem .5rem; }
+.procurement-evidence-body .catalogue-reader + .catalogue-reader { margin-top:1rem; }
+.procurement-evidence-body:focus-visible { outline:2px solid currentColor; outline-offset:3px; }

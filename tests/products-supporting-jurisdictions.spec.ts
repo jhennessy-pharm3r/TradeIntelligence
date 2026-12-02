@@ -10,7 +10,7 @@ test('Products jurisdiction filter opens all four supporting registers and keeps
   const filter=page.getByLabel('Evidence jurisdiction');
   await page.goto('/#/products?q=STA');
   const choices=filter.locator('optgroup[label="Supporting product records"] option');
-  await expect(choices).toHaveText(['Brazil','Canada','Italy','Taiwan']);
+  await expect(choices).toHaveText(['Brazil','Canada','Italy','New Zealand','Taiwan']);
   for(const [code,region] of [
     ['BR','Brazil supporting equipment evidence'],['CA','Canada supporting equipment evidence'],
     ['IT','Italy Ministry of Health instrument register records'],

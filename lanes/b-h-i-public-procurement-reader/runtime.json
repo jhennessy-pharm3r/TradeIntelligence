@@ -1,0 +1,32 @@
+{
+  "publisher": "Pharmac | Te Pātaka Whaioranga",
+  "jurisdiction": "NZ",
+  "retrievedUtcDate": "2026-12-02",
+  "licence": {
+    "attribution": "Pharmac | Te Pātaka Whaioranga, New Zealand. Selected administrative facts paraphrased and dates normalized by TradeIntelligence.",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "consultation": {
+    "supplierAsNamed": "Diagnostica Stago Pty Ltd",
+    "pageDate": "2024-06-13",
+    "footerDate": "2024-06-12",
+    "consultationClosingDate": "2024-07-25",
+    "proposedListingDate": "2024-10-01",
+    "source": {
+      "url": "https://www.pharmac.govt.nz/news-and-resources/consultations-and-decisions/proposal-to-list-medical-devices-supplied-by-diagnostica-stago-pty-ltd",
+      "sha256": "fceb0915df15ed1ba4c27b75bbe4ee2dcb20652436eab6257a4091c0071056bc",
+      "locator": "Page heading and labelled page date; What we’re proposing; What would the effect be?; Last updated footer"
+    }
+  },
+  "announcement": {
+    "supplierAsNamed": "Diagnostica Stago Pty Limited",
+    "pageDate": "2024-09-24",
+    "footerDate": "2024-09-13",
+    "listingDateAsAnnounced": "2024-10-01",
+    "source": {
+      "url": "https://www.pharmac.govt.nz/news-and-resources/consultations-and-decisions/decision-to-list-medical-devices-supplied-by-diagnostica-stago-pty-limited",
+      "sha256": "db2774766712eb3ce7441fe97a59f67237a93f82976bafdf3e5003875989c45b",
+      "locator": "Page heading and labelled page date; What we’re doing; Any changes to the original proposal?; Last updated footer"
+    }
+  }
+}
