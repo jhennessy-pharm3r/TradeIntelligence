@@ -1,6 +1,7 @@
 import {useState} from 'react';
 import type {Claim,Release,Route} from './model';
 import {selectOrganizationAnalytics,type CorporateObservation,type ObservationDate,type OrganizationReference} from './organization-analytics';
+import {EvidenceRelationshipLinks} from './EvidenceRelationshipLinks';
 import './organization-analytics.css';
 
 function EvidenceLink({row,place}:{row:OrganizationReference;place:string}){
@@ -19,7 +20,7 @@ export function OrganizationAnalytics({release,route,visible,hrefFor}:{
   const view=selectOrganizationAnalytics(release,route,visible,hrefFor);
   const [newestFirst,setNewestFirst]=useState(false);
   if(!view)return null;
-  const {dated,undated,bands,affiliationObservations,addresses,roles}=view;
+  const {dated,undated,bands,affiliationObservations,addresses,roles,reciprocal}=view;
   const datedRows=newestFirst?dated.slice().reverse():dated;
   const years=dated.flatMap(row=>[row.date.value,row.date.through].flatMap(d=>d?[Number(d.slice(0,4))]:[]));
   const firstYear=years.length?Math.min(...years):0,lastYear=years.length?Math.max(...years):0;
@@ -77,12 +78,13 @@ export function OrganizationAnalytics({release,route,visible,hrefFor}:{
         <section aria-labelledby="org-analytics-affiliations">
           <h4 id="org-analytics-affiliations">Subsidiary and affiliation observations</h4>
           {affiliationObservations.length?<ul>{affiliationObservations.map(row=><li key={row.claimId}><EvidenceLink row={row} place="affiliations"/>
-            <small>{row.typeLabel} · <DateLabel date={row.date}/></small></li>)}</ul>:<p className="org-analytics-empty">No reviewed affiliation records in this view.</p>}
+            <small>{row.typeLabel} · <DateLabel date={row.date}/></small>
+            <EvidenceRelationshipLinks links={reciprocal.get(row.claimId)??[]} originId={row.claimId}/></li>)}</ul>:<p className="org-analytics-empty">No reviewed affiliation records in this view.</p>}
         </section>
         <section aria-labelledby="org-analytics-addresses">
           <h4 id="org-analytics-addresses">Company-reported address observations</h4>
           {addresses.length?<ul>{addresses.map(row=><li key={row.claimId}><EvidenceLink row={row} place="addresses"/><small>{row.source.publisher} · {row.source.locator}</small>
-            <p>{row.finding}</p></li>)}</ul>:<p className="org-analytics-empty">No company-reported address records in this view. This is not an absence of facilities.</p>}
+            <p>{row.finding}</p><EvidenceRelationshipLinks links={reciprocal.get(row.claimId)??[]} originId={row.claimId}/></li>)}</ul>:<p className="org-analytics-empty">No company-reported address records in this view. This is not an absence of facilities.</p>}
         </section>
         <section aria-labelledby="org-analytics-roles">
           <h4 id="org-analytics-roles">Documented group roles</h4>
