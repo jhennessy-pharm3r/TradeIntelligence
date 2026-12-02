@@ -1,0 +1,35 @@
+{
+  "base": "cdc056672f82174b19a2dffc3f37a4e9f44a32c8",
+  "ban": {
+    "publisher": "Base Adresse Nationale (IGN / ANCT), commune-supplied records",
+    "dataset": "https://www.data.gouv.fr/datasets/base-adresse-nationale",
+    "licence": "Licence Ouverte / Open Licence 2.0",
+    "licenceUrl": "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0",
+    "downloadDocumentation": "https://adresse.data.gouv.fr/outils/telechargements",
+    "bal14Specification": "https://aitf-sig-topo.github.io/voies-adresses/files/AITF_SIG_Topo_Format_Base_Adresse_Locale_v1.4.pdf",
+    "communeCertificationDocumentation": "https://doc.adresse.data.gouv.fr/docs/documentation-generale/utiliser-la-base-adresse-nationale/les-adresses-certifiees",
+    "datedArchiveDirectory": "https://adresse.data.gouv.fr/data/ban/adresses/2026-12-02/csv-bal",
+    "archiveUrl": "https://adresse.data.gouv.fr/data/ban/adresses/2026-12-02/csv-bal/adresses-92.csv.gz",
+    "distribution": "CSV-BAL / Hauts-de-Seine department 92 only",
+    "edition": "2026-12-02",
+    "httpLastModifiedUtc": "2026-12-02T14:10:24Z",
+    "etag": "b00763b0d2291bc7271f7550de49e25b",
+    "bytes": 7779071,
+    "sha256": "41eb49253616f517bee31a333b8e4caaf232d1045eea33f1b0ca16690bcb336d",
+    "responses": [
+      {"file":"capture-a.csv.gz","startedUtc":"2026-12-02T21:46:32Z","httpDateUtc":"2026-12-02T21:46:35Z","status":200},
+      {"file":"capture-b.csv.gz","startedUtc":"2026-12-02T21:46:37Z","httpDateUtc":"2026-12-02T21:46:39Z","status":200}
+    ]
+  },
+  "cog": {
+    "92004": "https://www.insee.fr/fr/metadonnees/geographie/commune/92004-asnieres-sur-seine",
+    "92036": "https://www.insee.fr/fr/metadonnees/geographie/commune/92036-gennevilliers"
+  },
+  "reviewedInputs": {
+    "lanes/c-b-i-fr-sirene/receipt.json": "0811c29d9980fb21f21714ed8b5bae73cc421e8943418dea9e497f72fa57a3f3",
+    "lanes/c-i-fr-sirene-seat-secondary/receipt.json": "7cc423151ef9d740760e8a5ee2654a35b1ad98b256f33bcaf0bcfdfc59aca978",
+    "lanes/c-fda-identity/registration-identity-receipt.json": "4cfc1199efdb4e17220d8900397e969ce69adbf0396e25ce0708335af740ccfd",
+    "lanes/fr-taverny-georisques-visit-metadata/receipt.json": "549b8ae2330968d7050e930d3ac5697231430228b858bdf5735ea497340ae10d",
+    "lanes/fr-insee-statistical-geocode/receipt.json": "2e06c40c3c9b59f82e989b7bb843484f33f26889f2c3183cb42a812e7fc04c06"
+  }
+}
