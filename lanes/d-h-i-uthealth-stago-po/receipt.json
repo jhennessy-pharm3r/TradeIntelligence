@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "0.1",
+  "retrievedOnUtc": "2026-12-02",
+  "sources": {
+    "january-po.pdf": {
+      "url": "https://wp.uthscsa.edu/purchasing/wp-content/uploads/sites/184/2024/02/JAN-PO-Transp-Report.pdf",
+      "bytes": 884867,
+      "sha256": "3255195b043cdb458cd597ee8fa55eb98dc0455a07b76d0967ed94c87fc97189"
+    },
+    "index.html": {
+      "url": "https://wp.uthscsa.edu/purchasing/transparency-reports/po-transparency-reports/",
+      "bytes": 54459,
+      "sha256": "009965b9ce9c561f81ad2d8ea3d4d8073802313afa5661987ba1f0ae48f27236"
+    },
+    "fiscal-2024.pdf": {
+      "url": "https://www.utsystem.edu/sites/default/files/documents/report-state/2024/consolidated-annual-financial-report-fy-2024/uts-fy24-and-fy23-audit-report121324final.pdf",
+      "bytes": 3365792,
+      "sha256": "3434086eb15ac50c13c49034dafee2af4c113735fad43a843512af140bd6c2df"
+    },
+    "fiscal-2025.pdf": {
+      "url": "https://www.utsystem.edu/sites/default/files/documents/report-state/2025/consolidated-annual-financial-report-fy-2025/uts-fy25-and-fy24-audit-reportfinal121125.pdf",
+      "bytes": 3331930,
+      "sha256": "d76bf713aa90190125a6d1157870c379e312cd930d2c797a1b0330b63ad2b43c"
+    }
+  },
+  "projection": {
+    "procurement": {
+      "buyerAsPrinted": "The University of Texas Health Science Center at San Antonio",
+      "buyerRole": "purchasing institution",
+      "supplierRole": "named vendor on the approved order line",
+      "evidenceJurisdiction": "US",
+      "reportMonth": "2024-01",
+      "recordGrain": "approved purchase order line",
+      "sourceLocator": {
+        "source": "january-po.pdf",
+        "physicalPage": 79
+      },
+      "poNumberAsPrinted": "0001360170",
+      "lineNumber": 1,
+      "approvedOn": "2024-01-11",
+      "supplierAsPrinted": "DIAGNOSTICA STAGO INC",
+      "equipmentDescriptorAsPrinted": "STA-R Max3 with Cap Piercing",
+      "orderedQuantity": 2,
+      "unitAsPrinted": "EA",
+      "samePoRowsChecked": 3,
+      "excludedNonEquipmentLines": [
+        {
+          "lineNumber": 2,
+          "exclusion": "freight"
+        },
+        {
+          "lineNumber": 3,
+          "exclusion": "discount"
+        }
+      ]
+    },
+    "periodContextOnly": {
+      "fy2024": {
+        "reportedInstitution": "The University of Texas Health Science Center at San Antonio",
+        "reportYearEnded": "2024-08-31",
+        "sourceLocator": {
+          "source": "fiscal-2024.pdf",
+          "physicalPage": 198
+        }
+      },
+      "fy2025": {
+        "reportYearEnded": "2025-08-31",
+        "reportPeriodLocator": {
+          "source": "fiscal-2025.pdf",
+          "physicalPage": 197
+        },
+        "reportedSubsequentEventDate": "2025-09-01",
+        "reportedIntegrationParticipants": [
+          "The University of Texas at San Antonio",
+          "The University of Texas Health Science Center at San Antonio"
+        ],
+        "eventLocator": {
+          "source": "fiscal-2025.pdf",
+          "physicalPage": 146,
+          "section": "Subsequent Events"
+        }
+      }
+    }
+  }
+}
