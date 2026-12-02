@@ -1,0 +1,69 @@
+import {routeHref,type Route} from './model';
+import {fdaHistoricalEvidence,fdaHistoricalMode,type HistoricalDecision} from './fda-historical-decisions';
+
+const Dated=({date}:{date:string})=><time dateTime={date}>{date}</time>;
+
+function Decision({row}:{row:HistoricalDecision}){
+  return <article className="catalogue-reader" aria-labelledby={'historical-'+row.kNumber}>
+    <h4 id={'historical-'+row.kNumber}>{row.kNumber}</h4>
+    <dl>
+      <dt>Device name as filed</dt><dd>{row.deviceNameAsFiled}</dd>
+      <dt>Applicant as filed</dt><dd>{row.applicantAsFiled}</dd>
+      <dt>Decision date</dt><dd><Dated date={row.decisionDate}/></dd>
+      <dt>FDA decision</dt><dd>Substantially Equivalent ({row.decisionCode})</dd>
+      <dt>Submission type</dt><dd>{row.submissionType}</dd>
+      <dt>FDA product code</dt><dd>{row.productCode}</dd>
+      <dt>Archive locator</dt><dd>Logical record {row.archiveRecordNumber} (header is record 1).</dd>
+    </dl>
+    {row.source&&<details><summary>Audit original FDA page for {row.kNumber}</summary>
+      <dl><dt>Individual FDA page SHA-256</dt><dd><code>{row.source.sha256}</code></dd></dl>
+      <p><a href={row.source.url} target="_blank" rel="noreferrer">Open exact FDA record for {row.kNumber} (new tab)</a></p>
+    </details>}
+  </article>;
+}
+
+export function FdaHistoricalDecisionEvidence({route}:{route:Route}){
+  const mode=fdaHistoricalMode(route);
+  if(mode==='none')return null;
+  const view=fdaHistoricalEvidence(route);
+  const paired=view?.rows.filter(r=>r.source!==null)??[];
+  const archived=view?.rows.filter(r=>r.source===null)??[];
+  return <section className="ledger" aria-labelledby="fda-historical-decisions">
+    <p className="kicker">SUPPORTING SOURCE EVIDENCE · NOT IN PUBLISHED COUNTS</p>
+    <h2 id="fda-historical-decisions">Selected historical FDA 510(k) decisions</h2>
+    {mode==='entry'?<p>Read selected U.S. decision records and their original-source evidence.</p>:
+      <p>Search matches selected FDA fields as written, including key, date and product code. This evidence is separate from published findings, totals and exports.</p>}
+    <p><a href={routeHref({...route,jurisdiction:mode==='entry'?'US':'',record:''})}>
+      {mode==='entry'?'View U.S. FDA 510(k) decisions':'Return to all evidence jurisdictions'}
+    </a></p>
+    {mode==='support'&&(!view?<p>The reviewed historical decision evidence is unavailable.</p>:<>
+      <p role="status">{view.rows.length} selected {view.rows.length===1?'decision':'decisions'} in view</p>
+      {view.rows.length===0?<p className="empty">No selected FDA 510(k) decisions match this search. This does not establish absence from FDA records.</p>:<>
+        <p>Each exact key is one dated 510(k) decision as reported by the {view.publisher}, not a current legal or commercial status. Product code does not identify a catalogue product, REF, DI, site, partner or shipment.</p>
+        <section className="catalogue-reader" aria-labelledby="historical-bulk-source">
+          <h3 id="historical-bulk-source">Shared FDA archive</h3>
+          <details><summary>Audit the shared FDA archive</summary>
+            <dl>
+              <dt>Archive member</dt><dd><code>{view.archive.member}</code></dd>
+              <dt>Archive member date</dt><dd><Dated date={view.archive.memberDate}/> (not a decision date).</dd>
+              <dt>Original bytes captured</dt><dd><Dated date={view.capturedOn}/></dd>
+              <dt>FDA archive SHA-256</dt><dd><code>{view.archive.sha256}</code></dd>
+            </dl>
+            <p>The FDA may update the bulk archive. This fingerprint is for the capture above.</p>
+            <p><a href={view.archive.url} target="_blank" rel="noreferrer">Open FDA bulk archive (new tab)</a></p>
+          </details>
+        </section>
+        {paired.length>0&&<section aria-labelledby="historical-paired-title">
+          <h3 id="historical-paired-title">FDA archive and individual FDA pages</h3>
+          <p>The three reviewed GGN records have two forms of the same decisions from one publisher.</p>
+          {paired.map(row=><Decision key={row.kNumber} row={row}/>)}
+        </section>}
+        {archived.length>0&&<section aria-labelledby="historical-archive-only-title">
+          <h3 id="historical-archive-only-title">FDA archive only</h3>
+          <p>No individual FDA pages were captured for this cohort. Use the shared archive and the record locator shown for each decision.</p>
+          {archived.map(row=><Decision key={row.kNumber} row={row}/>)}
+        </section>}
+      </>}
+    </>)}
+  </section>;
+}
