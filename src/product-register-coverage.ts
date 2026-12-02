@@ -5,6 +5,8 @@ import {administrativeRegisterView} from './administrative-instrument-register.t
 import italy from '../lanes/d-j-it-rdm-instruments/runtime.json' with {type:'json'};
 import type {Route} from './model.ts';
 
+export {italy as italyProductRegister};
+
 export type RegisterJurisdiction='CA'|'BR'|'TW'|'IT';
 type Stamp={label:string;value:string};
 type Definition={

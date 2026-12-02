@@ -1,11 +1,10 @@
 import {useLayoutEffect,useRef,type MouseEvent} from 'react';
 import {routeHref,type Route} from './model';
-import {productRegisterCoverage,type RegisterJurisdiction} from './product-register-coverage';
+import {italyProductRegister,productRegisterCoverage,type RegisterJurisdiction} from './product-register-coverage';
 import {CanadaEquipmentEvidence} from './CanadaEquipmentEvidence';
 import {BrazilEquipmentEvidence} from './BrazilEquipmentEvidence';
 import {TfdaInstrumentEvidence} from './TfdaInstrumentEvidence';
 import {AdministrativeInstrumentRegister} from './AdministrativeInstrumentRegister';
-import italy from '../lanes/d-j-it-rdm-instruments/runtime.json';
 import './product-register-coverage.css';
 
 const linkId=(jurisdiction:RegisterJurisdiction)=>'product-register-open-'+jurisdiction;
@@ -68,7 +67,7 @@ export function ProductRegisterCoverage({route}:{route:Route}){
       {selected==='CA'&&<CanadaEquipmentEvidence route={route}/>}
       {selected==='BR'&&<BrazilEquipmentEvidence route={route}/>}
       {selected==='TW'&&<TfdaInstrumentEvidence route={route}/>}
-      {selected==='IT'&&<AdministrativeInstrumentRegister route={route} register={italy}/>}
+      {selected==='IT'&&<AdministrativeInstrumentRegister route={route} register={italyProductRegister}/>}
     </div>}
   </>;
 }
