@@ -1,0 +1,29 @@
+import local from '../lanes/d-j-i-brazil-reader/runtime.json' with {type:'json'};
+import type {Route} from './model.ts';
+
+export function brazilEquipmentMode(route:Route){
+  if(route.page!=='products'||route.record)return 'none';
+  if(route.jurisdiction==='BR')return 'supporting';
+  return route.jurisdiction===''?'entry':'none';
+}
+
+type BrazilPin=keyof typeof local.sourcePins;
+export function brazilSourcePin(source:BrazilPin){return local.sourcePins[source];}
+
+export type BrazilEquipmentRow=typeof local.registrationRows[number];
+
+export function brazilEquipmentEvidence(route:Route){
+  if(brazilEquipmentMode(route)!=='supporting')return;
+  const q=route.q.trim().toLowerCase();
+  const {registrationRows,controls,...metadata}=local;
+  return {
+    ...metadata,
+    rows:registrationRows.filter(row=>!q||[
+      row.registrationNumberAsShown,row.commercialLabelAsShown,row.technicalLabelAsShown,
+      row.registrationHolderAsShown,row.legalManufacturerAsShown,row.legalManufacturerCountryAsShown,
+      row.registrationPublicationDateAsShown,row.registrationPublicationDate,
+    ].some(value=>value.toLowerCase().includes(q))),
+    // File-wide literal controls are not ordinary substring results or model lookups.
+    controls:controls.filter(control=>!q||control.literal.toLowerCase()===q),
+  };
+}

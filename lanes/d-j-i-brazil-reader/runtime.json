@@ -1,0 +1,73 @@
+{
+  "publisher": "Agência Nacional de Vigilância Sanitária (Anvisa)",
+  "attribution": "Anvisa — Produtos para Saúde Registrados no Brasil, bounded factual metadata from TA_PRODUTO_SAUDE_SITE.csv.",
+  "policyUrl": "https://www.gov.br/anvisa/pt-br/acessoainformacao/dadosabertos/dadosabertos",
+  "sourceDescriptionUrl": "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2020/banco-de-dados-traz-informacoes-de-produtos-para-saude",
+  "refresh": {
+    "asShown": "11/30/2026 19:00:00",
+    "isoLocalWithoutZone": "2026-11-30T19:00:00",
+    "timeZone": null
+  },
+  "scope": {
+    "parsedRows": 116957,
+    "quarantinedLines": [
+      49562
+    ]
+  },
+  "registrationRows": [
+    {
+      "registrationNumberAsShown": "80102511327",
+      "physicalLineIncludingHeader": 63875,
+      "commercialLabelAsShown": "FAMÍLIA STA COMPACT MAX",
+      "technicalLabelAsShown": "Instrumento para hemostasia",
+      "registrationHolderAsShown": "VR MEDICAL IMPORTADORA E DISTRIBUIDORA DE PRODUTOS MÉDICOS LTDA",
+      "legalManufacturerAsShown": "DIAGNOSTICA STAGO S.A.S",
+      "legalManufacturerCountryAsShown": "FRANÇA",
+      "registrationPublicationDateAsShown": "03/11/2014",
+      "registrationPublicationDate": "2014-11-03"
+    },
+    {
+      "registrationNumberAsShown": "81457600063",
+      "physicalLineIncludingHeader": 77160,
+      "commercialLabelAsShown": "STA R MAX",
+      "technicalLabelAsShown": "Instrumento para hemostasia",
+      "registrationHolderAsShown": "STAGO BRASIL COMERCIO, IMPORTAÇÃO E EXPORTAÇÃO DE PRODUTOS DIAGNOSTICOS LTDA",
+      "legalManufacturerAsShown": "DIAGNOSTICA STAGO S.A.S",
+      "legalManufacturerCountryAsShown": "FRANÇA",
+      "registrationPublicationDateAsShown": "27/01/2025",
+      "registrationPublicationDate": "2025-01-27"
+    },
+    {
+      "registrationNumberAsShown": "81457600070",
+      "physicalLineIncludingHeader": 80144,
+      "commercialLabelAsShown": "FAMILIA STA COMPACT MAX®",
+      "technicalLabelAsShown": "Instrumento para hemostasia",
+      "registrationHolderAsShown": "STAGO BRASIL COMERCIO, IMPORTAÇÃO E EXPORTAÇÃO DE PRODUTOS DIAGNOSTICOS LTDA",
+      "legalManufacturerAsShown": "DIAGNOSTICA STAGO S.A.S",
+      "legalManufacturerCountryAsShown": "FRANÇA",
+      "registrationPublicationDateAsShown": "17/02/2025",
+      "registrationPublicationDate": "2025-02-17"
+    }
+  ],
+  "controls": [
+    {
+      "literal": "STA R MAX 3",
+      "exactCaseInsensitiveRowsInParsedCommercialField": 0
+    },
+    {
+      "literal": "STA COMPACT MAX 3",
+      "exactCaseInsensitiveRowsInParsedCommercialField": 0
+    }
+  ],
+  "csvRetrievedUtc": "2026-12-02T00:59:24Z",
+  "sourcePins": {
+    "TA_PRODUTO_SAUDE_SITE.csv": {
+      "url": "https://dados.anvisa.gov.br/dados/TA_PRODUTO_SAUDE_SITE.csv",
+      "sha256": "26eb524f7516af31d3ae7bdd8b0e0de632755afdc83577e089a66e3d436b4812"
+    },
+    "dictionary.pdf": {
+      "url": "https://dados.anvisa.gov.br/dados/Documenta%C3%A7%C3%A3o_e_Dicion%C3%A1rio_de_Dados_Produto_para_Sa%C3%BAde_V1.0.pdf",
+      "sha256": "89d44b62029f14efc2b30e3bf5fc28c3a25a83695a701ecb861975ef6fa62afc"
+    }
+  }
+}
