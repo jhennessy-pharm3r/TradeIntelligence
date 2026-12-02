@@ -1,0 +1,45 @@
+{
+  "archive": {
+    "url": "https://www.accessdata.fda.gov/scripts/ImportRefusals/downloads/Import_Refusal_2024-present.zip",
+    "member": "REFUSAL_ENTRY_2024-Oct2026.csv",
+    "zipSha256": "3600b9473c27352272a1abb58593331681cda5f3bf6260fdd5438212e33b164a",
+    "memberSha256": "b05ff1b47ccd85b7f211c50c1aa92644625754dd69ec406180dd056c5970dbd5",
+    "memberCrc32": "87d108f3",
+    "firstRefusalDate": "2024-01-02",
+    "lastRefusalDate": "2026-10-23"
+  },
+  "rows": 103953,
+  "years": [
+    {
+      "year": 2024,
+      "rows": 23356
+    },
+    {
+      "year": 2025,
+      "rows": 36450
+    },
+    {
+      "year": 2026,
+      "rows": 44147
+    }
+  ],
+  "filed": {
+    "member": "Registration.txt",
+    "packaged": "2026-11-30",
+    "targets": [
+      {
+        "fei": "2245451",
+        "name": "DIAGNOSTICA STAGO, INC.",
+        "logicalRecord": 71
+      },
+      {
+        "fei": "3001573851",
+        "name": "Diagnostica Stago - Gennevilliers",
+        "logicalRecord": 29207
+      }
+    ]
+  },
+  "duplicateKeys": 0,
+  "unusableFeiRows": 0,
+  "previouslyPublishedIrishControl": true
+}

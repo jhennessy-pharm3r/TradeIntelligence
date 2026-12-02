@@ -108,3 +108,37 @@ test('2007–2010 shows only exact period provenance and its unusable-FEI limit'
     unusableManufacturerFei:r.field_coverage_totals.unusable_fei,
   });
 });
+
+test('2024 to October 23, 2026 is a separate fixed-file projection with no control row fields',()=>{
+  const dir='../lanes/g-2024-fixed-filed-fei/';
+  const raw=read(dir+'receipt.json');
+  assert.equal(createHash('sha256').update(raw).digest('hex'),'ef2338672c6db57c27837d4d496e186a6a9cddf22fb253ef265885a3af58ade3');
+  const r=JSON.parse(raw),a=r.archive,c=r.control_only;
+  assert.equal(r.source_rows,103953);
+  assert.equal(r.unique_source_line_keys,r.source_rows);
+  assert.equal(r.duplicate_source_keys,0);
+  assert.equal(r.unusable_fei_rows,0);
+  assert.equal(r.new_refusal_records,0);
+  assert.equal(r.scope.country_filter,null);
+  assert.deepEqual([a.earliest_refusal_date,a.latest_refusal_date],['2024-01-02','2026-10-23']);
+  const years=Object.entries(r.field_coverage_by_refusal_year).map(([year,y])=>({year:Number(year),rows:y.source_rows}));
+  assert.deepEqual(years,[{year:2024,rows:23356},{year:2025,rows:36450},{year:2026,rows:44147}]);
+  assert.equal(years.reduce((n,y)=>n+y.rows,0),103953);
+  assert.deepEqual(r.target_results.map(t=>t.fei),['2245451','3001573851']);
+  for(const t of r.target_results){
+    assert.equal(t.historical_address_join,'not_evaluated_no_exact_pair');
+    assert.deepEqual(Object.keys(t.results_by_refusal_year),['2024','2025','2026']);
+    for(const year of Object.values(t.results_by_refusal_year))assert.deepEqual(year,{
+      exact_pair:0,same_fei_other_name:0,same_name_other_fei:0,same_name_no_usable_fei:0});
+  }
+  assert.ok(c.separate_from_cohort);
+  assert.equal(c.readmitted,false);
+  assert.deepEqual(JSON.parse(read(dir+'runtime.json')),{
+    archive:{url:a.url,member:a.member,zipSha256:a.zip_sha256,memberSha256:a.member_sha256,
+      memberCrc32:a.member_crc32,firstRefusalDate:a.earliest_refusal_date,lastRefusalDate:a.latest_refusal_date},
+    rows:r.unique_source_line_keys,years,
+    filed:{member:r.scope.filed_anchor_member,packaged:r.scope.filed_anchor_member_packaging_date,
+      targets:r.target_results.map(t=>({fei:t.fei,name:t.name_as_filed,logicalRecord:t.filed_address_logical_record_with_header}))},
+    duplicateKeys:0,unusableFeiRows:0,previouslyPublishedIrishControl:true,
+  });
+});
