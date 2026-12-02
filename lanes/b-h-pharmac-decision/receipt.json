@@ -1,0 +1,50 @@
+{
+  "issuer": "Pharmac | Te Pātaka Whaioranga",
+  "jurisdiction": "NZ",
+  "retrievedUtcDate": "2026-12-02",
+  "sourceGrain": "Two stages of one issuer-linked listing agreement process",
+  "licence": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Pharmac | Te Pātaka Whaioranga, New Zealand. Selected administrative facts paraphrased and dates normalized by TradeIntelligence.",
+    "rightsScope": "Agency-authored text only, excluding linked or third-party materials, logos and photographs.",
+    "source": {
+      "file": "pharmac-cc.html",
+      "url": "https://www.pharmac.govt.nz/about-this-site/copyright",
+      "bytes": 650267,
+      "sha256": "2caa7dd844137f6512b3e0502a286746d432eb8a05c5805cb06900e43070d46b"
+    }
+  },
+  "proposal": {
+    "supplierAsNamed": "Diagnostica Stago Pty Ltd",
+    "roleAsReported": "Supplier named in the proposed national listing agreement",
+    "pageDate": "2024-06-13",
+    "footerDate": "2024-06-12",
+    "consultationClosingDate": "2024-07-25",
+    "proposedListingDate": "2024-10-01",
+    "nonExclusiveAsReported": true,
+    "locator": "Page heading and labelled page date; What we’re proposing; What would the effect be?; Last updated footer",
+    "source": {
+      "file": "proposal.html",
+      "url": "https://www.pharmac.govt.nz/news-and-resources/consultations-and-decisions/proposal-to-list-medical-devices-supplied-by-diagnostica-stago-pty-ltd",
+      "bytes": 655854,
+      "sha256": "fceb0915df15ed1ba4c27b75bbe4ee2dcb20652436eab6257a4091c0071056bc"
+    }
+  },
+  "decision": {
+    "supplierAsNamed": "Diagnostica Stago Pty Limited",
+    "roleAsReported": "Supplier named in the announced national listing agreement amendment",
+    "pageDate": "2024-09-24",
+    "footerDate": "2024-09-13",
+    "listingDateAsAnnounced": "2024-10-01",
+    "nonExclusiveAsReported": true,
+    "locator": "Page heading and labelled page date; What we’re doing; Any changes to the original proposal?; Last updated footer",
+    "source": {
+      "file": "pharmac.html",
+      "url": "https://www.pharmac.govt.nz/news-and-resources/consultations-and-decisions/decision-to-list-medical-devices-supplied-by-diagnostica-stago-pty-limited",
+      "bytes": 652277,
+      "sha256": "db2774766712eb3ce7441fe97a59f67237a93f82976bafdf3e5003875989c45b"
+    }
+  },
+  "limits": "Procurement-listing history only. No legal-identifier, branch, ownership, site, present contract status, authorization, product or coverage count, customer, purchase, transport or shipment inference."
+}
