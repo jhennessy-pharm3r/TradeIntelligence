@@ -133,3 +133,69 @@ for(const width of [1440,320]){
     expect(requests()).toEqual(loaded);
   });
 }
+
+test('320px immediate Back restores the exact FEI when the earlier search notification renders the detail',async({page,context})=>{
+  const requests=await requestGuard(context);
+  await page.setViewportSize({width:320,height:880});
+  const initial='2245451',target='3001573851';
+  await page.addInitScript(({targetList,targetDetail})=>{
+    let delayed:HashChangeEvent|undefined;
+    let heldOnce=false;
+    const trace: Array<[string,string,string,string]>=[];
+    Object.assign(window,{feiHistoryBackTrace:trace});
+    window.addEventListener('hashchange',event=>{
+      const oldHash=new URL(event.oldURL).hash,newHash=new URL(event.newURL).hash;
+      const held=!heldOnce&&event.isTrusted&&oldHash===targetList&&newHash===targetDetail;
+      trace.push([oldHash,newHash,location.hash,held?'held':event.isTrusted?'native':'delayed']);
+      // Deliver this notification later, after Back. The preceding search
+      // notification still renders the actual detail using the live URL.
+      if(held){
+        heldOnce=true;
+        event.stopImmediatePropagation();
+        delayed=new HashChangeEvent('hashchange',{oldURL:event.oldURL,newURL:event.newURL});
+      }
+      if(delayed&&oldHash===targetDetail&&newHash===targetList){
+        const prior=delayed;delayed=undefined;
+        queueMicrotask(()=>window.dispatchEvent(prior));
+      }
+    },{capture:true});
+  },{targetList:listRoute(target),targetDetail:detailRoute(target)});
+  await page.goto('/'+listRoute(initial));
+  await expect(link(page,initial)).toBeVisible();
+  const loaded=requests();
+  await context.setOffline(true);
+  const search=page.getByLabel('Search published evidence');
+  await search.fill(target);
+  await search.evaluate((node,targetHref)=>{
+    if(!(node instanceof HTMLInputElement)||!node.form)throw Error('Search form missing');
+    node.form.requestSubmit();
+    const next=Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-finding-opener]'))
+      .find(a=>a.getAttribute('href')===targetHref);
+    if(!next)throw Error('Exact FEI opener missing after search');
+    next.focus();
+    next.click();
+  },detailRoute(target));
+  await hash(page,detailRoute(target));
+  await expect(facilities(page).getByRole('article')).toBeFocused();
+  const trace=()=>page.evaluate(()=>(window as Window & {feiHistoryBackTrace:string[][]}).feiHistoryBackTrace);
+  await expect.poll(trace).toEqual([
+    [listRoute(initial),listRoute(target),detailRoute(target),'native'],
+    [listRoute(target),detailRoute(target),detailRoute(target),'held'],
+  ]);
+  await page.goBack();
+  await hash(page,listRoute(target));
+  await filters(page,target);
+  await expect.poll(async()=>(await trace()).slice(-2)).toEqual([
+    [detailRoute(target),listRoute(target),listRoute(target),'native'],
+    [listRoute(target),detailRoute(target),listRoute(target),'delayed'],
+  ]);
+  await expect(link(page,target)).toBeFocused();
+  await expect(link(page,initial)).toHaveCount(0);
+  await page.goForward();
+  await hash(page,detailRoute(target));
+  await expect(facilities(page).getByRole('article')).toBeFocused();
+  await page.goBack();
+  await hash(page,listRoute(target));
+  await expect(link(page,target)).toBeFocused();
+  expect(requests()).toEqual(loaded);
+});
