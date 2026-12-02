@@ -1,0 +1,60 @@
+{
+  "schema": "stago-canada-reported-group-history-v1",
+  "publisher": "Stago Canada public website (first-party)",
+  "capturedOnUtc": "2026-12-02",
+  "scope": "three attributed corporate statements, not independent legal registry evidence",
+  "observations": [
+    {
+      "source": "history.html",
+      "precision": "year-only",
+      "reportedYear": 2008,
+      "subjectAsPrinted": "Stago Canada Ltd/Ltée",
+      "observation": "Stago reports the Canadian company was established in 2008."
+    },
+    {
+      "source": "2016-affiliate.html",
+      "precision": "statement date",
+      "statementDate": "2016-07-04",
+      "subjectAsPrinted": "Stago Canada, Ltd./Ltée.",
+      "otherPartyAsPrinted": "Diagnostica Stago, S.A.S.",
+      "observation": "Stago describes the Canadian company as its French Diagnostica Stago affiliate."
+    },
+    {
+      "source": "about.html",
+      "precision": "undated source observed at retrieval",
+      "capturedOn": "2026-12-02",
+      "subjectAsPrinted": "Stago Canada Ltd./Ltée",
+      "otherPartyAsPrinted": "Diagnostica Stago, S.A.S.",
+      "observation": "Stago's undated company profile describes the Canadian company as a subsidiary of the French Diagnostica Stago company."
+    }
+  ],
+  "sources": [
+    {
+      "source": "history.html",
+      "url": "https://webca.stago.com/en/about-stago/stago-the-coagulation-company/stago-history/",
+      "bytes": 53865,
+      "sha256": "4e50944d8998c4ca69212c440d0eb6ab8d984bc4c7a01076eb5e1e0efbc65d18",
+      "locator": "Stago History: single 2008 company establishment bullet"
+    },
+    {
+      "source": "2016-affiliate.html",
+      "url": "https://webca.stago.com/en/products-services/new-products/detail/article/diagnostica-stago-announces-canadian-launch-of-its-second-max-generation-analyzer-the-sta-r-maxr/",
+      "bytes": 57077,
+      "sha256": "8a4cadff5118366eb8af0c11c00612ccd31d680f866f3499322c8d5a74fdd076",
+      "locator": "Dated July 4, 2016 opening and corporate About Stago Canada subsection only"
+    },
+    {
+      "source": "about.html",
+      "url": "https://webca.stago.com/en/about-stago/stago-the-coagulation-company/",
+      "bytes": 53599,
+      "sha256": "6be64c34997b4bf8a9cd9786c12f42d9e3b2bdcd71b211dac917373e1143c52b",
+      "locator": "Company profile: one paragraph with Canadian subsidiary wording"
+    }
+  ],
+  "limits": [
+    "No exact incorporation date, registered legal number, dated ownership interval or percentage, or verified continuity.",
+    "The 2016 affiliate phrasing and undated subsidiary profile are different observations, not evidence of a conversion, merger or legal acquisition.",
+    "Not an independent claim about current status, facility, site role, product availability, trade or an external partner.",
+    "No original pages, product/medical content or personal and contact details retained."
+  ]
+}
