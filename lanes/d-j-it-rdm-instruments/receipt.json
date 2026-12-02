@@ -1,0 +1,24 @@
+{
+  "zipBytes": 57701308,
+  "memberBytes": 529533140,
+  "memberCRC32": "52657dac",
+  "memberPackagingTimestampUnzoned": [
+    2026,
+    11,
+    30,
+    3,
+    1,
+    12
+  ],
+  "dictionaryBytes": 77859,
+  "scope": {
+    "logicalDataRows": 2456008,
+    "exactManufacturerRows": 185,
+    "ordinaryInstrumentSourceRows": 10,
+    "automaticInstrumentRows": 4,
+    "otherInstrumentRows": 6,
+    "separateHardwareAccessoryRowsExcluded": 4,
+    "unselectedFileRows": 2455998,
+    "otherExactManufacturerRowsUnselected": 175
+  }
+}

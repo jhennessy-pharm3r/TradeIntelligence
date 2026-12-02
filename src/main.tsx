@@ -34,6 +34,8 @@ import {CanadaEquipmentEvidence} from './CanadaEquipmentEvidence';
 import {EofInvimaLotNotices} from './EofInvimaLotNotices';
 import {BrazilEquipmentEvidence} from './BrazilEquipmentEvidence';
 import {TfdaInstrumentEvidence} from './TfdaInstrumentEvidence';
+import {AdministrativeInstrumentRegister} from './AdministrativeInstrumentRegister';
+import italyInstruments from '../lanes/d-j-it-rdm-instruments/runtime.json';
 import {UtHealthOrderEvidence} from './UtHealthOrderEvidence';
 import {SdsIndexCoverage} from './SdsIndexCoverage';
 import {MarketEvidenceDetails} from './MarketEvidence';
@@ -179,6 +181,7 @@ function App(){
             {route.page==='products'&&!route.record&&<CanadaEquipmentEvidence route={route}/>}
             {route.page==='products'&&!route.record&&<BrazilEquipmentEvidence route={route}/>}
             {route.page==='products'&&!route.record&&<TfdaInstrumentEvidence route={route}/>}
+            {route.page==='products'&&!route.record&&<AdministrativeInstrumentRegister route={route} register={italyInstruments}/>}
             {route.page==='products'&&!route.record&&<UtHealthOrderEvidence route={route}/>}
             {route.page==='products'&&!route.record&&<FdaDeNovoEvidence route={route}/>}
             {route.page==='products'&&!route.record&&<FdaHistoricalDecisionEvidence route={route}/>}

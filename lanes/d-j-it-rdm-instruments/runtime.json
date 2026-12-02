@@ -1,0 +1,134 @@
+{
+  "jurisdiction": "IT",
+  "title": "Italy Ministry of Health instrument register records",
+  "publisher": "Italian Ministry of Health (Ministero della Salute)",
+  "datasetTitle": "Dispositivi medici",
+  "datasetUrl": "https://www.dati.salute.gov.it/it/dataset/dispositivi-medici/",
+  "sourceReportDate": "2026-11-30",
+  "retrievedOn": "2026-12-02",
+  "identifierLabel": "Device type × RDM register ID",
+  "partyLabel": "Manufacturer as reported",
+  "dateLabel": "Initial notification completed",
+  "dateNote": "First publication in the data dictionary; not a licence issue or approval date.",
+  "scopeNote": "Italy is the evidence jurisdiction. Device type and RDM number together identify each record. Matching names do not link records or variants in another registry.",
+  "limit": "The register fields do not establish current authorization, market availability, catalogue REF or UDI, a physical site, affiliation, customer, or shipment.",
+  "licenceLabel": "Italian Open Data Licence v2.0",
+  "licenceUrl": "https://www.dati.gov.it/iodl/2.0/",
+  "attribution": "Source: Italian Ministry of Health, Dispositivi medici, 30 November 2026 export. Factual fields selected and report dates shown at day precision.",
+  "sources": [
+    {
+      "label": "Original register CSV ZIP",
+      "url": "https://www.dati.salute.gov.it/sites/default/files/opendata/DISPO_RDM_1_20261130_csv.zip",
+      "sha256": "fd550af1d0743f3fc1e0d53bd2a13bb53a1393f77088fea124aaf3801ccd1d02",
+      "locator": "DISPO_RDM_1_20261130.csv"
+    },
+    {
+      "label": "Original data dictionary",
+      "url": "https://www.dati.salute.gov.it/dati/documenti/ID_1_16_Dataset_Dispositivi_medici_v2.0.pdf#page=2",
+      "sha256": "49831d399548b34900f9d56daa6d376cd2965e43d8d0caaa74fbaf6f2c101a40",
+      "locator": "Version 2.0, page 2 of 3"
+    }
+  ],
+  "records": [
+    {
+      "registerKey": "1/1836853",
+      "identifierAsFiled": "1836853",
+      "typeAsFiled": "1",
+      "labelAsFiled": "STA COMPACT MAX",
+      "partyAsFiled": "DIAGNOSTICA STAGO SAS",
+      "reportedDateAsFiled": "2019-07-05 00:00:00",
+      "reportedDate": "2019-07-05",
+      "locator": "DISPO_RDM_1_20261130.csv, logical record 1235275 (header included); physical line 1235275 at record end"
+    },
+    {
+      "registerKey": "1/1836909",
+      "identifierAsFiled": "1836909",
+      "typeAsFiled": "1",
+      "labelAsFiled": "STA R MAX",
+      "partyAsFiled": "DIAGNOSTICA STAGO SAS",
+      "reportedDateAsFiled": "2019-07-05 00:00:00",
+      "reportedDate": "2019-07-05",
+      "locator": "DISPO_RDM_1_20261130.csv, logical record 1235330 (header included); physical line 1235330 at record end"
+    },
+    {
+      "registerKey": "1/2172798",
+      "identifierAsFiled": "2172798",
+      "typeAsFiled": "1",
+      "labelAsFiled": "ST GENESIA",
+      "partyAsFiled": "DIAGNOSTICA STAGO SAS",
+      "reportedDateAsFiled": "2021-11-14 00:00:00",
+      "reportedDate": "2021-11-14",
+      "locator": "DISPO_RDM_1_20261130.csv, logical record 1543568 (header included); physical line 1543568 at record end"
+    },
+    {
+      "registerKey": "1/2175008",
+      "identifierAsFiled": "2175008",
+      "typeAsFiled": "1",
+      "labelAsFiled": "ST SATELLITE",
+      "partyAsFiled": "DIAGNOSTICA STAGO SAS",
+      "reportedDateAsFiled": "2021-11-19 00:00:00",
+      "reportedDate": "2021-11-19",
+      "locator": "DISPO_RDM_1_20261130.csv, logical record 1545555 (header included); physical line 1545555 at record end"
+    },
+    {
+      "registerKey": "1/2175010",
+      "identifierAsFiled": "2175010",
+      "typeAsFiled": "1",
+      "labelAsFiled": "START MAX",
+      "partyAsFiled": "DIAGNOSTICA STAGO SAS",
+      "reportedDateAsFiled": "2021-11-19 00:00:00",
+      "reportedDate": "2021-11-19",
+      "locator": "DISPO_RDM_1_20261130.csv, logical record 1545557 (header included); physical line 1545557 at record end"
+    },
+    {
+      "registerKey": "1/2294393",
+      "identifierAsFiled": "2294393",
+      "typeAsFiled": "1",
+      "labelAsFiled": "ST GENESIA",
+      "partyAsFiled": "DIAGNOSTICA STAGO SAS",
+      "reportedDateAsFiled": "2022-09-02 00:00:00",
+      "reportedDate": "2022-09-02",
+      "locator": "DISPO_RDM_1_20261130.csv, logical record 1656478 (header included); physical line 1656478 at record end"
+    },
+    {
+      "registerKey": "1/2506197",
+      "identifierAsFiled": "2506197",
+      "typeAsFiled": "1",
+      "labelAsFiled": "STA SATELLITE MAX",
+      "partyAsFiled": "DIAGNOSTICA STAGO SAS",
+      "reportedDateAsFiled": "2023-11-22 00:00:00",
+      "reportedDate": "2023-11-22",
+      "locator": "DISPO_RDM_1_20261130.csv, logical record 1847809 (header included); physical line 1847809 at record end"
+    },
+    {
+      "registerKey": "1/2506205",
+      "identifierAsFiled": "2506205",
+      "typeAsFiled": "1",
+      "labelAsFiled": "START MAX (115/230V)",
+      "partyAsFiled": "DIAGNOSTICA STAGO SAS",
+      "reportedDateAsFiled": "2023-11-22 00:00:00",
+      "reportedDate": "2023-11-22",
+      "locator": "DISPO_RDM_1_20261130.csv, logical record 1847817 (header included); physical line 1847817 at record end"
+    },
+    {
+      "registerKey": "1/2829263",
+      "identifierAsFiled": "2829263",
+      "typeAsFiled": "1",
+      "labelAsFiled": "STHEMO301",
+      "partyAsFiled": "DIAGNOSTICA STAGO SAS",
+      "reportedDateAsFiled": "2025-06-24 00:00:00",
+      "reportedDate": "2025-06-24",
+      "locator": "DISPO_RDM_1_20261130.csv, logical record 2143811 (header included); physical line 2143811 at record end"
+    },
+    {
+      "registerKey": "1/2829266",
+      "identifierAsFiled": "2829266",
+      "typeAsFiled": "1",
+      "labelAsFiled": "STHEMO201",
+      "partyAsFiled": "DIAGNOSTICA STAGO SAS",
+      "reportedDateAsFiled": "2025-06-24 00:00:00",
+      "reportedDate": "2025-06-24",
+      "locator": "DISPO_RDM_1_20261130.csv, logical record 2143814 (header included); physical line 2143814 at record end"
+    }
+  ]
+}
