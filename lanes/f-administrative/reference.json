@@ -1,0 +1,383 @@
+{
+  "schemaVersion": "us-administrative-evidence-1",
+  "sources": [
+    {
+      "id": "ecfr-807-39",
+      "title": "21 CFR § 807.39: Establishment registration",
+      "url": "https://www.ecfr.gov/on/2026-11-27/title-21/chapter-I/subchapter-H/part-807/subpart-B/section-807.39",
+      "publisher": "Office of the Federal Register / U.S. Government Publishing Office",
+      "sourceType": "eCFR point-in-time text",
+      "snapshotDate": "2026-11-27",
+      "displayedVintage": null,
+      "capturedOn": "2026-12-02",
+      "captureSha256": "0dbc25f3d1b8847c9a0fbe22bbcdd9db66e643f3c5dd6a40149198b62f5bd417",
+      "captureBytes": 79480,
+      "displayRights": "Factual summary and link only"
+    },
+    {
+      "id": "ecfr-807-97",
+      "title": "21 CFR § 807.97: Premarket notification",
+      "url": "https://www.ecfr.gov/on/2026-11-27/title-21/chapter-I/subchapter-H/part-807/subpart-E/section-807.97",
+      "publisher": "Office of the Federal Register / U.S. Government Publishing Office",
+      "sourceType": "eCFR point-in-time text",
+      "snapshotDate": "2026-11-27",
+      "displayedVintage": null,
+      "capturedOn": "2026-12-02",
+      "captureSha256": "9a3b2b60cba44e915a848a4a180335c2b4fa5e3a210820861bf42cfca417840b",
+      "captureBytes": 79575,
+      "displayRights": "Factual summary and link only"
+    },
+    {
+      "id": "ecfr-141-86",
+      "title": "19 CFR § 141.86: Invoice contents",
+      "url": "https://www.ecfr.gov/on/2026-11-27/title-19/chapter-I/part-141/subpart-F/section-141.86",
+      "publisher": "Office of the Federal Register / U.S. Government Publishing Office",
+      "sourceType": "eCFR point-in-time text",
+      "snapshotDate": "2026-11-27",
+      "displayedVintage": null,
+      "capturedOn": "2026-12-02",
+      "captureSha256": "d655f3731d6fc2f3108a2802cd583ad7a5df02f70b643cc83c2e9c8d0ed9cf0e",
+      "captureBytes": 92313,
+      "displayRights": "Factual summary and link only"
+    },
+    {
+      "id": "fda-decisions",
+      "title": "Device Approvals and Clearances",
+      "url": "https://www.fda.gov/medical-devices/products-and-medical-procedures/device-approvals-and-clearances",
+      "publisher": "FDA",
+      "sourceType": "Agency overview",
+      "snapshotDate": null,
+      "displayedVintage": "2023-11-06",
+      "capturedOn": "2026-12-02",
+      "captureSha256": "8af06c4302b211df48cd7cd2706d5678553d0c37ede3991eb2cd0ec933cc3ad8",
+      "captureBytes": 35795,
+      "displayRights": "Factual summary and link only"
+    },
+    {
+      "id": "fda-accessgudid",
+      "title": "AccessGUDID (for the public)",
+      "url": "https://www.fda.gov/medical-devices/global-unique-device-identification-database-gudid/accessgudid-public",
+      "publisher": "FDA",
+      "sourceType": "Agency overview",
+      "snapshotDate": null,
+      "displayedVintage": "2018-03-23",
+      "capturedOn": "2026-12-02",
+      "captureSha256": "79bc0bc70cee0ff5dd51e862b8046b6ea575ffcd60836a0f2766a4061d0211d8",
+      "captureBytes": 34262,
+      "displayRights": "Factual summary and link only"
+    },
+    {
+      "id": "dea-mission",
+      "title": "Mission",
+      "url": "https://www.dea.gov/about/mission",
+      "publisher": "Drug Enforcement Administration",
+      "sourceType": "Agency overview",
+      "snapshotDate": null,
+      "displayedVintage": null,
+      "capturedOn": "2026-12-02",
+      "captureSha256": "2d3ade73ca6ecb0237a2044bb097bc21c75f56fcad6bf2f0a724f590449f7ad1",
+      "captureBytes": 86552,
+      "displayRights": "Factual summary and link only"
+    },
+    {
+      "id": "aphis-about",
+      "title": "About APHIS",
+      "url": "https://www.aphis.usda.gov/about",
+      "publisher": "USDA Animal and Plant Health Inspection Service",
+      "sourceType": "Agency overview",
+      "snapshotDate": null,
+      "displayedVintage": null,
+      "capturedOn": "2026-12-02",
+      "captureSha256": "b2b443d65a9b65519ef75f81448bf3ec5e712e47adb94f496dbf861bbb01cea0",
+      "captureBytes": 68431,
+      "displayRights": "Factual summary and link only"
+    },
+    {
+      "id": "usfws-cites-about",
+      "title": "CITES: About Us",
+      "url": "https://www.fws.gov/our-work/cites/about-us",
+      "publisher": "U.S. Fish & Wildlife Service",
+      "sourceType": "Agency overview",
+      "snapshotDate": null,
+      "displayedVintage": null,
+      "capturedOn": "2026-12-02",
+      "captureSha256": "0b114188a3f80c61afd896af3da02ebe54f0e0b60a83137b363a7f284ac00360",
+      "captureBytes": 125707,
+      "displayRights": "Factual summary and link only"
+    },
+    {
+      "id": "cdc-global-health",
+      "title": "About the Global Health Center",
+      "url": "https://www.cdc.gov/global-health/about/",
+      "publisher": "Centers for Disease Control and Prevention",
+      "sourceType": "Agency overview",
+      "snapshotDate": null,
+      "displayedVintage": null,
+      "capturedOn": "2026-12-02",
+      "captureSha256": "f3355d14d18cf4fe87223d979d9e02b810a672a01c806635c768a95078f4c8b6",
+      "captureBytes": 58836,
+      "displayRights": "Factual summary and link only"
+    },
+    {
+      "id": "epa-mission",
+      "title": "Our Mission and What We Do",
+      "url": "https://www.epa.gov/aboutepa/our-mission-and-what-we-do",
+      "publisher": "Environmental Protection Agency",
+      "sourceType": "Agency overview",
+      "snapshotDate": null,
+      "displayedVintage": null,
+      "capturedOn": "2026-12-02",
+      "captureSha256": "42cca3210dadee1d3d112aee561bb94ac48d35987f2758afa9aeab371db08dc7",
+      "captureBytes": 62141,
+      "displayRights": "Factual summary and link only"
+    },
+    {
+      "id": "phmsa-mission",
+      "title": "PHMSA’s Mission",
+      "url": "https://www.phmsa.dot.gov/about-phmsa/phmsas-mission",
+      "publisher": "U.S. Department of Transportation / PHMSA",
+      "sourceType": "Agency overview",
+      "snapshotDate": null,
+      "displayedVintage": null,
+      "capturedOn": "2026-12-02",
+      "captureSha256": "5d40f850e99871152f9b5c937ab2a8b05a90bbbe99025ee588a26c9e72e52780",
+      "captureBytes": 70687,
+      "displayRights": "Factual summary and link only"
+    },
+    {
+      "id": "ofac-about",
+      "title": "About OFAC",
+      "url": "https://ofac.treasury.gov/about-ofac",
+      "publisher": "U.S. Department of the Treasury / OFAC",
+      "sourceType": "Agency overview",
+      "snapshotDate": null,
+      "displayedVintage": null,
+      "capturedOn": "2026-12-02",
+      "captureSha256": "f156c922dccbdd59a2d7c6c951c0ef5474b1279a6e872b8c2ddf968422d1ea0f",
+      "captureBytes": 34974,
+      "displayRights": "Factual summary and link only"
+    }
+  ],
+  "topics": [
+    {
+      "id": "fda-registration",
+      "authority": "FDA",
+      "label": "Establishment registration vs. product approval",
+      "dateKind": "eCFR snapshot",
+      "asOf": "2026-11-27",
+      "effectiveInterval": null,
+      "scope": "Read two evidence types separately when a hypothetical claim cites registration as support for an approval.",
+      "checks": [
+        {
+          "id": "registration",
+          "label": "Separate establishment registration record",
+          "boundary": "A registration number refers to an establishment record. Do not use a facility name, address or FEI alone as proof of current registration.",
+          "citations": [
+            {
+              "sourceId": "ecfr-807-39",
+              "locator": "§ 807.39",
+              "summary": "Establishment registration or an assigned registration number does not denote approval of the establishment or its products."
+            }
+          ]
+        },
+        {
+          "id": "approval-claim",
+          "label": "Separate source for the hypothetical product-approval claim",
+          "boundary": "An establishment registration or device identifier cannot establish an FDA approval. If no matching decision is known, the claim is not established here. This does not mean all devices require approval.",
+          "citations": [
+            {
+              "sourceId": "ecfr-807-39",
+              "locator": "§ 807.39",
+              "summary": "Registration cannot establish the claimed approval."
+            },
+            {
+              "sourceId": "fda-decisions",
+              "locator": "Device Approvals and Clearances; Searchable databases",
+              "summary": "FDA distinguishes approved devices from devices found substantially equivalent."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fda-510k",
+      "authority": "FDA",
+      "label": "510(k) decision and device scope",
+      "dateKind": "eCFR snapshot",
+      "asOf": "2026-11-27",
+      "effectiveInterval": null,
+      "scope": "Distinguish an FDA decision from another record that merely refers to a submission number.",
+      "checks": [
+        {
+          "id": "decision-record",
+          "label": "FDA decision, not just a cited 510(k) number",
+          "boundary": "A number printed in a catalogue or listing can be a search lead. This tool does not verify the decision or convert it into approval.",
+          "citations": [
+            {
+              "sourceId": "ecfr-807-97",
+              "locator": "§ 807.97",
+              "summary": "A substantial-equivalence determination following the premarket notification does not denote official FDA approval."
+            },
+            {
+              "sourceId": "fda-decisions",
+              "locator": "Premarket Notification [510(k)]",
+              "summary": "FDA describes the 510(k) pathway in terms of substantial equivalence."
+            }
+          ]
+        },
+        {
+          "id": "exact-scope",
+          "label": "Correspondence between the decision and the exact device in question",
+          "boundary": "A common brand, catalogue family or similar model name does not prove decision scope. Check that the evidence addresses the same exact device; the app makes no such match here.",
+          "citations": [
+            {
+              "sourceId": "fda-decisions",
+              "locator": "Premarket Notification [510(k)]",
+              "summary": "The submission and comparison concern the device proposed for marketing."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fda-udi",
+      "authority": "FDA",
+      "label": "Device identifier record and exact device identity",
+      "dateKind": "agency reference capture",
+      "asOf": "2026-12-02",
+      "effectiveInterval": null,
+      "scope": "Read AccessGUDID as an identity source, not as a marketing authorization or labeler assessment.",
+      "checks": [
+        {
+          "id": "di-record",
+          "label": "Device identifier in the matching AccessGUDID record",
+          "boundary": "A catalogue REF or trade name alone does not stand in for the device identifier in this identity review.",
+          "citations": [
+            {
+              "sourceId": "fda-accessgudid",
+              "locator": "AccessGUDID (for the public), opening overview",
+              "summary": "GUDID contains submitted identification information for devices with UDIs; AccessGUDID makes that information publicly accessible."
+            }
+          ]
+        },
+        {
+          "id": "version-match",
+          "label": "Evidence for the exact model or version under review",
+          "boundary": "A neighboring identifier or similar product name does not establish that the record covers the exact device being reviewed.",
+          "citations": [
+            {
+              "sourceId": "fda-accessgudid",
+              "locator": "AccessGUDID (for the public), opening overview",
+              "summary": "This is an identity reference, not a record of marketing authorization."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cbp-invoice",
+      "authority": "CBP",
+      "label": "Customs invoice evidence quality",
+      "dateKind": "eCFR snapshot",
+      "asOf": "2026-11-27",
+      "effectiveInterval": null,
+      "scope": "Compare three selected attributes of an ordinary hypothetical U.S. commercial invoice record. This is not a complete review of the invoice.",
+      "checks": [
+        {
+          "id": "description",
+          "label": "Commercial-invoice item description",
+          "boundary": "A catalogue name or regulator product code by itself is not the invoice’s item description.",
+          "citations": [
+            {
+              "sourceId": "ecfr-141-86",
+              "locator": "§ 141.86(a)(3)",
+              "summary": "The invoice provision includes a detailed description of the merchandise."
+            }
+          ]
+        },
+        {
+          "id": "quantity",
+          "label": "Invoice quantity and the stated unit",
+          "boundary": "A count in a database or package catalogue is not the quantity shown on the invoice.",
+          "citations": [
+            {
+              "sourceId": "ecfr-141-86",
+              "locator": "§ 141.86(a)(4)",
+              "summary": "The invoice provision includes merchandise quantities in weights and measures."
+            }
+          ]
+        },
+        {
+          "id": "origin",
+          "label": "Country of origin as declared on the invoice",
+          "boundary": "Do not substitute supplier address, exporting country or transportation origin. The app does not determine whether a declared origin is legally correct.",
+          "citations": [
+            {
+              "sourceId": "ecfr-141-86",
+              "locator": "§ 141.86(a)(10)",
+              "summary": "The invoice provision separately lists the country of origin of the merchandise."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "referrals": [
+    {
+      "id": "controlled-substances",
+      "label": "Controlled-substance questions",
+      "sourceId": "dea-mission",
+      "locator": "DEA, agency mission",
+      "status": "specialist-only",
+      "effectiveInterval": null
+    },
+    {
+      "id": "animal-origin",
+      "label": "Animal-origin questions",
+      "sourceId": "aphis-about",
+      "locator": "USDA APHIS, agency overview",
+      "status": "specialist-only",
+      "effectiveInterval": null
+    },
+    {
+      "id": "wildlife",
+      "label": "Wildlife/CITES questions",
+      "sourceId": "usfws-cites-about",
+      "locator": "USFWS International Affairs overview",
+      "status": "specialist-only",
+      "effectiveInterval": null
+    },
+    {
+      "id": "public-health",
+      "label": "Biological and public-health questions",
+      "sourceId": "cdc-global-health",
+      "locator": "CDC Global Health Center overview",
+      "status": "specialist-only",
+      "effectiveInterval": null
+    },
+    {
+      "id": "environmental-chemical",
+      "label": "Environmental and chemical questions",
+      "sourceId": "epa-mission",
+      "locator": "EPA mission overview",
+      "status": "specialist-only",
+      "effectiveInterval": null
+    },
+    {
+      "id": "hazardous-transport",
+      "label": "Hazardous-transport questions",
+      "sourceId": "phmsa-mission",
+      "locator": "PHMSA mission overview",
+      "status": "specialist-only",
+      "effectiveInterval": null
+    },
+    {
+      "id": "trade-restrictions",
+      "label": "Economic-sanctions questions",
+      "sourceId": "ofac-about",
+      "locator": "OFAC mission overview",
+      "status": "specialist-only",
+      "effectiveInterval": null
+    }
+  ]
+}

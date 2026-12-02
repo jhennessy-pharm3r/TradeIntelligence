@@ -1,6 +1,7 @@
 import {useState, type FormEvent} from 'react';
 import {dataset, screen} from '../lanes/f/engine.mjs';
 import './fda-role-screen.css';
+import {AdministrativeEvidenceScreen} from './AdministrativeEvidenceScreen';
 
 const roles: Record<string,string>={
   initial_importer:'Initial importer',
@@ -85,7 +86,7 @@ export function FdaRoleScreen(){
       roleFacts:Object.fromEntries(activeKeys.map(k=>[k,normalize(facts[k])])),
     }));
   };
-  return <section className="ledger fda-screen" aria-labelledby="fda-screen-title">
+  return <><AdministrativeEvidenceScreen/><section className="ledger fda-screen" aria-labelledby="fda-screen-title">
     <p className="kicker">OPTIONAL SCENARIO TOOL</p>
     <h2 id="fda-screen-title">FDA device role screening</h2>
     <p>Explore establishment registration and listing for an ordinary U.S. medical device activity. This separate tool does not assess Stago, a specific product, or a shipment.</p>
@@ -128,5 +129,5 @@ export function FdaRoleScreen(){
         </div>}
       </div>
     </details>
-  </section>;
+  </section></>;
 }
