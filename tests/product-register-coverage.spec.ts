@@ -80,12 +80,25 @@ for(const width of [1200,320]){
     await page.goto('/#/products');
     const entry=page.getByRole('link',{name:'View Brazil supporting equipment evidence',exact:true});
     await expect(entry).toBeVisible();
+    if(width===1200){
+      // A deterministic larger-text fixture wraps regardless of hosted font metrics.
+      await entry.evaluate(anchor=>{
+        const card=anchor.parentElement!;
+        Object.assign(card.style,{boxSizing:'content-box',inlineSize:'23ch',fontFamily:'monospace',fontSize:'20px',lineHeight:'2.4'});
+        (anchor as HTMLAnchorElement).style.font='inherit';
+      });
+    }
     await entry.scrollIntoViewIfNeeded();
     const center=await entry.evaluate(anchor=>{
       const rect=anchor.getBoundingClientRect();
       const x=rect.x+rect.width/2,y=rect.y+rect.height/2;
-      return {x,y,hit:anchor.contains(document.elementFromPoint(x,y)),height:rect.height};
+      const text=document.createRange();
+      text.selectNodeContents(anchor);
+      return {x,y,hit:anchor.contains(document.elementFromPoint(x,y)),height:rect.height,
+        targets:anchor.getClientRects().length,lines:new Set(Array.from(text.getClientRects(),line=>line.top)).size};
     });
+    if(width===1200)expect(center.lines).toBe(2);
+    expect(center.targets).toBe(1);
     expect(center.hit).toBe(true);
     expect(center.height).toBeGreaterThanOrEqual(24);
     await page.mouse.click(center.x,center.y);
