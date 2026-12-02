@@ -38,10 +38,14 @@ Three REF-specific hardware insert observations from one previously reviewed **o
 
 ```sh
 lane=lanes/e-i-product-material-disposition
+# In a shallow checkout, fetch the historical Git object once before replay.
+git fetch --no-tags origin d22564ec10d97ec7a0e204e6c05bbe0f71c3852a
 python -B "$lane/replay.py" --upstream <bare-or-working-ImportDemo-checkout> \
   --tfda-first <retained-exact-archive-one> --tfda-second <retained-exact-archive-two>
 python -B -m unittest discover -s "$lane" -v
 npm run validate && npm test
 ```
+
+The comparator always reads `d22564ec10d97ec7a0e204e6c05bbe0f71c3852a:public/data/release.json` (110 findings, 40 sources; SHA-256 `ac39e06fb10e47ce14a5e444659dcc628f0b8eaf7f5fbfc928a5ae39bda4a644`). It never falls back to the working-tree release. Without the Git object, pass `--historical-release <exact-archived-release.json>`; both paths enforce the same digest before processing the other inputs. The integration test optionally takes `DISPOSITION_CURRENT_ROOT` pointing to the separately pinned 122-finding checkout and verifies it can replay the 110-finding historical receipt and rejects the current bytes as an alternate input.
 
 Requires the exact pinned original archive (a moving official endpoint is not an equivalent vintage) and exact Git object. Inputs stay outside the repository. The receipt has no raw or sensitive source rows. No runtime, canonical release, build, export, workflows, staging or Pages changes.

@@ -15,6 +15,8 @@ from zipfile import ZipFile
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 UPSTREAM = "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf"
+RELEASE_REF = "d22564ec10d97ec7a0e204e6c05bbe0f71c3852a"
+RELEASE_PATH = "public/data/release.json"
 RELEASE = "ac39e06fb10e47ce14a5e444659dcc628f0b8eaf7f5fbfc928a5ae39bda4a644"
 SDS_RECEIPT = "3d4c5674352bfe311b209f63bf2980c35c7893cb464a8b14904909c93a610990"
 TFDA_PRIOR = "c557036857feb3690fa5f70fc4651db162c45e4f96a078343f404a39ea0ac306"
@@ -41,6 +43,23 @@ def require(valid, reason):
 def pinned_json(blob, expected):
     require(sha256(blob).hexdigest() == expected, "Unexpected JSON bytes")
     return json.loads(blob)
+
+
+def read_historical_release(root, historical_file=None):
+    """Read the fixed historical bytes, never the checkout's working-tree release."""
+    if historical_file is None:
+        try:
+            raw = subprocess.check_output(
+                ["git", "-C", str(root), "show", f"{RELEASE_REF}:{RELEASE_PATH}"],
+                stderr=subprocess.DEVNULL,
+            )
+        except (OSError, subprocess.CalledProcessError) as exc:
+            raise ValueError("Historical release Git object is unavailable; fetch the pinned commit "
+                             "or supply --historical-release with the exact archived bytes") from exc
+    else:
+        raw = historical_file.read_bytes()
+    require(sha256(raw).hexdigest() == RELEASE, "Unexpected historical release SHA-256")
+    return json.loads(raw)
 
 
 def read_upstream(repo, path):
@@ -169,8 +188,8 @@ def tfda_disposition(f, prior):
             }
 
 
-def build(upstream, tfda_first, tfda_second, root=ROOT):
-    release = pinned_json((root/"public/data/release.json").read_bytes(), RELEASE)
+def build(upstream, tfda_first, tfda_second, root=ROOT, *, historical_file=None):
+    release = read_historical_release(root, historical_file)
     src = {s["id"]: s for s in release["sources"]}
     catalogue = [c for c in release["claims"] if c.get("catalogueScope")]
     inserts = [c for c in release["claims"] if c.get("insertScope")]
@@ -206,7 +225,9 @@ if __name__ == "__main__":
     p.add_argument("--upstream", required=True, type=Path)
     p.add_argument("--tfda-first", required=True, type=Path)
     p.add_argument("--tfda-second", required=True, type=Path)
+    p.add_argument("--historical-release", type=Path,
+                   help="Exact archived release JSON; defaults to the pinned historical Git object")
     args = p.parse_args()
-    result = build(args.upstream, args.tfda_first, args.tfda_second)
+    result = build(args.upstream, args.tfda_first, args.tfda_second, historical_file=args.historical_release)
     require(result == json.loads((HERE/"receipt.json").read_text()), "Replay differs from tracked receipt")
     print("Exact catalogue, SDS, Taiwan and hardware scopes match; no row-level output")

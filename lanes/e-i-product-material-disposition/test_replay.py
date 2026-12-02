@@ -1,11 +1,13 @@
+from io import BytesIO
 import json
 import os
 from pathlib import Path
 import re
-from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import Mock, patch
 
-from replay import HERE, RELEASE, catalogue_coverage, build, pinned_json, tfda_disposition
+from replay import (HERE, ROOT, RELEASE, RELEASE_PATH, RELEASE_REF, catalogue_coverage, build,
+                    pinned_json, read_historical_release, tfda_disposition)
 
 RX = re.compile("[0-9a-f]{64}")
 
@@ -59,14 +61,47 @@ class Disposition(unittest.TestCase):
     def test_changed_source_bytes_rejected_before_projection(self):
         with self.assertRaisesRegex(ValueError,"Unexpected JSON bytes"):
             pinned_json(b"{}", RELEASE)
-        with TemporaryDirectory() as folder:
-            bogus = Path(folder)/"other.zip"
-            bogus.write_bytes(b"there are no archive bytes in this fixture")
-            with self.assertRaisesRegex(ValueError,"Unexpected Taiwan FDA archive SHA-256"):
-                tfda_disposition(bogus, {})
+        bogus = Mock(spec=Path)
+        bogus.open.return_value = BytesIO(b"there are no archive bytes in this fixture")
+        with self.assertRaisesRegex(ValueError,"Unexpected Taiwan FDA archive SHA-256"):
+            tfda_disposition(bogus, {})
+
+    def test_historical_input_rejects_wrong_bytes_before_any_fallback(self):
+        wrong = Mock(spec=Path)
+        wrong.read_bytes.return_value = b'{"claims":[{}]}'
+        with patch("replay.subprocess.check_output") as git:
+            with self.assertRaisesRegex(ValueError, "Unexpected historical release SHA-256"):
+                read_historical_release(ROOT, wrong)
+            git.assert_not_called()
+
+    def test_default_selector_reads_exact_git_object_and_checks_digest(self):
+        with patch("replay.subprocess.check_output", return_value=b"{}") as git:
+            with self.assertRaisesRegex(ValueError, "Unexpected historical release SHA-256"):
+                read_historical_release(ROOT)
+            git.assert_called_once()
+            self.assertEqual(git.call_args.args[0],
+                             ["git", "-C", str(ROOT), "show", f"{RELEASE_REF}:{RELEASE_PATH}"])
+        with patch("replay.subprocess.check_output", side_effect=OSError):
+            with self.assertRaisesRegex(ValueError, "Historical release Git object is unavailable"):
+                read_historical_release(ROOT)
 
     @unittest.skipUnless(all(os.getenv(k) for k in ["DISPOSITION_UPSTREAM","DISPOSITION_TFDA_FIRST","DISPOSITION_TFDA_SECOND"]),
                          "independent original archives and upstream Git unavailable to offline default tests")
     def test_exact_frozen_originals_replay_receipt(self):
         result = build(*[Path(os.environ[k]) for k in ["DISPOSITION_UPSTREAM","DISPOSITION_TFDA_FIRST","DISPOSITION_TFDA_SECOND"]])
         self.assertEqual(result, self.receipt)
+
+    @unittest.skipUnless(all(os.getenv(k) for k in ["DISPOSITION_UPSTREAM","DISPOSITION_TFDA_FIRST",
+                                                    "DISPOSITION_TFDA_SECOND","DISPOSITION_CURRENT_ROOT"]),
+                         "integration replay requires retained originals and the current 122-finding checkout")
+    def test_current_checkout_replays_only_the_immutable_archived_release(self):
+        inputs = [Path(os.environ[k]) for k in ["DISPOSITION_UPSTREAM","DISPOSITION_TFDA_FIRST","DISPOSITION_TFDA_SECOND"]]
+        root = Path(os.environ["DISPOSITION_CURRENT_ROOT"])
+        current = root/RELEASE_PATH
+        live = pinned_json(current.read_bytes(), "ce78d4e9a1db6e8b9040de3550693e6165c41e178059b5b5f9d94bc148d990d9")
+        self.assertEqual((len(live["claims"]), len(live["sources"])), (122, 50))
+        archived = read_historical_release(root)
+        self.assertEqual((len(archived["claims"]), len(archived["sources"])), (110, 40))
+        self.assertEqual(build(*inputs, root=root), self.receipt)
+        with self.assertRaisesRegex(ValueError, "Unexpected historical release SHA-256"):
+            build(*inputs, root=root, historical_file=current)
