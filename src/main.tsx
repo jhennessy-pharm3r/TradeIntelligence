@@ -103,7 +103,7 @@ function App(){
           {!problem&&!release&&<p role="status">Loading the documented public release…</p>}
           {release&&<>
             <form className="filters" role="search" onSubmit={e=>{e.preventDefault();go({q:q.trim().slice(0,160)});}}>
-              <label>Search published evidence<input value={q} maxLength={160} onChange={e=>setQ(e.target.value)} placeholder="Product, applicant or record ID"/></label><button type="submit">Search</button>
+              <label>Search published evidence<input value={q} autoComplete="off" maxLength={160} onChange={e=>setQ(e.target.value)} placeholder="Product, applicant or record ID"/></label><button type="submit">Search</button>
               <label>Evidence jurisdiction<select value={route.jurisdiction} onChange={e=>go({jurisdiction:e.target.value})}><option value="">All in this release</option>{[...new Set([...countries,...(route.jurisdiction?[route.jurisdiction]:[])])].map(c=><option key={c} value={c}>{countryName(c)}</option>)}</select></label>
               {filtering&&<a href={routeHref({...route,q:'',jurisdiction:'',record:''})}>Clear filters</a>}
             </form>
