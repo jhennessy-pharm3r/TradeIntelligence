@@ -37,7 +37,7 @@ class PointGateTest(unittest.TestCase):
 
     def test_ambiguous_address_and_unavailable_control_never_admitted(self):
         p=replay.parse_address(self.target(),1247688)
-        controls=Counter(different_number_inside_building=1,different_number_parcel_only=1)
+        controls=Counter(different_number_inside_building=43,different_number_parcel_only=14)
         with self.assertRaisesRegex(ValueError,"ambiguous"):
             replay.reconcile_points([p,p],controls)
         with self.assertRaisesRegex(ValueError,"controls changed"):
@@ -51,6 +51,8 @@ class PointGateTest(unittest.TestCase):
             replay.ROOT/"public/data/release.json",replay.ROOT/"lanes/c-fda-identity/registration-identity-receipt.json"))
         self.assertEqual(receipt["counts"]["corroborated_address_candidates"],1)
         self.assertEqual(receipt["counts"]["verified_mapped_building_address_points"],1)
+        self.assertEqual(receipt["counts"]["negative_controls"],
+                         {"different_number_inside_building":43,"different_number_parcel_only":14})
         self.assertEqual(receipt["counts"]["operating_site_surveys_admitted"],0)
         self.assertEqual(receipt["counts"]["hazard_links_run"],0)
         self.assertEqual(receipt["limits"]["current_operation_or_occupancy"],"Not assessed")

@@ -19,10 +19,6 @@ RELEASE_SHA="ac39e06fb10e47ce14a5e444659dcc628f0b8eaf7f5fbfc928a5ae39bda4a644"
 FDA_RECEIPT_SHA="4cfc1199efdb4e17220d8900397e969ce69adbf0396e25ce0708335af740ccfd"
 ADDRESS=("05","7","66","044","Lemgo","04374","Lehbrinksweg","59","")
 KEY="DENW17HK0000Rpgl"
-CONTROL_PINS={
-    "c2bf5021ef484c3935a81dc548568aea0223517d37361d2752680f30f0331b42":("A","different_number_inside_building"),
-    "6f071a30bab0c54f5bf56b6bff9d949ed1a599e2730bcce8fa69bab3d257d7e2":("B","different_number_parcel_only")
-}
 FDA_FEI="3003943960"
 COMPANY_SOURCE="https://www.stago.com/stago-group/stago-worldwide/research-development-centers/"
 ROOT=Path(__file__).resolve().parents[2]
@@ -122,20 +118,18 @@ def sample_member(stream):
         if fields[15]=="59":
             match=parse_address(fields,count)
             if match is not None:matches.append(match)
-        else:
-            pinned=CONTROL_PINS.get(sha256(line).hexdigest())
-            if pinned:
-                require(fields[15]!=ADDRESS[7] and fields[16]=="" and fields[2]==pinned[0],
-                        "control must be a different house number with the pinned quality class")
-                # No neighboring address, identifier or coordinate is emitted.
-                controls[pinned[1]]+=1
+        elif fields[16]=="":
+            # Whole-archive and member pins cover the controls. Aggregate classes only,
+            # never emit a neighboring number, identifier, line locator, point or row digest.
+            controls[{"A":"different_number_inside_building","B":"different_number_parcel_only"}
+                     .get(fields[2],"different_number_other_quality")]+=1
     return count,lemgo_count,member_hash.hexdigest(),matches,controls
 
 
 def reconcile_points(matches,controls):
     require(len(matches)==1 and matches[0]["logical_data_record_no_header"]==1247688,
             "missing, ambiguous or wrong exact address record")
-    require(controls=={"different_number_inside_building":1,"different_number_parcel_only":1},
+    require(controls=={"different_number_inside_building":43,"different_number_parcel_only":14},
             "negative placement or neighboring-address controls changed")
     return matches[0]
 
@@ -168,6 +162,7 @@ def replay(archive_path,release_path,fda_receipt):
         "scope":scope,
         "counts":{"state_building_address_records_screened":count,"lemgo_building_address_records_screened":lemgo,
             "corroborated_address_candidates":1,"verified_mapped_building_address_points":1,
+            "negative_control_scope":"same official municipality and street, different house number with blank suffix; source records by placement class only",
             "negative_controls":dict(sorted(controls.items())),"operating_site_surveys_admitted":0,
             "hazard_links_run":0},
         "address_point":point,

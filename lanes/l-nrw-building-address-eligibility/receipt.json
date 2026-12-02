@@ -80,11 +80,12 @@
     "corroborated_address_candidates": 1,
     "verified_mapped_building_address_points": 1,
     "negative_controls": {
-      "different_number_inside_building": 1,
-      "different_number_parcel_only": 1
+      "different_number_inside_building": 43,
+      "different_number_parcel_only": 14
     },
     "operating_site_surveys_admitted": 0,
-    "hazard_links_run": 0
+    "hazard_links_run": 0,
+    "negative_control_scope": "same official municipality and street, different house number with blank suffix; source records by placement class only"
   },
   "address_point": {
     "oid": "DENW17HK0000Rpgl",
