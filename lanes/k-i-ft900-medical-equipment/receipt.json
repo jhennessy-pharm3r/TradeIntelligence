@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "verifiedOn": "2026-12-02",
+  "grain": "one nationwide U.S. goods-import end-use aggregate row in one historical release",
+  "publishers": [
+    "U.S. Census Bureau",
+    "U.S. Bureau of Economic Analysis"
+  ],
+  "release": {
+    "title": "U.S. International Trade in Goods and Services, August 2026",
+    "statisticalMonth": "2026-08",
+    "publishedDate": "2026-10-06",
+    "censusId": "CB 26-160",
+    "beaId": "BEA 26-44"
+  },
+  "sources": {
+    "pdf": {
+      "url": "https://www.census.gov/foreign-trade/Press-Release/ft900/ft900_2608.pdf",
+      "bytes": 1824760,
+      "sha256": "77f2632c996c1545827eac6be06fc0f0f730876f8711afb4a1f001f9c1ea2826",
+      "pdfPage": 29,
+      "printedPage": 10,
+      "exhibit": 8,
+      "part": "A",
+      "releasePdfPage": 1,
+      "valuationPdfPage": 5,
+      "section": "Capital goods, except automotive"
+    },
+    "xlsxZip": {
+      "url": "https://www.census.gov/foreign-trade/Press-Release/ft900/ft900xlsx_2608.zip",
+      "bytes": 7113830,
+      "sha256": "81b496ab7bee5b548e71df83fbf7de0ec2670d1e143f64733ec9c5a3932fdb01",
+      "member": "exh8.xlsx",
+      "memberBytes": 479145,
+      "memberSha256": "02270018f2c70c6188a5192c912bba92efa0419c6d2894048cb2ea6366201f6b",
+      "sheet": "8",
+      "cells": "A86:G86",
+      "headerCells": "A6:G7",
+      "censusBasisCell": "A154",
+      "relationToPdf": "same statistical release, alternate official format"
+    }
+  },
+  "unit": "millions of U.S. dollars",
+  "seasonallyAdjusted": true,
+  "accountingBasis": "Census basis (not balance of payments)",
+  "valuationBasis": "CBP-appraised merchandise value, excluding import duties, freight, insurance and other import charges",
+  "row": {
+    "item": "Medical equipment",
+    "columns": [
+      {
+        "printedLabel": "August 2026",
+        "period": "2026-08",
+        "value": 5645
+      },
+      {
+        "printedLabel": "July 2026 (R)",
+        "period": "2026-07",
+        "revisedMarkerPrinted": true,
+        "value": 5139
+      },
+      {
+        "printedLabel": "Monthly Change",
+        "value": 507
+      },
+      {
+        "printedLabel": "Year-to-Date 2026",
+        "through": "2026-08",
+        "value": 42265
+      },
+      {
+        "printedLabel": "Year-to-Date 2025",
+        "through": "2025-08",
+        "value": 44973
+      },
+      {
+        "printedLabel": "Year-to-Date Change",
+        "value": -2709
+      }
+    ]
+  },
+  "coverage": {
+    "admittedRows": 1,
+    "matchingFormats": 2,
+    "additionalRowsAdmitted": 0
+  },
+  "limits": [
+    "Fixed historical vintage; August may be revised in later releases. Not a current estimate.",
+    "Use the as-published values; do not recompute changes from independently rounded display cells.",
+    "No company, product, country of origin, destination market, HTS, shipment, tariff or cost inference."
+  ]
+}
