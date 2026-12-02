@@ -1,0 +1,179 @@
+{
+  "schema": "tradeintelligence.eurostat-comext-equipment-context.v1",
+  "capturedOnUtc": "2026-12-02",
+  "dataset": {
+    "publisher": "Eurostat",
+    "dataflow": "DS-045409",
+    "label": "EU trade since 1988 by HS2-4-6 and CN8",
+    "version": "1.0",
+    "structureVersion": "6.7",
+    "dataUpdatedAsPrinted": "2026-11-13T11:00:00+0100",
+    "csvUpdateAsPrinted": "13/11/26 11:00:00",
+    "officialApiGuideUrl": "https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-getting-started/comext-database"
+  },
+  "scope": {
+    "frequency": "Annual",
+    "reporterCode": "EU27_2020",
+    "reporterLabel": "European Union - 27 countries (AT, BE, BG, CY, CZ, DE, DK, EE, ES, FI, FR, GR, HR, HU, IE, IT, LT, LU, LV, MT, NL, PL, PT, RO, SE, SI, SK)",
+    "partnerCode": "EXT_EU27_2020",
+    "partnerLabel": "Extra-EU27 (from 2020)",
+    "flowCode": "1",
+    "flowLabel": "Imports",
+    "classification": "HS 6-digit subheadings as published in the Comext product dimension",
+    "valueIndicator": "VALUE_IN_EUROS",
+    "valueUnit": "EUR, current prices",
+    "valuation": "Eurostat goods import statistical value at the reporting border (CIF basis)",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "provenance": [
+    {
+      "file": "exact-equipment.json",
+      "originalUrl": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?lang=en&freq=A&reporter=EU27_2020&partner=EXT_EU27_2020&product=901811&product=901812&flow=1&indicators=VALUE_IN_EUROS&sinceTimePeriod=2021&untilTimePeriod=2025",
+      "bytes": 2185,
+      "sha256": "1410e5acef739f35f2c99e6edd429bdedbde850b027f50225583efc473390e8c"
+    },
+    {
+      "file": "exact-equipment.csv",
+      "originalUrl": "https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/A.EU27_2020.EXT_EU27_2020.901811+901812.1.VALUE_IN_EUROS?startPeriod=2021&endPeriod=2025&format=SDMX-CSV",
+      "bytes": 1141,
+      "sha256": "05ddfedf85f997f8b8cdae94061501d274c785b3c15f35766b93c02f0e69b7f1"
+    },
+    {
+      "file": "equipment.json",
+      "originalUrl": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?lang=en&freq=A&reporter=EU27_2020&partner=EU27_2020_EXTRA&product=901811&product=901812&flow=1&indicators=VALUE_IN_EUROS&sinceTimePeriod=2021&untilTimePeriod=2025",
+      "bytes": 2004,
+      "sha256": "c585e223806f953de4f5b75f85d76e35a69a73517d8769d13e16abc4d0846f30"
+    },
+    {
+      "file": "structure.xml",
+      "originalUrl": "https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/dataflow/ESTAT/DS-045409?references=children",
+      "bytes": 6909,
+      "sha256": "1b1526633c4b88b79d0582b83d7991b36d4be294c6fd8d4c9763fa7bc69a1b44"
+    },
+    {
+      "file": "geo.xml",
+      "originalUrl": "https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/codelist/ESTAT/CXT_FREE_ISO/10.0",
+      "bytes": 90680,
+      "sha256": "6a50e5f9b58eb37a7212ce7e887a1a0db4468689815d332a0929423b1cb374f3"
+    },
+    {
+      "file": "flow.xml",
+      "originalUrl": "https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/codelist/ESTAT/CXT_EU_FLUX/1.0",
+      "bytes": 1350,
+      "sha256": "d2f4a5a783bf69dcc75075d4df46233753215dd18681b4516cd6791cf3df6608"
+    },
+    {
+      "file": "unit.xml",
+      "originalUrl": "https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/codelist/ESTAT/CXT_INDICATORS/50.0",
+      "bytes": 12273,
+      "sha256": "9f6424d1e9f5a04d593245571a97102a37054483ed07553c80d2a95323465059"
+    },
+    {
+      "file": "copyright.html",
+      "originalUrl": "https://ec.europa.eu/eurostat/help/copyright-notice",
+      "bytes": 180055,
+      "sha256": "f1e406c254cad04f20f41556fa0441660eb25f60f6f23a068465ad87981f3ba1"
+    },
+    {
+      "file": "methodology.html",
+      "originalUrl": "https://ec.europa.eu/eurostat/cache/metadata/en/ext_go_detail_sims.htm",
+      "bytes": 325954,
+      "sha256": "17a6e0e2f4b8c03dbd3dd8d2acee7d7b4da2bd81e3b90de32faa3e3901636a29"
+    }
+  ],
+  "reuse": {
+    "publisher": "Eurostat",
+    "termsUrl": "https://ec.europa.eu/eurostat/help/copyright-notice",
+    "terms": "Published statistical data with source attribution.",
+    "methodologyUrl": "https://ec.europa.eu/eurostat/cache/metadata/en/ext_go_detail_sims.htm",
+    "rawMaterialRedistributed": false
+  },
+  "observations": [
+    {
+      "productCode": "901811",
+      "productLabel": "Electro-cardiographs",
+      "statisticalYear": 2021,
+      "valueEuros": 185476884
+    },
+    {
+      "productCode": "901811",
+      "productLabel": "Electro-cardiographs",
+      "statisticalYear": 2022,
+      "valueEuros": 221199445
+    },
+    {
+      "productCode": "901811",
+      "productLabel": "Electro-cardiographs",
+      "statisticalYear": 2023,
+      "valueEuros": 225156235
+    },
+    {
+      "productCode": "901811",
+      "productLabel": "Electro-cardiographs",
+      "statisticalYear": 2024,
+      "valueEuros": 221016141
+    },
+    {
+      "productCode": "901811",
+      "productLabel": "Electro-cardiographs",
+      "statisticalYear": 2025,
+      "valueEuros": 253673523
+    },
+    {
+      "productCode": "901812",
+      "productLabel": "Ultrasonic scanning apparatus",
+      "statisticalYear": 2021,
+      "valueEuros": 844563566
+    },
+    {
+      "productCode": "901812",
+      "productLabel": "Ultrasonic scanning apparatus",
+      "statisticalYear": 2022,
+      "valueEuros": 994936693
+    },
+    {
+      "productCode": "901812",
+      "productLabel": "Ultrasonic scanning apparatus",
+      "statisticalYear": 2023,
+      "valueEuros": 995503372
+    },
+    {
+      "productCode": "901812",
+      "productLabel": "Ultrasonic scanning apparatus",
+      "statisticalYear": 2024,
+      "valueEuros": 980880793
+    },
+    {
+      "productCode": "901812",
+      "productLabel": "Ultrasonic scanning apparatus",
+      "statisticalYear": 2025,
+      "valueEuros": 1027308879
+    }
+  ],
+  "control": {
+    "excludedPartnerCode": "EU27_2020_EXTRA",
+    "reportedHttpStatus": 200,
+    "availablePartnerAxisSize": 0,
+    "returnedValues": 0,
+    "materializedZeroValues": 0,
+    "scope": "No observations returned for that exact query; do not equate to zero or substitute this code."
+  },
+  "counts": {
+    "includedProducts": 2,
+    "includedYears": 5,
+    "matchedObservations": 10,
+    "missingSelectedObservations": 0
+  },
+  "limits": [
+    "Two equipment subheadings only, not a total for medical devices or all instruments.",
+    "One revised dataset snapshot, not separate earliest issues for each year or a current estimate.",
+    "No comparison to the U.S. FT900 category or adjustment of currency, prices or geography.",
+    "No company, SKU, HTS classification or duty, origin-country, physical shipment, routing or relationship inference."
+  ]
+}
