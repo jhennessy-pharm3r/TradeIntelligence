@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "reviewedOn": "2026-12-02",
+  "publisher": "U.S. Food and Drug Administration",
+  "displayScope": "Agency-authored administrative metadata only; no PDF, submission text or technical data",
+  "rightsNoticeUrl": "https://www.fda.gov/about-fda/about-website/website-policies",
+  "archiveSha256": "3c2819d5eb34fab0ac349e9816e4dcbc6f1a4b2533aae5d30c484bf358749db7",
+  "candidateRegisters": 8,
+  "reviewPdfLinks": 7,
+  "verifiedOriginalPdfs": 7,
+  "unknownOrRejected": 0,
+  "missingReviewAttachment": {
+    "reference": "K212183",
+    "decisionRecordUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K212183",
+    "registerSha256": "529b340d97157aa9beef9d5e9e7673b598bddd1a29005b7cea403871130187ba",
+    "notice": "No separate FDA review PDF linked; existing first-page decision letter remains distinct"
+  },
+  "typeCounts": {
+    "decision-summary": 2,
+    "ode-review-memorandum": 4,
+    "oir-decision-memorandum": 1
+  },
+  "documents": [
+    {
+      "reference": "K082248",
+      "record": 28602,
+      "decisionDate": "2008-12-12",
+      "type": "decision-summary",
+      "locator": "Physical PDF page 1: administrative heading",
+      "identityEvidence": "printed-510k-and-register-link",
+      "pdfBytes": 102599,
+      "pdfSha256": "d4c326a5cb67479fcce09c1f744455dfc1c7948e8edd70d76d54e329a7b7077a",
+      "pdfPages": 12,
+      "reviewUrl": "https://www.accessdata.fda.gov/cdrh_docs/reviews/K082248.pdf",
+      "registerSha256": "e55081fe7de21ebead37e4c2e3e38b8bad7d6f3acdc5c5ef56eb5dcee5b73a80"
+    },
+    {
+      "reference": "K082675",
+      "record": 28955,
+      "decisionDate": "2008-10-10",
+      "type": "ode-review-memorandum",
+      "locator": "Physical PDF page 1: administrative heading",
+      "identityEvidence": "exact-register-link",
+      "pdfBytes": 10802,
+      "pdfSha256": "7371487e556f1fd3ac9c80739318b024579d356ccc2cbd712729e4ccc5de1ed7",
+      "pdfPages": 1,
+      "reviewUrl": "https://www.accessdata.fda.gov/cdrh_docs/reviews/K082675.pdf",
+      "registerSha256": "af366dc0bad001d5a2c307cdcf3440f1bd883ebfc026929752b95c6d3197760e"
+    },
+    {
+      "reference": "K093001",
+      "record": 32262,
+      "decisionDate": "2009-12-18",
+      "type": "ode-review-memorandum",
+      "locator": "Physical PDF page 1: administrative heading",
+      "identityEvidence": "exact-register-link",
+      "pdfBytes": 16932,
+      "pdfSha256": "cf4a866bb5c91bf0c1d804e5710f7e7d6716fd46a33d9d06c85534c01104fdaf",
+      "pdfPages": 1,
+      "reviewUrl": "https://www.accessdata.fda.gov/cdrh_docs/reviews/K093001.pdf",
+      "registerSha256": "b3e092a6ca1d49c35cde37a50e260673f23adc75090f173d8cb1acf2d22da110"
+    },
+    {
+      "reference": "K093167",
+      "record": 32378,
+      "decisionDate": "2009-12-22",
+      "type": "ode-review-memorandum",
+      "locator": "Physical PDF page 1: administrative heading",
+      "identityEvidence": "exact-register-link",
+      "pdfBytes": 14877,
+      "pdfSha256": "4d18d8303912fd8ca645a2f637a45627bcb37cf7bbd92453c6b3514800b9a800",
+      "pdfPages": 1,
+      "reviewUrl": "https://www.accessdata.fda.gov/cdrh_docs/reviews/K093167.pdf",
+      "registerSha256": "050ab0ebffbc31423d3628b8bb446217cfa92a9991986af54a6cc47dbab9f104"
+    },
+    {
+      "reference": "K130090",
+      "record": 42347,
+      "decisionDate": "2013-02-12",
+      "type": "ode-review-memorandum",
+      "locator": "Physical PDF page 1: administrative heading",
+      "identityEvidence": "exact-register-link",
+      "pdfBytes": 65921,
+      "pdfSha256": "e8b34ea0aabb7a1902be5416c85fcbe1e2bba896228803c5e21276ba8c8e86ab",
+      "pdfPages": 1,
+      "reviewUrl": "https://www.accessdata.fda.gov/cdrh_docs/reviews/K130090.pdf",
+      "registerSha256": "0ef40b9cf9aa754a223b08f1bac65d0e1895127c717d9495486824fcd0f50b10"
+    },
+    {
+      "reference": "K151867",
+      "record": 50031,
+      "decisionDate": "2015-08-07",
+      "type": "oir-decision-memorandum",
+      "locator": "Physical PDF page 1: administrative heading",
+      "identityEvidence": "exact-register-link",
+      "pdfBytes": 16088,
+      "pdfSha256": "92c8b1ea6df26f16665e1c6a4d39fa29cc38523dedd9b47c9366171b93f7e3eb",
+      "pdfPages": 1,
+      "reviewUrl": "https://www.accessdata.fda.gov/cdrh_docs/reviews/K151867.pdf",
+      "registerSha256": "8d8e659f9b57b2c17afc1af82cc24797b44f505f8c5b632519427feadeb64425"
+    },
+    {
+      "reference": "K253658",
+      "record": 82146,
+      "decisionDate": "2026-04-27",
+      "type": "decision-summary",
+      "locator": "Physical PDF page 1: administrative heading",
+      "identityEvidence": "printed-510k-and-register-link",
+      "pdfBytes": 387703,
+      "pdfSha256": "d2f2ee41ab117c1117a6bac3e8128901397f4f43345adbb7caf228dc65081585",
+      "pdfPages": 12,
+      "reviewUrl": "https://www.accessdata.fda.gov/cdrh_docs/reviews/K253658.pdf",
+      "registerSha256": "c64c81bb1b38d370364a5a0a259cb94f6b15ba500b2457a7dd5701a944739f0f"
+    }
+  ]
+}
