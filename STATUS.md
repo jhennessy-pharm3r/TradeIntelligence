@@ -39,6 +39,13 @@
 - [#59](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/59) downloads scoped public finding metadata as CSV and JSON, including exact source identifiers and locators. This excludes legacy full data exports, raw documents and any separate reader. No map equivalence is claimed.
 - Combined runtime `2f86ee02d23a5a10f72c961ced94bd4ef56350fd`: 69 JavaScript and 57 production Chromium tests passed; the build used the same evidence release. Local manifest `5421379460d7b00bac010da60f0a7638e7388ff6396fe60b2dc5f28814eb2bb0`. See the [exact tracker receipt](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7330179456). The queue and live site are unchanged.
 
+## Filed-address navigation and FDA model source verification
+- [#61](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/61) documented the pinned legacy polygon behavior and found no verified site coordinates. [#62](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/62) independently replayed reviewed public boundary geometry for four country codes.
+- [#63](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/63) adds optional offline outlines that mirror the existing text controls for seven exact FDA-filed addresses across four countries. Two unresolved FEIs remain text-only. This is not a site, company footprint, or trade map. 74 JavaScript and 58 production Chromium tests passed locally; exact runtime manifest `4b7e5ad3b384f596b222e996a618aa9476bc8090098588f12dd36a19ac57df40` and the [tracker receipt](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7330621633) are separate from Pages.
+- [#64](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/64) independently verified one historical FDA review item naming a specific analyzer under a separate decision. This is a source-only receipt, not a new finding count, a present-day compatibility conclusion for any model, or an app change.
+- [#65](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/65) independently replayed two Pakistan DRAP minutes and verified three dated role-table observations. Legal identity and parentage are unresolved, and no external partner, product records, site country, or current operating role was admitted. This is source-only.
+- The stage and verified live demo are unchanged.
+
 ## Next actions
 1. Review the latest exact branches and CI from issue #1 before making new changes.
 2. Publish the presently pinned demo via its manual workflow, then verify exact live assets and the in-app views. Keep publishing status separate from the newer main-branch source.
