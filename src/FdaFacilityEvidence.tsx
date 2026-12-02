@@ -57,7 +57,7 @@ export function FdaFacilityEvidence({route,record}:{route:Route;record?:Facility
       </dl></details>
       <p><a href={facilityArchive.url} target="_blank" rel="noreferrer">Open FDA registration ZIP (new tab)</a></p>
     </article>:byCountry.length?<ul className="records" aria-label="FDA establishment IDs in view">
-      {byCountry.map(r=><li key={r.id}><a href={routeHref({...route,record:r.id})}><div>
+      {byCountry.map(r=><li key={r.id}><a data-finding-opener={'facility:'+r.id} href={routeHref({...route,record:r.id})}><div>
         <small>{r.kind==='facility'?'FDA facility address as filed':'Unresolved in this snapshot'}</small>
         <strong>{r.kind==='facility'?r.name:'FEI '+r.fei}</strong>
       </div>{r.kind==='facility'&&<span>{r.fei} ↗</span>}</a></li>)}

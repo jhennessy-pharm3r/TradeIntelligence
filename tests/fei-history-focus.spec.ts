@@ -1,0 +1,89 @@
+import {expect,test,type BrowserContext,type Page} from '@playwright/test';
+
+const origin='http://127.0.0.1:4173';
+const listRoute=(fei:string)=>'#/organization?q='+fei+'&country=US';
+const detailRoute=(fei:string)=>listRoute(fei)+'&record=fda-facility-'+fei;
+const facilities=(page:Page)=>page.getByRole('region',{name:'FDA facility address records',exact:true});
+const link=(page:Page,fei:string)=>facilities(page).getByRole('list',{name:'FDA establishment IDs in view'}).getByRole('link',{name:new RegExp(fei)});
+const hash=(page:Page,value:string)=>expect.poll(()=>new URL(page.url()).hash).toBe(value);
+
+async function requestGuard(context:BrowserContext){
+  const local:string[]=[],external:string[]=[];
+  await context.route('**/*',r=>{
+    const u=new URL(r.request().url());
+    if(u.origin===origin){local.push(u.pathname);return r.continue();}
+    external.push(u.href);return r.abort();
+  });
+  return ()=>({local:local.length,external:[...external]});
+}
+async function filters(page:Page,fei:string){
+  await expect(page.getByLabel('Search published evidence')).toHaveValue(fei);
+  await expect(page.getByLabel('Evidence jurisdiction')).toHaveValue('US');
+}
+
+for(const width of [1440,320]){
+  test(`${width}px native history refocuses only the exact filtered FEI opener`,async({page,context})=>{
+    const requests=await requestGuard(context);
+    await page.setViewportSize({width,height:880});
+    const first='2245451',second='3001573851';
+    await page.goto('/'+listRoute(first));
+    await expect(link(page,first)).toBeVisible();
+    const loaded=requests();
+    await context.setOffline(true);
+
+    for(const fei of [first,second]){
+      const other=fei===first?second:first;
+      const opener=link(page,fei),detail=facilities(page).getByRole('article');
+      await hash(page,listRoute(fei));
+      await expect(link(page,other)).toHaveCount(0);
+      await opener.press('Enter');
+      await hash(page,detailRoute(fei));
+      await expect(detail).toBeFocused();
+      await expect(detail).toContainText('FDA ESTABLISHMENT ID · '+fei);
+      await page.goBack();
+      await hash(page,listRoute(fei));
+      await filters(page,fei);
+      await expect(opener).toBeFocused();
+      await page.goForward();
+      await hash(page,detailRoute(fei));
+      await expect(detail).toBeFocused();
+      await page.goBack();
+      await hash(page,listRoute(fei));
+      await expect(opener).toBeFocused();
+      await expect(detail).toHaveCount(0);
+      if(fei===first){
+        const q=page.getByLabel('Search published evidence');
+        await q.fill(second);
+        await q.press('Enter');
+        await expect(link(page,second)).toBeVisible();
+      }
+    }
+    expect(requests()).toEqual(loaded);
+    expect(context.pages()).toHaveLength(1);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  });
+
+  test(`${width}px a direct FEI deep link closed by keyboard does not guess an opener`,async({page,context})=>{
+    const requests=await requestGuard(context);
+    const fei='2245451';
+    await page.setViewportSize({width,height:880});
+    await page.goto('/'+detailRoute(fei));
+    const detail=facilities(page).getByRole('article',{name:'DIAGNOSTICA STAGO, INC.',exact:true});
+    await expect(detail).toBeFocused();
+    const loaded=requests();
+    await context.setOffline(true);
+    await detail.getByRole('link',{name:'Close facility detail',exact:true}).press('Enter');
+    await hash(page,listRoute(fei));
+    await filters(page,fei);
+    await expect(link(page,fei)).toBeVisible();
+    await expect(link(page,fei)).not.toBeFocused();
+    await page.goBack();
+    await hash(page,detailRoute(fei));
+    await expect(detail).toBeFocused();
+    await page.goForward();
+    await hash(page,listRoute(fei));
+    await expect(link(page,fei)).not.toBeFocused();
+    expect(requests()).toEqual(loaded);
+    expect(context.pages()).toHaveLength(1);
+  });
+}
