@@ -1,7 +1,7 @@
 import {insertSource,insertRows,insertClaim,insertPrefix,type InsertScope} from './vn-equipment-insert-policy.ts';
 import {orderCatalogueClaims,orderCataloguePrefix,orderCatalogueSource2024,orderCatalogueSource2025} from './catalogue-order-policy.ts';
 import {decisionSource,decisionRows,decisionClaim,decisionPrefix,type DecisionScope} from './decision-policy.ts';
-import {equipmentReceiptPin,udiRecords,udiClaim,udiSource,udiPrefix,type UdiScope} from './udi-policy.ts';
+import {udiReceiptPins,udiRecords,udiClaim,udiSource,udiPrefix,type UdiScope} from './udi-policy.ts';
 import {sourcePolicy} from './source-policy.ts';
 import {catalogueDesignations,catalogueEditions, type CatalogueScope} from './catalogue-policy.ts';
 import {corporatePolicy,roleActors,rolePolicy,roleTopic,type RoleProfile,type CorporateProfile} from './partner-policy.ts';
@@ -103,11 +103,11 @@ export function validateRelease(value: unknown): Release {
   if(coverage.length!==5||topics.slice(0,5).some(t=>coverage.filter(c=>c.topic===t).length!==1)||coverage.some(c=>!onlyKeys(c,['topic','status','scope'])||!filled(c.scope)||!['pilot','not_assessed'].includes(c.status)||((c.status==='pilot')!==r.claims.some(x=>x.topic===c.topic)))) throw Error('Invalid coverage ledger');
   const x=r.receipt;
   if(!onlyKeys(x,['sourceRecords','downloaded','parsed','rejected','published','command'])||![x.downloaded,x.parsed,x.rejected,x.published].every(n=>Number.isSafeInteger(n)&&n>=0)||x.sourceRecords!==r.sources.length||x.downloaded!==r.sources.filter(s=>s.accessMethod==='original-bytes').length||x.parsed!==x.rejected+x.published||x.published!==r.claims.length||!filled(x.command)) throw Error('Release counts do not reconcile');
-  const inputPaths=['lanes/b-c-h/observations.json','lanes/d-e/release.json','lanes/g/release.json','lanes/g/refusal-gap-probe.json',equipmentReceiptPin.path];
+  const inputPaths=['lanes/b-c-h/observations.json','lanes/d-e/release.json','lanes/g/release.json','lanes/g/refusal-gap-probe.json',...udiReceiptPins.map(pin=>pin.path)];
   if(!Array.isArray(r.inputs)||r.inputs.length!==inputPaths.length||
      new Set(r.inputs.map(x=>x.path)).size!==inputPaths.length||
      r.inputs.some(x=>!onlyKeys(x,['commit','path','sha256'])||!hex(x.commit,40)||!hex(x.sha256)||!inputPaths.includes(x.path))||
-     !r.inputs.some(x=>sameProjection(equipmentReceiptPin,x))) throw Error('Invalid pinned inputs');
+     udiReceiptPins.some(pin=>!r.inputs.some(x=>sameProjection(pin,x)))) throw Error('Invalid pinned inputs');
   const t=r.tradeCoverage;
   if(!t||!onlyKeys(t,['refusalGroupsAttempted','refusalGroupsReplayed','refusalMissing','shipmentMonthsListed','shipmentMonthsWithUpstreamReceipts','shipmentRowsInRelease','scopedRefusalReport'])||
     ![t.refusalGroupsAttempted,t.refusalGroupsReplayed,t.shipmentMonthsListed,t.shipmentMonthsWithUpstreamReceipts].every(n=>Number.isSafeInteger(n)&&n>=0)||
@@ -139,7 +139,7 @@ export function routeHref(r: Route): string {
 }
 export function selectClaims(r: Release, route: Route): Claim[] {
   const q=route.q.toLowerCase();
-  return r.claims.filter(c=>(route.page==='overview'||route.page==='evidence'||route.page===c.topic)&&(!route.jurisdiction||route.jurisdiction===c.jurisdiction)&&(!q || [c.title,c.finding,c.originalId,c.grain,c.relatedKey,c.catalogueScope?.edition??'',c.catalogueScope?.language??'',c.catalogueScope?.publicationRegion??'',c.roleProfile?.actor??'',c.roleProfile?.counterparty??'',c.corporateProfile?.date??'',c.decisionScope?.productCode??'',c.decisionScope?.applicant??'',c.marketEvidence?.kind==='sfda-combined-role'?c.marketEvidence.productAsListed:''].some(s=>s.toLowerCase().includes(q))));
+  return r.claims.filter(c=>(route.page==='overview'||route.page==='evidence'||route.page===c.topic)&&(!route.jurisdiction||route.jurisdiction===c.jurisdiction)&&(!q || [c.title,c.finding,c.originalId,c.grain,c.relatedKey,c.catalogueScope?.edition??'',c.catalogueScope?.language??'',c.catalogueScope?.publicationRegion??'',c.roleProfile?.actor??'',c.roleProfile?.counterparty??'',c.corporateProfile?.date??'',c.decisionScope?.productCode??'',c.decisionScope?.applicant??'',c.udiScope?.publicRecordKey??'',c.marketEvidence?.kind==='sfda-combined-role'?c.marketEvidence.productAsListed:''].some(s=>s.toLowerCase().includes(q))));
 }
 
 export function summarizeEvidence(claims: Claim[]) {

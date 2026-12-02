@@ -77,11 +77,11 @@ test('new equipment exports stay scoped canonical evidence metadata, not a model
   await page.setViewportSize({width:320,height:860});
   await page.goto('/#/evidence?q=STA+R+Max%C2%AE&country=US');
   const panel=page.getByRole('region',{name:'Download evidence in view'});
-  await expect(panel).toContainText('2 findings available to download.');
+  await expect(panel).toContainText('4 findings available to download.');
   const [file]=await Promise.all([page.waitForEvent('download'),panel.getByRole('button',{name:'Download JSON'}).click()]);
   const payload=JSON.parse(await readFile((await file.path())!,'utf8'));
-  expect(payload.row_count).toBe(2);
-  expect(payload.rows.map((r:{claim_id:string})=>r.claim_id)).toEqual(['gudid-03607450590265','gudid-03607450590135']);
+  expect(payload.row_count).toBe(4);
+  expect(payload.rows.map((r:{claim_id:string})=>r.claim_id)).toEqual(['gudid-03607450590265','gudid-03607450590135','gudid-03607450590104','gudid-03607450590272']);
   for(const row of payload.rows){
     expect(row.reported_grain).toBe('AccessGUDID primary DI');
     expect(row.evidence_route).toBe('#/evidence?country=US&record='+row.claim_id);
@@ -93,7 +93,7 @@ test('new equipment exports stay scoped canonical evidence metadata, not a model
   const csv=await readFile((await csvFile.path())!,'utf8');
   expect(csv).toContain('gudid-03607450590265');
   expect(csv).toContain('gudid-03607450590135');
-  expect(csv).not.toMatch(/"59026"|"59013"|catalogNumber|udiScope/);
+  expect(csv).not.toMatch(/"59026"|"59013"|"59010"|"59027"|catalogNumber|udiScope/);
   await page.getByRole('search').getByLabel('Evidence jurisdiction').selectOption('VN');
   await expect(panel.getByRole('button',{name:'Download JSON'})).toBeDisabled();
   expect(external).toEqual([]);
