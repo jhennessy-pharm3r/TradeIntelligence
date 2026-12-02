@@ -1,0 +1,293 @@
+{
+  "schema": "tradeintelligence.facilitytest-metadata-eligibility.v1",
+  "review_utc": "2026-12-02",
+  "prior_tradeintelligence_commit": "d22564ec10d97ec7a0e204e6c05bbe0f71c3852a",
+  "source_reference_pins": {
+    "roster.json": {
+      "repository": "ImportDemo",
+      "commit": "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf",
+      "path": "data/stago/facility_registry.json",
+      "bytes": 28236,
+      "sha256": "1683bf718570305bf22a6d6c8e56eeb71cc433b3db613312a723ee9227cde997"
+    },
+    "ca.json": {
+      "repository": "FacilityTest",
+      "commit": "2aea8d8b31b932d46ca78e05099eec5098bb5b49",
+      "path": "web/registry/canada-npri.json",
+      "bytes": 1854618,
+      "sha256": "7ce28a565bf09c14c119ab3afb9944e2aae37ce663ce0bb725a4cb24ed635fb6"
+    },
+    "ie.json": {
+      "repository": "FacilityTest",
+      "commit": "2aea8d8b31b932d46ca78e05099eec5098bb5b49",
+      "path": "web/registry/ireland-leap.json",
+      "bytes": 1367338,
+      "sha256": "f18fabac1829e91ff678789f1bd05078d06d2122263e4c01be1bd0b115dad5f8"
+    },
+    "noaa.json": {
+      "repository": "FacilityTest",
+      "commit": "2aea8d8b31b932d46ca78e05099eec5098bb5b49",
+      "path": "web/ingestion/noaa-storm-events.json",
+      "bytes": 1778,
+      "sha256": "3d69c4fec9dd76d4fb0138e232e949337c8c9091a686dc23326f09d0abdea7c4"
+    },
+    "flood.md": {
+      "repository": "FacilityTest",
+      "commit": "2aea8d8b31b932d46ca78e05099eec5098bb5b49",
+      "path": "docs/LANE_A_INSTALLATION_HANDOFF.md",
+      "bytes": 20933,
+      "sha256": "daf1d8dc48e4ae407fcf5fa33304cb5c64a195685e04370591fa6933ff67a6b1"
+    },
+    "whp.md": {
+      "repository": "FacilityTest",
+      "commit": "2aea8d8b31b932d46ca78e05099eec5098bb5b49",
+      "path": "docs/LANE_A_WHP2023_NATIONAL_RASTERS.md",
+      "bytes": 6970,
+      "sha256": "6a6d697f11e15dc7e58f27f2a3e435b091ce9d13e305e7fa383df4200358c09e"
+    },
+    "coverage.md": {
+      "repository": "FacilityTest",
+      "commit": "2aea8d8b31b932d46ca78e05099eec5098bb5b49",
+      "path": "docs/COVERAGE.md",
+      "bytes": 6876,
+      "sha256": "a0f8cc6379949ea95283f5da9cdcb75f41029fedaf2959b5f53823aaa47168f0"
+    }
+  },
+  "roster_snapshot": {
+    "candidate_ids": [
+      "STAGO-001",
+      "STAGO-002",
+      "STAGO-003",
+      "STAGO-004",
+      "STAGO-005",
+      "STAGO-006",
+      "STAGO-007",
+      "STAGO-008",
+      "STAGO-009",
+      "STAGO-010",
+      "STAGO-011",
+      "STAGO-012",
+      "STAGO-013",
+      "STAGO-014",
+      "STAGO-015",
+      "STAGO-016",
+      "STAGO-017",
+      "STAGO-018",
+      "STAGO-019",
+      "STAGO-020",
+      "STAGO-021",
+      "STAGO-022",
+      "STAGO-023",
+      "STAGO-024",
+      "STAGO-025",
+      "STAGO-026",
+      "STAGO-027",
+      "STAGO-028",
+      "STAGO-029",
+      "STAGO-030",
+      "STAGO-031",
+      "STAGO-032",
+      "STAGO-033",
+      "STAGO-034",
+      "STAGO-035",
+      "STAGO-036",
+      "STAGO-037",
+      "STAGO-038",
+      "STAGO-039",
+      "STAGO-040",
+      "STAGO-041"
+    ],
+    "candidate_rows": 41,
+    "inventory_countries": 20,
+    "prior_dispositions": {
+      "held_or_unavailable": 6,
+      "historical_or_context_only": 9,
+      "not_admitted": 17,
+      "supported_at_administrative_grain": 9
+    },
+    "prior_ledger": "lanes/b-c-h-organization-eligibility/ledger.json",
+    "prior_ledger_sha256": "edb4f614b92b1af2381e5e04476019a1b3b32757d3c16ff5b5abaa2b1463a0ad",
+    "note": "Existing candidate dispositions, not a replacement for later evidence or a facility count."
+  },
+  "administrative_catalogue_screens": [
+    {
+      "id": "canada-npri",
+      "publisher": "Environment and Climate Change Canada",
+      "publisher_metadata": "https://open.canada.ca/data/en/dataset/3b7dd693-52dc-4e55-828f-37c8172f009b",
+      "rights": "Official metadata lists Open Government Licence – Canada. Facts and scope only; no source data assets republished.",
+      "upstream_extract_timestamp": "2026-10-21T19:07:07+00:00",
+      "vintage": "2024 reporting year",
+      "scope": "CA",
+      "grain": "One Canada NPRI reporting location; reporting scope 2024, not the population of establishments.",
+      "native_key": "NPRI reporting location identifier, not an FDA FEI or legal entity ID",
+      "pinned_catalogue_rows_screened": 7715,
+      "discovery_candidates_tested": [
+        "STAGO-027"
+      ],
+      "distinct_normalized_labels_tested": 1,
+      "exact_normalized_label_candidate_hits": 0,
+      "status": "scoped_name_nonmatch_legal_link_unassessed"
+    },
+    {
+      "id": "ireland-leap",
+      "publisher": "Ireland Environmental Protection Agency",
+      "publisher_metadata": "https://data.epa.ie/api-list/leap-open-data/",
+      "rights": "Publisher documents public Open Data API. This receipt admits metadata only; no permission for unrelated correspondence or raw asset republication asserted.",
+      "upstream_extract_timestamp": "2026-11-30T19:29:59+00:00",
+      "vintage": "Pinned upstream export only; heterogeneous licence dates, not one effective date",
+      "scope": "IE",
+      "grain": "One published licence profile (not an establishment/site or compliance determination).",
+      "native_key": "Profile GUID, not a Companies Registration Office legal identifier; profile numbers are not unique in the pinned export.",
+      "pinned_catalogue_rows_screened": 6708,
+      "discovery_candidates_tested": [
+        "STAGO-007",
+        "STAGO-009"
+      ],
+      "distinct_normalized_labels_tested": 1,
+      "exact_normalized_label_candidate_hits": 0,
+      "status": "scoped_name_nonmatch_legal_link_unassessed"
+    }
+  ],
+  "hazard_context_source_metadata": [
+    {
+      "id": "fema-nfhl-window-qa",
+      "publisher": "FEMA",
+      "metadata": "https://www.fema.gov/sites/default/files/documents/fema_national-flood-hazard-layer_112021.pdf",
+      "rights_reference": "https://gis.fema.gov/",
+      "scope": "US; only six small windows in the frozen upstream QA bundle",
+      "grain": "FEMA NFHL S_Fld_Haz_Ar layer 28 source polygons; effective panels have distinct dates",
+      "vintage": "Frozen upstream Actions run 39987050225; per-panel effective dates not verified",
+      "upstream_only": {
+        "rows": 34,
+        "generalized_rows": 4,
+        "artifact_id": "12515934383"
+      },
+      "rights_disposition": "Public publisher facts/link only; exact spatial-asset reuse scope not evaluated.",
+      "gate": "No national geometry, local effective-map or independently verified site link; not a flood finding."
+    },
+    {
+      "id": "usfs-whp-2023-raster",
+      "publisher": "USDA Forest Service",
+      "metadata": "https://research.fs.usda.gov/firelab/products/dataandtools/wildfire-hazard-potential-archived-products",
+      "rights_reference": "https://research.fs.usda.gov/sites/default/files/2024-06/firelab-whp2023_cls_conus_metadata.pdf",
+      "scope": "CONUS, Alaska and Hawaii; distinguish masks and no modeled data",
+      "grain": "Continuous and classified 270 m modeled landscape rasters (different representations, not sites)",
+      "vintage": "Version 2023, 4th edition, archive update July 17 2024; inputs largely 2020",
+      "upstream_only": {
+        "original_files": 6,
+        "archive_bytes": 368424961,
+        "archive_sha256": "7f10f1f8dd97551b8be1458fe0ec924df60b2cea7ece2d1af4c3c1166d1895ab"
+      },
+      "rights_disposition": "Public publisher citation/metadata only; upstream original-byte report not independently replayed here.",
+      "gate": "Cell scale is not address precision, occupancy, event footprint or contemporary loss; no point query."
+    },
+    {
+      "id": "usfs-whp-2023-geographic-summary",
+      "publisher": "USDA Forest Service",
+      "metadata": "https://research.fs.usda.gov/firelab/products/dataandtools/wildfire-hazard-potential",
+      "rights_reference": "https://research.fs.usda.gov/sites/default/files/2024-06/firelab-whp2023_cls_conus_metadata.pdf",
+      "scope": "Published U.S. county/state/postal and management aggregates only",
+      "grain": "Publisher geographic aggregate rows; distinct from source raster pixels",
+      "vintage": "2023 modeled product; publisher summary bundle lineage, not an exposure observation date",
+      "upstream_only": {
+        "rows": 35304,
+        "archive_sha256": "1008b6d10c3635c6549dba3d1893381c2e6ed266c59b5fe8648cf5a6dea4b185"
+      },
+      "rights_disposition": "Public source facts only; no maps or spreadsheet contents republished.",
+      "gate": "No postal/county/management roll-up may stand in for a property or company point."
+    },
+    {
+      "id": "noaa-storm-events-staged-summary",
+      "publisher": "NOAA National Centers for Environmental Information and National Weather Service",
+      "metadata": "https://www.ncei.noaa.gov/access/storm-events-database/faq",
+      "rights_reference": "https://data.ngdc.noaa.gov/ngdcinfo/privacy.html",
+      "scope": "USA and adjoining waters; pinned requested year partitions only",
+      "grain": "Reported significant weather-event details; reference points are not hazard footprints",
+      "vintage": "2023-2026 requested years from pinned upstream 2026-11-26 status; 2026 is not a complete-year assertion",
+      "upstream_only": {
+        "rows": 282051,
+        "source_editions": [
+          "StormEvents_details-ftp_v1.0_d2023_c20261119.csv.gz",
+          "StormEvents_details-ftp_v1.0_d2024_c20261119.csv.gz",
+          "StormEvents_details-ftp_v1.0_d2025_c20261119.csv.gz",
+          "StormEvents_details-ftp_v1.0_d2026_c20261119.csv.gz"
+        ],
+        "manifest_sha256": "5ec5ffd35d12a391dbbfbfa8321314da54a0c0f20436e69656a908d260ff743a"
+      },
+      "rights_disposition": "Cite NOAA source terms; publisher/third-party event narratives and assets not assessed or rehosted.",
+      "gate": "No event dataset was acquired in this lane, no proximity or loss query, no installed service assumed."
+    }
+  ],
+  "no_link_controls": [
+    {
+      "candidate": "STAGO-001",
+      "evidence_key": "FDA-FEI:2245451",
+      "geography_grain": "filed_address",
+      "country_observation": "US",
+      "evidence_date": "2026-11-30",
+      "evidence_date_meaning": "FDA archive member packaging date (unzoned), not operating dates",
+      "exposure_status": "administrative_only_unassessed"
+    },
+    {
+      "candidate": "STAGO-002",
+      "evidence_key": "FDA-FEI:3014240198",
+      "geography_grain": "filed_address",
+      "country_observation": "US",
+      "evidence_date": "2026-11-30",
+      "evidence_date_meaning": "FDA archive member packaging date (unzoned), not operating dates",
+      "exposure_status": "administrative_only_unassessed"
+    },
+    {
+      "candidate": "STAGO-003",
+      "evidence_key": "FDA-FEI:3004737529",
+      "geography_grain": "filed_address",
+      "country_observation": "US",
+      "evidence_date": "2026-11-30",
+      "evidence_date_meaning": "FDA archive member packaging date (unzoned), not operating dates",
+      "exposure_status": "administrative_only_unassessed"
+    },
+    {
+      "candidate": "STAGO-006",
+      "evidence_key": "FDA-FEI:3003943960",
+      "geography_grain": "mapped_business_address",
+      "country_observation": "DE",
+      "evidence_date": "2026-10-01",
+      "evidence_date_meaning": "ALKIS secondary dataset revision, not point or occupancy date",
+      "exposure_status": "outside_documented_source_geography"
+    },
+    {
+      "candidate": "STAGO-007",
+      "geography_grain": "inventory_lead",
+      "inventory_country": "IE",
+      "exposure_status": "unassessed_location"
+    },
+    {
+      "candidate": "STAGO-009",
+      "geography_grain": "inventory_lead",
+      "inventory_country": "IE",
+      "exposure_status": "unassessed_location"
+    },
+    {
+      "candidate": "STAGO-010",
+      "geography_grain": "inventory_lead",
+      "inventory_country": "US",
+      "exposure_status": "unassessed_location"
+    },
+    {
+      "candidate": "STAGO-027",
+      "geography_grain": "inventory_lead",
+      "inventory_country": "CA",
+      "exposure_status": "unassessed_location"
+    }
+  ],
+  "new_confirmed_physical_sites": 0,
+  "new_operating_or_relationship_claims": 0,
+  "qualified_company_exposure_links": 0,
+  "hazard_queries_run": 0,
+  "candidate_exposure_values": null,
+  "limits": [
+    "No current operating site, attribution, partner or relationship inferred from any record.",
+    "Upstream public artifacts and source provenance do not establish durable public endpoints or authorize any private access.",
+    "No new geometry, locations, event or hazard values, outcomes or policy conclusions; no exposure claims or runtime."
+  ]
+}

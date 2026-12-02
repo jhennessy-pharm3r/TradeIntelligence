@@ -1,0 +1,51 @@
+{
+  "roster.json": {
+    "repository": "ImportDemo",
+    "commit": "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf",
+    "path": "data/stago/facility_registry.json",
+    "bytes": 28236,
+    "sha256": "1683bf718570305bf22a6d6c8e56eeb71cc433b3db613312a723ee9227cde997"
+  },
+  "ca.json": {
+    "repository": "FacilityTest",
+    "commit": "2aea8d8b31b932d46ca78e05099eec5098bb5b49",
+    "path": "web/registry/canada-npri.json",
+    "bytes": 1854618,
+    "sha256": "7ce28a565bf09c14c119ab3afb9944e2aae37ce663ce0bb725a4cb24ed635fb6"
+  },
+  "ie.json": {
+    "repository": "FacilityTest",
+    "commit": "2aea8d8b31b932d46ca78e05099eec5098bb5b49",
+    "path": "web/registry/ireland-leap.json",
+    "bytes": 1367338,
+    "sha256": "f18fabac1829e91ff678789f1bd05078d06d2122263e4c01be1bd0b115dad5f8"
+  },
+  "noaa.json": {
+    "repository": "FacilityTest",
+    "commit": "2aea8d8b31b932d46ca78e05099eec5098bb5b49",
+    "path": "web/ingestion/noaa-storm-events.json",
+    "bytes": 1778,
+    "sha256": "3d69c4fec9dd76d4fb0138e232e949337c8c9091a686dc23326f09d0abdea7c4"
+  },
+  "flood.md": {
+    "repository": "FacilityTest",
+    "commit": "2aea8d8b31b932d46ca78e05099eec5098bb5b49",
+    "path": "docs/LANE_A_INSTALLATION_HANDOFF.md",
+    "bytes": 20933,
+    "sha256": "daf1d8dc48e4ae407fcf5fa33304cb5c64a195685e04370591fa6933ff67a6b1"
+  },
+  "whp.md": {
+    "repository": "FacilityTest",
+    "commit": "2aea8d8b31b932d46ca78e05099eec5098bb5b49",
+    "path": "docs/LANE_A_WHP2023_NATIONAL_RASTERS.md",
+    "bytes": 6970,
+    "sha256": "6a6d697f11e15dc7e58f27f2a3e435b091ce9d13e305e7fa383df4200358c09e"
+  },
+  "coverage.md": {
+    "repository": "FacilityTest",
+    "commit": "2aea8d8b31b932d46ca78e05099eec5098bb5b49",
+    "path": "docs/COVERAGE.md",
+    "bytes": 6876,
+    "sha256": "a0f8cc6379949ea95283f5da9cdcb75f41029fedaf2959b5f53823aaa47168f0"
+  }
+}
