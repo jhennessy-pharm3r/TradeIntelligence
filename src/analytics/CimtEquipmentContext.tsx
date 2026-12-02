@@ -11,23 +11,28 @@ export function CimtEquipmentContext({route}:{route:Route}){
   const {snapshot,archives,metadata}=cimtEquipmentData;
   return <section className="ledger" aria-labelledby="cimt-market-context">
     <p className="kicker">SEPARATE HISTORICAL MARKET CONTEXT</p>
-    <h2 id="cimt-market-context">Canadian import context: selected equipment and origins</h2>
+    <h2 id="cimt-market-context" style={{lineHeight:1.2}}>Canadian import context: selected equipment and origins</h2>
     {hiddenReason?<p role="status">Canadian aggregate figures are hidden in this view. {hiddenReason} They do not describe the selected evidence.</p>:<>
-      <p><strong>Canadian market context, not company trade.</strong> These values are derived from Statistics
-        Canada’s reported clearance rows for two equipment categories and two reported countries of origin:
-        France and Germany, 2024–2025. They are not official printed national totals. Reported origin is not
-        the country of export or shipping. Province or territory of clearance is not final destination.</p>
-      <p>Values are in nominal Canadian dollars, unscaled, on a customs basis (FOB at the place of direct
-        shipment). These are fixed archive snapshots, not as-issued monthly releases or current estimates.
-        U.S. FT900 and Eurostat use different coverage and valuation; these values are not a shared series.
-        Atlas geography does not filter these Canadian aggregates.</p>
-      <p><strong>{snapshot.counts.monthlyObserved} of {snapshot.counts.monthlyExpected} monthly slots observed.</strong>
-        {' '}No matching row was recorded for France-origin electrocardiograph equipment in November 2024 in the
-        reviewed archive. This month and the corresponding annual value are unknown, not zero. An annual
-        value requires all 12 months. No company trade, route, shipment count, importer, product match or tariff is inferred.</p>
+      <p><strong>{snapshot.counts.monthlyObserved} of {snapshot.counts.monthlyExpected} monthly slots observed.</strong>{' '}
+        France-origin electrocardiograph equipment: November 2024 and the 2024 annual value are unknown, not zero.
+        {' '}<span>Market context, not company trade.</span></p>
       <AnalyticalTable id={cimtEquipmentAnnualId} title="Annual values for the selected Canadian imports"
         columns={cimtAnnualColumns} facets={cimtEquipmentFacets} rows={cimtAnnualRows} scope={cimtAnnualScope}
         empty="No selected annual slots match your table filters. This does not establish zero trade."/>
+      <details>
+        <summary>How to read these figures</summary>
+        <p>These values are derived from Statistics Canada’s reported clearance rows for two equipment categories
+          and two reported countries of origin: France and Germany, 2024–2025. They are not official printed
+          national totals. Reported origin is not the country of export or shipping. Province or territory of
+          clearance is not final destination.</p>
+        <p>Values are in nominal Canadian dollars, unscaled, on a customs basis (FOB at the place of direct shipment).
+          These are fixed archive snapshots, not as-issued monthly releases or current estimates. U.S. FT900
+          and Eurostat use different coverage and valuation; these values are not a shared series. Atlas
+          geography does not filter these Canadian aggregates.</p>
+        <p>No matching row was recorded for France-origin electrocardiograph equipment in November 2024 in the
+          reviewed archive. An annual value requires all 12 months. No company trade, route, shipment count,
+          importer, product match or tariff is inferred.</p>
+      </details>
       <details open>
         <summary>Monthly values and missing slots</summary>
         <AnalyticalTable id={cimtEquipmentMonthlyId} title="Monthly slots for the selected Canadian imports"

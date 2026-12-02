@@ -23,13 +23,36 @@ for(const width of [1440,320]){
     await expect(annual.getByText('8 of 8 rows match')).toBeVisible();
     await expect(monthly.getByText('96 of 96 rows match')).toBeVisible();
     await expect(cimt).toContainText('95 of 96 monthly slots observed.');
-    await expect(cimt).toContainText('not the country of export or shipping');
-    await expect(cimt).toContainText('FOB at the place of direct shipment');
+    await expect(cimt.getByText('Market context, not company trade.',{exact:true})).toBeVisible();
+    await expect(cimt.getByText(/November 2024 and the 2024 annual value are unknown, not zero/)).toBeVisible();
+    const howTo=cimt.locator('details').filter({has:page.getByText('How to read these figures',{exact:true})});
+    const origins=howTo.getByText(/Reported origin is not the country of export or shipping/);
+    const valuation=howTo.getByText(/FOB at the place of direct shipment/);
+    await expect(origins).toBeHidden();
+    await expect(valuation).toBeHidden();
+    if(width===320){
+      await cimt.evaluate(el=>el.scrollIntoView({block:'start'}));
+      await expect(annual.getByRole('heading',{name:'Annual values for the selected Canadian imports'})).toBeInViewport();
+      const heading=await cimt.getByRole('heading',{name:'Canadian import context: selected equipment and origins'}).boundingBox();
+      const count=await cimt.getByText('95 of 96 monthly slots observed.',{exact:true}).boundingBox();
+      const toolbar=annual.getByRole('textbox',{name:'Search this table'});
+      expect(count!.y-heading!.y).toBeLessThan(180);
+      await expect(toolbar).toBeInViewport();
+    }
     await expect(eu.getByText('10 of 10 rows match')).toBeVisible();
     await expect(us.getByRole('figure')).toContainText('5,543');
     await expect(canonical).toContainText('2 records in view');
     const initial=[...requests];
     await context.setOffline(true);
+    await howTo.getByText('How to read these figures',{exact:true}).press('Enter');
+    await expect(origins).toBeVisible();
+    await expect(valuation).toBeVisible();
+    for(const statement of [/clearance is not final destination/,/not as-issued monthly releases or current estimates/,
+      /Atlas geography does not filter these Canadian aggregates/,/An annual value requires all 12 months/,
+      /No company trade, route, shipment count, importer, product match or tariff is inferred/])
+      await expect(howTo.getByText(statement)).toBeVisible();
+    await howTo.getByText('How to read these figures',{exact:true}).press('Enter');
+    await expect(valuation).toBeHidden();
 
     const originFilter=annual.getByRole('combobox',{name:'Reported country of origin',exact:true});
     await originFilter.focus();
