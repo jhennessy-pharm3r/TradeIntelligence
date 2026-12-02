@@ -35,10 +35,20 @@ test('static runtime projection is derived only from exact reviewed #134 respons
 test('the selector is exact, distinct from evidence jurisdiction and is not a canonical record',()=>{
   const base='#/trade?q=Tcoag&country=US';
   const selected=base+'&refusalReport=DE';
-  assert.deepEqual(deRefusalReportScope(base),{view:'entry',backHref:base,openHref:selected});
-  assert.deepEqual(deRefusalReportScope(selected),{view:'open',backHref:base,openHref:selected});
+  const earlier=selected+'&refusalPeriod=2014-2018';
+  const paths={backHref:base,openHref:selected,earlierHref:earlier};
+  assert.deepEqual(deRefusalReportScope(base),{view:'entry',...paths});
+  assert.deepEqual(deRefusalReportScope(selected),{view:'open',period:'2019-2023',...paths});
+  assert.deepEqual(deRefusalReportScope(earlier),{view:'open',period:'2014-2018',...paths});
   assert.equal(deRefusalReportScope('#/trade?refusalReport=DE').view,'open');
-  for(const x of [base+'&refusalReport=FR',selected+'&refusalReport=DE',base+'&refusalReport=de',base+'&refusalReport=']){
+  assert.deepEqual(deRefusalReportScope('#/trade?refusalReport=DE&refusalPeriod=2014-2018'),{
+    view:'open',period:'2014-2018',backHref:'#/trade',openHref:'#/trade?refusalReport=DE',
+    earlierHref:'#/trade?refusalReport=DE&refusalPeriod=2014-2018',
+  });
+  for(const x of [base+'&refusalReport=FR',selected+'&refusalReport=DE',base+'&refusalReport=de',base+'&refusalReport=',
+    base+'&refusalPeriod=2014-2018',selected+'&refusalPeriod=2019-2023',
+    earlier+'&refusalPeriod=2014-2018',selected+'&refusalPeriod=',selected+'&refusalPeriod=2014–2018',
+  ]){
     assert.equal(deRefusalReportScope(x).view,'unavailable');
   }
   for(const x of [
@@ -46,4 +56,32 @@ test('the selector is exact, distinct from evidence jurisdiction and is not a ca
     '#/trade?country=DE&refusalReport=DE','#/trade?country=US&country=DE&refusalReport=DE',
     selected+'&record=fda-refusal-line-ca5a98fe036e92e7ea23',
   ])assert.deepEqual(deRefusalReportScope(x),{view:'hidden'});
+});
+
+test('2014–2018 runtime is a distinct minimal projection of landed #145',()=>{
+  const folder=new URL('../lanes/g-de-legacy-refusals-2014-18/',import.meta.url);
+  const raw=readFileSync(new URL('receipt.json',folder));
+  assert.equal(createHash('sha256').update(raw).digest('hex'),'78e4379f6c40328df50598fac44d20d261998fb9b37a64c3fabae14cf4557af2');
+  const r=JSON.parse(raw),c=r.positive_control,a=r.source_checks.advertised_archive;
+  assert.deepEqual(r.counts,{
+    attempted:60,reconciled:60,screened_report_rows:2360,exact_matches_in_screened_rows:0,
+    same_fei_different_name_in_screened_rows:0,unknown:0,
+  });
+  assert.equal(c.matched_exact_key_fei_name,44);
+  assert.equal(c.legacy_only_keys+c.zip_only_keys+c.shared_key_identity_differences,0);
+  assert.deepEqual(JSON.parse(readFileSync(new URL('runtime.json',folder))),{
+    schema:'g-de-legacy-refusals-ui-1',captureDate:r.captured_on,firstMonth:r.scope.first_month,lastMonth:r.scope.last_month,
+    target:{fei:r.scope.target_exact_fei,name:r.scope.target_exact_reported_name},country:r.scope.country_selection,
+    months:r.counts.reconciled,attempted:r.counts.attempted,lines:r.counts.screened_report_rows,
+    exactMatches:r.counts.exact_matches_in_screened_rows,
+    years:Object.entries(r.years).map(([year,y])=>({year:Number(year),months:y.reconciled,lines:y.screened_report_rows})),
+    report:{url:r.source_checks.legacy_intro.url,sha256:r.source_checks.legacy_intro.sha256},
+    missingArchive:{file:a.url.split('/').at(-1),status:a.http_status,responseBytes:a.bytes,responseSha256:a.sha256},
+    control:{month:c.legacy_report.period,lines:c.matched_exact_key_fei_name,zipUrl:c.zip.url,member:c.zip.member,
+      zipSha256:c.zip.sha256,memberCrc32:c.zip.member_crc32},
+  });
+  const later=JSON.parse(read('runtime.json'));
+  assert.equal(later.firstMonth,'2019-01');
+  assert.equal(r.scope.last_month,'2018-12');
+  assert.notEqual(c.zip.sha256,later.control.zipSha256);
 });

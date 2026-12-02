@@ -1,6 +1,7 @@
 import {useLayoutEffect,useRef,useSyncExternalStore} from 'react';
-import model from '../lanes/g-de-legacy-refusals/runtime.json';
-import {deRefusalReportScope} from './de-refusal-report-nav';
+import later from '../lanes/g-de-legacy-refusals/runtime.json';
+import earlier from '../lanes/g-de-legacy-refusals-2014-18/runtime.json';
+import {deRefusalReportScope,type DeRefusalPeriod} from './de-refusal-report-nav';
 import './de-refusal-report.css';
 
 const subscribe=(onChange:()=>void)=>{
@@ -16,29 +17,39 @@ const monthText=(value:string)=>month.format(new Date(value+'-01T00:00:00Z'));
 export function GermanyRefusalReport(){
   const scope=deRefusalReportScope(useSyncExternalStore(subscribe,address));
   const view=scope.view;
+  const period=view==='open'?scope.period:undefined;
+  const model=period==='2014-2018'?earlier:later;
   const backHref=view==='hidden'?'':scope.backHref;
-  const before=useRef<{view:typeof view;backHref:string}|undefined>(undefined);
+  const before=useRef<{view:typeof view;backHref:string;period?:DeRefusalPeriod}|undefined>(undefined);
   const opener=useRef<HTMLAnchorElement>(null);
   const heading=useRef<HTMLHeadingElement>(null);
   useLayoutEffect(()=>{
     const prior=before.current;
-    before.current={view,backHref};
-    if(view==='open'&&prior?.view!=='open')heading.current?.focus({preventScroll:true});
+    before.current={view,backHref,period};
+    if(view==='open'&&(prior?.view!=='open'||prior.period!==period))heading.current?.focus({preventScroll:true});
     else if(view==='entry'&&prior?.view==='open'&&prior.backHref===backHref)
       opener.current?.focus({preventScroll:true});
-  },[view,backHref]);
+  },[view,backHref,period]);
 
   if(view==='hidden')return null;
   return <section className="ledger de-refusal-report" aria-labelledby="de-refusal-report">
     <p className="kicker">SEPARATE FDA LEGACY REPORT</p>
-    <h2 id="de-refusal-report" ref={heading} tabIndex={-1}>Germany-selected FDA refusal report</h2>
+    <h2 id="de-refusal-report" ref={heading} tabIndex={-1} aria-describedby={view==='open'?'de-report-period-selected':undefined}>Germany-selected FDA refusal report</h2>
     <p>Germany is the reported manufacturer country selected in the FDA report. The evidence jurisdiction is United States. Your evidence search and jurisdiction filters do not recalculate this fixed report check.</p>
-    {view==='entry'?<a ref={opener} href={scope.openHref}>Open Germany refusal report evidence</a>:
+    {view==='entry'?<>
+      <p>Compare two separate checked periods: 2014–2018 and 2019–2023.</p>
+      <a ref={opener} href={scope.openHref}>Open Germany refusal report evidence</a>
+    </>:
       view==='unavailable'?<>
         <p role="status">No checked refusal report matches this link. No figures are shown.</p>
         <a href={scope.backHref}>Back to Trade evidence</a>
       </>:<>
         <a href={scope.backHref}>Back to Trade evidence</a>
+        <p id="de-report-period-selected"><strong>Selected report period: {period==='2014-2018'?'2014–2018':'2019–2023'}.</strong> The two periods are shown separately, not added together.</p>
+        <nav className="de-report-periods" aria-label="Germany report period">
+          <a href={scope.earlierHref} aria-current={period==='2014-2018'?'page':undefined}>2014–2018</a>
+          <a href={scope.openHref} aria-current={period==='2019-2023'?'page':undefined}>2019–2023</a>
+        </nav>
         <dl>
           <dt>Calendar months reconciled</dt><dd>{model.months} of {model.attempted}</dd>
           <dt>Report refusal lines screened</dt><dd>{number.format(model.lines)}</dd>
@@ -56,7 +67,7 @@ export function GermanyRefusalReport(){
         </table>
         <p><strong>National ZIP still unavailable in this check.</strong> FDA’s listed {model.missingArchive.file} returned HTTP {model.missingArchive.status} with HTML. This legacy report is not the national archive.</p>
         <p><strong>Separate original-file control: {monthText(model.control.month)}.</strong> All {model.control.lines} Germany-selected lines matched the reviewed FDA ZIP on exact line key and displayed FEI/name. This checks the method for one month outside the interval; it does not verify the missing national ZIP.</p>
-        <details>
+        <details key={period}>
           <summary>Source fingerprints and optional FDA audit links</summary>
           <dl>
             <dt>Publisher and selection</dt><dd>U.S. Food and Drug Administration · Import Refusal Report · Germany (DE)</dd>
@@ -67,7 +78,7 @@ export function GermanyRefusalReport(){
           </dl>
           <ul>
             <li><a href={model.report.url} target="_blank" rel="noreferrer">Open FDA public report selector (new tab)</a></li>
-            <li><a href={model.control.zipUrl} target="_blank" rel="noreferrer">Open official FDA control archive URL (new tab)</a> (rolling archive; verify the reviewed fingerprint)</li>
+            <li><a href={model.control.zipUrl} target="_blank" rel="noreferrer">Open official FDA control archive URL (new tab)</a> ({period==='2019-2023'?'rolling archive; verify the reviewed fingerprint':'historical archive; verify the reviewed fingerprint'})</li>
           </ul>
         </details>
       </>}
