@@ -11,7 +11,7 @@
 
 ## Earlier implementation and deployment receipts
 
-- The earlier cache-corrected public demo was independently verified in Chromium and Firefox at 1440px and 320px: [Pages run 46875033889](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/46875033889), source `1eeb224c6c7ff0223d48bb4c5643934492176d77`, stage `e1b8eba02654186658fc50ab5e8216e3f18c72b5`. [Exact historic receipt](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7344502993). The interim stage `f383a7c` was withheld after a reproducible roster bug, never published, and is not a rollback candidate.
+- The earlier cache-corrected public demo was first verified in Chromium: [Pages run 46875033889](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/46875033889), source `1eeb224c6c7ff0223d48bb4c5643934492176d77`, stage `e1b8eba02654186658fc50ab5e8216e3f18c72b5`. [Initial live receipt](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7344502993). A [separate live Firefox check](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7344828576) later verified the same exact build at 1440px and 320px. The interim stage `f383a7c` was withheld after a reproducible roster bug, never published, and is not a rollback candidate.
 
 
 The checkpoints below are dated historical snapshots and do not supersede the current release above.
