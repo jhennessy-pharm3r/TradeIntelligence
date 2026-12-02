@@ -56,7 +56,7 @@ test('trade view separates record counts, rejected entry and archive availabilit
   await page.goto('/#/trade');
   await expect(page.getByText(/4 of 6 attempted archive groups/)).toBeVisible();
   await expect(page.getByText(/67 of 130 listed months/)).toBeVisible();
-  await page.getByRole('link',{name:/Tcoag Ireland Limited/}).click();
+  await page.getByRole('region',{name:'Findings you can verify'}).getByRole('link',{name:/Tcoag Ireland Limited/}).click();
   await expect(page.getByText(/no evidence of physical shipment/)).toBeVisible();
   await expect(page.getByRole('link',{name:/open original source/i})).toHaveAttribute('href',/Import_Refusal_2024-present.zip$/);
 });
@@ -230,8 +230,8 @@ test('organization separates dated acquisitions, mergers, subsidiaries and histo
   await expect(merger.getByRole('link',{name:/open original source/i})).toHaveAttribute('href',/CETATEXT000036660243$/);
   await page.goBack();
   await section.getByRole('link',{name:/Trinity Biotech’s coagulation-business sale/}).click();
-  await expect(page.getByText('2010-04',{exact:true})).toBeVisible();
   const sale=page.getByRole('article',{name:/Trinity Biotech’s coagulation-business sale/});
+  await expect(sale.getByText('2010-04',{exact:true})).toBeVisible();
   await expect(sale.getByText(/worldwide coagulation-business sale to Diagnostica Stago S.A.S./)).toBeVisible();
   await expect(sale.getByText(/coagulation assets only from Biopool US Inc/)).toBeVisible();
   await expect(sale.getByText(/Form 20-F, Item 10, p\. 49/)).toBeVisible();

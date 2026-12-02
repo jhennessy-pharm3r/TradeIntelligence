@@ -45,6 +45,15 @@ import {UdiLabelerScreen} from './UdiLabelerScreen';
 import {useFindingFocus} from './finding-focus';
 import {useEvidenceSearchRoute} from './route-search';
 import {evidenceJurisdictionOptions} from './evidence-jurisdiction-options';
+import {EnterpriseDashboard} from './EnterpriseDashboard';
+import {CanonicalFindingRegister,EvidenceLibraryRegister} from './analytics/EvidenceLibraryRegister';
+import {carryAnalysisParams} from './analytics/analytical-table';
+import {useAnalyticalHash} from './analytics/AnalyticalTable';
+import {OrganizationAnalytics} from './OrganizationAnalytics';
+import {DashboardTradeRegister} from './DashboardTradeRegister';
+import {ProductAnalytics} from './ProductAnalytics';
+import {GeographicAtlas} from './atlas/GeographicAtlas';
+import {atlasIsAvailable,dashboardGeography,dashboardRouteHref,dashboardScopeHref} from './dashboard-route';
 
 const sections: Record<'overview'|Topic,string>={overview:'Executive brief',organization:'Organization',products:'Products & materials',trade:'Global trade',partners:'Trading partners',regulation:'Regulatory exposure',evidence:'Evidence library'};
 const questions: Record<Topic,string>={organization:'Who is in the group, and where do they operate?',products:'What does the group make and sell?',trade:'Where is trade publicly observable?',partners:'Which external partners are verified?',regulation:'Which obligations may apply?',evidence:'How much of the picture can we verify?'};
@@ -52,6 +61,8 @@ const countryName=(id:string)=>new Intl.DisplayNames(['en'],{type:'region'}).of(
 declare const __RELEASE_CONTENT_SHA256__: string;
 function App(){
   const {route,setRoute,searchText,setDraft,searchInput}=useEvidenceSearchRoute(()=>parseRoute(location.hash));
+  const dashboardHash=useAnalyticalHash();
+  const [geography,setGeography]=useState(()=>dashboardGeography(location.hash));
   const [release,setRelease]=useState<Release>();
   const [problem,setProblem]=useState(false);
   const [attempt,retry]=useState(0);
@@ -71,7 +82,7 @@ function App(){
   const go=(next:Partial<Route>,submitted=false)=>{
     // The visible URL may already have moved before its hashchange is delivered.
     const target={...parseRoute(location.hash),record:'',...next};
-    const hash=routeHref(target);
+    const hash=dashboardScopeHref(target,location.hash);
     if(location.hash!==hash)location.hash=hash;
     // Commit now so a following edit cannot land on the previous route.
     flushSync(()=>{if(submitted)setDraft(null);setRoute(target);});
@@ -90,13 +101,21 @@ function App(){
   const facilityRecord=selectedFacilityEvidence(route);
   const {mainNode,detailNode,findingsHeading,onFindingLink,rememberFindingOpener}=useFindingFocus(route,detail?.id,!!release,!!facilityRecord);
   useEffect(()=>{
-    const sync=(event:HashChangeEvent)=>{rememberFindingOpener(event);flushSync(()=>setRoute(parseRoute(location.hash)));};
+    const sync=(event:HashChangeEvent)=>{rememberFindingOpener(event);flushSync(()=>{setRoute(parseRoute(location.hash));setGeography(dashboardGeography(location.hash));});};
     window.addEventListener('hashchange',sync);
     return()=>window.removeEventListener('hashchange',sync);
   },[rememberFindingOpener,setRoute]);
   const source=detail&&release?.sources.find(s=>s.id===detail.sourceId);
   const filtering=!!(route.q||route.jurisdiction);
-  const layoutLink=(page:Route['page'],record='')=>routeHref({...route,page,record});
+  const layoutLink=(page:Route['page'],record='')=>dashboardRouteHref({...route,page,record},geography);
+  const selectGeography=(value:string)=>{
+    const href=carryAnalysisParams(dashboardRouteHref(parseRoute(location.hash),value),location.hash);
+    if(href!==location.hash)location.hash=href;
+  };
+  const atlas=release&&atlasIsAvailable(route.page)&&!route.record?<div className="dashboard-atlas-boundary">
+    <p><strong>Atlas geography {geography?'· '+countryName(geography):'· all selected layers'}</strong>. This selection narrows eligible map roles and their table. Canonical charts and registers use the separate evidence jurisdiction and search controls.</p>
+    <GeographicAtlas release={release} route={route} country={geography} onCountryChange={selectGeography}/>
+  </div>:undefined;
   const relatedLink=(c:Release['claims'][number],label?:string)=>{
     const allowed=!!release&&selectClaims(release,{...route,page:c.topic}).some(x=>x.id===c.id);
     const broadened={...route,page:c.topic,record:c.id,q:c.relatedKey,jurisdiction:route.jurisdiction===c.jurisdiction?route.jurisdiction:''};
@@ -110,6 +129,7 @@ function App(){
     <div className="frame">
       <aside className="rail" aria-label="Workspace">
         <a href={layoutLink('overview')} className="wordmark"><span className="brand-icon" aria-hidden="true">P</span><span>Pharm3r <small>GLOBAL TRADE INTELLIGENCE</small></span></a>
+        <label className="section-picker">Section<select value={route.page} onChange={e=>{location.hash=layoutLink(e.currentTarget.value as Route['page']);}}>{(['overview',...topics] as const).map(page=><option key={page} value={page}>{sections[page]}</option>)}</select></label>
         <nav aria-label="Main navigation">{(['overview',...topics] as const).map((name,i)=><a key={name} href={layoutLink(name)} aria-current={name===route.page?'page':undefined}><span>{String(i+1).padStart(2,'0')}</span>{sections[name]}</a>)}</nav>
         <p className="rail-note">PUBLIC INTELLIGENCE EDITION<br/><strong>Diagnostica Stago</strong></p>
       </aside>
@@ -127,10 +147,16 @@ function App(){
                 {jurisdictions.published.map(c=><option key={c} value={c}>{countryName(c)}</option>)}
                 {!!jurisdictions.supporting.length&&<optgroup label="Supporting product records">{jurisdictions.supporting.map(c=><option key={c} value={c}>{countryName(c)}</option>)}</optgroup>}
                 {jurisdictions.retained&&<option value={jurisdictions.retained}>{countryName(jurisdictions.retained)}</option>}</select></label>
-              {filtering&&<a href={routeHref({...route,q:'',jurisdiction:'',record:''})}>Clear filters</a>}
+              {filtering&&<a href={dashboardScopeHref({...route,q:'',jurisdiction:'',record:''},dashboardHash)}>Clear filters</a>}
             </form>
-            {route.page==='evidence'&&<EvidenceExport release={release} route={route}/>}
+            
 
+            <EnterpriseDashboard release={release} route={route} visible={visible} geography={geography}
+              atlas={route.page!=='overview'?atlas:undefined}
+              analysis={route.page==='organization'?<OrganizationAnalytics release={release} route={route} visible={visible} hrefFor={target=>dashboardRouteHref(target,geography)}/>:route.page==='products'?<ProductAnalytics release={release} route={route}/>:undefined}
+              table={route.page==='evidence'?<EvidenceLibraryRegister release={release} route={route} visible={visible}/>:
+                route.page==='trade'?<DashboardTradeRegister release={release} route={route} geography={geography}/>:route.page!=='overview'?<CanonicalFindingRegister release={release} route={route} visible={visible} geography={geography}/>:undefined}/>
+            {route.page==='evidence'&&<EvidenceExport release={release} route={route}/>}
             {route.page==='overview'&&<section className="brief" aria-label="Evidence at a glance">
               <div><p className="kicker">EVIDENCE AT A GLANCE</p><h2>What’s supported by public records?</h2><p>These counts describe the evidence in view, not Stago’s full footprint, portfolio, or trade activity.</p></div>
               <div className="metrics">
@@ -139,7 +165,6 @@ function App(){
                 <a href={layoutLink('trade')}><strong>{visibleMetrics.refusalLines}</strong><span>FDA refusal lines</span><small>Not shipment or rate data</small></a>
               </div>
             </section>}
-            {route.page==='overview'&&<ExecutiveCoverage release={release} route={route} visible={visible}/>}
             {executiveAnswers&&<section aria-label="Executive questions" className="questions">
               {topics.map((topic,i)=>{
                 const answer=executiveAnswers[topic];
@@ -149,6 +174,8 @@ function App(){
                 </a>;
               })}
             </section>}
+            {route.page==='overview'&&<>{atlas}<ExecutiveCoverage release={release} route={route} visible={visible}/>
+              <CanonicalFindingRegister release={release} route={route} visible={visible} geography={geography}/></>}
             {route.page!=='overview'&&route.page!=='evidence'&&<div className="notice">{route.page==='regulation'?'No company-specific regulatory assessments are published in this evidence release. The optional scenario tool below is separate.':release.coverage.find(c=>c.topic===route.page)?.scope}</div>}
             {route.page==='trade'&&<section className="ledger" aria-labelledby="trade-coverage"><p className="kicker">SOURCE COVERAGE · ALL PERIODS</p><h2 id="trade-coverage">What the FDA records cover</h2><ul><li><strong>Refusal archives:</strong> {release.tradeCoverage.refusalGroupsReplayed} of {release.tradeCoverage.refusalGroupsAttempted} attempted archive groups replayed. The {release.tradeCoverage.refusalMissing.join(' and ')} groups were unavailable in this run.</li><li><strong>Shipment Details:</strong> {release.tradeCoverage.shipmentMonthsWithUpstreamReceipts} of {release.tradeCoverage.shipmentMonthsListed} listed months have upstream receipts. This project has not yet replayed those originals. No Shipment Details records are shown.</li></ul><p>Search and country filters apply to findings below, not to archive availability. The evidence jurisdiction is the regulator's jurisdiction, not the shipment origin.</p><a href="https://github.com/jhennessy-pharm3r/TradeIntelligence/blob/9bbfb44c5735c6523f52647215c1f96e558b1d2c/docs/lanes/g.md" target="_blank" rel="noreferrer">Review the pinned coverage receipt (new tab)</a>
               {!route.record&&<ShipmentReceiptCalendar/>}
@@ -184,7 +211,7 @@ function App(){
             {route.page==='products'&&!route.record&&<FdaHistoricalDecisionEvidence route={route}/>}
             <section className="ledger" aria-labelledby="findings"><div className="ledger-title"><div><p className="kicker">TRACEABLE FINDINGS</p><h2 id="findings" ref={findingsHeading} tabIndex={-1}>{route.page==='evidence'?'Public evidence records':'Findings you can verify'}</h2></div><span aria-live="polite">{visible.length} {visible.length===1?'record':'records'} in view</span></div>
             {visible.length?<ul className="records">{visible.map(c=><li key={c.id}><a data-finding-opener={'finding:'+c.id} href={layoutLink(route.page,c.id)} aria-current={c.id===route.record?'true':undefined}><div><small>{c.grain} · {c.catalogueScope?catalogueLabel(c.catalogueScope):(c.jurisdiction||'No specific jurisdiction asserted')}</small><strong>{c.title}</strong></div><span>{c.originalId} ↗</span></a></li>)}</ul>:<p className="empty">{filtering?(route.page==='products'?'No standalone product records match these filters.':'No published records match these filters.'):'No evidence for this topic has been published in the pilot.'} This is not evidence of absence.</p>}
-            {detail&&source&&<article key={detail.id} ref={detailNode} tabIndex={-1} className="detail" aria-labelledby="detail-title"><a className="close" href={layoutLink(route.page)}>Close detail</a><p className="kicker">{detail.grain==='FDA refusal line'?'REPORTED MANUFACTURER FEI':'SOURCE RECORD'} · {detail.originalId}</p><h3 id="detail-title">{detail.title}</h3>{detail.catalogueScope?<CatalogueSourceReader claim={detail} scope={detail.catalogueScope} source={source} editionRows={catalogueFileClaims(release,source.id)} renderLink={relatedLink}/>:<><p>{detail.finding}</p><p><strong>What it does not show:</strong> {detail.limit}</p><dl>{!detail.roleProfile&&!detail.corporateProfile&&!detail.marketEvidence&&!detail.decisionScope&&!detail.insertScope&&<><dt>{detail.udiScope?'Device publication date':'Record date'}</dt><dd>{detail.date??'No exact date reported'}</dd></>}{detail.corporateProfile&&<><dt>Corporate category</dt><dd>{corporateKinds[detail.corporateProfile.kind]}</dd><dt>Documented date</dt><dd>{detail.corporateProfile.date??'Not stated'}</dd>{detail.corporateProfile.through&&<><dt>Through</dt><dd>{detail.corporateProfile.through}</dd></>}</>}<dt>Evidence jurisdiction</dt><dd>{detail.jurisdiction?countryName(detail.jurisdiction):'Not asserted'}</dd><dt>Publisher</dt><dd>{source.publisher}</dd><dt>Source location</dt><dd>{detail.locator}</dd><dt>Reviewed / retrieved</dt><dd>{source.retrievedAt}</dd><dt>Source access</dt><dd>{source.accessMethod==='official-index'?'Official indexed record; direct-file download not verified':source.accessMethod==='original-bytes'?'Original bytes checked and hashed':'First-party record; no original byte hash in this release'}</dd></dl><a href={source.url} target="_blank" rel="noreferrer">Open original source (new tab)</a></>}{detail.marketEvidence&&<MarketEvidenceDetails claim={detail} source={source}/>}
+            {detail&&source&&<article key={detail.id} ref={detailNode} tabIndex={-1} className="detail" aria-labelledby="detail-title"><a className="close" href={carryAnalysisParams(layoutLink(route.page),location.hash)}>Close detail</a><p className="kicker">{detail.grain==='FDA refusal line'?'REPORTED MANUFACTURER FEI':'SOURCE RECORD'} · {detail.originalId}</p><h3 id="detail-title">{detail.title}</h3>{detail.catalogueScope?<CatalogueSourceReader claim={detail} scope={detail.catalogueScope} source={source} editionRows={catalogueFileClaims(release,source.id)} renderLink={relatedLink}/>:<><p>{detail.finding}</p><p><strong>What it does not show:</strong> {detail.limit}</p><dl>{!detail.roleProfile&&!detail.corporateProfile&&!detail.marketEvidence&&!detail.decisionScope&&!detail.insertScope&&<><dt>{detail.udiScope?'Device publication date':'Record date'}</dt><dd>{detail.date??'No exact date reported'}</dd></>}{detail.corporateProfile&&<><dt>Corporate category</dt><dd>{corporateKinds[detail.corporateProfile.kind]}</dd><dt>Documented date</dt><dd>{detail.corporateProfile.date??'Not stated'}</dd>{detail.corporateProfile.through&&<><dt>Through</dt><dd>{detail.corporateProfile.through}</dd></>}</>}<dt>Evidence jurisdiction</dt><dd>{detail.jurisdiction?countryName(detail.jurisdiction):'Not asserted'}</dd><dt>Publisher</dt><dd>{source.publisher}</dd><dt>Source location</dt><dd>{detail.locator}</dd><dt>Reviewed / retrieved</dt><dd>{source.retrievedAt}</dd><dt>Source access</dt><dd>{source.accessMethod==='official-index'?'Official indexed record; direct-file download not verified':source.accessMethod==='original-bytes'?'Original bytes checked and hashed':'First-party record; no original byte hash in this release'}</dd></dl><a href={source.url} target="_blank" rel="noreferrer">Open original source (new tab)</a></>}{detail.marketEvidence&&<MarketEvidenceDetails claim={detail} source={source}/>}
             {detail.grain==='FDA refusal line'&&<RefusalChargeEvidence claim={detail} source={source}/>}
             {detail.insertScope&&<VnEquipmentInsert claim={detail}/>}
             {detail.decisionScope&&<DecisionEvidence claim={detail} source={source} route={route}/>}

@@ -1,0 +1,176 @@
+import {routeHref,selectClaims,type Claim,type Release,type Route} from './model.ts';
+import {canadaEquipmentEvidence} from './canada-mdall-equipment.ts';
+import {brazilEquipmentEvidence} from './brazil-anvisa-equipment.ts';
+import {administrativeRegisterView} from './administrative-instrument-register.ts';
+import {italyProductRegister as italy} from './product-register-coverage.ts';
+import {tfdaInstrumentEvidence} from './tfda-instrument-evidence.ts';
+import {udiRegister} from './udi-equipment-register.ts';
+import reviews from '../lanes/e-i-fda-instrument-docs/runtime.json' with {type:'json'};
+import sds from './sds-coverage-public.json' with {type:'json'};
+
+export type ProductObservationKind='catalogue'|'primary-di'|'decision'|'supporting-di'|'canada'|'brazil'|'italy'|'taiwan';
+export type ProductReviewCohort='canonical'|'supporting';
+type DateRole='Device publication'|'FDA decision'|'Device added to licence'|'Registration publication'|'Initial notification completed'|'Licence issued';
+type PartyRole='Labeler as filed'|'FDA applicant as filed'|'Company on parent licence'|'Registration holder as filed'|'Manufacturer as filed';
+
+export type ProductObservation={
+  id:string;
+  kind:ProductObservationKind;
+  cohort:ProductReviewCohort;
+  title:string;
+  sourceIdentifier:string;
+  identityContext:string|null;
+  /** A catalogue field means only the number printed in this row's source. */
+  catalogueNumberAsFiled:string|null;
+  asFiledRole:PartyRole|null;
+  asFiledParty:string|null;
+  evidenceJurisdiction:string|null;
+  eventDate:string|null;
+  eventDateRole:DateRole|null;
+  publisher:string;
+  captureDate:string;
+  locator:string;
+  detailHref:string;
+  canonicalClaimId?:string;
+};
+
+const safeCatalogueRefs=new Set([
+  '00760','00797','00801','58832','58833','58104','59022','86177','86785','87506','87507','87508',
+  '87509','87510','87511','87512','87513','89377','89451'
+]);
+
+export const productCohorts=[
+  {id:'catalogue',title:'Catalogue editions',cohort:'canonical',grain:'One exact REF in one published edition',
+   limits:'Region and language describe a publication, not sale, registration or country approval.'},
+  {id:'primary-di',title:'Published U.S. device IDs',cohort:'canonical',grain:'One exact AccessGUDID primary DI',
+   limits:'Model, brand, DI and any catalogue field are separate. A labeler string is not a manufacturer or ownership finding.'},
+  {id:'decision',title:'Historical FDA decisions',cohort:'canonical',grain:'One exact reviewed instrument 510(k) number',
+   limits:'A historical FDA decision is not a current status, approval, REF or UDI match.'},
+  {id:'supporting-di',title:'Additional U.S. device IDs',cohort:'supporting',grain:'One exact AccessGUDID primary DI',
+   limits:'Separately reviewed label records, excluded from canonical findings. No link between models, brands or other markets is inferred.'},
+  {id:'canada',title:'Canada · MDALL',cohort:'supporting',grain:'One exact parent licence and internal device ID',
+   limits:'Licence, device, removal and capture dates are distinct. A company on a licence does not prove manufacturing or ownership.'},
+  {id:'brazil',title:'Brazil · ANVISA',cohort:'supporting',grain:'One exact reviewed registration row',
+   limits:'Family labels are kept as filed without resolving exact models or current authorization.'},
+  {id:'italy',title:'Italy · Ministry of Health',cohort:'supporting',grain:'One register type and identifier',
+   limits:'Date denotes completed initial notification, not licence issue, authorization or availability.'},
+  {id:'taiwan',title:'Taiwan · FDA',cohort:'supporting',grain:'One full printed licence identifier',
+   limits:'The issue date does not establish current authorization; the two source locators per ID are not two licences.'},
+] as const satisfies readonly {id:ProductObservationKind;title:string;cohort:ProductReviewCohort;grain:string;limits:string}[];
+
+type KindData=(typeof productCohorts)[number];
+type Shown=KindData & {rows:ProductObservation[];reviewed:number};
+
+const within=(route:Route,jurisdiction:string)=>!route.jurisdiction||route.jurisdiction===jurisdiction;
+const selectRoute=(route:Route,jurisdiction:string)=>({...route,jurisdiction,record:''});
+const supportingHref=(jurisdiction:string,q:string)=>routeHref({page:'products',q,jurisdiction,record:''});
+const claimHref=(route:Route,c:Claim)=>routeHref({...route,page:'products',record:c.id});
+
+function canonicalProductObservations(release:Release,route:Route){
+  const sources=new Map(release.sources.map(s=>[s.id,s]));
+  const selected=selectClaims(release,{...route,page:'products'});
+  const diIds=new Set(within(route,'US')?udiRegister(release,selectRoute({...route,q:''},'US')).rows
+    .flatMap(row=>row.publishedClaimId?[row.publishedClaimId]:[]):[]);
+  return selected.flatMap((c): ProductObservation[]=>{
+    const s=sources.get(c.sourceId);
+    if(!s)return [];
+    const base={id:c.id,cohort:'canonical' as const,title:c.title,
+      evidenceJurisdiction:c.jurisdiction,eventDate:c.date,publisher:s.publisher,
+      captureDate:s.retrievedAt.slice(0,10),locator:c.locator,detailHref:claimHref(route,c),canonicalClaimId:c.id};
+    if(c.catalogueScope&&safeCatalogueRefs.has(c.relatedKey)&&c.relatedKey===c.originalId&&s.accessMethod==='original-bytes'){
+      const {edition,language,publicationRegion}=c.catalogueScope;
+      return [{...base,kind:'catalogue',sourceIdentifier:c.originalId,
+        identityContext:[edition,language,publicationRegion].filter(Boolean).join(' · '),
+        catalogueNumberAsFiled:c.relatedKey,asFiledParty:null,asFiledRole:null,eventDateRole:null}];
+    }
+    if(c.udiScope&&diIds.has(c.id))return [{...base,kind:'primary-di',sourceIdentifier:c.originalId,
+      identityContext:c.udiScope.model,catalogueNumberAsFiled:c.udiScope.catalogNumber,
+      asFiledParty:c.udiScope.labeler,asFiledRole:'Labeler as filed',eventDateRole:'Device publication'}];
+    if(c.decisionScope&&c.decisionScope.productCode==='JPA'&&c.decisionScope.kNumber===c.originalId)return [{
+      ...base,kind:'decision',sourceIdentifier:c.originalId,identityContext:c.decisionScope.productCode,catalogueNumberAsFiled:null,
+      asFiledParty:c.decisionScope.applicant,asFiledRole:'FDA applicant as filed',eventDateRole:'FDA decision'
+    }];
+    return [];
+  });
+}
+
+function supportingProductObservations(release:Release,route:Route):ProductObservation[]{
+  const base={cohort:'supporting' as const,catalogueNumberAsFiled:null,identityContext:null};
+  const results:ProductObservation[]=[];
+  if(within(route,'US')){
+    for(const r of udiRegister(release,selectRoute(route,'US')).rows.filter(item=>!item.publishedClaimId)){
+      const i=r.identity;
+      results.push({...base,id:'supporting-di:'+i.primaryDi,kind:'supporting-di',title:i.brand,sourceIdentifier:i.primaryDi,
+        identityContext:i.versionModelNumber,catalogueNumberAsFiled:i.catalogNumber,
+        asFiledParty:i.reportedLabeler,asFiledRole:'Labeler as filed',evidenceJurisdiction:'US',
+        eventDate:i.devicePublishDate,eventDateRole:'Device publication',publisher:r.publisher,captureDate:r.observedOn.slice(0,10),
+        locator:r.access.locator,detailHref:supportingHref('US',i.primaryDi)});
+    }
+  }
+  if(within(route,'CA')){
+    const v=canadaEquipmentEvidence(selectRoute(route,'CA'));
+    if(v) for(const known of [
+      ...v.equipment.map(row=>({device:row.device,party:v.company.company_name,
+        locator:`Name response result ${row.searchLocator.recordIndex+1}; exact original cohort`, capture:v.retrievedOn})),
+      ...v.additionalEquipment.map(row=>({device:row.device,party:v.instrumentCompanies.find(c=>c.company_id===row.filedCompanyId)?.company_name??null,
+        locator:`Name response result ${row.discovery.zeroBasedResultIndex+1}; exact device and parent licence objects`,capture:v.instrumentCapture})),
+    ]){
+      const d=known.device, key=d.original_licence_no+'/'+d.device_id;
+      results.push({...base,id:'mdall:'+key,kind:'canada',title:d.trade_name,sourceIdentifier:key,
+        asFiledParty:known.party,asFiledRole:'Company on parent licence',evidenceJurisdiction:'CA',
+        eventDate:d.first_licence_dt,eventDateRole:'Device added to licence',publisher:v.publisher,
+        captureDate:known.capture,locator:known.locator,detailHref:supportingHref('CA',key)});
+    }
+  }
+  if(within(route,'BR')){
+    const v=brazilEquipmentEvidence(selectRoute(route,'BR'));
+    if(v)for(const r of v.rows){
+      const key=r.registrationNumberAsShown;
+      results.push({...base,id:'anvisa:'+key,kind:'brazil',title:r.commercialLabelAsShown,sourceIdentifier:key,
+        asFiledParty:r.registrationHolderAsShown,asFiledRole:'Registration holder as filed',evidenceJurisdiction:'BR',
+        eventDate:r.registrationPublicationDate,eventDateRole:'Registration publication',publisher:v.publisher,
+        captureDate:v.csvRetrievedUtc.slice(0,10),locator:`CSV physical line ${r.physicalLineIncludingHeader}, counting the header`,
+        detailHref:supportingHref('BR',key)});
+    }
+  }
+  if(within(route,'IT')){
+    const v=administrativeRegisterView(italy,selectRoute(route,'IT'));
+    if(v.mode==='supporting')for(const r of v.rows){
+      results.push({...base,id:'italy-rdm:'+r.registerKey,kind:'italy',title:r.labelAsFiled,sourceIdentifier:r.registerKey,
+        asFiledParty:r.partyAsFiled,asFiledRole:'Manufacturer as filed',evidenceJurisdiction:'IT',
+        eventDate:r.reportedDate,eventDateRole:'Initial notification completed',publisher:italy.publisher,
+        captureDate:italy.retrievedOn,locator:r.locator,detailHref:supportingHref('IT',r.registerKey)});
+    }
+  }
+  if(within(route,'TW')){
+    const v=tfdaInstrumentEvidence(selectRoute(route,'TW'));
+    if(v)for(const r of v.rows){
+      const key=r.licenceIdAsFiled;
+      results.push({...base,id:'tfda:'+key,kind:'taiwan',title:r.englishLabelAsFiled,sourceIdentifier:key,
+        asFiledParty:r.manufacturerAsFiled,asFiledRole:'Manufacturer as filed',evidenceJurisdiction:'TW',
+        eventDate:r.issueDate,eventDateRole:'Licence issued',publisher:v.publisher,captureDate:v.retrievedOn,
+        locator:v.member+', logical records '+r.locators.map(x=>x.logicalRecordIncludingHeader).join(' and '),
+        detailHref:supportingHref('TW',key)});
+    }
+  }
+  return results;
+}
+
+export function productAnalytics(release:Release,route:Route){
+  if(route.page!=='products'||route.record)return;
+  const all=(r:Route)=>[...canonicalProductObservations(release,r),...supportingProductObservations(release,r)];
+  const selected=all(route), baseline=all({...route,q:'',jurisdiction:''});
+  const cohorts:Shown[]=productCohorts.filter(def=>!route.jurisdiction||
+    baseline.some(row=>row.kind===def.id&&row.evidenceJurisdiction===route.jurisdiction))
+    .map(def=>({...def,rows:selected.filter(r=>r.kind===def.id),reviewed:baseline.filter(r=>r.kind===def.id).length}));
+  const exactRefCount=new Set(selected.filter(row=>row.kind==='catalogue').map(row=>row.sourceIdentifier)).size;
+  const decisionById=new Set(selected.filter(row=>row.kind==='decision').map(row=>row.sourceIdentifier));
+  return {cohorts,exactRefCount,
+    documentContext:{
+      auditedDecisionReferences:reviews.documents.filter(d=>decisionById.has(d.reference)).map(d=>d.reference),
+      decisionAuditDate:reviews.reviewedOn,
+      showSds:!route.jurisdiction&&!route.q,
+      sdsIndexFiles:sds.indexes.length,sdsPointers:sds.pointerRows,sdsRefStrings:sds.uniqueRefStrings,
+      sdsOriginals:sds.individualOriginalsVerified,sdsCheckedOn:sds.observedOn
+    }};
+}

@@ -1,0 +1,21 @@
+# G/K: explainable Global Trade analytical panels
+
+[Master issue scope](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7350920315) · [dashboard directive](../LAWRENCE_DASHBOARD_NEXT_PHASE_2026-12-02.md). Existing Trade entry points only; no app root, dependency, workflow, geographic or stage change.
+
+## Three distinct grains
+
+- **Official U.S. market context:** the existing Earlier published issue selector controls a zero-baseline comparison of exact monthly values from the 21 reviewed original FT900 publications. “Compare original issues” contrasts the selected issue and fixed September 2026 first prints; the default remains August and September 2026. “Same month across releases” compares the selected month’s own value with that statistical month in the immediately following official issue, and the two matching original tables/audits are displayed below. The selector retains each actual publication date and printed (R) marker; August 2026 reads 5,645 and 5,643; March 2025 reads 5,666 and 5,722 in April, with no marker printed and the existing annual notice. No calculated delta, synthetic fill or spliced revised time series; YTD and Annual stay in the source tables, not on these monthly bars. This is a national broad Medical equipment end-use row (seasonally adjusted Census-basis USD millions), not a company, SKU, origin/destination, duty or shipment statistic. The existing incompatible search, record and jurisdiction guard remains.
+- **Archive evidence coverage:** the existing FDA Shipment Details archive disclosure has an offline year heatmap. All 12 calendar slots have a non-color text label, but only filenames in the pinned inventory open a receipt row. 66 ZIP plus member months and one member-only month are upstream-reported; 63 listed months are unknown, not zero. Outside the inventory is a separate state, not added to the listed denominator. Month details filter the existing table using the same exact rows; Show all restores focus and the listed-year table. The whole-source historical disclosure remains unaffected by company evidence search and jurisdiction scopes, as before. This app independently replayed none of the Shipment Details original months; the figure is source availability, not physical events, company attribution or refusal rates.
+- **Canonical FDA refusal lines:** `tradeRefusalRows(release,route)` is the separate shared-dashboard projection, reading only exact original-byte canonical FDA refusal records from the established route selector. It returns table-compatible cells for record, recorded date, evidence jurisdiction, reported manufacturer FEI, source publisher and locator, and the existing finding deep link with a table opener key. No alteration to app-root/legacy list mounting or exports in this lane; the coordinated shared surface can use it. No source or market rows unioned, or no-result interpreted as absence of trade.
+
+Bars have their exact text values in the figure and matching table/source readers below; archive tiles have accessible name/pressed state, actual listed rows, and no action for the unavailable scope. Controls use local view selection, do not change the shared URL/history, and remain usable without network. Table and chart will not silently use unverified dates or substitute a missing pair. No tariff, HTS assignment, inferred routes, geo/location changes, canonical changes, supporting exports, or public deployment.
+
+## Check exact preview
+
+```sh
+node --test tests/trade-analytics.test.mjs
+npm run validate && npm run build
+npx playwright test tests/trade-analytical-panels.spec.ts tests/ft900-jan-sep-2025.spec.ts tests/ft900-q4-2025.spec.ts tests/ft900-market-context.spec.ts tests/gk-trade-coverage-batch.spec.ts
+```
+
+The machine selector tests check all 21 distinct source vintages, explicit cutoff and rejected duplicate/invalid periods; 130 distinct listed archive months, outside-inventory and unknown statuses; and the exact canonical refusal search/route. Real 1440px/320px browser paths check keyboard mode/receipt selection, source details, Back, no added requests, narrow-screen overflow, and coexistence with the pre-existing calendar and Trade disclosures.

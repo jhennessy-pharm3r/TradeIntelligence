@@ -1,0 +1,28 @@
+# Enterprise dashboard implementation
+The dashboard mandate in [DOT_HANDOFF](../../DOT_HANDOFF.md), its [implementation directive](../LAWRENCE_DASHBOARD_NEXT_PHASE_2026-12-02.md) and [master issue #1](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1) governs this application. These analytical surfaces are additional ways into existing bounded records; the source archive, stable route names, release validation and canonical proof rules still apply.
+
+## Application scope
+| Page | Dashboard panel | Counting / conclusion boundary |
+| --- | --- | --- |
+| Executive | Six business-question KPIs/statuses, compact published coverage counts, six-topic distribution and decision prompts | Record count, source count and refusal-line count are distinct. Not a company footprint or shipment count. |
+| Organization | Record-type distribution and dated legal/role evidence | Reported role, registered address and actual operating site are different. No unverifiable owner or affiliation edge. |
+| Products | Catalogue, FDA device identity, FDA decisions and indexed inserts | REF observations are edition-scoped, and neither registered identity nor a row proves current market status, sales or formulation. |
+| Global trade | Exact FDA refusal-date distribution, upstream archive availability and separate national context | Not company shipments, origin, denominator, refusal rate, value or country-route inference. |
+| Trading partners | Admission matrix and reviewed lead context | Only a documented role **and** affirmative timestamped external independence can qualify. Open holds do not count as companies or network edges. |
+| Regulatory exposure | Dated U.S. hypothetical administrative topic matrix and scoped publication status | Not a Stago/REF compliance assessment or legal determination. |
+| Evidence library | Source-method coverage and existing source readers | Original-byte hash, official-index and first-party observations remain distinct. Supporting rows and canonical facts stay separate. |
+
+The app preserves `q`, `country`, `record`, previous navigation and browser history. The map uses separate `geo=ISO2` only on Overview, Organization and Global Trade; it is not the regulator/evidence jurisdiction selector `country`. Section-specific analytics use `at-*` deep links. On atlas pages, `geo` and the reviewed layer and submitted Atlas search are restored by browser Back and Forward. Pinpoint role tables and chart selection use the documented evidence jurisdiction instead. Context-only national statistics are shown only where the route is compatible. Default states and legacy hashes without these projections remain valid.
+
+The core charts use a local native SVG categorical distribution and native labeled controls. No network-backed charting dependency is needed for a small reviewed categorical cohort. Unknown is rendered as **Not measured**, not numerical zero. Where a bounded release does explicitly contain zero qualifying records, the display states that scope and does not use zero as proof of worldwide absence. Plot selections reveal the scope and open relevant existing routes; no shadow database is created.
+
+## Evidence drill-down and independent scope
+- The Evidence Library register keeps 110 published findings, 40 contributing sources (27 with verified originals), and six held role leads in separate views and downloads. Original bytes are not served in the register. Open row details show publisher, terms/access class, source locator and time grain.
+- The Product workspace shows selected, exact administrative cohorts; its 39 catalogue edition rows and 19 distinct reviewed REF strings are not the full canonical Products table. The canonical register remains available separately. The Canada, Brazil, Italy, Taiwan and AccessGUDID supporting rows have exact offline source details. Exported routes retain only allowlisted public identifiers, not page search, table search, atlas text or unrelated filters.
+- Trade keeps two exact FDA refusal lines, 67 of 130 upstream archive months, and 21 separate as-issued U.S. national trade releases. Neither the archive heatmap nor national comparison is a company shipment total, amount, origin/destination, or tariff result.
+- The offline Atlas uses pinned Leaflet 1.9.4 and licensed Natural Earth v5.1.1 generalized boundaries. It displays layers for address filing, separate supporting equipment registers, reported roles, FDA refusal reporting jurisdiction, and national market aggregates; verified operating sites, company shipment edges, upstream routes and hazard linkage remain unassessed. No external tiles, hosted assets or API key. Dated address observations and administrative activity do not imply operating status.
+
+## Verification
+`node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/enterprise-dashboard.test.mjs` exercises counts, restricted reference scope, and country/geography separation. The production Playwright spec `tests/enterprise-dashboard.spec.ts` exercises all seven entry points at 320, 375 and 1440 px while offline after initial load; confirms no horizontal document overflow/runtime or third-party requests; captures local screenshots; and checks selected overview drill, search/jurisdiction preservation and Back.
+
+This is a dashboard implementation gate, not a publication or client acceptance gate. The actual stage tree, approved pin workflow, served HTTPS verification and real participant/manual accessibility checks must be established separately. The artifact does not expand the canonical evidence or approved scope and does not modify ImportDemo or FacilityTest.
