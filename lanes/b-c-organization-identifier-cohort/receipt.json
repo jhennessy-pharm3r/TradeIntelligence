@@ -1,0 +1,139 @@
+{
+  "schema": "organization-administrative-identifier-cohort-v1",
+  "frozenRoster": {
+    "repository": "jhennessy-pharm3r/ImportDemo",
+    "commit": "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf",
+    "path": "data/stago/facility_registry.json",
+    "sha256": "1683bf718570305bf22a6d6c8e56eeb71cc433b3db613312a723ee9227cde997"
+  },
+  "coverage": {
+    "frozenRosterRows": 41,
+    "consideredLeadIds": 3,
+    "leadsWithBoundedEvidence": 2,
+    "heldLeadIds": 1,
+    "originalsSupportingObservations": 4,
+    "publishedAdministrativeObservations": 3,
+    "distinctPublishedAdministrativeIdentifiers": 5,
+    "verifiedOwnershipIntervals": 0,
+    "resolvedPhysicalSites": 0,
+    "qualifiedExternalPartners": 0,
+    "canonicalOrRuntimeChanges": 0
+  },
+  "originals": {
+    "brazil-dodf-2021.html": {
+      "url": "https://www.sinj.df.gov.br/sinj/TextoArquivoDiario.aspx?id_file=df1ce3b8-63d8-3939-aa40-37313ea689c2",
+      "status": 200,
+      "serverResponseDateUtc": "2026-12-02T14:04:53Z",
+      "publisher": "Diário Oficial do Distrito Federal (via SINJ)",
+      "mediaType": "text/html",
+      "bytes": 2062539,
+      "sha256": "4a86ab0f1a87c2376ddbc32611d27c9d152f0ef3a03414f457dd4312652a812e"
+    },
+    "brazil-official-gazette.html": {
+      "url": "https://www.sinj.df.gov.br/sinj/TextoArquivoDiario.aspx?id_file=6c7c8e2e-c992-3b62-845c-45d187e1db9d",
+      "status": 200,
+      "serverResponseDateUtc": "2026-12-02T14:03:36Z",
+      "publisher": "Diário Oficial do Distrito Federal (via SINJ)",
+      "mediaType": "text/html",
+      "bytes": 2121559,
+      "sha256": "3814ea606a6f87eb04311a0324dfe22b5bfc5c4b60fbe6e9cd2e2361afe5b2aa"
+    },
+    "swiss-zefix.json": {
+      "url": "https://lindas.admin.ch/query",
+      "status": 200,
+      "serverResponseDateUtc": "2026-12-02T14:03:41Z",
+      "publisher": "Federal Commercial Registry Office (Zefix), via Swiss Federal Archives LINDAS",
+      "mediaType": "application/sparql-results+json",
+      "bytes": 702,
+      "sha256": "cfb140b2ab109a43b2d436364b686ff4335eb877da9133ccf7eeb269b6bd3988",
+      "queryFile": "ch-name-location.rq"
+    },
+    "swiss-zefix-ids.json": {
+      "url": "https://lindas.admin.ch/query",
+      "status": 200,
+      "serverResponseDateUtc": "2026-12-02T14:04:52Z",
+      "publisher": "Federal Commercial Registry Office (Zefix), via Swiss Federal Archives LINDAS",
+      "mediaType": "application/sparql-results+json",
+      "bytes": 1813,
+      "sha256": "5f181850c2ed4ebf9b9f1d6b0d7a0c1e3ce2284391c460a23c7accf336b7f699",
+      "queryFile": "ch-identifier.rq"
+    }
+  },
+  "queryFiles": {
+    "ch-identifier.rq": "195a9c5fa345999755dba6144441dde4ca7a0ced7da2499f3376317fa2e08f86",
+    "ch-name-location.rq": "db54a733a3e80b624fa1226588147b7791a949303d9de035b1929de70f547534"
+  },
+  "observations": {
+    "brazil": [
+      {
+        "leadId": "STAGO-026",
+        "issue": "27",
+        "printedPage": 53,
+        "publicationDate": "2021-02-09",
+        "heading": "RESULTADO DE JULGAMENTO FINAL DO PREGÃO ELETRÔNICO Nº 43/2020 - UASG 926334",
+        "process": "00063-00001373/2019-18",
+        "nameAsPublished": "STAGO BRASIL COMERCIO, IMPORTAÇÃO E EXPORTAÇÃO DE PRODUTOS",
+        "cnpjAsPublished": "22.260.124/0002-20"
+      },
+      {
+        "leadId": "STAGO-026",
+        "issue": "75",
+        "printedPage": 54,
+        "publicationDate": "2023-04-20",
+        "heading": "EXTRATO DO SEXTO TERMO ADITIVO AO CONTRATO Nº 04/2021",
+        "process": "00063-00000960/2021-12",
+        "nameAsPublished": "STAGO BRASIL COMÉRCIO, IMPORTAÇÃO E EXPORTAÇÃO DE PRODUTOS DE DIAGNÓSTICOS LTDA.",
+        "cnpjAsPublished": "22.260.124/0001-49",
+        "amendmentSignatureDateAsReported": "2023-04-18"
+      }
+    ],
+    "switzerland": {
+      "leadId": "STAGO-037",
+      "registryLegalUnit": "https://register.ld.admin.ch/zefix/company/1030571",
+      "nameAsPublished": "Stago CH SA",
+      "registeredDomicileMunicipality": "Opfikon",
+      "registeredDomicilePostalLocality": "Glattbrugg",
+      "registeredDomicilePostcode": "8152",
+      "identifiers": {
+        "CHID": "CH66022310119",
+        "EHRAID": "1030571",
+        "UID": "CHE220463002"
+      },
+      "registryEffectiveDate": null
+    }
+  },
+  "decisions": [
+    {
+      "leadId": "STAGO-024",
+      "outcome": "held",
+      "reason": "ABN Lookup factual redistribution scope remains unresolved; exact separately disclosed NSW record and ASIC catalogue were unavailable in direct access. No Australian identifiers, dates or site are projected."
+    },
+    {
+      "leadId": "STAGO-026",
+      "outcome": "two_historical_gazette_notices",
+      "reason": "Two related CNPJ registration identifiers, not a Receita Federal registry extract. Do not merge their administrative roles or infer a precise directory-address join, branch designation, legal rename or corporate ownership."
+    },
+    {
+      "leadId": "STAGO-037",
+      "outcome": "one_exact_legal_unit",
+      "reason": "Three namespaced identifiers of one Swiss legal entity, with registered domicile only. Capture date is not an effective, incorporation or continuous status date."
+    }
+  ],
+  "reuse": {
+    "brazil": {
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm",
+      "basis": "Brazil Lei 9.610, articles 7 §2 and 8 IV/V/VI; selected names, keys, source locators and dates from official notice facts only, no original HTML, document expression, people, or neighboring records."
+    },
+    "switzerland": {
+      "url": "https://opendata.swiss/en/terms-of-use#terms_by",
+      "catalogueMetadata": "https://ckan.opendata.swiss/api/3/action/package_show?id=bestandsdaten-zum-kanton-zurich-aus-dem-zentralen-firmenindex-zefix-des-bundes",
+      "resourceId": "c154410f-7723-4e15-b790-6036f08ecee1",
+      "basis": "Attributed factual fields only: Federal Commercial Registry Office Zefix data, Switzerland Federal Archives LINDAS access and Zürich OGD resource scope. Federal metadata distinguishes the Provide-the-Source rights term from the legal-basis link; no named license or original metadata-byte receipt claimed. Not rights for the blocked commercial-register portal, raw originals or third-party assets.",
+      "federalDatasetMetadata": "https://register.ld.admin.ch/.well-known/dataset/foj-zefix",
+      "federalDatasetIdentifier": "foj-zefix@eidgenoessisches_amt_fuer_das_handelsregister_ehra",
+      "federalDatasetGraph": "https://lindas.admin.ch/foj/zefix",
+      "federalDatasetRights": "https://ld.admin.ch/vocabulary/TermsOfUse/Provide-the-Source",
+      "federalDatasetLegalBasis": "https://www.bj.admin.ch/bj/de/home/wirtschaft/handelsregister/rechtsgrundlagen.html"
+    }
+  }
+}
