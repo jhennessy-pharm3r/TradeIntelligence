@@ -90,9 +90,9 @@ test('production excludes source-only controls, report links, documents and leav
   const codes=files.filter(p=>p.endsWith('.js')).map(p=>readFileSync('dist/'+p,'utf8')).join('');
   const markers=['0006510732','d9f8f87ed7469983fffcec20b296c173a036c472765cf7de28f04a7e62e2b722'];
   expect(markers.every(m=>codes.includes(m))).toBe(true);
-  expect(['ARR2024-080_0.pdf','negativeControl','registeredMunicipalityAsFiled',
+  expect(['ARR2024-080_0.pdf','directDirectoryHttpStatus','separateSiret',
     'matchingOrdinaryCaptures','annexe6b-d_2024_143-listes-zae.pdf','www.georisques.gouv.fr/cgu',
-    '0a77a28c0e3f3ac9344761547a4c5b1f9d11c1770e842fd4ba938b8e682f5d2e'].every(m=>!codes.includes(m))).toBe(true);
+    '0a77a28c0e3f3ac9344761547a4c5b1f9d11c1770e842fd4ba938b8e682f5d2e'].filter(m=>codes.includes(m))).toEqual([]);
   expect(files.some(p=>/\.(pdf|zip)$/.test(p))).toBe(false);
   expect(readFileSync('dist/data/release.json')).toEqual(readFileSync('public/data/release.json'));
 });
