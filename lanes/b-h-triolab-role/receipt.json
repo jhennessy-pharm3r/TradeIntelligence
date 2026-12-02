@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "0.1",
+  "retrievedOn": "2026-12-02",
+  "sources": {
+    "compact.html": {
+      "url": "https://www.triolab.fi/tuotevalikoima/sta-compact-max-hyytymisanalysaattori/",
+      "bytes": 49163,
+      "sha256": "200f05642102576742d18674133d00b715a5b86982aa829b515ff1124d021266",
+      "capturedAtUtc": "2026-12-02T01:19:23Z"
+    },
+    "category.html": {
+      "url": "https://www.triolab.fi/en/product-categories/coagulation-analysis/",
+      "bytes": 45769,
+      "sha256": "3e140777be26ff0602967f41a695dde5fd3c3ddb1018427c1d26b0007c9483c4",
+      "capturedAtUtc": "2026-12-02T01:20:11Z"
+    },
+    "company.html": {
+      "url": "https://www.triolab.fi/en/legal-and-privacy-statement/",
+      "bytes": 43468,
+      "sha256": "f7bc431ff1849fbdfb3bb788ee1e71ef2295a94274e28b8902cab2960ab2a3e2",
+      "capturedAtUtc": "2026-12-02T01:19:23Z"
+    },
+    "addlife.pdf": {
+      "url": "https://www.add.life/media/2pbl1ybt/addlife-annual-report-2025.pdf",
+      "bytes": 24944358,
+      "sha256": "6f8794415dc0fe3d96f795983f2c3b7a31a988c5704aabdbf28e3ff8a69b575a",
+      "capturedAtUtc": "2026-12-02T01:19:38Z"
+    },
+    "ted.xml": {
+      "url": "https://ted.europa.eu/en/notice/136730-2026/xml",
+      "bytes": 20216,
+      "sha256": "c46b75c798ef6971ef678a3248ea495499c79cd21872d011af4635873be29d9f",
+      "capturedAtUtc": "2026-12-02T01:20:13Z"
+    },
+    "ted-signed.pdf": {
+      "url": "https://ted.europa.eu/et/notice/136730-2026/pdfs",
+      "bytes": 155270,
+      "sha256": "753fdf0850f8f969fd6ae8f32d11be8fe003f944bd3dd7d8cf2f67b95b336c82",
+      "capturedAtUtc": "2026-12-02T01:20:47Z"
+    }
+  },
+  "rights": {
+    "tedPolicyUrl": "https://ted.europa.eu/en/legal-notice",
+    "tedAttribution": "Publications Office of the European Union, TED 136730-2026 (OJ S 40/2026).",
+    "firstPartyScope": "Facts and locators only. No corporate page, report or licensed material redistribution asserted."
+  },
+  "projection": {
+    "sellerListing": {
+      "entityAsShown": "Triolab Oy",
+      "firstPartyBusinessId": "0629706-0",
+      "listingLabel": "STA Compact Max",
+      "brandMention": "Stago",
+      "listingPagePublishedMetadata": "2021-11-02T11:33:08+00:00",
+      "listingPageModifiedMetadata": "2026-11-17T11:24:31+00:00",
+      "legalIdentityLocator": "Legal and privacy statement, section 1 Data controller",
+      "categoryCorroboration": "Coagulation analysis",
+      "datedCommercialRoleFromListing": null
+    },
+    "reportPeriodOwnership": {
+      "reportingCompany": "AddLife AB (publ)",
+      "reportingYear": 2025,
+      "noteNumber": 19,
+      "physicalPage": 130,
+      "printedPage": 128,
+      "entityAsShown": "Triolab Oy",
+      "indirectOwnershipPercentAsReported": 100,
+      "distinctSimilarRows": [
+        "Triolab AB",
+        "Triolab (Baltics) Oy"
+      ],
+      "ownershipIntervalVerified": null
+    },
+    "estoniaPublicAward": {
+      "publicationNumber": "136730-2026",
+      "sourceJurisdiction": "EE",
+      "buyerAsShown": "sihtasutus Tartu Ülikooli Kliinikum",
+      "winnerAsShown": "Triolab Oy",
+      "winnerIdAsShown": "06297060",
+      "winnerOrganizationPointer": "ORG-0004",
+      "lotPointer": "LOT-0000",
+      "tenderPointer": "TEN-0001",
+      "contractPointer": "CON-0001",
+      "awardSubjectEquipmentAsShown": "STAR Max (Stago)",
+      "contractConclusionDateAsReported": "2026-02-19+02:00",
+      "noticeDispatchDateAsReported": "2026-02-25+02:00",
+      "noticePublicationDateAsReported": "2026-02-26+01:00",
+      "contractScopedWinnerDecisionDate": null,
+      "legacyTopLevelAwardDateExcluded": true
+    },
+    "admission": {
+      "sameFinnishLegalEntity": true,
+      "ownershipAtAwardDateVerified": false,
+      "directStagoCommercialCounterpartyVerified": false,
+      "addTradingPartner": false
+    }
+  }
+}
