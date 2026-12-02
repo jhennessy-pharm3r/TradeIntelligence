@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import test from 'node:test';
+import {regulatorySourceRows as rows} from '../src/regulatory-source-register-data.ts';
+import {blankFilters,coverageMatrix,fields,sourceExport,sourceFilter,validateSourceMetadata} from '../src/regulatory-source-register.ts';
+const filter=(partial)=>sourceFilter(rows,{...blankFilters,...partial});
+const byId=id=>rows.find(r=>r.id===id);
+const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url)));
+test('fixed register metadata reconciles and receipt paths exist; it admits no applicability interval',()=>{
+ assert.equal(rows.length,25);
+ assert.equal(new Set(rows.map(r=>r.jurisdiction)).size,9);
+ assert.equal(new Set(rows.map(r=>r.topic)).size,7);
+ assert.deepEqual(Object.fromEntries(['replayed','index','rights','access','referral'].map(k=>[k,filter({coverage:k}).length])),
+  {replayed:14,index:1,rights:1,access:2,referral:7});
+ for(const r of rows){
+  assert.deepEqual([r.effectiveFrom,r.effectiveThrough],[null,null]);
+  assert.ok(readFileSync(new URL('../'+r.receipt,import.meta.url)).length>0);
+ }
+ const safe=read('lanes/f-administrative/reference.json');
+ const official=new Set(JSON.stringify(safe).match(/https:[^"]+/g));
+ for(const r of filter({coverage:'referral'})){
+  assert.ok(official.has(r.source));assert.equal(r.grain,'Agency overview, not a control list');
+  assert.equal(r.edition,null);assert.equal(r.automation,'manual');
+ }
+});
+test('source filters intersect exactly and matrix uses filtered source slices, not claim or authority population',()=>{
+ assert.deepEqual(filter({jurisdiction:'CA',topic:'device'}).map(r=>r.id),['ca-mdall']);
+ assert.deepEqual(filter({jurisdiction:'CA',coverage:'index'}).map(r=>r.id),['ca-mdel-index']);
+ assert.equal(filter({jurisdiction:'US',query:'15057456'}).length,0);
+ assert.equal(filter({query:'15057456'})[0].id,'kr-mfds');
+ const matrix=coverageMatrix(filter({jurisdiction:'CA'}));
+ assert.equal(matrix.length,3);
+ assert.equal(matrix.flatMap(row=>Object.values(row.counts)).reduce((a,b)=>a+b,0),3);
+ assert.equal(coverageMatrix(filter({query:'NO-MATCH'})).length,0);
+});
+test('reject nonmetadata, unsafe source URLs, bad dates, duplicate IDs and any applicability interval',()=>{
+ for(const patch of [{compound:'not in schema'},{effectiveFrom:'2026-12-02'},{source:'javascript:1'},{source:'https://user@example.test/'},
+  {reviewedOn:'2026-02-30'},{jurisdiction:'XX'},{receipt:'lanes/../private.json'},{automation:'adapter',coverage:'referral'}]){
+   assert.throws(()=>validateSourceMetadata([{...rows[0],...patch}]),/Invalid regulatory source metadata/);
+ }
+ assert.throws(()=>validateSourceMetadata([rows[0],rows[0]]),/Invalid/);
+});
+test('downloads accept exact public IDs only, omit search and extra fields, and retain unknown as null in JSON',()=>{
+ const r=byId('ca-mdall'), des='PRIVATE ANALYST QUERY=sentinel';
+ const out=sourceExport([{...r,private:des}],['ca-mdall','not-reviewed',des,'ca-mdall']);
+ const exported=JSON.parse(out.json);
+ assert.equal(out.count,1);assert.equal(exported.sources.length,1);
+ assert.deepEqual(Object.keys(exported.sources[0]),fields);
+ assert.equal(exported.sources[0].effectiveFrom,null);assert.equal(exported.sources[0].edition,null);
+ assert.doesNotMatch(out.json+out.csv,/PRIVATE ANALYST QUERY|not-reviewed/);
+ assert.match(sourceExport([{...r,title:'  =2+2'}],[r.id]).csv,/"'  =2\+2"/);
+});
