@@ -1,4 +1,4 @@
-# Current status — 2026-12-01
+# Current status — 2026-12-02
 
 **Phase: first bounded public demo deployed and verified; cumulative bounded demo staged, awaiting manual Pages dispatch. Not client-ready.**
 
@@ -56,7 +56,7 @@
 - [#72](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/72) makes Health Canada equipment metadata available under Products as supporting evidence only. [Exact landed QA at `10c6682`](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7331234263) verified 85 JavaScript, 58 Python, 8 FDA engine and 64 production Chromium tests, plus reproducible replay and four exact build assets. The same-tab 320 px Pakistan/Canada scope check passed.
 - [#73](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/73) verified three bounded Anvisa equipment-registration rows and one quarantined CSV line. [#74](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/74) adds the separate Brazil Products reader. The two family-labelled registrations remain distinct. Neither implies a specific variant, site, customs movement, or current authorization.
 - [#75](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/75) verified company 482053’s Irish CRO name change, separate from company registration, Gazette issue and the Trinity business-assets transaction. [#76](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/76) adds supporting evidence on the exact Organization record. [Candidate QA](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7331592818) passed 93 JavaScript and 68 production Chromium, manifest `cdff7a87678429c4bf0587afbc84c478e7aeb122d89f838ec1db94154bf3da61`. No current owner, status or site conclusion.
-- These additions do not change the canonical release or exports. None is deployed by the staged or live public demo.
+- These additions do not change the canonical release or exports. Neither the staged candidate nor the live public demo contains these additions.
 
 ## Next actions
 1. Review the latest exact branches and CI from issue #1 before making new changes.
