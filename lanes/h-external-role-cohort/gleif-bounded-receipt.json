@@ -1,0 +1,120 @@
+{
+  "publisher": "Global Legal Entity Identifier Foundation",
+  "rights": "CC0 1.0",
+  "rightsUrl": "https://www.gleif.org/en/meta/lei-data-terms-of-use",
+  "observedOn": "2026-12-02",
+  "sourceRecords": [
+    {
+      "id": "triolab",
+      "url": "https://api.gleif.org/api/v1/lei-records/549300Q55HMLLB080N20",
+      "bytes": 2551,
+      "sha256": "4705ef34d0fa95e42f0dc70629f4aad7b8621a6b60986883f42f3ec5f4ff09fa"
+    },
+    {
+      "id": "direct-edge",
+      "url": "https://api.gleif.org/api/v1/lei-records/549300Q55HMLLB080N20/direct-parent-relationship",
+      "bytes": 1231,
+      "sha256": "f482c4f258217d848bf58c61b69b16fcd86eabb332e1f81aefde195ae5d96c1b"
+    },
+    {
+      "id": "ultimate-edge",
+      "url": "https://api.gleif.org/api/v1/lei-records/549300Q55HMLLB080N20/ultimate-parent-relationship",
+      "bytes": 1235,
+      "sha256": "473623f857b5d7d5a4b094f82ed768a5cfd17ff8eb962395445c8b16d69cecdc"
+    },
+    {
+      "id": "direct-parent",
+      "url": "https://api.gleif.org/api/v1/lei-records/549300Q55HMLLB080N20/direct-parent",
+      "bytes": 2912,
+      "sha256": "cda5e791120c82d41cfd7c3a5b991e3091cc8da278b2025a8712ef8aebb479cc"
+    },
+    {
+      "id": "ultimate-parent",
+      "url": "https://api.gleif.org/api/v1/lei-records/549300Q55HMLLB080N20/ultimate-parent",
+      "bytes": 3142,
+      "sha256": "985aa0a655486b80626803f06aa3a69ff4b4c77b1f64cb5b90ec41360dc3fcd3"
+    }
+  ],
+  "entities": [
+    {
+      "lei": "549300Q55HMLLB080N20",
+      "legalName": "Triolab Oy",
+      "registeredAs": "0629706-0",
+      "registrationStatus": "LAPSED",
+      "entityStatus": "ACTIVE",
+      "lastUpdateDate": "2023-08-09T11:46:00Z",
+      "identityCorroborationLevel": "FULLY_CORROBORATED"
+    },
+    {
+      "lei": "549300WHOZQQ71Q7E952",
+      "legalName": "AddLife Development AB",
+      "registeredAs": "556490-8373",
+      "registrationStatus": "LAPSED",
+      "entityStatus": "ACTIVE",
+      "lastUpdateDate": "2026-03-16T00:00:44Z",
+      "identityCorroborationLevel": "FULLY_CORROBORATED"
+    },
+    {
+      "lei": "5493005T3M7CD7XWE013",
+      "legalName": "AddLife AB",
+      "registeredAs": "556995-8126",
+      "registrationStatus": "ISSUED",
+      "entityStatus": "ACTIVE",
+      "lastUpdateDate": "2026-02-10T12:06:00Z",
+      "identityCorroborationLevel": "FULLY_CORROBORATED"
+    }
+  ],
+  "relationships": [
+    {
+      "recordId": "549300Q55HMLLB080N20|LEI|IS_DIRECTLY_CONSOLIDATED_BY|22|9a15a91c0750219a4c14a60ade6d284d4c6acfc10dd395f89e307de922f51137|",
+      "childLei": "549300Q55HMLLB080N20",
+      "parentLei": "549300WHOZQQ71Q7E952",
+      "type": "IS_DIRECTLY_CONSOLIDATED_BY",
+      "reportedRelationshipStatus": "ACTIVE",
+      "relationshipRegistrationStatus": "LAPSED",
+      "lastUpdateDate": "2023-08-09T11:46:00Z",
+      "corroborationLevel": "ENTITY_SUPPLIED_ONLY",
+      "periods": [
+        {
+          "type": "ACCOUNTING_PERIOD",
+          "startDate": "2017-01-01T00:00:00Z",
+          "endDate": "2017-12-31T00:00:00Z"
+        },
+        {
+          "type": "RELATIONSHIP_PERIOD",
+          "startDate": "2019-01-07T00:00:00Z",
+          "endDate": null
+        }
+      ]
+    },
+    {
+      "recordId": "549300Q55HMLLB080N20|LEI|IS_ULTIMATELY_CONSOLIDATED_BY|20|e81b5df312a9ce19a53ca1f9cb6a674d43d59d59c5e12926bbc897cba0f9354b|",
+      "childLei": "549300Q55HMLLB080N20",
+      "parentLei": "5493005T3M7CD7XWE013",
+      "type": "IS_ULTIMATELY_CONSOLIDATED_BY",
+      "reportedRelationshipStatus": "ACTIVE",
+      "relationshipRegistrationStatus": "LAPSED",
+      "lastUpdateDate": "2023-08-09T11:46:00Z",
+      "corroborationLevel": "ENTITY_SUPPLIED_ONLY",
+      "periods": [
+        {
+          "type": "ACCOUNTING_PERIOD",
+          "startDate": "2017-01-01T00:00:00Z",
+          "endDate": "2017-12-31T00:00:00Z"
+        },
+        {
+          "type": "RELATIONSHIP_PERIOD",
+          "startDate": "2019-01-07T00:00:00Z",
+          "endDate": null
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Consolidation is not shareholding percentage or a certified equity ownership chain.",
+    "A reported ACTIVE relationship with LAPSED registration is not refreshed affirmative evidence of a current relationship.",
+    "An accounting period is not a relationship period.",
+    "An open-ended period is not proof that the relationship holds at the commercial role date.",
+    "This source does not establish a Stago commercial role."
+  ]
+}

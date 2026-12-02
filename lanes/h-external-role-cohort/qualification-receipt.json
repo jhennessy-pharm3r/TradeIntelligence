@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-02",
+  "intent": "Gaps and exact identifiers only; no Trading Partners admission",
+  "sourcePins": {
+    "public/data/release.json": "ac39e06fb10e47ce14a5e444659dcc628f0b8eaf7f5fbfc928a5ae39bda4a644",
+    "lanes/b-h-market/observations.json": "ed92c2a59b97e6531ecc153c88dcb24c1093c874159f76c9f914035f1a1780d7",
+    "lanes/b-c-h-j-drap-role/receipt.json": "3fa1bc9e89f65065bf60b51de5a159ff16d5505f585d4c03bb4b38cb324904c0",
+    "lanes/b-h-pakistan-cuin/receipt.json": "2ac561d6eb12e2bd4406ce0efb7ed7de2d8b800ab616381d20bb95bb143372a5",
+    "lanes/b-h-triolab-role/receipt.json": "1b1e41efee280773acb94f451a75919f27b75b73f12251597de6de98c70b63c8",
+    "lanes/b-parent/observations.json": "0b1c0da6752de798cc59203d187245ebcf2f565d760fb50ef648a0b5c6e1d9e5",
+    "lanes/h-i-akers-distribution/receipt.json": "3654740219818705d0b42862543f4ab86989ee7d27795f5e93ec7e360099b393"
+  },
+  "franceSameNameControl": {
+    "publisher": "INSEE Sirene identity fields via French government Search API",
+    "rights": "Etalab Open Licence version 2.0 for underlying INSEE Sirene identity fields",
+    "rightsUrl": "https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret",
+    "records": [
+      {
+        "siren": "451465231",
+        "legalName": "SD INNOVATION",
+        "administrativeCreationDate": "2004-01-01",
+        "registeredSeatSiret": "45146523100046",
+        "registeredSeatMunicipality": "FROUARD",
+        "source": {
+          "url": "https://recherche-entreprises.api.gouv.fr/search?q=451465231&per_page=1",
+          "bytes": 3283,
+          "sha256": "cd38cb818a3653f9a3bbebdc8be54d8d0b03f9483436598dad756276fdf51d9b"
+        }
+      },
+      {
+        "siren": "993815505",
+        "legalName": "SD INNOVATION",
+        "administrativeCreationDate": "2025-11-07",
+        "registeredSeatSiret": "99381550500017",
+        "registeredSeatMunicipality": "NEUILLY-SUR-SEINE",
+        "source": {
+          "url": "https://recherche-entreprises.api.gouv.fr/search?q=993815505&per_page=1",
+          "bytes": 3194,
+          "sha256": "97e1d8a61a5f3772b116fcdb8a7faca1c79262cc33bb948285b7f5cdffeb6d2a"
+        }
+      }
+    ],
+    "limitation": "An exact matching string is compatible with two different legal identifiers; no control or foreign source join follows."
+  },
+  "gleifReceipt": "gleif-bounded-receipt.json",
+  "reviewedLeadCount": 6,
+  "admittedTradingPartnerCount": 0,
+  "leads": [
+    {
+      "id": "pk-martin-dow-specialities",
+      "leadJurisdiction": "PK",
+      "roleEvidenceJurisdictions": [
+        "PK"
+      ],
+      "roleReceipts": [
+        "drap-mdb-92-p6-r6-roles",
+        "drap-mdb-93-p27-r20-roles",
+        "drap-mdb-93-p27-r21-roles"
+      ],
+      "roleStatus": "dated-regulator-importer-rows",
+      "roleDates": [
+        "2025-06-30",
+        "2025-07-16"
+      ],
+      "dateType": "board-meeting",
+      "identityStatus": "held-establishment-to-legal-id-join",
+      "sourceScopedIds": [
+        {
+          "kind": "DRAP establishment key",
+          "value": "ELI-00160"
+        },
+        {
+          "kind": "SECP historical printed CUIN",
+          "value": "63262"
+        },
+        {
+          "kind": "same-CUIN candidate as self-reported",
+          "value": "0063262"
+        }
+      ],
+      "ownershipStatus": "held-no-date-covering-control",
+      "reuseStatus": "retained-primary-role-facts-and-bibliographic-pointers-only",
+      "nextProof": "Official record joining the 2025 DRAP name and establishment key to the legal CUIN and dated controlling entity, not the historical share-acquisition list alone."
+    },
+    {
+      "id": "sa-mediserv",
+      "leadJurisdiction": "SA",
+      "roleEvidenceJurisdictions": [
+        "SA"
+      ],
+      "roleReceipts": [
+        "evidence-sfda-sa-07-09-25-1038",
+        "evidence-sfda-sa-09-02-26-1249"
+      ],
+      "roleStatus": "dated-regulator-combined-role",
+      "roleDates": [
+        "2025-09-14",
+        "2026-02-15"
+      ],
+      "dateType": "notice-publication",
+      "identityStatus": "held-brand-and-affiliate-name-collision",
+      "sourceScopedIds": [
+        {
+          "kind": "SFDA alert",
+          "value": "SA-07-09-25-1038"
+        },
+        {
+          "kind": "SFDA alert",
+          "value": "SA-09-02-26-1249"
+        }
+      ],
+      "ownershipStatus": "held-corporate-statements-differ-in-subject-and-scope",
+      "reuseStatus": "retained-regulator-facts-and-corporate-bibliographic-pointers-only",
+      "nextProof": "A date-covering Saudi public registration or ownership filing distinguishing the SFDA-listed firm from the Stago affiliate and showing whether a distinct holder or successor is actually involved."
+    },
+    {
+      "id": "vn-medigroup-vietnam",
+      "leadJurisdiction": "VN",
+      "roleEvidenceJurisdictions": [
+        "VN"
+      ],
+      "roleReceipts": [
+        "role-medigroup-authorization-2024",
+        "role-medigroup-submits-00801"
+      ],
+      "roleStatus": "limited-authorized-registration-and-separate-filing",
+      "roleDates": [
+        "2024-10-25",
+        "2026-04-29"
+      ],
+      "dateType": "letter-and-filing-distinct",
+      "identityStatus": "held-company-filing-key-only",
+      "sourceScopedIds": [
+        {
+          "kind": "2026-09-11 disclosed company tax-or-permit field",
+          "value": "0312949234"
+        },
+        {
+          "kind": "health-portal platform submitter key",
+          "value": "2370"
+        },
+        {
+          "kind": "health-portal declaration ID for the disclosed company ID",
+          "value": "701567"
+        }
+      ],
+      "ownershipStatus": "held-no-date-covering-control",
+      "reuseStatus": "bibliographic-metadata-and-bounded-administrative-locator-only",
+      "nextProof": "An official company extract for the exact legal identifier with ownership as of each role date. Neither the filing identifier nor the letter proves external status, distributorship or a customs role."
+    },
+    {
+      "id": "fr-sd-innovation",
+      "leadJurisdiction": "FR",
+      "roleEvidenceJurisdictions": [
+        "VN",
+        null
+      ],
+      "roleReceipts": [
+        "partner-sd-makes-58832",
+        "partner-stago-distributes-aggregometer"
+      ],
+      "roleStatus": "family-page-and-dated-manufacturer-role",
+      "roleDates": [
+        "2019-08-01",
+        "2026-05-26"
+      ],
+      "dateType": "page-update-and-filing-distinct",
+      "identityStatus": "held-same-name-negative-control",
+      "sourceScopedIds": [
+        {
+          "kind": "French manufacturer lead SIREN",
+          "value": "451465231"
+        },
+        {
+          "kind": "different same-name French SIREN",
+          "value": "993815505"
+        }
+      ],
+      "ownershipStatus": "held-no-date-covering-control",
+      "reuseStatus": "sirene-identity-fields-open-licence-and-role-bibliographic-pointers",
+      "nextProof": "A primary controlling-owner record with exact SIREN and dated coverage, and documentary scope for the applicable legal Stago commercial actor; the name alone cannot bridge systems."
+    },
+    {
+      "id": "fi-triolab-oy",
+      "leadJurisdiction": "FI",
+      "roleEvidenceJurisdictions": [
+        "EE",
+        null
+      ],
+      "roleReceipts": [
+        "ted:136730-2026:LOT-0000:CON-0001"
+      ],
+      "roleStatus": "hospital-procurement-and-separate-self-reported-cooperation",
+      "roleDates": [
+        "2026-02-19"
+      ],
+      "dateType": "tender-contract-conclusion-not-stago-contract",
+      "identityStatus": "verified-at-role-grain",
+      "sourceScopedIds": [
+        {
+          "kind": "Finland Business ID",
+          "value": "0629706-0"
+        },
+        {
+          "kind": "GLEIF legal entity identifier",
+          "value": "549300Q55HMLLB080N20"
+        }
+      ],
+      "ownershipStatus": "held-lapsed-accounting-consolidation-and-fy2025-point",
+      "reuseStatus": "gleif-cc0-ted-attribution-and-corporate-bibliographic-pointers",
+      "nextProof": "An exact Stago counterparty/role and date in an eligible dated record, with unambiguous affirmative external control on that date. Do not promote a hospital buyer or lapsed GLEIF record."
+    },
+    {
+      "id": "us-akers-biosciences",
+      "leadJurisdiction": "US",
+      "roleEvidenceJurisdictions": [
+        "US"
+      ],
+      "roleReceipts": [
+        "RNS:8393I",
+        "SEC:000149315218009983",
+        "SEC:000149315218011834"
+      ],
+      "roleStatus": "issuer-reported-arrangement-counterparty-unresolved",
+      "roleDates": [
+        "2018-03-26"
+      ],
+      "dateType": "announcement-not-contract-date",
+      "identityStatus": "held-stago-inc-versus-sa",
+      "sourceScopedIds": [
+        {
+          "kind": "issuer SEC CIK",
+          "value": "0001321834"
+        }
+      ],
+      "ownershipStatus": "held-no-date-covering-control",
+      "reuseStatus": "document-locators-and-retained-factual-summaries-only",
+      "nextProof": "A lawful public filed exhibit or transaction record resolving the specific Stago legal counterparty and evidence identifying the historical control relationship on that date."
+    }
+  ]
+}
