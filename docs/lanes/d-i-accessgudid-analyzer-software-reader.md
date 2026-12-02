@@ -1,0 +1,11 @@
+# D/I: separate analyzer and desktop viewer label evidence
+
+[Master tracker claim](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7342772474) · [reviewed #154 source-only receipt](d-i-accessgudid-hemosonics-equipment.md).
+
+**Products & materials → AccessGUDID equipment and software labels** now shows six selected supporting records: the prior four and two additional exact original-backed administrative records. Examples: `#/products?q=00850003761039&country=US` for the analyzer or `#/products?q=00850003761107&country=US` for desktop viewer software. The shared filed brand gives two independently named cards, not a model, compatibility, company or device relationship. Search also accepts the exact public record key, displayed metadata and filed catalogue number where present. Alias, out-of-scope records, other markets and empty results stay distinct.
+
+Each row retains original date and version grain, exact as-filed labeler, and model/catalogue fields (explicit null for the analyzer; identical filed values in two distinct fields for the software). Optional original audit is readable offline. The minimal runtime JSON excludes raw originals and the full source receipt, descriptors beyond generic kind, other candidate records, site/market/registration data, trade and current status claims. It does not affect the frozen earlier parity checkpoint, canonical release, metrics, exports or routing.
+
+Run `npm run validate && npm test && npm run build`, then `npx playwright test tests/accessgudid-analyzer-software-reader.spec.ts tests/accessgudid-destiny-reader.spec.ts tests/accessgudid-tcoag-equipment-reader.spec.ts`. The two new rows are verified against exact source projections with original locators, native Back/Forward, keyboard and network-off browser checks at 1440/320. No workflow, candidate, stage or live changes.
+
+Replay the read-only current-view comparison with `node scripts/audit-importdemo-udi-parity.mjs /path/to/ImportDemo`. Against the unchanged frozen 162, the current reader matches 11 canonical pairs and six supporting pairs (new frozen ordinals 99 and 100). The earlier #156 result stays a historical checkpoint with four supporting pairs. The replay compares both exact fields; a matched DI with the wrong public key is not a match.
