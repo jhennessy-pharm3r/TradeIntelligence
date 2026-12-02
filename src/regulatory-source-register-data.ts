@@ -48,7 +48,7 @@ export const regulatorySourceRows=Object.freeze(validateSourceMetadata([
   'Reviewed fixed archive cohort; no individual detail page for these rows.','Dates and codes do not establish current status.',
   {automation:'adapter',format:'ZIP / delimited text',reviewedOn:null}),
  item('us-fda-enforcement','FDA Enforcement Report companions','US','FDA','safety','https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/enforcement-reports',
-  'lanes/c-g-fda-enforcement/enforcement-report-receipt.json','One product report, not an overall event','Recall product report identifier','Seven exact report companions',
+  'FDA Enforcement Reports, one matched device recall result','One product report, not an overall event','Recall product report identifier','Seven exact report companions',
   'Previously reviewed recall product rows only.','No independent FEI, site, current status or procedure.',{automation:'adapter',cadence:'Weekly reports',reviewedOn:null}),
  item('us-fda-shipment-access','FDA Shipment Details archive access','US','FDA','customs',
   'https://www.fda.gov/about-fda/performance-data/fda-data-dashboard','lanes/g-shipment-upstream-reconciliation/receipt.json',
