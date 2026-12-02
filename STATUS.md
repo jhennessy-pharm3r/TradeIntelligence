@@ -34,6 +34,11 @@
 - Exact integrated runtime source `c6ffa7acfaa66c9e2a5eabdb95d08079eafbe8e5` replayed byte-for-byte and passed 65 JavaScript, 8 FDA engine, 39 Python, and 49 production Chromium tests; all four build assets matched the local manifest `fa0daea7c6131a389db9f2396e881183eb13f205becc49564d90a9669613630f`. This is local build verification, not live site verification or human acceptance.
 - None of these main-branch increments changed the pinned cumulative Pages artifact or the public site.
 
+## Evidence Library parity after runtime qualification
+- [#58](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/58) restores keyboard focus on Close and Back, including nested evidence and Source Register paths, without changing shareable filters. This is Chromium keyboard coverage, not a manual assistive-technology audit.
+- [#59](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/59) downloads scoped public finding metadata as CSV and JSON, including exact source identifiers and locators. This excludes legacy full data exports, raw documents and any separate reader. No map equivalence is claimed.
+- Combined runtime `2f86ee02d23a5a10f72c961ced94bd4ef56350fd`: 69 JavaScript and 57 production Chromium tests passed; the build used the same evidence release. Local manifest `5421379460d7b00bac010da60f0a7638e7388ff6396fe60b2dc5f28814eb2bb0`. See the [exact tracker receipt](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7330179456). The queue and live site are unchanged.
+
 ## Next actions
 1. Review the latest exact branches and CI from issue #1 before making new changes.
 2. Publish the presently pinned demo via its manual workflow, then verify exact live assets and the in-app views. Keep publishing status separate from the newer main-branch source.
