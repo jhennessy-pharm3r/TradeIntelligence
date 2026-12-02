@@ -6,7 +6,10 @@ import type {Release,Route} from './model';
 export function MaterialEvidence({release,route}:{release:Release;route:Route}){
   const rows=materialEvidence(release,route);
   if(!rows.length)return null;
-  return <div data-hardware-material-register><AnalyticalTable id={materialTableId} title="Documented hardware materials"
+  return <div data-hardware-material-register>
+    <p><a href="#/regulation?country=US">Read the U.S. administrative evidence checklist</a>. General comparison only.
+      These Vietnam-indexed hardware descriptions do not establish U.S. applicability, an exact device match, complete composition, or an invoice. No evidence is carried into the checklist.</p>
+    <AnalyticalTable id={materialTableId} title="Documented hardware materials"
     rows={rows} columns={materialColumns} facets={materialFacets}
     scope={{cohort:'supporting',grain:'One exact accessory REF × documented material × indexed source page',
       releaseId:release.releaseId,context:{evidenceJurisdiction:'VN',publisher:insertSource.publisher,

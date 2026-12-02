@@ -1,5 +1,5 @@
 import {useState, type FormEvent} from 'react';
-import {dataset, screenAdministrative, type Citation, type EvidenceState, type Status} from '../lanes/f-administrative/screen.mjs';
+import {administrativeDateCoverage, administrativeOriginalIssuance, dataset, screenAdministrative, type Citation, type DateVersion, type EvidenceState, type Status} from '../lanes/f-administrative/screen.mjs';
 import './fda-role-screen.css';
 
 const stateLabels: Record<EvidenceState,string> = {
@@ -21,15 +21,18 @@ const labels: Record<string,string> = {
 };
 const sources = new Map(dataset.sources.map(source => [source.id, source]));
 
-function SourceDetails({sourceId, locator, summary}: Omit<Citation,'summary'> & {summary?:string}){
+function SourceDetails({sourceId, locator, summary, version}: Citation & {version:DateVersion}){
+  const observed=version.kind==='editorial-observation'&&version.sourceId===sourceId?version.observation:null;
+  const contextOnly=version.kind==='editorial-observation'&&!observed;
   const source = sources.get(sourceId);
   if (!source) return null;
   return <li>
     {summary&&<><span>{summary}</span><br/></>}
     <span>{source.publisher} · {locator}</span>
-    <br/><span>{source.snapshotDate?'Reviewed text as of ':'Captured '}{source.snapshotDate??source.capturedOn}.
+    <br/><span>{observed?`eCFR text observed on ${observed.observedOn}.`:
+      `${contextOnly?'FDA context only, not used to date the selected rule text. ':''}Captured ${source.capturedOn}.`}
     {source.displayedVintage&&' Agency page date: '+source.displayedVintage+'.'}</span>
-    <br/><a href={source.url} target="_blank" rel="noreferrer">{source.title} (new tab)</a>
+    <br/><a href={observed?.auditUrl??source.url} target="_blank" rel="noreferrer">{source.title} (new tab)</a>
   </li>;
 }
 
@@ -38,6 +41,7 @@ export function AdministrativeEvidenceScreen(){
   const [facts,setFacts] = useState<Record<string,string>>({});
   const [result,setResult] = useState<ReturnType<typeof screenAdministrative>>();
   const topic = dataset.topics.find(t => t.id===answers.topicId);
+  const versions=administrativeDateCoverage(answers.topicId);
   function change(key:keyof typeof answers,value:string){
     setAnswers(a => key==='topicId'?{...a,topicId:value,date:''}:{...a,[key]:value});
     if(key==='topicId')setFacts({});
@@ -47,6 +51,7 @@ export function AdministrativeEvidenceScreen(){
     e.preventDefault();
     setResult(screenAdministrative({...answers,facts}));
   }
+  const originalIssuance=result?.version?administrativeOriginalIssuance(result.topicId):undefined;
   const resultTopic = dataset.topics.find(t => t.id===result?.topicId);
   const issues = [...new Set([...(result?.missing??[]),...(result?.outside??[])])];
   return <section className="ledger fda-screen" aria-labelledby="admin-evidence-screen-title">
@@ -73,7 +78,9 @@ export function AdministrativeEvidenceScreen(){
           <label>Scenario date<input type="date" value={answers.date} onChange={e=>change('date',e.target.value)}/></label>
         </div></fieldset>
         {topic&&<>
-          <p>{topic.scope} This reference is checked only for <time dateTime={topic.asOf}>{topic.asOf}</time> ({topic.dateKind}). That is not the provision’s original effective date.</p>
+          <p>{topic.scope}</p>
+          <p data-admin-date-coverage>Covered dates only: {versions.map(v=>v.date).join(', ')}.
+            {versions[0]?.kind==='editorial-observation'?' These are separate checks of the regulation text, not a continuous legal effective period.':' The agency-page capture day is not an effective date.'}</p>
           <fieldset><legend>Evidence in this hypothetical scenario</legend><div className="screen-grid">
             {topic.checks.map(c=><label key={c.id}>{c.label}
               <select value={facts[c.id]??'unknown'} onChange={e=>{const value=e.target.value;setFacts(previous=>({...previous,[c.id]:value}));setResult(undefined);}}>
@@ -90,14 +97,33 @@ export function AdministrativeEvidenceScreen(){
       <div aria-live="polite">
         {result&&<div className="detail screen-result">
           <h3>{headings[result.status]}</h3>
-          {issues.length>0&&<ul aria-label="Missing or unsupported scenario inputs">{issues.map(issue=><li key={issue}>{labels[issue]}{issue==='date'&&topic?' (only '+topic.asOf+' is reviewed)':''}</li>)}</ul>}
-          {resultTopic&&result.checks.length>0&&<>
+          {issues.length>0&&<ul aria-label="Missing or unsupported scenario inputs">{issues.map(issue=><li key={issue}>{labels[issue]}{issue==='date'&&topic?' (choose a covered date for this topic)':''}</li>)}</ul>}
+          {resultTopic&&result.version&&result.checks.length>0&&<>
+            {result.version.kind==='editorial-observation'?<div aria-label="Matched source version">
+              <p>Matched text on <time dateTime={result.version.date}>{result.version.date}</time> (eCFR editorial observation).
+                A continuous effective interval for the reviewed text has not been verified.</p>
+              <details>
+                <summary>Audit this source version</summary>
+                <dl><dt>Retrieved</dt><dd>{result.version.capturedOn}</dd>
+                  <dt>Original XML bytes</dt><dd>{result.version.observation.byteCount.toLocaleString('en-US')}</dd>
+                  <dt>Original SHA-256</dt><dd style={{overflowWrap:'anywhere'}}>{result.version.observation.sha256}</dd></dl>
+                <a href={result.version.observation.originalUrl} target="_blank" rel="noreferrer">Dated eCFR original XML (new tab)</a>
+                {result.version.annualEdition&&<p>Independently matched against the official CFR annual edition revised as of {result.version.annualEdition.editionDate}.
+                  {' '}<a href={result.version.annualEdition.url} target="_blank" rel="noreferrer">GovInfo annual edition (new tab)</a> · {result.version.annualEdition.locator}.
+                  {' '}This revision date is not an effective or publication day of the provision.</p>}
+                {originalIssuance&&<p>The original FDA rule was published <time dateTime={originalIssuance.publishedOn}>{originalIssuance.publishedOn}</time>.
+                  It stated an effective date of <time dateTime={originalIssuance.statedEffectiveOn}>{originalIssuance.statedEffectiveOn}</time>.
+                  That date belongs to the original issuance, not a verified effective interval for the text reviewed here.
+                  {' '}<a href={originalIssuance.url} target="_blank" rel="noreferrer">Federal Register original (new tab)</a> · {originalIssuance.dateLocator}; {originalIssuance.sectionLocator}.</p>}
+                {!originalIssuance&&<p>The provision’s original effective date has not been verified in this checklist.</p>}
+              </details>
+            </div>:<p>Agency reference captured <time dateTime={result.version.date}>{result.version.date}</time>. Not a regulation-version date.</p>}
             <p>The result reflects only your hypothetical answers. It does not verify the records or decide compliance, authorization, classification, duties, permits or any shipment.</p>
             <ul aria-label="Selected evidence checks">
               {result.checks.map(r=>{
                 const check=resultTopic.checks.find(c=>c.id===r.id);
                 return check&&<li key={r.id}><strong>{check.label}: {stateLabels[r.state]}</strong><p>{check.boundary}</p>
-                  <ul>{check.citations.map(c=><SourceDetails key={c.sourceId+c.locator} {...c}/>)}</ul>
+                  <ul>{check.citations.map(c=><SourceDetails key={c.sourceId+c.locator} version={result.version!} {...c}/>)}</ul>
                 </li>;
               })}
             </ul>

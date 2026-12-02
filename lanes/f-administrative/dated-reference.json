@@ -1,0 +1,171 @@
+{
+  "schemaVersion": "1.0",
+  "capturedOn": "2026-12-02",
+  "records": [
+    {
+      "topicId": "fda-registration",
+      "sourceId": "ecfr-807-39",
+      "effectiveFrom": null,
+      "effectiveThrough": null,
+      "annualEdition": {
+        "editionDate": "2025-04-01",
+        "publisher": "U.S. Government Publishing Office (GovInfo)",
+        "locator": "Title 21, volume 8, § 807.39",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title21-vol8/xhtml/CFR-2025-title21-vol8-sec807-39.html",
+        "file": "CFR-2025-title21-vol8-sec807-39.html",
+        "byteCount": 29232,
+        "sha256": "151d13075165ee98adb5f3606164a5d4e9c679f932b16d35b53b20fe3819775b"
+      },
+      "observations": [
+        {
+          "observedOn": "2025-04-01",
+          "auditUrl": "https://www.ecfr.gov/on/2025-04-01/title-21/chapter-I/subchapter-H/part-807/subpart-B/section-807.39",
+          "originalUrl": "https://www.ecfr.gov/api/versioner/v1/full/2025-04-01/title-21.xml?section=807.39",
+          "file": "807.39-2025-04-01.xml",
+          "byteCount": 663,
+          "sha256": "e916e1eb5e277eaa39291d17897851d7bc85cf06e960fc66e599f060240583d9"
+        },
+        {
+          "observedOn": "2026-04-01",
+          "auditUrl": "https://www.ecfr.gov/on/2026-04-01/title-21/chapter-I/subchapter-H/part-807/subpart-B/section-807.39",
+          "originalUrl": "https://www.ecfr.gov/api/versioner/v1/full/2026-04-01/title-21.xml?section=807.39",
+          "file": "807.39-2026-04-01.xml",
+          "byteCount": 663,
+          "sha256": "e916e1eb5e277eaa39291d17897851d7bc85cf06e960fc66e599f060240583d9"
+        },
+        {
+          "observedOn": "2026-11-27",
+          "auditUrl": "https://www.ecfr.gov/on/2026-11-27/title-21/chapter-I/subchapter-H/part-807/subpart-B/section-807.39",
+          "originalUrl": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-27/title-21.xml?section=807.39",
+          "file": "807.39-2026-11-27.xml",
+          "byteCount": 663,
+          "sha256": "e916e1eb5e277eaa39291d17897851d7bc85cf06e960fc66e599f060240583d9"
+        },
+        {
+          "observedOn": "2026-11-30",
+          "auditUrl": "https://www.ecfr.gov/on/2026-11-30/title-21/chapter-I/subchapter-H/part-807/subpart-B/section-807.39",
+          "originalUrl": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml?section=807.39",
+          "file": "807.39-2026-11-30.xml",
+          "byteCount": 663,
+          "sha256": "e916e1eb5e277eaa39291d17897851d7bc85cf06e960fc66e599f060240583d9"
+        }
+      ]
+    },
+    {
+      "topicId": "fda-510k",
+      "sourceId": "ecfr-807-97",
+      "effectiveFrom": null,
+      "effectiveThrough": null,
+      "annualEdition": {
+        "editionDate": "2025-04-01",
+        "publisher": "U.S. Government Publishing Office (GovInfo)",
+        "locator": "Title 21, volume 8, § 807.97",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title21-vol8/xhtml/CFR-2025-title21-vol8-sec807-97.html",
+        "file": "CFR-2025-title21-vol8-sec807-97.html",
+        "byteCount": 29566,
+        "sha256": "70adb96aef4d5d7a1d73821de67eaf32fb7ce1bcc24c0ef0b2a836ec8e0f5a38"
+      },
+      "observations": [
+        {
+          "observedOn": "2025-04-01",
+          "auditUrl": "https://www.ecfr.gov/on/2025-04-01/title-21/chapter-I/subchapter-H/part-807/subpart-E/section-807.97",
+          "originalUrl": "https://www.ecfr.gov/api/versioner/v1/full/2025-04-01/title-21.xml?section=807.97",
+          "file": "807.97-2025-04-01.xml",
+          "byteCount": 1000,
+          "sha256": "048139025a20d6e8bba9af86d604eb8a90a13853e1604c286ed9a47148ca8fa9"
+        },
+        {
+          "observedOn": "2026-04-01",
+          "auditUrl": "https://www.ecfr.gov/on/2026-04-01/title-21/chapter-I/subchapter-H/part-807/subpart-E/section-807.97",
+          "originalUrl": "https://www.ecfr.gov/api/versioner/v1/full/2026-04-01/title-21.xml?section=807.97",
+          "file": "807.97-2026-04-01.xml",
+          "byteCount": 1000,
+          "sha256": "048139025a20d6e8bba9af86d604eb8a90a13853e1604c286ed9a47148ca8fa9"
+        },
+        {
+          "observedOn": "2026-11-27",
+          "auditUrl": "https://www.ecfr.gov/on/2026-11-27/title-21/chapter-I/subchapter-H/part-807/subpart-E/section-807.97",
+          "originalUrl": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-27/title-21.xml?section=807.97",
+          "file": "807.97-2026-11-27.xml",
+          "byteCount": 1000,
+          "sha256": "048139025a20d6e8bba9af86d604eb8a90a13853e1604c286ed9a47148ca8fa9"
+        },
+        {
+          "observedOn": "2026-11-30",
+          "auditUrl": "https://www.ecfr.gov/on/2026-11-30/title-21/chapter-I/subchapter-H/part-807/subpart-E/section-807.97",
+          "originalUrl": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml?section=807.97",
+          "file": "807.97-2026-11-30.xml",
+          "byteCount": 1000,
+          "sha256": "048139025a20d6e8bba9af86d604eb8a90a13853e1604c286ed9a47148ca8fa9"
+        }
+      ]
+    },
+    {
+      "topicId": "cbp-invoice",
+      "sourceId": "ecfr-141-86",
+      "effectiveFrom": null,
+      "effectiveThrough": null,
+      "annualEdition": {
+        "editionDate": "2025-04-01",
+        "publisher": "U.S. Government Publishing Office (GovInfo)",
+        "locator": "Title 19, volume 2, § 141.86(a)(3), (4), (10)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title19-vol2/xhtml/CFR-2025-title19-vol2-sec141-86.html",
+        "file": "CFR-2025-title19-vol2-sec141-86.html",
+        "byteCount": 38341,
+        "sha256": "178e1bd5e56651e7b20d8b2354309b9dbf2f321b54b502a19cf970a2d67bcaa4"
+      },
+      "observations": [
+        {
+          "observedOn": "2025-04-01",
+          "auditUrl": "https://www.ecfr.gov/on/2025-04-01/title-19/chapter-I/part-141/subpart-F/section-141.86",
+          "originalUrl": "https://www.ecfr.gov/api/versioner/v1/full/2025-04-01/title-19.xml?section=141.86",
+          "file": "141.86-2025-04-01.xml",
+          "byteCount": 7380,
+          "sha256": "9b8d8eb7c0b00d25b0bdbd53ac8f499a96753a5742d887435728485036bcd387"
+        },
+        {
+          "observedOn": "2026-04-01",
+          "auditUrl": "https://www.ecfr.gov/on/2026-04-01/title-19/chapter-I/part-141/subpart-F/section-141.86",
+          "originalUrl": "https://www.ecfr.gov/api/versioner/v1/full/2026-04-01/title-19.xml?section=141.86",
+          "file": "141.86-2026-04-01.xml",
+          "byteCount": 7380,
+          "sha256": "9b8d8eb7c0b00d25b0bdbd53ac8f499a96753a5742d887435728485036bcd387"
+        },
+        {
+          "observedOn": "2026-11-27",
+          "auditUrl": "https://www.ecfr.gov/on/2026-11-27/title-19/chapter-I/part-141/subpart-F/section-141.86",
+          "originalUrl": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-27/title-19.xml?section=141.86",
+          "file": "141.86-2026-11-27.xml",
+          "byteCount": 7380,
+          "sha256": "9b8d8eb7c0b00d25b0bdbd53ac8f499a96753a5742d887435728485036bcd387"
+        },
+        {
+          "observedOn": "2026-11-30",
+          "auditUrl": "https://www.ecfr.gov/on/2026-11-30/title-19/chapter-I/part-141/subpart-F/section-141.86",
+          "originalUrl": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-19.xml?section=141.86",
+          "file": "141.86-2026-11-30.xml",
+          "byteCount": 7380,
+          "sha256": "9b8d8eb7c0b00d25b0bdbd53ac8f499a96753a5742d887435728485036bcd387"
+        }
+      ]
+    }
+  ],
+  "fdaOriginalIssuance": {
+    "publisher": "Federal Register (1977 issue archived by U.S. Fish and Wildlife Service)",
+    "publishedOn": "1977-08-23",
+    "statedEffectiveOn": "1977-09-22",
+    "dateLocator": "42 FR 42520, physical PDF page 194",
+    "url": "https://www.fws.gov/sites/default/files/federal_register_document/FR-1977-08-23.pdf#page=194",
+    "file": "FDA-FR-1977-08-23.pdf",
+    "byteCount": 51788769,
+    "sha256": "8bc1a3d2f2957cb2381d3023fb932ae9eed3a037b1e0ab95d9658ff94602ace4",
+    "sections": {
+      "fda-registration": {
+        "sectionLocator": "§ 807.39, 42 FR 42528, physical PDF page 202"
+      },
+      "fda-510k": {
+        "sectionLocator": "§ 807.97, 42 FR 42530, physical PDF page 204"
+      }
+    }
+  }
+}
