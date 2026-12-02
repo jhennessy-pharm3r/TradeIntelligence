@@ -43,9 +43,9 @@ async function openRecord(page:Page,scope:'finding'|'source',anchor:string,claim
   await hashIs(page,from+(from.includes('?')?'&':'?')+'record='+claim);
   const article=page.getByRole('article',{name:title,exact:true});
   await expect(article).toBeFocused();
-  for(const literal of [publisher,locator]){
-    await expect(article.getByText(literal,{exact:true}).and(article.locator('dd'))).toBeVisible();
-  }
+  const value=(label:string)=>article.getByText(label,{exact:true}).and(article.locator('dt')).locator('xpath=following-sibling::dd[1]');
+  await expect(value('Publisher')).toHaveText(publisher);
+  await expect(value('Source location')).toHaveText(locator);
   await expect(article.getByRole('link',{name:'Open original source (new tab)',exact:true})).toHaveAttribute('href',/^https:\/\//);
   await page.goBack();
   await hashIs(page,from);
