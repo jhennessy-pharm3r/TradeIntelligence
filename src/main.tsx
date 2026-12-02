@@ -9,6 +9,7 @@ import {EvidenceExport} from './EvidenceExport';
 import {catalogueLabel} from './catalogue-policy';
 import {CatalogueSourceReader} from './CatalogueSourceReader';
 import {OrganizationStructure,FunctionalRoleDetails} from './OrganizationStructure';
+import {PakistanReportedRoles} from './PakistanReportedRoles';
 import {FdaFacilityEvidence} from './FdaFacilityEvidence';
 import {selectedFacilityEvidence} from './fda-facility-evidence';
 import {VnEquipmentInsert} from './VnEquipmentInsert';
@@ -119,6 +120,7 @@ function App(){
               <p>Both known control records were reproduced. This does not establish zero company-wide refusals, complete national coverage, shipment counts, or a refusal rate. The national ZIP gaps above remain open.</p>
               <a href="https://github.com/jhennessy-pharm3r/TradeIntelligence/blob/2c5990cea0750d5f9ceccb327bebf0a314b5c895/lanes/g/refusal-gap-probe.json" target="_blank" rel="noreferrer">Inspect the pinned FDA report reconciliation (new tab)</a>
             </section>}
+            {route.page==='organization'&&!route.record&&<PakistanReportedRoles route={route}/>}
             {route.page==='organization'&&!route.record&&<OrganizationStructure claims={visible} renderLink={relatedLink}/>}
             {route.page==='organization'&&(!route.record||facilityRecord)&&<FdaFacilityEvidence route={route} record={facilityRecord}/>}
             {route.page==='products'&&!route.record&&<ProductPassports release={release} route={route} renderLink={relatedLink}/>}
