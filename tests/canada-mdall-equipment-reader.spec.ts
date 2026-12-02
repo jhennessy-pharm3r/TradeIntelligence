@@ -53,6 +53,8 @@ test('CA MDALL reader keeps dated licence, device and identifier rows separate o
   await expect(entry).toBeVisible();
   await expect(rows).toHaveCount(0);
   await entry.click();
+  await expect(jurisdiction).toHaveValue('CA');
+  await expect(page.getByRole('group',{name:'Selected supporting register'})).toBeFocused();
   const update=async(text:string)=>{
     await q.fill(text); await search.getByRole('button',{name:'Search',exact:true}).click();
   };
