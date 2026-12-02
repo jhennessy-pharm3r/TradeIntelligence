@@ -146,7 +146,7 @@ function App(){
             {route.page==='organization'&&!route.record&&<FrSireneEstablishments route={route}/>}
             {route.page==='organization'&&!route.record&&<UkStagoCompanyRegister route={route}/>}
             {route.page==='organization'&&!route.record&&<StagoCanadaOrganization route={route}/>}
-            {route.page==='organization'&&!route.record&&<OrganizationStructure claims={visible} renderLink={relatedLink}/>}
+            {route.page==='organization'&&!route.record&&<OrganizationStructure claims={visible} route={route} renderLink={relatedLink}/>}
             {route.page==='organization'&&(!route.record||facilityRecord)&&<FdaFacilityEvidence route={route} record={facilityRecord}/>}
             {route.page==='products'&&!route.record&&<ProductPassports release={release} route={route} renderLink={relatedLink}/>}
             {route.page==='regulation'&&!route.record&&<EofInvimaLotNotices route={route}/>}
