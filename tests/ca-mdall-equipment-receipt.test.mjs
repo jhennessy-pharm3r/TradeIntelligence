@@ -7,7 +7,7 @@ const receipt=load('../lanes/d-j-ca-mdall/receipt.json');
 const runtime=load('../public/data/release.json');
 const {company,licences,equipment,nameSearchReceipts,emptyQueryControls}=receipt.projection;
 
-test('Health Canada MDALL source pins and attribution scope do not join runtime or sources',()=>{
+test('Health Canada MDALL source pins allow only the two exact original name responses in canonical scope',()=>{
   assert.equal(receipt.jurisdiction,'CA');
   assert.match(receipt.attribution,/Open Government Licence/);
   assert.equal(Object.entries(receipt.sources).length,16);
@@ -20,7 +20,9 @@ test('Health Canada MDALL source pins and attribution scope do not join runtime 
     assert.match(input.sha256,/^[a-f0-9]{64}$/);
     assert.ok(Number.isInteger(input.bytes)&&input.bytes>0);
   }
-  assert.ok(!runtime.sources.some(s=>s.url.includes('/api/medical-devices/')));
+  const intersection=runtime.sources.filter(s=>Object.values(receipt.sources).some(origin=>origin.url===s.url));
+  assert.deepEqual(intersection.map(s=>s.id),['mdall-ca-name-sta-compact-max','mdall-ca-name-sta-r-max']);
+  assert(intersection.every(s=>Object.values(receipt.sources).some(origin=>origin.url===s.url&&origin.sha256===s.sha256)));
   assert.ok(!runtime.claims.some(c=>c.originalId==='103099'));
 });
 

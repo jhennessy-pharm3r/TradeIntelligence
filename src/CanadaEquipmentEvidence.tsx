@@ -19,6 +19,7 @@ function EquipmentRow({entry}:{entry:CanadaEquipmentRow}){
     <h4 id={titleId}>{d.trade_name} · licence {l.original_licence_no}</h4>
     <dl>
       <dt>Licence name as filed</dt><dd>{l.licence_name}</dd>
+      <dt>Company ID recorded on parent licence</dt><dd>{l.company_id}</dd>
       <dt>Licence first-issue date</dt><dd><DateValue date={l.first_licence_status_dt}/></dd>
       <dt>Licence end-date field</dt><dd><DateValue date={l.end_date}/></dd>
       <dt>MDALL database refresh</dt><dd><DateValue date={l.last_refresh_dt}/> (not a device activity date)</dd>
@@ -56,15 +57,16 @@ export function CanadaEquipmentEvidence({route}:{route:Route}){
   const view=canadaEquipmentEvidence(route);
   const opening=mode==='entry';
   return <section className="ledger" aria-labelledby="canada-equipment-title">
-    <p className="kicker">SUPPORTING SOURCE EVIDENCE · NOT IN PUBLISHED COUNTS</p>
-    <h2 id="canada-equipment-title">Canada supporting equipment evidence</h2>
-    {opening?<p>Browse a small set of dated Health Canada equipment records. They are separate from published findings.</p>:
-      <p>Canada is the source jurisdiction. The same search text narrows the supporting rows shown here, but they are not included in published findings, totals or downloads.</p>}
+    <p className="kicker">SOURCE COMPANIONS · SAME PUBLISHED PAIRS</p>
+    <h2 id="canada-equipment-title">Canada equipment source companions</h2>
+    {opening?<p>Browse a small set of dated Health Canada equipment records. Their source companions explain the same published findings.</p>:
+      <p>Canada is the source jurisdiction. The search also narrows the source companions shown here. The companion audit and control rows are not included as separate findings, totals or downloads.</p>}
     <p><a href={routeHref({...route,jurisdiction:opening?'CA':'',record:''})}>
-      {opening?'View Canada supporting equipment evidence':'Return to all evidence jurisdictions'}
+      {opening?'View Canada equipment source companions':'Return to all evidence jurisdictions'}
     </a></p>
     {view&&<>
       <p><strong>Source:</strong> {view.publisher}, Medical Devices Active Licence Listing (MDALL). Captured <DateValue date={view.retrievedOn}/>.</p>
+      <p>These source companions explain the same Canada MDALL pairs in the published findings, not another cohort.</p>
       <p><strong>{view.displayedTotal} of {view.reviewedSupportingTuples}</strong> reviewed licence–device records in view. A pair is one record, not one distinct product, licence or company.</p>
       {view.equipment.length>0&&<><p><strong>MDALL company record:</strong> {view.company.company_name} (MDALL company ID {view.company.company_id}). The original equipment cohort cites this exact company ID in its parent licences. It does not identify a physical manufacturing site.</p>
       <details className="catalogue-reader"><summary>Audit company identity source</summary><ul><AuditLink label="exact company-ID response" source="company.json"/></ul></details></>}

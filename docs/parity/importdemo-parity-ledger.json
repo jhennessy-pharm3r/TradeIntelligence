@@ -326,7 +326,7 @@
         "evidence": [
           {
             "repoPath": "public/data/release.json",
-            "sha256": "ac39e06fb10e47ce14a5e444659dcc628f0b8eaf7f5fbfc928a5ae39bda4a644"
+            "sha256": "ce78d4e9a1db6e8b9040de3550693e6165c41e178059b5b5f9d94bc148d990d9"
           },
           {
             "repoPath": "docs/lanes/i-m-canonical-evidence-path-inventory.md",
@@ -1047,7 +1047,7 @@
         "evidence": [
           {
             "repoPath": "public/data/release.json",
-            "sha256": "ac39e06fb10e47ce14a5e444659dcc628f0b8eaf7f5fbfc928a5ae39bda4a644"
+            "sha256": "ce78d4e9a1db6e8b9040de3550693e6165c41e178059b5b5f9d94bc148d990d9"
           },
           {
             "repoPath": "docs/lanes/g-original-2024-fixed-audit-reader.md",

@@ -10,15 +10,15 @@ const values=(scope)=>Object.fromEntries(scope.metrics.map(({id,value})=>[id,val
 
 test('scoped dashboard distributions sum to canonical evidence, with unrelated grains separate',()=>{
   const overview=scope('#/overview');
-  assert.deepEqual(overview.chart.rows.map(x=>x.count),[22,80,2,0,0,6]);
-  assert.equal(overview.chart.rows.reduce((sum,r)=>sum+r.count,0),110);
-  assert.deepEqual(values(overview),{'overview-docs':110,'overview-sources':40,'overview-refusals':2});
+  assert.deepEqual(overview.chart.rows.map(x=>x.count),[22,92,2,0,0,6]);
+  assert.equal(overview.chart.rows.reduce((sum,r)=>sum+r.count,0),122);
+  assert.deepEqual(values(overview),{'overview-docs':122,'overview-sources':50,'overview-refusals':2});
   const org=scope('#/organization');assert.equal(org.chart.rows.reduce((sum,r)=>sum+r.count,0),22);
   const product=scope('#/products');
-  assert.deepEqual(product.chart.rows.map(x=>x.count),[57,11,8,1,3]);
+  assert.deepEqual(product.chart.rows.map(x=>x.count),[57,11,8,1,12,3]);
   assert.equal(values(product)['products-materials'],null);
-  const library=scope('#/evidence');assert.deepEqual(library.chart.rows.map(x=>x.count),[27,6,7]);
-  assert.equal(values(library)['evidence-sources'],40);
+  const library=scope('#/evidence');assert.deepEqual(library.chart.rows.map(x=>x.count),[37,6,7]);
+  assert.equal(values(library)['evidence-sources'],50);
 });
 
 test('unknown, scoped zero, and fixed upstream context never substitute for one another',()=>{
@@ -61,7 +61,7 @@ test('six executive business indicators are scoped and distinguish measured coun
   const all=scope('#/overview').decisionMetrics;
   assert.deepEqual(all.map(m=>[m.topic,m.value,m.status??null]),[
     ['organization',7,null],['products',30,null],['trade',null,'Not measured'],
-    ['partners',null,'Not verified'],['regulation',null,'Not assessed'],['evidence',40,null],
+    ['partners',null,'Not verified'],['regulation',null,'Not assessed'],['evidence',50,null],
   ]);
   assert.match(all.find(m=>m.topic==='trade').note,/2 published FDA refusal lines/);
   const refusal=scope('#/overview?q=3009022753&country=US').decisionMetrics;

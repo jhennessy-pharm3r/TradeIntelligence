@@ -1,5 +1,4 @@
 import {routeHref,selectClaims,type Claim,type Release,type Route} from './model.ts';
-import {canadaEquipmentEvidence} from './canada-mdall-equipment.ts';
 import {brazilEquipmentEvidence} from './brazil-anvisa-equipment.ts';
 import {administrativeRegisterView} from './administrative-instrument-register.ts';
 import {italyProductRegister as italy} from './product-register-coverage.ts';
@@ -11,7 +10,7 @@ import sds from './sds-coverage-public.json' with {type:'json'};
 export type ProductObservationKind='catalogue'|'primary-di'|'decision'|'supporting-di'|'canada'|'brazil'|'italy'|'taiwan';
 export type ProductReviewCohort='canonical'|'supporting';
 type DateRole='Device publication'|'FDA decision'|'Device added to licence'|'Registration publication'|'Initial notification completed'|'Licence issued';
-type PartyRole='Labeler as filed'|'FDA applicant as filed'|'Company on parent licence'|'Registration holder as filed'|'Manufacturer as filed';
+type PartyRole='Labeler as filed'|'FDA applicant as filed'|'Company ID on parent licence; name from company record'|'Registration holder as filed'|'Manufacturer as filed';
 
 export type ProductObservation={
   id:string;
@@ -48,7 +47,7 @@ export const productCohorts=[
    limits:'A historical FDA decision is not a current status, approval, REF or UDI match.'},
   {id:'supporting-di',title:'Additional U.S. device IDs',cohort:'supporting',grain:'One exact AccessGUDID primary DI',
    limits:'Separately reviewed label records, excluded from canonical findings. No link between models, brands or other markets is inferred.'},
-  {id:'canada',title:'Canada · MDALL',cohort:'supporting',grain:'One exact parent licence and internal device ID',
+  {id:'canada',title:'Canada · MDALL',cohort:'canonical',grain:'One exact parent licence and internal device ID',
    limits:'Licence, device, removal and capture dates are distinct. A company on a licence does not prove manufacturing or ownership.'},
   {id:'brazil',title:'Brazil · ANVISA',cohort:'supporting',grain:'One exact reviewed registration row',
    limits:'Family labels are kept as filed without resolving exact models or current authorization.'},
@@ -77,6 +76,9 @@ function canonicalProductObservations(release:Release,route:Route){
     const base={id:c.id,cohort:'canonical' as const,title:c.title,
       evidenceJurisdiction:c.jurisdiction,eventDate:c.date,publisher:s.publisher,
       captureDate:s.retrievedAt.slice(0,10),locator:c.locator,detailHref:claimHref(route,c),canonicalClaimId:c.id};
+    if(c.mdallScope)return [{...base,kind:'canada',sourceIdentifier:c.originalId,identityContext:null,
+      catalogueNumberAsFiled:null,asFiledRole:'Company ID on parent licence; name from company record',asFiledParty:c.mdallScope.filedCompanyName,
+      eventDateRole:'Device added to licence'}];
     if(c.catalogueScope&&safeCatalogueRefs.has(c.relatedKey)&&c.relatedKey===c.originalId&&s.accessMethod==='original-bytes'){
       const {edition,language,publicationRegion}=c.catalogueScope;
       return [{...base,kind:'catalogue',sourceIdentifier:c.originalId,
@@ -105,21 +107,6 @@ function supportingProductObservations(release:Release,route:Route):ProductObser
         asFiledParty:i.reportedLabeler,asFiledRole:'Labeler as filed',evidenceJurisdiction:'US',
         eventDate:i.devicePublishDate,eventDateRole:'Device publication',publisher:r.publisher,captureDate:r.observedOn.slice(0,10),
         locator:r.access.locator,detailHref:supportingHref('US',i.primaryDi)});
-    }
-  }
-  if(within(route,'CA')){
-    const v=canadaEquipmentEvidence(selectRoute(route,'CA'));
-    if(v) for(const known of [
-      ...v.equipment.map(row=>({device:row.device,party:v.company.company_name,
-        locator:`Name response result ${row.searchLocator.recordIndex+1}; exact original cohort`, capture:v.retrievedOn})),
-      ...v.additionalEquipment.map(row=>({device:row.device,party:v.instrumentCompanies.find(c=>c.company_id===row.filedCompanyId)?.company_name??null,
-        locator:`Name response result ${row.discovery.zeroBasedResultIndex+1}; exact device and parent licence objects`,capture:v.instrumentCapture})),
-    ]){
-      const d=known.device, key=d.original_licence_no+'/'+d.device_id;
-      results.push({...base,id:'mdall:'+key,kind:'canada',title:d.trade_name,sourceIdentifier:key,
-        asFiledParty:known.party,asFiledRole:'Company on parent licence',evidenceJurisdiction:'CA',
-        eventDate:d.first_licence_dt,eventDateRole:'Device added to licence',publisher:v.publisher,
-        captureDate:known.capture,locator:known.locator,detailHref:supportingHref('CA',key)});
     }
   }
   if(within(route,'BR')){

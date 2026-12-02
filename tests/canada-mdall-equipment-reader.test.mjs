@@ -20,7 +20,9 @@ test('runtime is only reviewed Canada equipment tuples, label rows and required 
   assert.deepEqual(runtime.sourcePins,Object.fromEntries(Object.entries(source.sources).map(([k,s])=>[k,{url:s.url,sha256:s.sha256}])));
   for(const [k,pin] of Object.entries(runtime.sourcePins)){
     assert.deepEqual(canadaSourcePin(k),pin);
-    assert.ok(!release.sources.some(s=>s.url===pin.url));
+    const promoted=release.sources.filter(s=>s.url===pin.url);
+    if(['dn-sta-compact-max.json','dn-sta-r-max.json'].includes(k))assert.equal(promoted[0]?.sha256,pin.sha256);
+    else assert.equal(promoted.length,0);
   }
   assert.equal(canadaSourcePin('__proto__'),undefined);
   assert.equal(runtime.equipment.flatMap(e=>e.identifiers).length,9);

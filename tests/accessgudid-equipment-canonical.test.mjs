@@ -16,11 +16,11 @@ const forQuery=route=>selectClaims(r,parseRoute(route));
 test('admit four exact hashed equipment rows with explicit null catalogue and no commercial link key',()=>{
   assert.equal(createHash('sha256').update(raw).digest('hex'),equipmentReceiptPin.sha256);
   assert.deepEqual(r.inputs.find(x=>x.path===equipmentReceiptPin.path),equipmentReceiptPin);
-  assert.equal(r.schemaVersion,'0.11');
+  assert.equal(r.schemaVersion,'0.12');
   assert.equal(r.asOf,'2026-12-02');
-  assert.equal(r.sources.length,40);
-  assert.equal(r.claims.length,110);
-  assert.equal(r.receipt.downloaded,27);
+  assert.equal(r.sources.length,50);
+  assert.equal(r.claims.length,122);
+  assert.equal(r.receipt.downloaded,37);
   assert.equal(r.claims.filter(c=>c.udiScope).length,11);
   for(const {identity:i,captures} of receipt.records){
     const id='gudid-'+i.primaryDi;

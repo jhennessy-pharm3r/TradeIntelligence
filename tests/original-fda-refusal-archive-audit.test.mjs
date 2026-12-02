@@ -35,10 +35,10 @@ test('archive readout is an exact field allowlist of the independently reviewed 
 
 test('archive disclosure does not readmit the existing control or enter the canonical release',()=>{
   const release=read('../public/data/release.json');
-  assert.equal(createHash('sha256').update(release).digest('hex'),'ac39e06fb10e47ce14a5e444659dcc628f0b8eaf7f5fbfc928a5ae39bda4a644');
+  assert.equal(createHash('sha256').update(release).digest('hex'),'ce78d4e9a1db6e8b9040de3550693e6165c41e178059b5b5f9d94bc148d990d9');
   const {claims,sources}=JSON.parse(release);
-  assert.equal(claims.length,110);
-  assert.equal(sources.length,40);
+  assert.equal(claims.length,122);
+  assert.equal(sources.length,50);
   const controls=claims.filter(c=>c.id==='fda-refusal-line-ee838b169652dd678ca0');
   assert.equal(controls.length,1);
   assert.equal(controls[0].locator,'REFUSAL_ENTRY_2011_2013.csv, data row 97576 (line 97577 at end of record)');

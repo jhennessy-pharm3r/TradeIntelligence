@@ -78,7 +78,7 @@ test('canonical query/country selectors bound every chart, table and route; no a
   const none=view(parseRoute('#/organization?q=2030-no-observation'));
   for(const key of ['dated','undated','bands','affiliationObservations','addresses','roles'])assert.equal(none[key].length,0,key);
   for(const hash of ['#/partners','#/products','#/evidence','#/organization?record=org-tcoag-de'])assert.equal(view(parseRoute(hash)),undefined);
-  assert.equal(evidenceExportRows(canonical,parseRoute('#/evidence')).length,110);
+  assert.equal(evidenceExportRows(canonical,parseRoute('#/evidence')).length,122);
   assert.equal(selectClaims(canonical,parseRoute('#/partners')).length,0);
 });
 
@@ -130,5 +130,9 @@ test('wrong kind, adjacent same-document actors, source and accession cannot cre
   assert.equal(changed((_,release)=>{release.sources.find(s=>s.id==='vn-declaration-632785').accessMethod='original-bytes'}).size,0);
   const narrow=selectOrganizationAnalytics(canonical,org,[canonical.claims.find(c=>c.id==='org-tcoag-de')]);
   assert.deepEqual([...narrow.reciprocal.keys()],['org-tcoag-de']);
-  assert.equal(evidenceExportRows(canonical,parseRoute('#/evidence')).length,110);
+  const rows=evidenceExportRows(canonical,parseRoute('#/evidence'));
+  const mdall=rows.filter(r=>r.reported_grain==='Health Canada MDALL licence–device pair');
+  assert.equal(mdall.length,12);
+  assert.ok(mdall.every(r=>r.topic==='products'&&r.jurisdiction==='CA'));
+  assert.equal(rows.length-mdall.length,110);
 });

@@ -1,3 +1,4 @@
+import {mdallSources} from './mdall-policy.ts';
 import {insertSource} from './vn-equipment-insert-policy.ts';
 import {orderCatalogueSource2024} from './catalogue-order-policy.ts';
 import {decisionSource} from './decision-policy.ts';
@@ -41,3 +42,5 @@ sourcePolicy.set(decisionSource.id,decisionSource.url);
 sourcePolicy.set(orderCatalogueSource2024.id,orderCatalogueSource2024.url);
 
 sourcePolicy.set(insertSource.id,insertSource.url);
+
+for(const s of mdallSources){if(sourcePolicy.has(s.id))throw Error('Duplicate reviewed MDALL source: '+s.id);sourcePolicy.set(s.id,s.url);}

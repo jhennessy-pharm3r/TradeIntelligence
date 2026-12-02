@@ -40,8 +40,8 @@ export function ProductRegisterCoverage({route}:{route:Route}){
     <section className="ledger product-register-coverage" aria-labelledby="product-register-coverage-title">
       <p className="kicker">SUPPORTING SOURCE RECORDS</p>
       <h2 id="product-register-coverage-title">Equipment records by regulator</h2>
-      <p>These are selected source records, not published findings. They are not included in published counts or exports. Each register counts a different kind of record. Do not add these counts together or treat them as a company product count.</p>
-      <ul aria-label="Reviewed supporting registers">
+      <p>Canada shows source companions to the same published licence–device pairs, not additional findings. Other registers here contain supporting records outside published counts and exports. Do not add unlike register units or treat them as a company product count.</p>
+      <ul aria-label="Reviewed source registers">
         {cards.map(card=>{
           const href=routeHref(card.target);
           const active=selected===card.jurisdiction;

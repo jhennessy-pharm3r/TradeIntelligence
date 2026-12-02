@@ -58,7 +58,10 @@ test('six scoped executive KPIs distinguish evidence from unmeasured scope and d
   await expect(decisions.getByRole('link',{name:/How much does the company trade/})).toContainText('Not measured');
   await expect(decisions.getByRole('link',{name:/Are any external firms verified/})).toContainText('Not verified');
   await expect(decisions.getByRole('link',{name:/Which rules apply/})).toContainText('Not assessed');
-  await expect(decisions.getByRole('link',{name:/How well is this evidence supported/})).toContainText('40 contributing public sources');
+  const evidence=decisions.getByRole('link',{name:/How well is this evidence supported/});
+  await expect(evidence).toContainText('50 contributing public sources');
+  await expect(evidence).toContainText('37 with verified original bytes');
+  await expect(evidence).toContainText('not a measure of company coverage');
   await context.setOffline(true);
   await page.evaluate(()=>{location.hash='#/overview?q=3009022753&country=US&geo=DE';});
   const trade=decisions.getByRole('link',{name:/How much does the company trade/});

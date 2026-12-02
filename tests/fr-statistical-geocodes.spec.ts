@@ -58,7 +58,7 @@ for(const width of [320,1440])test('French statistical geocodes stay supporting,
   const exportPromise=page.waitForEvent('download');
   await page.getByRole('button',{name:'Download JSON',exact:true}).press('Enter');
   const download=await exportPromise, exported=readFileSync((await download.path())!,'utf8');
-  expect(JSON.parse(exported).rows).toHaveLength(110);
+  expect(JSON.parse(exported).rows).toHaveLength(122);
   expect(exported).not.toMatch(/French statistical geocode|3ad1218a|672007af|30515140900144/);
   expect(outside).toEqual([]);expect(requests).toEqual(init);
 });
@@ -70,5 +70,5 @@ test('compiled package has no source payload, Parquet chunk fingerprints or exac
   const js=readFileSync(root+'/'+script,'utf8');
   expect(js).toContain('French statistical geocode evidence');
   for(const mark of ['825094777','x_longitude','y_latitude','3989c00dfdc345ec8bd71dd6d0fec862-99','d2dc9cc4c17fd635a39c633e069527d7800692febc1380ffe0bde36ac1627b4a','geoloc-geolocalisationetablissement-sirene-pour-etudes-statistiques-parquet.parquet'])expect(js).not.toContain(mark);
-  expect(manifest.assets['data/release.json'].sha256).toBe('ac39e06fb10e47ce14a5e444659dcc628f0b8eaf7f5fbfc928a5ae39bda4a644');
+  expect(manifest.assets['data/release.json'].sha256).toBe('ce78d4e9a1db6e8b9040de3550693e6165c41e178059b5b5f9d94bc148d990d9');
 });

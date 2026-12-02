@@ -18,7 +18,7 @@ for(const width of [320,1440])test(`offline coverage gaps preserve count grain, 
   await page.setViewportSize({width,height:900});
   await page.goto('/#/evidence');
   const host=page.getByRole('region',{name:'Evidence registers',exact:true});
-  await expect(host.getByRole('region',{name:'Published findings',exact:true})).toContainText('110 of 110');
+  await expect(host.getByRole('region',{name:'Published findings',exact:true})).toContainText('122 of 122');
   await context.setOffline(true);
   const tabs=host.getByRole('navigation',{name:'Evidence register view'});
   await tabs.getByRole('link',{name:'Source coverage gaps',exact:true}).press('Enter');
