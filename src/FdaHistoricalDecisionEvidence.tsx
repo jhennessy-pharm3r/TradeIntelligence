@@ -1,3 +1,4 @@
+import {Fda510kTerminology} from './Fda510kTerminology';
 import {routeHref,type Route} from './model';
 import {fdaHistoricalEvidence,fdaHistoricalMode,type HistoricalDecision} from './fda-historical-decisions';
 
@@ -53,6 +54,7 @@ export function FdaHistoricalDecisionEvidence({route}:{route:Route}){
             <p><a href={view.archive.url} target="_blank" rel="noreferrer">Open FDA bulk archive (new tab)</a></p>
           </details>
         </section>
+        <Fda510kTerminology/>
         {paired.length>0&&<section aria-labelledby="historical-paired-title">
           <h3 id="historical-paired-title">FDA archive and individual FDA pages</h3>
           <p>The three reviewed GGN records have two forms of the same decisions from one publisher.</p>
