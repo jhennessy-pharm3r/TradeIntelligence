@@ -1,0 +1,67 @@
+{
+  "sourceReceiptSha256": "b66ed75c1ec75f9fa2be275dfb86b69d6a45455e31c6793390ab89ca702ed3fe",
+  "captureDateUtc": "2026-12-02",
+  "jurisdiction": "CA",
+  "consolidation": {
+    "issuer": "Government of Canada; consolidation published by Department of Justice Canada",
+    "authority": "Medical Devices Regulations (SOR/98-282)",
+    "currentTo": "2026-11-12",
+    "lastAmended": "2026-10-01",
+    "pageModified": "2026-11-26",
+    "effectiveFrom": null,
+    "effectiveUntil": null
+  },
+  "guidance": {
+    "publisher": "Health Canada",
+    "mdallPageDetailsDate": "2009-02-05",
+    "mdelStructuredPageModified": "2021-03-30",
+    "recordValidity": null,
+    "rights": "Links and newly written factual scope summaries only; no guidance text or record redistributed."
+  },
+  "scope": [
+    {
+      "recordKind": "device-record",
+      "supports": "Device-licence listing grain; active and archival lookup surfaces are separate.",
+      "doesNotSupport": "An establishment licence or continued status beyond the exact source observation."
+    },
+    {
+      "recordKind": "establishment-record",
+      "supports": "Establishment-licence listing grain.",
+      "doesNotSupport": "A list of specific devices or product approval."
+    }
+  ],
+  "audit": [
+    {
+      "key": "law-s26.html",
+      "publisher": "Justice Laws",
+      "locator": "Medical Devices Regulations (SOR/98-282), section 26",
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-98-282/page-2.html#s-26",
+      "sha256": "9deccfe768b63e934f81c8762dc1700099d1fef3eed898d525030e539e8708b1"
+    },
+    {
+      "key": "law-s44.html",
+      "publisher": "Justice Laws",
+      "locator": "Medical Devices Regulations (SOR/98-282), subsection 44(1)",
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-98-282/section-44.html#s-44",
+      "sha256": "112a3e63e9f3661c5db8413f69c5f037c7cf7021d5ee9e5b7bdca3f24c8df623"
+    },
+    {
+      "key": "mdall.html",
+      "publisher": "Health Canada",
+      "locator": "MDALL overview: product-level listing and search surfaces",
+      "url": "https://www.canada.ca/en/health-canada/services/drugs-health-products/medical-devices/licences/overview.html",
+      "sha256": "fe6ad9e743fac173bec3bf18338564b9cab7fbe4620dc4c4131c2384ebfbb183"
+    },
+    {
+      "key": "mdel.html",
+      "publisher": "Health Canada",
+      "locator": "MDEL listing introduction: establishment-level scope",
+      "url": "https://health-products.canada.ca/mdel-leim/?wbdisable=false",
+      "sha256": "eadc5974e04b16f7ef2c481c19707ffae42b5de23a3e1210348d57f833c76f32"
+    }
+  ],
+  "rightsLinks": {
+    "federalLaw": "https://laws-lois.justice.gc.ca/eng/regulations/SI-97-5/page-1.html",
+    "guidance": "https://www.canada.ca/en/transparency/terms.html"
+  }
+}
