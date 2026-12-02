@@ -1,0 +1,141 @@
+{
+  "schema": "accessgudid-tcoag-three-equipment-labels-v1",
+  "publisher": "National Library of Medicine (AccessGUDID), FDA GUDID data",
+  "jurisdiction": "US",
+  "capturedOnUtc": "2026-12-02",
+  "coverage": {
+    "legacyRows": 162,
+    "selected": 3,
+    "successfulOriginalsPerSet": 6,
+    "matchingSets": 2,
+    "accepted": 3,
+    "unresolved": 0,
+    "publishedToApp": 0
+  },
+  "discovery": {
+    "commit": "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf",
+    "path": "data/stago/udi/catalogue.json",
+    "sha256": "b5452db01fd99db00983a2c53ffe9ac27e5d04d9ccfa1229e72232a523e69b0c"
+  },
+  "exclude": {
+    "canonicalBaseline": {
+      "commit": "240ea00391c69cd4c80d290bc4b64db7301f3a0b",
+      "path": "public/data/release.json",
+      "sha256": "ac39e06fb10e47ce14a5e444659dcc628f0b8eaf7f5fbfc928a5ae39bda4a644"
+    },
+    "priorReceiptSha256": {
+      "d-i-accessgudid-equipment/receipt.json": "e5ab71b8487bac38ba95d8eaa3392b77adb46437708804aafeef4279969afadf",
+      "d-i-accessgudid-options/receipt.json": "e7e67439e67d32a77794544d38b4a4529d3c51bd4dd4235813e3844247fe56d2",
+      "d-i-accessgudid-destiny/receipt.json": "802ebf956f537057fe8421d5a2e95e4172f297275c35a4d7468909197d9aff0e"
+    },
+    "distinctPriorPairs": 12,
+    "canonicalPairs": 11,
+    "separateDestinyMaxPairs": 1
+  },
+  "references": {
+    "api": "https://accessgudid.nlm.nih.gov/resources/developers/v3/device_lookup_api",
+    "terms": "https://accessgudid.nlm.nih.gov/terms"
+  },
+  "records": [
+    {
+      "legacyOrdinal": 109,
+      "identity": {
+        "primaryDi": "05391521421029",
+        "issuingAgency": "GS1",
+        "publicDeviceRecordKey": "9ab81f03-ba11-49cd-9896-013c2f2459d4",
+        "brand": "Destiny Plus",
+        "reportedLabeler": "TCOAG IRELAND LIMITED",
+        "versionModelNumber": "H01000P",
+        "catalogNumber": null,
+        "devicePublishDate": "2016-09-12",
+        "publicVersionNumber": 4,
+        "publicVersionDate": "2026-01-07"
+      },
+      "captures": {
+        "di": {
+          "fileName": "05391521421029-di.json",
+          "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=05391521421029",
+          "bytes": 2538,
+          "sha256": "5009fe7a4b17361264924c1d4be873bd91c8be0791880950151be1f84a612b1e",
+          "locator": "gudid.device; one identifiers.identifier with deviceIdType=Primary"
+        },
+        "record_key": {
+          "fileName": "05391521421029-key.json",
+          "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?record_key=9ab81f03-ba11-49cd-9896-013c2f2459d4",
+          "bytes": 2538,
+          "sha256": "5009fe7a4b17361264924c1d4be873bd91c8be0791880950151be1f84a612b1e",
+          "locator": "gudid.device; one identifiers.identifier with deviceIdType=Primary"
+        }
+      }
+    },
+    {
+      "legacyOrdinal": 111,
+      "identity": {
+        "primaryDi": "05391521421005",
+        "issuingAgency": "GS1",
+        "publicDeviceRecordKey": "0115ba91-3a29-426a-b0be-d4059fb16af3",
+        "brand": "KC® 1 Delta ",
+        "reportedLabeler": "TCOAG IRELAND LIMITED",
+        "versionModelNumber": "G05000",
+        "catalogNumber": null,
+        "devicePublishDate": "2016-09-12",
+        "publicVersionNumber": 2,
+        "publicVersionDate": "2018-03-29"
+      },
+      "captures": {
+        "di": {
+          "fileName": "05391521421005-di.json",
+          "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=05391521421005",
+          "bytes": 2648,
+          "sha256": "8498935454c46e562dabdd5064ea61dccf8a2cb0100b2edbf5b083bb76d5d6ab",
+          "locator": "gudid.device; one identifiers.identifier with deviceIdType=Primary"
+        },
+        "record_key": {
+          "fileName": "05391521421005-key.json",
+          "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?record_key=0115ba91-3a29-426a-b0be-d4059fb16af3",
+          "bytes": 2648,
+          "sha256": "8498935454c46e562dabdd5064ea61dccf8a2cb0100b2edbf5b083bb76d5d6ab",
+          "locator": "gudid.device; one identifiers.identifier with deviceIdType=Primary"
+        }
+      }
+    },
+    {
+      "legacyOrdinal": 112,
+      "identity": {
+        "primaryDi": "05391521421012",
+        "issuingAgency": "GS1",
+        "publicDeviceRecordKey": "7e1a7306-3a70-4a60-9f41-9f8a4f404c27",
+        "brand": "KC® 4 Delta",
+        "reportedLabeler": "TCOAG IRELAND LIMITED",
+        "versionModelNumber": "N04000",
+        "catalogNumber": null,
+        "devicePublishDate": "2016-09-12",
+        "publicVersionNumber": 2,
+        "publicVersionDate": "2018-03-29"
+      },
+      "captures": {
+        "di": {
+          "fileName": "05391521421012-di.json",
+          "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=05391521421012",
+          "bytes": 2647,
+          "sha256": "6e96d0d3b07b4b1ebbce78a9a5964840250478b70b1938119169c3de682422b3",
+          "locator": "gudid.device; one identifiers.identifier with deviceIdType=Primary"
+        },
+        "record_key": {
+          "fileName": "05391521421012-key.json",
+          "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?record_key=7e1a7306-3a70-4a60-9f41-9f8a4f404c27",
+          "bytes": 2647,
+          "sha256": "6e96d0d3b07b4b1ebbce78a9a5964840250478b70b1938119169c3de682422b3",
+          "locator": "gudid.device; one identifiers.identifier with deviceIdType=Primary"
+        }
+      }
+    }
+  ],
+  "limits": [
+    "Three exact administrative identities; two selectors of each record from one publisher, not separate observations.",
+    "The official KC® 1 Delta name retains its trailing space; the frozen discovery title does not. DI and public key are exact.",
+    "As-filed labeler text is not a verified alias, ownership, vendor, legal entity, role, site or market join.",
+    "Literal model and explicit catalogue null do not establish a REF, SKU, compatibility or equivalent model.",
+    "Publication/version dates do not describe authorization, current status, availability, trade or manufacturing. No technical, operating, clinical, material, personal, GMDN, D&B or raw responses published."
+  ]
+}
