@@ -1,0 +1,555 @@
+{
+  "schema": "ft900-historical-editions-jan-sep-2025-v1",
+  "scope": {
+    "market": "United States national imports",
+    "item": "Medical equipment",
+    "group": "Capital goods, except automotive",
+    "publishers": [
+      "U.S. Census Bureau",
+      "U.S. Bureau of Economic Analysis"
+    ],
+    "basis": "Census basis, seasonally adjusted",
+    "units": "millions of U.S. dollars",
+    "valuation": "CBP-appraised merchandise value, excluding import duties, freight, insurance and other import charges.",
+    "editionTreatment": "Each historical issue stands alone; as printed, potentially rounded, not recomputed or combined as one revised series.",
+    "notEvidenceOf": [
+      "company",
+      "product",
+      "HTS",
+      "origin or destination",
+      "shipment",
+      "payable duty",
+      "current estimate"
+    ]
+  },
+  "counts": {
+    "fixedIssues": 9,
+    "originalFiles": 18,
+    "matchedPublishedCells": 54
+  },
+  "issues": [
+    {
+      "issuePeriod": "2025-01",
+      "issued": "2025-03-06",
+      "releaseIds": [
+        "CB 25–34",
+        "BEA 25–07"
+      ],
+      "publisherIssueUrl": "https://www.bea.gov/news/2025/us-international-trade-goods-and-services-january-2025",
+      "periodGrain": "year-to-date",
+      "columns": [
+        {
+          "label": "January 2025",
+          "period": "2025-01",
+          "value": 5431
+        },
+        {
+          "label": "December 2024 (R)",
+          "period": "2024-12",
+          "value": 5505
+        },
+        {
+          "label": "Monthly Change",
+          "period": null,
+          "value": -74
+        },
+        {
+          "label": "Year-to-Date 2025",
+          "period": "2025-01",
+          "value": 5431
+        },
+        {
+          "label": "Year-to-Date 2024 (R)",
+          "period": "2024-01",
+          "value": 5037
+        },
+        {
+          "label": "Year-to-Date Change",
+          "period": null,
+          "value": 394
+        }
+      ],
+      "sources": [
+        {
+          "format": "PDF",
+          "url": "https://www.bea.gov/sites/default/files/2025-03/trad0125.pdf",
+          "bytes": 2301361,
+          "sha256": "d1f2d5b75c5f438f8ef8096421e93afd0cb2e874ac0c39e082c1e9c1f5818428",
+          "locator": "PDF page 24, Exhibit 8 Part A; explanatory notes PDF page 7"
+        },
+        {
+          "format": "XLSX",
+          "url": "https://www.bea.gov/sites/default/files/2025-03/trad0125.xlsx",
+          "bytes": 332452,
+          "sha256": "6e7943c0a6a2fbc482589d327b3a4938f20409ed32cc8231f16d71f3cd44c4df",
+          "locator": "Sheet 8, A108:G108; periods and notes A2:G7, basis A154"
+        }
+      ]
+    },
+    {
+      "issuePeriod": "2025-02",
+      "issued": "2025-04-03",
+      "releaseIds": [
+        "CB 25–51",
+        "BEA 25–14"
+      ],
+      "publisherIssueUrl": "https://www.bea.gov/news/2025/us-international-trade-goods-and-services-february-2025",
+      "periodGrain": "year-to-date",
+      "columns": [
+        {
+          "label": "February 2025",
+          "period": "2025-02",
+          "value": 5893
+        },
+        {
+          "label": "January 2025 (R)",
+          "period": "2025-01",
+          "value": 5431
+        },
+        {
+          "label": "Monthly Change",
+          "period": null,
+          "value": 462
+        },
+        {
+          "label": "Year-to-Date 2025",
+          "period": "2025-02",
+          "value": 11324
+        },
+        {
+          "label": "Year-to-Date 2024",
+          "period": "2024-02",
+          "value": 10172
+        },
+        {
+          "label": "Year-to-Date Change",
+          "period": null,
+          "value": 1152
+        }
+      ],
+      "sources": [
+        {
+          "format": "PDF",
+          "url": "https://www.bea.gov/sites/default/files/2025-04/trad0225.pdf",
+          "bytes": 3038365,
+          "sha256": "285f0abc3034e29758a1885d872fcff228a90f698f77e9ac99be588e4bfa70bb",
+          "locator": "PDF page 23, Exhibit 8 Part A; explanatory notes PDF page 6"
+        },
+        {
+          "format": "XLSX",
+          "url": "https://www.bea.gov/sites/default/files/2025-04/trad0225.xlsx",
+          "bytes": 366675,
+          "sha256": "79f6243e44d1b7b658b69973f4b2deb68614196a769f8f25913a91444d431d76",
+          "locator": "Sheet 8, A83:G83; periods and notes A2:G7, basis A154"
+        }
+      ]
+    },
+    {
+      "issuePeriod": "2025-03",
+      "issued": "2025-05-06",
+      "releaseIds": [
+        "CB 25–66",
+        "BEA 25–17"
+      ],
+      "publisherIssueUrl": "https://www.bea.gov/news/2025/us-international-trade-goods-and-services-march-2025",
+      "periodGrain": "year-to-date",
+      "columns": [
+        {
+          "label": "March 2025",
+          "period": "2025-03",
+          "value": 5666
+        },
+        {
+          "label": "February 2025 (R)",
+          "period": "2025-02",
+          "value": 5892
+        },
+        {
+          "label": "Monthly Change",
+          "period": null,
+          "value": -226
+        },
+        {
+          "label": "Year-to-Date 2025",
+          "period": "2025-03",
+          "value": 16989
+        },
+        {
+          "label": "Year-to-Date 2024",
+          "period": "2024-03",
+          "value": 15162
+        },
+        {
+          "label": "Year-to-Date Change",
+          "period": null,
+          "value": 1827
+        }
+      ],
+      "sources": [
+        {
+          "format": "PDF",
+          "url": "https://www.bea.gov/sites/default/files/2025-05/trad0325.pdf",
+          "bytes": 2472297,
+          "sha256": "14cd8c4d5bd814fe1b4c87bafc4f190c8b9aac347d09401f7908c762293d1e1d",
+          "locator": "PDF page 23, Exhibit 8 Part A; explanatory notes PDF page 6"
+        },
+        {
+          "format": "XLSX",
+          "url": "https://www.bea.gov/sites/default/files/2025-05/trad0325.xlsx",
+          "bytes": 1225862,
+          "sha256": "ab44efbec068b9cdf1254bd671d04bb8a5bdacf7680f853ad49990fe2ed4b5d0",
+          "locator": "Sheet 8, A113:G113; periods and notes A2:G7, basis A154"
+        }
+      ]
+    },
+    {
+      "issuePeriod": "2025-04",
+      "issued": "2025-06-05",
+      "releaseIds": [
+        "CB 25–84",
+        "BEA 25–20"
+      ],
+      "publisherIssueUrl": "https://www.bea.gov/news/2025/us-international-trade-goods-and-services-april-2025",
+      "periodGrain": "year-to-date",
+      "annualRevisionNoticePdfPage": 5,
+      "columns": [
+        {
+          "label": "April 2025",
+          "period": "2025-04",
+          "value": 5680
+        },
+        {
+          "label": "March 2025",
+          "period": "2025-03",
+          "value": 5722
+        },
+        {
+          "label": "Monthly Change",
+          "period": null,
+          "value": -42
+        },
+        {
+          "label": "Year-to-Date 2025",
+          "period": "2025-04",
+          "value": 22694
+        },
+        {
+          "label": "Year-to-Date 2024",
+          "period": "2024-04",
+          "value": 20105
+        },
+        {
+          "label": "Year-to-Date Change",
+          "period": null,
+          "value": 2588
+        }
+      ],
+      "sources": [
+        {
+          "format": "PDF",
+          "url": "https://www.bea.gov/sites/default/files/2025-06/trad0425.pdf",
+          "bytes": 2545884,
+          "sha256": "67909d5333ca0a6a30ddf53447aab6eac1a2288cc142422c6984e6f2f898f42b",
+          "locator": "PDF page 24, Exhibit 8 Part A; explanatory notes PDF page 7"
+        },
+        {
+          "format": "XLSX",
+          "url": "https://www.bea.gov/sites/default/files/2025-06/trad0425.xlsx",
+          "bytes": 1242113,
+          "sha256": "7aeee89e64497d20a20b8164f44db60a429d5c21614c5c424938ff1fb73370ca",
+          "locator": "Sheet 8, A96:G96; periods and notes A2:G7, basis A154"
+        }
+      ]
+    },
+    {
+      "issuePeriod": "2025-05",
+      "issued": "2025-07-03",
+      "releaseIds": [
+        "CB 25–102",
+        "BEA 25–28"
+      ],
+      "publisherIssueUrl": "https://www.bea.gov/news/2025/us-international-trade-goods-and-services-may-2025",
+      "periodGrain": "year-to-date",
+      "columns": [
+        {
+          "label": "May 2025",
+          "period": "2025-05",
+          "value": 5700
+        },
+        {
+          "label": "April 2025 (R)",
+          "period": "2025-04",
+          "value": 5667
+        },
+        {
+          "label": "Monthly Change",
+          "period": null,
+          "value": 33
+        },
+        {
+          "label": "Year-to-Date 2025",
+          "period": "2025-05",
+          "value": 28381
+        },
+        {
+          "label": "Year-to-Date 2024",
+          "period": "2024-05",
+          "value": 25281
+        },
+        {
+          "label": "Year-to-Date Change",
+          "period": null,
+          "value": 3100
+        }
+      ],
+      "sources": [
+        {
+          "format": "PDF",
+          "url": "https://www.bea.gov/sites/default/files/2025-07/trad0525.pdf",
+          "bytes": 3053755,
+          "sha256": "d774ec2af703284209daa3b82a42cbeedb482e3542f026140b40ba2496fe1bbd",
+          "locator": "PDF page 22, Exhibit 8 Part A; explanatory notes PDF page 5"
+        },
+        {
+          "format": "XLSX",
+          "url": "https://www.bea.gov/sites/default/files/2025-07/trad0525.xlsx",
+          "bytes": 1213164,
+          "sha256": "6d3e86af85d416f914c3e9e32fbc2fc6bfd65953e9bf4bbc329280c19f496eec",
+          "locator": "Sheet 8, A88:G88; periods and notes A2:G7, basis A154"
+        }
+      ]
+    },
+    {
+      "issuePeriod": "2025-06",
+      "issued": "2025-08-05",
+      "releaseIds": [
+        "CB 25–118",
+        "BEA 25–33"
+      ],
+      "publisherIssueUrl": "https://www.bea.gov/news/2025/us-international-trade-goods-and-services-june-2025",
+      "periodGrain": "year-to-date",
+      "columns": [
+        {
+          "label": "June 2025",
+          "period": "2025-06",
+          "value": 5722
+        },
+        {
+          "label": "May 2025 (R)",
+          "period": "2025-05",
+          "value": 5699
+        },
+        {
+          "label": "Monthly Change",
+          "period": null,
+          "value": 23
+        },
+        {
+          "label": "Year-to-Date 2025",
+          "period": "2025-06",
+          "value": 34101
+        },
+        {
+          "label": "Year-to-Date 2024",
+          "period": "2024-06",
+          "value": 30449
+        },
+        {
+          "label": "Year-to-Date Change",
+          "period": null,
+          "value": 3653
+        }
+      ],
+      "sources": [
+        {
+          "format": "PDF",
+          "url": "https://www.bea.gov/sites/default/files/2025-08/trad0625_0.pdf",
+          "bytes": 2115264,
+          "sha256": "95fbc3091876dedb0e06a74988fd2203f51f6fe102f30ed3ff9c8955145312f0",
+          "locator": "PDF page 22, Exhibit 8 Part A; explanatory notes PDF page 5"
+        },
+        {
+          "format": "XLSX",
+          "url": "https://www.bea.gov/sites/default/files/2025-08/trad0625_0.xlsx",
+          "bytes": 382385,
+          "sha256": "b9a6a1c35393b340b3f096913ae27a8fbb8f13d753c006cfadc933ab0fad47b1",
+          "locator": "Sheet 8, A94:G94; periods and notes A2:G7, basis A154"
+        }
+      ]
+    },
+    {
+      "issuePeriod": "2025-07",
+      "issued": "2025-09-04",
+      "releaseIds": [
+        "CB 25–135",
+        "BEA 25–37"
+      ],
+      "publisherIssueUrl": "https://www.bea.gov/news/2025/us-international-trade-goods-and-services-july-2025",
+      "periodGrain": "year-to-date",
+      "columns": [
+        {
+          "label": "July 2025",
+          "period": "2025-07",
+          "value": 5876
+        },
+        {
+          "label": "June 2025 (R)",
+          "period": "2025-06",
+          "value": 5719
+        },
+        {
+          "label": "Monthly Change",
+          "period": null,
+          "value": 157
+        },
+        {
+          "label": "Year-to-Date 2025",
+          "period": "2025-07",
+          "value": 39975
+        },
+        {
+          "label": "Year-to-Date 2024",
+          "period": "2024-07",
+          "value": 35725
+        },
+        {
+          "label": "Year-to-Date Change",
+          "period": null,
+          "value": 4250
+        }
+      ],
+      "sources": [
+        {
+          "format": "PDF",
+          "url": "https://www.bea.gov/sites/default/files/2025-09/trad0725.pdf",
+          "bytes": 2700028,
+          "sha256": "43658781ab5d5013b6eea298af8adc59f8efde2df8e3542f4d040205c4c7a7c3",
+          "locator": "PDF page 23, Exhibit 8 Part A; explanatory notes PDF page 6"
+        },
+        {
+          "format": "XLSX",
+          "url": "https://www.bea.gov/sites/default/files/2025-09/trad0725.xlsx",
+          "bytes": 347497,
+          "sha256": "27af395609da78b9c501a3f91d6647df4cad1e1bc59b173f4c80fa0190932ab5",
+          "locator": "Sheet 8, A91:G91; periods and notes A2:G7, basis A154"
+        }
+      ]
+    },
+    {
+      "issuePeriod": "2025-08",
+      "issued": "2025-11-19",
+      "releaseIds": [
+        "CB 25–153",
+        "BEA 25–44"
+      ],
+      "publisherIssueUrl": "https://www.bea.gov/news/2025/us-international-trade-goods-and-services-august-2025",
+      "periodGrain": "year-to-date",
+      "columns": [
+        {
+          "label": "August 2025",
+          "period": "2025-08",
+          "value": 5460
+        },
+        {
+          "label": "July 2025 (R)",
+          "period": "2025-07",
+          "value": 5875
+        },
+        {
+          "label": "Monthly Change",
+          "period": null,
+          "value": -415
+        },
+        {
+          "label": "Year-to-Date 2025",
+          "period": "2025-08",
+          "value": 45433
+        },
+        {
+          "label": "Year-to-Date 2024",
+          "period": "2024-08",
+          "value": 41035
+        },
+        {
+          "label": "Year-to-Date Change",
+          "period": null,
+          "value": 4398
+        }
+      ],
+      "sources": [
+        {
+          "format": "PDF",
+          "url": "https://www.bea.gov/sites/default/files/2025-11/trad0825.pdf",
+          "bytes": 3294373,
+          "sha256": "24b57d5642c665927fcf1b8926acc18a4adc6ad0bddee309f31dbf2760ce5209",
+          "locator": "PDF page 22, Exhibit 8 Part A; explanatory notes PDF page 5"
+        },
+        {
+          "format": "XLSX",
+          "url": "https://www.bea.gov/sites/default/files/2025-11/trad0825.xlsx",
+          "bytes": 368762,
+          "sha256": "07b159f7258d1a09ffb377fc569c39eb06479df6568cfcc5eed4794d48236002",
+          "locator": "Sheet 8, A84:G84; periods and notes A2:G7, basis A154"
+        }
+      ]
+    },
+    {
+      "issuePeriod": "2025-09",
+      "issued": "2025-12-11",
+      "releaseIds": [
+        "CB 25–160",
+        "BEA 25–47"
+      ],
+      "publisherIssueUrl": "https://www.bea.gov/news/2025/us-international-trade-goods-and-services-september-2025",
+      "periodGrain": "year-to-date",
+      "columns": [
+        {
+          "label": "September 2025",
+          "period": "2025-09",
+          "value": 5186
+        },
+        {
+          "label": "August 2025 (R)",
+          "period": "2025-08",
+          "value": 5462
+        },
+        {
+          "label": "Monthly Change",
+          "period": null,
+          "value": -275
+        },
+        {
+          "label": "Year-to-Date 2025",
+          "period": "2025-09",
+          "value": 50621
+        },
+        {
+          "label": "Year-to-Date 2024",
+          "period": "2024-09",
+          "value": 46459
+        },
+        {
+          "label": "Year-to-Date Change",
+          "period": null,
+          "value": 4163
+        }
+      ],
+      "sources": [
+        {
+          "format": "PDF",
+          "url": "https://www.bea.gov/sites/default/files/2025-12/trad0925.pdf",
+          "bytes": 1958477,
+          "sha256": "dfd6fe66cb35c1595c80b5908585604279fa82d12dff41109f957c3053cc7cfb",
+          "locator": "PDF page 22, Exhibit 8 Part A; explanatory notes PDF page 5"
+        },
+        {
+          "format": "XLSX",
+          "url": "https://www.bea.gov/sites/default/files/2025-12/trad0925.xlsx",
+          "bytes": 345193,
+          "sha256": "32220e9bc4e33c178807d50afd5593cb6ebbab465dcce5af43634cde26cf94f0",
+          "locator": "Sheet 8, A87:G87; periods and notes A2:G7, basis A154"
+        }
+      ]
+    }
+  ]
+}
