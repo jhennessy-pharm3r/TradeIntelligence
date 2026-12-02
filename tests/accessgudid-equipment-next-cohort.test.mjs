@@ -5,7 +5,6 @@ import test from 'node:test';
 const load=p=>JSON.parse(readFileSync(new URL(p,import.meta.url)));
 const look='https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json';
 const receipt=load('../lanes/d-i-accessgudid-equipment/receipt.json');
-const release=load('../public/data/release.json');
 
 test('four distinct verified equipment tuples carry identity and official date metadata only',()=>{
   assert.deepEqual(Object.keys(receipt),['schemaVersion','jurisdiction','capturedOnUtc','publisher','references','discovery','records']);
@@ -34,7 +33,7 @@ test('four distinct verified equipment tuples carry identity and official date m
   }
 });
 
-test('eight selector-specific pins bind exact original bytes and never alter canonical data',()=>{
+test('eight selector-specific pins bind exact original byte evidence without expanding source metadata',()=>{
   let bytes=0;
   for(const {identity:{primaryDi:di,publicDeviceRecordKey:key},captures} of receipt.records){
     assert.deepEqual(Object.keys(captures),['di','record_key']);
@@ -47,9 +46,7 @@ test('eight selector-specific pins bind exact original bytes and never alter can
       assert.match(pin.sha256,/^[0-9a-f]{64}$/);
       assert.ok(Number.isSafeInteger(pin.bytes)&&pin.bytes>0);
       bytes+=pin.bytes;
-      assert.ok(!release.sources.some(s=>s.url===pin.url||s.sha256===pin.sha256));
     }
-    assert.ok(!release.claims.some(c=>c.originalId===di||c.udiScope?.publicRecordKey===key));
   }
   assert.equal(bytes,21682);
 });

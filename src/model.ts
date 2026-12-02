@@ -1,7 +1,7 @@
 import {insertSource,insertRows,insertClaim,insertPrefix,type InsertScope} from './vn-equipment-insert-policy.ts';
 import {orderCatalogueClaims,orderCataloguePrefix,orderCatalogueSource2024,orderCatalogueSource2025} from './catalogue-order-policy.ts';
 import {decisionSource,decisionRows,decisionClaim,decisionPrefix,type DecisionScope} from './decision-policy.ts';
-import {accessGudiD,udiId,udiLocator,udiScope,type UdiScope} from './udi-policy.ts';
+import {equipmentReceiptPin,udiRecords,udiClaim,udiSource,udiPrefix,type UdiScope} from './udi-policy.ts';
 import {sourcePolicy} from './source-policy.ts';
 import {catalogueDesignations,catalogueEditions, type CatalogueScope} from './catalogue-policy.ts';
 import {corporatePolicy,roleActors,rolePolicy,roleTopic,type RoleProfile,type CorporateProfile} from './partner-policy.ts';
@@ -13,7 +13,7 @@ export type Route = { page: 'overview' | Topic; q: string; jurisdiction: string;
 export type Source = { id: string; title: string; publisher: string; url: string; retrievedAt: string; sha256: string | null; rights: 'link-only'; accessMethod: 'original-bytes' | 'first-party-record' | 'official-index' };
 export type Claim = { id: string; title: string; topic: Topic; jurisdiction: string | null; date: string | null; status: 'documented'; grain: string; finding: string; limit: string; sourceId: string; locator: string; originalId: string; relatedKey: string; facilityClaimId:string; catalogueScope?:CatalogueScope; roleProfile?:RoleProfile; corporateProfile?:CorporateProfile; marketEvidence?:MarketEvidence; udiScope?:UdiScope; decisionScope?:DecisionScope; insertScope?:InsertScope };
 export type Coverage = { topic: Exclude<Topic,'evidence'>; status: 'pilot' | 'not_assessed'; scope: string };
-export type Release = { schemaVersion: '0.10'; releaseId: string; organizationId: string; asOf: string; sources: Source[]; claims: Claim[]; coverage: Coverage[]; tradeCoverage: {refusalGroupsAttempted:number;refusalGroupsReplayed:number;refusalMissing:string[];shipmentMonthsListed:number;shipmentMonthsWithUpstreamReceipts:number;shipmentRowsInRelease:0;scopedRefusalReport:{firstMonth:string;lastMonth:string;countries:string[];attempted:number;reconciled:number;linesScreened:number;exactMatches:0;controls:number;identities:{fei:string;name:string;country:string;linesScreened:number}[]}}; inputs: {commit:string;path:string;sha256:string}[]; receipt: { sourceRecords:number; downloaded: number; parsed: number; rejected: number; published: number; command: string } };
+export type Release = { schemaVersion: '0.11'; releaseId: string; organizationId: string; asOf: string; sources: Source[]; claims: Claim[]; coverage: Coverage[]; tradeCoverage: {refusalGroupsAttempted:number;refusalGroupsReplayed:number;refusalMissing:string[];shipmentMonthsListed:number;shipmentMonthsWithUpstreamReceipts:number;shipmentRowsInRelease:0;scopedRefusalReport:{firstMonth:string;lastMonth:string;countries:string[];attempted:number;reconciled:number;linesScreened:number;exactMatches:0;controls:number;identities:{fei:string;name:string;country:string;linesScreened:number}[]}}; inputs: {commit:string;path:string;sha256:string}[]; receipt: { sourceRecords:number; downloaded: number; parsed: number; rejected: number; published: number; command: string } };
 const safeHttps = (u: unknown) => typeof u === 'string' && /^https:\/\//.test(u) && (()=>{try {const x=new URL(u);return !x.username&&!x.password&&!!x.hostname;}catch{return false;}})();
 const date = (v: unknown) => typeof v==='string' && /^\d{4}-\d\d-\d\d$/.test(v) && Number.isFinite(Date.parse(v)) && new Date(v).toISOString().slice(0,10)===v;
 const filled = (...values: unknown[]) => values.every(v=>typeof v==='string'&&v.trim().length>0);
@@ -24,7 +24,7 @@ export function validateRelease(value: unknown): Release {
   if (!value || typeof value !== 'object') throw Error('Missing public release');
   const r=value as Release;
   if (!onlyKeys(r,['schemaVersion','releaseId','organizationId','asOf','claims','sources','coverage','receipt','inputs','tradeCoverage'])) throw Error('Unexpected fields in public release');
-  if(r.schemaVersion!=='0.10'||!slug(r.releaseId)||r.organizationId!=='stago-group'||!date(r.asOf)||!Array.isArray(r.claims)||!Array.isArray(r.sources)||!Array.isArray(r.coverage)||!r.receipt) throw Error('Unsupported or incomplete public release');
+  if(r.schemaVersion!=='0.11'||!slug(r.releaseId)||r.organizationId!=='stago-group'||!date(r.asOf)||!Array.isArray(r.claims)||!Array.isArray(r.sources)||!Array.isArray(r.coverage)||!r.receipt) throw Error('Unsupported or incomplete public release');
   const sourceIds=new Set(r.sources.map(s=>s.id));
   if(sourceIds.size!==r.sources.length||r.sources.some(s=>!onlyKeys(s,['id','title','publisher','url','retrievedAt','sha256','rights','accessMethod'])||sourcePolicy.get(s.id)!==s.url||!slug(s.id)||!filled(s.title,s.publisher)||!safeHttps(s.url)||s.rights!=='link-only'||!['original-bytes','first-party-record','official-index'].includes(s.accessMethod)||(s.accessMethod==='original-bytes'?!hex(s.sha256):s.sha256!==null)||!Number.isFinite(Date.parse(s.retrievedAt))||s.retrievedAt.slice(0,10)>r.asOf)) throw Error('Invalid or duplicate public source');
   if(new Set(r.claims.map(c=>c.id)).size!==r.claims.length||r.claims.some(c=>!onlyKeys(c,['id','title','topic','jurisdiction','date','status','grain','finding','limit','sourceId','locator','originalId','relatedKey','facilityClaimId','catalogueScope','roleProfile','corporateProfile','marketEvidence','udiScope','decisionScope','insertScope'])||!slug(c.id)||!sourceIds.has(c.sourceId)||c.status!=='documented'||(c.date!==null&&(!date(c.date)||c.date>r.asOf))||!topics.includes(c.topic)||(c.jurisdiction!==null&&!(/^[A-Z]{2}$/.test(c.jurisdiction)))||typeof c.facilityClaimId!=='string'||(c.facilityClaimId!==''&&(c.roleProfile?.affiliation!=='stago-group'||!r.claims.some(target=>target.id===c.facilityClaimId&&target.topic==='organization'&&target.grain==='Company-reported site')))||typeof c.relatedKey!=='string'||(c.relatedKey!==''&&!/^\d{5}$/.test(c.relatedKey))||!filled(c.title,c.grain,c.finding,c.limit,c.locator,c.originalId))) throw Error('Invalid, duplicate or unsupported claim');
@@ -64,19 +64,15 @@ export function validateRelease(value: unknown): Release {
       rp.validFrom!==policy.validFrom||rp.validUntil!==policy.validUntil||
       (rp.affiliationClaimId!==null&&!r.claims.some(target=>target.id===rp.affiliationClaimId&&target.topic==='organization'&&!!target.corporateProfile));
   })||[...Object.keys(rolePolicy),...Object.keys(corporatePolicy)].some(id=>!r.claims.some(c=>c.id===id)))throw Error('Invalid corporate or functional role scope');
-  const entries=Object.values(accessGudiD);
-  const udis=r.claims.filter(c=>c.udiScope!==undefined||c.grain==='AccessGUDID primary DI'||c.id.startsWith('gudid-'));
-  if(udis.length!==entries.length||entries.some(p=>{
-    const id=udiId(p.di);
-    const row=udis.find(c=>c.id===id);
-    const src=r.sources.find(s=>s.id===id);
-    const scope=udiScope(p);
-    return !row?.udiScope||row.topic!=='products'||row.grain!=='AccessGUDID primary DI'||row.jurisdiction!=='US'||
-      row.originalId!==p.di||row.relatedKey!==p.catalog||row.date!==p.recordPublished||row.locator!==udiLocator||
-      row.sourceId!==id||row.facilityClaimId!==''||row.catalogueScope!==undefined||row.roleProfile!==undefined||
-      row.corporateProfile!==undefined||row.marketEvidence!==undefined||src?.sha256!==p.sha256||src?.accessMethod!=='original-bytes'||
-      !onlyKeys(row.udiScope,Object.keys(scope))||Object.entries(scope).some(([k,v])=>row.udiScope?.[k as keyof UdiScope]!==v);
-  }))throw Error('Invalid public AccessGUDID identifier scope');
+  const udis=r.claims.filter(c=>c.udiScope!==undefined||c.grain==='AccessGUDID primary DI'||
+    c.id.startsWith(udiPrefix)||c.sourceId.startsWith(udiPrefix));
+  const udiSources=r.sources.filter(s=>s.id.startsWith(udiPrefix));
+  if(udis.length!==udiRecords.length||udiSources.length!==udiRecords.length||
+     udiRecords.some(p=>{
+       const claim=udiClaim(p),source=udiSource(p);
+       return !udis.some(c=>c.id===claim.id&&sameProjection(claim,c))||
+         !udiSources.some(s=>s.id===source.id&&sameProjection(source,s));
+     })) throw Error('Invalid public AccessGUDID identifier scope');
   const orders=r.claims.filter(c=>c.id.startsWith(orderCataloguePrefix)||c.sourceId===orderCatalogueSource2024.id);
   const currentNA=r.sources.find(s=>s.id===orderCatalogueSource2025.id);
   if(!sameProjection(orderCatalogueSource2024,r.sources.find(s=>s.id===orderCatalogueSource2024.id))||
@@ -107,7 +103,11 @@ export function validateRelease(value: unknown): Release {
   if(coverage.length!==5||topics.slice(0,5).some(t=>coverage.filter(c=>c.topic===t).length!==1)||coverage.some(c=>!onlyKeys(c,['topic','status','scope'])||!filled(c.scope)||!['pilot','not_assessed'].includes(c.status)||((c.status==='pilot')!==r.claims.some(x=>x.topic===c.topic)))) throw Error('Invalid coverage ledger');
   const x=r.receipt;
   if(!onlyKeys(x,['sourceRecords','downloaded','parsed','rejected','published','command'])||![x.downloaded,x.parsed,x.rejected,x.published].every(n=>Number.isSafeInteger(n)&&n>=0)||x.sourceRecords!==r.sources.length||x.downloaded!==r.sources.filter(s=>s.accessMethod==='original-bytes').length||x.parsed!==x.rejected+x.published||x.published!==r.claims.length||!filled(x.command)) throw Error('Release counts do not reconcile');
-  if(!Array.isArray(r.inputs)||r.inputs.length!==4||new Set(r.inputs.map(x=>x.path)).size!==4||r.inputs.some(x=>!onlyKeys(x,['commit','path','sha256'])||!hex(x.commit,40)||!hex(x.sha256)||!['lanes/b-c-h/observations.json','lanes/d-e/release.json','lanes/g/release.json','lanes/g/refusal-gap-probe.json'].includes(x.path))) throw Error('Invalid pinned inputs');
+  const inputPaths=['lanes/b-c-h/observations.json','lanes/d-e/release.json','lanes/g/release.json','lanes/g/refusal-gap-probe.json',equipmentReceiptPin.path];
+  if(!Array.isArray(r.inputs)||r.inputs.length!==inputPaths.length||
+     new Set(r.inputs.map(x=>x.path)).size!==inputPaths.length||
+     r.inputs.some(x=>!onlyKeys(x,['commit','path','sha256'])||!hex(x.commit,40)||!hex(x.sha256)||!inputPaths.includes(x.path))||
+     !r.inputs.some(x=>sameProjection(equipmentReceiptPin,x))) throw Error('Invalid pinned inputs');
   const t=r.tradeCoverage;
   if(!t||!onlyKeys(t,['refusalGroupsAttempted','refusalGroupsReplayed','refusalMissing','shipmentMonthsListed','shipmentMonthsWithUpstreamReceipts','shipmentRowsInRelease','scopedRefusalReport'])||
     ![t.refusalGroupsAttempted,t.refusalGroupsReplayed,t.shipmentMonthsListed,t.shipmentMonthsWithUpstreamReceipts].every(n=>Number.isSafeInteger(n)&&n>=0)||

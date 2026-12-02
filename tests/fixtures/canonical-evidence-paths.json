@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "releaseId": "integrated-2026-12-01-d16077fff5d9",
-  "releaseSha256": "a4ab936f91fd823804dbda53def04f88d7bbd6227c2a0cd46a99ed04aa83085d",
+  "releaseId": "integrated-2026-12-02-1126c277b2e0",
+  "releaseSha256": "d12e977a850735201d11d27d7dafcea330d8b923f3fb9bfe5d5d922cd04fba35",
   "rightsPolicy": "link-only",
-  "sourceCount": 33,
-  "claimCount": 103,
+  "sourceCount": 37,
+  "claimCount": 107,
   "classes": [
     {
       "id": "fda-historical-decision",
@@ -298,14 +298,18 @@
         "gudid-03607450000030",
         "gudid-03607450000047",
         "gudid-03607450867657",
-        "gudid-03607450871111"
+        "gudid-03607450871111",
+        "gudid-03607450589900",
+        "gudid-03607450590265",
+        "gudid-03607450590135",
+        "gudid-03607450581041"
       ],
       "representative": {
         "sourceId": "gudid-03607450000030",
         "claimId": "gudid-03607450000030",
         "entryRoute": "#/products?q=03607450000030&country=US",
         "recordRoute": "#/products?q=03607450000030&country=US&record=gudid-03607450000030",
-        "dateField": "Record date",
+        "dateField": "Device publication date",
         "dateValue": "2022-12-09",
         "readerHeading": "AccessGUDID device identity"
       }
