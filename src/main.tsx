@@ -5,6 +5,7 @@ import {parseRoute,routeHref,selectClaims,validateRelease,summarizeEvidence,cata
 import './style.css';
 import {TradeReferenceEntry,TradeReferenceSwitch} from './TradeReference';
 import {Ft900MarketContext} from './Ft900MarketContext';
+import {EurostatEquipmentContext} from './analytics/EurostatEquipmentContext';
 import {GermanyRefusalReport} from './GermanyRefusalReport';
 import {ShipmentReceiptCalendar} from './ShipmentReceiptCalendar';
 import {OriginalFdaRefusalArchiveAudit} from './OriginalFdaRefusalArchiveAudit';
@@ -236,6 +237,7 @@ function App(){
             </section>
 
             {route.page==='trade'&&<Ft900MarketContext route={route}/>}
+            {route.page==='trade'&&<EurostatEquipmentContext route={route}/>}
             {route.page==='evidence'&&!filtering&&!route.record&&<SdsIndexCoverage/>}
             {route.page==='evidence'&&<section className="ledger" aria-labelledby="source-coverage"><div className="ledger-title"><div><p className="kicker">SOURCE REGISTER</p><h2 id="source-coverage">Public sources in view</h2></div><span>{visibleMetrics.sources} {visibleMetrics.sources===1?'source':'sources'}</span></div>{sourceRecords.length?<ul className="records">{sourceRecords.map(s=>{
               const records=recordsBySource.get(s.id)!;

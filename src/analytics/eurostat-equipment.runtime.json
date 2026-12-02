@@ -1,0 +1,96 @@
+{
+  "snapshot": {
+    "publisher": "Eurostat",
+    "dataflow": "DS-045409",
+    "edition": "1.0",
+    "structureVersion": "6.7",
+    "sourceUpdated": "2026-11-13T11:00:00+0100",
+    "retrievedOn": "2026-12-02",
+    "reporter": "EU27_2020",
+    "partner": "EXT_EU27_2020",
+    "valueUnit": "EUR, current prices",
+    "valuation": "Eurostat goods import statistical value at the reporting border (CIF basis)"
+  },
+  "audits": [
+    {
+      "label": "Official JSON-stat extract",
+      "href": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?lang=en&freq=A&reporter=EU27_2020&partner=EXT_EU27_2020&product=901811&product=901812&flow=1&indicators=VALUE_IN_EUROS&sinceTimePeriod=2021&untilTimePeriod=2025",
+      "sha256": "1410e5acef739f35f2c99e6edd429bdedbde850b027f50225583efc473390e8c"
+    },
+    {
+      "label": "Official SDMX-CSV extract",
+      "href": "https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/A.EU27_2020.EXT_EU27_2020.901811+901812.1.VALUE_IN_EUROS?startPeriod=2021&endPeriod=2025&format=SDMX-CSV",
+      "sha256": "05ddfedf85f997f8b8cdae94061501d274c785b3c15f35766b93c02f0e69b7f1"
+    },
+    {
+      "label": "Eurostat methodology",
+      "href": "https://ec.europa.eu/eurostat/cache/metadata/en/ext_go_detail_sims.htm"
+    },
+    {
+      "label": "Eurostat reuse notice",
+      "href": "https://ec.europa.eu/eurostat/help/copyright-notice"
+    }
+  ],
+  "observations": [
+    {
+      "productCode": "901811",
+      "productLabel": "Electro-cardiographs",
+      "statisticalYear": 2021,
+      "valueEuros": 185476884
+    },
+    {
+      "productCode": "901811",
+      "productLabel": "Electro-cardiographs",
+      "statisticalYear": 2022,
+      "valueEuros": 221199445
+    },
+    {
+      "productCode": "901811",
+      "productLabel": "Electro-cardiographs",
+      "statisticalYear": 2023,
+      "valueEuros": 225156235
+    },
+    {
+      "productCode": "901811",
+      "productLabel": "Electro-cardiographs",
+      "statisticalYear": 2024,
+      "valueEuros": 221016141
+    },
+    {
+      "productCode": "901811",
+      "productLabel": "Electro-cardiographs",
+      "statisticalYear": 2025,
+      "valueEuros": 253673523
+    },
+    {
+      "productCode": "901812",
+      "productLabel": "Ultrasonic scanning apparatus",
+      "statisticalYear": 2021,
+      "valueEuros": 844563566
+    },
+    {
+      "productCode": "901812",
+      "productLabel": "Ultrasonic scanning apparatus",
+      "statisticalYear": 2022,
+      "valueEuros": 994936693
+    },
+    {
+      "productCode": "901812",
+      "productLabel": "Ultrasonic scanning apparatus",
+      "statisticalYear": 2023,
+      "valueEuros": 995503372
+    },
+    {
+      "productCode": "901812",
+      "productLabel": "Ultrasonic scanning apparatus",
+      "statisticalYear": 2024,
+      "valueEuros": 980880793
+    },
+    {
+      "productCode": "901812",
+      "productLabel": "Ultrasonic scanning apparatus",
+      "statisticalYear": 2025,
+      "valueEuros": 1027308879
+    }
+  ]
+}
