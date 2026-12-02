@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: bd52644c99c70e028399985194fe460b9bcf5468
+          ref: 28db1cc7d11315b68aba2394fe2bbcb5d038e81f
           path: pages-stage
           persist-credentials: false
       - run: python3 -m unittest discover -s tests -p 'test_verify_pages_stage.py' -v
