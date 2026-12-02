@@ -1,0 +1,11 @@
+# G/C/I: original 2011–2013 FDA refusal archive audit in Trade
+
+[Issue #1 claim](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7342338129) · `dot/fda-original-filed-fei-audit`.
+
+The existing **What the FDA records cover** surface has one collapsed-initially native audit disclosure in Trade, available in All or U.S. evidence without a selected individual finding. It is fixed, not recalculated by the search. There is no global navigation, filter, route state or new record. The existing archive availability, Shipment Details, France/Ireland legacy report and two separate Germany report views keep their own scope, evidence and navigation.
+
+The [original #152 receipt](g-2011-13-filed-fei-screen.md) and its minimal [runtime projection](../../lanes/g-2011-13-filed-fei/runtime.json) remain separate. The audit shows 129,639 unique lines from one exact original CSV member, broken out by recorded refusal year. It distinguishes the 2011–2013 refusal-date range and existing 2012 Taverny control from the later 2026-11-30 filed-address member packaging. The two exact FEI/name pairs had no exact matches and no ambiguity candidates in the checked rows, with no country filter. The already published Taverny line provides one control only; it is not a new observation. The member, CRC and both source fingerprints are readable locally; the optional FDA URL is not requested in normal use.
+
+This does not establish a historical identity/address link, site operations, company-wide zero, rate, geographic route, shipment, customs/importer role or missing national ZIP recovery. Canonical data/counts and Evidence Library exports are unchanged. No raw source rows, full receipt, source request, workflow, staging, STATUS, or Pages changes.
+
+Validate the exact receipt projection and canonical separation with `node --test tests/original-fda-refusal-archive-audit.test.mjs`. Build with `npm run validate && npm run build` and run `npx playwright test tests/original-fda-refusal-archive-audit.spec.ts tests/de-refusal-report.spec.ts`. Production 1440px/320px paths use native keyboard disclosure after going offline, exact later-name/year/fingerprint/source values, preserved other report links and native Back, mixed jurisdiction/selected-finding negatives, an Evidence Library export check and a raw-receipt bundle negative.
