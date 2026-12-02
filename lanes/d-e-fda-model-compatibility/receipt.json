@@ -1,0 +1,62 @@
+{
+  "schema_version": "0.1",
+  "publisher": "U.S. Food and Drug Administration",
+  "jurisdiction": "US",
+  "retrieved_on": "2026-12-02",
+  "reuse_policy_url": "https://www.fda.gov/about-fda/about-website/website-policies",
+  "sources": {
+    "K260214-review.pdf": {
+      "kind": "FDA decision review PDF",
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/reviews/K260214.pdf",
+      "bytes": 193440,
+      "sha256": "2c9019fa188e8f377fcd54bb2ec30f63b99b7c25eeca3064f0aa94790c814235"
+    },
+    "K260214-decision.html": {
+      "kind": "FDA decision database entry",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260214",
+      "bytes": 39524,
+      "sha256": "e5e95d81f08d7b56a548c310f779aca905616979293586423a4021919ea8f24e"
+    },
+    "K212183-decision.html": {
+      "kind": "FDA decision database entry",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K212183",
+      "bytes": 38720,
+      "sha256": "529b340d97157aa9beef9d5e9e7673b598bddd1a29005b7cea403871130187ba"
+    }
+  },
+  "projection": {
+    "review_document": {
+      "decision_number": "K260214",
+      "pdf_pages": 2,
+      "pdf_created_at": "2026-09-30T19:09:29Z",
+      "pdf_modified_at": "2026-09-30T19:09:30Z",
+      "review_item_date": null,
+      "publication_date": null
+    },
+    "decision_entries": [
+      {
+        "decision_number": "K260214",
+        "device_names_as_filed": ["STA® - Liquid Anti-Xa"],
+        "decision_date": "2026-09-24",
+        "page_last_updated": "2026-11-30"
+      },
+      {
+        "decision_number": "K212183",
+        "device_names_as_filed": ["STA R Max 3", "STA Compact Max 3"],
+        "decision_date": "2023-06-07",
+        "page_last_updated": "2026-11-30"
+      }
+    ],
+    "observation": {
+      "id": "fda-review-k260214-p1-ii-3-k212183-sta-r-max-3",
+      "kind": "FDA review records addition of a named compatible analyzer",
+      "review_decision_number": "K260214",
+      "page": 1,
+      "review_section": "II, item 3",
+      "subject_device_name": "STA Liquid Anti-Xa",
+      "analyzer_decision_number": "K212183",
+      "named_analyzer": "STA R Max 3"
+    },
+    "shared_decision_model_not_named_in_review_item": "STA Compact Max 3"
+  }
+}
