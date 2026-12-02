@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {validateRelease} from '../src/model.ts';
+import {readAtlasLocation,writeAtlasLocation,atlasEvidenceHref} from '../src/atlas/atlas-location.ts';
 import {selectAtlasCohort,defaultAtlasLayer} from '../src/atlas/geographic-atlas-model.ts';
 
 const release=validateRelease(JSON.parse(readFileSync('public/data/release.json','utf8')));
@@ -54,4 +55,17 @@ test('trade jurisdictions and national aggregate sources never populate shipment
     assert.equal(snapshot[key].state,'not-assessed');assert.deepEqual(snapshot[key].inCountry,[]);
   }
   assert.deepEqual(selectAtlasCohort(release,{...baseline,record:'stago-lemgo-site'},'DE'),[]);
+});
+
+test('atlas location preserves native evidence URLs and validates only its own optional keys',()=>{
+  const origin='#/overview?q=Lemgo&country=US&geo=DE';
+  const updated=writeAtlasLocation(origin,'overview',{layer:'refusal-jurisdiction',search:'  Tcoag  '});
+  assert.deepEqual(readAtlasLocation(updated,'overview'),{layer:'refusal-jurisdiction',search:'Tcoag'});
+  assert.match(updated,/q=Lemgo&country=US&geo=DE&at-atlas-layer=refusal-jurisdiction&at-atlas-search=Tcoag$/);
+  assert.match(atlasEvidenceHref('#/trade?country=US&record=example','DE',updated),
+    /country=US&record=example&geo=DE&at-atlas-layer=refusal-jurisdiction&at-atlas-search=Tcoag$/);
+  assert.equal(atlasEvidenceHref('#/products?country=TW','DE',updated),'#/products?country=TW');
+  assert.deepEqual(readAtlasLocation('#/trade?at-atlas-layer=unsupported&at-atlas-search='+'x'.repeat(192),'trade'),
+    {layer:'refusal-jurisdiction',search:'x'.repeat(160)});
+  assert.equal(writeAtlasLocation(updated,'overview',{layer:'filed-address',search:' '}),origin);
 });

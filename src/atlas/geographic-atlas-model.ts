@@ -6,8 +6,9 @@ import issues2026 from '../../lanes/k-i-ft900-2026-vintage-cohort/runtime.json' 
 import q4Issues from '../ft900-q4-2025.runtime.json' with {type:'json'};
 import janSep2025Issues from '../ft900-jan-sep-2025.runtime.json' with {type:'json'};
 
-export type AtlasLayerId='filed-address'|'market-register'|'reported-market-role'|'refusal-jurisdiction'|'national-context'|
-  'operating-site'|'company-trade'|'upstream-reported'|'hazard';
+export const atlasLayerIds=['filed-address','market-register','reported-market-role','refusal-jurisdiction','national-context',
+  'operating-site','company-trade','upstream-reported','hazard'] as const;
+export type AtlasLayerId=typeof atlasLayerIds[number];
 export type AtlasRow={
   id:string;country:string|null;label:string;role:string;grain:string;publisher:string;
   date:string|null;dateLabel:string;limit:string;href:string;locator:string;

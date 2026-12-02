@@ -14,6 +14,7 @@ for(const width of [320,1440])test(`offline atlas map, table and drill-back at $
   const countries=atlas.getByRole('group',{name:'Atlas country selection'});
   await expect(map.locator('svg path')).toHaveCount(177);
   await expect(table.locator('tbody tr')).toHaveCount(9);
+  await expect(atlas.getByRole('status')).toContainText('7 filed address rows · 2 unassigned candidate FEIs');
   await context.setOffline(true);
   const startZoom=await map.getAttribute('data-atlas-zoom');
   await atlas.getByRole('button',{name:'Zoom in',exact:true}).press('Enter');
@@ -61,10 +62,16 @@ for(const width of [320,1440])test(`offline atlas map, table and drill-back at $
   await layer.selectOption('market-register');
   await expect(table.locator('tbody tr')).toHaveCount(4);
   await expect(table).toContainText('12 of 12 reviewed licence–device records');
-  await atlas.getByLabel('Search atlas evidence').fill('Taiwan');
+  const atlasSearch=atlas.getByLabel('Search atlas evidence');
+  await atlasSearch.fill('Taiwan');
+  await expect(table.locator('tbody tr')).toHaveCount(4);
+  await atlasSearch.press('Enter');
+  await expect(atlasSearch).toBeFocused();
+  await expect(page).toHaveURL(/at-atlas-search=Taiwan/);
   await expect(table.locator('tbody tr')).toHaveCount(1);
   await expect(table).toContainText('6 of 6 reviewed licence IDs');
   await atlas.getByRole('button',{name:'Clear atlas search'}).click();
+  await expect(atlasSearch).toBeFocused();
   await layer.selectOption('company-trade');
   await expect(atlas.getByRole('status')).toContainText('Not assessed');
   await expect(table).toHaveCount(0);
@@ -74,4 +81,42 @@ for(const width of [320,1440])test(`offline atlas map, table and drill-back at $
   }
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   expect(outside).toEqual([]);
+});
+
+
+test('submitted atlas-only search and nondefault layer are native-history and reload owned',async({page,context})=>{
+  await page.goto('/#/overview');
+  const atlas=page.getByRole('region',{name:'Global evidence atlas',exact:true});
+  const layers=atlas.getByLabel('Evidence layer',{exact:true});
+  const search=atlas.getByLabel('Search atlas evidence');
+  await expect(layers).toBeVisible();
+  await context.setOffline(true);
+  await layers.selectOption('refusal-jurisdiction');
+  await expect(page).toHaveURL(/at-atlas-layer=refusal-jurisdiction/);
+  await search.fill('Tcoag');
+  await search.press('Enter');
+  await expect(page).toHaveURL(/at-atlas-search=Tcoag/);
+  const rows=atlas.getByRole('table',{name:'Geography, role and source evidence'});
+  await expect(rows.locator('tbody tr')).toHaveCount(1);
+  const detail=rows.getByRole('link',{name:'Tcoag Ireland Limited',exact:true});
+  await expect(detail).toHaveAttribute('href',/record=fda-refusal-line-ca5a98fe036e92e7ea23&at-atlas-layer=refusal-jurisdiction&at-atlas-search=Tcoag/);
+  await detail.press('Enter');
+  await expect(atlas).toHaveCount(0);
+  await page.goBack();
+  await expect(layers).toHaveValue('refusal-jurisdiction');
+  await expect(search).toHaveValue('Tcoag');
+  await expect(detail).toBeFocused();
+  await page.goForward();
+  await expect(atlas).toHaveCount(0);
+  await page.goBack();
+  await expect(detail).toBeFocused();
+  await context.setOffline(false);
+  await page.reload();
+  await expect(layers).toHaveValue('refusal-jurisdiction');
+  await expect(search).toHaveValue('Tcoag');
+  await expect(rows.locator('tbody tr')).toHaveCount(1);
+  await atlas.getByRole('button',{name:'Clear atlas search'}).click();
+  await expect(search).toBeFocused();
+  await expect(page).not.toHaveURL(/at-atlas-search=/);
+  await expect(rows.locator('tbody tr')).toHaveCount(2);
 });

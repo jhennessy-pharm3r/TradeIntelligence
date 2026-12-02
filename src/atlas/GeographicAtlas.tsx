@@ -1,34 +1,55 @@
-import {useId,useState} from 'react';
+import {useId,useRef,useState,useSyncExternalStore} from 'react';
 import type {Release,Route} from '../model';
 import {AtlasMap} from './AtlasMap';
-import {atlasPages,defaultAtlasLayer,geographyName,selectAtlasCohort,type AtlasLayerId,type AtlasRow} from './geographic-atlas-model';
+import {atlasPages,geographyName,selectAtlasCohort,type AtlasLayerId,type AtlasRow} from './geographic-atlas-model';
+import {atlasEvidenceHref,readAtlasLocation,writeAtlasLocation,type AtlasLocation} from './atlas-location';
 import leafletNotice from './leaflet-notice.txt?raw';
 import './geographic-atlas.css';
 
 const noColor='#91a3a3';
+const exactRows=(rows:AtlasRow[],item:string,plural:string)=>rows.length+' '+(rows.length===1?item:plural);
+function scopedLabel(id:AtlasLayerId,rows:AtlasRow[]){
+  if(id==='filed-address'){
+    const filed=rows.filter(row=>row.country!==null),unassigned=rows.filter(row=>row.country===null);
+    return [filed.length?exactRows(filed,'filed address row','filed address rows'):'',
+      unassigned.length?exactRows(unassigned,'unassigned candidate FEI','unassigned candidate FEIs'):''].filter(Boolean).join(' · ');
+  }
+  if(id==='market-register')return exactRows(rows,'register source group','register source groups');
+  if(id==='reported-market-role')return exactRows(rows,'regulatory notice','regulatory notices');
+  if(id==='refusal-jurisdiction')return exactRows(rows,'FDA refusal line','FDA refusal lines');
+  if(id==='national-context')return exactRows(rows,'national aggregate series','national aggregate series');
+  return '';
+}
+
 const paints:Record<AtlasLayerId,string>={
   'filed-address':'#70a6a3','market-register':'#6385a9','reported-market-role':'#a58ab1','refusal-jurisdiction':'#ce8c70',
   'national-context':'#baac79','operating-site':noColor,'company-trade':noColor,'upstream-reported':noColor,'hazard':noColor,
 };
 const matches=(row:AtlasRow,query:string)=>!query||[row.label,row.country??'',geographyName(row.country),row.id,row.publisher].some(x=>x.toLowerCase().includes(query));
 
-function evidenceHref(href:string,country:string){
-  const [page,query]=href.split('?');
-  if(!/^[A-Z]{2}$/.test(country)||(page!=='#/organization'&&page!=='#/trade'))return href;
-  const params=new URLSearchParams(query);
-  params.set('geo',country);
-  return page+'?'+params.toString();
+function subscribeHash(change:()=>void){
+  window.addEventListener('hashchange',change);
+  window.addEventListener('popstate',change);
+  return ()=>{window.removeEventListener('hashchange',change);window.removeEventListener('popstate',change);};
 }
+const getHash=()=>window.location.hash;
 
 type Props={release:Release;route:Route;country:string;onCountryChange:(country:string)=>void};
 export function GeographicAtlas({release,route,country,onCountryChange}:Props){
   const id=useId();
-  const [active,setActive]=useState<{page:Route['page'];layer:AtlasLayerId}>();
+  const field=useRef<HTMLInputElement>(null);
+  const hash=useSyncExternalStore(subscribeHash,getHash,()=> '');
   const [expanded,setExpanded]=useState(false);
-  const [search,setSearch]=useState('');
+  const [draft,setDraft]=useState<{hash:string;value:string}>();
+  const {layer:activeLayer,search}=readAtlasLocation(hash,route.page);
+  const searchInput=draft?.hash===hash?draft.value:search;
+  const applyAtlas=(updater:Partial<AtlasLocation>)=>{
+    const current=getHash();
+    const target=writeAtlasLocation(current,route.page,updater);
+    if(target!==current)window.location.hash=target;
+  };
   if(!atlasPages.some(page=>page===route.page)||route.record)return null;
   const layers=selectAtlasCohort(release,route,country);
-  const activeLayer=active?.page===route.page?active.layer:defaultAtlasLayer(route.page);
   const layer=layers.find(l=>l.id===activeLayer)!;
   const query=search.trim().toLowerCase();
   const searched=layer.rows.filter(row=>matches(row,query));
@@ -38,7 +59,7 @@ export function GeographicAtlas({release,route,country,onCountryChange}:Props){
   const apply=(value:string)=>onCountryChange(country===value?'':value);
 
   return <section className="geographic-atlas" aria-labelledby={id+'heading'}>
-    <header className="atlas-heading">
+    <div className="atlas-heading">
       <div>
         <p className="atlas-kicker">GEOGRAPHIC INTELLIGENCE</p>
         <h2 id={id+'heading'}>Global evidence atlas</h2>
@@ -47,14 +68,17 @@ export function GeographicAtlas({release,route,country,onCountryChange}:Props){
       <button type="button" aria-expanded={expanded} aria-controls={id+'atlas-body'} onClick={()=>setExpanded(!expanded)}>
         {expanded?'Compact view':'Expand map'}
       </button>
-    </header>
+    </div>
     <div id={id+'atlas-body'} className={'atlas-body'+(expanded?' atlas-expanded':'')}>
       <div className="atlas-controls">
-        <label>Evidence layer <select value={activeLayer} onChange={e=>setActive({page:route.page,layer:e.currentTarget.value as AtlasLayerId})}>
+        <label><span id={id+'layer-label'}>Evidence layer</span> <select aria-labelledby={id+'layer-label'} value={activeLayer} onChange={e=>applyAtlas({layer:e.currentTarget.value as AtlasLayerId})}>
           {layers.map(l=><option key={l.id} value={l.id}>{l.label}{l.state==='not-assessed'?' · not assessed':''}</option>)}
         </select></label>
-        <label>Search atlas evidence <input value={search} onChange={e=>setSearch(e.currentTarget.value)} placeholder="Country, record or source" type="search"/></label>
-        {search&&<button type="button" onClick={()=>setSearch('')}>Clear atlas search</button>}
+        <form className="atlas-search" onSubmit={e=>{e.preventDefault();applyAtlas({search:searchInput});setDraft(undefined);}}>
+          <label>Search atlas evidence <input ref={field} value={searchInput} maxLength={160} onChange={e=>setDraft({hash,value:e.currentTarget.value})} placeholder="Country, record or source" type="search"/></label>
+          <button type="submit">Search atlas</button>
+          {(searchInput||search)&&<button type="button" onClick={()=>{applyAtlas({search:''});setDraft(undefined);field.current?.focus();}}>Clear atlas search</button>}
+        </form>
       </div>
       <div className="atlas-main">
         <div>
@@ -79,7 +103,7 @@ export function GeographicAtlas({release,route,country,onCountryChange}:Props){
             {layer.state==='not-assessed'?'Not assessed. No eligible geographic rows to map.':
               layer.state==='outside-filter'?'This layer does not apply to the current evidence filters.':
               !displayed.length?'No matching rows in this reviewed layer. Not evidence of absence.':
-              `${displayed.length} atlas ${displayed.length===1?'row':'rows'} · ${country?geographyName(country):'all applicable countries'}`}
+              `${scopedLabel(layer.id,displayed)} · ${country?geographyName(country):'all applicable countries'}`}
           </div>
           {displayed.length>0&&<div className="atlas-table-wrap">
             <table className="atlas-table">
@@ -89,7 +113,7 @@ export function GeographicAtlas({release,route,country,onCountryChange}:Props){
                 <th scope="row">{row.country?
                   <button type="button" aria-pressed={country===row.country} onClick={()=>apply(row.country!)}>{geographyName(row.country)}</button>
                   :'Unassigned'}<small>{row.role}</small></th>
-                <td><a href={evidenceHref(row.href,country)} data-finding-opener={'atlas:'+layer.id+':'+row.id}>{row.label}</a>
+                <td><a href={atlasEvidenceHref(row.href,country,hash)} data-finding-opener={'atlas:'+layer.id+':'+row.id}>{row.label}</a>
                   {row.measure&&<small>{row.measure.matching} of {row.measure.reviewed} reviewed {row.measure.unit}</small>}
                   <details>
                     <summary>Source and scope</summary>
