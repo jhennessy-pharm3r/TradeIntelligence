@@ -2,20 +2,20 @@
   "releaseId": "integrated-2026-12-02-1c67106a88e6",
   "algorithm": "sha256",
   "assets": {
-    "assets/index-D7s78zS3.js": {
-      "sha256": "116194a02d7eb410099bce6e24df10e83a668464eb1372dd964028f2dbbc3ec5",
-      "bytes": 1289620
-    },
-    "assets/index-wEDQ1pxp.css": {
-      "sha256": "a4eedf0b74e627b76791f6e77791c7fb6331f6779af2499e22fb1815fb53281e",
+    "assets/index-CXiASSf8.css": {
+      "sha256": "d06e0f8182ac7e1173a6e9f8f30cfca81ad2c01fc8848df00baac609ec8d4253",
       "bytes": 50173
+    },
+    "assets/index-D101As2E.js": {
+      "sha256": "6e88f0b0fb34d3250be4297a1db3111137d4f023479a10e4edcec297488c9930",
+      "bytes": 1295794
     },
     "data/release.json": {
       "sha256": "ac39e06fb10e47ce14a5e444659dcc628f0b8eaf7f5fbfc928a5ae39bda4a644",
       "bytes": 129297
     },
     "index.html": {
-      "sha256": "287a9b0fe4658d87ef1f6dca0996ac6ddd6dae91792808ef39c003be76f5f472",
+      "sha256": "71b6df5a2d77a81a948e8530dbd4090ef725d1f48283faf860d15ff744611f9f",
       "bytes": 473
     }
   }
