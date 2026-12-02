@@ -1,0 +1,5 @@
+.partner-lead-reader details>summary{font-size:.875rem;min-height:2rem;align-content:center}
+.partner-lead-reader .partner-lead-context{margin-top:.25rem;font-weight:650}
+.partner-lead-reader li{margin:.45rem 0;color:var(--soft);font-size:.85rem}
+.partner-lead-reader ul{padding-left:1.25rem}
+.partner-lead-reader li span{display:block}
