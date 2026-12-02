@@ -1,0 +1,54 @@
+{
+  "upstream": {
+    "commit": "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf",
+    "path": "data/stago/sds/index.json",
+    "sha256": "92bbf41c5ae7f61a143d8211902b87692243db8b3c4da44289a9d826788e5117"
+  },
+  "pointerRows": 118,
+  "distinctExactStrings": 73,
+  "sameStringInBoth": 45,
+  "stagoOnlyStrings": 18,
+  "biocytexOnlyStrings": 10,
+  "suffixUsRows": 8,
+  "suffixUsDistinctStrings": 5,
+  "directIndividualUrls": 0,
+  "individualOriginalsInInventory": 0,
+  "indexes": [
+    {
+      "id": "stago_2025",
+      "indexDate": "2025-12-16",
+      "pointerRows": 63,
+      "pages": [
+        {
+          "page": 1,
+          "pointerRows": 49
+        },
+        {
+          "page": 2,
+          "pointerRows": 14
+        }
+      ],
+      "suffixUsRows": 5,
+      "sourceType": "manufacturer-index-pointer",
+      "marketStatus": "not-established"
+    },
+    {
+      "id": "biocytex_2023",
+      "indexDate": "2023-04-27",
+      "pointerRows": 55,
+      "pages": [
+        {
+          "page": 1,
+          "pointerRows": 44
+        },
+        {
+          "page": 2,
+          "pointerRows": 11
+        }
+      ],
+      "suffixUsRows": 3,
+      "sourceType": "manufacturer-index-pointer",
+      "marketStatus": "not-established"
+    }
+  ]
+}
