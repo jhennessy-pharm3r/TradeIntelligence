@@ -82,3 +82,41 @@ test('the three Q4 2025 issues replay as separate national reference-only projec
   assert.notEqual(series[0].periods[1].value,runtime[2].periods[0].value);
   execFileSync(process.execPath,[new URL('../scripts/build-ft900-q4-2025-runtime.mjs',import.meta.url).pathname,'--check']);
 });
+test('nine earlier originals complete calendar 2025 without replacing Q4 or the 2026 control',()=>{
+  const runtime=read('src/ft900-jan-sep-2025.runtime.json');
+  const q4=read('src/ft900-q4-2025.runtime.json');
+  const receipt=read('lanes/k-i-ft900-jan-sep-2025/receipt.json');
+  const release=read('public/data/release.json');
+  const exports=JSON.stringify(evidenceExportRows(release,{page:'evidence',q:'',jurisdiction:'',record:''}));
+  const vintages=[...runtime,...q4,...series];
+  assert.equal(new Set(vintages.map(row=>row.statisticalMonth)).size,21);
+  assert.deepEqual(vintages.slice(0,12).map(row=>row.statisticalMonth),
+    Array.from({length:12},(_,i)=>'2025-'+String(i+1).padStart(2,'0')));
+  assert.equal(q4[2].periodGrain,'annual');
+  assert.deepEqual(series.slice(-2).map(r=>r.statisticalMonth),['2026-08','2026-09']);
+  for(const [index,row] of runtime.entries()){
+    const original=receipt.issues[index];
+    assert.equal(row.statisticalMonth,original.issuePeriod);
+    assert.equal(row.releaseDate,original.issued);
+    assert.deepEqual(row.releaseIds,original.releaseIds);
+    assert.equal(row.periodGrain,'year-to-date');
+    assert.deepEqual(row.periods.map(p=>[p.printedLabel,p.value,Boolean(p.revisedMarkerPrinted)]),
+      original.columns.map(c=>[c.label,c.value,c.label.endsWith('(R)')]));
+    assert.equal(row.periods[1].period,original.columns[1].period);
+    assert.deepEqual(Object.keys(row.xlsx).sort(),['cells','sha256','sheet','url']);
+    assert.equal(row.annualRevisionNoticePdfPage,original.annualRevisionNoticePdfPage);
+    for(const [i,source] of [row.pdf,row.xlsx].entries()){
+      assert.equal(source.url,original.sources[i].url);
+      assert.equal(source.sha256,original.sources[i].sha256);
+      assert.equal(new URL(source.url).hostname,'www.bea.gov');
+      assert.ok(!release.sources.some(s=>s.url===source.url));
+      assert.ok(!exports.includes(source.url)&&!exports.includes(source.sha256));
+    }
+  }
+  assert.equal(runtime[3].annualRevisionNoticePdfPage,5);
+  assert.equal(runtime[3].periods[1].revisedMarkerPrinted,undefined);
+  assert.equal(runtime[3].periods[1].value,5722);
+  assert.equal(runtime[2].periods[0].value,5666);
+  assert.equal(runtime[0].periods[4].revisedMarkerPrinted,true);
+  execFileSync(process.execPath,[new URL('../scripts/build-ft900-jan-sep-2025-runtime.mjs',import.meta.url).pathname,'--check']);
+});

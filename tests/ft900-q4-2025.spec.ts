@@ -24,7 +24,7 @@ for(const width of [1440,320]){
     const historyLength=await page.evaluate(()=>history.length);
     await context.setOffline(true);
 
-    await edition.press('End');
+    await edition.selectOption('2025-10');
     await expect(edition).toHaveValue('2025-10');
     await expect(article('October 2025').locator('time')).toHaveAttribute('datetime','2026-01-08');
     await expect(value('October 2025','October 2025')).toHaveText('5,102');
