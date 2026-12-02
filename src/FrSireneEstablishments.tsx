@@ -1,3 +1,5 @@
+import {AdministrativeInspectionEvidence} from './AdministrativeInspectionEvidence';
+import {tavernyAdministrativeVisits} from './administrative-inspection-evidence';
 import {FrLegalHistory} from './FrLegalHistory';
 import {routeHref,type Route} from './model';
 import {frSireneEvidence,frSireneEvidenceMode,frRegisterTypeLabel,type FrSireneCapture} from './fr-sirene-establishments';
@@ -35,7 +37,9 @@ export function FrSireneEstablishments({route}:{route:Route}){
     <p><a href={routeHref({...route,jurisdiction:mode==='entry'?'FR':'',record:''})}>
       {mode==='entry'?'View French Sirene evidence':'Return to all evidence jurisdictions'}
     </a></p>
-    {mode==='support'&&<FrLegalHistory route={route}/>}
+    {mode==='support'&&<><FrLegalHistory route={route}/>
+      <AdministrativeInspectionEvidence route={route} source={tavernyAdministrativeVisits}/>
+    </>}
     {mode==='support'&&(!view?<p>The reviewed French register evidence is unavailable.</p>:
       view.rows.length===0?<p className="empty">No selected Sirene records match this search in the separate establishment cohort. This does not establish absence from the register.</p>:
       <>

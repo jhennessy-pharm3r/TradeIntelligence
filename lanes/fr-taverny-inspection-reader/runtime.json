@@ -1,0 +1,39 @@
+{
+  "firmAsDisplayed": "DIAGNOSTICA STAGO",
+  "municipality": "Taverny",
+  "jurisdiction": "FR",
+  "georisquesEstablishmentNumber": "0006510732",
+  "siretAsDisplayed": "30515140900078",
+  "establishmentLocator": "Numéro d'établissement; SIRET",
+  "visitLocator": "Inspections table, Date inspection column",
+  "visitsAsListed": [
+    {
+      "visitDate": "2025-03-25",
+      "dateKind": "inspection visit as displayed"
+    },
+    {
+      "visitDate": "2024-03-29",
+      "dateKind": "inspection visit as displayed"
+    }
+  ],
+  "reportIssueDate": null,
+  "reportPublicationDate": null,
+  "publisherRecordUpdateDate": null,
+  "retrievedOnUtc": "2026-12-02",
+  "source": {
+    "publisher": "Ministry for the Ecological Transition (France), Géorisques",
+    "url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006510732",
+    "licence": "Licence Ouverte / Open Licence 2.0",
+    "licenceUrl": "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0",
+    "originalDigests": [
+      {
+        "capture": "author",
+        "digest": "e480369bd662df30bcb20f9b83ad77c277237d28a54dd3418762dde0839e2a8f"
+      },
+      {
+        "capture": "independent",
+        "digest": "d9f8f87ed7469983fffcec20b296c173a036c472765cf7de28f04a7e62e2b722"
+      }
+    ]
+  }
+}
