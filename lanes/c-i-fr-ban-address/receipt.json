@@ -1,0 +1,194 @@
+{
+  "schema": "c-i-fr-ban-administrative-address/v1",
+  "source": {
+    "publisher": "Base Adresse Nationale (IGN / ANCT), commune-supplied records",
+    "dataset": "https://www.data.gouv.fr/datasets/base-adresse-nationale",
+    "licence": "Licence Ouverte / Open Licence 2.0",
+    "licenceUrl": "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0",
+    "downloadDocumentation": "https://adresse.data.gouv.fr/outils/telechargements",
+    "bal14Specification": "https://aitf-sig-topo.github.io/voies-adresses/files/AITF_SIG_Topo_Format_Base_Adresse_Locale_v1.4.pdf",
+    "communeCertificationDocumentation": "https://doc.adresse.data.gouv.fr/docs/documentation-generale/utiliser-la-base-adresse-nationale/les-adresses-certifiees",
+    "datedArchiveDirectory": "https://adresse.data.gouv.fr/data/ban/adresses/2026-12-02/csv-bal",
+    "archiveUrl": "https://adresse.data.gouv.fr/data/ban/adresses/2026-12-02/csv-bal/adresses-92.csv.gz",
+    "distribution": "CSV-BAL / Hauts-de-Seine department 92 only",
+    "edition": "2026-12-02",
+    "httpLastModifiedUtc": "2026-12-02T14:10:24Z",
+    "etag": "b00763b0d2291bc7271f7550de49e25b",
+    "bytes": 7779071,
+    "sha256": "41eb49253616f517bee31a333b8e4caaf232d1045eea33f1b0ca16690bcb336d",
+    "responses": [
+      {
+        "file": "capture-a.csv.gz",
+        "startedUtc": "2026-12-02T21:46:32Z",
+        "httpDateUtc": "2026-12-02T21:46:35Z",
+        "status": 200
+      },
+      {
+        "file": "capture-b.csv.gz",
+        "startedUtc": "2026-12-02T21:46:37Z",
+        "httpDateUtc": "2026-12-02T21:46:39Z",
+        "status": 200
+      }
+    ]
+  },
+  "counts": {
+    "scopedSourceAnchorsReviewed": 10,
+    "admittedAtAdministrativeAddressGrain": 2,
+    "heldBeforeBanLookup": 6,
+    "unresolvedSourceKeysNotAdmitted": 2,
+    "exactBanCivicLookups": 2,
+    "banLookupsWithoutAnEligiblePoint": 0,
+    "banLookupsConflicting": 0,
+    "banSourceArchives": 1,
+    "banEqualOriginalCaptures": 2,
+    "banRowsReadPerCapture": 169145,
+    "priorPrimaryWitnessesReplayed": 7
+  },
+  "observations": [
+    {
+      "anchor": {
+        "namespace": "SIRET",
+        "kind": "registered seat as reported",
+        "id": "30515140900136",
+        "source": {
+          "url": "https://recherche-entreprises.api.gouv.fr/search?q=30515140900136",
+          "bytes": 4154,
+          "sha256": "614a4dd0749c13b67040859a0c636f42c5672425612bef14744d3cdc556223af",
+          "locator": "results[0].matching_etablissements[0] for exact SIRET and parent results[0].siren"
+        },
+        "observedOn": "2026-12-02",
+        "postalCodeAsReported": "92600"
+      },
+      "banAddress": {
+        "nativeAddressId": "3ad1218a-8c0e-48de-a720-19f7a94287a6",
+        "interopKey": "92004_9117_00003",
+        "logicalRowIncludingHeader": 13010,
+        "communeCode": "92004",
+        "commune": "Asnières-sur-Seine",
+        "street": "Allée Thérésa",
+        "number": "3",
+        "suffix": "",
+        "positionType": "entrée",
+        "certifiedByCommune": true,
+        "dataLastKnownUpdatedOn": "2024-07-01",
+        "wgs84": {
+          "crs": "EPSG:4326",
+          "axisOrder": "longitude, latitude",
+          "longitude": "2.31786",
+          "latitude": "48.916882"
+        },
+        "projected": {
+          "crs": "EPSG:2154",
+          "axisOrder": "easting, northing",
+          "eastingM": "650007.36",
+          "northingM": "6868759.47"
+        },
+        "measuredPositionalAccuracyM": null
+      },
+      "cogReference": "https://www.insee.fr/fr/metadonnees/geographie/commune/92004-asnieres-sur-seine",
+      "controls": {
+        "streetRowsInSameCommune": 2,
+        "otherSuffixRowsAtCivicNumber": 0
+      }
+    },
+    {
+      "anchor": {
+        "namespace": "FDA FEI",
+        "kind": "F-type facility address as filed",
+        "id": "3001573851",
+        "registrationKey": "79431",
+        "registrationNumber": "8043723",
+        "source": {
+          "url": "https://www.accessdata.fda.gov/premarket/ftparea/Registration.zip",
+          "sha256": "6b6f3f62e4cbb101bf6d52a90087dbeb6314138e4de4dd7a58c75dbde5976cfd",
+          "locator": "Registration.txt · logical record 29207 including header",
+          "packageTimestampUnzoned": "2026-11-30T00:47:20"
+        },
+        "observedOn": "2026-12-01",
+        "postalCodeAsReported": "92230"
+      },
+      "banAddress": {
+        "nativeAddressId": "6b73d7e4-c9a9-4439-bd3d-84d7a2fb6d62",
+        "interopKey": "92036_5178_00125",
+        "logicalRowIncludingHeader": 115696,
+        "communeCode": "92036",
+        "commune": "Gennevilliers",
+        "street": "Avenue Louis Roche",
+        "number": "125",
+        "suffix": "",
+        "positionType": "entrée",
+        "certifiedByCommune": true,
+        "dataLastKnownUpdatedOn": "2024-06-18",
+        "wgs84": {
+          "crs": "EPSG:4326",
+          "axisOrder": "longitude, latitude",
+          "longitude": "2.313543",
+          "latitude": "48.927275"
+        },
+        "projected": {
+          "crs": "EPSG:2154",
+          "axisOrder": "easting, northing",
+          "eastingM": "649701.04",
+          "northingM": "6869917.89"
+        },
+        "measuredPositionalAccuracyM": null
+      },
+      "cogReference": "https://www.insee.fr/fr/metadonnees/geographie/commune/92036-gennevilliers",
+      "controls": {
+        "streetRowsInSameCommune": 78,
+        "otherSuffixRowsAtCivicNumber": 3
+      }
+    }
+  ],
+  "held": [
+    {
+      "id": "30515140900078",
+      "reason": "civic-range",
+      "coordinateStatus": "not assessed"
+    },
+    {
+      "id": "30515140900086",
+      "reason": "no-civic-number",
+      "coordinateStatus": "not assessed"
+    },
+    {
+      "id": "30515140900094",
+      "reason": "compound-civic-number",
+      "coordinateStatus": "not assessed"
+    },
+    {
+      "id": "30515140900128",
+      "reason": "building-designator-beyond-civic-address",
+      "coordinateStatus": "not assessed"
+    },
+    {
+      "id": "30515140900144",
+      "reason": "no-civic-number",
+      "coordinateStatus": "not assessed"
+    },
+    {
+      "id": "3003565434",
+      "reason": "civic-range",
+      "coordinateStatus": "not assessed"
+    }
+  ],
+  "notAdmitted": [
+    {
+      "id": "3002806856",
+      "reason": "no approved exact French FDA F-type address in the fixed source scope",
+      "coordinateStatus": "not assessed"
+    },
+    {
+      "id": "3009022753",
+      "reason": "no approved exact French FDA F-type address in the fixed source scope",
+      "coordinateStatus": "not assessed"
+    }
+  ],
+  "limits": [
+    "Two exact civic-address associations only. BAN does not contain the SIRET or FDA FEI.",
+    "No SIRET-to-FEI join, building-designator resolution or statistical coordinate substitution.",
+    "These are commune-certified civic entrances; operating site, occupancy, activity and field accuracy are unknown.",
+    "Dates distinguish each publisher observation, row data update, BAN release, HTTP version and capture.",
+    "No private addresses, neighboring row details, full archives, parcel, hazard, route, shipment or trade."
+  ]
+}
