@@ -46,6 +46,12 @@
 - [#65](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/65) independently replayed two Pakistan DRAP minutes and verified three dated role-table observations. Legal identity and parentage are unresolved, and no external partner, product records, site country, or current operating role was admitted. This is source-only.
 - The stage and verified live demo are unchanged.
 
+## In-app supporting evidence after the FDA review receipt
+- [#67](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/67) brings the exact historical FDA named-analyzer review into K212183 as supporting evidence, not a separate K260214 finding. It does not establish present-day compatibility for any model or address the other analyzer in the K212183 decision. A [detached cumulative QA run](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7331061851) at `623ab0b` replayed the integrated release, five FDA pins and eight engine tests, plus 79 JavaScript and 60 Chromium tests.
+- [#68](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/68) verified a two-source Pakistan identifier comparison but not an effective legal rename, an ownership chain, or a link to the DRAP rows. [#70](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/70) adds those three regulator role observations and the distinct CUIN context under Organization, not Trading Partners, company counts or export scope. [Exact candidate QA](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7331073883): 81 JavaScript and 62 Chromium; build manifest `0c9bd4cd2b939e8455470ba1f8f6ca758617da938bc3b09d75c05008a41df63b`, same release data.
+- [#69](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/69) verified a bounded Health Canada source receipt (four licence-device observations and nine identifier rows). It does not establish current Canadian authorization, full coverage, or cross-market identity. A separate reader is in progress.
+- The stage pin and live public demo still represent earlier builds.
+
 ## Next actions
 1. Review the latest exact branches and CI from issue #1 before making new changes.
 2. Publish the presently pinned demo via its manual workflow, then verify exact live assets and the in-app views. Keep publishing status separate from the newer main-branch source.
