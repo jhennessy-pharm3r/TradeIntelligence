@@ -1,14 +1,24 @@
 import {useCallback,useLayoutEffect,useRef,type MouseEvent} from 'react';
 import {parseRoute,routeHref,type Route} from './model';
 
-const stateKey='tradeIntelligenceFindingOpener';
-type Opener = {from:string; to:string; key:string};
+const stateKey='tradeIntelligenceFindingHistory';
+let nextSequence=0;
+const newEntryId=()=>crypto.randomUUID?.()??Date.now().toString(36)+'-'+(++nextSequence).toString(36);
+type Opener = {from:string; fromEntry:string; to:string; key:string};
+type FindingEntry = {id:string; opener?:Opener};
 type Pending = {opener:Opener; oldUrl:string; newUrl:string};
 
-function entryOpener(routeKey:string):Opener|undefined {
-  const value=window.history.state?.[stateKey] as Partial<Opener>|undefined;
-  if(value?.to===routeKey&&typeof value.from==='string'&&typeof value.key==='string') {
-    return {from:value.from,to:routeKey,key:value.key};
+function readFindingEntry():FindingEntry|undefined {
+  const entry=window.history.state?.[stateKey] as FindingEntry|undefined;
+  if(typeof entry?.id==='string')return entry;
+}
+
+function writeFindingEntry(entry:FindingEntry) {
+  try {
+    window.history.replaceState({...window.history.state,[stateKey]:entry},'');
+    return entry;
+  } catch {
+    // The hash navigation still works if history metadata cannot be stored.
   }
 }
 
@@ -41,8 +51,11 @@ export function useFindingFocus(route:Route, detailId:string|undefined, ready:bo
     if(to.origin!==from.origin||to.pathname!==from.pathname||to.search!==from.search||!to.hash.startsWith('#/'))return;
     const target=parseRoute(to.hash);
     if(!target.record||to.href===from.href)return;
+    const origin=readFindingEntry()??writeFindingEntry({id:newEntryId()});
+    if(!origin)return;
     pending.current={oldUrl:from.href,newUrl:to.href,
-      opener:{from:routeHref(parseRoute(from.hash)),to:routeHref(target),key:anchor.dataset.findingOpener!}};
+      opener:{from:routeHref(parseRoute(from.hash)),fromEntry:origin.id,to:routeHref(target),
+        key:anchor.dataset.findingOpener!}};
   };
 
   // Attach the opener to the actual history entry, not just the destination hash:
@@ -51,23 +64,27 @@ export function useFindingFocus(route:Route, detailId:string|undefined, ready:bo
     const clicked=pending.current;
     pending.current=undefined;
     if(clicked?.oldUrl===event.oldURL&&clicked.newUrl===event.newURL&&clicked.newUrl===location.href) {
-      try {
-        window.history.replaceState({...window.history.state,[stateKey]:clicked.opener},'');
-      } catch {
-        // The hash navigation still works if history metadata cannot be stored.
-      }
+      writeFindingEntry({id:newEntryId(),opener:clicked.opener});
     }
   },[]);
 
   useLayoutEffect(()=>{
     if(!ready)return;
     const old=previous.current;
-    previous.current={record:route.record,listKey,facility,opener:entryOpener(routeKey)};
+    const entry=readFindingEntry();
+    const opener=entry?.opener?.to===routeKey?entry.opener:undefined;
+    previous.current={record:route.record,listKey,facility,opener};
+    const returning=old?.opener;
+    const returnToList=!route.record&&old?.record&&!old.facility&&
+      (listKey===old.listKey||routeKey===returning?.from);
+    // The original history ID, not an identical hash in a different history entry,
+    // identifies a return into another open finding.
+    if(returning?.from===routeKey&&(returnToList||entry?.id===returning.fromEntry)&&
+       focusLink(mainNode.current,returning.key,returning.to))return;
     if(detailId) {
       detailNode.current?.focus();
-    } else if(!route.record&&old?.record&&!old.facility&&(listKey===old.listKey||routeKey===old.opener?.from)) {
-      if(old.opener?.from===routeKey&&focusLink(mainNode.current,old.opener.key,old.opener.to))return;
-      if(!focusLink(mainNode.current,'finding:'+old.record,routeHref({...route,record:old.record})))findingsHeading.current?.focus();
+    } else if(returnToList&&!focusLink(mainNode.current,'finding:'+old.record,routeHref({...route,record:old.record}))) {
+      findingsHeading.current?.focus();
     }
   },[routeKey,listKey,route.record,detailId,ready,facility]);
 

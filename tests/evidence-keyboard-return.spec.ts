@@ -104,3 +104,25 @@ test('a filter change from an open finding keeps focus on the filter control',as
   await expect(page).toHaveURL(/#\/products\?q=K852848&country=VN$/);
   await expect(jurisdiction).toBeFocused();
 });
+
+test('Back between findings restores the in-article opener; Forward focuses each article even for repeated URLs',async({page})=>{
+  await page.goto('/#/products?q=87111&country=US&record=gudid-03607450000030');
+  const v8=page.getByRole('article',{name:'STA Coag Expert® V8'});
+  const v7=page.getByRole('article',{name:'STA Coag Expert® V7'});
+  const toV7=v8.getByRole('link',{name:'STA Coag Expert® V7',exact:true});
+  const toV8=v7.getByRole('link',{name:'STA Coag Expert® V8',exact:true});
+  await expect(v8).toBeFocused();
+  await activate(page,toV7);
+  await expect(v7).toBeFocused();
+  await activate(page,toV8);
+  await expect(v8).toBeFocused();
+  await page.goBack();
+  await expect(toV8).toBeFocused();
+  await page.goBack();
+  await expect(toV7).toBeFocused();
+  await page.goForward();
+  await expect(v7).toBeFocused();
+  await page.goForward();
+  await expect(v8).toBeFocused();
+  await expect(page).toHaveURL(/#\/products\?q=87111&country=US&record=gudid-03607450000030$/);
+});
