@@ -1,5 +1,6 @@
 import React, {useEffect,useState} from 'react';
 import {createRoot} from 'react-dom/client';
+import {flushSync} from 'react-dom';
 import {parseRoute,routeHref,selectClaims,validateRelease,summarizeEvidence,catalogueFileClaims,topics, type Route,type Release,type Topic} from './model';
 import './style.css';
 import {TradeReferenceEntry,TradeReferenceSwitch} from './TradeReference';
@@ -59,7 +60,14 @@ function App(){
     window.history.replaceState(window.history.state,'',routeHref(target));setRoute(target);
   },[route,release,setRoute]);
   useEffect(()=>{document.title=sections[route.page]+' · Pharm3r Trade Intelligence';},[route.page]);
-  const go=(next:Partial<Route>)=>{location.hash=routeHref({...route,record:'',...next});};
+  const go=(next:Partial<Route>,submitted=false)=>{
+    // The visible URL may already have moved before its hashchange is delivered.
+    const target={...parseRoute(location.hash),record:'',...next};
+    const hash=routeHref(target);
+    if(location.hash!==hash)location.hash=hash;
+    // Commit now so a following edit cannot land on the previous route.
+    flushSync(()=>{if(submitted)setDraft(null);setRoute(target);});
+  };
   const visible=release?selectClaims(release,route):[];
   const scopedReport=release?.tradeCoverage.scopedRefusalReport;
   const visibleMetrics=summarizeEvidence(visible);
@@ -73,7 +81,7 @@ function App(){
   const facilityRecord=selectedFacilityEvidence(route);
   const {mainNode,detailNode,findingsHeading,onFindingLink,rememberFindingOpener}=useFindingFocus(route,detail?.id,!!release,!!facilityRecord);
   useEffect(()=>{
-    const sync=(event:HashChangeEvent)=>{rememberFindingOpener(event);setRoute(parseRoute(location.hash));};
+    const sync=(event:HashChangeEvent)=>{rememberFindingOpener(event);flushSync(()=>setRoute(parseRoute(location.hash)));};
     window.addEventListener('hashchange',sync);
     return()=>window.removeEventListener('hashchange',sync);
   },[rememberFindingOpener,setRoute]);
@@ -104,8 +112,8 @@ function App(){
           {problem&&<div className="notice" role="alert"><strong>The evidence release could not be loaded.</strong> No records are shown until it passes validation. <button onClick={()=>retry(attempt+1)}>Try again</button></div>}
           {!problem&&!release&&<p role="status">Loading the documented public release…</p>}
           {release&&<>
-            <form className="filters" role="search" onSubmit={e=>{e.preventDefault();const q=searchText.trim().slice(0,160);if(q===route.q)setDraft(null);go({q});}}>
-              <label>Search published evidence<input key={route.q} ref={searchInput} value={searchText} autoComplete="off" maxLength={160} onChange={e=>setDraft(e.target.value)} placeholder="Product, applicant or record ID"/></label><button type="submit">Search</button>
+            <form className="filters" role="search" autoComplete="off" onSubmit={e=>{e.preventDefault();const input=searchInput.current;if(input)go({q:input.value.trim().slice(0,160)},true);}}>
+              <label>Search published evidence<input ref={searchInput} value={searchText} autoComplete="off" maxLength={160} onChange={e=>setDraft(e.currentTarget.value)} placeholder="Product, applicant or record ID"/></label><button type="submit">Search</button>
               <label>Evidence jurisdiction<select value={route.jurisdiction} onChange={e=>go({jurisdiction:e.target.value})}><option value="">All in this release</option>{[...new Set([...countries,...(route.jurisdiction?[route.jurisdiction]:[])])].map(c=><option key={c} value={c}>{countryName(c)}</option>)}</select></label>
               {filtering&&<a href={routeHref({...route,q:'',jurisdiction:'',record:''})}>Clear filters</a>}
             </form>
