@@ -53,9 +53,9 @@ test('Trade desktop reads the fixed FT900 aggregate and audited four-asset previ
   const manifestBytes=await manifestRes.body();
   const manifest=JSON.parse(manifestBytes.toString());
   expect(manifest.algorithm).toBe('sha256');
-  expect(manifest.releaseId).toBe('integrated-2026-12-02-1126c277b2e0');
+  expect(manifest.releaseId).toBe('integrated-2026-12-02-1c67106a88e6');
   expect(Object.keys(manifest.assets)).toHaveLength(4);
-  expect(manifest.assets['data/release.json'].sha256).toBe('d12e977a850735201d11d27d7dafcea330d8b923f3fb9bfe5d5d922cd04fba35');
+  expect(manifest.assets['data/release.json'].sha256).toBe('ac39e06fb10e47ce14a5e444659dcc628f0b8eaf7f5fbfc928a5ae39bda4a644');
   for(const [path,pin] of Object.entries(manifest.assets) as [string,{sha256:string,bytes:number}][]){
     const asset=await page.request.get('/'+path);
     expect(asset.ok()).toBe(true);

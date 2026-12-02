@@ -117,7 +117,59 @@ export const equipmentReceiptPin = {
   path:'lanes/d-i-accessgudid-equipment/receipt.json',
   sha256:'e5ab71b8487bac38ba95d8eaa3392b77adb46437708804aafeef4279969afadf',
 } as const;
-export const udiRecords = Object.values({...accessGudiD,...accessGudiDEquipment});
+// Independent reviewed #111 identity cohort. Source option text is literal, not a configuration finding.
+export const accessGudiDOptions = {
+  "03607450589894": {
+    "di": "03607450589894",
+    "b": "STA Compact Max® (with cap piercing option)",
+    "model": "58989",
+    "catalog": null,
+    "labeler": "DIAGNOSTICA STAGO",
+    "agency": "GS1",
+    "recordKey": "475d4cc6-524d-44c8-9970-0592ae27b50e",
+    "recordPublished": "2016-09-15",
+    "publicVersionDate": "2024-01-22",
+    "publicVersionNumber": 5,
+    "retrievedAt": "2026-12-02",
+    "sha256": "174d013aa2e42d351214c1d35e1643340dd537a204693ba2b45906eca200850d"
+  },
+  "03607450590104": {
+    "di": "03607450590104",
+    "b": "STA R Max® (with cap piercing option)",
+    "model": "59010",
+    "catalog": null,
+    "labeler": "DIAGNOSTICA STAGO",
+    "agency": "GS1",
+    "recordKey": "dcdcf756-fcf4-436d-9c2a-bf5031712dae",
+    "recordPublished": "2016-09-15",
+    "publicVersionDate": "2022-09-16",
+    "publicVersionNumber": 4,
+    "retrievedAt": "2026-12-02",
+    "sha256": "78cb493f26f260240ba7901fd42b5f44cacc711332576ac7eb431a00ef5629cd"
+  },
+  "03607450590272": {
+    "di": "03607450590272",
+    "b": "STA R Max® (with cap piercing option)",
+    "model": "59027",
+    "catalog": null,
+    "labeler": "DIAGNOSTICA STAGO",
+    "agency": "GS1",
+    "recordKey": "88533a1f-4c25-42b9-b2f0-8723bafad02a",
+    "recordPublished": "2018-10-30",
+    "publicVersionDate": "2023-08-02",
+    "publicVersionNumber": 3,
+    "retrievedAt": "2026-12-02",
+    "sha256": "b4e18dc9bcf56e5cbb1a3023041b110d6042282eff8e412f52ba12e67fd1473c"
+  }
+} as const;
+
+export const equipmentOptionReceiptPin = {
+  commit:'d6b473a7df707305c2bc76778c5527e453aa23e4',
+  path:'lanes/d-i-accessgudid-options/receipt.json',
+  sha256:'e7e67439e67d32a77794544d38b4a4529d3c51bd4dd4235813e3844247fe56d2',
+} as const;
+export const udiReceiptPins=[equipmentReceiptPin,equipmentOptionReceiptPin] as const;
+export const udiRecords = [...Object.values(accessGudiD),...Object.values(accessGudiDEquipment),...Object.values(accessGudiDOptions)];
 type UdiRecord = {
   di:string; b:string; model:string; catalog:string|null; labeler:string; agency:string;
   recordKey:string; recordPublished:string; publicVersionDate:string; publicVersionNumber?:number;
@@ -130,6 +182,7 @@ export type UdiScope = {
 export const udiPrefix = 'gudid-';
 export const udiId = (di:string) => udiPrefix+di;
 export const udiUrl = (di:string) => 'https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di='+di;
+export const udiRecordKeyUrl = (key:string) => 'https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?record_key='+key;
 export const udiLocator = 'Lookup API: gudid.device, Primary identifier and public record fields';
 export const udiPublisher = 'NLM AccessGUDID (FDA GUDID)';
 export function udiScope(row:UdiRecord):UdiScope {

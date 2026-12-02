@@ -18,10 +18,10 @@ test('admit four exact hashed equipment rows with explicit null catalogue and no
   assert.deepEqual(r.inputs.find(x=>x.path===equipmentReceiptPin.path),equipmentReceiptPin);
   assert.equal(r.schemaVersion,'0.11');
   assert.equal(r.asOf,'2026-12-02');
-  assert.equal(r.sources.length,37);
-  assert.equal(r.claims.length,107);
-  assert.equal(r.receipt.downloaded,24);
-  assert.equal(r.claims.filter(c=>c.udiScope).length,8);
+  assert.equal(r.sources.length,40);
+  assert.equal(r.claims.length,110);
+  assert.equal(r.receipt.downloaded,27);
+  assert.equal(r.claims.filter(c=>c.udiScope).length,11);
   for(const {identity:i,captures} of receipt.records){
     const id='gudid-'+i.primaryDi;
     const c=r.claims.find(c=>c.id===id);
@@ -95,7 +95,7 @@ test('validator fails closed on null omission, fake REF, role/claim fields and m
 
 test('canonical label search yields separate rows; exact DIs never join other country/topic or export below scope',()=>{
   const matches=forQuery('#/products?q=STA+R+Max%C2%AE&country=US').filter(c=>c.udiScope);
-  assert.deepEqual(matches.map(c=>c.udiScope.model),['59026','59013']);
+  assert.deepEqual(matches.map(c=>c.udiScope.model),['59026','59013','59010','59027']);
   assert.ok(matches.every(c=>c.relatedKey===''));
   for(const row of cohorts){
     assert.deepEqual(forQuery('#/products?country=US&q='+row.di).map(c=>c.originalId),[row.di]);
@@ -107,7 +107,7 @@ test('canonical label search yields separate rows; exact DIs never join other co
   const exported=evidenceExportRows(r,route);
   assert.deepEqual(exported.map(x=>x.claim_id),canonical.map(c=>c.id));
   const eq=exported.filter(x=>matches.some(c=>c.id===x.claim_id));
-  assert.equal(eq.length,2);
+  assert.equal(eq.length,4);
   for(const row of eq){
     assert.deepEqual(Object.keys(row),[...EVIDENCE_EXPORT_FIELDS]);
     assert.equal(row.date_basis,'record-date');

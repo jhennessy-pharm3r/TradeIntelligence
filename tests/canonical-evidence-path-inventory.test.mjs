@@ -2,11 +2,11 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {buildEvidencePathCases,inventory,release,representativePaths} from './support/canonical-evidence-paths.mjs';
 
-test('all 37 canonical source IDs and 107 claims partition into 18 reviewed source classes',()=>{
+test('all 40 canonical source IDs and 110 claims partition into 18 reviewed source classes',()=>{
   assert.equal(representativePaths.length,18);
-  assert.equal(release.sources.length,37);
-  assert.equal(release.claims.length,107);
-  assert.equal(release.sources.filter(source=>source.accessMethod==='original-bytes').length,24);
+  assert.equal(release.sources.length,40);
+  assert.equal(release.claims.length,110);
+  assert.equal(release.sources.filter(source=>source.accessMethod==='original-bytes').length,27);
   assert.equal(release.sources.filter(source=>source.accessMethod==='official-index').length,6);
   assert.equal(release.sources.filter(source=>source.accessMethod==='first-party-record').length,7);
   assert.ok(release.sources.every(source=>source.rights==='link-only'));
