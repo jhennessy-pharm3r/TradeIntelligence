@@ -13,7 +13,9 @@ test('read exact indexed equipment insert facts and original-access limits offli
   await expect(insert.getByText('2022-11-02',{exact:true})).toBeVisible();
   await expect(insert.getByText(/not a verified digital signature/)).toBeVisible();
   await expect(page.getByText('Official indexed record; direct-file download not verified',{exact:true})).toBeVisible();
-  await expect(insert.getByRole('link')).toHaveAttribute('href',/fileId=36680061&version=1.0#page=6$/);
+  const originalInsert=insert.getByRole('link',{name:'Try original insert page 6 for REF 39430 (new tab)',exact:true});
+  await expect(originalInsert).toHaveAttribute('href',/fileId=36680061&version=1.0#page=6$/);
+  await expect(originalInsert).toHaveAttribute('target','_blank');
   await expect(page.getByText(/not a place of manufacture or sale/)).toBeVisible();
   await expect(page.getByRole('region',{name:'AccessGUDID device identity'})).toHaveCount(0);
   await expect(page.getByRole('region',{name:'Documented role and affiliation'})).toHaveCount(0);
