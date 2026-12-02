@@ -19,7 +19,9 @@ The UI keeps the original FDA role and UDI scenarios separate. Topic changes cle
 - **7 authority referrals, zero executable checks** for controlled-substance, animal origin, wildlife, biological/public health, environmental chemical, hazardous transport and sanctions topics. The reference links only to overview-level authorities; no applicability/transport/permit/sanctions predicates, parameters or decisions are implemented. A qualified specialist must determine the relevant authority and scope. Unknown is not clear, prohibited or noncompliant.
 - **0 product, material, establishment, trade or permit evidence rows added**, no change to executive counts, canonical release ID, Pages workflow or upstream apps. No shipment metadata or actual business/identity record may be entered.
 
-## Reproduction and independent review
+## Validation and independent review
+
+Build, public release validation, 171 app unit tests (6 new), 8 existing FDA-role engine tests, and 12/12 exact source capture replays passed. The targeted Chromium suite checks both existing FDA tools plus the new evidence screen on desktop and a 320 px viewport.
 
 - `python lanes/f-administrative/replay.py` checks expected landmarks at official URLs; alternatively `--cache <directory>` reads previously downloaded `<source-id>.html` files. Original capture SHA-256 and byte lengths are pinned; agency rolling markup and eCFR full-page wrappers can vary. Reports are explicit about an exact original match versus landmark re-verification.
 - `npm run validate && npm test && npm run build`; `node --test lanes/f/screen.test.mjs`; `npx playwright test tests/administrative-evidence-screen.spec.ts tests/fda-role-screen.spec.ts tests/udi-labeler-screen.spec.ts`.

@@ -1,9 +1,9 @@
 import {expect,test,type Locator} from '@playwright/test';
 
 async function choose(screen:Locator,id:string,date='2026-11-27'){
-  await screen.getByLabel('Evidence topic',{exact:true}).selectOption(id);
-  await screen.getByLabel('Jurisdiction',{exact:true}).selectOption('US');
-  await screen.getByLabel('Scenario scope',{exact:true}).selectOption('hypothetical-ordinary-nonhazardous-device');
+  await screen.getByRole('combobox',{name:'Evidence topic',exact:true}).selectOption(id);
+  await screen.getByRole('combobox',{name:'Jurisdiction',exact:true}).selectOption('US');
+  await screen.getByRole('combobox',{name:'Scenario scope',exact:true}).selectOption('hypothetical-ordinary-nonhazardous-device');
   await screen.getByLabel('Scenario date',{exact:true}).fill(date);
 }
 
@@ -11,9 +11,9 @@ test('scope is separate from Stago filters and preserves older FDA scenario',asy
   await page.goto('/#/regulation?q=00801&country=US');
   const screen=page.getByRole('region',{name:'What does the evidence establish?'});
   await expect(page.getByRole('region',{name:'FDA device role screening'})).toBeVisible();
-  await expect(screen.getByLabel('Evidence topic',{exact:true})).toBeHidden();
+  await expect(screen.getByRole('combobox',{name:'Evidence topic',exact:true})).toBeHidden();
   await screen.getByText('Open the administrative evidence screen',{exact:true}).click();
-  for(const field of ['Evidence topic','Scenario date','Jurisdiction','Scenario scope'])await expect(screen.getByLabel(field,{exact:true})).toHaveValue('');
+  for(const field of ['Evidence topic','Scenario date','Jurisdiction','Scenario scope'])await expect(field==='Scenario date' ? screen.getByLabel(field,{exact:true}) : screen.getByRole('combobox',{name:field,exact:true})).toHaveValue('');
   await screen.getByRole('button',{name:'Review evidence gaps'}).click();
   await expect(screen.getByRole('heading',{name:'Scenario not assessed'})).toBeVisible();
   await expect(screen.getByRole('list',{name:'Selected evidence checks'})).toHaveCount(0);
@@ -25,8 +25,8 @@ test('FDA references explain registration versus approval and hide stale results
   const screen=page.getByRole('region',{name:'What does the evidence establish?'});
   await screen.getByText('Open the administrative evidence screen',{exact:true}).click();
   await choose(screen,'fda-registration');
-  const registry=screen.getByLabel('Separate establishment registration record',{exact:true});
-  const claim=screen.getByLabel('Separate source for the hypothetical product-approval claim',{exact:true});
+  const registry=screen.getByRole('combobox',{name:'Separate establishment registration record',exact:true});
+  const claim=screen.getByRole('combobox',{name:'Separate source for the hypothetical product-approval claim',exact:true});
   await registry.selectOption('reported-present');
   await claim.selectOption('different-record');
   const submit=screen.getByRole('button',{name:'Review evidence gaps'});
@@ -38,22 +38,23 @@ test('FDA references explain registration versus approval and hide stale results
   await expect(screen.getByRole('list',{name:'Selected evidence checks'})).toHaveCount(0);
   await submit.click();
   await expect(screen.getByRole('heading',{name:'Selected evidence reported available'})).toBeVisible();
-  await screen.getByLabel('Evidence topic',{exact:true}).selectOption('fda-udi');
+  await screen.getByRole('combobox',{name:'Evidence topic',exact:true}).selectOption('fda-udi');
   await expect(screen.getByLabel('Scenario date',{exact:true})).toHaveValue('');
-  await expect(screen.getByLabel('Device identifier in the matching AccessGUDID record',{exact:true})).toHaveValue('unknown');
+  await expect(screen.getByRole('combobox',{name:'Device identifier in the matching AccessGUDID record',exact:true})).toHaveValue('unknown');
   await expect(screen.getByRole('list',{name:'Selected evidence checks'})).toHaveCount(0);
 });
 
-test('mobile CBP screen separates conflicts, different records and unknowns with no external runtime requests',async({page})=>{
+test('mobile CBP screen separates conflicts, different records and unknowns with no external runtime requests',async({page,baseURL})=>{
   await page.setViewportSize({width:320,height:780});
   const remote:string[]=[];
-  page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:4173/'))remote.push(r.url());});
+  const localOrigin=new URL(baseURL!).origin;
+  page.on('request',r=>{if(new URL(r.url()).origin!==localOrigin)remote.push(r.url());});
   await page.goto('/#/regulation');
   const screen=page.getByRole('region',{name:'What does the evidence establish?'});
   await screen.getByText('Open the administrative evidence screen',{exact:true}).click();
   await choose(screen,'cbp-invoice');
-  await screen.getByLabel('Commercial-invoice item description',{exact:true}).selectOption('different-record');
-  await screen.getByLabel('Country of origin as declared on the invoice',{exact:true}).selectOption('conflicting');
+  await screen.getByRole('combobox',{name:'Commercial-invoice item description',exact:true}).selectOption('different-record');
+  await screen.getByRole('combobox',{name:'Country of origin as declared on the invoice',exact:true}).selectOption('conflicting');
   await screen.getByRole('button',{name:'Review evidence gaps'}).click();
   await expect(screen.getByRole('heading',{name:'Resolve conflicting evidence'})).toBeVisible();
   const checks=screen.getByRole('list',{name:'Selected evidence checks'});
