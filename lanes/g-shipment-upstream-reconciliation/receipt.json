@@ -1,0 +1,1101 @@
+{
+  "schema": "tradeintelligence.shipment-upstream-reconciliation.v1",
+  "scope": "Pinned upstream receipt metadata only; materials, underlying source rows and relationships are not published.",
+  "upstream": {
+    "publisher": "ImportDemo project (not FDA original bytes)",
+    "repository": "https://github.com/jhennessy-pharm3r/ImportDemo",
+    "commit": "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf",
+    "coverageReportedAsOf": "2026-12-01",
+    "auditGeneratedAt": "2026-12-01T18:42:50.354180+00:00",
+    "objects": [
+      {
+        "path": "data/stago/historical/coverage.json",
+        "bytes": 296477,
+        "sha256": "523b911ed7246feed527dd28ad0c5488a11e3fd47e0f3355492634f5ae9b39a8"
+      },
+      {
+        "path": "data/regulated/stago_import_audit.json",
+        "bytes": 244179,
+        "sha256": "96004bd9ea90306fa0c59482ad1e851aa84c69717fdbf57e2ecdeec7053286e6"
+      },
+      {
+        "path": "data/stago/historical/2016-01.json",
+        "bytes": 5197,
+        "sha256": "2249096404e5ef4c82e7fb2ad598b383062aaea578fbc046eb9edd7c917005d7"
+      },
+      {
+        "path": "data/stago/historical/2026-10.json",
+        "bytes": 4233,
+        "sha256": "58fac33f74684b4f8078d85a3a7e7afed43736b07752d9c3be50f22a22e0f055"
+      }
+    ]
+  },
+  "counts": {
+    "listedMonths": 130,
+    "upstreamReceiptMonths": 67,
+    "unknownMonths": 63,
+    "upstreamWholeAndMemberMonths": 66,
+    "upstreamMemberOnlyMonths": 1,
+    "upstreamMemberReceipts": 291,
+    "distinctUpstreamCompressedMemberDigests": 291,
+    "distinctUpstreamUncompressedMemberDigests": 291,
+    "distinctUpstreamCrc32Strings": 291,
+    "distinctBareMemberNames": 59,
+    "upstreamReportedAllIndustryRowsScanned": 248068055,
+    "upstreamFeiSelectedLineRows": 7679,
+    "upstreamNameReviewLineRows": 1164,
+    "nonAdditiveUpstreamDimensionBucketCounts": {
+      "by_reported_origin": 186,
+      "by_manufacturer_fei": 346,
+      "by_fda_product_code": 1742
+    },
+    "independentOriginalMonthsReplayed": 0,
+    "independentLineAdmissions": 0
+  },
+  "boundaryControls": {
+    "firstCommonFieldsMatch": "2016-01",
+    "lastCommonFieldsMatch": "2026-10"
+  },
+  "months": [
+    {
+      "month": "2016-01",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 5,
+      "upstreamScannedRows": 3314451
+    },
+    {
+      "month": "2016-02",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 2909349
+    },
+    {
+      "month": "2016-03",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 2829553
+    },
+    {
+      "month": "2016-04",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 2894655
+    },
+    {
+      "month": "2016-05",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 5,
+      "upstreamScannedRows": 3547369
+    },
+    {
+      "month": "2016-06",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 2685693
+    },
+    {
+      "month": "2016-07",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 5,
+      "upstreamScannedRows": 3350787
+    },
+    {
+      "month": "2016-08",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 2766234
+    },
+    {
+      "month": "2016-09",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 2869737
+    },
+    {
+      "month": "2016-10",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 5,
+      "upstreamScannedRows": 3780798
+    },
+    {
+      "month": "2016-11",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3062973
+    },
+    {
+      "month": "2016-12",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3052091
+    },
+    {
+      "month": "2017-01",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 5,
+      "upstreamScannedRows": 3402115
+    },
+    {
+      "month": "2017-02",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 2999043
+    },
+    {
+      "month": "2017-03",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3091714
+    },
+    {
+      "month": "2017-04",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 5,
+      "upstreamScannedRows": 3960759
+    },
+    {
+      "month": "2017-05",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3142877
+    },
+    {
+      "month": "2017-06",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3166439
+    },
+    {
+      "month": "2017-07",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 5,
+      "upstreamScannedRows": 3828312
+    },
+    {
+      "month": "2017-08",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3198555
+    },
+    {
+      "month": "2017-09",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3180979
+    },
+    {
+      "month": "2017-10",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 5,
+      "upstreamScannedRows": 4306789
+    },
+    {
+      "month": "2017-11",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3327075
+    },
+    {
+      "month": "2017-12",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 5,
+      "upstreamScannedRows": 4196849
+    },
+    {
+      "month": "2018-01",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3092035
+    },
+    {
+      "month": "2018-02",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3402083
+    },
+    {
+      "month": "2018-03",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3446482
+    },
+    {
+      "month": "2018-04",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 5,
+      "upstreamScannedRows": 4243389
+    },
+    {
+      "month": "2018-05",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3381646
+    },
+    {
+      "month": "2018-06",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3411287
+    },
+    {
+      "month": "2018-07",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 5,
+      "upstreamScannedRows": 4073072
+    },
+    {
+      "month": "2018-08",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3313605
+    },
+    {
+      "month": "2018-09",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 5,
+      "upstreamScannedRows": 4247071
+    },
+    {
+      "month": "2018-10",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3665816
+    },
+    {
+      "month": "2018-11",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3565840
+    },
+    {
+      "month": "2018-12",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 5,
+      "upstreamScannedRows": 4236913
+    },
+    {
+      "month": "2019-01",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3223862
+    },
+    {
+      "month": "2019-02",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3485502
+    },
+    {
+      "month": "2019-03",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 5,
+      "upstreamScannedRows": 4419155
+    },
+    {
+      "month": "2019-04",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3499990
+    },
+    {
+      "month": "2019-05",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3489594
+    },
+    {
+      "month": "2019-06",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 5,
+      "upstreamScannedRows": 4322955
+    },
+    {
+      "month": "2019-07",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3344689
+    },
+    {
+      "month": "2019-08",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3417607
+    },
+    {
+      "month": "2019-09",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 5,
+      "upstreamScannedRows": 4404622
+    },
+    {
+      "month": "2019-10",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3717869
+    },
+    {
+      "month": "2019-11",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3704589
+    },
+    {
+      "month": "2019-12",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 5,
+      "upstreamScannedRows": 4274549
+    },
+    {
+      "month": "2020-01",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3304133
+    },
+    {
+      "month": "2020-02",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3562064
+    },
+    {
+      "month": "2020-03",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 5,
+      "upstreamScannedRows": 4457564
+    },
+    {
+      "month": "2020-04",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 2859965
+    },
+    {
+      "month": "2020-05",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 5,
+      "upstreamScannedRows": 3620107
+    },
+    {
+      "month": "2020-06",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3121771
+    },
+    {
+      "month": "2020-07",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3180109
+    },
+    {
+      "month": "2020-08",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 5,
+      "upstreamScannedRows": 4181395
+    },
+    {
+      "month": "2020-09",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3370611
+    },
+    {
+      "month": "2020-10",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3685722
+    },
+    {
+      "month": "2020-11",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 5,
+      "upstreamScannedRows": 4541048
+    },
+    {
+      "month": "2020-12",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3446451
+    },
+    {
+      "month": "2021-01",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 5,
+      "upstreamScannedRows": 4118754
+    },
+    {
+      "month": "2021-02",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3470058
+    },
+    {
+      "month": "2021-03",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3702490
+    },
+    {
+      "month": "2021-04",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3792095
+    },
+    {
+      "month": "2021-05",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 5,
+      "upstreamScannedRows": 4685690
+    },
+    {
+      "month": "2021-06",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "whole_and_members",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 3835312
+    },
+    {
+      "month": "2021-07",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2021-08",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2021-09",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2021-10",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2021-11",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2021-12",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2022-01",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2022-02",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2022-03",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2022-04",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2022-05",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2022-06",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2022-07",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2022-08",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2022-09",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2022-10",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2022-11",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2022-12",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2023-01",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2023-02",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2023-03",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2023-04",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2023-05",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2023-06",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2023-07",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2023-08",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2023-09",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2023-10",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2023-11",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2023-12",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2024-01",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2024-02",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2024-03",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2024-04",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2024-05",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2024-06",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2024-07",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2024-08",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2024-09",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2024-10",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2024-11",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2024-12",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2025-01",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2025-02",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2025-03",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2025-04",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2025-05",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2025-06",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2025-07",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2025-08",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2025-09",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2025-10",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2025-11",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2025-12",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2026-01",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2026-02",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2026-03",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2026-04",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2026-05",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2026-06",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2026-07",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2026-08",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2026-09",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "unknown",
+      "upstreamMembers": null,
+      "upstreamScannedRows": null
+    },
+    {
+      "month": "2026-10",
+      "independentOriginal": "not_replayed",
+      "independentObservedRows": null,
+      "upstreamReceipt": "members_only",
+      "upstreamMembers": 4,
+      "upstreamScannedRows": 12883298
+    }
+  ]
+}
