@@ -1,21 +1,29 @@
 import {test,expect} from '@playwright/test';
-test('global market full cohort, cross-filter, exact manufacturer drill-through and export',async({page})=>{
+test('global market full cohort, cross-filter, exact manufacturer drill-through and export',async({page},info)=>{
+ await page.addInitScript(()=>localStorage.setItem('pharm3r-atlas-mode','offline'));
+ await page.setViewportSize({width:1440,height:900});
  await page.goto('/#/market');
- const k=page.getByRole('region',{name:'Market cohort metrics'});
  const metrics=page.locator('.market-kpis');
  await expect(metrics).toContainText('291,602');
  await expect(metrics).toContainText('19,029');
  await expect(metrics).toContainText('13,957');
- await page.getByLabel('Reported origin',{exact:true}).selectOption('IN');
+ await page.screenshot({path:info.outputPath('market-overview-desktop.png'),fullPage:false});
+ await page.getByRole('combobox',{name:'Reported origin',exact:true}).selectOption('IN');
  await expect(metrics).toContainText('57,765');
  await page.getByRole('navigation',{name:'Market workspaces'}).getByRole('link',{name:'Manufacturers'}).click();
  await expect(page).toHaveURL(/origin=IN/);
  await page.locator('.market-table-scroll tbody a').first().click();
  await expect(page).toHaveURL(/fei=\d+/);
+ await page.screenshot({path:info.outputPath('market-manufacturer-profile.png'),fullPage:false});
  await expect(page.locator('.market-chips')).toContainText('FEI');
  const dl=page.waitForEvent('download');await page.getByRole('button',{name:'Export cohort CSV'}).click();expect((await dl).suggestedFilename()).toBe('pharm3r-fda-market-intersections.csv');
  await page.reload();await expect(page.locator('.market-chips')).toContainText('FEI');
  await page.getByRole('button',{name:'Reset filters'}).click();await expect(metrics).toContainText('291,602');
+ await page.setViewportSize({width:390,height:844});
+ await page.getByRole('navigation',{name:'Market workspaces'}).getByRole('link',{name:'Overview'}).click();
+ await expect(metrics).toContainText('291,602');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
+ await page.screenshot({path:info.outputPath('market-overview-mobile.png'),fullPage:false});
  await page.getByRole('navigation',{name:'Market workspaces'}).getByRole('link',{name:'Source coverage'}).click();
  await expect(page.getByText('Unfiltered archive context',{exact:false})).toBeVisible();
 });

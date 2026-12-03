@@ -35,7 +35,8 @@ for(const width of [1440,320]){
       const manifest=JSON.parse(manifestBytes.toString());
       expect(manifest.releaseId).toBe('integrated-2026-12-02-5a2bebfabeba');
       expect(manifest.algorithm).toBe('sha256');
-      expect(Object.keys(manifest.assets)).toHaveLength(4);
+      expect(Object.keys(manifest.assets)).toHaveLength(8);
+        expect(Object.keys(manifest.assets).filter(p=>p.startsWith('data/')).sort()).toEqual(['data/market-2026-08.json','data/market-2026-09.json','data/market-2026-10.json','data/market-index.json','data/release.json']);
       expect(manifest.assets['data/release.json'].sha256).toBe('ce78d4e9a1db6e8b9040de3550693e6165c41e178059b5b5f9d94bc148d990d9');
       for(const [path,pin] of Object.entries(manifest.assets) as [string,{sha256:string,bytes:number}][]){
         const response=await page.request.get('/'+path);

@@ -45,7 +45,8 @@ for(const width of [1440,320]){
         expect(res.ok()).toBe(true);
         const body=await res.body();
         const manifest=JSON.parse(body.toString());
-        expect(Object.keys(manifest.assets)).toHaveLength(4);
+        expect(Object.keys(manifest.assets)).toHaveLength(8);
+        expect(Object.keys(manifest.assets).filter(p=>p.startsWith('data/')).sort()).toEqual(['data/market-2026-08.json','data/market-2026-09.json','data/market-2026-10.json','data/market-index.json','data/release.json']);
         for(const [path,pin] of Object.entries(manifest.assets) as [string,{bytes:number,sha256:string}][]){
           const source=await page.request.get('/'+path);
           expect(source.ok()).toBe(true);

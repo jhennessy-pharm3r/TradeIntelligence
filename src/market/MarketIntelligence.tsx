@@ -1,18 +1,20 @@
 import {useEffect,useMemo,useState} from 'react';
 import {AtlasRenderer} from '../atlas/AtlasRenderer';
-import {categories,periods,marketHref,facts,select,summarize,csv,type MarketFilter,type MarketIndex,type Month,type Rank,type Period} from './market-model';
+import {categories,periods,parseMarket,marketHref,facts,select,summarize,csv,type MarketFilter,type MarketIndex,type Month,type Rank,type Period} from './market-model';
 import './market.css';
 const base=import.meta.env.BASE_URL+'data/';
+declare const __MARKET_INDEX_SHA256__: string|null;
 const cache=new Map<string,Promise<Month>>();
 const nf=new Intl.NumberFormat('en-US');
 const countryNames=new Intl.DisplayNames(['en'],{type:'region'});
 const country=(c:string)=>countryNames.of(c)||c;
-const load=async<T,>(path:string):Promise<T>=>{const r=await fetch(base+path);if(!r.ok)throw Error('Dataset unavailable');return r.json();};
+const hash=async(bytes:ArrayBuffer)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
+const load=async<T,>(path:string):Promise<T>=>{if(!__MARKET_INDEX_SHA256__)throw Error('Market index not built');const r=await fetch(base+path+'?v='+__MARKET_INDEX_SHA256__);if(!r.ok)throw Error('Dataset unavailable');const bytes=await r.arrayBuffer();if(await hash(bytes)!==__MARKET_INDEX_SHA256__)throw Error('Market index integrity mismatch');return JSON.parse(new TextDecoder().decode(bytes)) as T;};
 function month(p:Period,index:MarketIndex){
   if(!cache.has(p)){
     const meta=index.periods.find(x=>x.period===p);if(!meta)throw Error('Missing period');
     const job=(async()=>{const r=await fetch(base+meta.file+'?v='+meta.sha256);if(!r.ok)throw Error('Missing market shard');const bytes=await r.arrayBuffer();
-      const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
+      const sha=await hash(bytes);
       if(sha!==meta.sha256)throw Error('Market shard integrity mismatch');
       const d=JSON.parse(new TextDecoder().decode(bytes)) as Month;
       if(d.period!==p||d.rows.length!==meta.groups||d.rows.reduce((n,r)=>n+r[5],0)!==meta.selectedRows)throw Error('Market shard count mismatch');return d;})();
@@ -35,7 +37,7 @@ export function MarketIntelligence({filter}:{filter:MarketFilter}){
   const all=useMemo(()=>facts(months??[]),[months]),rows=useMemo(()=>select(all,filter),[all,filter.period,filter.origin,filter.fei,filter.code,filter.action,filter.category]),stats=useMemo(()=>summarize(rows),[rows]),full=useMemo(()=>summarize(all),[all]);
   const names=useMemo(()=>Object.assign({},...(months??[]).map(m=>m.companies)) as Record<string,string>,[months]);
   const name=(id:string)=>names[id]??'FEI '+id,product=(id:string)=>index?.labels[id]??id;
-  const change=(x:Partial<MarketFilter>)=>{location.hash=marketHref({...filter,...x});};
+  const change=(x:Partial<MarketFilter>)=>{const current=parseMarket(location.hash)??filter;location.hash=marketHref({...current,...x});};
   const clear=()=>change({period:'',origin:'',fei:'',code:'',action:'',category:''});
   const mapValues=useMemo(()=>stats.maps.origin,[stats]);
   const mapped=useMemo(()=>new Set(mapValues.keys()),[mapValues]);
@@ -51,14 +53,14 @@ export function MarketIntelligence({filter}:{filter:MarketFilter}){
     {error?<div role="alert" className="notice">{error} No counts are published for the failed view. <button onClick={()=>retry(n=>n+1)}>Retry</button></div>:!index||!months?<p role="status">Loading the selected, integrity-checked market dataset…</p>:<>
       <div className="market-scope"><strong>Reviewed upstream data · not independent original-source replay</strong><span>{index.scope}</span></div>
       <div className="market-filters" aria-label="Market filters">
-        <label>Source archive<select value={filter.period} onChange={e=>change({period:e.target.value as MarketFilter['period']})}><option value="">All 3 archives</option>{periods.map(p=><option key={p}>{p}</option>)}</select></label>
-        <label>Reported origin<select value={filter.origin} onChange={e=>change({origin:e.target.value})}><option value="">All origins</option>{[...new Set([...full.maps.origin.keys(),...(filter.origin?[filter.origin]:[])])].sort((a,b)=>country(a).localeCompare(country(b))).map(c=><option key={c} value={c}>{country(c)} ({c})</option>)}</select></label>
-        <label>FDA category<select value={filter.category} onChange={e=>change({category:e.target.value})}><option value="">All selected categories</option>{categories.map(c=><option key={c}>{c}</option>)}</select></label>
-        <label>FDA disposition<select value={filter.action} onChange={e=>change({action:e.target.value})}><option value="">All dispositions</option>{[...new Set([...full.maps.action.keys(),...(filter.action?[filter.action]:[])])].sort().map(a=><option key={a}>{a}</option>)}</select></label>
+        <label>Source archive<select aria-label="Source archive" value={filter.period} onChange={e=>change({period:e.target.value as MarketFilter['period']})}><option value="">All 3 archives</option>{periods.map(p=><option key={p}>{p}</option>)}</select></label>
+        <label>Reported origin<select aria-label="Reported origin" value={filter.origin} onChange={e=>change({origin:e.target.value})}><option value="">All origins</option>{[...new Set([...full.maps.origin.keys(),...(filter.origin?[filter.origin]:[])])].sort((a,b)=>country(a).localeCompare(country(b))).map(c=><option key={c} value={c}>{country(c)} ({c})</option>)}</select></label>
+        <label>FDA category<select aria-label="FDA category" value={filter.category} onChange={e=>change({category:e.target.value})}><option value="">All selected categories</option>{categories.map(c=><option key={c}>{c}</option>)}</select></label>
+        <label>FDA disposition<select aria-label="FDA disposition" value={filter.action} onChange={e=>change({action:e.target.value})}><option value="">All dispositions</option>{[...new Set([...full.maps.action.keys(),...(filter.action?[filter.action]:[])])].sort().map(a=><option key={a}>{a}</option>)}</select></label>
         <button className="market-button" onClick={clear}>Reset filters</button><button className="market-button" onClick={download}>Export cohort CSV</button>
       </div>
       {(filter.fei||filter.code)&&<div className="market-chips">{filter.fei&&<button onClick={()=>change({fei:''})}>{name(filter.fei)} · FEI {filter.fei} ×</button>}{filter.code&&<button onClick={()=>change({code:''})}>{filter.code} · {product(filter.code)} ×</button>}</div>}
-      <div className="market-kpis" aria-label="Market cohort metrics">{[['FDA product-line observations',stats.total],['Reported origins',stats.origins],['Reported manufacturer FEIs',stats.feis],['FDA commodity codes',stats.codes],['FDA refusals / detentions',stats.refusal]].map(([l,n])=><div key={l}><span>{l}</span><strong>{nf.format(Number(n))}</strong><small>Current filtered cohort</small></div>)}</div>
+      <section className="market-kpis" aria-label="Market cohort metrics">{[['FDA product-line observations',stats.total],['Reported origins',stats.origins],['Reported manufacturer FEIs',stats.feis],['FDA commodity codes',stats.codes],['FDA refusals / detentions',stats.refusal]].map(([l,n])=><div key={l}><span>{l}</span><strong>{nf.format(Number(n))}</strong><small>Current filtered cohort</small></div>)}</section>
       {(mode==='overview'||mode==='atlas')&&<section className="market-panel market-map geographic-atlas"><div className="market-panel-heading"><div><h2 id="market-map-title">Reported origin activity</h2><p id="market-map-description">Darker teal indicates more FDA lines, not customs origin or trade value. Select a country to filter the entire market workspace.</p></div>{mode==='overview'&&<a href={marketHref({...filter,view:'atlas'})}>Expand atlas ↗</a>}</div>
       <div className="market-map-grid"><div><AtlasRenderer countries={mapped} country={filter.origin} color="#407e79" countryValues={mapValues} expanded={mode==='atlas'} workspace={mode==='atlas'} regional={false} localPlaces={[]} points={[]} address="" onAddressSelect={()=>{}} onSelect={chooseOrigin} labelledBy="market-map-title" describedBy="market-map-description"/></div><Bars title="Leading reported origins" rows={stats.ranks.origin} label={country} onSelect={chooseOrigin}/></div></section>}
       {(mode==='overview'||mode==='atlas'||((mode==='companies'&&filter.fei)||(mode==='products'&&filter.code)))&&<div className="market-grid">
