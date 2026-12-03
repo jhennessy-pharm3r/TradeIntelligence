@@ -17,6 +17,7 @@ jobs:
           node-version: '24'
       - name: Verify previously pinned live baseline over HTTPS
         run: |
+          set -o pipefail
           mkdir -p verification
           node scripts/verify-demo.mjs --source-commit dcbdb1ea86b13ce62050f73fd0df6f000346a908 --release integrated-2026-12-02-5a2bebfabeba --manifest-sha256 1a1af63418f377cd805f97df93d26a8270a61a848397e711effc910ba6de821e | tee verification/live-baseline.json
         shell: bash
@@ -29,6 +30,11 @@ jobs:
       - name: Isolated Firefox renderer and fallback tests
         if: always()
         run: npx playwright test tests/atlas-online-vector.spec.ts --browser=firefox
+      - name: Firefox headed software rendering diagnostic (if headless failed)
+        if: failure()
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: xvfb-run -a npx playwright test tests/atlas-online-vector.spec.ts --browser=firefox --headed --output=verification/firefox-headed
       - name: One bounded normal browser provider smoke
         if: always()
         run: |

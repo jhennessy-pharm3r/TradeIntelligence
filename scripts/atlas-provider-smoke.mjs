@@ -22,9 +22,11 @@ const map=atlas.locator('[data-atlas-renderer="maplibre"]');
 const zoom=async()=>Number(await map.getAttribute('data-atlas-zoom'));
 async function capture(name){
   await expect(map).toHaveAttribute('data-atlas-ready','true',{timeout:25000});
-  await page.waitForLoadState('networkidle',{timeout:15000});
+  await expect(map).toHaveAttribute('data-atlas-tiles-ready','true',{timeout:30000});
+  await expect.poll(async()=>Number(await map.getAttribute('data-atlas-visible-vector-features')),{timeout:30000}).toBeGreaterThan(0);
+  await page.waitForLoadState('networkidle',{timeout:20000});
   await atlas.locator('.atlas-vector-canvas').screenshot({path:dir+'/'+name+'.png'});
-  checks.push({view:name,zoom:await zoom(),viewport:page.viewportSize(),rows:await atlas.getByRole('table',{name:'Geography, role and source evidence'}).locator('tbody tr').count()});
+  checks.push({view:name,zoom:await zoom(),viewport:page.viewportSize(),visibleVectorFeatures:Number(await map.getAttribute('data-atlas-visible-vector-features')),rows:await atlas.getByRole('table',{name:'Geography, role and source evidence'}).locator('tbody tr').count()});
 }
 try{
   await page.goto(local+'/#/organization?at-atlas-view=workspace&at-atlas-layer=mapped-business-address');
@@ -32,7 +34,7 @@ try{
   await atlas.getByRole('button',{name:'Fit to cohort',exact:true}).click();
   await expect.poll(zoom).toBeGreaterThan(3);
   await capture('02-regional');
-  await atlas.getByRole('button',{name:'France',exact:true}).click();
+  await atlas.getByLabel('Atlas country selection').getByRole('button',{name:'France',exact:true}).click();
   await expect(atlas.getByRole('table',{name:'Geography, role and source evidence'}).locator('tbody tr')).toHaveCount(2);
   await atlas.getByRole('button',{name:'Locate mapped business address',exact:true}).first().click();
   await expect.poll(zoom).toBeGreaterThanOrEqual(14);
