@@ -26,6 +26,7 @@ for(const width of [320,390,768,1440,1920])test('shared application shell and al
     const main=page.locator('main#content');
     const heading=main.locator('.app-page-heading h1');
     await expect(nav.getByRole('link')).toHaveCount(10);
+    await expect(nav.locator('.app-nav-group')).toHaveText(['Company intelligence','Global intelligence','Research & assessment']);
     await expect(heading).toHaveText(item.title);
     await expect(main.getByRole('heading',{level:1})).toHaveCount(1);
     await expect(nav.getByRole('link',{name:item.nav,exact:true})).toHaveAttribute('aria-current','sub' in item&&item.sub?'location':'page');

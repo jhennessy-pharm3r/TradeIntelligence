@@ -7,6 +7,8 @@ type CompanyPage=Route['page'];
 export type PrimaryPage=CompanyPage|'market'|'tariffs'|'tariff-reference';
 const companyPages=['overview',...topics] as const;
 const marketPages=['market','tariffs','tariff-reference'] as const;
+const researchPages=['regulation','evidence'] as const;
+const enterprisePages=companyPages.filter(page=>page!=='regulation'&&page!=='evidence');
 const labels:Record<PrimaryPage,string>={...sections,market:'Global market intelligence',tariffs:'Tariff reference','tariff-reference':'Historical schedules'};
 const scopeFor=(page:PrimaryPage)=>page==='market'?'Global market':page==='tariffs'||page==='tariff-reference'?'Tariff intelligence':'Diagnostica Stago';
 
@@ -22,14 +24,17 @@ export function ApplicationShell({active,sectionHref,contextTitle,subPage=false,
       <aside className="rail" aria-label="Workspace">
         <a href={sectionHref('overview')} className="wordmark"><span className="brand-icon" aria-hidden="true">P</span><span>Pharm3r <small>GLOBAL TRADE INTELLIGENCE</small></span></a>
         <label className="section-picker">Section<select value={active} onChange={e=>{location.hash=href(e.currentTarget.value as PrimaryPage);}}>
-          <optgroup label="Stago intelligence">{companyPages.map(page=><option key={page} value={page}>{labels[page]}</option>)}</optgroup>
-          <optgroup label="Market & tariffs">{marketPages.map(page=><option key={page} value={page}>{labels[page]}</option>)}</optgroup>
+          <optgroup label="Company intelligence">{enterprisePages.map(page=><option key={page} value={page}>{labels[page]}</option>)}</optgroup>
+          <optgroup label="Global intelligence">{marketPages.map(page=><option key={page} value={page}>{labels[page]}</option>)}</optgroup>
+          <optgroup label="Research & assessment">{researchPages.map(page=><option key={page} value={page}>{labels[page]}</option>)}</optgroup>
         </select></label>
         <nav aria-label="Main navigation">
-          <span className="app-nav-group" aria-hidden="true">Stago intelligence</span>
-          {companyPages.map(navLink)}
-          <span className="app-nav-group" aria-hidden="true">Market &amp; tariffs</span>
+          <span className="app-nav-group" aria-hidden="true">Company intelligence</span>
+          {enterprisePages.map(navLink)}
+          <span className="app-nav-group" aria-hidden="true">Global intelligence</span>
           {marketPages.map(navLink)}
+          <span className="app-nav-group" aria-hidden="true">Research &amp; assessment</span>
+          {researchPages.map(navLink)}
         </nav>
         <p className="rail-note">PUBLIC INTELLIGENCE EDITION<br/><strong>Public-data demonstration</strong></p>
       </aside>
