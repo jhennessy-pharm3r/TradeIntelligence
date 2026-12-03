@@ -1,0 +1,31 @@
+name: Stago original public source coverage recheck
+on:
+  push:
+    branches: ['dot/c02-c03-stago-coverage-recheck-20261203']
+    paths: ['lanes/c02-c03-stago-coverage/**', '.github/workflows/stago-coverage-recheck.yml']
+permissions: {}
+jobs:
+  source-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: ['registry','inventory','2021-07','2025-03','2026-11']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Screen official sources and write bounded audit receipt
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          python3 -m py_compile lanes/c02-c03-stago-coverage/recheck.py
+          python3 -u lanes/c02-c03-stago-coverage/recheck.py --mode "$MODE" --output "coverage-receipts/$MODE.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stago-source-coverage-${{ matrix.mode }}
+          path: coverage-receipts/
+          if-no-files-found: error
