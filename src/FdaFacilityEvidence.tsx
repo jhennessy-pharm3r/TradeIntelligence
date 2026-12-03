@@ -4,6 +4,7 @@ import {frenchFeiPointId} from './atlas/fr-ban-address-atlas';
 import {FdaListingEvidence} from './FdaListingEvidence';
 import {selectFdaListingEvidence} from './fda-listing-evidence';
 import {FdaRecallEvidence} from './FdaRecallEvidence';
+import {StagoFdaEventCoverage} from './StagoFdaEventCoverage';
 import {FdaDeclaredPairEvidence} from './FdaDeclaredPairEvidence';
 import {MappedBusinessAddressEvidence} from './MappedBusinessAddressEvidence';
 import {selectMappedBusinessAddress} from './mapped-business-address';
@@ -37,6 +38,7 @@ export function FdaFacilityEvidence({route,record,closeHref}:{route:Route;record
     <h2 id="fda-facility-title">FDA facility address records</h2>
     <p>{facilityArchive.admittedFeis} of {facilityArchive.checkedFeis} candidate FDA establishment IDs (FEIs) have exact facility address records in this weekly file. {facilityArchive.unresolvedFeis} remain unresolved in this snapshot. This is not a count of company sites.</p>
     {record&&<p>The evidence jurisdiction is the United States. A record’s address may be in another country.</p>}
+    {!record&&<StagoFdaEventCoverage route={route}/>}
     {!record&&<FacilityCountryCoverage records={matches} selection={selection} choose={selection=>setCountryView({scope,selection})}
       outlinesOpen={outlinesOpen} setOutlinesOpen={setOutlinesOpen}/>}
     {record?<article key={record.id} ref={detailRef} tabIndex={-1} className="detail" aria-labelledby="fda-facility-record-title">

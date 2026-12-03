@@ -1,0 +1,31 @@
+{
+  "scope": "Pinned ImportDemo FDA source inventory (2026-11-30 export); reviewed upstream, not exhaustive company recall history.",
+  "upstreamCommit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+  "counts": {
+    "recallRows": 43,
+    "enforcementRows": 27,
+    "exactCrossSourcePairs": 27,
+    "identityConflicts": 0,
+    "recallWithoutExactCompanion": 16,
+    "enforcementWithoutExactCompanion": 0,
+    "upstreamRecallEventIds": 31,
+    "upstreamEnforcementEventIds": 16,
+    "verifiedRecallRows": 7,
+    "verifiedEnforcementRows": 7,
+    "verifiedRecallEventIds": 4,
+    "heldRecallRows": 36,
+    "heldEnforcementRows": 20
+  },
+  "verifiedReader": "#/organization?country=US&record=fda-facility-2245451",
+  "sourceLinks": [
+    {
+      "kind": "recall",
+      "url": "https://github.com/jhennessy-pharm3r/ImportDemo/blob/ea81fd570c6f4cadd8531dc827f17dcda5f76f5b/data/stago/published/recall.json"
+    },
+    {
+      "kind": "enforcement",
+      "url": "https://github.com/jhennessy-pharm3r/ImportDemo/blob/ea81fd570c6f4cadd8531dc827f17dcda5f76f5b/data/stago/published/enforcement.json"
+    }
+  ],
+  "verifiedScope": "FEI 2245451, 2025 initiations; four reported FDA event IDs. Enforcement companions are not additional recall events."
+}
