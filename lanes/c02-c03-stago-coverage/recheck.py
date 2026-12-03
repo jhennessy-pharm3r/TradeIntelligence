@@ -62,8 +62,40 @@ def file_id(value,proprietary=False):
 def safe_id(v):
     s=str(v or "").strip()
     return s if re.fullmatch(r"[A-Za-z0-9 ._/-]{1,100}",s) else None
-def failure(url,e):
-    return {"url":url,"state":"unavailable_or_validation_failed","httpStatus":getattr(e,"code",None),"errorType":type(e).__name__,"message":str(e)[:220],"observedCount":None}
+class DownloadBudgetError(ValueError):
+    def __init__(self,reason,*,status,limit,observed):
+        super().__init__("Acquisition stopped at " + reason)
+        self.reason=reason
+        self.status=status
+        self.limit=limit
+        self.observed=observed
+
+def failure(url,e,*,stage=None,download_receipt=None,member_index=None):
+    result={"url":url,"state":"unavailable_or_validation_failed","httpStatus":getattr(e,"code",None),"errorType":type(e).__name__,"message":str(e)[:220],"observedCount":None}
+    if stage is not None:
+        result["failureStage"]=stage
+    if stage=="transfer":
+        if isinstance(e,urllib.error.HTTPError):
+            result["failureReason"]="http-response-error"
+        elif isinstance(e,TimeoutError) or isinstance(getattr(e,"reason",None),TimeoutError):
+            result["failureReason"]="request-timeout"
+        else:
+            result["failureReason"]="transfer-failed"
+    if isinstance(e,DownloadBudgetError):
+        result.update(httpStatus=e.status,failureReason=e.reason,budgetLimit=e.limit,budgetObserved=e.observed)
+    if stage=="archive-validation":
+        # ZipExtFile checks CRC at EOF. Distinguish its specific failure
+        # from other BadZipFile exceptions (e.g. malformed directory).
+        crc_failure=isinstance(e,zipfile.BadZipFile) and str(e).startswith("Bad CRC-32 for file ")
+        if crc_failure:
+            result.update(failureReason="archive-member-crc32-mismatch",
+                          message="Archive member CRC-32 mismatch; no aggregates accepted",
+                          failedMemberIndex=member_index)
+        else:
+            result["failureReason"]="archive-validation-failed"
+    if download_receipt:
+        result.update(httpStatus=download_receipt["httpStatus"],downloadReceipt=download_receipt)
+    return result
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs):
         return None
@@ -80,12 +112,20 @@ def download(url,path,max_bytes,max_seconds=150):
     with OPENER.open(req,timeout=30) as r,path.open("wb") as out:
         if r.status!=200 or r.geturl()!=url: raise ValueError("Unexpected source response")
         length=r.headers.get("Content-Length")
-        if length and int(length)>max_bytes: raise ValueError("Declared file exceeds audit byte limit")
-        for block in iter(lambda:r.read(1024*1024),b""):
+        declared=int(length) if length is not None else None
+        if declared is not None and declared>max_bytes:
+            raise DownloadBudgetError("declared-byte-limit",status=r.status,limit=max_bytes,observed=declared)
+        while True:
+            block=r.read(1024*1024)
             size+=len(block)
-            if size>max_bytes or time.monotonic()-start>max_seconds: raise ValueError("Acquisition exceeded bounded audit budget")
+            if size>max_bytes:
+                raise DownloadBudgetError("streamed-byte-limit",status=r.status,limit=max_bytes,observed=size)
+            elapsed=time.monotonic()-start
+            if elapsed>max_seconds:
+                raise DownloadBudgetError("elapsed-time-limit",status=r.status,limit=max_seconds,observed=round(elapsed,6))
+            if not block: break
             h.update(block);out.write(block)
-        if length and size!=int(length): raise ValueError("Source length mismatch")
+        if declared is not None and size!=declared: raise ValueError("Source length mismatch")
         return {"url":url,"retrievedAt":utc(),"httpStatus":r.status,"bytes":size,"sha256":h.hexdigest(),"lastModified":r.headers.get("Last-Modified")}
 def rows_zip(path,required,select):
     """Read every member through its CRC; project only allowed business fields."""
@@ -231,17 +271,48 @@ class HashReader(io.RawIOBase):
     def readable(self):return True
     def readinto(self,b):
         d=self.r.read(len(b));self.h.update(d);self.n+=len(d);b[:len(d)]=d;return len(d)
+ROLE_TIERS=("selected-fei","identity-review-fei","name-lead","no-match")
+MANUFACTURER_COHORTS=dict(zip(ROLE_TIERS[:-1],("known-manufacturer-fei","candidate-manufacturer-fei","manufacturer-name-lead")))
+
+def role_tier(identifier,label):
+    if identifier in KNOWN:return "selected-fei"
+    if identifier in CANDIDATES:return "identity-review-fei"
+    return "name-lead" if aliases(label) else "no-match"
+
+def summarize_roles(pairs,counts):
+    manufacturer={tier:0 for tier in ROLE_TIERS}
+    filer={tier:0 for tier in ROLE_TIERS}
+    both=0
+    for (m,f),number in pairs.items():
+        manufacturer[m]+=number
+        filer[f]+=number
+        if m!="no-match" and f!="no-match": both+=number
+    screened=counts["scanned"]-counts["rejected"]
+    either=screened-pairs["no-match","no-match"]
+    if not (sum(manufacturer.values())==sum(filer.values())==screened
+            and either==screened-counts["unmatched"]
+            and either==sum(manufacturer[t] for t in ROLE_TIERS[:-1])+sum(filer[t] for t in ROLE_TIERS[:-1])-both):
+        raise ValueError("Independent role counts did not reconcile")
+    return {"screenedOccurrences":screened,"rejectedOccurrences":counts["rejected"],
+            "manufacturer":manufacturer,"filer":filer,"bothRoles":both,"eitherRole":either,
+            "rolePairCounts":[{"manufacturerTier":m,"filerTier":f,"occurrences":n} for (m,f),n in sorted(pairs.items())]}
+
 def scan_gap(month,temp):
     assert month in BASELINE["history"]["missingWholeArchiveMonths"]
     url=SHIP+"Shipment-Details-"+month+".zip";p=temp/"source.zip"
     try:
         rec=download(url,p,2*1024**3,max_seconds=180)
+    except Exception as e:
+        return {"month":month,**failure(url,e,stage="transfer")}
+    member_index=None
+    try:
         members=[];cube=collections.Counter();keyhashes=set();payloadkeys=set();candidate_feis=set();totals=collections.Counter()
+        role_pairs=collections.Counter()
         csv.field_size_limit(4*1024*1024)
         with zipfile.ZipFile(p) as z:
             infos=[m for m in z.infolist() if not m.is_dir()]
             if len({m.filename for m in infos})!=len(infos) or sum(m.file_size for m in infos)>10*1024**3:raise ValueError("Unsafe archive member inventory")
-            for m in infos:
+            for member_index,m in enumerate(infos,1):
                 counts=collections.Counter();member_keyhashes=[]
                 with z.open(m) as raw:
                     h=HashReader(raw)
@@ -255,12 +326,14 @@ def scan_gap(month,temp):
                                 if None in r or any(r.get(k) is None for k in needed):
                                     counts["rejected"]+=1;continue
                                 f=fei(r["Manufacturer FEI Number"]);ff=fei(r["Filer FEI Number"])
-                                ma=aliases(r["Manufacturer Legal Name"]);fa=aliases(r["Filer Legal Name"])
-                                if f in KNOWN:cohort="known-manufacturer-fei"
-                                elif f in CANDIDATES:cohort="candidate-manufacturer-fei"
-                                elif ma:cohort="manufacturer-name-lead"
-                                elif ff in KNOWN|CANDIDATES or fa:cohort="filer-role-lead-only"
-                                else:cohort="unmatched"
+                                m_tier=role_tier(f,r["Manufacturer Legal Name"])
+                                f_tier=role_tier(ff,r["Filer Legal Name"])
+                                role_pairs[m_tier,f_tier]+=1
+                                # Legacy exclusive prioritization for the export
+                                # cube only; role marginals keep its omitted overlap.
+                                cohort=MANUFACTURER_COHORTS.get(m_tier)
+                                if cohort is None:
+                                    cohort="filer-role-lead-only" if f_tier!="no-match" else "unmatched"
                                 counts[cohort]+=1
                                 if cohort=="unmatched":continue
                                 if f and f not in KNOWN and cohort!="filer-role-lead-only":candidate_feis.add(f)
@@ -280,10 +353,11 @@ def scan_gap(month,temp):
                     for i in member_keyhashes:payloadkeys.add((h.h.hexdigest(),i))
                 if counts["scanned"]!=sum(counts[x] for x in ("rejected","unmatched","known-manufacturer-fei","candidate-manufacturer-fei","manufacturer-name-lead","filer-role-lead-only")):raise ValueError("Row count mismatch")
                 totals.update(counts);members.append({"member":m.filename,"bytes":m.file_size,"sha256":h.h.hexdigest(),"crc32":f"{m.CRC:08x}","counts":dict(counts)})
-        if totals["scanned"]==0:raise ValueError("No data rows")
+        if totals["scanned"]==totals["rejected"]:raise ValueError("No structurally valid data rows")
         if sum(cube.values())!=sum(totals[x] for x in ("known-manufacturer-fei","candidate-manufacturer-fei","manufacturer-name-lead","filer-role-lead-only")):raise ValueError("Aggregate mismatch")
-        return {"month":month,"state":"original-archive-screened",**rec,"members":members,"counts":dict(totals),"candidateFeis":sorted(candidate_feis),"selectedDistinctBusinessKeyCount":len(keyhashes),"selectedDistinctPayloadRows":len(payloadkeys),"groups":[[*k,n] for k,n in sorted(cube.items())],"scope":"One source occurrence by exclusive selection cohort; no verified historical ownership, product/HTS/material/importer/physical shipment inference. Filer-only distinct."}
-    except Exception as e:return {"month":month,**failure(url,e)}
+        return {"month":month,"state":"original-archive-screened",**rec,"members":members,"counts":dict(totals),"roleScreen":summarize_roles(role_pairs,totals),"candidateFeis":sorted(candidate_feis),"selectedDistinctBusinessKeyCount":len(keyhashes),"selectedDistinctPayloadRows":len(payloadkeys),"groups":[[*k,n] for k,n in sorted(cube.items())],"scope":"Archive occurrences, not unique physical shipments. Exclusive groups count each selected row once; manufacturer and filer role counts overlap and must not be added. Rejected rows not screened. No verified historical ownership, product/HTS/material/importer inference."}
+    except Exception as e:
+        return {"month":month,**failure(url,e,stage="archive-validation",download_receipt=rec,member_index=member_index)}
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--mode",choices=["registry","inventory","2021-07","2025-03","2026-11"],required=True)
@@ -295,5 +369,5 @@ def main():
     receipt={"schemaVersion":1,"mode":args.mode,"completedAt":utc(),"baselineRuntime":BASELINE["productionRuntime"],"upstreamCommit":BASELINE["upstreamCommit"],"result":result}
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print(json.dumps({"mode":args.mode,"state":result["state"],"registration":result.get("registration",{}).get("rows"),"selectedListingIds":result.get("distinctListingIds"),"archiveCounts":result.get("counts"),"httpStatus":result.get("httpStatus"),"errorType":result.get("errorType")}),flush=True)
+    print(json.dumps({"mode":args.mode,"state":result["state"],"registration":result.get("registration",{}).get("rows"),"selectedListingIds":result.get("distinctListingIds"),"archiveCounts":result.get("counts"),"bothRoles":result.get("roleScreen",{}).get("bothRoles"),"httpStatus":result.get("httpStatus"),"errorType":result.get("errorType"),"failureStage":result.get("failureStage"),"failureReason":result.get("failureReason")}),flush=True)
 if __name__=="__main__":main()
