@@ -39,7 +39,7 @@ function fit(map:GLMap,p:AtlasMapProps){
 function focus(map:GLMap,p:AtlasMapProps){
   const a=p.points.find(x=>x.id===p.address);
   if(a)map.easeTo({center:[a.longitude,a.latitude],zoom:Math.max(14,map.getZoom()),duration:400});
-  else if(p.country)fit(map,p);
+  else if(p.country||p.points.length)fit(map,p);else worldView(map,350);
 }
 const reason='Detailed basemap unavailable; showing bundled offline geography.';
 // Bounded diagnostic reasons distinguish unsupported WebGL, provider errors and readiness failures without exporting URLs or investigation context.
@@ -71,7 +71,8 @@ export function OnlineAtlasMap({props,onFailure}:{props:AtlasMapProps;onFailure:
       });
       const m=map;mapRef.current=m;
       m.touchZoomRotate.disableRotation();
-      m.on('error',()=>fail('provider-or-renderer'));
+      // A failed individual glyph or tile must not destroy an otherwise usable map.
+      m.on('error',()=>{ if(!m.isStyleLoaded() && !m.getStyle()?.layers?.length) return; });
       m.getCanvas().addEventListener('webglcontextlost',contextLost);
       timeout=setTimeout(()=>fail('initial-timeout'),24000);
       observer=new ResizeObserver(()=>m.resize());observer.observe(host.current);
@@ -128,11 +129,11 @@ export function OnlineAtlasMap({props,onFailure}:{props:AtlasMapProps;onFailure:
             const c=m.queryRenderedFeatures(e.point,{layers:[fills]})[0]?.properties.country;
             if(typeof c==='string'&&latest.current.countries.has(c))latest.current.onSelect(c);
           });
-          if(latest.current.country||latest.current.address)focus(m,latest.current);else worldView(m);
+          if(latest.current.country||latest.current.address)focus(m,latest.current);else if(latest.current.points.length)fit(m,latest.current);else worldView(m);
           const checkReady=()=>{
             if(stopped||failed)return;
             // Wait for all visible tiles rather than treating a transient empty idle event as a fatal error.
-            if(!vectorIds.some(id=>m.isSourceLoaded(id))||!m.areTilesLoaded())return;
+            if(!vectorIds.some(id=>m.isSourceLoaded(id))||!m.queryRenderedFeatures().some(f=>vectorIds.includes(f.source)))return;
             m.off('idle',checkReady);clearTimeout(timeout);setReady(true);setZoom(m.getZoom());
           };
           m.on('idle',checkReady);
