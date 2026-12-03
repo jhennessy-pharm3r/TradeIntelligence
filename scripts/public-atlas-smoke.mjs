@@ -43,6 +43,7 @@ try{
     await page.waitForFunction(({minZoom})=>{
       const m=document.querySelector('[data-atlas-renderer="maplibre"]');
       return m?.getAttribute('data-atlas-ready')==='true'&&
+        m.getAttribute('data-atlas-tiles-ready')==='true'&&
         Number(m.getAttribute('data-atlas-visible-vector-features'))>0&&
         Number(m.getAttribute('data-atlas-zoom'))>=minZoom;
     },{minZoom},{timeout:35000});
@@ -58,6 +59,7 @@ try{
   await page.goto(base+'#/organization?at-atlas-view=workspace&geo=FR&at-atlas-layer=mapped-business-address',{waitUntil:'domcontentloaded'});
   const atlas=page.getByRole('region',{name:'Global evidence atlas',exact:true});
   await atlas.getByRole('table',{name:'Geography, role and source evidence'}).waitFor();
+  await page.waitForFunction(()=>document.querySelectorAll('.geographic-atlas .atlas-table tbody tr').length===2,null,{timeout:15000});
   assert.equal(await atlas.locator('tbody tr').count(),2,'Expected two separately sourced French civic addresses');
   await capture('france-region');
   await atlas.getByRole('button',{name:'Locate mapped business address',exact:true}).first().click();
