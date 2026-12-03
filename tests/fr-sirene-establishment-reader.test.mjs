@@ -10,6 +10,7 @@ const load=path=>readFileSync(new URL(path,import.meta.url));
 const sourceBytes=load('../lanes/c-b-i-fr-sirene/receipt.json');
 const receipt=JSON.parse(sourceBytes);
 const runtime=JSON.parse(load('../lanes/c-b-i-fr-sirene-reader/runtime.json'));
+const denominator=JSON.parse(load('../lanes/c02-fr-sirene-denominator/receipt.json'));
 const release=validateRelease(JSON.parse(load('../public/data/release.json')));
 const route=parseRoute('#/organization?country=FR');
 
@@ -24,10 +25,9 @@ test('support projects exact #92 private-field-free selected register facts and 
   });
   const p=frSireneEvidence(route);
   assert.equal(p.unitSource.queryKey,p.legalUnit.siren);
-  assert.deepEqual(p.rows.map(({row,source})=>[row.nic,row.siret,source.queryKey]),[
+  assert.deepEqual(p.rows.filter(({row})=>row.activityCode).map(({row,source})=>[row.nic,row.siret,source.queryKey]),[
     ['00094','30515140900094','30515140900094'],['00128','30515140900128','30515140900128'],
     ['00144','30515140900144','30515140900144'],
-    ['00136','30515140900136','30515140900136'],['00086','30515140900086','30515140900086'],
   ]);
   assert.doesNotMatch(JSON.stringify(runtime),/AVENUE|adresse|1900-01-01|dirigeants|latitude|longitude|FEI|capture.*time.*zone/);
   for(const source of runtime.sources.captures){
@@ -43,8 +43,8 @@ test('literal scoped filters keep the legal unit separate; no FEI, address, site
   }
   assert.equal(frSireneEvidenceMode({...route,jurisdiction:''}),'entry');
   assert.equal(frSireneEvidence({...route,jurisdiction:''}),undefined);
-  for(const [q,expected] of [[' GENNEVILLIERS ',2],['taverny',1],['30515140900128',1],['82.10Y',1],
-    ['2006-01-01',1],['305151409',5],['Diagnostica Stago',5],['2245451',0],['125 avenue',0],['FDA',0]]){
+  for(const [q,expected] of [[' GENNEVILLIERS ',7],['taverny',2],['30515140900128',1],['82.10Y',1],
+    ['2006-01-01',1],['305151409',13],['Diagnostica Stago',13],['2245451',0],['125 avenue',0],['FDA',0]]){
     assert.equal(frSireneEvidence({...route,q})?.rows.length,expected,q);
   }
   for(const q of ['305151409','30515140900128','2006-01-01','82.10Y']){
@@ -59,7 +59,11 @@ test('the two #131 records match exact administrative fields without inheriting 
   const raw=load('../lanes/c-i-fr-sirene-seat-secondary/receipt.json');
   assert.equal(createHash('sha256').update(raw).digest('hex'),'7cc423151ef9d740760e8a5ee2654a35b1ad98b256f33bcaf0bcfdfc59aca978');
   const packet=JSON.parse(raw);
-  const extra=frSireneEvidence(route).rows.slice(3);
+  const all=frSireneEvidence(route).rows;
+  const extra=packet.records.map(({observation})=>{
+    const {row,source}=all.find(r=>r.row.siret===observation.siret);
+    return {row,source};
+  });
   assert.deepEqual(extra,packet.records.map(({observation:o,source:s})=>({row:{
     siret:o.siret,nic:o.nic,siren:o.siren,legalNameAsFiled:o.legalNameAsFiled,registryType:o.registryType,
     registryMunicipalityLabel:o.registryMunicipalityAsFiled,registryCreationDate:o.registryCreationDate,
@@ -67,9 +71,9 @@ test('the two #131 records match exact administrative fields without inheriting 
   assert.deepEqual(extra.map(({row})=>[row.registryType,row.registryCreationDate]),
     [['registered_seat','2014-04-14'],['secondary_establishment','2003-12-01']]);
   for(const [q,keys] of [
-    ['registered seat',['00136']],['ASNIERES-SUR-SEINE',['00136']],['2014-04-14',['00136']],
+    ['registered seat',['00136']],['ASNIERES-SUR-SEINE',['00045','00136']],['2014-04-14',['00045','00136']],
     ["SAINT-OUEN-L'AUMONE",['00086']],['2003-12-01',['00086']],['30515140900086',['00086']],
-    ['secondary establishment',['00094','00128','00144','00086']],['72.19Z',['00144']],
+    ['secondary establishment',all.filter(x=>x.row.registryType==='secondary_establishment').map(x=>x.row.nic)],['72.19Z',['00144']],
     ['3002806856',[]],['3009022753',[]],['active',[]],['opened',[]],['THÉRÉSA',[]],
   ])assert.deepEqual(frSireneEvidence({...route,q}).rows.map(x=>x.row.nic),keys,q);
   for(const {row,source} of extra){
@@ -78,4 +82,33 @@ test('the two #131 records match exact administrative fields without inheriting 
     assert.deepEqual(selectClaims(release,canonical),[]);
     assert.deepEqual(evidenceExportRows(release,canonical),[]);
   }
+});
+
+test('denominator deduplicates all administrative keys and preserves date types and canonical exclusions',()=>{
+  const updated=frSireneEvidence(route);
+  const {rows,totals}=updated;
+  assert.equal(new Set(rows.map(x=>x.row.siret)).size,13);
+  assert.deepEqual([totals.total,totals.open,totals.closed,totals.asOf],[13,9,4,'2026-12-03']);
+  assert.deepEqual(totals.legalUnitSourceFields,denominator.legalUnitSourceFields);
+  assert.equal(totals.source.queryKey,'305151409');
+  assert.equal(rows.filter(x=>x.snapshot.state==='F').length,4);
+  assert.deepEqual(rows.map(({row,snapshot})=>[row.siret,row.registryCreationDate,snapshot.state,snapshot.closureDate]),
+    denominator.establishments.map(x=>[x.registrySiret,x.creationDateField,x.administrativeStateField,x.closureDateField]));
+  for(const record of denominator.establishments){
+    const own=frSireneEvidence({...route,q:record.registrySiret});
+    assert.deepEqual(own.rows.map(x=>x.row.siret),[record.registrySiret]);
+    assert.equal(own.totals.total,13);
+    const exact=own.rows[0];
+    const pin=denominator.originals.find(x=>x.requestKey===record.registrySiret);
+    assert.equal(exact.snapshot.source.sha256,pin.sha256);
+    assert.equal(exact.snapshot.source.sourceLocator,'/results/0/matching_etablissements/0');
+    assert.deepEqual(Object.keys(exact.snapshot),['state','closureDate','source']);
+    if(record.coverageDisposition==='new-exact-key'){
+      assert.equal(exact.row.activityCode,undefined);
+      assert.deepEqual(evidenceExportRows(release,{...route,q:record.registrySiret,page:'evidence'}),[]);
+      assert.deepEqual(selectClaims(release,{...route,q:record.registrySiret}),[]);
+    }
+  }
+  for(const q of ['30515140900028','30457843800029','3002806856','2025-12-06T07:27:22'])
+    assert.equal(frSireneEvidence({...route,q}).rows.length,0,q);
 });

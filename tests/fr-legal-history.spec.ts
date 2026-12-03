@@ -35,7 +35,7 @@ for(const width of [320,1440]){
     await expect(page).toHaveURL(org('','FR'));
     await expect(filter).toHaveValue('FR');
     await expect(root.getByRole('article',{name:canonical})).toBeVisible();
-    await expect(root.getByRole('region',{name:'Selected establishment entries'}).getByRole('article')).toHaveCount(5);
+    await expect(root.getByRole('region',{name:'Selected establishment entries'}).getByRole('article')).toHaveCount(13);
     await expect(title).toBeVisible();
     await expect(timeline).toHaveCount(0);
     await title.press('Space');

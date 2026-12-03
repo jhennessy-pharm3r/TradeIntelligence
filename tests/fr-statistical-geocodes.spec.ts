@@ -17,7 +17,7 @@ for(const width of [320,1440])test('French statistical geocodes stay supporting,
   await expect(page).toHaveURL('/#/organization?country=FR');
   await expect(panel.getByRole('article')).toHaveCount(6);
   await expect(panel).toContainText('No coordinates or map points are published here');
-  await expect(old.getByRole('region',{name:'Selected establishment entries'}).getByRole('article')).toHaveCount(5);
+  await expect(old.getByRole('region',{name:'Selected establishment entries'}).getByRole('article')).toHaveCount(13);
   await panel.getByText('Audit the Insee source and capture limits',{exact:true}).press('Space');
   await expect(panel).toContainText('49 ranges, 13,141,962 bytes; 48 ranges matched');
   await expect(panel).toContainText('did not match the catalogue checksum');
