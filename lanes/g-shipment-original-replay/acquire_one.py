@@ -1,0 +1,190 @@
+"""Bounded public-source acquisition for one exact upstream month.
+
+No retry on denial, no cross-origin redirects, no raw source files in output.
+The caller controls a temporary directory; only aggregate verification receipts
+are emitted. This does not authorize redistribution or runtime network access.
+"""
+import datetime as dt
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+import urllib.error
+import urllib.request
+import zipfile
+
+from replay import COVERAGE_SHA256, UPSTREAM, load_pins, verify_archive
+
+MONTH = "2021-09"
+SIZE = 112877558
+ARCHIVE_SHA = "f62b11fb64d126bd2b8eb8a608461a783102ee7f30439b60ed4e37f18971429b"
+ARCHIVE_URL = "https://datadashboard.fda.gov/content/sdata/Shipment-Details-2021-09.zip"
+MANIFEST_URL = "https://datadashboard.fda.gov/content/sdata/shipment-data.json"
+COVERAGE_URL = ("https://raw.githubusercontent.com/jhennessy-pharm3r/ImportDemo/" + UPSTREAM
+                + "/data/stago/historical/coverage.json")
+PDF_URL = "https://www.accessdata.fda.gov/cdrh_docs/reviews/K111822.pdf"
+LIMITS = {ARCHIVE_URL: SIZE, MANIFEST_URL: 2*1024*1024,
+          COVERAGE_URL: 2*1024*1024, PDF_URL: 16*1024*1024}
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+def require(ok, why):
+    if not ok:
+        raise ValueError(why)
+
+def fetch(url, path, opener=None):
+    if url not in LIMITS:
+        raise ValueError("URL outside fixed public source inventory")
+    ceiling = LIMITS[url]
+    opener = opener or urllib.request.build_opener(NoRedirect())
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "Pharm3rTradeIntelligence public-source verification",
+        "Accept-Encoding": "identity",
+    })
+    digest = sha256()
+    count = 0
+    with opener.open(request, timeout=45) as response:
+        require(response.status == 200 and response.geturl() == url,
+                "Unexpected publisher response")
+        require(response.headers.get("Content-Encoding", "identity").lower() == "identity",
+                "Unexpected encoded source response")
+        length = response.headers.get("Content-Length")
+        if length is not None:
+            require(length.isdigit() and 0 < int(length) <= ceiling,
+                    "Source size outside configured boundary")
+        with path.open("xb") as f:
+            while True:
+                block = response.read(1024*1024)
+                if not block:
+                    break
+                count += len(block)
+                require(count <= ceiling, "Source exceeded configured boundary")
+                digest.update(block)
+                f.write(block)
+        require(count > 0 and (length is None or count == int(length)),
+                "Empty or incomplete publisher response")
+    return {"url":url,"retrievedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
+            "httpStatus":200,"bytes":count,"sha256":digest.hexdigest()}
+
+def manifest_inventory(path):
+    payload=json.loads(path.read_bytes())
+    periods=[]
+    for group in payload["data"]:
+        for item in group["months"]:
+            match=re.fullmatch(r"/content/sdata/Shipment-Details-(\d{4}-\d{2})\.zip",item.get("url",""))
+            if match:
+                periods.append(match.group(1))
+    require(bool(periods) and len(periods)==len(set(periods)), "Invalid publisher archive inventory")
+    return {"listedMonthCount":len(periods),"targetMonthListed":MONTH in periods,
+            "firstListedMonth":min(periods),"lastListedMonth":max(periods)}
+
+def classify(exc):
+    if isinstance(exc, urllib.error.HTTPError):
+        return {"status":"http-error","httpStatus":exc.code}
+    if isinstance(exc, urllib.error.URLError):
+        return {"status":"network-error","reasonType":type(exc.reason).__name__}
+    # Do not echo arbitrary publisher content, parser inputs, or paths.
+    if isinstance(exc, ValueError) and type(exc) is ValueError:
+        message=str(exc)
+        safe=("Source size outside configured boundary","Source exceeded configured boundary",
+              "Unexpected publisher response","Unexpected encoded source response",
+              "Empty or incomplete publisher response","Invalid publisher archive inventory",
+              "Publisher archive hash or size mismatch","Pinned coverage digest mismatch",
+              "Target month absent from publisher inventory","Invalid FDA PDF",
+              "Unexpected PDF page count","PDF page evidence anchor mismatch")
+        if message in safe or re.fullmatch(r"Selected field mismatch at original CSV record \d+",message):
+            return {"status":"validation-failed","reason":message}
+    return {"status":"failed","errorType":type(exc).__name__}
+
+def pdf_receipt(path):
+    with path.open("rb") as f:
+        require(f.read(5)==b"%PDF-", "Invalid FDA PDF")
+        f.seek(max(0,path.stat().st_size-2048))
+        require(b"%%EOF" in f.read(), "Invalid FDA PDF")
+    # No source text is emitted, retained in artifacts, or published.
+    info=subprocess.run(["pdfinfo",str(path)],check=True,capture_output=True,text=True,timeout=30)
+    require(re.search(r"^Pages:\s+9\s*$",info.stdout,re.M) is not None,"Unexpected PDF page count")
+    def page(num):
+        data=subprocess.run(["pdftotext","-f",str(num),"-l",str(num),str(path),"-"],
+                            check=True,capture_output=True,text=True,timeout=30).stdout
+        return " ".join(data.casefold().split())
+    p1,p2=page(1),page(2)
+    require(all(x in p1 for x in ("k111822","unfractionated","low molecular weight","multi hep calibrator"))
+            and all(x in p2 for x in ("bovine factor xa","human plasma","device description","hbpm/lmwh")),
+            "PDF page evidence anchor mismatch")
+    return {"pages":9,"checkedPages":[1,2],"anchorCheck":"passed",
+            "scope":"Byte hash, page count and bounded text anchors only; no document reuse or independent semantic review implied."}
+
+def main(output):
+    out={"schema":"fda-bounded-source-acquisition.v1","upstreamCommit":UPSTREAM,
+         "archiveMonth":MONTH,"runtimePublication":False,"reuseCleared":False,
+         "sourceResults":{}}
+    results=out["sourceResults"]
+    root=Path(__file__).resolve().parents[2]
+    try:
+        with tempfile.TemporaryDirectory(prefix="fda-source-") as tmp:
+            tmp=Path(tmp)
+            try:
+                p=tmp/"coverage.json"
+                coverage=fetch(COVERAGE_URL,p)
+                require(coverage["sha256"]==COVERAGE_SHA256,"Pinned coverage digest mismatch")
+                manifests,selected=load_pins(p,root/"src"/"trade-lines")
+                results["coverage"]={"status":"verified",**coverage}
+            except Exception as exc:
+                results["coverage"]={"url":COVERAGE_URL,**classify(exc)}
+                manifests=None
+            stop_archive=False
+            try:
+                p=tmp/"manifest.json"
+                acq=fetch(MANIFEST_URL,p)
+                inv=manifest_inventory(p)
+                results["availability"]={"status":"checked",**acq,**inv}
+                stop_archive=not inv["targetMonthListed"]
+            except Exception as exc:
+                results["availability"]={"url":MANIFEST_URL,**classify(exc)}
+                # Honor denial and do not try another path on that host.
+                stop_archive=isinstance(exc,urllib.error.HTTPError) and exc.code in (401,403,429)
+            if stop_archive or manifests is None:
+                results["archive"]={"url":ARCHIVE_URL,"status":"not-attempted",
+                                     "reason":"Publisher denial/target missing or pinned inputs unavailable"}
+            else:
+                try:
+                    p=tmp/"archive.zip"
+                    acq=fetch(ARCHIVE_URL,p)
+                    results["archive"]={"status":"downloaded",**acq}
+                    require(acq["bytes"]==SIZE and acq["sha256"]==ARCHIVE_SHA,
+                            "Publisher archive hash or size mismatch")
+                    with zipfile.ZipFile(p) as z:
+                        # No file contents or filenames are published; record only whether
+                        # ancillary non-CSV files or ZIP comments need separate review.
+                        ancillary=sum(not i.is_dir() and not i.filename.lower().endswith(".csv")
+                                      for i in z.infolist())
+                        comments=sum(bool(i.comment) for i in z.infolist())+bool(z.comment)
+                    replay=verify_archive(p,manifests[MONTH],selected[MONTH])
+                    results["archive"].update(status="verified",replay=replay,
+                                              ancillaryNonCsvMembers=ancillary,zipCommentCount=comments)
+                except Exception as exc:
+                    results["archive"]={**results.get("archive",{"url":ARCHIVE_URL}),**classify(exc)}
+            try:
+                p=tmp/"review.pdf"
+                acq=fetch(PDF_URL,p)
+                results["pdf"]={"status":"downloaded",**acq}
+                results["pdf"].update(status="verified",**pdf_receipt(p))
+            except Exception as exc:
+                results["pdf"]={**results.get("pdf",{"url":PDF_URL}),**classify(exc)}
+    finally:
+        output.parent.mkdir(parents=True,exist_ok=True)
+        output.write_text(json.dumps(out,indent=2,sort_keys=True)+"\n",encoding="utf-8")
+        print(json.dumps(out,indent=2,sort_keys=True))
+    return 0 if all(results.get(k,{}).get("status")=="verified"
+                    for k in ("coverage","archive","pdf")) else 1
+
+if __name__=="__main__":
+    import argparse
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--receipt",type=Path,required=True)
+    raise SystemExit(main(p.parse_args().receipt))
