@@ -1,5 +1,6 @@
 import {useRef,useState} from 'react';
 import {shipmentArchiveCurrent as receipt} from './shipment-archive-current';
+import {publisherArchiveInventory as publisher} from './fda-publisher-archive-inventory';
 import {tradeArchiveRows,tradeArchiveYear,type ShipmentReceiptCell} from './trade-analytics';
 import './shipment-receipt-calendar.css';
 import './trade-analytical-visuals.css';
@@ -31,6 +32,7 @@ export function ShipmentReceiptCalendar(){
   return <details className="shipment-receipt-calendar">
     <summary>FDA Shipment Details archive receipt calendar</summary>
     <p><strong>Current ImportDemo snapshot:</strong> {counts.upstreamWholeZipMonths} of {counts.listedMonths} listed archive months have upstream-reported whole ZIP hashes and member receipts. {counts.unknownMonths} listed months remain unknown, not zero: {receipt.unknownMonths.map(label).join(' and ')}. TradeIntelligence independently replayed none of those originals and admitted no Shipment Details lines.</p>
+    <div className="notice" data-testid="fda-publisher-inventory-detail"><p><strong>Latest FDA publisher availability ({publisher.reviewedOn}):</strong> {publisher.listedCount} months listed; {publisher.pinnedWholeZipCount} with pinned upstream whole ZIP receipts. Missing pinned receipts: {publisher.noPinnedWholeZipReceipt.map(label).join(', ')}. {publisher.newlyListed.map(label).join(', ')} is newly listed, not a newly verified archive.</p><p><a href={publisher.sourceUrl} target="_blank" rel="noreferrer">Open FDA publisher availability inventory (new tab)</a> · <a href={publisher.acquisitionRun} target="_blank" rel="noreferrer">Review publisher inventory acquisition (new tab)</a>. Inventory check passed; other checks in the acquisition run failed.</p></div>
     <p><strong>Repeated member payload:</strong> {counts.upstreamMemberReceipts} member receipts represent {counts.distinctUpstreamMemberPayloads} distinct reported payload digests. October and November 2024 report the same member payload under different names; archive totals are not unique line totals.</p>
     <p>These are archive filename months, not refusal, entry or shipment dates. Coverage does not change with company or country filters and does not establish shipments, sites, parties or routes. Refusal archives and national market figures are separate.</p>
     <label>Archive year <select value={year} onChange={event=>{setYear(event.target.value);setMonth('');}}>
@@ -64,7 +66,7 @@ export function ShipmentReceiptCalendar(){
         </td></tr>)}</tbody>
       </table>
     </div>:<p role="status">No verified archive calendar can be shown for this year.</p>}
-    <p>The checked inventory ends in October 2026. Later months are outside this pinned inventory, not known empty.</p>
+    <p>The pinned ImportDemo inventory ends in October 2026. November 2026 is in the newer FDA publisher inventory but has no pinned receipt; December 2026 is outside both checked inventories. Neither establishes known-empty activity.</p>
     <p>ImportDemo receipt dated <time dateTime={upstream.reportedAsOf}>{upstream.reportedAsOf}</time>. Commit <code>{upstream.commit}</code>. Receipt SHA-256 <code>{upstream.sha256}</code>.</p>
     <p><a href={audited(upstream)} target="_blank" rel="noreferrer">Open current pinned ImportDemo receipt (new tab)</a></p>
     <details>
