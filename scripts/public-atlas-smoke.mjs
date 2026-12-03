@@ -67,6 +67,26 @@ try{
   await capture('france-street',13.9);
   await page.setViewportSize({width:390,height:844});
   await capture('mobile-street',13.9);
+  // New commercial market assets are optional for earlier pinned releases.
+  const manifest=await (await fetch(base+'build-manifest.json')).json();
+  if(manifest.assets['data/market-index.json']){
+    await page.setViewportSize({width:1440,height:900});
+    await page.goto(base+'#/market',{waitUntil:'domcontentloaded'});
+    const metrics=page.getByRole('region',{name:'Market cohort metrics'});
+    await metrics.getByText('291,602',{exact:true}).waitFor({timeout:30000});
+    await metrics.getByText('19,029',{exact:true}).waitFor();
+    await capture('market-global');
+    await page.getByRole('combobox',{name:'Reported origin',exact:true}).selectOption('IN');
+    await metrics.getByText('57,765',{exact:true}).waitFor();
+    await page.getByRole('link',{name:'Manufacturers',exact:true}).click();
+    await page.locator('.market-table-scroll tbody a').first().click();
+    await page.locator('.market-chips button').first().waitFor();
+    await page.screenshot({path:resolve(output,'market-manufacturer.png')});
+    await page.setViewportSize({width:390,height:844});
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Market profile mobile overflow');
+    await page.screenshot({path:resolve(output,'market-manufacturer-mobile.png')});
+    evidence.market={tier:'reviewed-upstream',cohort:291602,india:57765,manufacturerDrillThrough:true};
+  }
   assert(evidence.providerRequests>0,'No real provider requests');
   assert.deepEqual(evidence.unexpectedRequests,[],'Unexpected map network requests');
   await context.close();
