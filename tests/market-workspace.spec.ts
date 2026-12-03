@@ -3,6 +3,7 @@ test('global market full cohort, cross-filter, exact manufacturer drill-through 
  await page.addInitScript(()=>localStorage.setItem('pharm3r-atlas-mode','offline'));
  await page.setViewportSize({width:1440,height:900});
  await page.goto('/#/market');
+ await expect(page.locator('.frame.market-active .rail')).toHaveCSS('background-color','rgb(36, 67, 73)');
  const metrics=page.locator('.market-kpis');
  await expect(metrics).toContainText('291,602');
  await expect(metrics).toContainText('19,029');
