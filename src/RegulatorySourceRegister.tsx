@@ -37,9 +37,9 @@ export function RegulatorySourceRegister(){
   </select></label>;
  }
  const close=()=>{restore.current=true;setSelected('');};
- return <section className="reg-source-workspace" aria-labelledby={id+'title'}>
+ return <section className="reg-source-workspace" aria-label="Regulatory source coverage">
   <div className="reg-source-intro"><p className="kicker">PUBLIC SOURCE COVERAGE · SEPARATE FROM CASE ASSESSMENT</p>
-   <h2 id={id+'title'}>Regulatory source coverage</h2>
+   <h2>Reviewed source register</h2>
    <p>{registerLimit}</p>
    <p>Fixed review cohort · <time dateTime={registerAsOf}>{registerAsOf}</time> · one row per selected source slice. Filters apply to this workspace only.</p>
   </div>

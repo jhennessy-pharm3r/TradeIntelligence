@@ -40,13 +40,13 @@
 .frame.app-shell .page-actions :is(.atlas-view-link,.market-button):hover{background:#e9f3ef;color:var(--app-ink)}
 /* Common surface, spacing and filter visual language without flattening the
    separate analytical populations, source boundaries or mobile table cards. */
-.frame.app-shell .workspace :is(.filters,.market-filters,.analytical-toolbar,.rex-filters,.ma-controls){border:1px solid var(--app-border);background:var(--app-paper);border-radius:var(--app-radius);padding:10px;box-shadow:none;gap:8px}
-.frame.app-shell .workspace :is(.enterprise-dashboard,.ledger,.brief,.market-panel,.rex,.rex-panel,.rex-card,.ma-box,.ma-heading,.analytical-register,.org-analytics,.product-analytics){border-color:var(--app-border);border-radius:var(--app-radius);box-shadow:none}
+.frame.app-shell .workspace :is(.filters,.market-filters,.analytical-toolbar,.rex-filters,.ma-controls,.reg-source-controls){border:1px solid var(--app-border);background:var(--app-paper);border-radius:var(--app-radius);padding:10px;box-shadow:none;gap:8px}
+.frame.app-shell .workspace :is(.enterprise-dashboard,.ledger,.brief,.market-panel,.rex,.rex-panel,.rex-card,.ma-box,.ma-heading,.analytical-register,.org-analytics,.product-analytics,.reg-source-workspace,.reg-source-record,.reg-source-matrix){border-color:var(--app-border);border-radius:var(--app-radius);box-shadow:none}
 .frame.app-shell .workspace :is(.market-panel,.rex-card,.rex-panel,.ma-box,.analytical-register,.org-analytics,.product-analytics,.ledger){background:var(--app-paper)}
 .frame.app-shell .workspace :is(.market-kpis>div,.dash-stat,.ma-summary>div,.rex-metrics>button,.metrics>a){border-radius:var(--app-radius);border-color:var(--app-border);box-shadow:none}
 .frame.app-shell .workspace :is(.market-kpis strong,.dash-stat strong,.ma-summary strong,.rex-metrics strong,.metrics strong){color:var(--app-accent);font-variant-numeric:tabular-nums}
-.frame.app-shell .workspace :is(.market-panel h2,.rex-heading h2,.ma-box h2,.org-analytics h2,.product-analytics h2,.ledger h2){letter-spacing:-.025em;color:var(--app-ink)}
-.frame.app-shell .workspace :is(.market-panel thead,.analytical-scroll thead,.org-analytics thead,.ma-table thead){background:#e9f1ee}
+.frame.app-shell .workspace :is(.market-panel h2,.rex-heading h2,.ma-box h2,.org-analytics h2,.product-analytics h2,.reg-source-workspace h2,.ledger h2){letter-spacing:-.025em;color:var(--app-ink)}
+.frame.app-shell .workspace :is(.market-panel thead,.analytical-scroll thead,.org-analytics thead,.ma-table thead,.reg-source-workspace thead){background:#e9f1ee}
 .frame.app-shell .workspace .market-panel th{background:#e9f1ee}
 .frame.app-shell .workspace :is(.market-tabs,.rex-tabs){gap:6px}
 .frame.app-shell .workspace .market-tabs a[aria-current=page]{background:var(--app-rail);color:#fff}
@@ -73,5 +73,24 @@
   .frame.app-shell .workspace .app-page-heading .page-description{font-size:13px}
   .frame.app-shell .workspace .app-page-heading h1{font-size:26px}
   .frame.app-shell .rail nav a{padding:7px 8px}
-  .frame.app-shell .workspace :is(.filters,.market-filters,.analytical-toolbar,.rex-filters,.ma-controls){padding:8px;gap:7px}
+  .frame.app-shell .workspace :is(.filters,.market-filters,.analytical-toolbar,.rex-filters,.ma-controls,.reg-source-controls){padding:8px;gap:7px}
+}
+
+/* Shared secondary navigation: one strip, clear selection, local overflow. */
+.frame.app-shell .workspace .app-workspace-nav{display:flex;align-items:center;flex-wrap:wrap;gap:5px;background:var(--app-paper);border:1px solid var(--app-border);border-radius:var(--app-radius);padding:6px;margin:0 0 var(--app-gap);min-width:0;max-width:100%}
+.frame.app-shell .workspace .app-workspace-nav a{display:inline-flex;align-items:center;min-height:34px;padding:7px 11px;border-radius:6px;text-decoration:none;color:var(--app-accent);font:650 13px/1.35 system-ui,sans-serif;white-space:nowrap;flex:none}
+.frame.app-shell .workspace .app-workspace-nav a:hover{background:#e9f3ef}
+.frame.app-shell .workspace .app-workspace-nav a[aria-current=page]{background:var(--app-rail);color:#fff}
+.frame.app-shell .workspace .app-workspace-nav a:focus-visible{outline:2px solid var(--app-accent);outline-offset:2px}
+.frame.app-shell .workspace .reg-source-controls label{font-size:12px;color:var(--app-ink)}
+@media(max-width:900px){
+  .frame.app-shell .workspace .app-workspace-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:6px;margin-bottom:12px}
+  .frame.app-shell .workspace .app-workspace-nav a{font-size:12px;min-height:36px}
+}
+@media(max-width:700px){
+  .frame.app-shell .workspace form.filters[role=search]{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end}
+  .frame.app-shell .workspace form.filters[role=search] label{min-width:0}
+  .frame.app-shell .workspace form.filters[role=search] label:first-child{grid-column:1;min-width:0}
+  .frame.app-shell .workspace form.filters[role=search] label:nth-of-type(2),.frame.app-shell .workspace form.filters[role=search]>a{grid-column:1/-1}
+  .frame.app-shell .workspace form.filters[role=search]>button{grid-column:2;grid-row:1;padding-inline:10px}
 }

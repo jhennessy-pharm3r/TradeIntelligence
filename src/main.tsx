@@ -1,5 +1,6 @@
 import {MarketIntelligence} from './market/MarketIntelligence';
 import {parseMarket} from './market/market-model';
+import {marketViewInfo} from './market/MarketNavigation';
 import {MdallCanonicalDetail} from './MdallCanonicalDetail';
 import React, {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
@@ -89,7 +90,6 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
   const enabledWorkspaces=Object.keys(workspacePanels).filter(isPublicWorkspace);
   const publicWorkspaceTitle=useRef<HTMLHeadingElement>(null);
   usePublicWorkspaceFocus(publicWorkspace,publicWorkspaceTitle);
-  const activeSection=publicWorkspace==='material-assessment'?'products':publicWorkspace==='regulatory-sources'?'regulation':route.page;
   const [geography,setGeography]=useState(()=>dashboardGeography(location.hash));
   const [release,setRelease]=useState<Release>();
   const [problem,setProblem]=useState(false);
@@ -137,7 +137,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
   const filtering=!!(route.q||route.jurisdiction);
   const workspaceRequested=atlasIsAvailable(route.page)&&readAtlasWorkspace(dashboardHash).workspace;
   const atlasWorkspace=workspaceRequested&&!route.record;
-  useEffect(()=>{document.title=(tariffMode?'Tariff reference intelligence':marketFilter?'Global market intelligence':publicWorkspace?publicWorkspaces[publicWorkspace].title:atlasWorkspace?'Geographic workspace':sections[route.page])+' · Pharm3r Trade Intelligence';},[publicWorkspace,atlasWorkspace,route.page,!!marketFilter,tariffMode]);
+  useEffect(()=>{document.title=(tariffMode?'Tariff reference intelligence':marketFilter?marketViewInfo(marketFilter.view).title:publicWorkspace?publicWorkspaces[publicWorkspace].title:atlasWorkspace?'Geographic workspace':sections[route.page])+' · Pharm3r Trade Intelligence';},[publicWorkspace,atlasWorkspace,route.page,marketFilter?.view,tariffMode]);
   const previousWorkspace=useRef({page:route.page,record:route.record,active:atlasWorkspace});
   const workspaceTitle=useRef<HTMLHeadingElement>(null);
   const workspaceEntry=useRef<HTMLAnchorElement>(null);
@@ -167,10 +167,10 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
   const affiliation=detail?.roleProfile?.affiliationClaimId?release?.claims.find(c=>c.id===detail.roleProfile?.affiliationClaimId):undefined;
   const site=detail?.facilityClaimId?release?.claims.find(c=>c.id===detail.facilityClaimId):undefined;
   const jurisdictions=evidenceJurisdictionOptions(release?.claims.map(c=>c.jurisdiction)??[],route.page,route.jurisdiction);
-  const shellPage=tariffMode?'tariffs':marketFilter?'market':activeSection;
-  const shellTitle=tariffMode?'Tariff reference intelligence':marketFilter?'Import exposure intelligence':publicWorkspace?publicWorkspaces[publicWorkspace].title:atlasWorkspace?'Geographic workspace':sections[route.page];
+  const shellPage=tariffMode?'tariffs':marketFilter?'market':publicWorkspace??route.page;
+  const shellTitle=tariffMode?'Tariff reference intelligence':marketFilter?marketViewInfo(marketFilter.view).title:publicWorkspace?publicWorkspaces[publicWorkspace].title:atlasWorkspace?'Geographic workspace':sections[route.page];
   const sectionHref=(page:Route['page'])=>marketFilter||tariffMode||publicWorkspace?'#/'+page:layoutLink(page);
-  return <ApplicationShell active={shellPage} sectionHref={sectionHref} contextTitle={shellTitle} scopeTitle={publicWorkspace?'Public research':undefined} subPage={!!publicWorkspace||atlasWorkspace} mainRef={mainNode} onMainClickCapture={onFindingLink}>
+  return <ApplicationShell active={shellPage} sectionHref={sectionHref} contextTitle={shellTitle} scopeTitle={publicWorkspace?'Public research':undefined} subPage={!publicWorkspace&&!marketFilter&&!tariffMode&&atlasWorkspace} researchWorkspaces={enabledWorkspaces} mainRef={mainNode} onMainClickCapture={onFindingLink}>
           {tariffMode?<TariffCatalogue hash={dashboardHash}/>:marketFilter?<MarketIntelligence filter={marketFilter}/>:publicWorkspace?<PublicWorkspacePanel workspace={publicWorkspace} title={publicWorkspaceTitle} peerEnabled={enabledWorkspaces.length>1}>{workspacePanels[publicWorkspace]}</PublicWorkspacePanel>:<>
           <PageHeading kicker="STAGO PUBLIC INTELLIGENCE" title={atlasWorkspace?'Geographic workspace':sections[route.page]} titleRef={workspaceTitle} focusable={atlasWorkspace}
             description={atlasWorkspace?'Explore eligible country and address evidence without assuming a facility or trade route.':route.page==='overview'?'What public records show about Stago’s products, operations and trade. Follow each finding to its source, and see what is still unknown.':questions[route.page]}>
