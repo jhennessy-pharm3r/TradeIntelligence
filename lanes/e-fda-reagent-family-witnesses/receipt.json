@@ -1,0 +1,95 @@
+{
+  "schema": "fda-reagent-family-evidence.v1",
+  "source": {
+    "publisher": "U.S. Food and Drug Administration",
+    "decision": "K111822",
+    "decisionDate": "2011-10-26",
+    "reviewedOn": "2026-12-03",
+    "reviewUrl": "https://www.accessdata.fda.gov/cdrh_docs/reviews/K111822.pdf",
+    "registerUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K111822",
+    "pages": 9,
+    "reviewedPages": [
+      1,
+      2
+    ],
+    "access": "official-pdf-page-render-reviewed",
+    "originalSha256": null,
+    "independentReplay": false,
+    "rights": "FDA-authored factual summary; link-only; no applicant attachment or source text copied",
+    "policyUrl": "https://www.fda.gov/about-fda/about-website/website-policies"
+  },
+  "observations": [
+    {
+      "id": "anti-xa-factor",
+      "product": "STA Liquid Anti-Xa",
+      "materialId": "bovine-factor-xa",
+      "role": "component",
+      "page": 2,
+      "section": "I. Device Description"
+    },
+    {
+      "id": "anti-xa-substrate",
+      "product": "STA Liquid Anti-Xa",
+      "materialId": "chromogenic-substrate",
+      "role": "component",
+      "page": 2,
+      "section": "I. Device Description"
+    },
+    {
+      "id": "anti-xa-ufh",
+      "product": "STA Liquid Anti-Xa",
+      "materialId": "ufh",
+      "role": "analyte",
+      "page": 1,
+      "section": "H. Intended Use"
+    },
+    {
+      "id": "anti-xa-lmwh",
+      "product": "STA Liquid Anti-Xa",
+      "materialId": "lmwh",
+      "role": "analyte",
+      "page": 1,
+      "section": "H. Intended Use"
+    },
+    {
+      "id": "multi-hep-plasma",
+      "product": "STA Multi Hep Calibrator",
+      "materialId": "human-plasma",
+      "role": "component",
+      "page": 2,
+      "section": "I. Device Description"
+    },
+    {
+      "id": "multi-hep-ufh",
+      "product": "STA Multi Hep Calibrator",
+      "materialId": "ufh",
+      "role": "component-subset",
+      "page": 2,
+      "section": "I. Device Description"
+    },
+    {
+      "id": "multi-hep-lmwh",
+      "product": "STA Multi Hep Calibrator",
+      "materialId": "lmwh",
+      "role": "component-subset",
+      "page": 2,
+      "section": "I. Device Description"
+    },
+    {
+      "id": "quality-hnf-ufh",
+      "product": "STA Quality HNF/UFH",
+      "materialId": "ufh",
+      "role": "component",
+      "page": 2,
+      "section": "I. Device Description"
+    },
+    {
+      "id": "quality-hbpm-lmwh",
+      "product": "STA Quality HBPM/LMWH",
+      "materialId": "lmwh",
+      "role": "component",
+      "page": 2,
+      "section": "I. Device Description"
+    }
+  ]
+}
