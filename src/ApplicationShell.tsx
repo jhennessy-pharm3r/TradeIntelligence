@@ -12,8 +12,8 @@ const enterprisePages=companyPages.filter(page=>page!=='regulation'&&page!=='evi
 const labels:Record<PrimaryPage,string>={...sections,market:'Global market intelligence',tariffs:'Tariff reference','tariff-reference':'Historical schedules'};
 const scopeFor=(page:PrimaryPage)=>page==='market'?'Global market':page==='tariffs'||page==='tariff-reference'?'Tariff intelligence':'Diagnostica Stago';
 
-export function ApplicationShell({active,sectionHref,contextTitle,subPage=false,mainRef,mainLabelledBy,onMainClickCapture,children}:{
-  active:PrimaryPage; sectionHref:(page:CompanyPage)=>string; contextTitle?:string; subPage?:boolean;
+export function ApplicationShell({active,sectionHref,contextTitle,scopeTitle,subPage=false,mainRef,mainLabelledBy,onMainClickCapture,children}:{
+  active:PrimaryPage; sectionHref:(page:CompanyPage)=>string; contextTitle?:string; scopeTitle?:string; subPage?:boolean;
   mainRef?:Ref<HTMLElement>;mainLabelledBy?:string;onMainClickCapture?:MouseEventHandler<HTMLElement>;children:ReactNode;
 }){
   const href=(page:PrimaryPage)=>companyPages.includes(page as CompanyPage)?sectionHref(page as CompanyPage):'#/'+page;
@@ -23,7 +23,7 @@ export function ApplicationShell({active,sectionHref,contextTitle,subPage=false,
     <div className={'frame app-shell'+(active==='market'||active==='tariffs'?' market-active':'')}>
       <aside className="rail" aria-label="Workspace">
         <a href={sectionHref('overview')} className="wordmark"><span className="brand-icon" aria-hidden="true">P</span><span>Pharm3r <small>GLOBAL TRADE INTELLIGENCE</small></span></a>
-        <label className="section-picker">Section<select value={active} onChange={e=>{location.hash=href(e.currentTarget.value as PrimaryPage);}}>
+        <label className="section-picker">Go to section<select aria-label="Go to section" value={active} onChange={e=>{location.hash=href(e.currentTarget.value as PrimaryPage);}}>
           <optgroup label="Company intelligence">{enterprisePages.map(page=><option key={page} value={page}>{labels[page]}</option>)}</optgroup>
           <optgroup label="Global intelligence">{marketPages.map(page=><option key={page} value={page}>{labels[page]}</option>)}</optgroup>
           <optgroup label="Research & assessment">{researchPages.map(page=><option key={page} value={page}>{labels[page]}</option>)}</optgroup>
@@ -39,7 +39,7 @@ export function ApplicationShell({active,sectionHref,contextTitle,subPage=false,
         <p className="rail-note">PUBLIC INTELLIGENCE EDITION<br/><strong>Public-data demonstration</strong></p>
       </aside>
       <div className="workspace">
-        <header className="app-masthead"><div className="app-location"><span>{scopeFor(active)}</span><span className="app-separator" aria-hidden="true">/</span><strong>{contextTitle??labels[active]}</strong></div><div className="badge">PUBLIC DATA PILOT</div></header>
+        <header className="app-masthead"><div className="app-location"><span>{scopeTitle??scopeFor(active)}</span><span className="app-separator" aria-hidden="true">/</span><strong>{contextTitle??labels[active]}</strong></div><div className="badge">PUBLIC DATA PILOT</div></header>
         <main id="content" ref={mainRef} aria-labelledby={mainLabelledBy} tabIndex={-1} onClickCapture={onMainClickCapture}>{children}</main>
       </div>
     </div>

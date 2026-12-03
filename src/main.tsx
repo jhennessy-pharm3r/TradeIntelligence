@@ -170,7 +170,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
   const shellPage=tariffMode?'tariffs':marketFilter?'market':activeSection;
   const shellTitle=tariffMode?'Tariff reference intelligence':marketFilter?'Import exposure intelligence':publicWorkspace?publicWorkspaces[publicWorkspace].title:atlasWorkspace?'Geographic workspace':sections[route.page];
   const sectionHref=(page:Route['page'])=>marketFilter||tariffMode||publicWorkspace?'#/'+page:layoutLink(page);
-  return <ApplicationShell active={shellPage} sectionHref={sectionHref} contextTitle={shellTitle} subPage={!!publicWorkspace||atlasWorkspace} mainRef={mainNode} onMainClickCapture={onFindingLink}>
+  return <ApplicationShell active={shellPage} sectionHref={sectionHref} contextTitle={shellTitle} scopeTitle={publicWorkspace?'Public research':undefined} subPage={!!publicWorkspace||atlasWorkspace} mainRef={mainNode} onMainClickCapture={onFindingLink}>
           {tariffMode?<TariffCatalogue hash={dashboardHash}/>:marketFilter?<MarketIntelligence filter={marketFilter}/>:publicWorkspace?<PublicWorkspacePanel workspace={publicWorkspace} title={publicWorkspaceTitle} peerEnabled={enabledWorkspaces.length>1}>{workspacePanels[publicWorkspace]}</PublicWorkspacePanel>:<>
           <PageHeading kicker="STAGO PUBLIC INTELLIGENCE" title={atlasWorkspace?'Geographic workspace':sections[route.page]} titleRef={workspaceTitle} focusable={atlasWorkspace}
             description={atlasWorkspace?'Explore eligible country and address evidence without assuming a facility or trade route.':route.page==='overview'?'What public records show about Stago’s products, operations and trade. Follow each finding to its source, and see what is still unknown.':questions[route.page]}>

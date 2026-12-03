@@ -25,19 +25,21 @@ for(const width of [320,390,768,1440,1920])test('shared application shell and al
     const nav=page.getByRole('navigation',{name:'Main navigation',exact:true});
     const main=page.locator('main#content');
     const heading=main.locator('.app-page-heading h1');
+    const picker=page.locator('.app-shell .rail').getByRole('combobox',{name:'Go to section',exact:true,includeHidden:true});
     await expect(nav.getByRole('link')).toHaveCount(10);
     await expect(nav.locator('.app-nav-group')).toHaveText(['Company intelligence','Global intelligence','Research & assessment']);
     await expect(heading).toHaveText(item.title);
     await expect(main.getByRole('heading',{level:1})).toHaveCount(1);
     await expect(nav.getByRole('link',{name:item.nav,exact:true})).toHaveAttribute('aria-current','sub' in item&&item.sub?'location':'page');
     await expect(nav.locator('a[aria-current]')).toHaveCount(1);
+    if(item.path==='material-assessment'||item.path==='regulatory-sources')await expect(page.locator('.app-location')).toContainText('Public research');
     await expect(page.locator('.app-shell .rail')).toHaveCSS('background-color','rgb(36, 67, 73)');
     const font=await heading.evaluate(e=>getComputedStyle(e).fontSize);
     const padding=await main.evaluate(e=>getComputedStyle(e).paddingInlineStart);
     if(headingFont===undefined){headingFont=font;mainPadding=padding;}
     expect(font).toBe(headingFont);expect(padding).toBe(mainPadding);
-    if(width<=900){await expect(page.getByLabel('Section',{exact:true})).toBeVisible();await expect(page.getByLabel('Section',{exact:true}).locator('option:checked')).toHaveText(item.nav);}
-    else await expect(page.getByLabel('Section',{exact:true})).toBeHidden();
+    if(width<=900){await expect(picker).toBeVisible();await expect(picker.locator('option:checked')).toHaveText(item.nav);}
+    else await expect(picker).toBeHidden();
     // Wait for the actual workspace data, not just its heading, when applicable.
     if(item.path==='market')await expect(page.locator('.market-kpis')).toContainText('291,602');
     else if(item.path==='tariffs')await expect(page.getByRole('region',{name:'Tariff catalogue metrics'})).toContainText('149');
@@ -54,7 +56,7 @@ test('primary navigation preserves company scope and isolates market and tariff 
   await page.goto('/#/trade?q=Tcoag&country=US');
   const nav=page.getByRole('navigation',{name:'Main navigation',exact:true});
   await expect(nav.getByRole('link',{name:'Organization',exact:true})).toHaveAttribute('href',/#\/organization\?q=Tcoag&country=US$/);
-  const picker=page.getByLabel('Section',{exact:true});
+  const picker=page.locator('.app-shell .rail').getByRole('combobox',{name:'Go to section',exact:true,includeHidden:true});
   await picker.selectOption('market');
   await expect(page).toHaveURL(/#\/market$/);
   await expect(nav.getByRole('link',{name:'Global market intelligence',exact:true})).toHaveAttribute('aria-current','page');
