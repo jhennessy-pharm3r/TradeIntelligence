@@ -170,3 +170,16 @@
 .atlas-local-control summary{font-size:.81rem;color:#365c61;cursor:pointer}
 .geographic-atlas-workspace .atlas-map.atlas-map-local{height:clamp(17rem,46vh,35rem)}
 @media(max-width:760px){.geographic-atlas-workspace .atlas-map.atlas-map-local{height:clamp(15rem,35vh,23rem)}}
+
+/* Detailed online renderer shares the evidence table and filter contract. */
+.atlas-renderer-switch,.atlas-vector-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem;margin:.35rem 0;color:#365c61;font-size:.8rem}
+.atlas-vector-top{padding:.45rem .6rem;background:#e9f2ef;border-radius:.5rem}
+.atlas-vector-status{font-weight:700;color:#214d4d}
+.atlas-map-vector{touch-action:none;background:#e3eceb}
+.atlas-map-vector .maplibregl-canvas{max-width:none;max-height:none}
+.atlas-map-vector .maplibregl-popup-content{font:inherit;color:#18373a;padding:.65rem .8rem}
+.atlas-map-vector .maplibregl-popup-content strong{display:block}
+.atlas-vector-canvas:fullscreen{background:#f9fbfa;padding:1rem;display:flex;flex-direction:column;overflow:auto}
+.atlas-vector-canvas:fullscreen .atlas-map{flex:1;height:auto;min-height:0}
+.geographic-atlas-workspace .atlas-map-vector{height:clamp(28rem,70vh,58rem)}
+@media(max-width:760px){.geographic-atlas-workspace .atlas-map-vector{height:clamp(19rem,58vh,34rem)}}
