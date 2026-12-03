@@ -1,0 +1,51 @@
+name: Verify exact staged Atlas deployment pins
+on:
+  push:
+    branches: ['verify/atlas-staged-pins-8adc1a4']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'jhennessy-pharm3r/TradeIntelligence'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 8adc1a4aab4e2dfe94e6c063b0adb799b0a8b7b2
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 12bc74fa09e4e1ff6b46128ba1a8b9e685c27c9a
+          path: pages-stage
+          persist-credentials: false
+      - name: Verify exact immutable pins, allowlist and all asset hashes
+        run: |
+          test "$(git rev-parse HEAD)" = 8adc1a4aab4e2dfe94e6c063b0adb799b0a8b7b2
+          test "$(git -C pages-stage rev-parse HEAD)" = 12bc74fa09e4e1ff6b46128ba1a8b9e685c27c9a
+          python3 -m unittest discover -s tests -p 'test_verify_pages_stage.py' -v
+          python3 scripts/verify_pages_stage.py pages-stage dist
+          python3 - <<'PY'
+          import pathlib
+          root=pathlib.Path('dist')
+          for p in root.rglob('*'):
+              if p.is_file():
+                  assert p.read_bytes()==(pathlib.Path('pages-stage')/p.relative_to(root)).read_bytes()
+          print('Packaged stage bytes exactly match immutable Git tree')
+          PY
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Verify current live rollback baseline
+        run: node scripts/verify-demo.mjs --source-commit a90d96422b4381ab48f1f1ae4bba3fa0e74f8565 --release integrated-2026-12-02-5a2bebfabeba --manifest-sha256 162a5ce040a3c9f9dd52c07ae2964d156a6ec398d38203d29ca18e6a4ebdda0a
+      - run: npm ci && npx playwright install --with-deps chromium firefox
+      - name: Verify staged vector renderer and fallback using isolated fixtures
+        run: npx playwright test tests/atlas-online-vector.spec.ts --output=test-results/staged-chromium
+      - name: Verify staged detailed Atlas with functioning Firefox WebGL
+        run: xvfb-run -a npx playwright test tests/atlas-online-vector.spec.ts --browser=firefox --headed --output=test-results/staged-firefox
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exact-stage-atlas-browser-evidence
+          path: test-results/
