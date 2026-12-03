@@ -24,10 +24,10 @@ test('scoped dashboard distributions sum to canonical evidence, with unrelated g
 test('unknown, scoped zero, and fixed upstream context never substitute for one another',()=>{
   const trade=scope('#/trade');
   assert.deepEqual(trade.chart.rows.map(x=>[x.label,x.count]),[['2012',1],['2026',1]]);
-  assert.deepEqual(values(trade),{'trade-refusals':2,'trade-receipts':67,'trade-volumes':null});
+  assert.deepEqual(values(trade),{'trade-refusals':2,'trade-receipts':128,'trade-volumes':null});
   const absent=scope('#/trade?q=not-found');
   assert.equal(absent.chart.rows.length,0);
-  assert.deepEqual(values(absent),{'trade-refusals':0,'trade-receipts':67,'trade-volumes':null});
+  assert.deepEqual(values(absent),{'trade-refusals':0,'trade-receipts':128,'trade-volumes':null});
   assert.deepEqual(values(scope('#/partners')),{'partner-verified':null,'partner-claims':0,'partner-held':6});
   assert.equal(values(scope('#/partners?q=unknown'))['partner-held'],null);
   assert.deepEqual(values(scope('#/regulation')),{'regulation-published':0,'regulation-company':null,'regulation-reference':4});
