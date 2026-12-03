@@ -2,6 +2,7 @@ import {useEffect,useMemo,useRef} from 'react';
 import {AnalyticalTable,useAnalyticalHash} from '../analytics/AnalyticalTable';
 import {analyticalFacets,analyticalSelection,analysisViewHref,parseAnalysisView,type AnalyticalRow} from '../analytics/analytical-table';
 import {columns,facets,distribution,shipmentScope,shipmentDetailHref,shipmentDetailId,shipmentDataset,shipmentReceipt,shipmentLimit} from './model';
+import {originalReplay} from './original-replay';
 import './shipment-lines.css';
 
 const format=(n:number)=>n.toLocaleString('en-US');
@@ -51,7 +52,7 @@ export function ShipmentLineRegister({q,jurisdiction}:{q:string;jurisdiction:str
   return <section className="shipment-workspace" id="shipment-line-register" aria-labelledby="shipment-heading">
     <header className="shipment-head"><p className="dash-kicker">Historical trade intelligence · upstream-reported</p>
       <h3 id="shipment-heading">FDA Shipment Details — historical line register</h3>
-      <p>Investigate reported manufacturer FEIs, FDA origin fields and product codes across actual archive rows. <strong>Not physical shipment counts.</strong> Independent FDA original-byte replay remains outstanding.</p>
+      <p>Investigate reported manufacturer FEIs, FDA origin fields and product codes across actual archive rows. <strong>Not physical shipment counts.</strong> Selected fields in {originalReplay.monthCount} archive month have been checked directly against the original FDA ZIP; the other months remain upstream-reported. Independent selection recall and reuse review remain outstanding.</p>
     </header>
     <div className="shipment-kpis" aria-label="Filtered upstream observation counts">
       <div><span>Archive observations</span><strong data-testid="shipment-observation-count">{format(filtered.length)}</strong><small>In current register selection</small></div>
@@ -63,6 +64,7 @@ export function ShipmentLineRegister({q,jurisdiction}:{q:string;jurisdiction:str
       <strong>{shipmentReceipt.periods.length} / {shipmentReceipt.periods.length+shipmentReceipt.unknown.length} archive months</strong> · Missing {shipmentReceipt.unknown.join(', ')} remain unknown.
       <p>Full pinned cohort: {format(shipmentReceipt.counts.archiveObservations)} archive observations, {format(shipmentReceipt.counts.distinctPayloadRows)} distinct member-payload/row keys, and {format(shipmentReceipt.counts.distinctEntryLineIds)} distinct FDA entry/doc/line identifiers. Repeats are retained with counts in record details, not silently merged or counted as physical shipments.</p>
       <p>The global evidence-jurisdiction filter applies (United States), and page search applies to the listed source fields. Atlas geography does not imply FDA origin; choose the separate reported-origin filter here.</p>
+      <p data-testid="shipment-original-replay">Direct original-source replay: {originalReplay.monthCount} month, {format(originalReplay.selectedCount)} selected observation locators checked. {originalReplay.canonicalAdmissions} canonical admissions. <a href={originalReplay.acquisitionRun} target="_blank" rel="noreferrer">Inspect verified acquisition receipt (new tab)</a>.</p>
       <a href={upstream} target="_blank" rel="noreferrer">Inspect pinned upstream row dataset (new tab)</a>
     </div>
     <div className="shipment-charts">
@@ -73,13 +75,13 @@ export function ShipmentLineRegister({q,jurisdiction}:{q:string;jurisdiction:str
     <p className="shipment-note">Select a bar to filter every chart, metric and the register. Chart years refer to archive months, not normalized arrival or transaction dates. Missing months are not zero.</p>
     {selectedId&&<article className="shipment-detail" aria-label="Selected archive observation">
       <div className="shipment-detail-head"><h4 ref={detailHeading} tabIndex={-1}>{detail?String(detail.cells.manufacturer):'Observation outside the current filters'}</h4><button type="button" onClick={close}>Close record</button></div>
-      {detail?<><p><strong>{detail.id}</strong> · {String(detail.cells.match)} · Upstream reported, not independently verified here.</p>
+      {detail?<><p><strong>{detail.id}</strong> · {String(detail.cells.match)} · Upstream reported; {String(detail.cells.sourceReplay)}. Independent selection recall and release review remain outstanding.</p>
         <dl>{columns.map(col=><div key={col.key}><dt>{col.label}</dt><dd>{col.key==='sourceArchive'?<a href={String(detail.cells[col.key])} rel="noreferrer" target="_blank">Original FDA monthly ZIP (new tab)</a>:String(detail.cells[col.key])}</dd></div>)}</dl>
         <p>{shipmentLimit}</p></>:<p>Clear incompatible filters or return to the preceding selection to inspect this observation.</p>}
     </article>}
     <AnalyticalTable id={shipmentDataset} title="Upstream FDA archive observations" rows={rows} columns={columns} facets={facets}
       scope={{cohort:'supporting',grain:'One upstream archive-member source-row observation; repeated payloads retained',releaseId:'importdemo-'+shipmentReceipt.upstreamCommit.slice(0,12),
-        context:{upstreamCommit:shipmentReceipt.upstreamCommit,sourceBlob:shipmentReceipt.sourceBlob,coverageBlob:shipmentReceipt.coverageBlob,evidenceJurisdiction:jurisdiction||null,pageSearchApplied:!!q},limit:shipmentLimit}}
+        context:{upstreamCommit:shipmentReceipt.upstreamCommit,sourceBlob:shipmentReceipt.sourceBlob,coverageBlob:shipmentReceipt.coverageBlob,evidenceJurisdiction:jurisdiction||null,pageSearchApplied:!!q,directOriginalReplayMonths:originalReplay.archives.map(a=>a.month).join(','),directOriginalReplaySelectedLocators:originalReplay.selectedCount,independentSelectionRecall:false,reuseCleared:false},limit:shipmentLimit}}
       empty="No upstream archive observations match these filters. This does not establish absence."/>
   </section>;
 }

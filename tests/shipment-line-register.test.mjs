@@ -42,3 +42,13 @@ test('source jurisdiction and origin remain separate; chart and export use same 
   assert.equal(shipmentDetailId(exported.rows[0].detail_route),filtered[0].id);
   assert.equal(shipmentDetailId('#/trade?at-shipment-line=arbitrary'), '');
 });
+
+test('only exact original-source checked month rows receive original check status',()=>{
+  const rows=shipmentRows();
+  const checked=rows.filter(r=>r.cells.sourceReplay==='Original ZIP and selected fields checked');
+  assert.equal(checked.length,108);
+  assert.ok(checked.every(r=>r.cells.month==='2021-09'&&r.cells.archiveSha256==='f62b11fb64d126bd2b8eb8a608461a783102ee7f30439b60ed4e37f18971429b'));
+  assert.equal(checked.filter(r=>r.cells.match==='Exact manufacturer-FEI match').length,98);
+  assert.equal(checked.filter(r=>r.cells.match==='Manufacturer name review').length,10);
+  assert.equal(rows.filter(r=>r.cells.sourceReplay==='Upstream-reported; original not replayed here').length,15388);
+});

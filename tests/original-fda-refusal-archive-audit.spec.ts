@@ -33,7 +33,7 @@ for(const width of [1440,320]){
     await expect(body).not.toHaveAttribute('open','');
     await expect(coverage).toContainText('4 of 6 attempted archive groups replayed');
     await expect(coverage).toContainText('128 of 130 archive months have a whole-archive hash reported by ImportDemo');
-    await expect(coverage).toContainText('shows no independently verified Shipment Details lines');
+    await expect(coverage).toContainText('0 canonical Shipment Details lines admitted');
     await expect(legacy).toContainText('4,014 refusal lines');
     expect(requested.every(url=>new URL(url).origin==='http://127.0.0.1:4173')).toBeTruthy();
     const loaded=[...requested];
@@ -171,7 +171,7 @@ for(const width of [1440,320]){
     await expect(legacy).toContainText('4,014 refusal lines');
     await expect(coverage).toContainText('4 of 6 attempted archive groups replayed');
     await expect(coverage).toContainText('128 of 130 archive months have a whole-archive hash reported by ImportDemo');
-    await expect(coverage).toContainText('shows no independently verified Shipment Details lines');
+    await expect(coverage).toContainText('0 canonical Shipment Details lines admitted');
     await expect(page.getByLabel('Search published evidence')).toHaveValue('Tcoag');
     await expect(page.getByLabel('Evidence jurisdiction')).toHaveValue('US');
     expect(new URL(page.url()).hash).toBe(base);

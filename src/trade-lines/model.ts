@@ -11,10 +11,11 @@ import y2024 from './2024.json' with {type:'json'};
 import y2025 from './2025.json' with {type:'json'};
 import y2026 from './2026.json' with {type:'json'};
 import type {AnalyticalRow,AnalyticalColumn,AnalyticalFacet} from '../analytics/analytical-table.ts';
+import {originalReplay,replayStatus} from './original-replay.ts';
 
 export const shipmentReceipt=receipt;
 export const shipmentDataset='shipment-line-observations';
-export const shipmentLimit='Upstream-reported FDA archive observations, not independently replayed here. Manufacturer FEI and name are reported roles, not proof of ownership, importer of record, physical shipment, specific product, ingredient, tariff or compliance. Repeated source payload rows remain visible.';
+export const shipmentLimit='Upstream-reported FDA archive observations; original-source correspondence is checked only for individually indicated replayed months. Independent selection recall and reuse clearance remain outstanding. Manufacturer FEI and name are reported roles, not proof of ownership, importer of record, physical shipment, specific product, ingredient, tariff or compliance. Repeated source payload rows remain visible.';
 type Raw=[string,string,number,number,number,string,string,string,string,string,string,string,string,string,string,string];
 const source=[y2016,y2017,y2018,y2019,y2020,y2021,y2022,y2023,y2024,y2025,y2026].flat() as unknown as Raw[];
 const byPayload=new Map<string,number>(),byEntry=new Map<string,number>();
@@ -41,11 +42,12 @@ export const columns:AnalyticalColumn[]=[
   {key:'sourceArchive',label:'Official source archive URL',defaultVisible:false},
   {key:'memberSha256',label:'Upstream uncompressed member SHA-256',defaultVisible:false},
   {key:'archiveSha256',label:'Upstream ZIP SHA-256',defaultVisible:false},
+  {key:'sourceReplay',label:'Original source check',defaultVisible:false},
 ];
 export const facets:AnalyticalFacet[]=[
   {key:'match',label:'Match status'},{key:'origin',label:'Reported origin'},
   {key:'fei',label:'Reported manufacturer FEI'},{key:'year',label:'Archive year'},
-  {key:'code',label:'FDA product code'},
+  {key:'code',label:'FDA product code'},{key:'sourceReplay',label:'Original source check'},
 ];
 function member(x:Raw){return receipt.members[x[2]];}
 function payloadKey(x:Raw){return member(x)[2]+':'+x[3];}
@@ -64,9 +66,14 @@ export function shipmentRows():readonly AnalyticalRow[]{
       arrival:x[11],submission:x[12],disposition:x[13],dispositionDate:x[14],port:x[15],
       payloadOccurrences:byPayload.get(payloadKey(x))!,entryOccurrences:byEntry.get(x[1])!,
       sourceArchive:'https://datadashboard.fda.gov/content/sdata/Shipment-Details-'+month+'.zip',
-      memberSha256,archiveSha256,
+      memberSha256,archiveSha256,sourceReplay:replayStatus(month,archiveSha256),
     }};
   });
+  for(const a of originalReplay.archives){
+    const verified=cache.filter(r=>r.cells.month===a.month&&r.cells.archiveSha256===a.archiveSha256);
+    if(verified.length!==a.selectedFieldLocatorsChecked||verified.filter(r=>r.cells.match==='Exact manufacturer-FEI match').length!==a.feiSelected
+      ||verified.filter(r=>r.cells.match==='Manufacturer name review').length!==a.nameReview){cache=undefined;throw Error('Original replay selected observation count mismatch');}
+  }
   return cache;
 }
 export function shipmentScope(q:string,jurisdiction:string){
