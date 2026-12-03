@@ -23,21 +23,21 @@ function SourceList({rows}:{rows:readonly SourceRow[]}){
 }
 export function RegulatoryExposureOverview({release,examples,source}:{release:Release;examples:readonly PublicMaterialExample[];source?:PublicMaterialSource}){
   const id=useId(),panelHeading=useRef<HTMLHeadingElement>(null);
-  const [panel,setPanel]=useState<Panel>('gaps'),[jurisdiction,setJurisdiction]=useState(''),[family,setFamily]=useState(''),[status,setStatus]=useState(''),[priority,setPriority]=useState(false);
+  const [panel,setPanel]=useState<Panel>('gaps'),[jurisdiction,setJurisdiction]=useState(''),[family,setFamily]=useState(''),[status,setStatus]=useState('gap'),[priority,setPriority]=useState(false);
   const summary=useMemo(()=>exposureSummary(release,regulatorySourceRows,examples,source),[release,examples,source]);
   const scoped=useMemo(()=>filterExposureSources(regulatorySourceRows,jurisdiction,family,status,priority),[jurisdiction,family,status,priority]);
   const matrix=useMemo(()=>coverageFamilyMatrix(filterExposureSources(regulatorySourceRows,jurisdiction,'','',false)),[jurisdiction]);
   const latest=regulatorySourceRows.filter(r=>r.reviewedOn).sort((a,b)=>(b.reviewedOn??'').localeCompare(a.reviewedOn??'')).slice(0,6);
-  const open=(next:Panel,opts:{family?:string;status?:string;priority?:boolean}={})=>{
-    setPanel(next);setFamily(opts.family??'');setStatus(opts.status??'');setPriority(!!opts.priority);
+  const open=(next:Panel,opts:{family?:string;status?:string;priority?:boolean;resetJurisdiction?:boolean}={})=>{
+    setPanel(next);if(opts.resetJurisdiction)setJurisdiction('');setFamily(opts.family??'');setStatus(opts.status??'');setPriority(!!opts.priority);
     requestAnimationFrame(()=>panelHeading.current?.focus());
   };
   const metrics=[
     {value:summary.knownMaterials.length,label:'Documented public material examples',note:'Generic examples, not Stago ingredients',action:()=>open('materials')},
     {value:summary.refs,label:'Exact accessory references',note:summary.hardware.length+' indexed material/component observations',action:()=>open('materials')},
-    {value:summary.jurisdictions,label:'Source jurisdictions',note:regulatorySourceRows.length+' selected source slices',action:()=>open('sources')},
-    {value:summary.families+'/'+regulatoryFamilies.length,label:'Families with source context',note:'Includes authority pointers, not assessed controls',action:()=>open('sources')},
-    {value:summary.gaps.length,label:'Source slices with open access/readiness gaps',note:'Not a count of legal obligations',action:()=>open('gaps',{status:'gap'})},
+    {value:summary.jurisdictions,label:'Source jurisdictions',note:regulatorySourceRows.length+' selected source slices',action:()=>open('sources',{resetJurisdiction:true})},
+    {value:summary.families+'/'+regulatoryFamilies.length,label:'Families with source context',note:'Includes authority pointers, not assessed controls',action:()=>open('sources',{resetJurisdiction:true})},
+    {value:summary.gaps.length,label:'Source slices with open access/readiness gaps',note:'Not a count of legal obligations',action:()=>open('gaps',{status:'gap',resetJurisdiction:true})},
     {value:'Not assessed',label:'Product-specific regulatory exposure',note:'No admitted material-to-rule assessment cohort',action:()=>open('assessments')},
   ];
   const title=panel==='materials'?'Documented material evidence':panel==='assessments'?'Assessment readiness':panel==='updates'?'Latest recorded source reviews':panel==='gaps'?'Priority investigations and source gaps':'Regulatory source slices';
@@ -52,7 +52,7 @@ export function RegulatoryExposureOverview({release,examples,source}:{release:Re
         <span>{row.label}</span><span className="rex-bar" aria-hidden="true">{row.rows.length>0&&<><i style={{width:(row.counts.replayed/row.rows.length*100)+'%'}}/><b style={{width:((row.rows.length-row.counts.replayed)/row.rows.length*100)+'%'}}/></>}</span><strong>{row.rows.length}</strong></button>)}</div>
       <p className="rex-note"><i className="rex-dot"/> Original checked, bounded <i className="rex-dot rex-dot-gap"/> Other status · no inference of applicability</p></div>
       <div className="rex-card"><h3>Investigation priorities</h3><p>Priorities are evidence acquisition and review tasks, not risk rankings.</p>
-        <button type="button" className="rex-investigation" onClick={()=>open('gaps',{priority:true})}><strong>{summary.priority.length} P0 source reviews</strong><span>Inspect evidence limits, source rights and missing scope.</span></button>
+        <button type="button" className="rex-investigation" onClick={()=>open('gaps',{priority:true,resetJurisdiction:true})}><strong>{summary.priority.length} P0 source reviews</strong><span>Inspect evidence limits, source rights and missing scope.</span></button>
         <button type="button" className="rex-investigation" onClick={()=>open('materials')}><strong>Confirm material identity and composition</strong><span>Keep exact REF, general material names and generic examples separate.</span></button>
         <button type="button" className="rex-investigation" onClick={()=>open('assessments')}><strong>Resolve applicability inputs</strong><span>Intended use, origin, jurisdiction, date and verified rule conditions remain necessary.</span></button>
         <button type="button" className="rex-investigation" onClick={()=>open('updates')}><strong>Review source updates</strong><span>{latest.length} most recent recorded reviews shown; not effective dates.</span></button></div></div>
