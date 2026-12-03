@@ -58,6 +58,12 @@ import {OrganizationAnalytics} from './OrganizationAnalytics';
 import {DashboardTradeRegister} from './DashboardTradeRegister';
 import {ProductAnalytics} from './ProductAnalytics';
 import {MaterialEvidence} from './MaterialEvidence';
+import {RegulatorySourceRegister} from './RegulatorySourceRegister';
+import {MaterialAssessmentWorkspace} from './material-assessment/MaterialAssessmentWorkspace';
+import packagingReceipt from '../lanes/b-material-ordinary-packaging/receipt.json' with {type:'json'};
+import {publicMaterialInputs} from './public-material-receipt';
+import {PublicWorkspaceLinks,PublicWorkspacePanel,usePublicWorkspaceFocus} from './PublicWorkspaceNavigation';
+import {isPublicWorkspace,parsePublicWorkspace,publicWorkspaces,type PublicWorkspace} from './public-workspaces';
 import {useHardwareMaterialNavigation} from './material-navigation';
 import {GeographicAtlas} from './atlas/GeographicAtlas';
 import {readAtlasWorkspace,writeAtlasWorkspace} from './atlas/atlas-location';
@@ -67,9 +73,15 @@ const sections: Record<'overview'|Topic,string>={overview:'Executive brief',orga
 const questions: Record<Topic,string>={organization:'Who is in the group, and where do they operate?',products:'What does the group make and sell?',trade:'Where is trade publicly observable?',partners:'Which external partners are verified?',regulation:'Which obligations may apply?',evidence:'How much of the picture can we verify?'};
 const countryName=(id:string)=>new Intl.DisplayNames(['en'],{type:'region'}).of(id)||id;
 declare const __RELEASE_CONTENT_SHA256__: string;
-function App(){
+function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,React.ReactNode>>}){
   const {route,setRoute,searchText,setDraft,searchInput}=useEvidenceSearchRoute(()=>parseRoute(location.hash));
   const dashboardHash=useAnalyticalHash();
+  const requestedWorkspace=parsePublicWorkspace(dashboardHash);
+  const publicWorkspace=requestedWorkspace&&workspacePanels[requestedWorkspace]!=null?requestedWorkspace:null;
+  const enabledWorkspaces=Object.keys(workspacePanels).filter(isPublicWorkspace);
+  const publicWorkspaceTitle=useRef<HTMLHeadingElement>(null);
+  usePublicWorkspaceFocus(publicWorkspace,publicWorkspaceTitle);
+  const activeSection=publicWorkspace==='material-assessment'?'products':publicWorkspace==='regulatory-sources'?'regulation':route.page;
   const [geography,setGeography]=useState(()=>dashboardGeography(location.hash));
   const [release,setRelease]=useState<Release>();
   const [problem,setProblem]=useState(false);
@@ -117,7 +129,7 @@ function App(){
   const filtering=!!(route.q||route.jurisdiction);
   const workspaceRequested=atlasIsAvailable(route.page)&&readAtlasWorkspace(dashboardHash).workspace;
   const atlasWorkspace=workspaceRequested&&!route.record;
-  useEffect(()=>{document.title=(atlasWorkspace?'Geographic workspace':sections[route.page])+' · Pharm3r Trade Intelligence';},[atlasWorkspace,route.page]);
+  useEffect(()=>{document.title=(publicWorkspace?publicWorkspaces[publicWorkspace].title:atlasWorkspace?'Geographic workspace':sections[route.page])+' · Pharm3r Trade Intelligence';},[publicWorkspace,atlasWorkspace,route.page]);
   const previousWorkspace=useRef({page:route.page,record:route.record,active:atlasWorkspace});
   const workspaceTitle=useRef<HTMLHeadingElement>(null);
   const workspaceEntry=useRef<HTMLAnchorElement>(null);
@@ -152,15 +164,17 @@ function App(){
     <div className="frame">
       <aside className="rail" aria-label="Workspace">
         <a href={layoutLink('overview')} className="wordmark"><span className="brand-icon" aria-hidden="true">P</span><span>Pharm3r <small>GLOBAL TRADE INTELLIGENCE</small></span></a>
-        <label className="section-picker">Section<select value={route.page} onChange={e=>{location.hash=layoutLink(e.currentTarget.value as Route['page']);}}>{(['overview',...topics] as const).map(page=><option key={page} value={page}>{sections[page]}</option>)}</select></label>
-        <nav aria-label="Main navigation">{(['overview',...topics] as const).map((name,i)=><a key={name} href={layoutLink(name)} aria-current={name===route.page?'page':undefined}><span>{String(i+1).padStart(2,'0')}</span>{sections[name]}</a>)}</nav>
+        <label className="section-picker">Section<select value={activeSection} onChange={e=>{location.hash=layoutLink(e.currentTarget.value as Route['page']);}}>{(['overview',...topics] as const).map(page=><option key={page} value={page}>{sections[page]}</option>)}</select></label>
+        <nav aria-label="Main navigation">{(['overview',...topics] as const).map((name,i)=><a key={name} href={layoutLink(name)} aria-current={name===activeSection?(publicWorkspace?'location':'page'):undefined}><span>{String(i+1).padStart(2,'0')}</span>{sections[name]}</a>)}</nav>
         <p className="rail-note">PUBLIC INTELLIGENCE EDITION<br/><strong>Diagnostica Stago</strong></p>
       </aside>
       <div className="workspace">
         <header><div>INTELLIGENCE WORKSPACE <span>/</span> STAGO</div><div className="badge">PUBLIC DATA PILOT</div></header>
         <main id="content" ref={mainNode} tabIndex={-1} onClickCapture={onFindingLink}>
+          {publicWorkspace?<PublicWorkspacePanel workspace={publicWorkspace} title={publicWorkspaceTitle} peerEnabled={enabledWorkspaces.length>1}>{workspacePanels[publicWorkspace]}</PublicWorkspacePanel>:<>
           <div className="hero"><p className="kicker">STAGO PUBLIC INTELLIGENCE</p><h1 ref={workspaceTitle} tabIndex={atlasWorkspace?-1:undefined}>{atlasWorkspace?'Geographic workspace':route.page==='overview'?'Executive brief':sections[route.page]}</h1>
           <p>{atlasWorkspace?'Explore eligible country and address evidence without assuming a facility or trade route.':route.page==='overview'?'What public records show about Stago’s products, operations and trade. Follow each finding to its source, and see what is still unknown.':questions[route.page]}</p>
+          {!route.record&&!atlasWorkspace&&(route.page==='products'||route.page==='regulation'||route.page==='evidence')&&<PublicWorkspaceLinks page={route.page} enabled={enabledWorkspaces}/> }
           {release&&atlasIsAvailable(route.page)&&!route.record&&!atlasWorkspace&&<p><a ref={workspaceEntry} className="atlas-view-link" href={writeAtlasWorkspace(dashboardHash,{workspace:true})}>Open geographic workspace</a></p>}</div>
           {problem&&<div className="notice" role="alert"><strong>The evidence release could not be loaded.</strong> No records are shown until it passes validation. <button onClick={()=>retry(attempt+1)}>Try again</button></div>}
           {!problem&&!release&&<p role="status">Loading the documented public release…</p>}
@@ -278,9 +292,11 @@ function App(){
             </>}
             <footer>Release {release.releaseId} <span>·</span> Evidence through {release.asOf} <span>·</span> <a href={layoutLink('evidence')}>Evidence and definitions</a></footer>
           </>}
+          </>}
         </main>
       </div>
     </div>
   </>;
 }
-createRoot(document.getElementById('root')!).render(<TradeReferenceSwitch><App/></TradeReferenceSwitch>);
+createRoot(document.getElementById('root')!).render(<TradeReferenceSwitch><App workspacePanels={{'regulatory-sources':<RegulatorySourceRegister/>,
+  'material-assessment':<MaterialAssessmentWorkspace {...publicMaterialInputs(packagingReceipt)}/>}}/></TradeReferenceSwitch>);
