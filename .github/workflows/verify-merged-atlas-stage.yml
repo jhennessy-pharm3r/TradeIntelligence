@@ -1,0 +1,96 @@
+name: Verify and stage merged detailed Atlas
+on:
+  push:
+    branches: ['verify/atlas-release-3f440f3']
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.repository == 'jhennessy-pharm3r/TradeIntelligence'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 3f440f32747c89ae3ccb080bd210952f7fdf3058
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          cache: npm
+      - run: test "$(git rev-parse HEAD)" = 3f440f32747c89ae3ccb080bd210952f7fdf3058
+      - name: Inspect current public release marker (read-only)
+        continue-on-error: true
+        run: curl --fail --silent --show-error --max-time 20 https://jhennessy-pharm3r.github.io/TradeIntelligence/deployment.json
+      - run: npm ci && npm run validate && npm test && npm run build
+      - name: Prepare exact public-only stage and transfer receipt
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, re, base64
+          root=pathlib.Path('dist')
+          raw=(root/'build-manifest.json').read_bytes()
+          manifest=json.loads(raw)
+          names=set(manifest['assets'])
+          assert manifest['releaseId']=='integrated-2026-12-02-5a2bebfabeba'
+          assert len(names)==4 and {'index.html','data/release.json'}<=names
+          assert all(p in {'index.html','data/release.json'} or re.fullmatch(r'assets/index-[A-Za-z0-9_-]+\.(?:js|css)',p) for p in names)
+          assert sum(p.endswith('.js') for p in names)==1 and sum(p.endswith('.css') for p in names)==1
+          assert set(p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file())==names|{'build-manifest.json'}
+          for name,spec in manifest['assets'].items():
+              content=(root/name).read_bytes()
+              assert len(content)==spec['bytes'] and hashlib.sha256(content).hexdigest()==spec['sha256']
+          assert manifest['assets']['data/release.json']['sha256']=='ce78d4e9a1db6e8b9040de3550693e6165c41e178059b5b5f9d94bc148d990d9'
+          marker={'channel':'public-demo','source_commit':'3f440f32747c89ae3ccb080bd210952f7fdf3058','demonstration_release':manifest['releaseId'],'build_manifest_sha256':hashlib.sha256(raw).hexdigest()}
+          (root/'deployment.json').write_text(json.dumps(marker,indent=2)+'\n')
+          (root/'.nojekyll').write_bytes(b'')
+          print('ATLAS_STAGE_MANIFEST '+json.dumps(manifest,separators=(',',':')))
+          print('ATLAS_STAGE_MARKER '+json.dumps(marker,separators=(',',':')))
+          for name in sorted(names|{'build-manifest.json','deployment.json','.nojekyll'}):
+              data=(root/name).read_bytes()
+              print('ATLAS_STAGE_SHA '+name+' '+hashlib.sha256(data).hexdigest()+' '+str(len(data)))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: exact-atlas-public-stage
+          path: dist/
+          include-hidden-files: true
+      - name: Transfer public stage bytes for connector-based staging
+        run: |
+          python3 - <<'PY'
+          import base64, json, pathlib
+          root=pathlib.Path('dist')
+          names=set(json.loads((root/'build-manifest.json').read_bytes())['assets'])|{'build-manifest.json','deployment.json'}
+          for name in sorted(names-{'data/release.json'}):
+              payload=base64.b64encode((root/name).read_bytes()).decode('ascii')
+              chunks=[payload[i:i+12000] for i in range(0,len(payload),12000)]
+              for i,chunk in enumerate(chunks):
+                  print('ATLAS_STAGE_B64 '+name+' '+str(i)+' '+str(len(chunks))+' '+chunk)
+          PY
+  browser:
+    if: github.repository == 'jhennessy-pharm3r/TradeIntelligence'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 3f440f32747c89ae3ccb080bd210952f7fdf3058
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci && npm run build
+      - run: npx playwright install --with-deps chromium firefox
+      - name: Full Chromium suite on exact merged runtime
+        run: npx playwright test
+      - name: Firefox native history regression
+        run: npx playwright test --browser=firefox --output=test-results/firefox-history tests/fda-facility-evidence.spec.ts tests/fda-recall-evidence.spec.ts
+      - name: Firefox positive and negative WebGL paths with Xvfb
+        run: xvfb-run -a npx playwright test tests/atlas-online-vector.spec.ts --browser=firefox --headed --output=test-results/firefox-atlas
+      - name: Firefox headless unavailable-provider and forced-WebGL fallback
+        run: npx playwright test tests/atlas-online-vector.spec.ts --browser=firefox --grep 'failed provider|unavailable WebGL' --output=test-results/firefox-fallback
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exact-merged-atlas-browser-evidence
+          path: test-results/
