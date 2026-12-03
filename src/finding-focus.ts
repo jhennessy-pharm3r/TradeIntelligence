@@ -72,9 +72,26 @@ export function useFindingFocus(route:Route, detailId:string|undefined, ready:bo
     if(!target.record||to.href===from.href)return;
     const origin=readFindingEntry()??writeFindingEntry({id:newEntryId()});
     if(!origin)return;
-    pending.current={oldUrl:from.href,newUrl:to.href,
-      opener:{from:routeHref(parseRoute(from.hash)),fromEntry:origin.id,to:routeHref(target),
-        key:anchor.dataset.findingOpener!}};
+    const opener:Opener={from:routeHref(parseRoute(from.hash)),fromEntry:origin.id,to:routeHref(target),
+      key:anchor.dataset.findingOpener!};
+    // Opt-in disclosure links need an atomic history entry: when the browser
+    // traverses back and forward, the opener must still belong to the exact
+    // destination. Do not wait for a later hashchange to attach its state.
+    // Leave all other native finding links unchanged.
+    if(anchor.closest('details[data-restore-finding-disclosure]')){
+      try{
+        window.history.pushState({[stateKey]:{id:newEntryId(),opener}},'',to.href);
+      }catch{
+        // Native navigation remains available if History API is unavailable.
+        pending.current={oldUrl:from.href,newUrl:to.href,opener};
+        return;
+      }
+      event.preventDefault();
+      pending.current=undefined;
+      window.dispatchEvent(new HashChangeEvent('hashchange',{oldURL:from.href,newURL:to.href}));
+      return;
+    }
+    pending.current={oldUrl:from.href,newUrl:to.href,opener};
   };
 
   // Attach the opener to the actual history entry, not just the destination hash:
