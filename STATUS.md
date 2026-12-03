@@ -1,4 +1,18 @@
-# Current status — 2026-12-02
+# Current status — 2026-12-03
+
+**Updated public demonstration and detailed open-source vector Atlas deployed and verified. Not final client-ready V1.**
+
+## Latest public release — December 3
+
+- [Live application](https://jhennessy-pharm3r.github.io/TradeIntelligence/) and [live interactive Atlas](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/organization?at-atlas-view=workspace&geo=FR&at-atlas-layer=mapped-business-address) published via explicit release request, [run 47149815997](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47149815997), with package 144407834614, deploy 144409051147 and clean live-map check 144409250705 all successful.
+- Exact runtime `1c04f86abef8c40fbca571f18e513f14a5dc6baa`; build manifest SHA-256 `88f6274a9971f45936247ab83e2267205ea7e40bfabd1934606a51e83ff506c4`. Actual HTTPS root and all manifest assets matched at 16:24:32 UTC. [Exact Quality 47148038670](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47148038670) passed 310 model tests, 350 Chromium tests and 11 targeted Firefox tests.
+- Real OpenFreeMap production-preview and live browser checks reached world, French region (3,863 visible vector features at zoom 13) and street (1,419 at zoom 14), with a mobile street viewport also passing. [Live screenshot evidence artifact 15748902994](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47149815997/artifacts/15748902994). Global/resize snapshots can report transient tile loading; regional/street checks observed settled tiles. The fallback remains available for provider/WebGL failure; no map observation is promoted to proof of operations, ownership or shipments.
+- Includes [34 regulatory source entries across 11 jurisdictions #280](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/280), [Regulatory Exposure workbench #283](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/283), and [archive coverage #275](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/275): 131 publisher months, January 2016–November 2026, of which 128 have upstream-reported whole-ZIP hashes. Three months remain unknown. These are not independent shipment-line receipts or company shipment observations.
+- [Accessory assessment readiness #285](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/285) is merged at `1171071c3a0aca57a9aedb09b34dd46613043d90` with [exact main Quality 47149331214](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47149331214) successful (313 model tests, 353 Chromium, 11 Firefox); the next explicit deployment request pins that runtime and manifest `fb9a0a64bb54d83193c98c1b098e6f0dcef74d105621d3a15961066224f63e5a`. Do not describe that subsequent build as live until deployment verification passes.
+- [Priority source context #289](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/289) is a separate candidate under Quality review. Historical reagent/GSRS material [#281](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/281) remains held for independent original-byte replay. Canonical release and all evidence boundaries remain unchanged.
+- [Release-request implementation](docs/lanes/m-release-request-and-atlas-verification.md) retains explicit runtime/Quality/manifest pins, exact asset inventory, existing Pages environment and manual workflow. Remaining gates: independent historical shipment receipts/rights, current product/material originals and identity, dated organization and trading relationships, physical-device/manual assistive-technology and participant acceptance, final client-facing approval. [Master issue #1](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1) remains open.
+
+## Previous status — December 2 (historical)
 
 **Two separate French civic addresses are verified live in the Atlas. Not client-ready V1.**
 
