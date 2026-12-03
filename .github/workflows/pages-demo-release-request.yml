@@ -12,7 +12,7 @@ jobs:
   package:
     if: github.repository == 'jhennessy-pharm3r/TradeIntelligence' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     permissions:
       contents: read
       actions: read
@@ -78,6 +78,18 @@ jobs:
       - name: Build exact reviewed runtime
         working-directory: runtime
         run: npm ci && npm run validate && npm test && npm run build
+      - name: Install Chromium for one bounded provider smoke session
+        working-directory: runtime
+        run: npx playwright install --with-deps chromium
+      - name: Check real OpenFreeMap on the built runtime
+        working-directory: runtime
+        run: node ../scripts/public-atlas-smoke.mjs http://127.0.0.1:4173/ ../atlas-public-smoke
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: real-vector-map-evidence
+          path: atlas-public-smoke/
+          if-no-files-found: ignore
       - name: Verify exact public asset allowlist and manifest hashes
         id: stage
         env:
