@@ -112,3 +112,42 @@ test('denominator deduplicates all administrative keys and preserves date types 
   for(const q of ['30515140900028','30457843800029','3002806856','2025-12-06T07:27:22'])
     assert.equal(frSireneEvidence({...route,q}).rows.length,0,q);
 });
+
+test('the BIOCYTEX reader uses only the allowlisted registry projection and never contributes a canonical or geographic claim',async()=>{
+  const projection=JSON.parse(load('../src/fr-sirene-biocytex.runtime.json'));
+  const packet=JSON.parse(load('../lanes/c02-biocytex-sirene-denominator/receipt.json'));
+  const {frSireneReaderEvidence,frSireneAdditionalLegalUnits}=await import('../src/fr-sirene-establishments.ts');
+  const {schemaVersion,capturedOnUtc,dataset,apiAccessTerms,legalUnit,establishmentUpdateTimestampFromMatchingRecords}=packet;
+  assert.deepEqual(projection,{schemaVersion,capturedOnUtc,dataset,apiAccessTerms,legalUnit,establishmentUpdateTimestampFromMatchingRecords,
+    establishments:packet.establishments.map(({siret,registryRole,registryCreationDate,administrativeState,registryClosureDate})=>
+      ({siret,registryRole,registryCreationDate,administrativeState,registryClosureDate})),
+    originals:packet.originals.map(({requestKey,locator,sha256,bytes})=>({requestKey,locator,sha256,bytes})),
+  });
+  assert.deepEqual(frSireneAdditionalLegalUnits,[{siren:'347897985',legalName:'BIOCYTEX'}]);
+  assert.doesNotMatch(JSON.stringify(projection),/registeredMunicipality|ALLAUCH|MARSEILLE|search\?q=/);
+  const all=frSireneReaderEvidence({...route,q:legalUnit.siren});
+  assert.deepEqual([all.totals.total,all.totals.open,all.totals.closed],[3,1,2]);
+  assert.deepEqual(all.rows.map(x=>x.row.siret),packet.establishments.map(x=>x.siret));
+  assert.equal(frSireneReaderEvidence({...route,q:' BIOCYTEX '}).legalUnit.siren,legalUnit.siren);
+  for(const {siret,administrativeState,registryClosureDate} of packet.establishments){
+    const q={...route,q:siret};
+    const own=frSireneReaderEvidence(q);
+    assert.equal(own.rows.length,1);
+    assert.equal(own.rows[0].row.siret,siret);
+    assert.equal(own.rows[0].snapshot.state,administrativeState);
+    assert.equal(own.rows[0].snapshot.closureDate,registryClosureDate);
+    assert.equal(own.rows[0].row.registryMunicipalityLabel,'');
+    assert.equal(own.rows[0].source.url,undefined);
+    assert.deepEqual(selectClaims(release,q),[]);
+    assert.deepEqual(evidenceExportRows(release,q),[]);
+    assert.equal(frSireneEvidence(q).rows.length,0);
+  }
+  for(const other of [{page:'trade'},{page:'evidence'},{jurisdiction:'US'},{jurisdiction:''},{record:'34789798500029'}])
+    assert.equal(frSireneReaderEvidence({...route,q:'34789798500029',...other}),undefined);
+  assert.equal(frSireneReaderEvidence({...route,q:'34789798500028'}).rows.length,0);
+  for(const q of ['', 'BIOCYTE', 'ALLAUCH', '1992-07-15', '34789798', '3478979850002', '30515140900078']){
+    const other=frSireneReaderEvidence({...route,q});
+    assert.equal(other.legalUnit.siren,'305151409');
+    assert.ok(other.rows.every(r=>r.row.siren==='305151409'));
+  }
+});

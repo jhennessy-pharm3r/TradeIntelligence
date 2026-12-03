@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "capturedOnUtc": "2026-12-03",
+  "dataset": "https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret",
+  "apiAccessTerms": "https://www.data.gouv.fr/dataservices/api-recherche-dentreprises",
+  "legalUnit": {
+    "siren": "347897985",
+    "name": "BIOCYTEX",
+    "registryEstablishments": 3,
+    "administrativelyOpen": 1,
+    "administrativelyClosed": 2,
+    "updateFieldsAsSupplied": {
+      "date_mise_a_jour": "2026-12-03T09:52:25",
+      "date_mise_a_jour_insee": "2025-12-06T08:35:36",
+      "date_mise_a_jour_rne": "2026-09-22T16:08:11"
+    },
+    "opposition_diffusion_commerciale": false
+  },
+  "establishmentUpdateTimestampFromMatchingRecords": null,
+  "establishments": [
+    {
+      "siret": "34789798500029",
+      "registryRole": "secondary",
+      "registryCreationDate": "1990-06-02",
+      "administrativeState": "F",
+      "registryClosureDate": "1992-07-15"
+    },
+    {
+      "siret": "34789798500037",
+      "registryRole": "secondary",
+      "registryCreationDate": "1992-07-15",
+      "administrativeState": "F",
+      "registryClosureDate": "1992-11-01"
+    },
+    {
+      "siret": "34789798500045",
+      "registryRole": "seat",
+      "registryCreationDate": "1992-11-01",
+      "administrativeState": "A",
+      "registryClosureDate": null
+    }
+  ],
+  "originals": [
+    {
+      "requestKey": "347897985",
+      "locator": "/results/0",
+      "sha256": "8243cf95d9f0270f7068a6867d79c0e3d885a2a1be092e5dc49edff827cc488d",
+      "bytes": 3223
+    },
+    {
+      "requestKey": "34789798500029",
+      "locator": "/results/0/matching_etablissements/0",
+      "sha256": "661e2c97a78e3bf0e73cd15d96fcd430d39fe5b62bf0447c7effb26c0b0a2349",
+      "bytes": 4023
+    },
+    {
+      "requestKey": "34789798500037",
+      "locator": "/results/0/matching_etablissements/0",
+      "sha256": "cebf56b0ec0ae372b817fb2ffde5aa1462dc2935018ec62fb0b38937013ceba1",
+      "bytes": 4016
+    },
+    {
+      "requestKey": "34789798500045",
+      "locator": "/results/0/matching_etablissements/0",
+      "sha256": "9e87440b6a92ba5922251530796f5c3a0c3f635048d0a58ce619b98a00e5c545",
+      "bytes": 4020
+    }
+  ]
+}

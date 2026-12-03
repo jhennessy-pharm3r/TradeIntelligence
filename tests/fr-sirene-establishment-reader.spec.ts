@@ -250,3 +250,92 @@ for(const width of [320,1440]){
     expect(outbound).toEqual([]);
   });
 }
+
+const bioHistorical=[
+  ['34789798500029','1990-06-02','1992-07-15'],
+  ['34789798500037','1992-07-15','1992-11-01'],
+  ['34789798500045','1992-11-01',null],
+] as const;
+
+for(const width of [320,1440]){
+  test(`${width}px BIOCYTEX is a separate exact administrative cohort in the same offline reader`,async({page,context},info)=>{
+    const outbound:string[]=[];
+    const errors:string[]=[];
+    page.on('pageerror',error=>errors.push(error.message));
+    await context.route('**/*',request=>{
+      const url=new URL(request.request().url());
+      if(url.hostname==='127.0.0.1')return request.continue();
+      outbound.push(url.href);return request.abort();
+    });
+    const href=(q='',country='FR',view='organization')=>'/#/'+view+'?'+new URLSearchParams(q?{q,country}:{country});
+    await page.setViewportSize({width,height:900});
+    await page.goto(href());
+    const reader=page.getByRole('region',{name:'French Sirene register evidence'});
+    const rows=reader.getByRole('region',{name:'Selected establishment entries'});
+    const cards=rows.getByRole('article');
+    await expect(cards).toHaveCount(13);
+    await expect(reader.getByRole('region',{name:'Register snapshot: 13 establishment records'})).toBeVisible();
+    await context.setOffline(true);
+    await reader.getByRole('link',{name:'View BIOCYTEX registry evidence (SIREN 347897985)'}).press('Enter');
+    await expect(page).toHaveURL(href('347897985'));
+    const snapshot=reader.getByRole('region',{name:'Register snapshot: 3 establishment records'});
+    await expect(snapshot.getByRole('heading')).toBeFocused();
+    await expect(snapshot).toContainText('SIREN 347897985 (BIOCYTEX)');
+    await expect(snapshot).toContainText('1 administratively open · 2 administratively closed');
+    await expect(snapshot).toContainText('Not included in published findings or exports');
+    await expect(snapshot).toContainText('not commercial prospecting or solicitation');
+    await snapshot.getByText('Register snapshot dates and attribution',{exact:true}).press('Space');
+    for(const stamp of ['2026-12-03T09:52:25','2025-12-06T08:35:36','2026-09-22T16:08:11'])
+      await expect(snapshot.getByText(stamp,{exact:true})).toBeVisible();
+    await expect(snapshot).toContainText('This does not indicate consent');
+    await expect(snapshot).toContainText('did not give update timestamps');
+    await expect(cards).toHaveCount(3);
+    await expect(reader).not.toContainText(/305151409|SAS \(registry code|NAF 2008|NAF 2025|ALLAUCH|MARSEILLE/);
+    await expect(reader.getByRole('region',{name:'French administrative inspection evidence'})).toHaveCount(0);
+    const search=page.getByRole('search').getByLabel('Search published evidence');
+    const query=async(q:string)=>{
+      await search.fill(q);await search.press('Enter');
+      await expect(page).toHaveURL(href(q));
+    };
+    const link=rows.getByRole('link',{name:'View only SIRET '+bioHistorical[0][0],exact:true});
+    await link.press('Enter');
+    await expect(rows.getByRole('heading',{name:'SIRET '+bioHistorical[0][0],exact:true})).toBeFocused();
+    await page.goBack();
+    await expect(link).toBeFocused();
+    await expect(cards).toHaveCount(3);
+    await page.goForward();
+    await expect(page).toHaveURL(href(bioHistorical[0][0]));
+    for(const [key,created,closed] of bioHistorical){
+      await query(key);
+      await expect(cards).toHaveCount(1);
+      const card=rows.getByRole('article',{name:'SIRET '+key,exact:true});
+      await expect(card).toContainText(closed?'Secondary establishment':'Registered seat');
+      await expect(card).toContainText(closed?'Administratively closed (F)':'Administratively open (A)');
+      await expect(card.getByText('Registry creation date',{exact:true}).locator('xpath=following-sibling::dd[1]//time')).toHaveAttribute('datetime',created);
+      const closure=card.getByText('Registry closure date',{exact:true}).locator('xpath=following-sibling::dd[1]');
+      if(closed)await expect(closure.locator('time')).toHaveAttribute('datetime',closed);
+      else await expect(closure).toHaveText('Not supplied');
+      await card.getByText('Audit source for '+key,{exact:true}).press('Space');
+      await expect(card).toContainText('/results/0/matching_etablissements/0');
+      await expect(card.getByRole('link')).toHaveCount(0);
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      if(key===bioHistorical[0][0])await card.screenshot({path:info.outputPath('sirene-biocytex-'+width+'.png')});
+    }
+    for(const negative of ['34789798500028','BIOCYTE','ALLAUCH','34789798']){
+      await query(negative);
+      await expect(reader).toContainText('No selected Sirene records match this search');
+      await expect(snapshot).toHaveCount(0);
+      await expect(cards).toHaveCount(0);
+    }
+    await query('30515140900078');
+    await expect(reader.getByRole('region',{name:'French administrative inspection evidence'})).toContainText('2024-03-29');
+    await expect(cards).toHaveCount(1);
+    await context.setOffline(false);
+    await page.goto(href(bioHistorical[0][0],'FR','evidence'));
+    await expect(reader).toHaveCount(0);
+    await expect(page.getByRole('button',{name:/Download CSV/})).toBeDisabled();
+    await expect(page.getByRole('button',{name:/Download JSON/})).toBeDisabled();
+    expect(outbound).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+}
