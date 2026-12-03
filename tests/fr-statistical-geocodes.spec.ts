@@ -65,8 +65,8 @@ for(const width of [320,1440])test('French statistical geocodes stay supporting,
 
 test('compiled package has no source payload, Parquet chunk fingerprints or exact source coordinate fields',()=>{
   const root='dist', manifest=JSON.parse(readFileSync(root+'/build-manifest.json','utf8'));
-  expect(Object.keys(manifest.assets)).toHaveLength(8);
-        expect(Object.keys(manifest.assets).filter(p=>p.startsWith('data/')).sort()).toEqual(['data/market-2026-08.json','data/market-2026-09.json','data/market-2026-10.json','data/market-index.json','data/release.json']);
+  expect(Object.keys(manifest.assets)).toHaveLength(9);
+        expect(Object.keys(manifest.assets).filter(p=>p.startsWith('data/')).sort()).toEqual(['data/market-2026-08.json','data/market-2026-09.json','data/market-2026-10.json','data/market-index.json','data/market-ndc-index.json','data/release.json']);
   const script=Object.keys(manifest.assets).find(f=>f.endsWith('.js'))!;
   const js=readFileSync(root+'/'+script,'utf8');
   expect(js).toContain('French statistical geocode evidence');

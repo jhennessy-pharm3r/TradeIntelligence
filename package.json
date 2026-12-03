@@ -13,7 +13,8 @@
     "validate": "node scripts/check-release.mjs",
     "ingest:integrated": "node scripts/build-integrated-pilot.mjs",
     "ingest:market": "node scripts/build-market-data.mjs",
-    "prebuild": "npm run ingest:market"
+    "prebuild": "npm run ingest:market && npm run ingest:registry",
+    "ingest:registry": "node scripts/build-registry-data.mjs"
   },
   "dependencies": {
     "leaflet": "1.9.4",
