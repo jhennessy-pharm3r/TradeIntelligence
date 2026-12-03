@@ -1,5 +1,7 @@
 # Workstream backlog
 
+**Current execution priorities and granular task states:** [DEVELOPMENT_MANDATE.md](DEVELOPMENT_MANDATE.md) and [NEXT_PHASE_STATUS.md](NEXT_PHASE_STATUS.md). Keep the latter updated each active session. The original lane matrix below remains the requirements baseline, not a claim of current task status.
+
 Master tracker: [Issue #1](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1). Status vocabulary: NOT STARTED, IN PROGRESS, BLOCKED, VALIDATED, DEPLOYED VERIFIED. Do not confuse an upstream artifact with a validated new-app feature. All lanes below start NOT STARTED until verified integration.
 
 | Lane | Priority | Deliverable | Acceptance |

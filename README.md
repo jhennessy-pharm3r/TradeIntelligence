@@ -3,6 +3,8 @@
 Public-source-only executive intelligence for life sciences groups; Stago is the first implementation. This is a clean-sheet application, not an ImportDemo or FacilityTest UI extension.
 
 ## Start here
+- [Permanent development mandate](DEVELOPMENT_MANDATE.md): current comprehensive execution prompt, Stago integration and commercial UX
+- [Next-phase status tracker](NEXT_PHASE_STATUS.md): current priorities, actual release receipts, blockers and next executable actions
 - [Project guide](PROJECT_GUIDE.md): authoritative scope, UX, architecture and acceptance gates
 - [Dot handoff](DOT_HANDOFF.md): ongoing project ownership, permissions and execution instructions
 - [Agent instructions](AGENTS.md): every developer reads before work
