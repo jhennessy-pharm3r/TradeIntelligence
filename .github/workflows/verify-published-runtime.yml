@@ -1,0 +1,70 @@
+name: Verify pinned public runtime and all workspace routes
+on:
+  push:
+    branches: ['dot/q01-live-route-audit-20261203']
+    paths: ['verification-requests/public-routes.json']
+permissions: {}
+jobs:
+  audit:
+    if: github.repository == 'jhennessy-pharm3r/TradeIntelligence'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Validate audit request
+        id: request
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          r=json.loads(Path('verification-requests/public-routes.json').read_text())
+          assert set(r)=={'source_commit','manifest_sha256'}
+          assert re.fullmatch('[0-9a-f]{40}',r['source_commit'])
+          assert re.fullmatch('[0-9a-f]{64}',r['manifest_sha256'])
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              print('source='+r['source_commit'],file=f)
+              print('manifest='+r['manifest_sha256'],file=f)
+          PY
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ steps.request.outputs.source }}
+          path: runtime
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: runtime/package-lock.json
+      - name: Install exact runtime test dependencies
+        working-directory: runtime
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Confirm served bytes and prepare original all-route and investigation suites
+        working-directory: runtime
+        env:
+          SOURCE: ${{ steps.request.outputs.source }}
+          MANIFEST: ${{ steps.request.outputs.manifest }}
+        run: node ../scripts/verify-served-runtime.mjs "$SOURCE" "$MANIFEST" before
+      - name: Test actual HTTPS navigation, 19 routes at five widths and regulatory investigation
+        working-directory: runtime
+        run: npx playwright test --config=playwright.live-audit.config.ts
+      - name: Reconfirm exact served bytes after browser tests
+        if: always()
+        working-directory: runtime
+        env:
+          SOURCE: ${{ steps.request.outputs.source }}
+          MANIFEST: ${{ steps.request.outputs.manifest }}
+        run: node ../scripts/verify-served-runtime.mjs "$SOURCE" "$MANIFEST" after
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pinned-public-all-route-verification
+          path: |
+            runtime/live-verification/
+            runtime/live-audit-results/
+          if-no-files-found: error
