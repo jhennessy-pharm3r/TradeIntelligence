@@ -11,10 +11,11 @@ type CountryProps={country:string|null};
 type WorldShape=Feature<Polygon|MultiPolygon,CountryProps>;
 const worldGeometry=world as FeatureCollection<Polygon|MultiPolygon,CountryProps>;
 const worldFrame=latLngBounds([-76,-177],[83,177]);
+export function atlasCountryColor(key:string,fallback:string,values?:ReadonlyMap<string,number>){if(!values)return fallback;const max=Math.max(1,...values.values()),t=Math.sqrt((values.get(key)??0)/max);return '#'+[221,239,234].map((v,i)=>Math.round(v+([48,111,112][i]-v)*t).toString(16).padStart(2,'0')).join('');}
 const noFill='#e5ecec';
 const standardLine='#879f9f';
 
-export type AtlasMapProps={countries:ReadonlySet<string>;country:string;color:string;onSelect:(country:string)=>void;
+export type AtlasMapProps={countries:ReadonlySet<string>;country:string;color:string;countryValues?:ReadonlyMap<string,number>;onSelect:(country:string)=>void;
   expanded:boolean;workspace:boolean;regional:boolean;localPlaces:PlaceContext[];points:AtlasPoint[];address:string;onAddressSelect:(id:string)=>void;
   labelledBy:string;describedBy:string};
 
@@ -32,7 +33,7 @@ function fitLocal(map:LeafletMap,rows:PlaceContext[],point:AtlasPoint){
   for(const row of rows)for(const p of row.polygons)for(const ring of p)for(const [lon,lat] of ring)bounds.extend([lat,lon]);
   map.fitBounds(bounds,{padding:[16,16],maxZoom,animate:false});
 }
-export function AtlasMap({countries,country,color,onSelect,expanded,workspace,regional,localPlaces,points,address,onAddressSelect,labelledBy,describedBy}:AtlasMapProps){
+export function AtlasMap({countries,country,color,countryValues,onSelect,expanded,workspace,regional,localPlaces,points,address,onAddressSelect,labelledBy,describedBy}:AtlasMapProps){
   const host=useRef<HTMLDivElement>(null);
   const state=useRef<Engine>(null);
   const live=useRef({onSelect,countries,onAddressSelect,points});
@@ -165,11 +166,11 @@ export function AtlasMap({countries,country,color,onSelect,expanded,workspace,re
       const enabled=countries.has(key);
       feature.getElement()?.classList.toggle('atlas-map-selectable',enabled);
       feature.setStyle({
-        fillColor:enabled&&points.length===0?color:noFill,fillOpacity:enabled&&points.length===0?(country&&country!==key?0.47:0.9):1,
+        fillColor:enabled&&points.length===0?atlasCountryColor(key,color,countryValues):noFill,fillOpacity:enabled&&points.length===0?(country&&country!==key?0.47:0.9):1,
         color:enabled?(key===country?'#162f36':'#345760'):standardLine,weight:enabled?(key===country?3:1.4):0.8,
       });
     }
-  },[countries,country,color,points.length]);
+  },[countries,country,color,countryValues,points.length]);
 
   useEffect(()=>{
     const engine=state.current;

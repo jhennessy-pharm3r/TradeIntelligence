@@ -4,3 +4,4 @@ dist/
 .cache/
 test-results/
 playwright-report/
+public/data/market-*.json
