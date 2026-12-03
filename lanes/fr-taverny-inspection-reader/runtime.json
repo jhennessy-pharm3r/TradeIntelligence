@@ -9,15 +9,29 @@
   "visitsAsListed": [
     {
       "visitDate": "2025-03-25",
-      "dateKind": "inspection visit as displayed"
+      "dateKind": "inspection visit as displayed",
+      "report": {
+        "reportDateAsPrinted": "2025-04-24",
+        "publisherReferenceAsPrinted": "UD95-2025-270",
+        "datePrefixOnAttachmentLabel": "2025-04-29",
+        "coverLocator": "PDF p1: issuing-office date, visit heading, reference and Code AIOT",
+        "publisherIndexLocator": "Inspections › 2025-03-25 › Rapport column",
+        "publicPostingDate": null
+      }
     },
     {
       "visitDate": "2024-03-29",
-      "dateKind": "inspection visit as displayed"
+      "dateKind": "inspection visit as displayed",
+      "report": {
+        "reportDateAsPrinted": "2024-04-22",
+        "publisherReferenceAsPrinted": "ud95-2024-0322",
+        "datePrefixOnAttachmentLabel": "2024-04-22",
+        "coverLocator": "PDF p1: issuing-office date, visit heading, reference and Code AIOT",
+        "publisherIndexLocator": "Inspections › 2024-03-29 › Rapport column",
+        "publicPostingDate": null
+      }
     }
   ],
-  "reportIssueDate": null,
-  "reportPublicationDate": null,
   "publisherRecordUpdateDate": null,
   "retrievedOnUtc": "2026-12-02",
   "source": {
@@ -35,5 +49,9 @@
         "digest": "d9f8f87ed7469983fffcec20b296c173a036c472765cf7de28f04a7e62e2b722"
       }
     ]
+  },
+  "reportSource": {
+    "authority": "DRIEAT Île-de-France, Unité départementale du Val-d’Oise",
+    "retrievedUtcDate": "2026-12-03"
   }
 }
