@@ -12,8 +12,9 @@ RECEIPT = json.loads((replay.HERE / "receipt.json").read_bytes())
 def original_shape():
     totals = {
         "siren":replay.PARENT, "nom_complet":replay.NAME, "statut_diffusion":"O",
+        **RECEIPT["legalUnitSourceFields"],
         "nombre_etablissements":13, "nombre_etablissements_ouverts":9,
-        "siege":{"siret":replay.PARENT+"00136"}, "matching_etablissements":[],
+        "siege":{"siret":replay.PARENT+"00136","date_mise_a_jour_insee":"2025-12-05T18:24:41"}, "matching_etablissements":[],
         "not_allowed":"ignored",
     }
     responses = {replay.PARENT:{"total_results":1,"results":[copy.deepcopy(totals)]}}
@@ -42,6 +43,9 @@ class RegistryReceiptTests(unittest.TestCase):
         x = replay.reconcile(self.source)
         self.assertEqual(x["scope"], RECEIPT["scope"])
         self.assertEqual(x["establishments"], RECEIPT["establishments"])
+        self.assertEqual(x["legalUnitSourceFields"], RECEIPT["legalUnitSourceFields"])
+        self.assertIsNone(x["establishmentUpdateTimestampFromMatchingRecords"])
+        self.assertNotIn("2025-12-05T18:24:41", json.dumps(x))
         self.assertNotIn("not_allowed", json.dumps(x))
         self.assertNotIn("2001-03-02", json.dumps(x))
         self.assertEqual(len(x["establishments"]), 13)
@@ -67,6 +71,38 @@ class RegistryReceiptTests(unittest.TestCase):
     def test_nonpublic_row_is_not_admitted(self):
         self.record["statut_diffusion_etablissement"] = "P"
         with self.assertRaisesRegex(ValueError, "not openly diffused"):
+            replay.reconcile(self.source)
+
+    def test_parent_partial_diffusion_fails(self):
+        self.envelope["statut_diffusion"] = "P"
+        with self.assertRaisesRegex(ValueError, "not openly diffused"):
+            replay.reconcile(self.source)
+
+    def test_commercial_prospecting_opposition_does_not_default_or_coerce(self):
+        for value in (None, False, 1, "true"):
+            with self.subTest(value=value):
+                self.envelope["opposition_diffusion_commerciale"] = value
+                with self.assertRaisesRegex(ValueError, "opposition absent or changed"):
+                    replay.reconcile(self.source)
+        del self.envelope["opposition_diffusion_commerciale"]
+        with self.assertRaisesRegex(ValueError, "opposition absent or changed"):
+            replay.reconcile(self.source)
+
+    def test_parent_timestamp_drift_fails_for_all_three_fields(self):
+        for key in ("date_mise_a_jour", "date_mise_a_jour_insee", "date_mise_a_jour_rne"):
+            with self.subTest(field=key):
+                original = self.envelope[key]
+                self.envelope[key] = "2022-11-05T10:20:30"
+                with self.assertRaisesRegex(ValueError, "timestamps changed"):
+                    replay.reconcile(self.source)
+                self.envelope[key] = original + "Z"
+                with self.assertRaisesRegex(ValueError, "without timezone"):
+                    replay.reconcile(self.source)
+                self.envelope[key] = original
+
+    def test_nested_timestamp_is_neither_assumed_nor_silently_admitted(self):
+        self.record["date_mise_a_jour_insee"] = self.envelope["date_mise_a_jour_insee"]
+        with self.assertRaisesRegex(ValueError, "timestamp in nested establishment"):
             replay.reconcile(self.source)
 
     def test_mismatched_legal_unit_denominator_fails(self):

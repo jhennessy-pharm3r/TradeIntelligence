@@ -6,7 +6,7 @@ import argparse
 import hashlib
 import json
 import re
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 PARENT = "305151409"
@@ -18,6 +18,10 @@ REQUESTS = (PARENT,) + KEYS
 API = "https://recherche-entreprises.api.gouv.fr/search?q="
 CATALOGUE = "https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret"
 LICENCE = "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0"
+API_ACCESS_TERMS = "https://www.data.gouv.fr/dataservices/api-recherche-dentreprises"
+API_FIELD_DEFINITIONS = "https://github.com/annuaire-entreprises-data-gouv-fr/search-api/blob/8141d574062152883fa19f008c472f5f39c0596c/app/doc/open-api.yml#L1696-L1775"
+API_INDEX_UPDATE_CODE = "https://github.com/annuaire-entreprises-data-gouv-fr/search-infra/blob/654f1eece7703a730ab42550c507ec3a1d14002c/workflows/data_pipelines/elasticsearch/process_unites_legales.py#L271-L288"
+RNE_PROSPECTING_RULE = "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000005634379/LEGISCTA000046069662/"
 HERE = Path(__file__).resolve().parent
 
 
@@ -29,6 +33,24 @@ def require(condition, explanation):
 def exact_day(value):
     require(isinstance(value, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", value), "expected date-only field")
     return date.fromisoformat(value)
+
+
+def exact_unzoned_timestamp(value):
+    require(isinstance(value, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}", value),
+            "expected source-supplied timestamp without timezone")
+    datetime.fromisoformat(value)
+    return value
+
+
+def parent_provenance(record):
+    require(record.get("opposition_diffusion_commerciale") is True,
+            "RNE commercial prospecting opposition absent or changed; rights review required")
+    return {
+        "date_mise_a_jour":exact_unzoned_timestamp(record.get("date_mise_a_jour")),
+        "date_mise_a_jour_insee":exact_unzoned_timestamp(record.get("date_mise_a_jour_insee")),
+        "date_mise_a_jour_rne":exact_unzoned_timestamp(record.get("date_mise_a_jour_rne")),
+        "opposition_diffusion_commerciale":True,
+    }
 
 
 def parent_record(response):
@@ -54,6 +76,8 @@ def project_establishment(key, root):
     record = matches[0]
     require(record.get("siret") == key, "exact SIRET not found")
     require(record.get("statut_diffusion_etablissement") == "O", "establishment not openly diffused")
+    require(not ({"date_mise_a_jour", "date_mise_a_jour_insee", "date_mise_a_jour_rne"} & record.keys()),
+            "unexpected timestamp in nested establishment; provenance review required")
     seat = record.get("est_siege")
     require(type(seat) is bool, "registry seat flag not boolean")
     city, code = record.get("libelle_commune"), record.get("commune")
@@ -78,12 +102,14 @@ def reconcile(responses):
     require(set(responses) == set(REQUESTS), "capture scope does not equal exact request set")
     root = parent_record(responses[PARENT])
     total, opened = denominator(root)
+    parent_fields = parent_provenance(root)
     seat = root.get("siege", {}).get("siret")
     records = []
     for key in KEYS:
         envelope = parent_record(responses[key])
         require(denominator(envelope) == (total, opened) and envelope.get("siege",{}).get("siret") == seat,
                 "denominator or seat context changed across exact requests")
+        require(parent_provenance(envelope) == parent_fields, "legal-unit timestamps changed across exact requests")
         records.append(project_establishment(key, envelope))
     require(len(records) == total and sum(r["administrativeStateField"] == "A" for r in records) == opened,
             "exact cohort does not reconcile to the reported legal-unit counts")
@@ -95,6 +121,8 @@ def reconcile(responses):
                   "reconciledAdministrativelyClosedRecords":total-opened,
                   "existingExactKeys":len(ALREADY_REVIEWED), "newExactKeys":len(NEW_EXACT_KEYS),
                   "canonicalFactsAdded":0, "runtimeRowsAdded":0},
+        "legalUnitSourceFields":parent_fields,
+        "establishmentUpdateTimestampFromMatchingRecords":None,
         "establishments":records,
     }
 
@@ -111,8 +139,10 @@ def replay(directory):
                        "sha256":hashlib.sha256(data).hexdigest(),
                        "recordLocator":"/results/0" if key == PARENT else "/results/0/matching_etablissements/0"})
         responses[key] = json.loads(data)
-    return {"schemaVersion":1, "capturedOnUtc":"2026-12-03", "publisher":"Insee Sirene, served by DINUM",
-            "dataset":CATALOGUE, "licence":LICENCE, **reconcile(responses), "originals":source}
+    return {"schemaVersion":2, "capturedOnUtc":"2026-12-03", "publisher":"Insee Sirene, served by DINUM",
+            "dataset":CATALOGUE, "licence":LICENCE, "apiAccessTerms":API_ACCESS_TERMS,
+            "apiFieldDefinitions":API_FIELD_DEFINITIONS, "apiIndexUpdateCode":API_INDEX_UPDATE_CODE,
+            "rneProspectingRule":RNE_PROSPECTING_RULE, **reconcile(responses), "originals":source}
 
 
 def main():
