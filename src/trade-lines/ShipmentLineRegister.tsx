@@ -33,11 +33,13 @@ export function ShipmentLineRegister({q,jurisdiction}:{q:string;jurisdiction:str
   const detailHeading=useRef<HTMLHeadingElement>(null);
   useEffect(()=>{if(detail)detailHeading.current?.focus({preventScroll:true});},[selectedId,!!detail]);
   const apply=(key:string,value:string)=>{
-    const filters={...view.filters};
+    const current=location.hash;
+    const prior=parseAnalysisView(current,shipmentDataset,columns,available);
+    const filters={...prior.filters};
     const v=JSON.stringify(value);
     if(filters[key]===v)delete filters[key];else filters[key]=v;
-    const target=analysisViewHref(location.hash,shipmentDataset,{...view,filters,page:1},columns);
-    if(target!==location.hash)location.hash=target;
+    const target=analysisViewHref(current,shipmentDataset,{...prior,filters,page:1},columns);
+    if(target!==current)location.hash=target;
   };
   const close=()=>{
     const p=new URLSearchParams(location.hash.split('?',2)[1]);

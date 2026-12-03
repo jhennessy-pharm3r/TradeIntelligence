@@ -1,0 +1,28 @@
+import {expect,test} from '@playwright/test';
+for(const width of [320,1440])test('current FDA publisher inventory is separate from pinned archive evidence at '+width,async({page,context},info)=>{
+ await page.setViewportSize({width,height:900});
+ const requests:string[]=[],errors:string[]=[];
+ page.on('request',r=>requests.push(r.url()));page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('/#/trade');
+ const scope=page.getByRole('region',{name:'What the FDA records cover',exact:true});
+ const current=scope.getByTestId('fda-publisher-inventory-summary');
+ await expect(current).toContainText('128 of 131 currently listed months');
+ await expect(current).toContainText('3 months lack a pinned upstream whole ZIP receipt');
+ await expect(current).toContainText('November 2026');
+ const baseline=[...requests];
+ await context.setOffline(true);
+ const calendar=scope.locator('details').filter({has:page.getByText('FDA Shipment Details archive receipt calendar',{exact:true})});
+ await calendar.locator(':scope > summary').press('Enter');
+ await expect(calendar).toContainText('128 of 130 listed archive months');
+ const pub=calendar.getByTestId('fda-publisher-inventory-detail');
+ await expect(pub).toContainText('131 months');
+ await expect(pub).toContainText('July 2021');
+ await expect(pub).toContainText('March 2025');
+ await expect(pub).toContainText('November 2026');
+ await expect(pub.getByRole('link',{name:'Open FDA publisher availability inventory (new tab)'})).toHaveAttribute('href','https://datadashboard.fda.gov/content/sdata/shipment-data.json');
+ await expect(pub.getByRole('link',{name:'Open FDA publisher availability inventory (new tab)'})).toHaveAttribute('rel','noreferrer');
+ await expect(calendar.getByRole('table',{name:'2026 archive months in the pinned inventory'}).getByRole('row')).toHaveCount(11);
+ await pub.screenshot({path:info.outputPath('fda-publisher-inventory-'+width+'.png')});
+ expect(requests).toEqual(baseline);expect(errors).toEqual([]);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+});

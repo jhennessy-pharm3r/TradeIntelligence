@@ -42,19 +42,21 @@ export function AnalyticalTable({id,title,rows,columns,scope,facets=noFacets,emp
   const shown=columns.filter(c=>view.visible.includes(c.key));
   const [draft,setDraft]=useState(view.search);
   useEffect(()=>setDraft(view.search),[view.search]);
-  const patch=(update:Partial<AnalyticalView>)=>{
+  const patch=(update:Partial<AnalyticalView>|((prior:AnalyticalView)=>Partial<AnalyticalView>))=>{
     const current=window.location.hash;
     const prior=parseAnalysisView(current,id,columns,available);
-    const next=analysisViewHref(current,id,{...prior,...update},columns);
+    // Rebase functional updates on the synchronous URL, not the prior render.
+    const next=analysisViewHref(current,id,{...prior,...(typeof update==='function'?update(prior):update)},columns);
     if(next!==current){window.location.hash=next;setPendingHash(next);}
   };
   const toggleSort=(key:string)=>{
-    const old=view.sort;
-    patch({sort:old?.key===key?(old.direction==='asc'?{key,direction:'desc'}:null):{key,direction:'asc'},page:1});
+    patch(prior=>({sort:prior.sort?.key===key?(prior.sort.direction==='asc'?{key,direction:'desc'}:null):{key,direction:'asc'},page:1}));
   };
   const reset=()=>patch({search:'',filters:{},sort:null,page:1,pageSize:25,visible:defaultColumns(columns)});
   const exportRows=(format:'csv'|'json')=>{
-    const data=analyticalExport(id,scope,view,shown,selection.filtered);
+    const latest=parseAnalysisView(getHash(),id,columns,available);
+    const selected=analyticalSelection(rows,columns,latest);
+    const data=analyticalExport(id,scope,latest,columns.filter(c=>latest.visible.includes(c.key)),selected.filtered);
     const filename=id+'-'+scope.cohort+'-'+scope.releaseId+'.'+format;
     download(filename,format==='csv'?analyticalCsv(data):JSON.stringify(data,null,2)+'\n',
       format==='csv'?'text/csv;charset=utf-8':'application/json;charset=utf-8');
@@ -78,9 +80,12 @@ export function AnalyticalTable({id,title,rows,columns,scope,facets=noFacets,emp
       </form>
       {available.map(f=>f.options.length>1&&<label key={f.key}>
         {f.label}<select value={view.filters[f.key]??''} onChange={e=>{
-          const filters={...view.filters};const value=e.currentTarget.value;
-          if(value)filters[f.key]=value;else delete filters[f.key];
-          patch({filters,page:1});
+          const value=e.currentTarget.value;
+          patch(prior=>{
+            const filters={...prior.filters};
+            if(value)filters[f.key]=value;else delete filters[f.key];
+            return {filters,page:1};
+          });
         }}>
           <option value="">All</option>{f.options.map(o=><option key={o.key} value={o.key}>{o.label}</option>)}
         </select>
@@ -101,9 +106,12 @@ export function AnalyticalTable({id,title,rows,columns,scope,facets=noFacets,emp
         <fieldset><legend>Choose visible columns</legend>
           {columns.filter(c=>!c.primary).map(c=><label key={c.key}><input type="checkbox" checked={view.visible.includes(c.key)}
             onChange={e=>{
-              const selected=new Set(view.visible);
-              if(e.currentTarget.checked)selected.add(c.key);else selected.delete(c.key);
-              patch({visible:columns.filter(x=>x.primary||selected.has(x.key)).map(x=>x.key)});
+              const checked=e.currentTarget.checked;
+              patch(prior=>{
+                const selected=new Set(prior.visible);
+                if(checked)selected.add(c.key);else selected.delete(c.key);
+                return {visible:columns.filter(x=>x.primary||selected.has(x.key)).map(x=>x.key)};
+              });
             }}/>{c.label}</label>)}
         </fieldset>
       </details>
@@ -112,7 +120,7 @@ export function AnalyticalTable({id,title,rows,columns,scope,facets=noFacets,emp
       {view.search&&<button type="button" onClick={()=>patch({search:'',page:1})}>Clear table search: {view.search}</button>}
       {available.flatMap(f=>f.options.filter(o=>view.filters[f.key]===o.key).map(o=>
         <button type="button" key={f.key} onClick={()=>{
-          const filters={...view.filters};delete filters[f.key];patch({filters,page:1});
+          patch(prior=>{const filters={...prior.filters};delete filters[f.key];return {filters,page:1};});
         }}>Clear {f.label}: {o.label}</button>))}
       <button type="button" onClick={reset}>Reset table options</button>
     </div>}
@@ -138,9 +146,9 @@ export function AnalyticalTable({id,title,rows,columns,scope,facets=noFacets,emp
         <label>Rows per page<select value={view.pageSize} onChange={e=>patch({pageSize:Number(e.currentTarget.value) as AnalyticalView['pageSize'],page:1})}>
           {pageSizes.map(n=><option key={n} value={n}>{n}</option>)}
         </select></label>
-        <button type="button" onClick={()=>patch({page:selection.page-1})} disabled={selection.page===1}>Previous page</button>
+        <button type="button" onClick={()=>patch(prior=>({page:Math.max(1,analyticalSelection(rows,columns,prior).page-1)}))} disabled={selection.page===1}>Previous page</button>
         <span>Page {selection.page} of {selection.pages}</span>
-        <button type="button" onClick={()=>patch({page:selection.page+1})} disabled={selection.page===selection.pages}>Next page</button>
+        <button type="button" onClick={()=>patch(prior=>{const latest=analyticalSelection(rows,columns,prior);return {page:Math.min(latest.pages,latest.page+1)};})} disabled={selection.page===selection.pages}>Next page</button>
       </div>
       <div className="analytical-exports" aria-label="Table export">
         <button type="button" disabled={!selection.filtered.length} onClick={()=>exportRows('csv')}>Export table CSV</button>

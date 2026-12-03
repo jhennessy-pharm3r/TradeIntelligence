@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test';
+import {readFile} from 'node:fs/promises';
 test('historical row register filters, counts, evidence and exports reconcile',async({page},testInfo)=>{
   await page.goto('/#/trade');
   const scope=page.locator('#shipment-line-register');
@@ -18,6 +19,10 @@ test('historical row register filters, counts, evidence and exports reconcile',a
   await table.getByRole('button',{name:'Export table JSON'}).click();
   const download=await downloadPromise;
   expect(download.suggestedFilename()).toContain('shipment-line-observations-supporting');
+  const payload=JSON.parse(await readFile(await download.path(),'utf8'));
+  expect(payload.row_count).toBe(11014);
+  expect(payload.filters.facets).toMatchObject({origin:'FR',match:'Exact manufacturer-FEI match'});
+  expect(payload.rows.every((row:{values:Record<string,string>})=>row.values.origin==='FR'&&row.values.match==='Exact manufacturer-FEI match')).toBe(true);
   await page.setViewportSize({width:1440,height:900});
   const header=scope.locator('.shipment-head');
   const readableHeading=async()=>{
@@ -57,4 +62,32 @@ test('historical row register filters, counts, evidence and exports reconcile',a
   await expect(columns.locator('fieldset')).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 
+});
+
+// Both handlers run before hashchange can render. The second action must
+// merge the first action's URL state, in either direction.
+for(const chartFirst of [true,false])test('same-turn chart/table filters reconcile, chart first='+chartFirst,async({page})=>{
+  await page.goto('/#/trade');
+  const scope=page.locator('#shipment-line-register');
+  await expect(scope.getByTestId('shipment-observation-count')).toHaveText('15,496');
+  const table=scope.getByRole('region',{name:'Upstream FDA archive observations'});
+  const origin=scope.getByRole('region',{name:'FDA reported origin'}).getByRole('button',{name:/France/});
+  await expect(origin).toBeVisible();
+  await scope.evaluate((el,first)=>{
+    const button=Array.from(el.querySelectorAll<HTMLButtonElement>('.shipment-chart button')).find(b=>b.textContent?.includes('France'))!;
+    const select=Array.from(el.querySelectorAll<HTMLSelectElement>('select')).find(s=>Array.from(s.options).some(o=>o.text==='Exact manufacturer-FEI match'))!;
+    const applyMatch=()=>{select.value=Array.from(select.options).find(o=>o.text==='Exact manufacturer-FEI match')!.value;select.dispatchEvent(new Event('change',{bubbles:true}));};
+    if(first){button.click();applyMatch();}else{applyMatch();button.click();}
+  },chartFirst);
+  await expect(scope.getByTestId('shipment-observation-count')).toHaveText('11,014');
+  await expect(table).toContainText('11014');
+  await expect(origin).toHaveAttribute('aria-pressed','true');
+  await expect(table.getByRole('combobox',{name:'Match status',exact:true})).toHaveValue(JSON.stringify('Exact manufacturer-FEI match'));
+  const params=new URLSearchParams(new URL(page.url()).hash.split('?')[1]);
+  expect(params.get('at-shipment-line-observations-f-origin')).toBe(JSON.stringify('FR'));
+  expect(params.get('at-shipment-line-observations-f-match')).toBe(JSON.stringify('Exact manufacturer-FEI match'));
+  await page.goBack();
+  await expect(scope.getByTestId('shipment-observation-count')).not.toHaveText('11,014');
+  await page.goForward();
+  await expect(scope.getByTestId('shipment-observation-count')).toHaveText('11,014');
 });
