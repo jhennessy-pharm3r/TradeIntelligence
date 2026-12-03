@@ -126,6 +126,9 @@ jobs:
           if assets & market:
               if not market <= assets: raise ValueError('Incomplete reviewed market asset group')
               fixed |= market
+          if 'data/market-ndc-index.json' in assets:
+              if not market <= assets: raise ValueError('Registry requires the reviewed market asset group')
+              fixed.add('data/market-ndc-index.json')
           derived = assets-fixed
           if not fixed <= assets or len(derived) != 2 or not all(re.fullmatch(r'assets/index-[A-Za-z0-9_-]+\.(js|css)',p) for p in derived) or {Path(p).suffix for p in derived} != {'.js','.css'} or files != assets|{'build-manifest.json'}:
               raise ValueError('Unexpected public asset inventory')
