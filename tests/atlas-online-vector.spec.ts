@@ -4,10 +4,10 @@ test.setTimeout(60000);
 const provider='https://tiles.openfreemap.org';
 const style={version:8,sources:{fixture:{type:'vector',tiles:[provider+'/test/{z}/{x}/{y}.pbf'],minzoom:0,maxzoom:5}},layers:[
   {id:'background',type:'background',paint:{'background-color':'#d6e7e9'}},
-  {id:'fixture-lines',type:'line',source:'fixture','source-layer':'roads',paint:{'line-color':'#567c84','line-width':2}}
+  {id:'fixture-land',type:'fill',source:'fixture','source-layer':'land',paint:{'fill-color':'#a3b9ac','fill-opacity':0.45}}
 ]};
-// Valid minimal vector-tile protobuf with one empty layer (version 2, name roads, extent 4096).
-const tile=Buffer.from([0x1a,0x0c,0x0a,0x05,0x72,0x6f,0x61,0x64,0x73,0x28,0x80,0x20,0x78,0x02]);
+// MVT v2, extent 4096, one full-tile polygon. Readiness must require visible vector geometry, not an empty source.
+const tile=Buffer.from([0x1a,0x1f,0x0a,0x04,0x6c,0x61,0x6e,0x64,0x12,0x12,0x18,0x03,0x22,0x0e,0x09,0x00,0x00,0x1a,0x80,0x40,0x00,0x00,0x80,0x40,0xff,0x3f,0x00,0x0f,0x28,0x80,0x20,0x78,0x02]);
 for(const width of [320,1440])test('online vector renderer with isolated fixture, filters and fallback '+width,async({page,context},info)=>{
   await page.setViewportSize({width,height:900});
   const external:string[]=[],diagnostics:string[]=[];
@@ -30,6 +30,7 @@ for(const width of [320,1440])test('online vector renderer with isolated fixture
   try{await expect(atlas.locator('[data-atlas-renderer="maplibre"]')).toHaveAttribute('data-atlas-ready','true',{timeout:35000});}
   catch(error){console.log('Atlas fixture diagnostics',JSON.stringify({browser:info.project.name,externalCount:external.length,diagnostics,atlasText:(await atlas.innerText()).split('\n').filter(x=>x.includes('basemap unavailable')||x.includes('bundled geography')).slice(0,3)}));throw error;}
   await expect(atlas.locator('canvas.maplibregl-canvas')).toBeVisible();
+  await expect.poll(async()=>Number(await atlas.locator('[data-atlas-renderer="maplibre"]').getAttribute('data-atlas-visible-vector-features'))).toBeGreaterThan(0);
   await expect(atlas.getByRole('link',{name:'OpenStreetMap contributors'})).toBeVisible();
   expect(external.some(x=>x.endsWith('/styles/positron'))).toBeTruthy();
   expect(external.some(x=>x.endsWith('.pbf'))).toBeTruthy();
