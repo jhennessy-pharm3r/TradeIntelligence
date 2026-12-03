@@ -4,13 +4,15 @@ import {administrativeRegisterView} from './administrative-instrument-register.t
 import {italyProductRegister as italy} from './product-register-coverage.ts';
 import {tfdaInstrumentEvidence} from './tfda-instrument-evidence.ts';
 import {udiRegister} from './udi-equipment-register.ts';
+import {fdaHistoricalEvidence} from './fda-historical-decisions.ts';
+import {selectFdaDeNovoEvidence} from './fda-denovo-evidence.ts';
 import reviews from '../lanes/e-i-fda-instrument-docs/runtime.json' with {type:'json'};
 import sds from './sds-coverage-public.json' with {type:'json'};
 
-export type ProductObservationKind='catalogue'|'primary-di'|'decision'|'supporting-di'|'canada'|'brazil'|'italy'|'taiwan';
+export type ProductObservationKind='catalogue'|'primary-di'|'decision'|'supporting-decision'|'denovo'|'supporting-di'|'canada'|'brazil'|'italy'|'taiwan';
 export type ProductReviewCohort='canonical'|'supporting';
 type DateRole='Device publication'|'FDA decision'|'Device added to licence'|'Registration publication'|'Initial notification completed'|'Licence issued';
-type PartyRole='Labeler as filed'|'FDA applicant as filed'|'Company ID on parent licence; name from company record'|'Registration holder as filed'|'Manufacturer as filed';
+type PartyRole='Labeler as filed'|'FDA applicant as filed'|'FDA requester as printed'|'Company ID on parent licence; name from company record'|'Registration holder as filed'|'Manufacturer as filed';
 
 export type ProductObservation={
   id:string;
@@ -45,6 +47,10 @@ export const productCohorts=[
    limits:'Model, brand, DI and any catalogue field are separate. A labeler string is not a manufacturer or ownership finding.'},
   {id:'decision',title:'Historical FDA decisions',cohort:'canonical',grain:'One exact reviewed instrument 510(k) number',
    limits:'A historical FDA decision is not a current status, approval, REF or UDI match.'},
+  {id:'supporting-decision',title:'Additional FDA 510(k) decisions',cohort:'supporting',grain:'One exact additional FDA 510(k) decision key',
+   limits:'Archive and individual FDA page evidence concern the same decision, not additional decisions. No current authorization, REF, DI, site or shipment is inferred.'},
+  {id:'denovo',title:'FDA De Novo decisions',cohort:'supporting',grain:'One exact historical FDA De Novo decision key',
+   limits:'Separate FDA pathway, not a 510(k). Historical decision does not establish current authorization, ownership or material composition.'},
   {id:'supporting-di',title:'Additional U.S. device IDs',cohort:'supporting',grain:'One exact AccessGUDID primary DI',
    limits:'Separately reviewed label records, excluded from canonical findings. No link between models, brands or other markets is inferred.'},
   {id:'canada',title:'Canada · MDALL',cohort:'canonical',grain:'One exact parent licence and internal device ID',
@@ -107,6 +113,24 @@ function supportingProductObservations(release:Release,route:Route):ProductObser
         asFiledParty:i.reportedLabeler,asFiledRole:'Labeler as filed',evidenceJurisdiction:'US',
         eventDate:i.devicePublishDate,eventDateRole:'Device publication',publisher:r.publisher,captureDate:r.observedOn.slice(0,10),
         locator:r.access.locator,detailHref:supportingHref('US',i.primaryDi)});
+    }
+  }
+  if(within(route,'US')){
+    const historical=fdaHistoricalEvidence(selectRoute(route,'US'));
+    if(historical)for(const r of historical.rows){
+      results.push({...base,id:'supporting-510k:'+r.kNumber,kind:'supporting-decision',title:r.deviceNameAsFiled,
+        sourceIdentifier:r.kNumber,identityContext:r.productCode,asFiledParty:r.applicantAsFiled,asFiledRole:'FDA applicant as filed',
+        evidenceJurisdiction:'US',eventDate:r.decisionDate,eventDateRole:'FDA decision',publisher:historical.publisher,
+        captureDate:historical.capturedOn,locator:'FDA archive logical record '+r.archiveRecordNumber,
+        detailHref:supportingHref('US',r.kNumber)});
+    }
+    const denovo=selectFdaDeNovoEvidence(selectRoute(route,'US'));
+    if(denovo){const d=denovo.decision;
+      results.push({...base,id:'supporting-denovo:'+d.decisionKey,kind:'denovo',title:d.deviceNameAsPrinted,
+        sourceIdentifier:d.decisionKey,identityContext:d.productCodeAsPrinted,asFiledParty:d.requesterAsPrinted,
+        asFiledRole:'FDA requester as printed',evidenceJurisdiction:'US',eventDate:d.decisionDate,eventDateRole:'FDA decision',
+        publisher:denovo.publisher,captureDate:denovo.retrievedOn,locator:denovo.source.locator,
+        detailHref:supportingHref('US',d.decisionKey)});
     }
   }
   if(within(route,'BR')){

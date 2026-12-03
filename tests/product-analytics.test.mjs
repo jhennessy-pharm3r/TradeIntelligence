@@ -6,11 +6,11 @@ import {productAnalytics} from '../src/product-analytics.ts';
 const route={page:'products',q:'',jurisdiction:'',record:''};
 const cohort=(v,key)=>v.cohorts.find(c=>c.id===key);
 
-test('eight explicit evidence grains reconcile independently; catalogue REF is not an edition or DI',()=>{
+test('ten explicit evidence grains reconcile independently; catalogue REF is not an edition or DI',()=>{
   const view=productAnalytics(release,route);
   assert.deepEqual(view.cohorts.map(c=>[c.id,c.cohort,c.reviewed,c.rows.length]),[
     ['catalogue','canonical',39,39],['primary-di','canonical',11,11],['decision','canonical',8,8],
-    ['supporting-di','supporting',6,6],['canada','canonical',12,12],['brazil','supporting',3,3],
+    ['supporting-decision','supporting',26,26],['denovo','supporting',1,1],['supporting-di','supporting',6,6],['canada','canonical',12,12],['brazil','supporting',3,3],
     ['italy','supporting',10,10],['taiwan','supporting',6,6]
   ]);
   assert.equal(view.exactRefCount,19);
@@ -57,4 +57,16 @@ test('product scopes and negative document controls stay independent',()=>{
   const noPdf=productAnalytics(release,{...route,q:'K212183',jurisdiction:'US'});
   assert.equal(cohort(noPdf,'decision').rows.length,1);
   assert.equal(noPdf.documentContext.auditedDecisionReferences.length,0);
+});
+
+test('additional historical decisions and De Novo are separate supporting register cohorts',()=>{
+ const v=productAnalytics(release,{...route,jurisdiction:'US'});
+ const s=cohort(v,'supporting-decision').rows,d=cohort(v,'denovo').rows;
+ assert.equal(s.length,26);assert.equal(d.length,1);assert.equal(d[0].sourceIdentifier,'DEN180017');
+ assert.equal(new Set([...cohort(v,'decision').rows,...s,...d].map(x=>x.sourceIdentifier)).size,35);
+ assert(s.every(x=>x.cohort==='supporting'&&!x.canonicalClaimId&&/^K\d{6}$/.test(x.sourceIdentifier)));
+ const exact=productAnalytics(release,{...route,jurisdiction:'US',q:'K010324'});
+ assert.equal(cohort(exact,'supporting-decision').rows.length,1);
+ assert.equal(cohort(exact,'decision').rows.length,0);assert.equal(cohort(exact,'denovo').rows.length,0);
+ assert.equal(cohort(exact,'supporting-decision').rows[0].detailHref,'#/products?q=K010324&country=US');
 });

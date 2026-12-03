@@ -1,0 +1,17 @@
+{
+  "upstreamCommit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+  "counts": {
+    "udiSourcePairs": 162,
+    "udiCanonical": 11,
+    "udiSupporting": 6,
+    "udiHeld": 145,
+    "decisionSourceRows": 35,
+    "decisionCanonical510k": 8,
+    "decisionSupporting510k": 26,
+    "decisionSupportingDeNovo": 1,
+    "decisionHeld": 0,
+    "decisionPartyCaseDifferences": 1,
+    "decisionPartyOtherDifferences": 0
+  },
+  "scope": "Pinned upstream record identities versus existing independently verified evidence readers. Not complete product, current authorization, ownership, or composition coverage. DI/record keys and FDA decisions are different grains and never added. Held records not published as facts."
+}
