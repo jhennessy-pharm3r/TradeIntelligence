@@ -1,0 +1,24 @@
+import {expect,test} from '@playwright/test';
+for(const width of [320,1440])test('regulatory executive workbench reconciles evidence, source gaps and assessment boundaries '+width,async({page},info)=>{
+  await page.setViewportSize({width,height:900});await page.goto('/#/regulation');
+  const work=page.getByRole('region',{name:'Regulatory exposure overview',exact:true});
+  await expect(work.getByRole('button',{name:/5 Documented public material examples/})).toBeVisible();
+  await work.getByRole('button',{name:/3 Exact accessory references/}).click();
+  await expect(work.getByRole('heading',{name:'Documented material evidence'})).toBeFocused();
+  await expect(work.getByText('Stago accessory material evidence · indexed, not original bytes')).toBeVisible();
+  await expect(work.getByText('Generic published examples · no product association')).toBeVisible();
+  await expect(work.getByRole('link',{name:'Open exact product evidence'})).toHaveCount(4);
+  await work.getByRole('button',{name:/Controlled substances: 1 source slices/}).click();
+  await expect(work.getByText('Controlled-substance authority overview')).toBeVisible();
+  await expect(work.getByText('Authority pointer only',{exact:true})).toBeVisible();
+  await work.getByRole('button',{name:/Chemical precursors: 0 source slices/}).click();
+  await expect(work.getByText(/No qualifying source slice/)).toBeVisible();
+  await work.getByRole('button',{name:/Not assessed Product-specific regulatory exposure/}).click();
+  await expect(work.getByText(/No admitted material-to-rule assessment cohort|contains no admitted product-specific material-to-rule assessment table/).first()).toBeVisible();
+  await work.getByRole('button',{name:'Source gaps',exact:true}).click();
+  await expect(work.getByLabel('Source coverage state')).toHaveValue('gap');
+  await work.getByLabel('Source jurisdiction',{exact:true}).selectOption('CA');
+  await expect(work.locator('.rex-source-record')).toHaveCount(1);
+  await work.screenshot({path:info.outputPath('regulatory-exposure-'+width+'.png')});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
+});
