@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {coverageFamilyMatrix,exposureSummary,filterExposureSources,sourceFamilies,regulatoryFamilies} from '../src/regulatory-exposure-overview.ts';
+import {regulatorySourceRows} from '../src/regulatory-source-register-data.ts';
+import {publicMaterialInputs} from '../src/public-material-receipt.ts';
+const release=JSON.parse(readFileSync(new URL('../public/data/release.json',import.meta.url)));
+const receipt=JSON.parse(readFileSync(new URL('../lanes/b-material-ordinary-packaging/receipt.json',import.meta.url)));
+test('exposure overview separates actual indexed REF associations from generic published examples',()=>{
+  const i=publicMaterialInputs(receipt);
+  const s=exposureSummary(release,regulatorySourceRows,i.examples,i.source);
+  assert.equal(s.hardware.length,4);assert.equal(s.refs,3);assert.equal(s.knownMaterials.length,5);
+  assert.equal(s.applicabilityState,'not-assessed');
+  assert.equal(s.originalChecked.length+s.gaps.length,regulatorySourceRows.length);
+  assert.equal(s.jurisdictions,new Set(regulatorySourceRows.map(r=>r.jurisdiction)).size);
+  assert.ok(s.priority.every(r=>r.priority==='P0'));
+});
+test('family coverage preserves authority pointer status and unassessed gaps',()=>{
+  const m=coverageFamilyMatrix(regulatorySourceRows);
+  assert.equal(m.length,12);assert.equal(m.length,regulatoryFamilies.length);
+  assert.equal(m.find(r=>r.id==='controlled').counts.referral,1);
+  assert.equal(m.find(r=>r.id==='precursors').rows.length,0);
+  assert.equal(m.find(r=>r.id==='human').rows.length,0);
+  const mhra=regulatorySourceRows.find(r=>r.id==='gb-mhra-alert-index');
+  assert.equal(m.find(r=>r.id==='pharma').rows.length,mhra?1:0);
+  if(mhra)assert.deepEqual(sourceFamilies(mhra),['devices','pharma']);
+  for(const r of m)assert.equal(Object.values(r.counts).reduce((a,b)=>a+b,0),r.rows.length);
+  assert.deepEqual(sourceFamilies(regulatorySourceRows.find(r=>r.id==='us-cdc')),[]);
+  const ca=filterExposureSources(regulatorySourceRows,'CA','devices','',false);
+  assert.ok(ca.length>0&&ca.every(r=>r.jurisdiction==='CA'));
+  const held=filterExposureSources(regulatorySourceRows,'US','','gap',true);
+  assert.ok(held.length>0&&held.every(r=>r.coverage!=='replayed'&&r.priority==='P0'));
+});

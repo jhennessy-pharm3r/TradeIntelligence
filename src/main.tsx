@@ -58,6 +58,7 @@ import {DashboardTradeRegister} from './DashboardTradeRegister';
 import {ProductAnalytics} from './ProductAnalytics';
 import {MaterialEvidence} from './MaterialEvidence';
 import {RegulatorySourceRegister} from './RegulatorySourceRegister';
+import {RegulatoryExposureOverview} from './RegulatoryExposureOverview';
 import {MaterialAssessmentWorkspace} from './material-assessment/MaterialAssessmentWorkspace';
 import packagingReceipt from '../lanes/b-material-ordinary-packaging/receipt.json' with {type:'json'};
 import {publicMaterialInputs} from './public-material-receipt';
@@ -194,6 +195,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
 
 
             {atlasWorkspace?atlas:<>
+            {route.page==='regulation'&&!route.record&&<RegulatoryExposureOverview release={release} {...publicMaterialInputs(packagingReceipt)}/>}
             <EnterpriseDashboard release={release} route={route} visible={visible} geography={geography}
               atlas={route.page!=='overview'?atlas:undefined}
               analysis={route.page==='organization'?<OrganizationAnalytics release={release} route={route} visible={visible} hrefFor={target=>dashboardRouteHref(target,geography)}/>:route.page==='products'?<><ProductAnalytics release={release} route={route}/><MaterialEvidence release={release} route={route}/></>:undefined}
