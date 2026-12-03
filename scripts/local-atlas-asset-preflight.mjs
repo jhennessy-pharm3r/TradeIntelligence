@@ -48,6 +48,15 @@ function references(index,tag,key){
  const exp=new RegExp('<'+tag+'\\b[^>]*\\s'+key+'\\s*=\\s*["\\\']([^"\\\']+)["\\\'][^>]*>','gi');
  return [...index.matchAll(exp)].map(m=>m[1]);
 }
+// Deliberately constrain this experiment to the exact reviewed Vite-produced shell.
+// The check does not parse or approve arbitrary HTML, attributes or executable code.
+export function vettedPrototypeIndex({entryJs,entryCss}){
+ return '<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="referrer" content="no-referrer">'+
+   '<meta http-equiv="Content-Security-Policy" content="connect-src \'self\' https://tiles.openfreemap.org; img-src \'self\' data: blob: https://tiles.openfreemap.org; worker-src \'self\' blob:">'+
+   '<meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Pharm3r Global Trade Intelligence public evidence workbench">'+
+   '<title>Pharm3r Global Trade Intelligence</title><script type="module" crossorigin src="./'+entryJs+'"></script>'+
+   '<link rel="stylesheet" crossorigin href="./'+entryCss+'"></head><body><div id="root"></div></body></html>';
+}
 function readBounded(path,limit=cap){
  const stat=lstatSync(path);
  if(!stat.isFile()||stat.isSymbolicLink()||stat.size<1||stat.size>limit)throw Error('Expected regular bounded file');
@@ -80,13 +89,8 @@ export function inspectAssetDirectory(dir,{profile='legacy',privateViteManifest}
  const index=files['index.html'].toString('utf8');
  if(!exact(references(index,'script','src'),['./'+n.entryJs])||!exact(references(index,'link','href'),['./'+n.entryCss]))
    throw Error('Unexpected index entry references');
- if(profile===candidate){
-   const scripts=[...index.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)];
-   const link=[...index.matchAll(/<link\b[^>]*>/gi)];
-   if(/<base\b|http-equiv\s*=\s*["']?refresh\b/i.test(index)||
-      scripts.length!==1||scripts[0][2].trim()!==''||!(/\btype\s*=\s*["']module["']/i.test(scripts[0][1]))||
-      link.length!==1||!(/\brel\s*=\s*["']stylesheet["']/i.test(link[0][0])))throw Error('Unexpected index entry behavior');
- }
+ if(profile===candidate&&index.replace(/>\s+</g,'><').trim()!==vettedPrototypeIndex(n))
+   throw Error('Unexpected index entry behavior: not the reviewed prototype shell');
  const release=JSON.parse(files['data/release.json'].toString('utf8'));
  if(typeof release.releaseId!=='string'||!/^[a-z0-9][a-z0-9-]{0,127}$/.test(release.releaseId))throw Error('Missing exact canonical release ID');
  const manifest={releaseId:release.releaseId,algorithm:'sha256',...(profile===candidate?{assetProfile:profile}:{}),

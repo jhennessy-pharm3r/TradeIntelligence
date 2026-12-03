@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtempSync,rmSync,mkdirSync,writeFileSync,existsSync,unlinkSync,symlinkSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {assertInventory,inspectAssetDirectory} from '../scripts/local-atlas-asset-preflight.mjs';
+import {assertInventory,inspectAssetDirectory,vettedPrototypeIndex} from '../scripts/local-atlas-asset-preflight.mjs';
 const entry='assets/index-Ab_c0.js',css='assets/index-D98-i.css',vec='assets/OnlineAtlasMap-Ab0_.js',vcss='assets/OnlineAtlasMap-a-b1.css';
 const fixed=['index.html','data/release.json',entry,css];
 const market=['data/market-index.json','data/market-2026-08.json','data/market-2026-09.json','data/market-2026-10.json'];
@@ -11,7 +11,7 @@ const ndc='data/market-ndc-index.json';
 const split=[...fixed,...market,ndc,vec,vcss],candidate='deferred-online-atlas-v1';
 const dynamic='src/atlas/OnlineAtlasMap.tsx';
 const graph={'index.html':{file:entry,name:'index',src:'index.html',isEntry:true,dynamicImports:[dynamic],css:[css]},[dynamic]:{file:vec,name:'OnlineAtlasMap',src:dynamic,isDynamicEntry:true,imports:['index.html'],css:[vcss]}};
-const html='<script type="module" src="./'+entry+'"></script><link rel="stylesheet" href="./'+css+'">';
+const html=vettedPrototypeIndex({entryJs:entry,entryCss:css});
 function fixture(t,paths=split){
  const root=mkdtempSync(join(tmpdir(),'atlas-preflight-'));
  t.after(()=>rmSync(root,{recursive:true,force:true}));
@@ -64,7 +64,7 @@ test('rejects symlink, extra directory and unexpected public metadata',t=>{
 });
 test('rejects preload/direct split entry, altered base, and non-module or inline script',t=>{
  const root=fixture(t),inspect=()=>inspectAssetDirectory(root,{profile:candidate,privateViteManifest:graph});
- for(const h of [html+'<link rel="modulepreload" href="./'+vec+'">',html.replace(entry,vec),'<base href="./other/">'+html,html.replace('type="module"','defer'),html+'<script></script>']){
+ for(const h of [html+'<link rel="modulepreload" href="./'+vec+'">',html.replace(entry,vec),'<base href="./other/">'+html,html.replace('type="module"','defer'),html+'<script></script>',html.replace('crossorigin src=', 'crossorigin src="./'+vec+'" src='),html.replace('content="no-referrer"','content="unsafe-url"'),html.replace('href="./'+css+'"','href='+css)]){
   writeFileSync(join(root,'index.html'),h); assert.throws(inspect,/Unexpected index entry/);
  }
 });
