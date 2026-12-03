@@ -13,3 +13,15 @@ test('market selection keeps distinct grains, aggregates and public route in syn
  assert.equal(parseMarket('#/market?origin=unknown&fei=private@example.com').fei,'');
  assert.match(csv(x,'a'.repeat(40)),/reviewed-upstream/);
 });
+
+test('market full-period reuse preserves original row order, weights and filters',()=>{
+ const f=parseMarket('#/market?period=2026-08');
+ assert.strictEqual(select(sample,f,'2026-08'),sample);
+ assert.strictEqual(select(sample,parseMarket('#/market')),sample);
+ const all=[...sample,...facts([{period:'2026-09',rows:[['123','55ABC','CA','FDA refusal','W36',17]]}])];
+ assert.deepEqual(select(all,f),sample);
+ assert.deepEqual(select(sample,{...f,category:'Pharmaceutical necessities',origin:'CA'},'2026-08'),[sample[0],sample[2]]);
+ assert.equal(summarize(all).total,29);
+ assert.equal(summarize(all).refusal,19);
+ assert.deepEqual(summarize(all).ranks.week,[['2026-08 W31',9],['2026-08 W32',3],['2026-09 W36',17]]);
+});

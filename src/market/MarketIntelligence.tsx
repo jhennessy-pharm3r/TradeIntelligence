@@ -12,7 +12,23 @@ const nf=new Intl.NumberFormat('en-US');
 const countryNames=new Intl.DisplayNames(['en'],{type:'region'});
 const country=(c:string)=>countryNames.of(c)||c;
 const hash=async(bytes:ArrayBuffer)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
-const load=async<T,>(path:string):Promise<T>=>{if(!__MARKET_INDEX_SHA256__)throw Error('Market index not built');const r=await fetch(base+path+'?v='+__MARKET_INDEX_SHA256__);if(!r.ok)throw Error('Dataset unavailable');const bytes=await r.arrayBuffer();if(await hash(bytes)!==__MARKET_INDEX_SHA256__)throw Error('Market index integrity mismatch');return JSON.parse(new TextDecoder().decode(bytes)) as T;};
+let indexJob:Promise<MarketIndex>|undefined;
+function loadIndex(retry:boolean){
+  // A deployment pins one index for the lifetime of this document. Reuse only a
+  // verified result (or its pending check), and allow retry after any failure.
+  if(!indexJob){
+    const job=(async()=>{
+      if(!__MARKET_INDEX_SHA256__)throw Error('Market index not built');
+      const r=await fetch(base+'market-index.json?v='+__MARKET_INDEX_SHA256__,retry?{cache:'reload'}:undefined);if(!r.ok)throw Error('Dataset unavailable');
+      const bytes=await r.arrayBuffer();if(await hash(bytes)!==__MARKET_INDEX_SHA256__)throw Error('Market index integrity mismatch');
+      const i=JSON.parse(new TextDecoder().decode(bytes)) as MarketIndex;
+      if(i.schemaVersion!==1||i.tier!=='reviewed-upstream'||i.periods.length!==3||i.upstream!=='ea81fd570c6f4cadd8531dc827f17dcda5f76f5b')throw Error('Unexpected market index');
+      return i;
+    })();
+    indexJob=job;void job.catch(()=>{if(indexJob===job)indexJob=undefined;});
+  }
+  return indexJob;
+}
 function month(p:Period,index:MarketIndex){
   if(!cache.has(p)){
     const meta=index.periods.find(x=>x.period===p);if(!meta)throw Error('Missing period');
@@ -33,11 +49,15 @@ export function MarketIntelligence({filter}:{filter:MarketFilter}){return filter
 function MarketCohort({filter}:{filter:MarketFilter}){
   const [index,setIndex]=useState<MarketIndex>(),[loaded,setLoaded]=useState<{key:string;months:Month[]}>(),[error,setError]=useState(''),[attempt,retry]=useState(0),[local,setLocal]=useState(''),[page,setPage]=useState(0);
   const key=filter.period||'all';
-  useEffect(()=>{let alive=true;setError('');load<MarketIndex>('market-index.json').then(i=>{if(i.schemaVersion!==1||i.tier!=='reviewed-upstream'||i.periods.length!==3||i.upstream!=='ea81fd570c6f4cadd8531dc827f17dcda5f76f5b')throw Error('Unexpected market index');if(alive)setIndex(i);}).catch(()=>{if(alive)setError('Market data could not be loaded.');});return()=>{alive=false;};},[attempt]);
+  useEffect(()=>{let alive=true;setError('');loadIndex(attempt>0).then(i=>{if(alive)setIndex(i);}).catch(()=>{if(alive)setError('Market data could not be loaded.');});return()=>{alive=false;};},[attempt]);
   useEffect(()=>{if(!index)return;let alive=true;setError('');Promise.all((filter.period?[filter.period]:periods).map(p=>month(p,index))).then(months=>{if(alive)setLoaded({key,months});}).catch(()=>{if(alive)setError('Market dataset could not pass its integrity check.');});return()=>{alive=false;};},[index,key,attempt]);
   useEffect(()=>{setPage(0);setLocal('');},[filter.period,filter.origin,filter.fei,filter.code,filter.action,filter.category,filter.view]);
   const months=loaded?.key===key?loaded.months:undefined;
-  const all=useMemo(()=>facts(months??[]),[months]),rows=useMemo(()=>select(all,filter),[all,filter.period,filter.origin,filter.fei,filter.code,filter.action,filter.category]),stats=useMemo(()=>summarize(rows),[rows]),full=useMemo(()=>summarize(all),[all]);
+  const loadedPeriod=months?.length===1?months[0].period:undefined;
+  const all=useMemo(()=>facts(months??[]),[months]);
+  const rows=useMemo(()=>select(all,filter,loadedPeriod),[all,loadedPeriod,filter.period,filter.origin,filter.fei,filter.code,filter.action,filter.category]);
+  const full=useMemo(()=>summarize(all),[all]);
+  const stats=useMemo(()=>rows===all?full:summarize(rows),[rows,all,full]);
   const names=useMemo(()=>Object.assign({},...(months??[]).map(m=>m.companies)) as Record<string,string>,[months]);
   const name=(id:string)=>names[id]??'FEI '+id,product=(id:string)=>index?.labels[id]??id;
   const change=(x:Partial<MarketFilter>)=>{const current=parseMarket(location.hash)??filter;location.hash=marketHref({...current,...x});};
@@ -48,8 +68,14 @@ function MarketCohort({filter}:{filter:MarketFilter}){
   const chooseOrigin=(origin:string)=>change({origin:filter.origin===origin?'':origin});
   const mode=filter.view,dir=mode==='companies'?stats.ranks.company:stats.ranks.product;
   const q=local.trim().toLowerCase();
-  const directory=dir.filter(([id])=>!q||[id,mode==='companies'?name(id):product(id)].some(x=>x.toLowerCase().includes(q)));
-  const visibleRecords=rows.filter(r=>!q||r.join(' ').toLowerCase().includes(q)||name(r[1]).toLowerCase().includes(q)||product(r[2]).toLowerCase().includes(q));
+  const directory=useMemo(()=>{
+    if(!q||(mode!=='companies'&&mode!=='products'))return dir;
+    return dir.filter(([id])=>id.toLowerCase().includes(q)||(mode==='companies'?(names[id]??'FEI '+id):(index?.labels[id]??id)).toLowerCase().includes(q));
+  },[dir,index,mode,names,q]);
+  const visibleRecords=useMemo(()=>{
+    if(!q||mode!=='records')return rows;
+    return rows.filter(r=>r.join(' ').toLowerCase().includes(q)||(names[r[1]]??'FEI '+r[1]).toLowerCase().includes(q)||(index?.labels[r[2]]??r[2]).toLowerCase().includes(q));
+  },[index,mode,names,q,rows]);
   const download=()=>{if(!index||!months)return;const url=URL.createObjectURL(new Blob([csv(rows,index.upstream)],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='pharm3r-fda-market-intersections.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
   return <div className="market-workspace">
     <MarketWorkspaceHeading filter={filter}/>
