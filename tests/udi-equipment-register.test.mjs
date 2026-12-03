@@ -45,3 +45,44 @@ test('wrong admission pair or original source invalidates the combined roster in
     {...release,sources:release.sources.map(s=>s.id===selected.sourceId?{...s,sha256:null}:s)}
   ])assert.equal(udiRegister(altered,route).available,0);
 });
+
+test('only the four already-verified canonical equipment pairs gain separately attributed key proof',async()=>{
+ const {default:receipt}=await import('../lanes/d-i-accessgudid-equipment/receipt.json',{with:{type:'json'}});
+ const {rows,available}=udiRegister(release,route);
+ assert.equal(available,17);
+ const proofs=rows.filter(row=>row.publicRecordKeyProof);
+ assert.equal(proofs.length,4);
+ for(const {identity,captures} of receipt.records){
+  const row=proofs.find(r=>r.identity.primaryDi===identity.primaryDi&&
+    r.identity.publicDeviceRecordKey===identity.publicDeviceRecordKey);
+  assert(row?.publishedClaimId);
+  assert.equal(row.access.keyUrl,null);
+  assert.equal(row.access.bytes,null);
+  assert.equal(row.observedOn,receipt.capturedOnUtc);
+  assert.equal(row.access.sha256,captures.di.sha256);
+  assert.deepEqual(captures.record_key.sha256,captures.di.sha256);
+  assert.deepEqual(row.publicRecordKeyProof,{url:captures.record_key.url,
+    locator:'gudid.device.publicDeviceRecordKey',bytes:captures.record_key.bytes});
+ }
+ assert.equal(rows.filter(row=>row.access.keyUrl).length,6);
+ assert.equal(udiRegister(release,{...route,jurisdiction:'FR'}).rows.length,0);
+ assert.equal(udiRegister(release,{...route,record:proofs[0].publishedClaimId}).rows.length,0);
+});
+
+test('similar model, same title and changed original capture cannot borrow a public-key witness',()=>{
+ const first='03607450590265',second='03607450590135',alias='03607450590272';
+ const exact=(source,di)=>udiRegister(source,{...route,q:di}).rows[0];
+ const [a,b,c]=[first,second,alias].map(di=>exact(release,di));
+ assert.equal(a.identity.brand,b.identity.brand);
+ assert.notEqual(a.publicRecordKeyProof.url,b.publicRecordKeyProof.url);
+ assert.equal(c.publicRecordKeyProof,undefined);
+ const fakeTitle={...release,claims:release.claims.map(row=>row.id===c.publishedClaimId
+  ?{...row,udiScope:{...row.udiScope,brand:a.identity.brand,model:a.identity.versionModelNumber}}:row)};
+ assert.equal(exact(fakeTitle,alias).publicRecordKeyProof,undefined);
+ const sourceId=release.claims.find(row=>row.id===a.publishedClaimId).sourceId;
+ for(const change of [{sha256:'0'.repeat(64)},{retrievedAt:'2026-12-03'}]){
+  const wrongCapture={...release,sources:release.sources.map(source=>source.id===sourceId?{...source,...change}:source)};
+  assert.equal(udiRegister(wrongCapture,route).available,17);
+  assert.equal(exact(wrongCapture,first).publicRecordKeyProof,undefined);
+ }
+});
