@@ -47,7 +47,10 @@ test('bundled Taiwan FDA data is only six records and source provenance, not raw
   const js=readdirSync('dist',{recursive:true}).filter(p=>String(p).endsWith('.js'))
     .map(p=>readFileSync(join('dist',String(p)),'utf8')).join('\n');
   expect(js).toContain('衛署醫器輸字第024009號');
-  for(const marker of ['suffixOnlyUnrelatedRowsExcluded','selectedPermitKeys','105206','71070976',
+  // The exact unrelated generated FDA observation ID contains the Taiwan numeric sentinel.
+  // Preserve the forbidden source marker check everywhere else in the bundle.
+  expect(js.replaceAll('FDA-STAGO-3e42d5116105206d','')).not.toContain('105206');
+  for(const marker of ['suffixOnlyUnrelatedRowsExcluded','selectedPermitKeys','71070976',
                         '衛部醫器輸壹字第024009號','申請商地址','主成分略述']){
     expect(js).not.toContain(marker);
   }

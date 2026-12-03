@@ -32,7 +32,7 @@ for(const width of [1440,320]){
     await expect(summary).toBeVisible();
     await expect(body).not.toHaveAttribute('open','');
     await expect(coverage).toContainText('4 of 6 attempted archive groups replayed');
-    await expect(coverage).toContainText('No Shipment Details records are shown');
+    await expect(coverage).toContainText('No independently replayed Shipment Details records are included in canonical findings');
     await expect(legacy).toContainText('4,014 refusal lines');
     expect(requested.every(url=>new URL(url).origin==='http://127.0.0.1:4173')).toBeTruthy();
     const loaded=[...requested];
@@ -169,7 +169,7 @@ for(const width of [1440,320]){
     await expect(body).not.toContainText(/91,411|129,639|159,521|197,749|221,050|289,160|Taverny|3003943960|2012-07-13|REFUSAL_ENTRY_2011_2013|REFUSAL_ENTRY_2002_2006/);
     await expect(legacy).toContainText('4,014 refusal lines');
     await expect(coverage).toContainText('4 of 6 attempted archive groups replayed');
-    await expect(coverage).toContainText('No Shipment Details records are shown');
+    await expect(coverage).toContainText('No independently replayed Shipment Details records are included in canonical findings');
     await expect(page.getByLabel('Search published evidence')).toHaveValue('Tcoag');
     await expect(page.getByLabel('Evidence jurisdiction')).toHaveValue('US');
     expect(new URL(page.url()).hash).toBe(base);
