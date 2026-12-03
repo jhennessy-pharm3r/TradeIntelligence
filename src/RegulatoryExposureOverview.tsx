@@ -3,7 +3,7 @@ import type {Release} from './model';
 import type {PublicMaterialExample,PublicMaterialSource} from './material-assessment/material-assessment';
 import {regulatorySourceRows} from './regulatory-source-register-data';
 import {coverage,jurisdictions,sourceReceiptUrl,type SourceRow} from './regulatory-source-register';
-import {coverageFamilyMatrix,exposureSummary,filterExposureSources,regulatoryFamilies,sourceFamilies,exposureInvestigationExport} from './regulatory-exposure-overview';
+import {coverageFamilyMatrix,exposureSummary,filterExposureSources,regulatoryFamilies,sourceFamilies,exposureInvestigationExport,exposureInvestigationCsv} from './regulatory-exposure-overview';
 import {materialRegisterHrefForRef} from './material-evidence';
 import {publicWorkspaceUrl} from './public-workspaces';
 import './regulatory-exposure-overview.css';
@@ -18,7 +18,7 @@ function SourceList({rows}:{rows:readonly SourceRow[]}){
     <dl><dt>Regulatory context</dt><dd>{desc(r)}</dd><dt>Reviewed scope</dt><dd>{r.scope}</dd><dt>Source grain</dt><dd>{r.grain}</dd>
       <dt>Source identifier / locator</dt><dd>{r.identifiers} · {r.locator}</dd><dt>Publication / review date</dt><dd>{r.edition??'Not established'} · {r.reviewedOn??'Review date not established'}. {r.editionMeans}</dd>
       <dt>Effective interval</dt><dd>{r.effectiveFrom??'Not established'} – {r.effectiveThrough??'Not established'}</dd>
-      <dt>Open gap</dt><dd>{r.gap}</dd><dt>Reuse scope</dt><dd>{r.rights}</dd><dt>Next review</dt><dd>{r.next}</dd></dl>
+      <dt>Review priority</dt><dd>{r.priority} · evidence research, not a risk ranking</dd><dt>Open gap</dt><dd>{r.gap}</dd><dt>Reuse scope</dt><dd>{r.rights}</dd><dt>Next review</dt><dd>{r.next}</dd></dl>
     <a href={r.source} target="_blank" rel="noreferrer">Official source (new tab)</a>{' · '}<a href={sourceReceiptUrl(r.receipt)} target="_blank" rel="noreferrer">Project review receipt (new tab)</a>
   </details>)}</div>;
 }
@@ -27,11 +27,14 @@ export function RegulatoryExposureOverview({release,examples,source}:{release:Re
   const [panel,setPanel]=useState<Panel>('gaps'),[jurisdiction,setJurisdiction]=useState(''),[family,setFamily]=useState(''),[status,setStatus]=useState('gap'),[priority,setPriority]=useState(false);
   const summary=useMemo(()=>exposureSummary(release,regulatorySourceRows,examples,source),[release,examples,source]);
   const scoped=useMemo(()=>filterExposureSources(regulatorySourceRows,jurisdiction,family,status,priority),[jurisdiction,family,status,priority]);
-  const downloadQueue=()=>{
-    const data=exposureInvestigationExport(regulatorySourceRows,release.releaseId,{jurisdiction,family,status,priorityOnly:priority});
+  const downloadQueue=(format:'json'|'csv')=>{
+    const filter={jurisdiction,family,status,priorityOnly:priority};
+    const data=exposureInvestigationExport(regulatorySourceRows,release.releaseId,filter);
     if(!data||!data.row_count)return;
-    const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));
-    const a=document.createElement('a');a.href=url;a.download='public-regulatory-investigation-queue.json';
+    const body=format==='json'?JSON.stringify(data,null,2)+'\n':exposureInvestigationCsv(regulatorySourceRows,release.releaseId,filter);
+    if(body===null)return;
+    const url=URL.createObjectURL(new Blob([body],{type:format==='json'?'application/json':'text/csv;charset=utf-8'}));
+    const a=document.createElement('a');a.href=url;a.download='public-regulatory-investigation-queue.'+format;
     document.body.append(a);a.click();a.remove();window.setTimeout(()=>URL.revokeObjectURL(url),5000);
   };
   const matrix=useMemo(()=>coverageFamilyMatrix(filterExposureSources(regulatorySourceRows,jurisdiction,'','',false)),[jurisdiction]);
@@ -72,7 +75,7 @@ export function RegulatoryExposureOverview({release,examples,source}:{release:Re
         <div className="rex-filters"><label>Regulatory family<select value={family} onChange={e=>setFamily(e.target.value)}><option value="">All source context</option>{regulatoryFamilies.map(([key,label])=><option key={key} value={key}>{label}</option>)}<option value="other">Other source context</option></select></label>
         <label>Source coverage state<select value={status} onChange={e=>setStatus(e.target.value)}><option value="">All states</option><option value="gap">Other than original checked</option>{Object.entries(coverage).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>
         <label className="rex-check"><input type="checkbox" checked={priority} onChange={e=>setPriority(e.target.checked)}/> P0 only</label><button type="button" onClick={()=>{setJurisdiction('');setFamily('');setStatus('');setPriority(false);}}>Clear overview filters</button></div>
-        <div className="rex-queue-actions"><p role="status">{scoped.length} of {regulatorySourceRows.length} source slices shown. Coverage and legal applicability are separate.</p><button type="button" disabled={!scoped.length} onClick={downloadQueue}>Download investigation JSON</button></div><SourceList rows={scoped}/></>}
+        <div className="rex-queue-actions"><p role="status">{scoped.length} of {regulatorySourceRows.length} source slices shown. Coverage and legal applicability are separate.</p><button type="button" disabled={!scoped.length} onClick={()=>downloadQueue('json')}>Download investigation JSON</button><button type="button" disabled={!scoped.length} onClick={()=>downloadQueue('csv')}>Download investigation CSV</button></div><SourceList rows={scoped}/></>}
       {panel==='materials'&&<><p>These two cohorts have different evidence grains. No association between a generic material example and Stago is inferred. Source jurisdiction selection does not filter the generic example inventory or the indexed hardware cohort.</p>
         <h4>Stago accessory material evidence · indexed, not original bytes</h4>
         {summary.hardware.length?<div className="rex-material-list">{summary.hardware.map(r=><div key={r.id}><strong>{r.cells.material} · REF {r.cells.ref}</strong><span>{r.cells.product} · {r.cells.component}</span><small>{r.cells.locator} · grade and revision date not established</small>{r.detail&&<a href={r.detail.href}>Open exact product evidence</a>}{typeof r.cells.ref==='string'&&materialRegisterHrefForRef(r.cells.ref)&&<a href={materialRegisterHrefForRef(r.cells.ref)}>Investigate REF {r.cells.ref} readiness</a>}</div>)}</div>:<p>No eligible indexed accessory evidence in this release.</p>}

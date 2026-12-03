@@ -46,8 +46,17 @@ for(const width of [320,1440])test('executive investigation export and exact REF
   expect(result.rows.map((r:{id:string})=>r.id)).toEqual(['us-dea-listed-chemical-catalogue']);
   expect(result.rows[0].receipt_url).toMatch(/\/blob\/[a-f0-9]{40}\//);
   expect(result.regulatory_assessment).toBe('not-assessed');
+  const csvButton=work.getByRole('button',{name:'Download investigation CSV'});
+  const [csvFile]=await Promise.all([page.waitForEvent('download'),csvButton.click()]);
+  expect(csvFile.suggestedFilename()).toBe('public-regulatory-investigation-queue.csv');
+  const csv=readFileSync((await csvFile.path())!,'utf8');
+  expect(csv.trimEnd().split('\r\n')).toHaveLength(result.row_count+1);
+  expect(csv).toContain('"us-dea-listed-chemical-catalogue"');
+  expect(csv).toContain('"'+result.rows[0].receipt_url+'"');
+  expect(csv).toContain('"not-assessed"');
   await work.getByLabel('Source jurisdiction',{exact:true}).selectOption('CA');
   await expect(button).toBeDisabled();
+  await expect(csvButton).toBeDisabled();
   await work.getByRole('button',{name:/3 Exact accessory references/}).click();
   const link=work.getByRole('link',{name:'Investigate REF 39430 readiness',exact:true}).first();
   await expect(link).toHaveAttribute('href',/#\/products\?country=VN&at-hardware-materials-f-ref=%2239430%22/);
