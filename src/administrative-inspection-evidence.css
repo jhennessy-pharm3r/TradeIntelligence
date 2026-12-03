@@ -1,2 +1,4 @@
 .administrative-inspection { overflow-wrap:anywhere; }
 .administrative-inspection:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.administrative-inspection-visits > li + li { margin-top: 1rem; }
+.administrative-inspection-visits > li > dl { margin-block: .4rem; }

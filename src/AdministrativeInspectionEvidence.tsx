@@ -37,7 +37,7 @@ export function AdministrativeInspectionEvidence({route,source}:{route:Route;sou
     const target=routeHref(view.target);
     return <section className="catalogue-reader administrative-inspection" aria-labelledby={titleId}>
       <h3 id={titleId}>French administrative inspection evidence</h3>
-      <p>See the displayed dates for one exact French establishment record, separate from the Sirene registry entries below.</p>
+      <p>See two visits and their original report dates for one exact French establishment, separate from the Sirene registry entries below.</p>
       <a ref={opener} href={target} onClick={e=>remember(e,target)}>View inspection visits for SIRET {source.siretAsDisplayed}</a>
     </section>;
   }
@@ -50,15 +50,26 @@ export function AdministrativeInspectionEvidence({route,source}:{route:Route;sou
       <dt>SIRET</dt><dd>{source.siretAsDisplayed}</dd>
       <dt>Identity source location</dt><dd>{source.establishmentLocator}</dd>
       <dt>Visit source location</dt><dd>{source.visitLocator}</dd>
-      <dt>Report issue date</dt><dd><VisitDate value={source.reportIssueDate}/></dd>
-      <dt>Report publication date</dt><dd><VisitDate value={source.reportPublicationDate}/></dd>
       <dt>Publisher record update date</dt><dd><VisitDate value={source.publisherRecordUpdateDate}/></dd>
     </dl>
-    <h4>Inspection visit dates as displayed</h4>
-    <ul aria-label="Inspection visit dates">
-      {source.visitsAsListed.map(({visitDate,dateKind})=><li key={visitDate}><VisitDate value={visitDate}/> · {dateKind}</li>)}
+    <h4>Two inspection visits and report dates</h4>
+    <ul className="administrative-inspection-visits" aria-label="Inspection visit dates">
+      {source.visitsAsListed.map(({visitDate,dateKind,report})=><li key={visitDate}>
+        <strong><VisitDate value={visitDate}/></strong> · {dateKind}
+        <dl>
+          <dt>Report date printed on cover</dt><dd><VisitDate value={report.reportDateAsPrinted}/></dd>
+          <dt>Report reference</dt><dd>{report.publisherReferenceAsPrinted}</dd>
+          <dt>Attachment label date, not a publication date</dt><dd>{report.datePrefixOnAttachmentLabel}</dd>
+          <dt>Report publication date</dt><dd><VisitDate value={report.publicPostingDate}/></dd>
+        </dl>
+        <details>
+          <summary>Where these dates are recorded</summary>
+          <p>{report.coverLocator}. In the Géorisques register: {report.publisherIndexLocator}.</p>
+        </details>
+      </li>)}
     </ul>
-    <p>These are two displayed visits, not report dates or a complete inspection history. They do not assess current activity, permits, compliance, hazards or the location of an operating site. This evidence does not enter published counts or exports.</p>
+    <p>The cover dates and attachment labels are separate from the visit dates. This is not a complete inspection history and does not assess current activity, permits, compliance, hazards or the location of an operating site. This evidence does not enter published counts or exports.</p>
+    <p><strong>Reports:</strong> {source.reportSource.authority}. Retrieved <VisitDate value={source.reportSource.retrievedUtcDate}/> UTC; the publisher update date is unknown.</p>
     <p><strong>Source:</strong> {source.source.publisher}. Retrieved <VisitDate value={source.retrievedOnUtc}/> UTC; retrieval is not a publisher update. Reuse: <a href={source.source.licenceUrl} target="_blank" rel="noreferrer">{source.source.licence} (new tab)</a>.</p>
     <details>
       <summary>Audit the original Géorisques record</summary>

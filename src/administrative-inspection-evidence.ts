@@ -1,11 +1,21 @@
 import taverny from '../lanes/fr-taverny-inspection-reader/runtime.json' with {type:'json'};
 import type {Route} from './model.ts';
 
+type AdministrativeInspectionReport={
+  reportDateAsPrinted:string;
+  publisherReferenceAsPrinted:string;
+  datePrefixOnAttachmentLabel:string;
+  coverLocator:string;
+  publisherIndexLocator:string;
+  publicPostingDate:null;
+};
+
 export type AdministrativeVisits={
   firmAsDisplayed:string; municipality:string; jurisdiction:string;
   georisquesEstablishmentNumber:string; siretAsDisplayed:string; establishmentLocator:string; visitLocator:string;
-  visitsAsListed:{visitDate:string;dateKind:string}[];
-  reportIssueDate:string|null; reportPublicationDate:string|null; publisherRecordUpdateDate:string|null;
+  visitsAsListed:{visitDate:string;dateKind:string;report:AdministrativeInspectionReport}[];
+  publisherRecordUpdateDate:string|null;
+  reportSource:{authority:string;retrievedUtcDate:string};
   retrievedOnUtc:string;
   source:{publisher:string;url:string;licence:string;licenceUrl:string;originalDigests:{capture:string;digest:string}[]};
 };

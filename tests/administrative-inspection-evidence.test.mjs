@@ -1,25 +1,37 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import receipt from '../lanes/fr-taverny-georisques-visit-metadata/receipt.json' with {type:'json'};
+import reports from '../lanes/c02-fr-taverny-report-metadata/receipt.json' with {type:'json'};
 import {selectAdministrativeVisits,tavernyAdministrativeVisits as runtime} from '../src/administrative-inspection-evidence.ts';
 
 const base={page:'organization',jurisdiction:'FR',record:'',q:''};
 const siret='30515140900078';
 
-test('minimal projection uses only approved metadata, two distinct detail fingerprints and reuse attribution',()=>{
+test('one allowlisted projection attaches original report metadata to exactly two existing visit events',()=>{
   const {metadata:m,captureSets:c,rights:r,retrievedOnUtc}=receipt;
   const keys=['firmAsDisplayed','municipality','jurisdiction','georisquesEstablishmentNumber','siretAsDisplayed',
-    'establishmentLocator','visitLocator','visitsAsListed','reportIssueDate','reportPublicationDate','publisherRecordUpdateDate'];
+    'establishmentLocator','visitLocator','publisherRecordUpdateDate'];
   const detail=(label)=>c[label].verifiedBytes.find(v=>v.file==='detail.html');
-  assert.deepEqual(runtime,{...Object.fromEntries(keys.map(k=>[k,m[k]])),retrievedOnUtc,source:{
+  assert.equal(reports.siret,m.siretAsDisplayed);
+  assert.equal(reports.georisquesEstablishmentCode,m.georisquesEstablishmentNumber);
+  const reportFields=['reportDateAsPrinted','publisherReferenceAsPrinted','datePrefixOnAttachmentLabel',
+    'coverLocator','publisherIndexLocator','publicPostingDate'];
+  const visitsAsListed=m.visitsAsListed.map(visit=>{
+    const matches=reports.records.filter(record=>record.existingVisitDateLink===visit.visitDate);
+    assert.equal(matches.length,1);
+    return {...visit,report:Object.fromEntries(reportFields.map(k=>[k,matches[0][k]]))};
+  });
+  assert.equal(reports.records.length,visitsAsListed.length);
+  assert.deepEqual(runtime,{...Object.fromEntries(keys.map(k=>[k,m[k]])),visitsAsListed,retrievedOnUtc,source:{
     publisher:r.publisher,url:detail('author').originalUrl,licence:r.publicFacts,licenceUrl:r.licenceUrl,
     originalDigests:['author','independent'].map(capture=>({capture,digest:detail(capture).sha256}))
-  }});
+  },reportSource:{authority:reports.source.authority,retrievedUtcDate:reports.source.retrievedUtcDate}});
   assert.equal(detail('author').originalUrl,detail('independent').originalUrl);
   assert.notEqual(detail('author').sha256,detail('independent').sha256);
   assert.deepEqual(runtime.visitsAsListed.map(x=>x.visitDate),['2025-03-25','2024-03-29']);
-  assert.equal(runtime.reportIssueDate,null);
-  assert.equal(runtime.reportPublicationDate,null);
+  assert.deepEqual(runtime.visitsAsListed.map(x=>[
+    x.report.reportDateAsPrinted,x.report.datePrefixOnAttachmentLabel,x.report.publicPostingDate
+  ]),[['2025-04-24','2025-04-29',null],['2024-04-22','2024-04-22',null]]);
   assert.equal(runtime.publisherRecordUpdateDate,null);
 });
 
