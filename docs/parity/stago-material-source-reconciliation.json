@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "upstreamCommit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+  "sources": [
+    {
+      "path": "data/regulated/stago_product_material_evidence.json",
+      "blob": "58668b5e3d4bcb56556636e607bb8daa35388b14"
+    },
+    {
+      "path": "data/regulated/stago_fda_family_material_evidence.json",
+      "blob": "8560e8bd8d4d70fb261bf8f1e1ac890b81480f28"
+    },
+    {
+      "path": "data/regulated/materials_reference.json",
+      "blob": "24ea2c8e6583dfc072375da87f8190de59daa77d"
+    }
+  ],
+  "counts": {
+    "catalogueSourceRows": 8,
+    "historicalFamilyRows": 4,
+    "materialReferenceRows": 17,
+    "newAgencyReviewCandidateFacts": 8,
+    "newComponentCandidates": 7,
+    "newTestSampleCandidates": 1,
+    "admittedNewFacts": 0
+  },
+  "scope": "Repository-only reconciliation of separate source grains; no current formulation, legal applicability, shipment or runtime admission. Existing #281 remains draft; review original-byte receipts and independently qualified source/role semantics before publication.",
+  "catalogue": [
+    {
+      "sourceKey": "STAGO-MAT-001",
+      "sourceOrdinal": 1,
+      "materialId": "mat-human-plasma",
+      "sourceRole": "finished_product_material",
+      "sourceStatus": "documented_presence",
+      "disposition": "held-original-catalogue-row-review",
+      "contextReviewDecisions": [
+        "K142132"
+      ],
+      "reason": "Curated catalogue extract; original printed-to-physical page and exact edition row must be checked before exact REF material admission.",
+      "target": null
+    },
+    {
+      "sourceKey": "STAGO-MAT-002",
+      "sourceOrdinal": 2,
+      "materialId": "mat-plasma-unknown",
+      "sourceRole": "kit_component",
+      "sourceStatus": "documented_component_origin_unresolved",
+      "disposition": "held-original-catalogue-row-review",
+      "contextReviewDecisions": [],
+      "reason": "Curated catalogue extract; original printed-to-physical page and exact edition row must be checked before exact REF material admission.",
+      "target": null
+    },
+    {
+      "sourceKey": "STAGO-MAT-003",
+      "sourceOrdinal": 3,
+      "materialId": "mat-plasma-unknown",
+      "sourceRole": "kit_component",
+      "sourceStatus": "documented_component_origin_unresolved",
+      "disposition": "held-original-catalogue-row-review",
+      "contextReviewDecisions": [],
+      "reason": "Curated catalogue extract; original printed-to-physical page and exact edition row must be checked before exact REF material admission.",
+      "target": null
+    },
+    {
+      "sourceKey": "STAGO-MAT-004",
+      "sourceOrdinal": 4,
+      "materialId": "mat-russell-viper-venom",
+      "sourceRole": "assay_principle",
+      "sourceStatus": "potential_formulation_requires_IFU_SDS",
+      "disposition": "held-original-catalogue-row-review",
+      "contextReviewDecisions": [
+        "K061805"
+      ],
+      "reason": "Method description only; a separately dated historical family is context, not a current REF match.",
+      "target": null
+    },
+    {
+      "sourceKey": "STAGO-MAT-005",
+      "sourceOrdinal": 5,
+      "materialId": "mat-russell-viper-venom",
+      "sourceRole": "assay_principle",
+      "sourceStatus": "potential_formulation_requires_IFU_SDS",
+      "disposition": "held-original-catalogue-row-review",
+      "contextReviewDecisions": [
+        "K061805"
+      ],
+      "reason": "Method description only; a separately dated historical family is context, not a current REF match.",
+      "target": null
+    },
+    {
+      "sourceKey": "STAGO-MAT-006",
+      "sourceOrdinal": 6,
+      "materialId": "mat-reptilase",
+      "sourceRole": "product_identity_only",
+      "sourceStatus": "candidate_requires_IFU_SDS",
+      "disposition": "held-original-catalogue-row-review",
+      "contextReviewDecisions": [],
+      "reason": "Product name/use only; no species or component inference.",
+      "target": null
+    },
+    {
+      "sourceKey": "STAGO-MAT-007",
+      "sourceOrdinal": 7,
+      "materialId": "mat-heparin",
+      "sourceRole": "assay_analyte",
+      "sourceStatus": "analyte_not_product_ingredient",
+      "disposition": "held-original-catalogue-row-review",
+      "contextReviewDecisions": [
+        "K111822"
+      ],
+      "reason": "Measured analyte only; no component assertion; original catalogue row and exact variant require review.",
+      "target": null
+    },
+    {
+      "sourceKey": "STAGO-MAT-008",
+      "sourceOrdinal": 8,
+      "materialId": "mat-protein-s",
+      "sourceRole": "assay_analyte",
+      "sourceStatus": "analyte_not_product_ingredient",
+      "disposition": "held-original-catalogue-row-review",
+      "contextReviewDecisions": [],
+      "reason": "Measured analyte only; no component assertion; original catalogue row and exact variant require review.",
+      "target": null
+    }
+  ],
+  "historicalFamilies": [
+    {
+      "sourceKey": "family-K111822-sta-multi-hep-calibrator",
+      "sourceOrdinal": 1,
+      "materialIds": [
+        "mat-human-plasma",
+        "mat-heparin"
+      ],
+      "sourceDecision": "K111822",
+      "sourceRole": "dated_subject_device_description",
+      "disposition": "held-existing-281-family-candidate",
+      "contextReviewDecisions": [
+        "K111822"
+      ],
+      "reason": "Existing draft #281 uses separately authored FDA review. Review individual roles: calibrator includes heparin-free member; both quality-control human origin claims require separately eligible source confirmation. No exact REF join.",
+      "target": null
+    },
+    {
+      "sourceKey": "family-K111822-sta-quality-hnf-ufh",
+      "sourceOrdinal": 2,
+      "materialIds": [
+        "mat-human-plasma",
+        "mat-heparin"
+      ],
+      "sourceDecision": "K111822",
+      "sourceRole": "dated_subject_device_description",
+      "disposition": "held-existing-281-family-candidate",
+      "contextReviewDecisions": [
+        "K111822"
+      ],
+      "reason": "Existing draft #281 uses separately authored FDA review. Review individual roles: calibrator includes heparin-free member; both quality-control human origin claims require separately eligible source confirmation. No exact REF join.",
+      "target": null
+    },
+    {
+      "sourceKey": "family-K111822-sta-quality-hbpm-lmwh",
+      "sourceOrdinal": 3,
+      "materialIds": [
+        "mat-human-plasma",
+        "mat-heparin"
+      ],
+      "sourceDecision": "K111822",
+      "sourceRole": "dated_subject_device_description",
+      "disposition": "held-existing-281-family-candidate",
+      "contextReviewDecisions": [
+        "K111822"
+      ],
+      "reason": "Existing draft #281 uses separately authored FDA review. Review individual roles: calibrator includes heparin-free member; both quality-control human origin claims require separately eligible source confirmation. No exact REF join.",
+      "target": null
+    },
+    {
+      "sourceKey": "family-K211485-sta-neoptimal",
+      "sourceOrdinal": 4,
+      "materialIds": [
+        "mat-rabbit-thromboplastin",
+        "mat-calcium",
+        "mat-heparin-inhibitor"
+      ],
+      "sourceDecision": "K211485",
+      "sourceRole": "dated_subject_device_description",
+      "disposition": "held-new-agency-review-candidate",
+      "contextReviewDecisions": [
+        "K211485"
+      ],
+      "reason": "Separately authored FDA review page 2 visually corroborates dated components; original byte and independent admission gates pending. No exact REF join.",
+      "target": null
+    }
+  ],
+  "references": [
+    {
+      "sourceKey": "mat-barbital",
+      "sourceOrdinal": 1,
+      "sourceLinkStatus": "none_verified",
+      "disposition": "held-reference-qualification",
+      "contextCandidates": [],
+      "reason": "Broad identity or regulatory-source reference only; no automatic material-to-product, legal-status or permit assertion.",
+      "target": null
+    },
+    {
+      "sourceKey": "mat-bovine-factor-xa",
+      "sourceOrdinal": 2,
+      "sourceLinkStatus": "FDA_2026_K260214_subject_reagent_component_confirmed",
+      "disposition": "held-reference-qualification",
+      "contextCandidates": [],
+      "reason": "2026 applicant component claim held; 2011 agency review is a separate dated observation.",
+      "target": null
+    },
+    {
+      "sourceKey": "mat-bovine-plasma",
+      "sourceOrdinal": 3,
+      "sourceLinkStatus": "none_verified",
+      "disposition": "held-reference-qualification",
+      "contextCandidates": [],
+      "reason": "Broad identity or regulatory-source reference only; no automatic material-to-product, legal-status or permit assertion.",
+      "target": null
+    },
+    {
+      "sourceKey": "mat-calcium",
+      "sourceOrdinal": 4,
+      "sourceLinkStatus": "historical_510k_composition_verified_but_modern_SKU_unverified",
+      "disposition": "held-reference-qualification",
+      "contextCandidates": [
+        "candidate-fda-material-3",
+        "candidate-fda-material-7"
+      ],
+      "reason": "Broad identity or regulatory-source reference only; no automatic material-to-product, legal-status or permit assertion.",
+      "target": null
+    },
+    {
+      "sourceKey": "mat-heparin",
+      "sourceOrdinal": 5,
+      "sourceLinkStatus": "assay_analyte_only_not_confirmed_ingredient",
+      "disposition": "held-reference-qualification",
+      "contextCandidates": [],
+      "reason": "Upstream analyte-only catalogue status coexists with separate historical calibrator/control component roles; never collapse across role or edition.",
+      "target": null
+    },
+    {
+      "sourceKey": "mat-heparin-inhibitor",
+      "sourceOrdinal": 6,
+      "sourceLinkStatus": "historical_510k_composition_verified_but_modern_SKU_unverified",
+      "disposition": "held-reference-qualification",
+      "contextCandidates": [
+        "candidate-fda-material-4",
+        "candidate-fda-material-6"
+      ],
+      "reason": "Broad identity or regulatory-source reference only; no automatic material-to-product, legal-status or permit assertion.",
+      "target": null
+    },
+    {
+      "sourceKey": "mat-human-plasma",
+      "sourceOrdinal": 7,
+      "sourceLinkStatus": "direct_product_evidence",
+      "disposition": "held-reference-qualification",
+      "contextCandidates": [
+        "candidate-fda-material-8"
+      ],
+      "reason": "Curated catalogue presence held; FDA historical named-family context does not establish exact current catalogue product.",
+      "target": null
+    },
+    {
+      "sourceKey": "mat-phospholipids",
+      "sourceOrdinal": 8,
+      "sourceLinkStatus": "historical_510k_composition_verified_but_modern_SKU_unverified",
+      "disposition": "held-reference-qualification",
+      "contextCandidates": [
+        "candidate-fda-material-2"
+      ],
+      "reason": "Broad identity or regulatory-source reference only; no automatic material-to-product, legal-status or permit assertion.",
+      "target": null
+    },
+    {
+      "sourceKey": "mat-plasma-unknown",
+      "sourceOrdinal": 9,
+      "sourceLinkStatus": "documented_component_origin_unknown",
+      "disposition": "held-reference-qualification",
+      "contextCandidates": [],
+      "reason": "Broad identity or regulatory-source reference only; no automatic material-to-product, legal-status or permit assertion.",
+      "target": null
+    },
+    {
+      "sourceKey": "mat-porcine-heparin",
+      "sourceOrdinal": 10,
+      "sourceLinkStatus": "none_verified",
+      "disposition": "held-reference-qualification",
+      "contextCandidates": [],
+      "reason": "Broad identity or regulatory-source reference only; no automatic material-to-product, legal-status or permit assertion.",
+      "target": null
+    },
+    {
+      "sourceKey": "mat-protein-s",
+      "sourceOrdinal": 11,
+      "sourceLinkStatus": "assay_analyte_only_not_confirmed_ingredient",
+      "disposition": "held-reference-qualification",
+      "contextCandidates": [],
+      "reason": "Broad identity or regulatory-source reference only; no automatic material-to-product, legal-status or permit assertion.",
+      "target": null
+    },
+    {
+      "sourceKey": "mat-rabbit-thromboplastin",
+      "sourceOrdinal": 12,
+      "sourceLinkStatus": "none_verified",
+      "disposition": "held-reference-qualification",
+      "contextCandidates": [
+        "candidate-fda-material-5"
+      ],
+      "reason": "Upstream reference status says none verified while separate family dataset has 2022 rabbit-derived historical evidence; preserve both grains, not a current link.",
+      "target": null
+    },
+    {
+      "sourceKey": "mat-reptilase",
+      "sourceOrdinal": 13,
+      "sourceLinkStatus": "product_name_only_no_confirmed_species",
+      "disposition": "held-reference-qualification",
+      "contextCandidates": [],
+      "reason": "Broad identity or regulatory-source reference only; no automatic material-to-product, legal-status or permit assertion.",
+      "target": null
+    },
+    {
+      "sourceKey": "mat-russell-viper-venom",
+      "sourceOrdinal": 14,
+      "sourceLinkStatus": "historical_510k_composition_verified_but_modern_SKU_unverified",
+      "disposition": "held-reference-qualification",
+      "contextCandidates": [
+        "candidate-fda-material-1"
+      ],
+      "reason": "Broad identity or regulatory-source reference only; no automatic material-to-product, legal-status or permit assertion.",
+      "target": null
+    },
+    {
+      "sourceKey": "mat-sodium-azide",
+      "sourceOrdinal": 15,
+      "sourceLinkStatus": "none_verified",
+      "disposition": "held-reference-qualification",
+      "contextCandidates": [],
+      "reason": "Broad identity or regulatory-source reference only; no automatic material-to-product, legal-status or permit assertion.",
+      "target": null
+    },
+    {
+      "sourceKey": "mat-sodium-barbital",
+      "sourceOrdinal": 16,
+      "sourceLinkStatus": "none_verified",
+      "disposition": "held-reference-qualification",
+      "contextCandidates": [],
+      "reason": "Broad identity or regulatory-source reference only; no automatic material-to-product, legal-status or permit assertion.",
+      "target": null
+    },
+    {
+      "sourceKey": "mat-chromogenic-substrate",
+      "sourceOrdinal": 17,
+      "sourceLinkStatus": "FDA_2026_K260214_subject_reagent_component_confirmed",
+      "disposition": "held-reference-qualification",
+      "contextCandidates": [],
+      "reason": "2026 applicant component claim held; 2011 agency review is a separate dated observation.",
+      "target": null
+    }
+  ]
+}

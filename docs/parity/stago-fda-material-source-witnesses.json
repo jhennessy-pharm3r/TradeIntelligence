@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "checkedOn": "2026-12-03",
+  "publisher": "U.S. Food and Drug Administration",
+  "policyUrl": "https://www.fda.gov/about-fda/about-website/website-policies#linking",
+  "reuse": "FDA-authored decision reviews, links and independently phrased bounded factual labels only; no applicant summaries, images, full documents, trade secrets or contact details retained in runtime. Review each source individually before admission.",
+  "sources": [
+    {
+      "id": "K111822",
+      "decisionDate": "2011-10-26",
+      "pages": 9,
+      "required": true,
+      "visualStatus": "official-page-2-visually-checked; prior page-1 receipt",
+      "priorSha256": "accf34f0ae74aeee6513f3cbd52435b72262f7092be907098884dffbf1bca44a",
+      "priorBytes": 139114,
+      "anchors": [
+        {
+          "page": 1,
+          "terms": [
+            "K111822",
+            "Liquid Anti-Xa",
+            "heparin"
+          ]
+        },
+        {
+          "page": 2,
+          "terms": [
+            "Device Description",
+            "bovine factor Xa",
+            "Multi Hep Calibrator",
+            "human plasma",
+            "Calibrator 1 has no heparin",
+            "Quality HBPM/LMWH",
+            "Quality HNF/UFH"
+          ]
+        }
+      ],
+      "scope": "Existing #281 historical named-family candidate; the FDA review distinguishes assay analytes and calibrator members; control descriptions do not independently resolve human species for both controls in the selected device-description section."
+    },
+    {
+      "id": "K061805",
+      "decisionDate": "2006-12-06",
+      "pages": 5,
+      "required": true,
+      "visualStatus": "official-page-2-visually-checked",
+      "priorSha256": null,
+      "priorBytes": null,
+      "anchors": [
+        {
+          "page": 1,
+          "terms": [
+            "K061805",
+            "DRVV Screen",
+            "DRVV Confirm"
+          ]
+        },
+        {
+          "page": 2,
+          "terms": [
+            "Device Description",
+            "viper venom",
+            "phospholipids",
+            "calcium",
+            "heparin inhibitor"
+          ]
+        }
+      ],
+      "scope": "Historical combined Screen and Confirm kit description. No independent REF, taxonomy, concentrations, source country, current formulation or permit determination. Do not split shared description into separately proven modern kits."
+    },
+    {
+      "id": "K211485",
+      "decisionDate": "2022-12-23",
+      "pages": 13,
+      "required": true,
+      "visualStatus": "official-page-2-visually-checked",
+      "priorSha256": null,
+      "priorBytes": null,
+      "anchors": [
+        {
+          "page": 1,
+          "terms": [
+            "K211485",
+            "NeoPTimal"
+          ]
+        },
+        {
+          "page": 2,
+          "terms": [
+            "Device Description",
+            "rabbit brain extract",
+            "heparin inhibitor",
+            "containing calcium",
+            "human citrated plasma"
+          ]
+        }
+      ],
+      "scope": "Dated subject family: three broad reagent components; human plasma is sample, not ingredient. Predicate not subject evidence."
+    },
+    {
+      "id": "K142132",
+      "decisionDate": "2014-12-12",
+      "pages": 8,
+      "required": false,
+      "visualStatus": "official-text-inspected; screenshot-unavailable",
+      "priorSha256": null,
+      "priorBytes": null,
+      "anchors": [
+        {
+          "page": 1,
+          "terms": [
+            "K142132",
+            "Pool Norm"
+          ]
+        },
+        {
+          "page": 2,
+          "terms": [
+            "Device Description",
+            "Pool Norm",
+            "human plasmas",
+            "stabilizers",
+            "preservatives"
+          ]
+        }
+      ],
+      "scope": "Historical Pool Norm source; hold until independent visual review and original replay; no exact current REF."
+    },
+    {
+      "id": "K260214",
+      "decisionDate": "2026-09-24",
+      "pages": 2,
+      "required": false,
+      "visualStatus": "official-text-inspected; screenshot-unavailable",
+      "priorSha256": null,
+      "priorBytes": null,
+      "anchors": [
+        {
+          "page": 1,
+          "terms": [
+            "K260214",
+            "Liquid Anti-Xa",
+            "STA R Max 3",
+            "compatible analyzer"
+          ]
+        }
+      ],
+      "scope": "FDA-authored review supports a compatibility modification only, not a new composition observation. Separate applicant submission has express copying restriction. No 2011 composition transfer to 2026."
+    }
+  ],
+  "candidateFacts": [
+    {
+      "id": "candidate-fda-material-1",
+      "decision": "K061805",
+      "family": "STA Staclot dRVV Screen and Confirm (combined historical description)",
+      "material": "Russell's viper venom",
+      "role": "historical-component",
+      "referenceId": "mat-russell-viper-venom",
+      "page": 2,
+      "disposition": "held-until-original-and-independent-admission",
+      "exactRef": null,
+      "udi": null,
+      "currentFormulation": null,
+      "regulatoryAssessment": "not-assessed"
+    },
+    {
+      "id": "candidate-fda-material-2",
+      "decision": "K061805",
+      "family": "STA Staclot dRVV Screen and Confirm (combined historical description)",
+      "material": "Phospholipids",
+      "role": "historical-component",
+      "referenceId": "mat-phospholipids",
+      "page": 2,
+      "disposition": "held-until-original-and-independent-admission",
+      "exactRef": null,
+      "udi": null,
+      "currentFormulation": null,
+      "regulatoryAssessment": "not-assessed"
+    },
+    {
+      "id": "candidate-fda-material-3",
+      "decision": "K061805",
+      "family": "STA Staclot dRVV Screen and Confirm (combined historical description)",
+      "material": "Calcium (form not resolved)",
+      "role": "historical-component",
+      "referenceId": "mat-calcium",
+      "page": 2,
+      "disposition": "held-until-original-and-independent-admission",
+      "exactRef": null,
+      "udi": null,
+      "currentFormulation": null,
+      "regulatoryAssessment": "not-assessed"
+    },
+    {
+      "id": "candidate-fda-material-4",
+      "decision": "K061805",
+      "family": "STA Staclot dRVV Screen and Confirm (combined historical description)",
+      "material": "Heparin inhibitor (identity not resolved)",
+      "role": "historical-component",
+      "referenceId": "mat-heparin-inhibitor",
+      "page": 2,
+      "disposition": "held-until-original-and-independent-admission",
+      "exactRef": null,
+      "udi": null,
+      "currentFormulation": null,
+      "regulatoryAssessment": "not-assessed"
+    },
+    {
+      "id": "candidate-fda-material-5",
+      "decision": "K211485",
+      "family": "STA NeoPTimal",
+      "material": "Rabbit-derived thromboplastin",
+      "role": "historical-component",
+      "referenceId": "mat-rabbit-thromboplastin",
+      "page": 2,
+      "disposition": "held-until-original-and-independent-admission",
+      "exactRef": null,
+      "udi": null,
+      "currentFormulation": null,
+      "regulatoryAssessment": "not-assessed"
+    },
+    {
+      "id": "candidate-fda-material-6",
+      "decision": "K211485",
+      "family": "STA NeoPTimal",
+      "material": "Heparin inhibitor (identity not resolved)",
+      "role": "historical-component",
+      "referenceId": "mat-heparin-inhibitor",
+      "page": 2,
+      "disposition": "held-until-original-and-independent-admission",
+      "exactRef": null,
+      "udi": null,
+      "currentFormulation": null,
+      "regulatoryAssessment": "not-assessed"
+    },
+    {
+      "id": "candidate-fda-material-7",
+      "decision": "K211485",
+      "family": "STA NeoPTimal",
+      "material": "Calcium (form not resolved)",
+      "role": "historical-component",
+      "referenceId": "mat-calcium",
+      "page": 2,
+      "disposition": "held-until-original-and-independent-admission",
+      "exactRef": null,
+      "udi": null,
+      "currentFormulation": null,
+      "regulatoryAssessment": "not-assessed"
+    },
+    {
+      "id": "candidate-fda-material-8",
+      "decision": "K211485",
+      "family": "STA NeoPTimal",
+      "material": "Human plasma",
+      "role": "test-sample-not-component",
+      "referenceId": "mat-human-plasma",
+      "page": 2,
+      "disposition": "held-until-original-and-independent-admission",
+      "exactRef": null,
+      "udi": null,
+      "currentFormulation": null,
+      "regulatoryAssessment": "not-assessed"
+    }
+  ]
+}
