@@ -1,0 +1,360 @@
+{
+  "schema": 1,
+  "kind": "exploratory-production-preview-not-public",
+  "baselineCommit": "f0d83be44af2b3876655b9ec5ec2faf758cf99bf",
+  "browser": "Chromium 158.0.8127.0",
+  "conditions": {
+    "widths": [
+      320,
+      1440
+    ],
+    "height": 900,
+    "cpuSlowdown": 4,
+    "latencyMs": 80,
+    "downMbps": 10,
+    "upMbps": 5,
+    "compression": "gzip",
+    "freshContextsPerBuildRouteAndWidth": 4
+  },
+  "offline": [
+    {
+      "variant": "baseline",
+      "width": 320,
+      "route": "evidence",
+      "lcpMs": 1848,
+      "encodedJsBytes": 1077058
+    },
+    {
+      "variant": "baseline",
+      "width": 320,
+      "route": "overview",
+      "lcpMs": 1584,
+      "encodedJsBytes": 1077058
+    },
+    {
+      "variant": "baseline",
+      "width": 1440,
+      "route": "evidence",
+      "lcpMs": 1780,
+      "encodedJsBytes": 1077058
+    },
+    {
+      "variant": "baseline",
+      "width": 1440,
+      "route": "overview",
+      "lcpMs": 1780,
+      "encodedJsBytes": 1077058
+    },
+    {
+      "variant": "split",
+      "width": 320,
+      "route": "evidence",
+      "lcpMs": 1208,
+      "encodedJsBytes": 779739
+    },
+    {
+      "variant": "split",
+      "width": 320,
+      "route": "overview",
+      "lcpMs": 1244,
+      "encodedJsBytes": 779739
+    },
+    {
+      "variant": "split",
+      "width": 1440,
+      "route": "evidence",
+      "lcpMs": 1216,
+      "encodedJsBytes": 779739
+    },
+    {
+      "variant": "split",
+      "width": 1440,
+      "route": "overview",
+      "lcpMs": 1248,
+      "encodedJsBytes": 779739
+    },
+    {
+      "variant": "split",
+      "width": 320,
+      "route": "evidence",
+      "lcpMs": 1280,
+      "encodedJsBytes": 779739
+    },
+    {
+      "variant": "split",
+      "width": 320,
+      "route": "overview",
+      "lcpMs": 1280,
+      "encodedJsBytes": 779739
+    },
+    {
+      "variant": "split",
+      "width": 1440,
+      "route": "evidence",
+      "lcpMs": 1236,
+      "encodedJsBytes": 779739
+    },
+    {
+      "variant": "split",
+      "width": 1440,
+      "route": "overview",
+      "lcpMs": 1196,
+      "encodedJsBytes": 779739
+    },
+    {
+      "variant": "baseline",
+      "width": 320,
+      "route": "evidence",
+      "lcpMs": 1588,
+      "encodedJsBytes": 1077058
+    },
+    {
+      "variant": "baseline",
+      "width": 320,
+      "route": "overview",
+      "lcpMs": 1616,
+      "encodedJsBytes": 1077058
+    },
+    {
+      "variant": "baseline",
+      "width": 1440,
+      "route": "evidence",
+      "lcpMs": 1504,
+      "encodedJsBytes": 1077058
+    },
+    {
+      "variant": "baseline",
+      "width": 1440,
+      "route": "overview",
+      "lcpMs": 1588,
+      "encodedJsBytes": 1077058
+    },
+    {
+      "variant": "baseline",
+      "width": 320,
+      "route": "evidence",
+      "lcpMs": 1532,
+      "encodedJsBytes": 1077058
+    },
+    {
+      "variant": "baseline",
+      "width": 320,
+      "route": "overview",
+      "lcpMs": 1576,
+      "encodedJsBytes": 1077058
+    },
+    {
+      "variant": "baseline",
+      "width": 1440,
+      "route": "evidence",
+      "lcpMs": 1548,
+      "encodedJsBytes": 1077058
+    },
+    {
+      "variant": "baseline",
+      "width": 1440,
+      "route": "overview",
+      "lcpMs": 1624,
+      "encodedJsBytes": 1077058
+    },
+    {
+      "variant": "split",
+      "width": 320,
+      "route": "evidence",
+      "lcpMs": 1200,
+      "encodedJsBytes": 779739
+    },
+    {
+      "variant": "split",
+      "width": 320,
+      "route": "overview",
+      "lcpMs": 1228,
+      "encodedJsBytes": 779739
+    },
+    {
+      "variant": "split",
+      "width": 1440,
+      "route": "evidence",
+      "lcpMs": 1260,
+      "encodedJsBytes": 779739
+    },
+    {
+      "variant": "split",
+      "width": 1440,
+      "route": "overview",
+      "lcpMs": 1184,
+      "encodedJsBytes": 779739
+    },
+    {
+      "variant": "split",
+      "width": 320,
+      "route": "evidence",
+      "lcpMs": 1172,
+      "encodedJsBytes": 779739
+    },
+    {
+      "variant": "split",
+      "width": 320,
+      "route": "overview",
+      "lcpMs": 1200,
+      "encodedJsBytes": 779739
+    },
+    {
+      "variant": "split",
+      "width": 1440,
+      "route": "evidence",
+      "lcpMs": 1236,
+      "encodedJsBytes": 779739
+    },
+    {
+      "variant": "split",
+      "width": 1440,
+      "route": "overview",
+      "lcpMs": 1216,
+      "encodedJsBytes": 779739
+    },
+    {
+      "variant": "baseline",
+      "width": 320,
+      "route": "evidence",
+      "lcpMs": 1548,
+      "encodedJsBytes": 1077058
+    },
+    {
+      "variant": "baseline",
+      "width": 320,
+      "route": "overview",
+      "lcpMs": 1752,
+      "encodedJsBytes": 1077058
+    },
+    {
+      "variant": "baseline",
+      "width": 1440,
+      "route": "evidence",
+      "lcpMs": 1636,
+      "encodedJsBytes": 1077058
+    },
+    {
+      "variant": "baseline",
+      "width": 1440,
+      "route": "overview",
+      "lcpMs": 1636,
+      "encodedJsBytes": 1077058
+    }
+  ],
+  "onlineFixture": [
+    {
+      "variant": "baseline",
+      "width": 320,
+      "lcpMs": 1896,
+      "visibleVectorReadyMs": 3045.5,
+      "visibleVectorFeatures": 2
+    },
+    {
+      "variant": "baseline",
+      "width": 1440,
+      "lcpMs": 2024,
+      "visibleVectorReadyMs": 2762.2999999998137,
+      "visibleVectorFeatures": 2
+    },
+    {
+      "variant": "split",
+      "width": 320,
+      "lcpMs": 1172,
+      "visibleVectorReadyMs": 2618.2999999998137,
+      "visibleVectorFeatures": 2
+    },
+    {
+      "variant": "split",
+      "width": 1440,
+      "lcpMs": 1420,
+      "visibleVectorReadyMs": 2647.100000000559,
+      "visibleVectorFeatures": 2
+    },
+    {
+      "variant": "split",
+      "width": 320,
+      "lcpMs": 1332,
+      "visibleVectorReadyMs": 2782.5,
+      "visibleVectorFeatures": 2
+    },
+    {
+      "variant": "split",
+      "width": 1440,
+      "lcpMs": 1356,
+      "visibleVectorReadyMs": 2508.4000000003725,
+      "visibleVectorFeatures": 2
+    },
+    {
+      "variant": "baseline",
+      "width": 320,
+      "lcpMs": 1544,
+      "visibleVectorReadyMs": 2482.699999999255,
+      "visibleVectorFeatures": 2
+    },
+    {
+      "variant": "baseline",
+      "width": 1440,
+      "lcpMs": 1864,
+      "visibleVectorReadyMs": 2628,
+      "visibleVectorFeatures": 2
+    },
+    {
+      "variant": "baseline",
+      "width": 320,
+      "lcpMs": 1580,
+      "visibleVectorReadyMs": 2562.2999999998137,
+      "visibleVectorFeatures": 2
+    },
+    {
+      "variant": "baseline",
+      "width": 1440,
+      "lcpMs": 1772,
+      "visibleVectorReadyMs": 2512.5999999996275,
+      "visibleVectorFeatures": 2
+    },
+    {
+      "variant": "split",
+      "width": 320,
+      "lcpMs": 1212,
+      "visibleVectorReadyMs": 2712.9000000003725,
+      "visibleVectorFeatures": 2
+    },
+    {
+      "variant": "split",
+      "width": 1440,
+      "lcpMs": 1504,
+      "visibleVectorReadyMs": 2757,
+      "visibleVectorFeatures": 2
+    },
+    {
+      "variant": "split",
+      "width": 320,
+      "lcpMs": 1276,
+      "visibleVectorReadyMs": 2667,
+      "visibleVectorFeatures": 2
+    },
+    {
+      "variant": "split",
+      "width": 1440,
+      "lcpMs": 1368,
+      "visibleVectorReadyMs": 2640.2999999998137,
+      "visibleVectorFeatures": 2
+    },
+    {
+      "variant": "baseline",
+      "width": 320,
+      "lcpMs": 1584,
+      "visibleVectorReadyMs": 2588.7000000001863,
+      "visibleVectorFeatures": 2
+    },
+    {
+      "variant": "baseline",
+      "width": 1440,
+      "lcpMs": 1768,
+      "visibleVectorReadyMs": 2502.4000000003725,
+      "visibleVectorFeatures": 2
+    }
+  ],
+  "gate": "current-build-guard-rejects-11-not-deployed"
+}
