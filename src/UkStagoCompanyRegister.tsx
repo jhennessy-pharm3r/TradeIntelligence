@@ -1,27 +1,69 @@
+import {useLayoutEffect,useRef} from 'react';
 import {routeHref,type Route} from './model';
-import {ukStagoEvidence,ukStagoEvidenceMode} from './uk-stago-company-register';
+import {ukHistoricalStagoEvidence,ukHistoricalStagoKey,ukStagoEvidence,ukStagoEvidenceMode} from './uk-stago-company-register';
 
 const auditLabels:Readonly<Record<string,string>>={
   'overview.html':'Companies House overview',
   'history.html':'Companies House incorporation index',
   'filing.pdf':'Companies House incorporation certificate, page 1',
+  'closing.html':'Trinity Biotech May 5 announcement (SEC EDGAR)',
+  'july.html':'Trinity Biotech July 29 results (SEC EDGAR)',
+  'fy2010.html':'Trinity Biotech FY2010 annual report (SEC EDGAR)',
 };
 const Dated=({date}:{date:string})=><time dateTime={date}>{date}</time>;
 
 export function UkStagoCompanyRegister({route}:{route:Route}){
   const mode=ukStagoEvidenceMode(route);
+  const old=ukHistoricalStagoEvidence(route);
+  const heading=useRef<HTMLHeadingElement>(null);
+  const opener=useRef<HTMLAnchorElement>(null);
+  const navigated=useRef(false);
+  useLayoutEffect(()=>{
+    if(!navigated.current)return;
+    if(old&&route.q===ukHistoricalStagoKey)heading.current?.focus();
+    else if(mode==='support'&&!route.q)opener.current?.focus();
+    else navigated.current=false;
+  },[old,route.q,mode]);
   if(mode==='none')return null;
   const view=ukStagoEvidence(route);
   const isEntry=mode==='entry';
   return <section className="ledger" aria-labelledby="uk-register-title">
     <p className="kicker">SUPPORTING SOURCE EVIDENCE · NOT IN PUBLISHED COUNTS</p>
     <h2 id="uk-register-title">United Kingdom company register evidence</h2>
-    {isEntry?<p>See one Companies House record and its separately documented incorporation and industry classification.</p>:
+    {isEntry?<p>See selected Companies House identity records and their documented dates.</p>:
       <p>Search here is a literal match on selected register fields. This evidence is separate from published findings, totals and exports.</p>}
     <p><a href={routeHref({...route,jurisdiction:isEntry?'GB':'',record:''})}>
       {isEntry?'View United Kingdom register evidence':'Return to all evidence jurisdictions'}
     </a></p>
-    {!isEntry&&(!view?<p className="empty">No selected UK register records match this search. This does not establish absence from the register.</p>:
+    {!isEntry&&!route.q&&<p><a ref={opener} href={routeHref({...route,q:ukHistoricalStagoKey})} onClick={e=>{
+      if(e.button===0&&!e.defaultPrevented&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)navigated.current=true;
+    }}>View historical TCOAG UK register evidence ({ukHistoricalStagoKey})</a></p>}
+    {!isEntry&&(old?<article className="catalogue-reader" aria-labelledby="uk-register-company">
+      <h3 id="uk-register-company" tabIndex={-1} ref={heading}>{old.ukRegister.registeredName}</h3>
+      <dl><dt>Company number</dt><dd>{old.ukRegister.companyNumber}</dd>
+        <dt>Companies House status at capture</dt><dd>{old.ukRegister.statusAtCapture} · captured <Dated date={old.retrievedOnUtc}/> UTC</dd>
+        <dt>Incorporated on</dt><dd><Dated date={old.ukRegister.incorporatedOn}/></dd>
+        <dt>Previous name as recorded</dt><dd>{old.ukRegister.priorName.name}, <Dated date={old.ukRegister.priorName.periodFrom}/> to <Dated date={old.ukRegister.priorName.periodTo}/>.</dd>
+        {old.indexEvents.flatMap(event=>{
+          if(event.indexType==='RESOLUTIONS'&&event.resolutionDate)return [<dt key="res-label">Name-change resolution (index description)</dt>,<dd key="res-date"><Dated date={event.resolutionDate}/></dd>];
+          if(event.indexType==='CONNOT')return [<dt key="name-label">Name-change notice filed</dt>,<dd key="name-date"><Dated date={event.indexedFilingDate}/></dd>];
+          if(event.indexType==='GAZ1(A)')return [<dt key="gaz-label">First voluntary strike-off notice indexed</dt>,<dd key="gaz-date"><Dated date={event.indexedFilingDate}/></dd>];
+          return [];
+        })}
+        <dt>Dissolved / final notice indexed</dt><dd><Dated date={old.ukRegister.dissolvedOn}/></dd>
+      </dl>
+      <p>This company number is separate from DIAGNOSTICA STAGO UK LTD (05335357). These register dates do not establish a physical site, operating history, or ownership.</p>
+      <h4>Separate seller-reported dates</h4>
+      <p>Trinity Biotech plc was the filer; SEC EDGAR hosts the filings. These statements do not verify an exact UK buyer or legal share-transfer date.</p>
+      <dl><dt>Closing announcement</dt><dd><Dated date={old.sellerReportedContext.closingAnnouncementDate}/>. The seller said the deal had closed, without an exact legal closing date.</dd>
+        <dt>Effective date reported for the product-line divestiture</dt><dd><Dated date={old.sellerReportedContext.productLineEffectiveDateReportedInJulyResults}/>, as reported in the revenue discussion published <Dated date={old.sellerReportedContext.julyResultsAnnouncementDate}/>.</dd>
+        <dt>Separate annual-report tax-accounting transfer</dt><dd><Dated date={old.sellerReportedContext.taxItemTransferDateReportedInFY2010}/>. Not the exact legal closing date.</dd>
+      </dl>
+      <p>Only selected facts are reproduced. <a href={old.companiesHouseReuse} target="_blank" rel="noreferrer">Companies House reuse guidance (new tab)</a> · <a href={old.secReuse} target="_blank" rel="noreferrer">SEC EDGAR reuse guidance (new tab)</a>.</p>
+      <ul>{old.officialLinks.map(source=><li key={source.fileName}>
+        <a href={source.url} target="_blank" rel="noreferrer">{source.fileName==='history.html'?'Companies House filing history':auditLabels[source.fileName]} (new tab)</a> · {source.locator}
+      </li>)}</ul>
+    </article>:!view?<p className="empty">No selected UK register records match this search. This does not establish absence from the register.</p>:
       <article className="catalogue-reader" aria-labelledby="uk-register-company">
         <h3 id="uk-register-company">{view.companyOverview.registeredNameAsDisplayed}</h3>
         <dl>

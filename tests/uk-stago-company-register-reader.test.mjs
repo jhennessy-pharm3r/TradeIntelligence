@@ -46,3 +46,29 @@ test('UK literal filters and scope cannot create canonical records or a partner,
     assert.deepEqual(evidenceExportRows(release,canonical),[]);
   }
 });
+
+test('historical TCOAG exact keys stay separate from the 05335357 control and all published facts',async()=>{
+  const {ukHistoricalStagoEvidence}=await import('../src/uk-stago-company-register.ts');
+  const receipt=JSON.parse(load('../lanes/c02-tcoag-uk-historical-register/receipt.json'));
+  const newRuntime=JSON.parse(load('../src/uk-tcoag-historical.runtime.json'));
+  const {retrievedOnUtc,ukRegister,indexEvents,sellerReportedContext,companiesHouseReuse,secReuse}=receipt;
+  assert.deepEqual(newRuntime,{retrievedOnUtc,ukRegister,indexEvents,sellerReportedContext,companiesHouseReuse,secReuse,
+    officialLinks:receipt.originals.filter(x=>x.fileName!=='peer.html').map(({fileName,url,locator})=>({fileName,url,locator}))});
+  assert.doesNotMatch(JSON.stringify(newRuntime),/exv10wc|sha256|address|postcode|\.pdf/i);
+  for(const q of ['04524238','TCOAG UK LIMITED','TRINITY BIOTECH (UK SALES) LIMITED']){
+    const found=ukHistoricalStagoEvidence({...route,q});
+    assert.equal(found.ukRegister.companyNumber,'04524238');
+    assert.equal(found.ukRegister.dissolvedOn,'2013-12-24');
+    assert.equal(found.sellerReportedContext.exactUKShareTransferOrLegalClosingDate,null);
+    assert.equal(found.sellerReportedContext.exactUKBuyerIdentifier,null);
+    assert.equal(ukStagoEvidence({...route,q}),undefined);
+    for(const page of ['organization','evidence']){
+      assert.deepEqual(selectClaims(release,{...route,page,q}),[]);
+      assert.deepEqual(evidenceExportRows(release,{...route,page,q}),[]);
+    }
+  }
+  for(const q of ['', '05335357','4524238','0452423','TCOAG','2010-04-30','2010-06-09','2245451'])
+    assert.equal(ukHistoricalStagoEvidence({...route,q}),undefined,q);
+  for(const x of [{jurisdiction:'US'},{jurisdiction:''},{record:'04524238'},{page:'evidence'},{page:'partners'}])
+    assert.equal(ukHistoricalStagoEvidence({...route,q:'04524238',...x}),undefined);
+});
