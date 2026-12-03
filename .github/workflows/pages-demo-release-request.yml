@@ -30,7 +30,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
-          import json, os, re, urllib.request
+          import json, os, re, time, urllib.request
           from pathlib import Path
           request = json.loads(Path('release-requests/public-demo.json').read_text())
           if set(request) != {'mode','source_commit','quality_run','manifest_sha256'}:
@@ -46,8 +46,14 @@ jobs:
               req = urllib.request.Request(api+path, headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
               with urllib.request.urlopen(req, timeout=30) as response:
                   return json.load(response)
-          result = get('/actions/runs/'+str(run))
-          if (result.get('name'),result.get('path'),result.get('event'),result.get('head_branch'),result.get('head_sha'),result.get('status'),result.get('conclusion')) != ('Quality','.github/workflows/quality.yml','push','main',source,'completed','success'):
+          for attempt in range(33):
+              result = get('/actions/runs/'+str(run))
+              if (result.get('name'),result.get('path'),result.get('event'),result.get('head_branch'),result.get('head_sha')) != ('Quality','.github/workflows/quality.yml','push','main',source):
+                  raise ValueError('Requested Quality run does not match the exact main commit')
+              if result.get('status') == 'completed': break
+              if attempt == 32: raise ValueError('Exact Quality run did not finish within the bounded release gate')
+              time.sleep(15)
+          if result.get('conclusion') != 'success':
               raise ValueError('Exact main-branch Quality run is not successful')
           if result['repository']['full_name'] != repo or result['head_repository']['full_name'] != repo:
               raise ValueError('Quality run belongs to another repository')
