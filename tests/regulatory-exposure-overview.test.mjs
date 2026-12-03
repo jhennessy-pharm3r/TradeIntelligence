@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {coverageFamilyMatrix,exposureSummary,filterExposureSources,sourceFamilies,regulatoryFamilies} from '../src/regulatory-exposure-overview.ts';
+import {coverageFamilyMatrix,exposureSummary,filterExposureSources,sourceFamilies,regulatoryFamilies,exposureInvestigationExport} from '../src/regulatory-exposure-overview.ts';
 import {regulatorySourceRows} from '../src/regulatory-source-register-data.ts';
 import {publicMaterialInputs} from '../src/public-material-receipt.ts';
 const release=JSON.parse(readFileSync(new URL('../public/data/release.json',import.meta.url)));
@@ -32,4 +32,20 @@ test('family coverage preserves authority pointer status and unassessed gaps',()
   assert.ok(ca.length>0&&ca.every(r=>r.jurisdiction==='CA'));
   const held=filterExposureSources(regulatorySourceRows,'US','','gap',true);
   assert.ok(held.length>0&&held.every(r=>r.coverage!=='replayed'&&r.priority==='P0'));
+});
+
+test('investigation queue exports exact filtered source slices with immutable receipts, no applicability or untrusted filter extras',()=>{
+  const filter={jurisdiction:'US',family:'human',status:'index',priorityOnly:true};
+  const result=exposureInvestigationExport(regulatorySourceRows,release.releaseId,{...filter,extra:'PRIVATE_SENTINEL'});
+  const expected=filterExposureSources(regulatorySourceRows,'US','human','index',true);
+  assert.ok(expected.length>0);
+  assert.equal(result.row_count,expected.length);
+  assert.deepEqual(result.rows.map(r=>r.id),expected.map(r=>r.id));
+  assert.equal(result.regulatory_assessment,'not-assessed');
+  assert.equal(result.release_id,release.releaseId);
+  assert.ok(result.rows.every(r=>r.families.includes('human')&&r.effectiveFrom===null&&r.effectiveThrough===null&&/\/blob\/[a-f0-9]{40}\//.test(r.receipt_url)));
+  assert.ok(!JSON.stringify(result).includes('PRIVATE_SENTINEL'));
+  assert.equal(exposureInvestigationExport(regulatorySourceRows,release.releaseId,{...filter,jurisdiction:'CA'}).row_count,0);
+  for(const override of [{jurisdiction:'PRIVATE_SENTINEL'},{family:'unknown'},{status:'unknown'},{priorityOnly:'false'}])
+    assert.equal(exposureInvestigationExport(regulatorySourceRows,release.releaseId,{...filter,...override}),null);
 });

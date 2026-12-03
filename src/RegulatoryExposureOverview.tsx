@@ -3,7 +3,8 @@ import type {Release} from './model';
 import type {PublicMaterialExample,PublicMaterialSource} from './material-assessment/material-assessment';
 import {regulatorySourceRows} from './regulatory-source-register-data';
 import {coverage,jurisdictions,sourceReceiptUrl,type SourceRow} from './regulatory-source-register';
-import {coverageFamilyMatrix,exposureSummary,filterExposureSources,regulatoryFamilies,sourceFamilies} from './regulatory-exposure-overview';
+import {coverageFamilyMatrix,exposureSummary,filterExposureSources,regulatoryFamilies,sourceFamilies,exposureInvestigationExport} from './regulatory-exposure-overview';
+import {materialRegisterHrefForRef} from './material-evidence';
 import {publicWorkspaceUrl} from './public-workspaces';
 import './regulatory-exposure-overview.css';
 
@@ -26,6 +27,13 @@ export function RegulatoryExposureOverview({release,examples,source}:{release:Re
   const [panel,setPanel]=useState<Panel>('gaps'),[jurisdiction,setJurisdiction]=useState(''),[family,setFamily]=useState(''),[status,setStatus]=useState('gap'),[priority,setPriority]=useState(false);
   const summary=useMemo(()=>exposureSummary(release,regulatorySourceRows,examples,source),[release,examples,source]);
   const scoped=useMemo(()=>filterExposureSources(regulatorySourceRows,jurisdiction,family,status,priority),[jurisdiction,family,status,priority]);
+  const downloadQueue=()=>{
+    const data=exposureInvestigationExport(regulatorySourceRows,release.releaseId,{jurisdiction,family,status,priorityOnly:priority});
+    if(!data||!data.row_count)return;
+    const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));
+    const a=document.createElement('a');a.href=url;a.download='public-regulatory-investigation-queue.json';
+    document.body.append(a);a.click();a.remove();window.setTimeout(()=>URL.revokeObjectURL(url),5000);
+  };
   const matrix=useMemo(()=>coverageFamilyMatrix(filterExposureSources(regulatorySourceRows,jurisdiction,'','',false)),[jurisdiction]);
   const latest=regulatorySourceRows.filter(r=>r.reviewedOn).sort((a,b)=>(b.reviewedOn??'').localeCompare(a.reviewedOn??'')).slice(0,6);
   const open=(next:Panel,opts:{family?:string;status?:string;priority?:boolean;resetJurisdiction?:boolean}={})=>{
@@ -46,7 +54,7 @@ export function RegulatoryExposureOverview({release,examples,source}:{release:Re
       <p>Identify documented material evidence, relevant source context and the missing inputs for a qualified assessment.</p></div>
       <a className="rex-primary" rel="noreferrer" href={publicWorkspaceUrl(window.location.href,'material-assessment')}>Open assessment workspace</a></div>
     <div className="rex-metrics">{metrics.map(m=><button type="button" key={m.label} onClick={m.action}><strong>{m.value}</strong><span>{m.label}</span><small>{m.note}</small></button>)}</div>
-    <div className="rex-grid"><div className="rex-card"><div className="rex-heading"><div><h3>Coverage across regulatory families</h3><p>Source slices only · families can overlap. These local filters do not change the dashboard evidence filters.</p></div>
+    <div className="rex-grid"><div className="rex-card"><div className="rex-heading"><div><h3>Coverage across regulatory families</h3><p>Source slices only · families can overlap. The matrix follows source jurisdiction; family, coverage and P0 filters narrow the investigation list below. Dashboard KPIs describe all reviewed jurisdictions.</p></div>
       <label><span id={id+'source-jurisdiction-label'}>Source jurisdiction</span><select aria-labelledby={id+'source-jurisdiction-label'} value={jurisdiction} onChange={e=>setJurisdiction(e.target.value)}><option value="">All reviewed jurisdictions</option>{[...new Set(regulatorySourceRows.map(r=>r.jurisdiction))].sort().map(j=><option key={j} value={j}>{jurisdictions[j]}</option>)}</select></label></div>
       <div className="rex-family-list">{matrix.map(row=><button type="button" key={row.id} onClick={()=>open('sources',{family:row.id})} aria-label={row.label+': '+row.rows.length+' source slices'}>
         <span>{row.label}</span><span className="rex-bar" aria-hidden="true">{row.rows.length>0&&<><i style={{width:(row.counts.replayed/row.rows.length*100)+'%'}}/><b style={{width:((row.rows.length-row.counts.replayed)/row.rows.length*100)+'%'}}/></>}</span><strong>{row.rows.length}</strong></button>)}</div>
@@ -64,10 +72,10 @@ export function RegulatoryExposureOverview({release,examples,source}:{release:Re
         <div className="rex-filters"><label>Regulatory family<select value={family} onChange={e=>setFamily(e.target.value)}><option value="">All source context</option>{regulatoryFamilies.map(([key,label])=><option key={key} value={key}>{label}</option>)}<option value="other">Other source context</option></select></label>
         <label>Source coverage state<select value={status} onChange={e=>setStatus(e.target.value)}><option value="">All states</option><option value="gap">Other than original checked</option>{Object.entries(coverage).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>
         <label className="rex-check"><input type="checkbox" checked={priority} onChange={e=>setPriority(e.target.checked)}/> P0 only</label><button type="button" onClick={()=>{setJurisdiction('');setFamily('');setStatus('');setPriority(false);}}>Clear overview filters</button></div>
-        <p role="status">{scoped.length} of {regulatorySourceRows.length} source slices shown. Coverage and legal applicability are separate.</p><SourceList rows={scoped}/></>}
+        <div className="rex-queue-actions"><p role="status">{scoped.length} of {regulatorySourceRows.length} source slices shown. Coverage and legal applicability are separate.</p><button type="button" disabled={!scoped.length} onClick={downloadQueue}>Download investigation JSON</button></div><SourceList rows={scoped}/></>}
       {panel==='materials'&&<><p>These two cohorts have different evidence grains. No association between a generic material example and Stago is inferred. Source jurisdiction selection does not filter the generic example inventory or the indexed hardware cohort.</p>
         <h4>Stago accessory material evidence · indexed, not original bytes</h4>
-        {summary.hardware.length?<div className="rex-material-list">{summary.hardware.map(r=><div key={r.id}><strong>{r.cells.material} · REF {r.cells.ref}</strong><span>{r.cells.product} · {r.cells.component}</span><small>{r.cells.locator} · grade and revision date not established</small>{r.detail&&<a href={r.detail.href}>Open exact product evidence</a>}</div>)}</div>:<p>No eligible indexed accessory evidence in this release.</p>}
+        {summary.hardware.length?<div className="rex-material-list">{summary.hardware.map(r=><div key={r.id}><strong>{r.cells.material} · REF {r.cells.ref}</strong><span>{r.cells.product} · {r.cells.component}</span><small>{r.cells.locator} · grade and revision date not established</small>{r.detail&&<a href={r.detail.href}>Open exact product evidence</a>}{typeof r.cells.ref==='string'&&materialRegisterHrefForRef(r.cells.ref)&&<a href={materialRegisterHrefForRef(r.cells.ref)}>Investigate REF {r.cells.ref} readiness</a>}</div>)}</div>:<p>No eligible indexed accessory evidence in this release.</p>}
         <h4>Generic published examples · no product association</h4>
         <div className="rex-material-list">{summary.knownMaterials.map(m=><div key={m.id}><strong>{m.name}</strong><span>{m.family}</span><small>{m.witness?.dateKind}: {m.witness?.date}</small>{m.witness&&<a href={m.witness.url} target="_blank" rel="noreferrer">Official material reference (new tab)</a>}</div>)}</div></>}
       {panel==='assessments'&&<><p className="rex-empty"><strong>Not assessed.</strong> The current public release contains no admitted product-specific material-to-rule assessment table. Generic source references do not establish a requirement, authorization or noncompliance.</p>

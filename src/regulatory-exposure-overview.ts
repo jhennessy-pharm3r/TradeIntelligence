@@ -1,6 +1,6 @@
 import {materialEvidence} from './material-evidence.ts';
 import {preparePublicMaterials,type PublicMaterialExample,type PublicMaterialSource} from './material-assessment/material-assessment.ts';
-import {coverage,type SourceRow} from './regulatory-source-register.ts';
+import {coverage,fields,jurisdictions,registerAsOf,registerLimit,registerVersion,sourceReceiptUrl,type SourceRow} from './regulatory-source-register.ts';
 import type {Release} from './model.ts';
 
 export const regulatoryFamilies=[
@@ -50,4 +50,19 @@ export function filterExposureSources(sources:readonly SourceRow[],jurisdiction:
   return sources.filter(r=>(!jurisdiction||r.jurisdiction===jurisdiction)&&
     (!family||(family==='other'?sourceFamilies(r).length===0:sourceFamilies(r).some(f=>f===family)))&&
     (!status||(status==='gap'?r.coverage!=='replayed':r.coverage===status))&&(!priorityOnly||r.priority==='P0'));
+}
+
+export type ExposureQueueFilter={jurisdiction:string;family:string;status:string;priorityOnly:boolean};
+// Recompute from the validated public catalogue rather than trusting displayed row IDs.
+export function exposureInvestigationExport(sources:readonly SourceRow[],releaseId:string,filter:ExposureQueueFilter){
+  const {jurisdiction,family,status,priorityOnly}=filter;
+  if((jurisdiction&&!Object.hasOwn(jurisdictions,jurisdiction))||
+     (family&&family!=='other'&&!regulatoryFamilies.some(([key])=>key===family))||
+     (status&&status!=='gap'&&!Object.hasOwn(coverage,status))||typeof priorityOnly!=='boolean')return null;
+  const selected=filterExposureSources(sources,jurisdiction,family,status,priorityOnly);
+  return {schema:'public-regulatory-investigation-v1',release_id:releaseId,
+    source_register:{version:registerVersion,as_of:registerAsOf},grain:'one selected public reference-source slice',
+    filters:{jurisdiction:jurisdiction||null,family:family||null,coverage:status||null,priority_only:priorityOnly},
+    row_count:selected.length,regulatory_assessment:'not-assessed',limit:registerLimit,
+    rows:selected.map(r=>({...Object.fromEntries(fields.map(k=>[k,r[k]])),families:sourceFamilies(r),receipt_url:sourceReceiptUrl(r.receipt)}))};
 }
