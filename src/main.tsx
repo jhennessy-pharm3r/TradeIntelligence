@@ -154,9 +154,10 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
     const href=carryAnalysisParams(dashboardRouteHref(parseRoute(location.hash),value),location.hash);
     if(href!==location.hash)location.hash=href;
   };
+  const atlasScope=<p className={atlasWorkspace?'atlas-workspace-geography':undefined}><strong>Atlas geography {geography?'· '+countryName(geography):atlasWorkspace?'· all countries in scope':'· all selected layers'}</strong>. {!atlasWorkspace&&'This selection narrows eligible map roles and their table. Canonical charts and registers use the separate evidence jurisdiction and search controls.'}</p>;
   const atlas=release&&atlasIsAvailable(route.page)&&!route.record?<div className="dashboard-atlas-boundary">
-    <p><strong>Atlas geography {geography?'· '+countryName(geography):'· all selected layers'}</strong>. This selection narrows eligible map roles and their table. Canonical charts and registers use the separate evidence jurisdiction and search controls.</p>
-    <GeographicAtlas release={release} route={route} country={geography} onCountryChange={selectGeography}/>
+    {!atlasWorkspace&&atlasScope}
+    <GeographicAtlas release={release} route={route} country={geography} onCountryChange={selectGeography} workspaceScope={atlasWorkspace?atlasScope:undefined}/>
   </div>:undefined;
   const relatedLink=(c:Release['claims'][number],label?:string)=>{
     const allowed=!!release&&selectClaims(release,{...route,page:c.topic}).some(x=>x.id===c.id);
@@ -169,16 +170,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
   const shellPage=tariffMode?'tariffs':marketFilter?'market':publicWorkspace??route.page;
   const shellTitle=tariffMode?'Tariff reference intelligence':marketFilter?marketViewInfo(marketFilter.view).title:publicWorkspace?publicWorkspaces[publicWorkspace].title:atlasWorkspace?'Geographic workspace':sections[route.page];
   const sectionHref=(page:Route['page'])=>marketFilter||tariffMode||publicWorkspace?'#/'+page:layoutLink(page);
-  return <ApplicationShell active={shellPage} sectionHref={sectionHref} contextTitle={shellTitle} scopeTitle={publicWorkspace?'Public research':undefined} subPage={!publicWorkspace&&!marketFilter&&!tariffMode&&atlasWorkspace} researchWorkspaces={enabledWorkspaces} mainRef={mainNode} onMainClickCapture={onFindingLink}>
-          {tariffMode?<TariffCatalogue hash={dashboardHash}/>:marketFilter?<MarketIntelligence filter={marketFilter}/>:publicWorkspace?<PublicWorkspacePanel workspace={publicWorkspace} title={publicWorkspaceTitle} peerEnabled={enabledWorkspaces.length>1}>{workspacePanels[publicWorkspace]}</PublicWorkspacePanel>:<>
-          <PageHeading kicker="STAGO PUBLIC INTELLIGENCE" title={atlasWorkspace?'Geographic workspace':sections[route.page]} titleRef={workspaceTitle} focusable={atlasWorkspace}
-            description={atlasWorkspace?'Explore eligible country and address evidence without assuming a facility or trade route.':route.page==='overview'?'What public records show about Stago’s products, operations and trade. Follow each finding to its source, and see what is still unknown.':questions[route.page]}>
-          {!route.record&&!atlasWorkspace&&(route.page==='products'||route.page==='regulation'||route.page==='evidence')&&<PublicWorkspaceLinks page={route.page} enabled={enabledWorkspaces}/> }
-          {release&&atlasIsAvailable(route.page)&&!route.record&&!atlasWorkspace&&<a ref={workspaceEntry} className="atlas-view-link" href={writeAtlasWorkspace(dashboardHash,{workspace:true})}>Open geographic workspace</a>}</PageHeading>
-          {problem&&<div className="notice" role="alert"><strong>The evidence release could not be loaded.</strong> No records are shown until it passes validation. <button onClick={()=>retry(attempt+1)}>Try again</button></div>}
-          {!problem&&!release&&<p role="status">Loading the documented public release…</p>}
-          {release&&<>
-            <form className="filters" role="search" autoComplete="off" onSubmit={e=>{e.preventDefault();const input=searchInput.current;if(input)go({q:input.value.trim().slice(0,160)},true);}}>
+  const publishedFilters=<form className="filters" role="search" autoComplete="off" onSubmit={e=>{e.preventDefault();const input=searchInput.current;if(input)go({q:input.value.trim().slice(0,160)},true);}}>
               <label>Search published evidence<input ref={searchInput} value={searchText} autoComplete="off" maxLength={160} onChange={e=>setDraft(e.currentTarget.value)} placeholder="Product, applicant or record ID"/></label><button type="submit">Search</button>
               <label>Evidence jurisdiction<select value={route.jurisdiction} onChange={e=>go({jurisdiction:e.target.value})}><option value="">{route.page==='products'?'All evidence jurisdictions':'All in this release'}</option>
                 {jurisdictions.published.map(c=><option key={c} value={c}>{countryName(c)}</option>)}
@@ -190,10 +182,26 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
                 // Commit the cleared state before a following action can follow a stale scoped link.
                 go({q:'',jurisdiction:''},true);
               }}>Clear filters</a>}
-            </form>
+            </form>;
+  const heading=<PageHeading kicker="STAGO PUBLIC INTELLIGENCE" title={atlasWorkspace?'Geographic workspace':sections[route.page]} titleRef={workspaceTitle} focusable={atlasWorkspace}
+    description={atlasWorkspace?'Map public evidence, not operations or shipments.':route.page==='overview'?'What public records show about Stago’s products, operations and trade. Follow each finding to its source, and see what is still unknown.':questions[route.page]}>
+    {!route.record&&!atlasWorkspace&&(route.page==='products'||route.page==='regulation'||route.page==='evidence')&&<PublicWorkspaceLinks page={route.page} enabled={enabledWorkspaces}/>}
+    {release&&atlasIsAvailable(route.page)&&!route.record&&!atlasWorkspace&&<a ref={workspaceEntry} className="atlas-view-link" href={writeAtlasWorkspace(dashboardHash,{workspace:true})}>Open geographic workspace</a>}
+  </PageHeading>;
+  return <ApplicationShell active={shellPage} sectionHref={sectionHref} contextTitle={shellTitle} scopeTitle={publicWorkspace?'Public research':undefined} subPage={!publicWorkspace&&!marketFilter&&!tariffMode&&atlasWorkspace} researchWorkspaces={enabledWorkspaces} mainRef={mainNode} onMainClickCapture={onFindingLink}>
+          {tariffMode?<TariffCatalogue hash={dashboardHash}/>:marketFilter?<MarketIntelligence filter={marketFilter}/>:publicWorkspace?<PublicWorkspacePanel workspace={publicWorkspace} title={publicWorkspaceTitle} peerEnabled={enabledWorkspaces.length>1}>{workspacePanels[publicWorkspace]}</PublicWorkspacePanel>:<>
+          {atlasWorkspace?<div className="atlas-workspace-intro">{heading}</div>:heading}
+          {problem&&<div className="notice" role="alert"><strong>The evidence release could not be loaded.</strong> No records are shown until it passes validation. <button onClick={()=>retry(attempt+1)}>Try again</button></div>}
+          {!problem&&!release&&<p role="status">Loading the documented public release…</p>}
+          {release&&<>
+            {atlasWorkspace?<>{atlas}
+              <section className="atlas-global-evidence" aria-labelledby="atlas-global-evidence-title">
+                <h2 id="atlas-global-evidence-title">Published evidence filters</h2>
+                <p>Search and evidence jurisdiction filter source records. Atlas geography narrows the map and its evidence table separately.</p>
+                {publishedFilters}
+              </section>
+            </>:<>{publishedFilters}
 
-
-            {atlasWorkspace?atlas:<>
             {route.page==='regulation'&&!route.record&&<RegulatoryExposureOverview release={release} {...publicMaterialInputs(packagingReceipt)}/>}
             {route.page==='overview'&&<section className="brief" aria-label="Evidence at a glance">
               <div><p className="kicker">EVIDENCE AT A GLANCE</p><h2>What’s supported by public records?</h2><p>These counts describe the evidence in view, not Stago’s full footprint, portfolio, or trade activity.</p></div>
