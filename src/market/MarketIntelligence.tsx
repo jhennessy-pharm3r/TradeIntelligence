@@ -1,4 +1,5 @@
 import {useEffect,useMemo,useState} from 'react';
+import {marketBoundaryCodes} from '../atlas/AtlasMap';
 import {AtlasRenderer} from '../atlas/AtlasRenderer';
 import {categories,periods,parseMarket,marketHref,facts,select,summarize,csv,type MarketFilter,type MarketIndex,type Month,type Rank,type Period} from './market-model';
 import './market.css';
@@ -41,6 +42,7 @@ export function MarketIntelligence({filter}:{filter:MarketFilter}){
   const clear=()=>change({period:'',origin:'',fei:'',code:'',action:'',category:''});
   const mapValues=useMemo(()=>stats.maps.origin,[stats]);
   const mapped=useMemo(()=>new Set(mapValues.keys()),[mapValues]);
+  const unavailable=[...mapped].filter(c=>!marketBoundaryCodes.has(c));
   const chooseOrigin=(origin:string)=>change({origin:filter.origin===origin?'':origin});
   const mode=filter.view,dir=mode==='companies'?stats.ranks.company:stats.ranks.product;
   const q=local.trim().toLowerCase();
@@ -61,7 +63,7 @@ export function MarketIntelligence({filter}:{filter:MarketFilter}){
       </div>
       {(filter.fei||filter.code)&&<div className="market-chips">{filter.fei&&<button onClick={()=>change({fei:''})}>{name(filter.fei)} · FEI {filter.fei} ×</button>}{filter.code&&<button onClick={()=>change({code:''})}>{filter.code} · {product(filter.code)} ×</button>}</div>}
       <section className="market-kpis" aria-label="Market cohort metrics">{[['FDA product-line observations',stats.total],['Reported origins',stats.origins],['Reported manufacturer FEIs',stats.feis],['FDA commodity codes',stats.codes],['FDA refusals / detentions',stats.refusal]].map(([l,n])=><div key={l}><span>{l}</span><strong>{nf.format(Number(n))}</strong><small>Current filtered cohort</small></div>)}</section>
-      {(mode==='overview'||mode==='atlas')&&<section className="market-panel market-map geographic-atlas"><div className="market-panel-heading"><div><h2 id="market-map-title">Reported origin activity</h2><p id="market-map-description">Darker teal indicates more FDA lines, not customs origin or trade value. Select a country to filter the entire market workspace.</p></div>{mode==='overview'&&<a href={marketHref({...filter,view:'atlas'})}>Expand atlas ↗</a>}</div>
+      {(mode==='overview'||mode==='atlas')&&<section className="market-panel market-map geographic-atlas"><div className="market-panel-heading"><div><h2 id="market-map-title">Reported origin activity</h2><p id="market-map-description">Darker teal indicates more FDA lines, not customs origin or trade value. Select a country to filter the entire market workspace. {mapped.size-unavailable.length} of {mapped.size} reported origins have approximate Natural Earth boundaries. {unavailable.length>0&&<>Unmapped source codes: {unavailable.join(', ')}; retained in tables and totals.</>}</p></div>{mode==='overview'&&<a href={marketHref({...filter,view:'atlas'})}>Expand atlas ↗</a>}</div>
       <div className="market-map-grid"><div><AtlasRenderer countries={mapped} country={filter.origin} color="#407e79" countryValues={mapValues} expanded={mode==='atlas'} workspace={mode==='atlas'} regional={false} localPlaces={[]} points={[]} address="" onAddressSelect={()=>{}} onSelect={chooseOrigin} labelledBy="market-map-title" describedBy="market-map-description"/></div><Bars title="Leading reported origins" rows={stats.ranks.origin} label={country} onSelect={chooseOrigin}/></div></section>}
       {(mode==='overview'||mode==='atlas'||((mode==='companies'&&filter.fei)||(mode==='products'&&filter.code)))&&<div className="market-grid">
         <Bars title="Reported manufacturers" rows={stats.ranks.company} label={name} onSelect={fei=>change({fei,view:'companies'})}/>
