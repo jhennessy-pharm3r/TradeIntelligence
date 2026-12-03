@@ -3,6 +3,7 @@ import type {Claim,Release,Route} from './model';
 import {selectOrganizationAnalytics,type CorporateObservation,type ObservationDate,type OrganizationReference} from './organization-analytics';
 import {EvidenceRelationshipLinks} from './EvidenceRelationshipLinks';
 import './organization-analytics.css';
+import {StagoCorporateFootprint} from './StagoCorporateFootprint';
 import {OrganizationProcurement} from './organization-procurement/OrganizationProcurement';
 
 function EvidenceLink({row,place}:{row:OrganizationReference;place:string}){
@@ -72,6 +73,7 @@ export function OrganizationAnalytics({release,route,visible,hrefFor}:{
         {!bands.length&&<p className="org-analytics-empty">No type breakdown for these filters.</p>}
       </aside>
     </div>
+    <StagoCorporateFootprint release={release} route={route}/>
     <OrganizationProcurement route={route}/>
     <section className="org-analytics-relationships" aria-labelledby="org-analytics-relationships">
       <h3 id="org-analytics-relationships">Reported affiliations and address relationships</h3>

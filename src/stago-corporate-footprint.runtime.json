@@ -1,0 +1,597 @@
+{
+  "schemaVersion": 1,
+  "provenance": {
+    "upstreamCommit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+    "frozenRosterCommit": "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf",
+    "sourceSpecs": [
+      {
+        "path": "data/stago/corporate_history.json",
+        "blob": "1969efb8577989319e4d92ca01eee88d776168b5"
+      },
+      {
+        "path": "data/stago/facility_registry.json",
+        "blob": "052586dcf01cafcd98b633f19fd85118e0169f7b"
+      },
+      {
+        "path": "data/stago/facility_candidate_feis.json",
+        "blob": "c32111118bbc485f1c7c729145874550c53c0a34"
+      }
+    ],
+    "targetSpecs": [
+      {
+        "path": "lanes/b-c-h-organization-eligibility/ledger.json",
+        "blob": "7066251c0ef23675e6ff102f5d74e03273e2e51e"
+      },
+      {
+        "path": "public/data/release.json",
+        "blob": "45d407b4fdaa1a9570653c8a5ff41c1a4aa0eee9"
+      }
+    ],
+    "checkedOn": "2026-12-03",
+    "method": "Manual inspection of issuer webpage content using public web retrieval. Factual paraphrase/administrative addresses only; no raw-byte original or current registry replay claimed. Corporate milestones are reported at year precision."
+  },
+  "counts": {
+    "corporateEvents": 14,
+    "corporateEventsWithExistingContext": 8,
+    "rosterRows": 41,
+    "issuerAddressObservations": 31,
+    "issuerAddressCountries": 20,
+    "rosterOnly": 3,
+    "heldIssuerAddress": 7,
+    "alternateLocations": 5,
+    "alternateLocationsMatched": 1,
+    "alternateLocationsHeld": 4,
+    "additionalFeiLeads": 5,
+    "additionalFeiLeadObservations": 9
+  },
+  "sources": {
+    "timeline": {
+      "url": "https://www.stago.com/stago-group/key-figures/",
+      "title": "Stago — corporate milestones"
+    },
+    "affiliates": {
+      "url": "https://www.stago.com/stago-group/stago-worldwide/worldwide-stago-affiliates/",
+      "title": "Stago — worldwide affiliates"
+    },
+    "production": {
+      "url": "https://www.stago.com/fr/le-groupe-stago/stago-dans-le-monde/unites-de-production/",
+      "title": "Stago — production directory (French)"
+    },
+    "rnd": {
+      "url": "https://www.stago.com/stago-group/stago-worldwide/research-development-centers/",
+      "title": "Stago — research and development directory"
+    },
+    "logistics": {
+      "url": "https://www.stago.com/stago-group/stago-worldwide/logistics-center/",
+      "title": "Stago — logistics directory"
+    },
+    "headquarters": {
+      "url": "https://www.stago.com/stago-group/stago-worldwide/headquarters/",
+      "title": "Stago — headquarters directory"
+    },
+    "regional": {
+      "url": "https://ksa.stago.com/about-stago/stago-anz-location-contact-details/manufacturing-plants/",
+      "title": "Stago regional site — manufacturing plants"
+    }
+  },
+  "events": [
+    {
+      "id": "corporate-event-1",
+      "sourceOrdinal": 1,
+      "year": 1945,
+      "entity": "Laboratoire Stago",
+      "fact": "Stago traces its founding in Paris to 1945.",
+      "source": "timeline",
+      "locator": "Milestones — 1945",
+      "relatedClaimIds": [],
+      "relation": "additional issuer milestone"
+    },
+    {
+      "id": "corporate-event-2",
+      "sourceOrdinal": 2,
+      "year": 1976,
+      "entity": "Diagnostica Stago",
+      "fact": "Stago reports the change of business name and focus to haemostasis in 1976.",
+      "source": "timeline",
+      "locator": "Milestones — 1976",
+      "relatedClaimIds": [],
+      "relation": "additional issuer milestone"
+    },
+    {
+      "id": "corporate-event-3",
+      "sourceOrdinal": 3,
+      "year": 1985,
+      "entity": "Diagnostica Stago Inc.",
+      "fact": "The group reports opening its US subsidiary in 1985.",
+      "source": "timeline",
+      "locator": "Milestones — 1985",
+      "relatedClaimIds": [
+        "org-stago-us"
+      ],
+      "relation": "same year and bounded event"
+    },
+    {
+      "id": "corporate-event-4",
+      "sourceOrdinal": 4,
+      "year": 1994,
+      "entity": "BioCytex",
+      "fact": "The group dates BioCytex joining it to 1994.",
+      "source": "timeline",
+      "locator": "Milestones — 1994",
+      "relatedClaimIds": [
+        "org-biocytex"
+      ],
+      "relation": "same year and bounded event"
+    },
+    {
+      "id": "corporate-event-5",
+      "sourceOrdinal": 5,
+      "year": 2000,
+      "entity": "Taverny",
+      "fact": "A reagent production unit at Taverny is recorded in the 2000 chronology.",
+      "source": "timeline",
+      "locator": "Milestones — 2000",
+      "relatedClaimIds": [],
+      "relation": "additional issuer milestone"
+    },
+    {
+      "id": "corporate-event-6",
+      "sourceOrdinal": 6,
+      "year": 2003,
+      "entity": "China affiliate",
+      "fact": "Stago reports establishing a subsidiary in China in 2003.",
+      "source": "timeline",
+      "locator": "Milestones — 2003",
+      "relatedClaimIds": [],
+      "relation": "additional issuer milestone"
+    },
+    {
+      "id": "corporate-event-7",
+      "sourceOrdinal": 7,
+      "year": 2009,
+      "entity": "DSRV Inc.",
+      "fact": "Stago dates the formation of DSRV in Clarkston to 2009, following acquisition of Life Diagnostics' diagnostic activity.",
+      "source": "timeline",
+      "locator": "Milestones — 2009",
+      "relatedClaimIds": [
+        "org-dsrv"
+      ],
+      "relation": "related group listing; not a matching dated transaction"
+    },
+    {
+      "id": "corporate-event-8",
+      "sourceOrdinal": 8,
+      "year": 2009,
+      "entity": "Synapse / Thrombinoscope",
+      "fact": "The group reports acquisition of Synapse and Thrombinoscope in 2009.",
+      "source": "timeline",
+      "locator": "Milestones — 2009",
+      "relatedClaimIds": [
+        "org-synapse"
+      ],
+      "relation": "existing claim covers Synapse only"
+    },
+    {
+      "id": "corporate-event-9",
+      "sourceOrdinal": 9,
+      "year": 2010,
+      "entity": "Tcoag Ireland Limited",
+      "fact": "The group dates Tcoag Ireland's formation following the Trinity coagulation-business purchase to 2010.",
+      "source": "timeline",
+      "locator": "Milestones — 2010",
+      "relatedClaimIds": [
+        "org-tcoag-ie",
+        "org-trinity-coagulation-assets"
+      ],
+      "relation": "same formation year plus separately scoped seller transaction"
+    },
+    {
+      "id": "corporate-event-10",
+      "sourceOrdinal": 10,
+      "year": 2017,
+      "entity": "HemoSonics LLC",
+      "fact": "The company reports buying HemoSonics in 2017.",
+      "source": "timeline",
+      "locator": "Milestones — 2017",
+      "relatedClaimIds": [
+        "org-hemosonics"
+      ],
+      "relation": "same year and bounded event"
+    },
+    {
+      "id": "corporate-event-11",
+      "sourceOrdinal": 11,
+      "year": 2017,
+      "entity": "Stago Türkiye",
+      "fact": "The chronology dates Albio becoming a group subsidiary to 2017.",
+      "source": "timeline",
+      "locator": "Milestones — 2017",
+      "relatedClaimIds": [
+        "org-tr-albio-subsidiary-2017",
+        "org-tr-direct-operations-2016"
+      ],
+      "relation": "separate subsidiary statement and prior operational milestone; no exact closing date"
+    },
+    {
+      "id": "corporate-event-12",
+      "sourceOrdinal": 12,
+      "year": 2018,
+      "entity": "Stago BioCare",
+      "fact": "The group reports establishing BioCare for point-of-care distribution in 2018.",
+      "source": "timeline",
+      "locator": "Milestones — 2018",
+      "relatedClaimIds": [],
+      "relation": "additional issuer milestone"
+    },
+    {
+      "id": "corporate-event-13",
+      "sourceOrdinal": 13,
+      "year": 2020,
+      "entity": "Stago KSA",
+      "fact": "The chronology identifies MediServ joining the group in 2020.",
+      "source": "timeline",
+      "locator": "Milestones — 2020",
+      "relatedClaimIds": [],
+      "relation": "additional issuer milestone"
+    },
+    {
+      "id": "corporate-event-14",
+      "sourceOrdinal": 14,
+      "year": 2026,
+      "entity": "Stago group",
+      "fact": "Stago identifies ARCHIMED as majority shareholder and La Caisse as minority shareholder in the 2026 change.",
+      "source": "timeline",
+      "locator": "Milestones — 2026",
+      "relatedClaimIds": [
+        "org-stago-ownership-shareholders-2026",
+        "org-stago-ownership-purchase-reported-2026",
+        "org-stago-ownership-authorization-2026"
+      ],
+      "relation": "same issuer year plus separate announcement and authorization; not an effective date"
+    }
+  ],
+  "addresses": [
+    {
+      "id": "STAGO-001",
+      "sourceOrdinal": 1,
+      "country": "US",
+      "name": "Diagnostica Stago Inc.",
+      "address": "5 Century Drive, Parsippany, NJ 07054",
+      "category": "Affiliate directory",
+      "source": "affiliates",
+      "locator": "United States",
+      "matchScope": "Manually reviewed issuer name and address core; no FEI or legal entity crosswalk"
+    },
+    {
+      "id": "STAGO-005",
+      "sourceOrdinal": 5,
+      "country": "FR",
+      "name": "Diagnostica Stago",
+      "address": "125 Avenue Louis Roche, 92230 Gennevilliers",
+      "category": "Production directory",
+      "source": "production",
+      "locator": "Instruments & consumables",
+      "matchScope": "Manually reviewed issuer name and address core; no FEI or legal entity crosswalk"
+    },
+    {
+      "id": "STAGO-006",
+      "sourceOrdinal": 6,
+      "country": "DE",
+      "name": "Tcoag Deutschland GmbH",
+      "address": "Lehbrinksweg 59, 32657 Lemgo",
+      "category": "Research and development directory",
+      "source": "rnd",
+      "locator": "Tcoag Deutschland GmbH",
+      "matchScope": "Manually reviewed issuer name and address core; no FEI or legal entity crosswalk"
+    },
+    {
+      "id": "STAGO-008",
+      "sourceOrdinal": 8,
+      "country": "FR",
+      "name": "Diagnostica Stago",
+      "address": "23-29 Rue Constantin Pecqueur, 95150 Taverny",
+      "category": "Production directory",
+      "source": "production",
+      "locator": "Reagents",
+      "matchScope": "Manually reviewed issuer name and address core; no FEI or legal entity crosswalk"
+    },
+    {
+      "id": "STAGO-009",
+      "sourceOrdinal": 9,
+      "country": "IE",
+      "name": "Tcoag Ireland Limited",
+      "address": "IDA Business Park, Southern Cross Road, Bray, Co. Wicklow",
+      "category": "Research and development directory; source does not state Irishtown",
+      "source": "rnd",
+      "locator": "Tcoag Ireland Limited",
+      "matchScope": "Manually reviewed issuer name and address core; no FEI or legal entity crosswalk"
+    },
+    {
+      "id": "STAGO-010",
+      "sourceOrdinal": 10,
+      "country": "US",
+      "name": "DSRV Inc.",
+      "address": "780 Park North Blvd., Suite 100, Clarkston, GA 30021",
+      "category": "Production directory",
+      "source": "production",
+      "locator": "DSRV Inc.",
+      "matchScope": "Manually reviewed issuer name and address core; no FEI or legal entity crosswalk"
+    },
+    {
+      "id": "STAGO-011",
+      "sourceOrdinal": 11,
+      "country": "CN",
+      "name": "Stago Diagnosis Technology (Tianjin) Co., Ltd.",
+      "address": "No. 208 Jing Si Road, Tianjin Airport Economic Area, 300308 Tianjin",
+      "category": "Production directory",
+      "source": "production",
+      "locator": "Stago Diagnosis Technology (Tianjin) Co., Ltd.",
+      "matchScope": "Manually reviewed issuer name and address core; no FEI or legal entity crosswalk"
+    },
+    {
+      "id": "STAGO-012",
+      "sourceOrdinal": 12,
+      "country": "FR",
+      "name": "Agro-Bio",
+      "address": "2 Allée de la Chavannerie, 45240 La Ferté-Saint-Aubin",
+      "category": "Production directory",
+      "source": "production",
+      "locator": "Agro-Bio",
+      "matchScope": "Manually reviewed issuer name and address core; no FEI or legal entity crosswalk"
+    },
+    {
+      "id": "STAGO-013",
+      "sourceOrdinal": 13,
+      "country": "FR",
+      "name": "BioCytex",
+      "address": "140 Chemin de l'Armée d'Afrique, 13010 Marseille",
+      "category": "Research and development directory",
+      "source": "rnd",
+      "locator": "Flow Cytometry",
+      "matchScope": "Manually reviewed issuer name and address core; no FEI or legal entity crosswalk"
+    },
+    {
+      "id": "STAGO-014",
+      "sourceOrdinal": 14,
+      "country": "NL",
+      "name": "Synapse",
+      "address": "Oxfordlaan 70, 6229 EV Maastricht",
+      "category": "Research and development directory",
+      "source": "rnd",
+      "locator": "Thrombin Generation",
+      "matchScope": "Manually reviewed issuer name and address core; no FEI or legal entity crosswalk"
+    },
+    {
+      "id": "STAGO-015",
+      "sourceOrdinal": 15,
+      "country": "FR",
+      "name": "Diagnostica Stago",
+      "address": "14-16 Avenue des Béthunes, 95310 Saint-Ouen-l'Aumône",
+      "category": "Logistics directory",
+      "source": "logistics",
+      "locator": "Diagnostica Stago",
+      "matchScope": "Manually reviewed issuer name and address core; no FEI or legal entity crosswalk"
+    },
+    {
+      "id": "STAGO-016",
+      "sourceOrdinal": 16,
+      "country": "US",
+      "name": "Diagnostica Stago Inc. Distribution",
+      "address": "330 Waterloo Valley Road, Mount Olive, NJ 07828",
+      "category": "Logistics directory; not DSRV's FDA record",
+      "source": "logistics",
+      "locator": "Diagnostica Stago Inc. Distribution",
+      "matchScope": "Manually reviewed issuer name and address core; no FEI or legal entity crosswalk"
+    },
+    {
+      "id": "STAGO-017",
+      "sourceOrdinal": 17,
+      "country": "FR",
+      "name": "Diagnostica Stago S.A.S.",
+      "address": "3 allée Thérésa, CS 10009, 92665 Asnières-sur-Seine Cedex",
+      "category": "Headquarters directory",
+      "source": "headquarters",
+      "locator": "Diagnostica Stago S.A.S.",
+      "matchScope": "Manually reviewed issuer name and address core; no FEI or legal entity crosswalk"
+    },
+    {
+      "id": "STAGO-019",
+      "sourceOrdinal": 19,
+      "country": "FR",
+      "name": "Agro-Bio",
+      "address": "Villeny, 41220 La Ferté-Saint-Cyr",
+      "category": "Regional production directory; undated additional address",
+      "source": "regional",
+      "locator": "Agro-Bio",
+      "matchScope": "Manually reviewed issuer name and address core; no FEI or legal entity crosswalk"
+    },
+    {
+      "id": "STAGO-024",
+      "sourceOrdinal": 24,
+      "country": "AU",
+      "name": "Diagnostica Stago Australia Pty Ltd",
+      "address": "351 Burwood Highway, Forest Hill, VIC 3131",
+      "category": "Affiliate directory",
+      "source": "affiliates",
+      "locator": "Australia / New Zealand",
+      "matchScope": "Manually reviewed issuer name and address core; no FEI or legal entity crosswalk"
+    },
+    {
+      "id": "STAGO-025",
+      "sourceOrdinal": 25,
+      "country": "AT",
+      "name": "Stago Österreich GmbH",
+      "address": "Wienerbergstraße 11, 1100 Wien",
+      "category": "Affiliate directory",
+      "source": "affiliates",
+      "locator": "Austria",
+      "matchScope": "Manually reviewed issuer name and address core; no FEI or legal entity crosswalk"
+    },
+    {
+      "id": "STAGO-026",
+      "sourceOrdinal": 26,
+      "country": "BR",
+      "name": "Stago Brasil",
+      "address": "Av. Eng. Luis Carlo Berrini 105, Ed. Berrini One, 28th floor, São Paulo 04571-010",
+      "category": "Affiliate directory; address spelling as reported",
+      "source": "affiliates",
+      "locator": "Brazil",
+      "matchScope": "Manually reviewed issuer name and address core; no FEI or legal entity crosswalk"
+    },
+    {
+      "id": "STAGO-027",
+      "sourceOrdinal": 27,
+      "country": "CA",
+      "name": "Diagnostica Stago Ltd/Ltée",
+      "address": "6790 Century Avenue, Suite 102, Mississauga, ON L5N 2V8",
+      "category": "Affiliate directory",
+      "source": "affiliates",
+      "locator": "Canada",
+      "matchScope": "Manually reviewed issuer name and address core; no FEI or legal entity crosswalk"
+    },
+    {
+      "id": "STAGO-028",
+      "sourceOrdinal": 28,
+      "country": "CN",
+      "name": "Beijing Stago Diagnosis Trading Co. Ltd",
+      "address": "Champ City Building, Floor 11, No. 12 Taiyanggong Middle Road, Beijing 100028",
+      "category": "Affiliate directory",
+      "source": "affiliates",
+      "locator": "China",
+      "matchScope": "Manually reviewed issuer name and address core; no FEI or legal entity crosswalk"
+    },
+    {
+      "id": "STAGO-029",
+      "sourceOrdinal": 29,
+      "country": "HK",
+      "name": "Diagnostica Stago Hong Kong Ltd",
+      "address": "Suite 1211, 12/F, 1111 King's Road, Taikoo Shing",
+      "category": "Affiliate directory",
+      "source": "affiliates",
+      "locator": "Asia East (Distribution Office)",
+      "matchScope": "Manually reviewed issuer name and address core; no FEI or legal entity crosswalk"
+    },
+    {
+      "id": "STAGO-030",
+      "sourceOrdinal": 30,
+      "country": "DE",
+      "name": "Stago Deutschland GmbH",
+      "address": "Cecilienallee 6-7, 40474 Düsseldorf",
+      "category": "Affiliate directory",
+      "source": "affiliates",
+      "locator": "Germany",
+      "matchScope": "Manually reviewed issuer name and address core; no FEI or legal entity crosswalk"
+    },
+    {
+      "id": "STAGO-031",
+      "sourceOrdinal": 31,
+      "country": "IN",
+      "name": "Stago India Private Ltd.",
+      "address": "Units 1005-1008, 10th Floor, IRIS Tech Park, Sector 48, Sohna Road, Gurugram 122018",
+      "category": "Affiliate directory",
+      "source": "affiliates",
+      "locator": "India",
+      "matchScope": "Manually reviewed issuer name and address core; no FEI or legal entity crosswalk"
+    },
+    {
+      "id": "STAGO-032",
+      "sourceOrdinal": 32,
+      "country": "IT",
+      "name": "Stago Italia S.R.L. unipersonale",
+      "address": "Via Giovanni Antonio Amadeo 59, 20134 Milano",
+      "category": "Affiliate directory",
+      "source": "affiliates",
+      "locator": "Italy",
+      "matchScope": "Manually reviewed issuer name and address core; no FEI or legal entity crosswalk"
+    },
+    {
+      "id": "STAGO-033",
+      "sourceOrdinal": 33,
+      "country": "AE",
+      "name": "Stago (Branch)",
+      "address": "Phase 5, Office 5EA-501, Dubai Airport Free Zone, P.O. Box 293859, Dubai",
+      "category": "Affiliate directory",
+      "source": "affiliates",
+      "locator": "Middle East (Distribution office)",
+      "matchScope": "Manually reviewed issuer name and address core; no FEI or legal entity crosswalk"
+    },
+    {
+      "id": "STAGO-034",
+      "sourceOrdinal": 34,
+      "country": "PT",
+      "name": "Stago Portugal - Unipessoal, Lda.",
+      "address": "Avenida do Forte 3, Edifício Suécia III, Piso -1, 2790-073 Carnaxide",
+      "category": "Affiliate directory",
+      "source": "affiliates",
+      "locator": "Portugal",
+      "matchScope": "Manually reviewed issuer name and address core; no FEI or legal entity crosswalk"
+    },
+    {
+      "id": "STAGO-035",
+      "sourceOrdinal": 35,
+      "country": "SA",
+      "name": "Stago K.S.A.",
+      "address": "4146 Al Imam Abdullah Ibn Saud Ibn Abdul Aziz Rd, Riyadh",
+      "category": "Affiliate directory",
+      "source": "affiliates",
+      "locator": "Saudi Arabia",
+      "matchScope": "Manually reviewed issuer name and address core; no FEI or legal entity crosswalk"
+    },
+    {
+      "id": "STAGO-036",
+      "sourceOrdinal": 36,
+      "country": "ES",
+      "name": "Diagnostica Stago S.L.U.",
+      "address": "Plaza Europa 9-11, Planta 17, 08908 L'Hospitalet de Llobregat, Barcelona",
+      "category": "Affiliate directory",
+      "source": "affiliates",
+      "locator": "Spain",
+      "matchScope": "Manually reviewed issuer name and address core; no FEI or legal entity crosswalk"
+    },
+    {
+      "id": "STAGO-037",
+      "sourceOrdinal": 37,
+      "country": "CH",
+      "name": "Stago CH S.A.",
+      "address": "Sägereistrasse 20, 8152 Glattbrugg",
+      "category": "Affiliate directory",
+      "source": "affiliates",
+      "locator": "Switzerland",
+      "matchScope": "Manually reviewed issuer name and address core; no FEI or legal entity crosswalk"
+    },
+    {
+      "id": "STAGO-038",
+      "sourceOrdinal": 38,
+      "country": "NL",
+      "name": "Stago BNL B.V.",
+      "address": "Kanaalpark 140, 2321 JV Leiden",
+      "category": "Affiliate directory; repeated Belgium heading not counted again",
+      "source": "affiliates",
+      "locator": "The Netherlands",
+      "matchScope": "Manually reviewed issuer name and address core; no FEI or legal entity crosswalk"
+    },
+    {
+      "id": "STAGO-039",
+      "sourceOrdinal": 39,
+      "country": "TR",
+      "name": "Stago Türkiye",
+      "address": "İçerenköy Mah., Bahçelerarası Sk. No 43, Kat 2, Mete Plaza, Ataşehir, Istanbul 34752",
+      "category": "Affiliate directory",
+      "source": "affiliates",
+      "locator": "Turkey",
+      "matchScope": "Manually reviewed issuer name and address core; no FEI or legal entity crosswalk"
+    },
+    {
+      "id": "STAGO-040",
+      "sourceOrdinal": 40,
+      "country": "GB",
+      "name": "Diagnostica Stago UK Ltd",
+      "address": "2 Theale Lakes Business Park, Moulden Way, Theale RG7 4GB",
+      "category": "Affiliate directory",
+      "source": "affiliates",
+      "locator": "United Kingdom",
+      "matchScope": "Manually reviewed issuer name and address core; no FEI or legal entity crosswalk"
+    }
+  ],
+  "scope": "Issuer-reported corporate milestones and named business addresses, not a legal ownership hierarchy, registry validation, operating-site count, coordinate set, FDA registration or trade relationship. Current operation and effective dates are not established. Source-specific address observations and existing frozen roster evidence are separate."
+}

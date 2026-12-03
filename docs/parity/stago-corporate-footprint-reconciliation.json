@@ -1,0 +1,767 @@
+{
+  "schemaVersion": 1,
+  "provenance": {
+    "upstreamCommit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+    "frozenRosterCommit": "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf",
+    "sourceSpecs": [
+      {
+        "path": "data/stago/corporate_history.json",
+        "blob": "1969efb8577989319e4d92ca01eee88d776168b5"
+      },
+      {
+        "path": "data/stago/facility_registry.json",
+        "blob": "052586dcf01cafcd98b633f19fd85118e0169f7b"
+      },
+      {
+        "path": "data/stago/facility_candidate_feis.json",
+        "blob": "c32111118bbc485f1c7c729145874550c53c0a34"
+      }
+    ],
+    "targetSpecs": [
+      {
+        "path": "lanes/b-c-h-organization-eligibility/ledger.json",
+        "blob": "7066251c0ef23675e6ff102f5d74e03273e2e51e"
+      },
+      {
+        "path": "public/data/release.json",
+        "blob": "45d407b4fdaa1a9570653c8a5ff41c1a4aa0eee9"
+      }
+    ],
+    "checkedOn": "2026-12-03",
+    "method": "Manual inspection of issuer webpage content using public web retrieval. Factual paraphrase/administrative addresses only; no raw-byte original or current registry replay claimed. Corporate milestones are reported at year precision."
+  },
+  "counts": {
+    "corporateEvents": 14,
+    "corporateEventsWithExistingContext": 8,
+    "rosterRows": 41,
+    "issuerAddressObservations": 31,
+    "issuerAddressCountries": 20,
+    "rosterOnly": 3,
+    "heldIssuerAddress": 7,
+    "alternateLocations": 5,
+    "alternateLocationsMatched": 1,
+    "alternateLocationsHeld": 4,
+    "additionalFeiLeads": 5,
+    "additionalFeiLeadObservations": 9
+  },
+  "events": [
+    {
+      "sourceKey": "corporate-event-1",
+      "sourceOrdinal": 1,
+      "disposition": "reviewed-issuer-milestone",
+      "targetId": "corporate-event-1",
+      "relatedClaimIds": [],
+      "matchScope": "additional issuer milestone",
+      "route": "#/organization"
+    },
+    {
+      "sourceKey": "corporate-event-2",
+      "sourceOrdinal": 2,
+      "disposition": "reviewed-issuer-milestone",
+      "targetId": "corporate-event-2",
+      "relatedClaimIds": [],
+      "matchScope": "additional issuer milestone",
+      "route": "#/organization"
+    },
+    {
+      "sourceKey": "corporate-event-3",
+      "sourceOrdinal": 3,
+      "disposition": "reviewed-issuer-milestone",
+      "targetId": "corporate-event-3",
+      "relatedClaimIds": [
+        "org-stago-us"
+      ],
+      "matchScope": "same year and bounded event",
+      "route": "#/organization"
+    },
+    {
+      "sourceKey": "corporate-event-4",
+      "sourceOrdinal": 4,
+      "disposition": "reviewed-issuer-milestone",
+      "targetId": "corporate-event-4",
+      "relatedClaimIds": [
+        "org-biocytex"
+      ],
+      "matchScope": "same year and bounded event",
+      "route": "#/organization"
+    },
+    {
+      "sourceKey": "corporate-event-5",
+      "sourceOrdinal": 5,
+      "disposition": "reviewed-issuer-milestone",
+      "targetId": "corporate-event-5",
+      "relatedClaimIds": [],
+      "matchScope": "additional issuer milestone",
+      "route": "#/organization"
+    },
+    {
+      "sourceKey": "corporate-event-6",
+      "sourceOrdinal": 6,
+      "disposition": "reviewed-issuer-milestone",
+      "targetId": "corporate-event-6",
+      "relatedClaimIds": [],
+      "matchScope": "additional issuer milestone",
+      "route": "#/organization"
+    },
+    {
+      "sourceKey": "corporate-event-7",
+      "sourceOrdinal": 7,
+      "disposition": "reviewed-issuer-milestone",
+      "targetId": "corporate-event-7",
+      "relatedClaimIds": [
+        "org-dsrv"
+      ],
+      "matchScope": "related group listing; not a matching dated transaction",
+      "route": "#/organization"
+    },
+    {
+      "sourceKey": "corporate-event-8",
+      "sourceOrdinal": 8,
+      "disposition": "reviewed-issuer-milestone",
+      "targetId": "corporate-event-8",
+      "relatedClaimIds": [
+        "org-synapse"
+      ],
+      "matchScope": "existing claim covers Synapse only",
+      "route": "#/organization"
+    },
+    {
+      "sourceKey": "corporate-event-9",
+      "sourceOrdinal": 9,
+      "disposition": "reviewed-issuer-milestone",
+      "targetId": "corporate-event-9",
+      "relatedClaimIds": [
+        "org-tcoag-ie",
+        "org-trinity-coagulation-assets"
+      ],
+      "matchScope": "same formation year plus separately scoped seller transaction",
+      "route": "#/organization"
+    },
+    {
+      "sourceKey": "corporate-event-10",
+      "sourceOrdinal": 10,
+      "disposition": "reviewed-issuer-milestone",
+      "targetId": "corporate-event-10",
+      "relatedClaimIds": [
+        "org-hemosonics"
+      ],
+      "matchScope": "same year and bounded event",
+      "route": "#/organization"
+    },
+    {
+      "sourceKey": "corporate-event-11",
+      "sourceOrdinal": 11,
+      "disposition": "reviewed-issuer-milestone",
+      "targetId": "corporate-event-11",
+      "relatedClaimIds": [
+        "org-tr-albio-subsidiary-2017",
+        "org-tr-direct-operations-2016"
+      ],
+      "matchScope": "separate subsidiary statement and prior operational milestone; no exact closing date",
+      "route": "#/organization"
+    },
+    {
+      "sourceKey": "corporate-event-12",
+      "sourceOrdinal": 12,
+      "disposition": "reviewed-issuer-milestone",
+      "targetId": "corporate-event-12",
+      "relatedClaimIds": [],
+      "matchScope": "additional issuer milestone",
+      "route": "#/organization"
+    },
+    {
+      "sourceKey": "corporate-event-13",
+      "sourceOrdinal": 13,
+      "disposition": "reviewed-issuer-milestone",
+      "targetId": "corporate-event-13",
+      "relatedClaimIds": [],
+      "matchScope": "additional issuer milestone",
+      "route": "#/organization"
+    },
+    {
+      "sourceKey": "corporate-event-14",
+      "sourceOrdinal": 14,
+      "disposition": "reviewed-issuer-milestone",
+      "targetId": "corporate-event-14",
+      "relatedClaimIds": [
+        "org-stago-ownership-shareholders-2026",
+        "org-stago-ownership-purchase-reported-2026",
+        "org-stago-ownership-authorization-2026"
+      ],
+      "matchScope": "same issuer year plus separate announcement and authorization; not an effective date",
+      "route": "#/organization"
+    }
+  ],
+  "facilities": [
+    {
+      "sourceKey": "facility-registry:STAGO-001",
+      "sourceOrdinal": 1,
+      "rosterId": "STAGO-001",
+      "rosterDisposition": "supported_at_administrative_grain",
+      "rosterRoute": "#/organization?q=STAGO-001",
+      "rosterEvidenceRefs": [
+        "us-fda:fei:2245451"
+      ],
+      "disposition": "issuer-address-observation-and-existing-roster",
+      "reason": "Separate issuer business-address fact; frozen roster disposition unchanged.",
+      "issuerAddressId": "STAGO-001"
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-002",
+      "sourceOrdinal": 2,
+      "rosterId": "STAGO-002",
+      "rosterDisposition": "supported_at_administrative_grain",
+      "rosterRoute": "#/organization?q=STAGO-002",
+      "rosterEvidenceRefs": [
+        "us-fda:fei:3014240198"
+      ],
+      "disposition": "existing-roster-only",
+      "reason": "Separate verified administrative/historical context in existing roster; no new issuer-address claim.",
+      "issuerAddressId": null
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-003",
+      "sourceOrdinal": 3,
+      "rosterId": "STAGO-003",
+      "rosterDisposition": "supported_at_administrative_grain",
+      "rosterRoute": "#/organization?q=STAGO-003",
+      "rosterEvidenceRefs": [
+        "us-fda:fei:3004737529"
+      ],
+      "disposition": "existing-roster-only",
+      "reason": "Separate verified administrative/historical context in existing roster; no new issuer-address claim.",
+      "issuerAddressId": null
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-004",
+      "sourceOrdinal": 4,
+      "rosterId": "STAGO-004",
+      "rosterDisposition": "held_or_unavailable",
+      "rosterRoute": "#/organization?q=STAGO-004",
+      "rosterEvidenceRefs": [],
+      "disposition": "held-issuer-address-check",
+      "reason": "No eligible fresh issuer-address witness; preserve roster disposition.",
+      "issuerAddressId": null
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-005",
+      "sourceOrdinal": 5,
+      "rosterId": "STAGO-005",
+      "rosterDisposition": "supported_at_administrative_grain",
+      "rosterRoute": "#/organization?q=STAGO-005",
+      "rosterEvidenceRefs": [
+        "us-fda:fei:3001573851"
+      ],
+      "disposition": "issuer-address-observation-and-existing-roster",
+      "reason": "Separate issuer business-address fact; frozen roster disposition unchanged.",
+      "issuerAddressId": "STAGO-005"
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-006",
+      "sourceOrdinal": 6,
+      "rosterId": "STAGO-006",
+      "rosterDisposition": "supported_at_administrative_grain",
+      "rosterRoute": "#/organization?q=STAGO-006",
+      "rosterEvidenceRefs": [
+        "us-fda:fei:3003943960"
+      ],
+      "disposition": "issuer-address-observation-and-existing-roster",
+      "reason": "Separate issuer business-address fact; frozen roster disposition unchanged.",
+      "issuerAddressId": "STAGO-006"
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-007",
+      "sourceOrdinal": 7,
+      "rosterId": "STAGO-007",
+      "rosterDisposition": "historical_or_context_only",
+      "rosterRoute": "#/organization?q=STAGO-007",
+      "rosterEvidenceRefs": [
+        "us-fda:fei:3009022753:refusal",
+        "ie-cro:company:482053"
+      ],
+      "disposition": "existing-roster-only",
+      "reason": "Separate verified administrative/historical context in existing roster; no new issuer-address claim.",
+      "issuerAddressId": null
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-008",
+      "sourceOrdinal": 8,
+      "rosterId": "STAGO-008",
+      "rosterDisposition": "supported_at_administrative_grain",
+      "rosterRoute": "#/organization?q=STAGO-008",
+      "rosterEvidenceRefs": [
+        "us-fda:fei:3003565434"
+      ],
+      "disposition": "issuer-address-observation-and-existing-roster",
+      "reason": "Separate issuer business-address fact; frozen roster disposition unchanged.",
+      "issuerAddressId": "STAGO-008"
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-009",
+      "sourceOrdinal": 9,
+      "rosterId": "STAGO-009",
+      "rosterDisposition": "supported_at_administrative_grain",
+      "rosterRoute": "#/organization?q=STAGO-009",
+      "rosterEvidenceRefs": [
+        "us-fda:fei:3008386529",
+        "ie-cro:company:482053"
+      ],
+      "disposition": "issuer-address-observation-and-existing-roster",
+      "reason": "Separate issuer business-address fact; frozen roster disposition unchanged.",
+      "issuerAddressId": "STAGO-009"
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-010",
+      "sourceOrdinal": 10,
+      "rosterId": "STAGO-010",
+      "rosterDisposition": "not_admitted",
+      "rosterRoute": "#/organization?q=STAGO-010",
+      "rosterEvidenceRefs": [],
+      "disposition": "issuer-address-observation-and-existing-roster",
+      "reason": "Separate issuer business-address fact; frozen roster disposition unchanged.",
+      "issuerAddressId": "STAGO-010"
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-011",
+      "sourceOrdinal": 11,
+      "rosterId": "STAGO-011",
+      "rosterDisposition": "not_admitted",
+      "rosterRoute": "#/organization?q=STAGO-011",
+      "rosterEvidenceRefs": [],
+      "disposition": "issuer-address-observation-and-existing-roster",
+      "reason": "Separate issuer business-address fact; frozen roster disposition unchanged.",
+      "issuerAddressId": "STAGO-011"
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-012",
+      "sourceOrdinal": 12,
+      "rosterId": "STAGO-012",
+      "rosterDisposition": "supported_at_administrative_grain",
+      "rosterRoute": "#/organization?q=STAGO-012",
+      "rosterEvidenceRefs": [
+        "fr-sirene:siret:30457843800026"
+      ],
+      "disposition": "issuer-address-observation-and-existing-roster",
+      "reason": "Separate issuer business-address fact; frozen roster disposition unchanged.",
+      "issuerAddressId": "STAGO-012"
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-013",
+      "sourceOrdinal": 13,
+      "rosterId": "STAGO-013",
+      "rosterDisposition": "supported_at_administrative_grain",
+      "rosterRoute": "#/organization?q=STAGO-013",
+      "rosterEvidenceRefs": [
+        "fr-sirene:siret:34789798500045"
+      ],
+      "disposition": "issuer-address-observation-and-existing-roster",
+      "reason": "Separate issuer business-address fact; frozen roster disposition unchanged.",
+      "issuerAddressId": "STAGO-013"
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-014",
+      "sourceOrdinal": 14,
+      "rosterId": "STAGO-014",
+      "rosterDisposition": "not_admitted",
+      "rosterRoute": "#/organization?q=STAGO-014",
+      "rosterEvidenceRefs": [],
+      "disposition": "issuer-address-observation-and-existing-roster",
+      "reason": "Separate issuer business-address fact; frozen roster disposition unchanged.",
+      "issuerAddressId": "STAGO-014"
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-015",
+      "sourceOrdinal": 15,
+      "rosterId": "STAGO-015",
+      "rosterDisposition": "historical_or_context_only",
+      "rosterRoute": "#/organization?q=STAGO-015",
+      "rosterEvidenceRefs": [
+        "fr-sirene:siret:30515140900086"
+      ],
+      "disposition": "issuer-address-observation-and-existing-roster",
+      "reason": "Separate issuer business-address fact; frozen roster disposition unchanged.",
+      "issuerAddressId": "STAGO-015"
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-016",
+      "sourceOrdinal": 16,
+      "rosterId": "STAGO-016",
+      "rosterDisposition": "not_admitted",
+      "rosterRoute": "#/organization?q=STAGO-016",
+      "rosterEvidenceRefs": [],
+      "disposition": "issuer-address-observation-and-existing-roster",
+      "reason": "Separate issuer business-address fact; frozen roster disposition unchanged.",
+      "issuerAddressId": "STAGO-016"
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-017",
+      "sourceOrdinal": 17,
+      "rosterId": "STAGO-017",
+      "rosterDisposition": "historical_or_context_only",
+      "rosterRoute": "#/organization?q=STAGO-017",
+      "rosterEvidenceRefs": [
+        "fr-sirene:siret:30515140900136"
+      ],
+      "disposition": "issuer-address-observation-and-existing-roster",
+      "reason": "Separate issuer business-address fact; frozen roster disposition unchanged.",
+      "issuerAddressId": "STAGO-017"
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-018",
+      "sourceOrdinal": 18,
+      "rosterId": "STAGO-018",
+      "rosterDisposition": "not_admitted",
+      "rosterRoute": "#/organization?q=STAGO-018",
+      "rosterEvidenceRefs": [],
+      "disposition": "held-issuer-address-check",
+      "reason": "No eligible fresh issuer-address witness; preserve roster disposition.",
+      "issuerAddressId": null
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-019",
+      "sourceOrdinal": 19,
+      "rosterId": "STAGO-019",
+      "rosterDisposition": "historical_or_context_only",
+      "rosterRoute": "#/organization?q=STAGO-019",
+      "rosterEvidenceRefs": [],
+      "disposition": "issuer-address-observation-and-existing-roster",
+      "reason": "Separate issuer business-address fact; frozen roster disposition unchanged.",
+      "issuerAddressId": "STAGO-019"
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-020",
+      "sourceOrdinal": 20,
+      "rosterId": "STAGO-020",
+      "rosterDisposition": "historical_or_context_only",
+      "rosterRoute": "#/organization?q=STAGO-020",
+      "rosterEvidenceRefs": [],
+      "disposition": "held-issuer-address-check",
+      "reason": "No eligible fresh issuer-address witness; preserve roster disposition.",
+      "issuerAddressId": null
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-021",
+      "sourceOrdinal": 21,
+      "rosterId": "STAGO-021",
+      "rosterDisposition": "not_admitted",
+      "rosterRoute": "#/organization?q=STAGO-021",
+      "rosterEvidenceRefs": [],
+      "disposition": "held-issuer-address-check",
+      "reason": "No eligible fresh issuer-address witness; preserve roster disposition.",
+      "issuerAddressId": null
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-022",
+      "sourceOrdinal": 22,
+      "rosterId": "STAGO-022",
+      "rosterDisposition": "historical_or_context_only",
+      "rosterRoute": "#/organization?q=STAGO-022",
+      "rosterEvidenceRefs": [
+        "fr-sirene:siret:51160398700021"
+      ],
+      "disposition": "held-issuer-address-check",
+      "reason": "No eligible fresh issuer-address witness; preserve roster disposition.",
+      "issuerAddressId": null
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-023",
+      "sourceOrdinal": 23,
+      "rosterId": "STAGO-023",
+      "rosterDisposition": "not_admitted",
+      "rosterRoute": "#/organization?q=STAGO-023",
+      "rosterEvidenceRefs": [],
+      "disposition": "held-issuer-address-check",
+      "reason": "No eligible fresh issuer-address witness; preserve roster disposition.",
+      "issuerAddressId": null
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-024",
+      "sourceOrdinal": 24,
+      "rosterId": "STAGO-024",
+      "rosterDisposition": "held_or_unavailable",
+      "rosterRoute": "#/organization?q=STAGO-024",
+      "rosterEvidenceRefs": [],
+      "disposition": "issuer-address-observation-and-existing-roster",
+      "reason": "Separate issuer business-address fact; frozen roster disposition unchanged.",
+      "issuerAddressId": "STAGO-024"
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-025",
+      "sourceOrdinal": 25,
+      "rosterId": "STAGO-025",
+      "rosterDisposition": "not_admitted",
+      "rosterRoute": "#/organization?q=STAGO-025",
+      "rosterEvidenceRefs": [],
+      "disposition": "issuer-address-observation-and-existing-roster",
+      "reason": "Separate issuer business-address fact; frozen roster disposition unchanged.",
+      "issuerAddressId": "STAGO-025"
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-026",
+      "sourceOrdinal": 26,
+      "rosterId": "STAGO-026",
+      "rosterDisposition": "not_admitted",
+      "rosterRoute": "#/organization?q=STAGO-026",
+      "rosterEvidenceRefs": [],
+      "disposition": "issuer-address-observation-and-existing-roster",
+      "reason": "Separate issuer business-address fact; frozen roster disposition unchanged.",
+      "issuerAddressId": "STAGO-026"
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-027",
+      "sourceOrdinal": 27,
+      "rosterId": "STAGO-027",
+      "rosterDisposition": "held_or_unavailable",
+      "rosterRoute": "#/organization?q=STAGO-027",
+      "rosterEvidenceRefs": [],
+      "disposition": "issuer-address-observation-and-existing-roster",
+      "reason": "Separate issuer business-address fact; frozen roster disposition unchanged.",
+      "issuerAddressId": "STAGO-027"
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-028",
+      "sourceOrdinal": 28,
+      "rosterId": "STAGO-028",
+      "rosterDisposition": "not_admitted",
+      "rosterRoute": "#/organization?q=STAGO-028",
+      "rosterEvidenceRefs": [],
+      "disposition": "issuer-address-observation-and-existing-roster",
+      "reason": "Separate issuer business-address fact; frozen roster disposition unchanged.",
+      "issuerAddressId": "STAGO-028"
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-029",
+      "sourceOrdinal": 29,
+      "rosterId": "STAGO-029",
+      "rosterDisposition": "not_admitted",
+      "rosterRoute": "#/organization?q=STAGO-029",
+      "rosterEvidenceRefs": [],
+      "disposition": "issuer-address-observation-and-existing-roster",
+      "reason": "Separate issuer business-address fact; frozen roster disposition unchanged.",
+      "issuerAddressId": "STAGO-029"
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-030",
+      "sourceOrdinal": 30,
+      "rosterId": "STAGO-030",
+      "rosterDisposition": "not_admitted",
+      "rosterRoute": "#/organization?q=STAGO-030",
+      "rosterEvidenceRefs": [],
+      "disposition": "issuer-address-observation-and-existing-roster",
+      "reason": "Separate issuer business-address fact; frozen roster disposition unchanged.",
+      "issuerAddressId": "STAGO-030"
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-031",
+      "sourceOrdinal": 31,
+      "rosterId": "STAGO-031",
+      "rosterDisposition": "not_admitted",
+      "rosterRoute": "#/organization?q=STAGO-031",
+      "rosterEvidenceRefs": [],
+      "disposition": "issuer-address-observation-and-existing-roster",
+      "reason": "Separate issuer business-address fact; frozen roster disposition unchanged.",
+      "issuerAddressId": "STAGO-031"
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-032",
+      "sourceOrdinal": 32,
+      "rosterId": "STAGO-032",
+      "rosterDisposition": "not_admitted",
+      "rosterRoute": "#/organization?q=STAGO-032",
+      "rosterEvidenceRefs": [],
+      "disposition": "issuer-address-observation-and-existing-roster",
+      "reason": "Separate issuer business-address fact; frozen roster disposition unchanged.",
+      "issuerAddressId": "STAGO-032"
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-033",
+      "sourceOrdinal": 33,
+      "rosterId": "STAGO-033",
+      "rosterDisposition": "not_admitted",
+      "rosterRoute": "#/organization?q=STAGO-033",
+      "rosterEvidenceRefs": [],
+      "disposition": "issuer-address-observation-and-existing-roster",
+      "reason": "Separate issuer business-address fact; frozen roster disposition unchanged.",
+      "issuerAddressId": "STAGO-033"
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-034",
+      "sourceOrdinal": 34,
+      "rosterId": "STAGO-034",
+      "rosterDisposition": "held_or_unavailable",
+      "rosterRoute": "#/organization?q=STAGO-034",
+      "rosterEvidenceRefs": [],
+      "disposition": "issuer-address-observation-and-existing-roster",
+      "reason": "Separate issuer business-address fact; frozen roster disposition unchanged.",
+      "issuerAddressId": "STAGO-034"
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-035",
+      "sourceOrdinal": 35,
+      "rosterId": "STAGO-035",
+      "rosterDisposition": "not_admitted",
+      "rosterRoute": "#/organization?q=STAGO-035",
+      "rosterEvidenceRefs": [],
+      "disposition": "issuer-address-observation-and-existing-roster",
+      "reason": "Separate issuer business-address fact; frozen roster disposition unchanged.",
+      "issuerAddressId": "STAGO-035"
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-036",
+      "sourceOrdinal": 36,
+      "rosterId": "STAGO-036",
+      "rosterDisposition": "historical_or_context_only",
+      "rosterRoute": "#/organization?q=STAGO-036",
+      "rosterEvidenceRefs": [
+        "es-barcelona-registry:sheet:H B 414823"
+      ],
+      "disposition": "issuer-address-observation-and-existing-roster",
+      "reason": "Separate issuer business-address fact; frozen roster disposition unchanged.",
+      "issuerAddressId": "STAGO-036"
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-037",
+      "sourceOrdinal": 37,
+      "rosterId": "STAGO-037",
+      "rosterDisposition": "held_or_unavailable",
+      "rosterRoute": "#/organization?q=STAGO-037",
+      "rosterEvidenceRefs": [],
+      "disposition": "issuer-address-observation-and-existing-roster",
+      "reason": "Separate issuer business-address fact; frozen roster disposition unchanged.",
+      "issuerAddressId": "STAGO-037"
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-038",
+      "sourceOrdinal": 38,
+      "rosterId": "STAGO-038",
+      "rosterDisposition": "not_admitted",
+      "rosterRoute": "#/organization?q=STAGO-038",
+      "rosterEvidenceRefs": [],
+      "disposition": "issuer-address-observation-and-existing-roster",
+      "reason": "Separate issuer business-address fact; frozen roster disposition unchanged.",
+      "issuerAddressId": "STAGO-038"
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-039",
+      "sourceOrdinal": 39,
+      "rosterId": "STAGO-039",
+      "rosterDisposition": "historical_or_context_only",
+      "rosterRoute": "#/organization?q=STAGO-039",
+      "rosterEvidenceRefs": [],
+      "disposition": "issuer-address-observation-and-existing-roster",
+      "reason": "Separate issuer business-address fact; frozen roster disposition unchanged.",
+      "issuerAddressId": "STAGO-039"
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-040",
+      "sourceOrdinal": 40,
+      "rosterId": "STAGO-040",
+      "rosterDisposition": "historical_or_context_only",
+      "rosterRoute": "#/organization?q=STAGO-040",
+      "rosterEvidenceRefs": [
+        "gb-companies-house:number:05335357"
+      ],
+      "disposition": "issuer-address-observation-and-existing-roster",
+      "reason": "Separate issuer business-address fact; frozen roster disposition unchanged.",
+      "issuerAddressId": "STAGO-040"
+    },
+    {
+      "sourceKey": "facility-registry:STAGO-041",
+      "sourceOrdinal": 41,
+      "rosterId": "STAGO-041",
+      "rosterDisposition": "held_or_unavailable",
+      "rosterRoute": "#/organization?q=STAGO-041",
+      "rosterEvidenceRefs": [],
+      "disposition": "held-issuer-address-check",
+      "reason": "No eligible fresh issuer-address witness; preserve roster disposition.",
+      "issuerAddressId": null
+    }
+  ],
+  "alternateLocations": [
+    {
+      "sourceKey": "alternate-location:1",
+      "sourceOrdinal": 1,
+      "disposition": "held-original-visual-verification",
+      "sourceUrl": "https://www.stago.com/media/280/",
+      "reason": "Cached privacy contact-list text found, but original PDF visual check unavailable; no alternate address claim published.",
+      "targetIds": []
+    },
+    {
+      "sourceKey": "alternate-location:2",
+      "sourceOrdinal": 2,
+      "disposition": "held-original-visual-verification",
+      "sourceUrl": "https://www.stago.com/media/280/",
+      "reason": "Cached privacy contact-list text found, but original PDF visual check unavailable; no alternate address claim published.",
+      "targetIds": []
+    },
+    {
+      "sourceKey": "alternate-location:3",
+      "sourceOrdinal": 3,
+      "disposition": "held-original-visual-verification",
+      "sourceUrl": "https://www.stago.com/media/280/",
+      "reason": "Cached privacy contact-list text found, but original PDF visual check unavailable; no alternate address claim published.",
+      "targetIds": []
+    },
+    {
+      "sourceKey": "alternate-location:4",
+      "sourceOrdinal": 4,
+      "disposition": "held-original-visual-verification",
+      "sourceUrl": "https://www.stago.com/media/280/",
+      "reason": "Cached privacy contact-list text found, but original PDF visual check unavailable; no alternate address claim published.",
+      "targetIds": []
+    },
+    {
+      "sourceKey": "alternate-location:5",
+      "sourceOrdinal": 5,
+      "disposition": "issuer-additional-address-observation",
+      "sourceUrl": "https://ksa.stago.com/about-stago/stago-anz-location-contact-details/manufacturing-plants/",
+      "reason": "Regional issuer page lists Villeny and the La Ferté-Saint-Aubin address. No relocation or operating status inferred.",
+      "targetIds": [
+        "STAGO-012",
+        "STAGO-019"
+      ]
+    }
+  ],
+  "additionalFeiLeads": [
+    {
+      "sourceKey": "candidate-fei:3005646812",
+      "sourceOrdinal": 1,
+      "disposition": "held-name-only-relationship",
+      "sourceObservationCount": 5,
+      "reason": "Name-based upstream FDA lead; no exact independently verified group-site or legal identity.",
+      "target": null
+    },
+    {
+      "sourceKey": "candidate-fei:3010833378",
+      "sourceOrdinal": 2,
+      "disposition": "held-name-only-relationship",
+      "sourceObservationCount": 1,
+      "reason": "Name-based upstream FDA lead; no exact independently verified group-site or legal identity.",
+      "target": null
+    },
+    {
+      "sourceKey": "candidate-fei:3009856291",
+      "sourceOrdinal": 3,
+      "disposition": "held-name-only-relationship",
+      "sourceObservationCount": 1,
+      "reason": "Name-based upstream FDA lead; no exact independently verified group-site or legal identity.",
+      "target": null
+    },
+    {
+      "sourceKey": "candidate-fei:1000174108",
+      "sourceOrdinal": 4,
+      "disposition": "held-name-only-relationship",
+      "sourceObservationCount": 1,
+      "reason": "Name-based upstream FDA lead; no exact independently verified group-site or legal identity.",
+      "target": null
+    },
+    {
+      "sourceKey": "candidate-fei:3002519602",
+      "sourceOrdinal": 5,
+      "disposition": "held-name-only-relationship",
+      "sourceObservationCount": 1,
+      "reason": "Name-based upstream FDA lead; no exact independently verified group-site or legal identity.",
+      "target": null
+    }
+  ]
+}
