@@ -56,6 +56,9 @@ def utc():
     return dt.datetime.now(dt.timezone.utc).isoformat()
 def digest(b):
     return hashlib.sha256(b).hexdigest()
+def file_id(value,proprietary=False):
+    m=re.fullmatch(r"([1-9][0-9]*)(?:\.0)?" if proprietary else r"([1-9][0-9]*)",str(value or "").strip())
+    return m.group(1) if m else None
 def safe_id(v):
     s=str(v or "").strip()
     return s if re.fullmatch(r"[A-Za-z0-9 ._/-]{1,100}",s) else None
@@ -98,7 +101,12 @@ def rows_zip(path,required,select):
                 continue
             with z.open(m) as f:
                 raw=f.read()
-            txt=raw.decode("utf-8-sig",errors="strict")
+            # Prior independently replayed FDA weekly archives use cp1252.
+            # Preserve strict decoding; record the selected codec in the receipt.
+            try:
+                txt=raw.decode("utf-8-sig",errors="strict"); encoding="utf-8-sig"
+            except UnicodeDecodeError:
+                txt=raw.decode("cp1252",errors="strict"); encoding="cp1252"
             first=txt.splitlines()[0]
             delimiter=max(("|",",","\t"),key=first.count)
             rd=csv.reader(io.StringIO(txt,newline=""),delimiter=delimiter)
@@ -109,13 +117,14 @@ def rows_zip(path,required,select):
                 if len(row)!=len(cols): raise ValueError("Malformed registry row")
                 count+=1
                 select(dict(zip(cols,row)),m.filename,i)
-            members.append({"member":m.filename,"rows":count,"sha256":digest(raw),"crc32":f"{m.CRC:08x}","bytes":len(raw),"columns":cols})
+            members.append({"member":m.filename,"rows":count,"sha256":digest(raw),"crc32":f"{m.CRC:08x}","bytes":len(raw),"columns":cols,"encoding":encoding,"packagingDate":list(m.date_time[:3])})
             found+=1
         if not found: raise ValueError("No expected table members")
     return members
 def registry(temp):
     p=temp/"registry.zip";url=FDA+"Registration.zip"
     out={"state":"unavailable_or_validation_failed","scope":"Current weekly device registration/listing snapshot, not proof of historical ownership, physical site, shipment or product identity.","knownFeis":sorted(KNOWN),"candidateFeis":sorted(CANDIDATES),"rosterLeadCount":len(ROSTER),"aliasRules":[{"name":a,"basis":t} for a,t in ALIASES]}
+    rec=None
     try:
         rec=download(url,p,80*1024**2)
         matches=[]
@@ -137,36 +146,43 @@ def registry(temp):
         if not keys:raise ValueError("No positive-control registration rows")
         out.update(state="checked",registration=rec,selectedRegistrationRows=matches,exactFeiDispositions=[{"fei":f,"cohort":"known" if f in KNOWN else "candidate","filedFacilityAddressRows":sum(r["fei"]==f for r in physical),"allMatchingAddressRows":sum(r["fei"]==f for r in matches),"ownershipAtImportDate":"unresolved"} for f in sorted(KNOWN|CANDIDATES)],newNameLeadFeis=sorted({r["fei"] for r in physical if r["fei"] and r["fei"] not in KNOWN|CANDIDATES}),aliasCoverage=[{"alias":a,"filedFacilityAddressRows":sum(a in r["matchedAliasRules"] for r in physical)} for a in sorted({a for a,_ in ALIASES})])
     except Exception as e:
-        out["registration"]=failure(url,e);return out
+        out["registration"]=failure(url,e)
+        if rec:out["registration"]["downloadReceipt"]=rec
+        return out
     # Fetch the actual registration-to-listing relation, then its code and
     # proprietary name tables. Avoid multiplying sibling lists into products.
     source_specs=[
-        ("registrationListing","registration_listing.zip",["registrationlistingid","regkey","fileid"]),
-        ("listingPcd","Listing_PCD.zip",["fileid","productcode"]),
-        ("listingProprietaryName","Listing_Proprietary_Name.zip",["fileid","proprietaryname"]),
+        ("registrationListing","registration_listing.zip",["registrationlistingid","regkey","keyval"]),
+        ("listingPcd","Listing_PCD.zip",["keyval","productcode"]),
+        ("listingProprietaryName","Listing_Proprietary_Name.zip",["keyval","proprietaryname"]),
         ("listingEstabtypes","listing_estabtypes.zip",["regkey","registrationlistingid","establishmenttypeid"]),
     ]
     joined={};fileids=set();listingids=set();sources={}
     for k,filename,required in source_specs:
         u=FDA+filename;z=temp/filename
+        if k!="registrationListing" and "registrationListing" not in joined:
+            sources[k]={"url":u,"state":"not_attempted_without_registration_listing","observedCount":None};continue
+        receipt=None
         try:
             receipt=download(u,z,350*1024**2)
             rows=[]
             def accept(r,m,i):
                 if k=="registrationListing":
                     if r["regkey"].strip() not in keys:return
-                    keep=["regkey","registrationlistingid","fileid","premarketsubmissionnumber"]
+                    fid=file_id(r["keyval"])
+                    if not fid:raise ValueError("Invalid selected registration listing file ID")
+                    keep=["regkey","registrationlistingid","keyval","premarketsubmissionnumber"]
                 elif k=="listingEstabtypes":
                     if r["regkey"].strip() not in keys or r["registrationlistingid"].strip() not in listingids:return
                     keep=["regkey","registrationlistingid","establishmenttypeid"]
                 else:
-                    if r["fileid"].strip() not in fileids:return
-                    keep=["fileid","productcode","createddate","exempt"] if k=="listingPcd" else ["fileid","listingpropnameid","proprietaryname"]
+                    fid=file_id(r["keyval"],proprietary=k=="listingProprietaryName")
+                    if fid not in fileids:return
+                    keep=["keyval","productcode","createddate","exempt"] if k=="listingPcd" else ["keyval","listingpropnameid","proprietaryname"]
                 v={a:(r.get(a) or "").strip() for a in keep}
                 if any(len(x)>240 or "@" in x or "\r" in x or "\n" in x for x in v.values()):raise ValueError("Unsafe projected field")
+                if "keyval" in v:v["fileid"]=fid
                 rows.append({**v,"sourceMember":m,"sourceRow":i})
-            if k!="registrationListing" and "registrationListing" not in joined:
-                sources[k]={"url":u,"state":"not_attempted_without_registration_listing","observedCount":None};continue
             receipt["members"]=rows_zip(z,required,accept)
             receipt["rows"]=sum(m["rows"] for m in receipt["members"])
             receipt["selectedRows"]=len(rows)
@@ -175,8 +191,11 @@ def registry(temp):
             if k=="registrationListing":
                 fileids={r["fileid"] for r in rows if r["fileid"]}
                 listingids={r["registrationlistingid"] for r in rows if r["registrationlistingid"]}
-        except Exception as e:sources[k]=failure(u,e)
-    out.update(listingSources=sources,selectedListingRelations=joined,distinctListingIds=len(listingids) if "registrationListing" in joined else None,distinctFileIds=len(fileids) if "registrationListing" in joined else None)
+        except Exception as e:
+            sources[k]=failure(u,e)
+            if receipt:sources[k]["downloadReceipt"]=receipt
+    dates={tuple(m["packagingDate"]) for src in [rec,*sources.values()] for m in src.get("members",[])}
+    out.update(sameWeeklyPackagingDate=len(dates)==1,listingSources=sources,selectedListingRelations=joined,distinctListingIds=len(listingids) if "registrationListing" in joined else None,distinctFileIds=len(fileids) if "registrationListing" in joined else None)
     return out
 def inventory(temp):
     url=SHIP+"shipment-data.json";p=temp/"inventory.json"
