@@ -25,7 +25,8 @@ for(const width of [320,1440])test('source coverage from the production route at
    expect(bounds.length).toBe(3);
    expect(bounds[1].y).toBeGreaterThanOrEqual(bounds[0].bottom-1);
    expect(bounds[2].y).toBeGreaterThanOrEqual(bounds[1].bottom-1);
-   expect(bounds[1].w).toBeGreaterThan(170);
+   for(const cell of bounds)expect(cell.w).toBeGreaterThan(170);
+   expect(Math.max(...bounds.map(cell=>cell.w))-Math.min(...bounds.map(cell=>cell.w))).toBeLessThan(1);
    expect(Math.abs(bounds[0].x-bounds[2].x)).toBeLessThan(1);
    await expect(cells.nth(1).locator('.reg-source-cell-label')).toBeVisible();
   }
