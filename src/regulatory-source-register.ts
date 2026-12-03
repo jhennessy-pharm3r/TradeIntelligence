@@ -1,6 +1,6 @@
-export const registerVersion='public-regulatory-sources-2026-12-02.1';
-export const registerAsOf='2026-12-02';
-export const jurisdictions={US:'United States',CA:'Canada',GB:'Great Britain',IT:'Italy',TW:'Taiwan',SG:'Singapore',HK:'Hong Kong',KR:'South Korea',EU:'European Union'} as const;
+export const registerVersion='public-regulatory-sources-2026-12-03.1';
+export const registerAsOf='2026-12-03';
+export const jurisdictions={US:'United States',CA:'Canada',GB:'Great Britain',IT:'Italy',TW:'Taiwan',SG:'Singapore',HK:'Hong Kong',KR:'South Korea',EU:'European Union',AU:'Australia',NZ:'New Zealand'} as const;
 export const topics={device:'Device records',establishment:'Establishment records',safety:'Safety records',customs:'Customs reference and data',aggregate:'Market statistics',material:'Specialist material topics',restriction:'Trade restrictions'} as const;
 export const coverage={replayed:'Original checked · bounded',index:'Catalogue metadata only',rights:'Held · reuse',access:'Held · original access',referral:'Authority pointer only'} as const;
 export const automation={adapter:'Bounded parser demonstrated',manual:'Manual review',blocked:'Not eligible in this scope'} as const;
