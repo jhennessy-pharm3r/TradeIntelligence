@@ -4,6 +4,7 @@ import {marketBoundaryCodes} from '../atlas/AtlasMap';
 import {AtlasRenderer} from '../atlas/AtlasRenderer';
 import {categories,periods,parseMarket,marketHref,facts,select,summarize,csv,type MarketFilter,type MarketIndex,type Month,type Rank,type Period} from './market-model';
 import './market.css';
+import {MarketWorkspaceHeading} from './MarketNavigation';
 const base=import.meta.env.BASE_URL+'data/';
 declare const __MARKET_INDEX_SHA256__: string|null;
 const cache=new Map<string,Promise<Month>>();
@@ -28,7 +29,6 @@ function Bars({title,rows,label,onSelect}:{title:string;rows:Rank[];label:(s:str
   const top=rows.slice(0,10),max=top[0]?.[1]??1;
   return <section className="market-panel"><h2>{title}</h2>{top.length?top.map(([key,n])=><button key={key} className="market-bar" disabled={!onSelect} onClick={()=>onSelect?.(key)}><span>{label(key)}</span><span className="market-bar-track"><i style={{width:100*n/max+'%'}}/></span><strong>{nf.format(n)}</strong></button>):<p>No matching observations.</p>}</section>;
 }
-const links=[['overview','Overview'],['companies','Manufacturers'],['products','FDA product codes'],['records','Line explorer'],['atlas','Geographic atlas'],['registry','NDC directory'],['sources','Source coverage']] as const;
 export function MarketIntelligence({filter}:{filter:MarketFilter}){return filter.view==='registry'?<MarketRegistry filter={filter}/>:<MarketCohort filter={filter}/>;}
 function MarketCohort({filter}:{filter:MarketFilter}){
   const [index,setIndex]=useState<MarketIndex>(),[loaded,setLoaded]=useState<{key:string;months:Month[]}>(),[error,setError]=useState(''),[attempt,retry]=useState(0),[local,setLocal]=useState(''),[page,setPage]=useState(0);
@@ -52,8 +52,7 @@ function MarketCohort({filter}:{filter:MarketFilter}){
   const visibleRecords=rows.filter(r=>!q||r.join(' ').toLowerCase().includes(q)||name(r[1]).toLowerCase().includes(q)||product(r[2]).toLowerCase().includes(q));
   const download=()=>{if(!index||!months)return;const url=URL.createObjectURL(new Blob([csv(rows,index.upstream)],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='pharm3r-fda-market-intersections.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
   return <div className="market-workspace">
-    <div className="market-hero"><div><p className="kicker">GLOBAL MARKET INTELLIGENCE · UNITED STATES</p><h1>Import exposure intelligence</h1><p>Explore reported manufacturers, FDA product codes, origins and regulatory actions across the selected pharmaceutical-related source cohort.</p></div><a className="market-button" href="#/overview">Stago enterprise intelligence ↗</a></div>
-    <nav className="market-tabs" aria-label="Market workspaces">{links.map(([v,l])=><a key={v} href={marketHref({...filter,view:v})} aria-current={mode===v?'page':undefined}>{l}</a>)}</nav>
+    <MarketWorkspaceHeading filter={filter}/>
     {error?<div role="alert" className="notice">{error} No counts are published for the failed view. <button onClick={()=>retry(n=>n+1)}>Retry</button></div>:!index||!months?<p role="status">Loading the selected, integrity-checked market dataset…</p>:<>
       <div className="market-scope"><strong>Reviewed upstream data · not independent original-source replay</strong><span>{index.scope}</span></div>
       <div className="market-filters" aria-label="Market filters">
