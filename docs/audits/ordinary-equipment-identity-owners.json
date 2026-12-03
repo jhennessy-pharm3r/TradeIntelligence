@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "scopeBaseCommit": "da4d10daea4c5fda36462554348b77f554ea6ce7",
+  "semanticOwner": "existing-products-accessgudid-register",
+  "primaryView": "#/products",
+  "primaryComponent": "src/AccessGudidDestiny.tsx",
+  "exactGrainKey": [
+    "primaryDi",
+    "publicRecordKey"
+  ],
+  "inputs": [
+    {
+      "path": "public/data/release.json",
+      "role": "shared-canonical-projection",
+      "sha256": "ce78d4e9a1db6e8b9040de3550693e6165c41e178059b5b5f9d94bc148d990d9"
+    },
+    {
+      "path": "lanes/d-udi-equipment-screen/runtime.json",
+      "role": "approved-register-allowlist",
+      "sha256": "82f9209ea4fd86b7928fb71e881c1484759c5348c6f305474f5cfe94bd0f91a8"
+    },
+    {
+      "path": "src/accessgudid-tcoag-equipment.runtime.json",
+      "role": "supporting-register-projection",
+      "sha256": "cbce0b5153d39aa0ae657a6c517aedf32e781672ead55be203d591ffb3f1d409"
+    },
+    {
+      "path": "src/accessgudid-analyzer-software.runtime.json",
+      "role": "supporting-register-projection",
+      "sha256": "5cd32c5a4c6881bd2527c6199b8a2e6299fadb161e84fe1b8ad5b0c574247ad6"
+    },
+    {
+      "path": "lanes/d-i-accessgudid-equipment/receipt.json",
+      "role": "audit-proof",
+      "sha256": "e5ab71b8487bac38ba95d8eaa3392b77adb46437708804aafeef4279969afadf"
+    },
+    {
+      "path": "lanes/d-i-accessgudid-destiny/receipt.json",
+      "role": "supporting-record-and-proof",
+      "sha256": "802ebf956f537057fe8421d5a2e95e4172f297275c35a4d7468909197d9aff0e"
+    },
+    {
+      "path": "lanes/d-i-accessgudid-tcoag-equipment/receipt.json",
+      "role": "audit-proof",
+      "sha256": "0332fbcf929e30c49b6556acd40e21559433f0b7b8e3b32e8ebeda29460fccf4"
+    },
+    {
+      "path": "lanes/d-i-accessgudid-hemosonics-equipment/receipt.json",
+      "role": "audit-proof",
+      "sha256": "4936a0c0ea12c8bf824374c412cc7c88f51b552fc4b49390b3132e61959400ff"
+    }
+  ],
+  "owners": [
+    {
+      "primaryDi": "03607450589900",
+      "publicRecordKey": "e3cceeea-2c45-4ce7-9b7b-feb99bb9ca4b",
+      "cohort": "stago-equipment",
+      "owner": "canonical-finding",
+      "owningInput": "public/data/release.json",
+      "sourceReceipt": "lanes/d-i-accessgudid-equipment/receipt.json",
+      "discoveryOrdinal": 28,
+      "registerHref": "#/products?q=03607450589900&country=US",
+      "canonicalHref": "#/products?q=03607450589900&country=US&record=gudid-03607450589900"
+    },
+    {
+      "primaryDi": "03607450590265",
+      "publicRecordKey": "d6ff690a-4515-4d03-93c8-3e084dcccd9f",
+      "cohort": "stago-equipment",
+      "owner": "canonical-finding",
+      "owningInput": "public/data/release.json",
+      "sourceReceipt": "lanes/d-i-accessgudid-equipment/receipt.json",
+      "discoveryOrdinal": 30,
+      "registerHref": "#/products?q=03607450590265&country=US",
+      "canonicalHref": "#/products?q=03607450590265&country=US&record=gudid-03607450590265"
+    },
+    {
+      "primaryDi": "03607450590135",
+      "publicRecordKey": "c16c4828-7b0c-4239-8162-085c94c8c963",
+      "cohort": "stago-equipment",
+      "owner": "canonical-finding",
+      "owningInput": "public/data/release.json",
+      "sourceReceipt": "lanes/d-i-accessgudid-equipment/receipt.json",
+      "discoveryOrdinal": 31,
+      "registerHref": "#/products?q=03607450590135&country=US",
+      "canonicalHref": "#/products?q=03607450590135&country=US&record=gudid-03607450590135"
+    },
+    {
+      "primaryDi": "03607450581041",
+      "publicRecordKey": "9449a7e5-6de9-4029-899b-c844c0166d14",
+      "cohort": "stago-equipment",
+      "owner": "canonical-finding",
+      "owningInput": "public/data/release.json",
+      "sourceReceipt": "lanes/d-i-accessgudid-equipment/receipt.json",
+      "discoveryOrdinal": 34,
+      "registerHref": "#/products?q=03607450581041&country=US",
+      "canonicalHref": "#/products?q=03607450581041&country=US&record=gudid-03607450581041"
+    },
+    {
+      "primaryDi": "05391521421081",
+      "publicRecordKey": "615eaf5a-e567-46db-9cb0-291253395b04",
+      "cohort": "destiny-max",
+      "owner": "supporting-label-record",
+      "owningInput": "lanes/d-i-accessgudid-destiny/receipt.json",
+      "sourceReceipt": "lanes/d-i-accessgudid-destiny/receipt.json",
+      "discoveryOrdinal": 108,
+      "registerHref": "#/products?q=05391521421081&country=US",
+      "canonicalHref": null
+    },
+    {
+      "primaryDi": "05391521421029",
+      "publicRecordKey": "9ab81f03-ba11-49cd-9896-013c2f2459d4",
+      "cohort": "tcoag-equipment",
+      "owner": "supporting-label-record",
+      "owningInput": "src/accessgudid-tcoag-equipment.runtime.json",
+      "sourceReceipt": "lanes/d-i-accessgudid-tcoag-equipment/receipt.json",
+      "discoveryOrdinal": 109,
+      "registerHref": "#/products?q=05391521421029&country=US",
+      "canonicalHref": null
+    },
+    {
+      "primaryDi": "05391521421005",
+      "publicRecordKey": "0115ba91-3a29-426a-b0be-d4059fb16af3",
+      "cohort": "tcoag-equipment",
+      "owner": "supporting-label-record",
+      "owningInput": "src/accessgudid-tcoag-equipment.runtime.json",
+      "sourceReceipt": "lanes/d-i-accessgudid-tcoag-equipment/receipt.json",
+      "discoveryOrdinal": 111,
+      "registerHref": "#/products?q=05391521421005&country=US",
+      "canonicalHref": null
+    },
+    {
+      "primaryDi": "05391521421012",
+      "publicRecordKey": "7e1a7306-3a70-4a60-9f41-9f8a4f404c27",
+      "cohort": "tcoag-equipment",
+      "owner": "supporting-label-record",
+      "owningInput": "src/accessgudid-tcoag-equipment.runtime.json",
+      "sourceReceipt": "lanes/d-i-accessgudid-tcoag-equipment/receipt.json",
+      "discoveryOrdinal": 112,
+      "registerHref": "#/products?q=05391521421012&country=US",
+      "canonicalHref": null
+    },
+    {
+      "primaryDi": "00850003761039",
+      "publicRecordKey": "5f0f1bbe-1ce6-4c9a-a6c7-ee33cf69ab80",
+      "cohort": "hemosonics-analyzer",
+      "owner": "supporting-label-record",
+      "owningInput": "src/accessgudid-analyzer-software.runtime.json",
+      "sourceReceipt": "lanes/d-i-accessgudid-hemosonics-equipment/receipt.json",
+      "discoveryOrdinal": 99,
+      "registerHref": "#/products?q=00850003761039&country=US",
+      "canonicalHref": null
+    }
+  ],
+  "metrics": {
+    "labelRegisterExactPairs": 17,
+    "ordinaryEquipmentExactLabelPairs": 9,
+    "existingCanonicalOwners": 4,
+    "existingSupportingOwners": 5,
+    "otherRegisterLabelsOutsideThisAudit": 8,
+    "dualSelectorReceiptPairs": 9,
+    "newPublisherCaptures": 0,
+    "newCanonicalFacts": 0
+  },
+  "limits": [
+    "Supporting and canonical representations are not additive.",
+    "Ordinary equipment label records are not countable physical devices, distinct commercial products, catalogue variants, authorization, sites or shipments.",
+    "Retains already reviewed field-level receipts; no new original HTTP response or publisher status verification."
+  ]
+}
