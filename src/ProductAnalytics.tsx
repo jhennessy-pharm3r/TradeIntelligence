@@ -5,6 +5,7 @@ import {analyticalFacets,analyticalSelection,parseAnalysisView,type AnalyticalCo
 import {AnalyticalTable,useAnalyticalHash} from './analytics/AnalyticalTable';
 import {productAnalytics,type ProductObservation,type ProductObservationKind} from './product-analytics';
 import './product-analytics.css';
+import identityCoverage from './stago-product-identity-coverage.runtime.json' with {type:'json'};
 
 type Props={release:Release;route:Route;renderLink?:(claim:Claim,label?:string)=>ReactNode};
 const cohortKey='at-products-cohort', observationKey='at-products-observation';
@@ -34,16 +35,16 @@ function columnsForTable(kind:ProductObservationKind):AnalyticalColumn[]{
   const columns:AnalyticalColumn[]=[
     {key:'title',label:'Printed label',primary:true},
     {key:'identifier',label:kind==='catalogue'?'Exact REF':kind.includes('di')?'Primary DI':
-      kind==='decision'?'510(k) number':'Register identifier'},
+      kind==='decision'||kind==='supporting-decision'?'510(k) number':kind==='denovo'?'De Novo number':'Register identifier'},
   ];
-  if(kind==='catalogue'||kind.includes('di')||kind==='decision')columns.push({
+  if(kind==='catalogue'||kind.includes('di')||kind==='decision'||kind==='supporting-decision'||kind==='denovo')columns.push({
     key:'edition_or_model',label:kind==='catalogue'?'Publication edition':kind.includes('di')?'Model as filed':'FDA code',
     defaultVisible:kind!=='decision'
   });
   if(kind.includes('di'))columns.push({key:'catalogue',label:'Catalogue number as filed',defaultVisible:false});
   if(kind!=='catalogue')columns.push({key:'party',label:kind==='canada'?'Name from MDALL company record':'Party as filed'},
     {key:'party_role',label:'Reported role',defaultVisible:false},
-    {key:'date',label:kind.includes('di')?'Device publication':kind==='decision'?'FDA decision':kind==='canada'?'Device added':kind==='brazil'?'Registration publication':kind==='italy'?'Initial notification':'Licence issue'},{key:'date_type',label:'Date denotes',defaultVisible:false});
+    {key:'date',label:kind.includes('di')?'Device publication':kind==='decision'||kind==='supporting-decision'||kind==='denovo'?'FDA decision':kind==='canada'?'Device added':kind==='brazil'?'Registration publication':kind==='italy'?'Initial notification':'Licence issue'},{key:'date_type',label:'Date denotes',defaultVisible:false});
   columns.push({key:'jurisdiction',label:'Issuer jurisdiction',defaultVisible:false},
     {key:'publisher',label:'Publisher',defaultVisible:kind==='catalogue'},
     {key:'capture',label:'Retrieved date',defaultVisible:false},{key:'locator',label:'Original locator',defaultVisible:false});
@@ -102,6 +103,7 @@ export function ProductAnalytics({release,route}:Props){
       <h2 id="product-analytics-title">Product identity and registration evidence</h2>
       <p>Choose a source cohort to inspect its records. Selected public records, not a product census. Identification does not establish material composition.</p>
     </header>
+    {!route.q&&(!route.jurisdiction||route.jurisdiction==='US')&&<details className="product-analytics-note"><summary>U.S. source inventory reconciliation</summary><p><strong>{identityCoverage.counts.udiCanonical+identityCoverage.counts.udiSupporting} of {identityCoverage.counts.udiSourcePairs} exact DI and public record-key pairs</strong> have verified reader matches; {identityCoverage.counts.udiHeld} await original-source review. The separate decision inventory has {identityCoverage.counts.decisionCanonical510k+identityCoverage.counts.decisionSupporting510k} matched 510(k) records and {identityCoverage.counts.decisionSupportingDeNovo} matched De Novo record. Fixed pinned source coverage, not a filtered company product count.</p><p>Decision pathways, canonical evidence and supporting records remain separate. No material, ownership, current authorization or product-to-UDI relationship is established by these counts.</p></details>}
     {catalogue&&<p><strong>{exactRefs} exact catalogue reference{exactRefs===1?'':'s'}</strong> across {catalogue.filtered.length} edition observation{catalogue.filtered.length===1?'':'s'} in view. A REF shown in multiple editions is counted once in the reference total, but each source edition remains visible.</p>}
     <div className="product-analytics-note">Each bar compares matching selected rows with that cohort’s reviewed total. Unlike counts are not added together.</div>
     {cohorts.length>0?<ul className="product-analytics-cohorts" aria-label="Product evidence cohorts">

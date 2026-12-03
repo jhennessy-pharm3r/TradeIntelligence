@@ -79,7 +79,7 @@ test('supporting and canonical counts never combine, and FDA audits follow their
   await page.goto('/#/products?country=US');
   const panel=page.getByRole('region',{name:dashboard,exact:true});
   const chooser=panel.getByRole('list',{name:'Product evidence cohorts'});
-  await expect(chooser.getByRole('button')).toHaveCount(3);
+  await expect(chooser.getByRole('button')).toHaveCount(5);
   await chooser.getByRole('button',{name:/Historical FDA decisions/}).press('Enter');
   const table=panel.getByRole('region',{name:'Historical FDA decisions register'});
   await expect(table.locator('[data-analytical-row]')).toHaveCount(8);
@@ -125,4 +125,21 @@ test('exported supporting detail opens an exact Italy identifier without the inp
   await expect(detail).toBeFocused();
   await expect(detail).toContainText('Exact source identifier1/2294393');
   await expect(detail).not.toContainText('1/2172798');
+});
+
+test('additional 510(k) and De Novo cohorts are searchable and linked at 320px',async({page})=>{
+ await page.setViewportSize({width:320,height:850});await page.goto('/#/products?country=US');
+ const panel=page.getByRole('region',{name:dashboard,exact:true});const chooser=panel.getByRole('list',{name:'Product evidence cohorts'});
+ await panel.getByText('U.S. source inventory reconciliation',{exact:true}).click();await expect(panel).toContainText('17 of 162 exact DI and public record-key pairs');
+ await chooser.getByRole('button',{name:/Additional FDA 510\(k\) decisions/}).press('Enter');
+ const table=panel.getByRole('region',{name:'Additional FDA 510(k) decisions register'});
+ await expect(chooser.getByRole('button',{name:/Additional FDA 510\(k\) decisions/})).toContainText('26 of 26 reviewed rows');
+ const search=table.getByRole('textbox',{name:'Search this table'});await search.fill('K010324');await search.press('Enter');
+ await expect(table.locator('[data-analytical-row]')).toHaveCount(1);
+ await table.getByRole('link',{name:'Read source details for K010324'}).press('Enter');
+ const detail=panel.getByRole('article');await expect(detail).toContainText('K010324');
+ await expect(detail.getByRole('link',{name:'Open the full country reader for this identifier'})).toHaveAttribute('href','#/products?q=K010324&country=US');
+ await page.goBack();await chooser.getByRole('button',{name:/FDA De Novo decisions/}).press('Enter');
+ const de=panel.getByRole('region',{name:'FDA De Novo decisions register'});await expect(de.locator('[data-analytical-row]')).toHaveCount(1);await expect(de).toContainText('DEN180017');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
