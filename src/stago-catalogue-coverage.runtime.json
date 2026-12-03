@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "provenance": {
+    "upstreamCommit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+    "sources": [
+      {
+        "path": "data/stago/catalogues/product_master.json",
+        "blob": "a8e6593f100ab98682fedbb957491dc71cd5c254"
+      },
+      {
+        "path": "data/regulated/stago_catalogue_history.json",
+        "blob": "813fd1626b20fa71af010b047fbc609e405ac0bc"
+      }
+    ],
+    "targets": [
+      {
+        "path": "public/data/release.json",
+        "blob": "45d407b4fdaa1a9570653c8a5ff41c1a4aa0eee9"
+      },
+      {
+        "path": "lanes/d-i-ca-catalogue-module/receipt.json",
+        "blob": "d30f714901bd0b24c65b30ae8891fdac5d92cdc8"
+      }
+    ]
+  },
+  "scope": "Fixed pinned source inventory versus existing checked original catalogue readers. Same REF across editions is not product identity. Exact matching requires PDF hash, REF, full label and checked physical page. Other rows remain held; reported source-page markers can exceed upstream edition page totals and are not treated as verified physical pages. No product availability, market authorization, formulation or shipment inference.",
+  "counts": {
+    "usMaster": {
+      "rows": 129,
+      "exact": 19,
+      "contextOnly": 9,
+      "held": 110,
+      "upstreamNameConflicts": 0
+    },
+    "history": {
+      "rows": 564,
+      "exact": 4,
+      "contextOnly": 0,
+      "held": 560,
+      "upstreamNameConflicts": 218
+    },
+    "historyEditions": [
+      {
+        "edition": "us-2019",
+        "reportedPageCount": 35,
+        "reportedLocatorBeyondPageCount": 98,
+        "rows": 144,
+        "exact": 0,
+        "contextOnly": 0,
+        "held": 144,
+        "upstreamNameConflicts": 72
+      },
+      {
+        "edition": "ca-2022",
+        "reportedPageCount": 31,
+        "reportedLocatorBeyondPageCount": 99,
+        "rows": 145,
+        "exact": 0,
+        "contextOnly": 0,
+        "held": 145,
+        "upstreamNameConflicts": 42
+      },
+      {
+        "edition": "ca-2025",
+        "reportedPageCount": 29,
+        "reportedLocatorBeyondPageCount": 80,
+        "rows": 132,
+        "exact": 1,
+        "contextOnly": 0,
+        "held": 131,
+        "upstreamNameConflicts": 62
+      },
+      {
+        "edition": "it-2022",
+        "reportedPageCount": 31,
+        "reportedLocatorBeyondPageCount": 97,
+        "rows": 143,
+        "exact": 3,
+        "contextOnly": 0,
+        "held": 140,
+        "upstreamNameConflicts": 42
+      }
+    ]
+  }
+}

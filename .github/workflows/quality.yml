@@ -38,6 +38,8 @@ jobs:
         run: node scripts/verify-tariff-catalogue.mjs
       - name: Verify public-domain market geography projection
         run: node scripts/verify-market-geography.mjs
+      - name: Replay pinned Stago catalogue source coverage
+        run: node scripts/reconcile-stago-catalogues.mjs
       - run: npm run validate && npm test && npm run build
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test

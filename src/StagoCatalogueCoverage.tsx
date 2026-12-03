@@ -1,0 +1,9 @@
+import data from './stago-catalogue-coverage.runtime.json' with {type:'json'};
+import type {Route} from './model';
+export function StagoCatalogueCoverage({route}:{route:Route}){
+ if(route.page!=='products'||route.record||route.q||route.jurisdiction)return null;const c=data.counts;
+ return <details className="product-analytics-note"><summary>Catalogue source inventory reconciliation</summary>
+ <p><strong>{c.usMaster.exact} of {c.usMaster.rows} US master references</strong> match the exact PDF hash, REF, complete label and checked page in an existing reader. {c.usMaster.contextOnly} additional same-file REF observations differ in full label or page; {c.usMaster.held} total still require review, including those context-only rows.</p>
+ <p><strong>{c.history.exact} of {c.history.rows} dated edition observations</strong> match exact checked readers. {c.history.upstreamNameConflicts} source observations have name-conflict status; those source flags are separate from the exact-match decision and are not a count of distinct products.</p>
+ <div className="analytical-scroll"><table><caption>Dated catalogue source inventory (fixed)</caption><thead><tr><th>Edition key</th><th>Rows</th><th>Exact matches</th><th>Held</th><th>Source name conflicts</th><th>Locators beyond reported page count</th></tr></thead><tbody>{c.historyEditions.map(e=><tr key={e.edition}><th scope="row">{e.edition}</th><td>{e.rows}</td><td>{e.exact}</td><td>{e.held}</td><td>{e.upstreamNameConflicts}</td><td>{e.reportedLocatorBeyondPageCount}</td></tr>)}</tbody></table></div><p>{data.scope}</p><p>Existing verified catalogue and individual source readers remain accessible from the product evidence cohorts; no held reference or extracted label is published here.</p><p><a href={'https://github.com/jhennessy-pharm3r/ImportDemo/tree/'+data.provenance.upstreamCommit} target="_blank" rel="noreferrer">Pinned upstream catalogue source inventory (new tab)</a></p></details>;
+}
