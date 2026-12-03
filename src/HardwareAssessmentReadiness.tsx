@@ -23,7 +23,7 @@ export function HardwareAssessmentReadiness({release,route}:{release:Release;rou
   };
   return <section className="har" aria-labelledby={id+'heading'}>
     <h3 id={id+'heading'}>Exact accessory assessment readiness</h3>
-    <p>Start with a documented REF and part. Select a jurisdiction and source topic to identify research gaps; this is not a product-specific regulatory determination.</p>
+    <p>Start with a documented REF and part. Select a jurisdiction, regulatory family and source topic to identify research gaps; this is not a product-specific regulatory determination.</p>
     <p>{rows.length} matching hardware material observations. The picker follows the register's search and material/REF filters, not pagination.</p>
     <div className="har-controls">
       <label>Indexed REF and material<select value={selected?.id??''} onChange={e=>setRowId(e.target.value)}>
