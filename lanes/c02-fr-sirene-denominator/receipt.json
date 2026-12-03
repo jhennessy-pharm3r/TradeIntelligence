@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 2,
+  "capturedOnUtc": "2026-12-03",
+  "publisher": "Insee Sirene, served by DINUM",
+  "dataset": "https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret",
+  "licence": "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0",
+  "apiAccessTerms": "https://www.data.gouv.fr/dataservices/api-recherche-dentreprises",
+  "apiFieldDefinitions": "https://github.com/annuaire-entreprises-data-gouv-fr/search-api/blob/8141d574062152883fa19f008c472f5f39c0596c/app/doc/open-api.yml#L1696-L1775",
+  "apiIndexUpdateCode": "https://github.com/annuaire-entreprises-data-gouv-fr/search-infra/blob/654f1eece7703a730ab42550c507ec3a1d14002c/workflows/data_pipelines/elasticsearch/process_unites_legales.py#L271-L288",
+  "rneProspectingRule": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000005634379/LEGISCTA000046069662/",
+  "scope": {
+    "registryNamespace": "FR Sirene",
+    "legalUnitSiren": "305151409",
+    "legalName": "DIAGNOSTICA STAGO",
+    "asReportedTotalEstablishmentRecords": 13,
+    "asReportedAdministrativelyOpenRecords": 9,
+    "reconciledAdministrativelyClosedRecords": 4,
+    "existingExactKeys": 6,
+    "newExactKeys": 7,
+    "canonicalFactsAdded": 0,
+    "runtimeRowsAdded": 0
+  },
+  "legalUnitSourceFields": {
+    "date_mise_a_jour": "2026-12-03T09:08:01",
+    "date_mise_a_jour_insee": "2025-12-06T07:27:22",
+    "date_mise_a_jour_rne": "2026-09-22T10:45:15",
+    "opposition_diffusion_commerciale": true
+  },
+  "establishmentUpdateTimestampFromMatchingRecords": null,
+  "establishments": [
+    {
+      "registrySiret": "30515140900029",
+      "roleAsReported": "secondary",
+      "registeredMunicipality": "FRANCONVILLE",
+      "registeredMunicipalityCode": "95252",
+      "creationDateField": "1978-01-01",
+      "administrativeStateField": "F",
+      "closureDateField": "2024-05-29",
+      "coverageDisposition": "new-exact-key"
+    },
+    {
+      "registrySiret": "30515140900037",
+      "roleAsReported": "secondary",
+      "registeredMunicipality": "GENNEVILLIERS",
+      "registeredMunicipalityCode": "92036",
+      "creationDateField": "1990-04-01",
+      "administrativeStateField": "F",
+      "closureDateField": "1993-04-01",
+      "coverageDisposition": "new-exact-key"
+    },
+    {
+      "registrySiret": "30515140900045",
+      "roleAsReported": "secondary",
+      "registeredMunicipality": "ASNIERES-SUR-SEINE",
+      "registeredMunicipalityCode": "92004",
+      "creationDateField": "1991-07-01",
+      "administrativeStateField": "F",
+      "closureDateField": "2014-04-14",
+      "coverageDisposition": "new-exact-key"
+    },
+    {
+      "registrySiret": "30515140900052",
+      "roleAsReported": "secondary",
+      "registeredMunicipality": "GENNEVILLIERS",
+      "registeredMunicipalityCode": "92036",
+      "creationDateField": "1993-01-01",
+      "administrativeStateField": "A",
+      "closureDateField": null,
+      "coverageDisposition": "new-exact-key"
+    },
+    {
+      "registrySiret": "30515140900060",
+      "roleAsReported": "secondary",
+      "registeredMunicipality": "GENNEVILLIERS",
+      "registeredMunicipalityCode": "92036",
+      "creationDateField": "1997-10-01",
+      "administrativeStateField": "F",
+      "closureDateField": "2003-12-31",
+      "coverageDisposition": "new-exact-key"
+    },
+    {
+      "registrySiret": "30515140900078",
+      "roleAsReported": "secondary",
+      "registeredMunicipality": "TAVERNY",
+      "registeredMunicipalityCode": "95607",
+      "creationDateField": "1999-06-07",
+      "administrativeStateField": "A",
+      "closureDateField": null,
+      "coverageDisposition": "prior-reviewed-key"
+    },
+    {
+      "registrySiret": "30515140900086",
+      "roleAsReported": "secondary",
+      "registeredMunicipality": "SAINT-OUEN-L'AUMONE",
+      "registeredMunicipalityCode": "95572",
+      "creationDateField": "2003-12-01",
+      "administrativeStateField": "A",
+      "closureDateField": null,
+      "coverageDisposition": "prior-reviewed-key"
+    },
+    {
+      "registrySiret": "30515140900094",
+      "roleAsReported": "secondary",
+      "registeredMunicipality": "GENNEVILLIERS",
+      "registeredMunicipalityCode": "92036",
+      "creationDateField": "2006-01-01",
+      "administrativeStateField": "A",
+      "closureDateField": null,
+      "coverageDisposition": "prior-reviewed-key"
+    },
+    {
+      "registrySiret": "30515140900102",
+      "roleAsReported": "secondary",
+      "registeredMunicipality": "GENNEVILLIERS",
+      "registeredMunicipalityCode": "92036",
+      "creationDateField": "2007-05-01",
+      "administrativeStateField": "A",
+      "closureDateField": null,
+      "coverageDisposition": "new-exact-key"
+    },
+    {
+      "registrySiret": "30515140900110",
+      "roleAsReported": "secondary",
+      "registeredMunicipality": "GENNEVILLIERS",
+      "registeredMunicipalityCode": "92036",
+      "creationDateField": "2007-05-02",
+      "administrativeStateField": "A",
+      "closureDateField": null,
+      "coverageDisposition": "new-exact-key"
+    },
+    {
+      "registrySiret": "30515140900128",
+      "roleAsReported": "secondary",
+      "registeredMunicipality": "GENNEVILLIERS",
+      "registeredMunicipalityCode": "92036",
+      "creationDateField": "2012-05-01",
+      "administrativeStateField": "A",
+      "closureDateField": null,
+      "coverageDisposition": "prior-reviewed-key"
+    },
+    {
+      "registrySiret": "30515140900136",
+      "roleAsReported": "registered-seat",
+      "registeredMunicipality": "ASNIERES-SUR-SEINE",
+      "registeredMunicipalityCode": "92004",
+      "creationDateField": "2014-04-14",
+      "administrativeStateField": "A",
+      "closureDateField": null,
+      "coverageDisposition": "prior-reviewed-key"
+    },
+    {
+      "registrySiret": "30515140900144",
+      "roleAsReported": "secondary",
+      "registeredMunicipality": "TAVERNY",
+      "registeredMunicipalityCode": "95607",
+      "creationDateField": "2023-07-17",
+      "administrativeStateField": "A",
+      "closureDateField": null,
+      "coverageDisposition": "prior-reviewed-key"
+    }
+  ],
+  "originals": [
+    {
+      "requestKey": "305151409",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=305151409",
+      "bytes": 3346,
+      "sha256": "fd7ca5fd79e5efd02c613b8d8a8926b015b87cd611a673367235b5506c5c5804",
+      "recordLocator": "/results/0"
+    },
+    {
+      "requestKey": "30515140900029",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=30515140900029",
+      "bytes": 4145,
+      "sha256": "fbcd5d44f56a728155b68b6f837cc535ac8f47c27e0c83331b27c9632d661712",
+      "recordLocator": "/results/0/matching_etablissements/0"
+    },
+    {
+      "requestKey": "30515140900037",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=30515140900037",
+      "bytes": 4151,
+      "sha256": "f18fb8675767a74589b43ccaf0e80a1dd557befe37fd07228162071f06faa2f5",
+      "recordLocator": "/results/0/matching_etablissements/0"
+    },
+    {
+      "requestKey": "30515140900045",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=30515140900045",
+      "bytes": 4156,
+      "sha256": "c36859d2591f84711f8417ae436c07208a30484f8e10451683703516be8de717",
+      "recordLocator": "/results/0/matching_etablissements/0"
+    },
+    {
+      "requestKey": "30515140900052",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=30515140900052",
+      "bytes": 4153,
+      "sha256": "fdb50e4395a8ae360f2de404fb29291c5ce236a5c11df5d7f8a51e8cbe7dfb93",
+      "recordLocator": "/results/0/matching_etablissements/0"
+    },
+    {
+      "requestKey": "30515140900060",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=30515140900060",
+      "bytes": 4162,
+      "sha256": "de401f5a4de34484836bedeca44081af7f344f122fe17bdaa19e80ccf750b228",
+      "recordLocator": "/results/0/matching_etablissements/0"
+    },
+    {
+      "requestKey": "30515140900078",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=30515140900078",
+      "bytes": 4158,
+      "sha256": "50ac601338d673943e972d9b0db2c2c39e50f7a1da9d815b769f587f55d89095",
+      "recordLocator": "/results/0/matching_etablissements/0"
+    },
+    {
+      "requestKey": "30515140900086",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=30515140900086",
+      "bytes": 4180,
+      "sha256": "25afffbef2f9d00ac65f1f995b8308535f43ff6299ba2ee908becf540a65e2b0",
+      "recordLocator": "/results/0/matching_etablissements/0"
+    },
+    {
+      "requestKey": "30515140900094",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=30515140900094",
+      "bytes": 4157,
+      "sha256": "da6a4653c482095346f3e4b3a6578faaf2254488508689c479312b66edf9b90a",
+      "recordLocator": "/results/0/matching_etablissements/0"
+    },
+    {
+      "requestKey": "30515140900102",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=30515140900102",
+      "bytes": 4165,
+      "sha256": "5c38efab8bb0b8cf09e9363fd280b81901280305581e4238fc3bd561d0e74d53",
+      "recordLocator": "/results/0/matching_etablissements/0"
+    },
+    {
+      "requestKey": "30515140900110",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=30515140900110",
+      "bytes": 4153,
+      "sha256": "f05359ca10bf1d03e42e066b920f59578e37a1839f1bea1ce70ebd72fa3b0f15",
+      "recordLocator": "/results/0/matching_etablissements/0"
+    },
+    {
+      "requestKey": "30515140900128",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=30515140900128",
+      "bytes": 4165,
+      "sha256": "9d79e67d85badbd181239a0f0aa536eece8326e786ccf8c386aa04789f8c0332",
+      "recordLocator": "/results/0/matching_etablissements/0"
+    },
+    {
+      "requestKey": "30515140900136",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=30515140900136",
+      "bytes": 4154,
+      "sha256": "2d5f87f70e541b1eb3d405810252954ad1bdb252fd92c0e34958667be6bc815f",
+      "recordLocator": "/results/0/matching_etablissements/0"
+    },
+    {
+      "requestKey": "30515140900144",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=30515140900144",
+      "bytes": 4155,
+      "sha256": "eed7050ed7ac24e3f7042f4a79e58de8cff25e453bb7a8d8843ac5cbfe1c7670",
+      "recordLocator": "/results/0/matching_etablissements/0"
+    }
+  ]
+}
