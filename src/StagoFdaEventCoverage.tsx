@@ -9,7 +9,7 @@ export function StagoFdaEventCoverage({route}:{route:Route}){
     <h3 id="stago-fda-event-coverage-title">FDA recall and enforcement history</h3>
     <p><strong>{c.verifiedRecallRows} verified product recall records</strong> across {c.verifiedRecallEventIds} reported FDA event IDs. {c.verifiedEnforcementRows} associated enforcement reports describe the same records, not additional events.</p>
     <p>{summary.verifiedScope}</p>
-    <p><a href={summary.verifiedReader}>View verified recall and enforcement details ↗</a></p>
+    <p><a data-finding-opener="stago-fda-verified-history" href={summary.verifiedReader}>View verified recall and enforcement details ↗</a></p>
     <details><summary>Source coverage and outstanding research</summary>
       <p>{summary.scope}</p>
       <dl><dt>Upstream FDA device recall records</dt><dd>{c.recallRows}</dd><dt>Upstream FDA Enforcement Report records</dt><dd>{c.enforcementRows}</dd><dt>Exact cross-source record pairs</dt><dd>{c.exactCrossSourcePairs}</dd><dt>Recall rows pending original-source review</dt><dd>{c.heldRecallRows}</dd><dt>Enforcement rows pending original-source review</dt><dd>{c.heldEnforcementRows}</dd></dl>

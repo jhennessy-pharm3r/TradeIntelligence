@@ -9,10 +9,11 @@ for(const width of [320,1440])test('source coverage separates recall/enforcement
  await expect(panel.getByText('Upstream FDA device recall records',{exact:true})).toBeVisible();
  await expect(panel.locator('dd')).toHaveText(['43','27','27','36','20']);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
- await panel.getByRole('link',{name:/View verified recall and enforcement details/}).click();
+ const opener=panel.getByRole('link',{name:/View verified recall and enforcement details/});
+ await opener.focus();await expect(opener).toBeFocused();await opener.press('Enter');
  await expect(page).toHaveURL(/record=fda-facility-2245451$/);
  await expect(page.getByRole('region',{name:'FDA device recall records for this FEI'})).toBeVisible();
  await expect(panel).toHaveCount(0);
- await page.goBack();await expect(panel).toBeVisible();
+ await page.goBack();await expect(panel).toBeVisible();await expect(opener).toBeFocused();
  await page.goto('/#/organization?country=FR');await expect(panel).toHaveCount(0);
 });
