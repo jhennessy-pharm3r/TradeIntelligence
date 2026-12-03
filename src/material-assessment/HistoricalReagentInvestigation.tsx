@@ -1,6 +1,6 @@
 import {useId,useState} from 'react';
 import {filterReagentEvidence,reagentRows,reagentRoles,type ReagentFilter} from './fda-reagent-evidence';
-import {historicalReagentInvestigation} from './historical-reagent-investigation';
+import {historicalReagentInvestigation,historicalInvestigationCsv} from './historical-reagent-investigation';
 import {regulatoryFamilies} from '../regulatory-exposure-overview';
 import {coverage,jurisdictions} from '../regulatory-source-register';
 
@@ -10,10 +10,12 @@ export function HistoricalReagentInvestigation({filter}:{filter:ReagentFilter}){
   const options=filterReagentEvidence(reagentRows,filter);
   const result=historicalReagentInvestigation(filter,evidenceId,jurisdiction,family);
   const selected=options.find(row=>row.id===evidenceId);
-  const download=()=>{
+  const download=(format:'json'|'csv')=>{
     if(!result)return;
-    const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)+'\n'],{type:'application/json'}));
-    const a=document.createElement('a');a.href=url;a.download='historical-reagent-investigation.json';
+    const content=format==='csv'?historicalInvestigationCsv(filter,evidenceId,jurisdiction,family):JSON.stringify(result,null,2)+'\n';
+    if(content===null)return;
+    const url=URL.createObjectURL(new Blob([content],{type:format==='csv'?'text/csv;charset=utf-8':'application/json'}));
+    const a=document.createElement('a');a.href=url;a.download='historical-reagent-investigation.'+format;
     document.body.append(a);a.click();a.remove();window.setTimeout(()=>URL.revokeObjectURL(url),1000);
   };
   return <section className="ma-box historical-investigation" aria-labelledby={heading}>
@@ -36,6 +38,7 @@ export function HistoricalReagentInvestigation({filter}:{filter:ReagentFilter}){
       {!result.source_context_count?<p>No reviewed source slice in this context. This is a coverage gap, not evidence of no requirement.</p>:<ul>{result.source_context.map(r=><li key={String(r.id)}><strong>{r.title}</strong> · {coverage[r.coverage as keyof typeof coverage]}<p>{r.gap} {r.next}</p><a href={r.source??undefined} target="_blank" rel="noreferrer">Official source (new tab)</a>{' · '}<a href={r.receipt_url} target="_blank" rel="noreferrer">Pinned source receipt (new tab)</a></li>)}</ul>}
       <details className="ma-detail"><summary>Inputs still needed for applicability</summary><ul>{result.applicability_inputs_missing.map(item=><li key={item}>{item}</li>)}</ul><p>{result.limit}</p></details>
     </div>:<p>{options.length?'Select all three fields to prepare an investigation.':'No historical observation matches the active reagent filters.'}</p>}
-    <button type="button" disabled={!result} onClick={download}>Download historical investigation JSON</button>
+    <button type="button" disabled={!result} onClick={()=>download('json')}>Download historical investigation JSON</button>{' '}
+    <button type="button" disabled={!result} onClick={()=>download('csv')}>Download historical investigation CSV</button>
   </section>;
 }
