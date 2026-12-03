@@ -1,0 +1,214 @@
+{
+  "schema": "fda-reagent-family-evidence.v2",
+  "publisher": "U.S. Food and Drug Administration",
+  "reviewedOn": "2026-12-03",
+  "originalAcquisitionRun": "https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47175708161",
+  "originalArtifactId": 15761810429,
+  "originalArtifactZipSha256": "7a786c142d4c5422ad44e2906f7c2f3e4e24746f495e98813bb302b48677eaab",
+  "originalAcquisitionHead": "a1e3d7af06212c13bddacda39489bc31b740f87b",
+  "rights": "FDA-authored factual labels and source links only; no applicant text, full document or image copied",
+  "policyUrl": "https://www.fda.gov/about-fda/about-website/website-policies#linking",
+  "sources": [
+    {
+      "decision": "K111822",
+      "decisionDate": "2011-10-26",
+      "reviewUrl": "https://www.accessdata.fda.gov/cdrh_docs/reviews/K111822.pdf",
+      "registerUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K111822",
+      "pages": 9,
+      "reviewedPages": [
+        1,
+        2
+      ],
+      "originalSha256": "accf34f0ae74aeee6513f3cbd52435b72262f7092be907098884dffbf1bca44a",
+      "originalBytes": 139114,
+      "originalRetrievedAt": "2026-12-03T18:37:38.358670+00:00",
+      "originalAnchorCheck": "passed",
+      "independentReplay": true
+    },
+    {
+      "decision": "K061805",
+      "decisionDate": "2006-12-06",
+      "reviewUrl": "https://www.accessdata.fda.gov/cdrh_docs/reviews/K061805.pdf",
+      "registerUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K061805",
+      "pages": 5,
+      "reviewedPages": [
+        2
+      ],
+      "originalSha256": "666e30eed136a0eec78e8677b0866283c99a81deb8c9f21261ef842407c3d184",
+      "originalBytes": 73526,
+      "originalRetrievedAt": "2026-12-03T18:37:39.061074+00:00",
+      "originalAnchorCheck": "passed",
+      "independentReplay": true
+    },
+    {
+      "decision": "K211485",
+      "decisionDate": "2022-12-23",
+      "reviewUrl": "https://www.accessdata.fda.gov/cdrh_docs/reviews/K211485.pdf",
+      "registerUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K211485",
+      "pages": 13,
+      "reviewedPages": [
+        2
+      ],
+      "originalSha256": "d83ec3c3c2d574c925097563bf383e1e40314560126161f4af1d72edceffba53",
+      "originalBytes": 423341,
+      "originalRetrievedAt": "2026-12-03T18:37:39.491307+00:00",
+      "originalAnchorCheck": "passed",
+      "independentReplay": true
+    }
+  ],
+  "observations": [
+    {
+      "id": "anti-xa-factor",
+      "product": "STA Liquid Anti-Xa",
+      "materialId": "bovine-factor-xa",
+      "role": "component",
+      "page": 2,
+      "section": "I. Device Description",
+      "decision": "K111822"
+    },
+    {
+      "id": "anti-xa-substrate",
+      "product": "STA Liquid Anti-Xa",
+      "materialId": "chromogenic-substrate",
+      "role": "component",
+      "page": 2,
+      "section": "I. Device Description",
+      "decision": "K111822"
+    },
+    {
+      "id": "anti-xa-ufh",
+      "product": "STA Liquid Anti-Xa",
+      "materialId": "ufh",
+      "role": "analyte",
+      "page": 1,
+      "section": "H. Intended Use",
+      "decision": "K111822"
+    },
+    {
+      "id": "anti-xa-lmwh",
+      "product": "STA Liquid Anti-Xa",
+      "materialId": "lmwh",
+      "role": "analyte",
+      "page": 1,
+      "section": "H. Intended Use",
+      "decision": "K111822"
+    },
+    {
+      "id": "multi-hep-plasma",
+      "product": "STA Multi Hep Calibrator",
+      "materialId": "human-plasma",
+      "role": "component",
+      "page": 2,
+      "section": "I. Device Description",
+      "decision": "K111822"
+    },
+    {
+      "id": "multi-hep-ufh",
+      "product": "STA Multi Hep Calibrator",
+      "materialId": "ufh",
+      "role": "component-subset",
+      "page": 2,
+      "section": "I. Device Description",
+      "decision": "K111822"
+    },
+    {
+      "id": "multi-hep-lmwh",
+      "product": "STA Multi Hep Calibrator",
+      "materialId": "lmwh",
+      "role": "component-subset",
+      "page": 2,
+      "section": "I. Device Description",
+      "decision": "K111822"
+    },
+    {
+      "id": "quality-hnf-ufh",
+      "product": "STA Quality HNF/UFH",
+      "materialId": "ufh",
+      "role": "component",
+      "page": 2,
+      "section": "I. Device Description",
+      "decision": "K111822"
+    },
+    {
+      "id": "quality-hbpm-lmwh",
+      "product": "STA Quality HBPM/LMWH",
+      "materialId": "lmwh",
+      "role": "component",
+      "page": 2,
+      "section": "I. Device Description",
+      "decision": "K111822"
+    },
+    {
+      "id": "drvvt-venom",
+      "product": "STA Staclot dRVV Screen and Confirm (combined historical description)",
+      "materialId": "russell-viper-venom",
+      "role": "component",
+      "page": 2,
+      "section": "Device Description",
+      "decision": "K061805"
+    },
+    {
+      "id": "drvvt-phospholipids",
+      "product": "STA Staclot dRVV Screen and Confirm (combined historical description)",
+      "materialId": "phospholipids",
+      "role": "component",
+      "page": 2,
+      "section": "Device Description",
+      "decision": "K061805"
+    },
+    {
+      "id": "drvvt-calcium",
+      "product": "STA Staclot dRVV Screen and Confirm (combined historical description)",
+      "materialId": "calcium",
+      "role": "component",
+      "page": 2,
+      "section": "Device Description",
+      "decision": "K061805"
+    },
+    {
+      "id": "drvvt-inhibitor",
+      "product": "STA Staclot dRVV Screen and Confirm (combined historical description)",
+      "materialId": "heparin-inhibitor",
+      "role": "component",
+      "page": 2,
+      "section": "Device Description",
+      "decision": "K061805"
+    },
+    {
+      "id": "neoptimal-thromboplastin",
+      "product": "STA NeoPTimal",
+      "materialId": "rabbit-thromboplastin",
+      "role": "component",
+      "page": 2,
+      "section": "Device Description",
+      "decision": "K211485"
+    },
+    {
+      "id": "neoptimal-inhibitor",
+      "product": "STA NeoPTimal",
+      "materialId": "heparin-inhibitor",
+      "role": "component",
+      "page": 2,
+      "section": "Device Description",
+      "decision": "K211485"
+    },
+    {
+      "id": "neoptimal-calcium",
+      "product": "STA NeoPTimal",
+      "materialId": "calcium",
+      "role": "component",
+      "page": 2,
+      "section": "Device Description",
+      "decision": "K211485"
+    },
+    {
+      "id": "neoptimal-sample",
+      "product": "STA NeoPTimal",
+      "materialId": "human-plasma",
+      "role": "test-sample",
+      "page": 2,
+      "section": "Device Description",
+      "decision": "K211485"
+    }
+  ]
+}
