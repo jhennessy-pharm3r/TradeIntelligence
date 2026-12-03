@@ -1,3 +1,4 @@
+import {assertAssetInventory} from '../scripts/asset-profiles.mjs';
 import {expect,test} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 
@@ -65,11 +66,12 @@ for(const width of [320,1440])test('French statistical geocodes stay supporting,
 
 test('compiled package has no source payload, Parquet chunk fingerprints or exact source coordinate fields',()=>{
   const root='dist', manifest=JSON.parse(readFileSync(root+'/build-manifest.json','utf8'));
-  expect(Object.keys(manifest.assets)).toHaveLength(9);
-        expect(Object.keys(manifest.assets).filter(p=>p.startsWith('data/')).sort()).toEqual(['data/market-2026-08.json','data/market-2026-09.json','data/market-2026-10.json','data/market-index.json','data/market-ndc-index.json','data/release.json']);
-  const script=Object.keys(manifest.assets).find(f=>f.endsWith('.js'))!;
-  const js=readFileSync(root+'/'+script,'utf8');
-  expect(js).toContain('French statistical geocode evidence');
-  for(const mark of ['825094777','x_longitude','y_latitude','3989c00dfdc345ec8bd71dd6d0fec862-99','d2dc9cc4c17fd635a39c633e069527d7800692febc1380ffe0bde36ac1627b4a','geoloc-geolocalisationetablissement-sirene-pour-etudes-statistiques-parquet.parquet'])expect(js).not.toContain(mark);
+  const {entryJs}=assertAssetInventory(Object.keys(manifest.assets),manifest.assetProfile);
+  expect(Object.keys(manifest.assets).filter(p=>p.startsWith('data/')).sort()).toEqual(['data/market-2026-08.json','data/market-2026-09.json','data/market-2026-10.json','data/market-index.json','data/market-ndc-index.json','data/release.json']);
+  expect(readFileSync(root+'/'+entryJs,'utf8')).toContain('French statistical geocode evidence');
+  for(const path of Object.keys(manifest.assets).filter(f=>f.endsWith('.js'))){
+    const js=readFileSync(root+'/'+path,'utf8');
+    for(const mark of ['825094777','x_longitude','y_latitude','3989c00dfdc345ec8bd71dd6d0fec862-99','d2dc9cc4c17fd635a39c633e069527d7800692febc1380ffe0bde36ac1627b4a','geoloc-geolocalisationetablissement-sirene-pour-etudes-statistiques-parquet.parquet'])expect(js).not.toContain(mark);
+  }
   expect(manifest.assets['data/release.json'].sha256).toBe('ce78d4e9a1db6e8b9040de3550693e6165c41e178059b5b5f9d94bc148d990d9');
 });

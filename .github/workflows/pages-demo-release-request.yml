@@ -106,49 +106,7 @@ jobs:
           SOURCE: ${{ steps.request.outputs.source }}
           MODE: ${{ steps.request.outputs.mode }}
           EXPECTED: ${{ steps.request.outputs.manifest }}
-        run: |
-          python3 - <<'PY'
-          import hashlib, json, os, re, shutil
-          from pathlib import Path
-          root = Path('runtime/dist')
-          def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
-          manifest_path = root/'build-manifest.json'
-          digest = sha(manifest_path)
-          m = json.loads(manifest_path.read_bytes())
-          if set(m) != {'releaseId','algorithm','assets'} or m['algorithm'] != 'sha256':
-              raise ValueError('Unexpected manifest schema')
-          if any(p.is_symlink() for p in root.rglob('*')):
-              raise ValueError('Unexpected symlink')
-          files = {p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()}
-          assets = set(m['assets'])
-          fixed = {'index.html','data/release.json'}
-          market = {'data/market-index.json','data/market-2026-08.json','data/market-2026-09.json','data/market-2026-10.json'}
-          if assets & market:
-              if not market <= assets: raise ValueError('Incomplete reviewed market asset group')
-              fixed |= market
-          if 'data/market-ndc-index.json' in assets:
-              if not market <= assets: raise ValueError('Registry requires the reviewed market asset group')
-              fixed.add('data/market-ndc-index.json')
-          derived = assets-fixed
-          if not fixed <= assets or len(derived) != 2 or not all(re.fullmatch(r'assets/index-[A-Za-z0-9_-]+\.(js|css)',p) for p in derived) or {Path(p).suffix for p in derived} != {'.js','.css'} or files != assets|{'build-manifest.json'}:
-              raise ValueError('Unexpected public asset inventory')
-          for name, v in m['assets'].items():
-              p = root/name
-              if set(v) != {'bytes','sha256'} or p.stat().st_size != v['bytes'] or sha(p) != v['sha256']:
-                  raise ValueError('Asset mismatch: '+name)
-          if json.loads((root/'data/release.json').read_text())['releaseId'] != m['releaseId']:
-              raise ValueError('Evidence release mismatch')
-          if os.environ['MODE'] == 'deploy' and os.environ['EXPECTED'] != digest:
-              raise ValueError('Rebuilt artifact does not match reviewed manifest')
-          shutil.copytree(root,'site')
-          marker = {'channel':'public-demo','source_commit':os.environ['SOURCE'],'demonstration_release':m['releaseId'],'build_manifest_sha256':digest}
-          Path('site/deployment.json').write_text(json.dumps(marker,indent=2)+'\n')
-          Path('site/.nojekyll').touch()
-          print('Reviewed candidate manifest SHA-256: '+digest)
-          print(json.dumps(marker))
-          with open(os.environ['GITHUB_OUTPUT'],'a') as out:
-              print('manifest='+digest,file=out)
-          PY
+        run: node scripts/prepare-reviewed-stage.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: reviewed-public-demo-stage

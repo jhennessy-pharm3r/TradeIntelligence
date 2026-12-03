@@ -1,14 +1,13 @@
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
+import { SPLIT_PROFILE, assertAssetInventory, verifySplitIndex } from './asset-profiles.mjs';
 
 const PUBLIC_URL = 'https://jhennessy-pharm3r.github.io/TradeIntelligence/';
 const SHA = /^[a-f0-9]{64}$/;
 const COMMIT = /^[a-f0-9]{40}$/;
 const RELEASE = /^[a-z0-9][a-z0-9-]{0,127}$/;
 const UA = 'Pharm3r Trade Intelligence deployment verifier';
-const jsPattern = /^assets\/index-[A-Za-z0-9_-]+\.js$/;
-const cssPattern = /^assets\/index-[A-Za-z0-9_-]+\.css$/;
 const isObject = x => x !== null && typeof x === 'object' && !Array.isArray(x);
 const exactKeys = (object, keys) => isObject(object) && Object.keys(object).length === keys.length &&
   keys.every(k => Object.hasOwn(object, k));
@@ -102,18 +101,22 @@ export async function verifyDemo({
   const manifestBytes = await read('build-manifest.json', 'json');
   if (sha256(manifestBytes) !== manifestSha256) throw Error('build-manifest.json: SHA-256 mismatch');
   const manifest = json(manifestBytes, 'build-manifest.json');
-  if (!exactKeys(manifest, ['releaseId', 'algorithm', 'assets']) || manifest.releaseId !== releaseId ||
-      manifest.algorithm !== 'sha256' || !isObject(manifest.assets)) {
+  const manifestFields = ['releaseId', 'algorithm', 'assets'];
+  const hasAssetProfile = isObject(manifest) && Object.hasOwn(manifest, 'assetProfile');
+  if (!exactKeys(manifest, hasAssetProfile ? [...manifestFields, 'assetProfile'] : manifestFields) ||
+      manifest.releaseId !== releaseId || manifest.algorithm !== 'sha256' || !isObject(manifest.assets)) {
     throw Error('build-manifest.json: unexpected manifest schema, algorithm or release ID');
   }
+  if (hasAssetProfile && manifest.assetProfile !== SPLIT_PROFILE) {
+    throw Error('build-manifest.json: unexpected asset profile');
+  }
   const paths = Object.keys(manifest.assets).sort();
-  const app = paths.filter(p => jsPattern.test(p));
-  const style = paths.filter(p => cssPattern.test(p));
-  const marketAssets=["data/market-index.json","data/market-2026-08.json","data/market-2026-09.json","data/market-2026-10.json"];
-  const hasMarket=paths.some(p=>marketAssets.includes(p));
-  const hasRegistry=paths.includes('data/market-ndc-index.json');
-  if ((hasMarket?(paths.length!==(hasRegistry?9:8)||!marketAssets.every(p=>paths.includes(p))):paths.length!==4) || !paths.includes('index.html') || !paths.includes('data/release.json') ||
-      app.length !== 1 || style.length !== 1) throw Error('build-manifest.json: unexpected asset paths');
+  let inventory;
+  try {
+    inventory = assertAssetInventory(paths, hasAssetProfile ? SPLIT_PROFILE : undefined);
+  } catch (err) {
+    throw Error('build-manifest.json: unexpected asset paths', { cause: err });
+  }
   for (const path of paths) {
     const entry = manifest.assets[path];
     if (!exactKeys(entry, ['sha256', 'bytes']) || !isText(entry.sha256, SHA) ||
@@ -135,15 +138,17 @@ export async function verifyDemo({
   const index = files.get('index.html').toString('utf8');
   const src = references(index, 'src');
   const href = references(index, 'href');
-  if (src.length !== 1 || src[0] !== './' + app[0] || href.length !== 1 || href[0] !== './' + style[0]) {
+  if (src.length !== 1 || src[0] !== './' + inventory.entryJs || href.length !== 1 || href[0] !== './' + inventory.entryCss) {
     throw Error('index.html: expected exact relative JavaScript and stylesheet references');
   }
+  if (hasAssetProfile) verifySplitIndex(index, inventory);
   const release = json(files.get('data/release.json'), 'data/release.json');
   if (!isObject(release) || release.releaseId !== releaseId) throw Error('data/release.json: release ID mismatch');
   return {
     status: 'verified', scope: allowLocal && base.href !== PUBLIC_URL ? 'local-fixture' : 'public-demo',
     channel: deployment.channel, url: base.href, sourceCommit, releaseId,
     ...(hasRequestMarker ? { deploymentRequest: deployment.deployment_request } : {}),
+    ...(hasAssetProfile ? { assetProfile: SPLIT_PROFILE } : {}),
     buildManifestSha256: manifestSha256, deploymentMetadataSha256: sha256(deploymentBytes),
     assets: Object.fromEntries(paths.map(path => [path, manifest.assets[path]])), siteRootMatchesIndex: true,
     checkedAtUtc: new Date().toISOString(),
