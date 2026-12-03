@@ -2,6 +2,7 @@ import local from '../lanes/c-b-i-fr-sirene-reader/runtime.json' with {type:'jso
 import extra from './fr-sirene-seat-secondary.runtime.json' with {type:'json'};
 import denominator from '../lanes/c02-fr-sirene-denominator/receipt.json' with {type:'json'};
 import biocytex from './fr-sirene-biocytex.runtime.json' with {type:'json'};
+import agrobio from './fr-sirene-agrobio.runtime.json' with {type:'json'};
 import type {Route} from './model.ts';
 
 export function frSireneEvidenceMode(route:Route){
@@ -94,6 +95,15 @@ export function frSireneEvidence(route:Route){
   return {legalUnit,unitSource:projection.unitSource,rows,sources,naf2025EditionFrom,totals:projection.totals};
 }
 
+type ExactRegistryClocks={date_mise_a_jour:string;date_mise_a_jour_insee:string;date_mise_a_jour_rne:string};
+type ExactRegistryPacket={
+  schemaVersion:number;capturedOnUtc:string;dataset:string;apiAccessTerms:string;
+  establishmentUpdateTimestampFromMatchingRecords:null;
+  legalUnit:{siren:string;name:string;registryEstablishments:number;administrativelyOpen:number;administrativelyClosed:number;
+    opposition_diffusion_commerciale:boolean;updateFieldsAsSupplied:ExactRegistryClocks};
+  establishments:readonly {siret:string;registryRole:string;registryCreationDate:string;administrativeState:string;registryClosureDate:string|null}[];
+  originals:readonly {requestKey:string;locator:string;sha256:string;bytes:number}[];
+};
 type RegistryReader = {
   scope: 'full-search'|'exact-keys';
   legalUnit:{siren:string;legalName:string;legalFormCode?:string;activityCode?:{naf2008:string;naf2025:string}};
@@ -103,14 +113,14 @@ type RegistryReader = {
     nafEditionReference?:string;downloadStartedUtc?:readonly string[]};
   naf2025EditionFrom?:string;
   totals:{asOf:string;total:number;open:number;closed:number;source:FrSireneCapture;apiAccessTerms:string;
-    legalUnitSourceFields:{date_mise_a_jour:string;date_mise_a_jour_insee:string;date_mise_a_jour_rne:string;opposition_diffusion_commerciale:boolean}};
+    legalUnitSourceFields:ExactRegistryClocks&{opposition_diffusion_commerciale:boolean}};
 };
 
-function buildExactCohort(packet:typeof biocytex,identity:{siren:string;name:string;seat:string}){
+function buildExactCohort(packet:ExactRegistryPacket,identity:{siren:string;name:string;seat:string;sirets:readonly string[]}){
   const {legalUnit:unit,establishments:records,originals,capturedOnUtc:asOf}=packet;
   if(packet.schemaVersion!==1||packet.establishmentUpdateTimestampFromMatchingRecords!==null||
      unit.siren!==identity.siren||unit.name!==identity.name||typeof unit.opposition_diffusion_commerciale!=='boolean'||
-     originals.length!==records.length+1)return;
+     originals.length!==records.length+1||records.length!==identity.sirets.length)return;
   const pin=(key:string):FrSireneCapture|undefined=>{
     const candidates=originals.filter(s=>s.requestKey===key);
     if(candidates.length!==1)return;
@@ -127,7 +137,7 @@ function buildExactCohort(packet:typeof biocytex,identity:{siren:string;name:str
     const registryType=record.registryRole==='seat'?'registered_seat':
       record.registryRole==='secondary'?'secondary_establishment':'';
     const source=pin(id);
-    if(!/^\d{14}$/.test(id)||!id.startsWith(unit.siren)||keys.has(id)||!registryType||!source||
+    if(!/^\d{14}$/.test(id)||!id.startsWith(unit.siren)||!identity.sirets.includes(id)||keys.has(id)||!registryType||!source||
        (state!=='A'&&state!=='F')||(state==='F')!==Boolean(closureDate)||
        (registryType==='registered_seat')!==(id===identity.seat))return;
     keys.add(id);
@@ -149,7 +159,12 @@ function buildExactCohort(packet:typeof biocytex,identity:{siren:string;name:str
   return view;
 }
 
-const exactCohorts=[buildExactCohort(biocytex,{siren:'347897985',name:'BIOCYTEX',seat:'34789798500045'})].filter((x):x is RegistryReader=>!!x);
+const exactCohorts=[
+  buildExactCohort(biocytex,{siren:'347897985',name:'BIOCYTEX',seat:'34789798500045',
+    sirets:['34789798500029','34789798500037','34789798500045']}),
+  buildExactCohort(agrobio,{siren:'304578438',name:'AGRO BIO',seat:'30457843800026',
+    sirets:['30457843800018','30457843800026']}),
+].filter((x):x is RegistryReader=>!!x);
 export const frSireneAdditionalLegalUnits=exactCohorts.map(({legalUnit})=>legalUnit);
 
 export function frSireneReaderEvidence(route:Route):RegistryReader|undefined{

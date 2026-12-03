@@ -339,3 +339,116 @@ for(const width of [320,1440]){
     expect(errors).toEqual([]);
   });
 }
+
+const agroKeys=[
+  ['30457843800018','1975-01-01','2021-01-08'],
+  ['30457843800026','1997-11-03',null],
+] as const;
+
+for(const width of [320,1440]){
+  test(`${width}px AGRO BIO exact administrative cohort does not create geographic, ownership or export evidence`,async({page,context},info)=>{
+    const outbound:string[]=[];
+    const errors:string[]=[];
+    page.on('pageerror',err=>errors.push(err.message));
+    await context.route('**/*',request=>{
+      const url=new URL(request.request().url());
+      if(url.hostname==='127.0.0.1')return request.continue();
+      outbound.push(url.href);return request.abort();
+    });
+    const root='/#/organization?country=FR';
+    const href=(q:string)=>'/#/organization?'+new URLSearchParams({q,country:'FR'});
+    await page.setViewportSize({width,height:900});
+    await page.goto(root);
+    const reader=page.getByRole('region',{name:'French Sirene register evidence'});
+    const cohort=reader.getByRole('link',{name:'View AGRO BIO registry evidence (SIREN 304578438)',exact:true});
+    const rows=reader.getByRole('region',{name:'Selected establishment entries'});
+    const cards=rows.getByRole('article');
+    await expect(cards).toHaveCount(13);
+    await expect(reader.getByRole('link',{name:'View BIOCYTEX registry evidence (SIREN 347897985)',exact:true})).toBeVisible();
+    await context.setOffline(true);
+    await cohort.press('Enter');
+    await expect(page).toHaveURL(href('304578438'));
+    const snapshot=reader.getByRole('region',{name:'Register snapshot: 2 establishment records'});
+    await expect(snapshot.getByRole('heading')).toBeFocused();
+    await expect(snapshot).toContainText('SIREN 304578438 (AGRO BIO)');
+    await expect(snapshot).toContainText('1 administratively open · 1 administratively closed');
+    await expect(snapshot).toContainText('Captured 2026-12-03 UTC');
+    await expect(snapshot).toContainText('not commercial prospecting or solicitation');
+    await expect(snapshot).toContainText('Not included in published findings or exports');
+    await expect(reader).not.toContainText(/STAGO-019|305151409|347897985|VILLENY|LA FERTE|NAF 2008/i);
+    await snapshot.getByText('Register snapshot dates and attribution',{exact:true}).press('Space');
+    for(const clock of ['2026-12-03T09:07:35','2025-12-06T05:15:44','2026-10-05T18:04:31'])
+      await expect(snapshot.getByText(clock,{exact:true})).toBeVisible();
+    await expect(snapshot).toContainText('This does not indicate consent');
+    await expect(snapshot).toContainText('matched establishment records did not give update timestamps');
+    await expect(cards).toHaveCount(2);
+    await expect(rows.getByRole('article',{name:'SIRET 30457843800026',exact:true})).toHaveCount(1);
+    await page.goBack();
+    await expect(page).toHaveURL(root);
+    await expect(cohort).toBeFocused();
+    await expect(cards).toHaveCount(13);
+    await page.goForward();
+    await expect(snapshot.getByRole('heading')).toBeFocused();
+    const closedLink=rows.getByRole('link',{name:'View only SIRET 30457843800018',exact:true});
+    await closedLink.press('Enter');
+    await expect(rows.getByRole('heading',{name:'SIRET 30457843800018',exact:true})).toBeFocused();
+    await page.goBack();
+    await expect(closedLink).toBeFocused();
+    await expect(cards).toHaveCount(2);
+    await page.goForward();
+    await expect(page).toHaveURL(href('30457843800018'));
+
+    const search=page.getByRole('search').getByLabel('Search published evidence');
+    const query=async(q:string)=>{
+      await search.fill(q);await search.press('Enter');
+      await expect(page).toHaveURL(href(q));
+    };
+    for(const [key,created,closed] of agroKeys){
+      await query(key);
+      const card=rows.getByRole('article',{name:'SIRET '+key,exact:true});
+      await expect(cards).toHaveCount(1);
+      await expect(card).toContainText(closed?'Secondary establishment':'Registered seat');
+      await expect(card).toContainText(closed?'Administratively closed (F)':'Administratively open (A)');
+      const field=(label:string)=>card.getByText(label,{exact:true}).and(card.locator('dt')).locator('xpath=following-sibling::dd[1]');
+      await expect(field('Registry creation date').locator('time')).toHaveAttribute('datetime',created);
+      if(closed)await expect(field('Registry closure date').locator('time')).toHaveAttribute('datetime',closed);
+      else await expect(field('Registry closure date')).toHaveText('Not supplied');
+      await card.getByText('Audit source for '+key,{exact:true}).press('Space');
+      await expect(card).toContainText('/results/0/matching_etablissements/0');
+      await expect(card.getByRole('link')).toHaveCount(0);
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      if(closed)await card.screenshot({path:info.outputPath('sirene-agrobio-'+width+'.png')});
+    }
+    for(const negative of ['30457843800019','3045784380002','AGRO','STAGO-019','VILLENY','2021-01-08']){
+      await query(negative);
+      await expect(reader).toContainText('No selected Sirene records match this search');
+      await expect(snapshot).toHaveCount(0);
+      await expect(cards).toHaveCount(0);
+    }
+    await query('347897985');
+    await expect(cards).toHaveCount(3);
+    await expect(snapshot).toHaveCount(0);
+    await query('30515140900078');
+    await expect(reader.getByRole('region',{name:'French administrative inspection evidence'})).toContainText('2024-03-29');
+
+    await page.goto('/#/organization?geo=FR&at-atlas-layer=mapped-business-address&at-atlas-view=workspace');
+    const atlas=page.getByRole('region',{name:'Global evidence atlas'});
+    const table=atlas.getByRole('table',{name:'Geography, role and source evidence'});
+    const atlasSearch=atlas.getByLabel('Search atlas evidence');
+    await expect(table.locator('tbody tr')).toHaveCount(2);
+    for(const exact of ['30457843800018','30457843800026']){
+      await atlasSearch.fill(exact);await atlasSearch.press('Enter');
+      await expect(table).toHaveCount(0);
+      await expect(atlas.locator('path[data-atlas-address]')).toHaveCount(0);
+      await page.goBack();
+      await expect(table.locator('tbody tr')).toHaveCount(2);
+    }
+    await context.setOffline(false);
+    await page.goto('/#/evidence?q=30457843800018&country=FR');
+    await expect(reader).toHaveCount(0);
+    await expect(page.getByRole('button',{name:/Download CSV/})).toBeDisabled();
+    await expect(page.getByRole('button',{name:/Download JSON/})).toBeDisabled();
+    expect(outbound).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+}
