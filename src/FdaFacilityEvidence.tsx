@@ -5,6 +5,7 @@ import {FdaListingEvidence} from './FdaListingEvidence';
 import {selectFdaListingEvidence} from './fda-listing-evidence';
 import {FdaRecallEvidence} from './FdaRecallEvidence';
 import {StagoFdaEventCoverage} from './StagoFdaEventCoverage';
+import {HistoricalFeiContext} from './HistoricalFeiContext';
 import {FdaDeclaredPairEvidence} from './FdaDeclaredPairEvidence';
 import {MappedBusinessAddressEvidence} from './MappedBusinessAddressEvidence';
 import {selectMappedBusinessAddress} from './mapped-business-address';
@@ -65,6 +66,7 @@ export function FdaFacilityEvidence({route,record,closeHref}:{route:Route;record
         <FdaRecallEvidence record={record}/>
         <FdaDeclaredPairEvidence key={record.id} record={record} route={route}/>
       </>:<p>No exact facility address row was found in the weekly file, and the matching openFDA query returned no record. This does not show that the facility is unregistered, inactive, or nonexistent.</p>}
+      <HistoricalFeiContext record={record}/>
       <p>The facility-address file by itself does not establish legal ownership, group affiliation, an activity or regulatory role, approval, or trade.</p>
       <dl>
         <dt>ZIP member date</dt><dd><time dateTime={facilityArchive.memberDate}>{facilityArchive.memberDate}</time> (packaging date, no time zone)</dd>
