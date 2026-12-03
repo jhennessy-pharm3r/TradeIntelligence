@@ -1,0 +1,35 @@
+name: Bounded Stago FDA material original replay
+on:
+  push:
+    branches: ['dot/stago-fda-material-original-replay-20261203']
+    paths:
+      - 'docs/parity/stago-fda-material-source-witnesses.json'
+      - 'scripts/replay-stago-fda-material-originals.py'
+      - '.github/workflows/stago-fda-material-original-replay.yml'
+permissions:
+  contents: read
+jobs:
+  originals:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install PDF text inspection tools if needed
+        run: |
+          if ! command -v pdftotext || ! command -v pdfinfo; then
+            sudo apt-get update
+            sudo apt-get install -y poppler-utils
+          fi
+      - name: Verify exact pinned material source ledger
+        run: node scripts/reconcile-stago-material-sources.mjs
+      - name: Acquire ordinary public FDA originals and record bounded receipts
+        run: python3 scripts/replay-stago-fda-material-originals.py original-evidence/receipt.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fda-material-original-replay-receipt
+          path: original-evidence/receipt.json
+          if-no-files-found: error
+          retention-days: 14
