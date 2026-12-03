@@ -48,7 +48,8 @@ export function OnlineAtlasMap({props,onFailure}:{props:AtlasMapProps;onFailure:
   const host=useRef<HTMLDivElement>(null),container=useRef<HTMLDivElement>(null),mapRef=useRef<GLMap|null>(null);
   const latest=useRef(props),failure=useRef(onFailure);
   latest.current=props;failure.current=onFailure;
-  const [ready,setReady]=useState(false),[zoom,setZoom]=useState(worldZoom),[owner,setOwner]=useState(false),[full,setFull]=useState(false);
+  const [ready,setReady]=useState(false),[zoom,setZoom]=useState(worldZoom),[owner,setOwner]=useState(false),[full,setFull]=useState(false),[tilesReady,setTilesReady]=useState(false);
+  const [visibleVectorFeatures,setVisibleVectorFeatures]=useState(0);
   useEffect(()=>{
     if(!host.current)return;
     let map:GLMap|undefined,observer:ResizeObserver|undefined,stopped=false,failed=false;
@@ -75,6 +76,8 @@ export function OnlineAtlasMap({props,onFailure}:{props:AtlasMapProps;onFailure:
       timeout=setTimeout(()=>fail('initial-timeout'),24000);
       observer=new ResizeObserver(()=>m.resize());observer.observe(host.current);
       m.on('moveend',()=>setZoom(m.getZoom()));
+      m.on('movestart',()=>setTilesReady(false));
+      m.on('sourcedataloading',()=>setTilesReady(false));
       popup=new Popup({closeButton:false,closeOnClick:false,offset:12,maxWidth:'270px'});
       const tip=popup;
       m.once('load',()=>{
@@ -133,6 +136,12 @@ export function OnlineAtlasMap({props,onFailure}:{props:AtlasMapProps;onFailure:
             m.off('idle',checkReady);clearTimeout(timeout);setReady(true);setZoom(m.getZoom());
           };
           m.on('idle',checkReady);
+          m.on('idle',()=>{
+            if(stopped||failed)return;
+            const settled=m.areTilesLoaded()&&vectorIds.some(id=>m.isSourceLoaded(id));
+            setTilesReady(settled);
+            if(settled)setVisibleVectorFeatures(m.queryRenderedFeatures().filter(f=>vectorIds.includes(f.source)).length);
+          });
         }catch{fail('overlay');}
       });
     }catch{fail('initialization');}
@@ -155,7 +164,8 @@ export function OnlineAtlasMap({props,onFailure}:{props:AtlasMapProps;onFailure:
       <span>{owner?'Owner-hosted PMTiles':'OpenFreeMap · OpenStreetMap'}</span></div>
     <div ref={host} className={'atlas-map atlas-map-vector'+(props.expanded?' atlas-map-expanded':'')} role="region"
       aria-labelledby={props.labelledBy} aria-describedby={props.describedBy}
-      data-atlas-renderer="maplibre" data-atlas-ready={ready?'true':'false'} data-atlas-zoom={zoom.toFixed(2)}
+      data-atlas-renderer="maplibre" data-atlas-ready={ready?'true':'false'} data-atlas-tiles-ready={tilesReady?'true':'false'}
+      data-atlas-visible-vector-features={visibleVectorFeatures} data-atlas-zoom={zoom.toFixed(2)}
       onFocus={()=>{if(props.workspace)mapRef.current?.scrollZoom.enable();}}
       onBlur={()=>mapRef.current?.scrollZoom.disable()}/>
     <div className="atlas-map-actions" aria-label="Map viewport controls">

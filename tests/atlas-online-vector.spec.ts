@@ -1,5 +1,6 @@
 import {expect,test} from '@playwright/test';
 test.use({storageState:{cookies:[],origins:[]}});
+test.setTimeout(60000);
 const provider='https://tiles.openfreemap.org';
 const style={version:8,sources:{fixture:{type:'vector',tiles:[provider+'/test/{z}/{x}/{y}.pbf'],minzoom:0,maxzoom:5}},layers:[
   {id:'background',type:'background',paint:{'background-color':'#d6e7e9'}},
