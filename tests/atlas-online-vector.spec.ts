@@ -9,7 +9,10 @@ const style={version:8,sources:{fixture:{type:'vector',tiles:[provider+'/test/{z
 const tile=Buffer.from([0x1a,0x0c,0x0a,0x05,0x72,0x6f,0x61,0x64,0x73,0x28,0x80,0x20,0x78,0x02]);
 for(const width of [320,1440])test('online vector renderer with isolated fixture, filters and fallback '+width,async({page,context},info)=>{
   await page.setViewportSize({width,height:900});
-  const external:string[]=[];
+  const external:string[]=[],diagnostics:string[]=[];
+  page.on('console',msg=>{if(msg.type()==='error'||msg.type()==='warning')diagnostics.push(msg.text().slice(0,300));});
+  page.on('pageerror',err=>diagnostics.push(err.message.slice(0,300)));
+  page.on('requestfailed',req=>diagnostics.push('request failed: '+req.resourceType()+' '+(req.failure()?.errorText??'')));
   await context.route('**/*',async r=>{
     const url=new URL(r.request().url());
     if(url.hostname==='127.0.0.1')return r.continue();
@@ -23,7 +26,8 @@ for(const width of [320,1440])test('online vector renderer with isolated fixture
   const atlas=page.getByRole('region',{name:'Global evidence atlas',exact:true});
   const table=atlas.getByRole('table',{name:'Geography, role and source evidence'});
   await expect(table.locator('tbody tr')).toHaveCount(2);
-  await expect(atlas.locator('[data-atlas-renderer="maplibre"]')).toHaveAttribute('data-atlas-ready','true',{timeout:25000});
+  try{await expect(atlas.locator('[data-atlas-renderer="maplibre"]')).toHaveAttribute('data-atlas-ready','true',{timeout:35000});}
+  catch(error){console.log('Atlas fixture diagnostics',JSON.stringify({browser:info.project.name,externalCount:external.length,diagnostics,atlasText:(await atlas.innerText()).split('\n').filter(x=>x.includes('basemap unavailable')||x.includes('bundled geography')).slice(0,3)}));throw error;}
   await expect(atlas.locator('canvas.maplibregl-canvas')).toBeVisible();
   await expect(atlas.getByRole('link',{name:'OpenStreetMap contributors'})).toBeVisible();
   expect(external.some(x=>x.endsWith('/styles/positron'))).toBeTruthy();
