@@ -183,3 +183,14 @@
 .atlas-vector-canvas:fullscreen .atlas-map{flex:1;height:auto;min-height:0}
 .geographic-atlas-workspace .atlas-map-vector{height:clamp(28rem,70vh,58rem)}
 @media(max-width:760px){.geographic-atlas-workspace .atlas-map-vector{height:clamp(19rem,58vh,34rem)}}
+
+/* Prioritize geographic detail over the evidence sidebar on wide displays. */
+@media (min-width: 1100px) {
+  .geographic-atlas .atlas-main {grid-template-columns:minmax(0, 2.6fr) minmax(18rem, 1fr);}
+  .geographic-atlas .atlas-map-vector {height:clamp(30rem, 62vh, 52rem);}
+  .geographic-atlas-workspace .atlas-map-vector {height:clamp(34rem, 76vh, 65rem);}
+  .geographic-atlas .atlas-panel-closed .atlas-main,.geographic-atlas .atlas-expanded .atlas-main {grid-template-columns:minmax(0,1fr);}
+  .geographic-atlas .atlas-table-wrap {max-height:58vh;}
+}
+.atlas-main > div {min-width:0;}
+.atlas-vector-canvas:fullscreen .atlas-map-vector {height:auto;flex:1;min-height:0;}
