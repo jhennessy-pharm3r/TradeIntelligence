@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "scope": "Verified transcription of workflow receipt.json; original PDFs not retained or republished. Byte and page-anchor verification only; no semantic, rights, current formulation or runtime admission.",
+  "sourceCommit": "a1e3d7af06212c13bddacda39489bc31b740f87b",
+  "workflowRun": 47175708161,
+  "artifact": 15761810429,
+  "verifiedZipSha256": "7a786c142d4c5422ad44e2906f7c2f3e4e24746f495e98813bb302b48677eaab",
+  "passedRequired": true,
+  "sources": [
+    {
+      "decision": "K111822",
+      "decisionDate": "2011-10-26",
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/reviews/K111822.pdf",
+      "capturedUtc": "2026-12-03T18:37:38.358670+00:00",
+      "pages": 9,
+      "captures": [
+        {
+          "sha256": "accf34f0ae74aeee6513f3cbd52435b72262f7092be907098884dffbf1bca44a",
+          "bytes": 139114
+        },
+        {
+          "sha256": "accf34f0ae74aeee6513f3cbd52435b72262f7092be907098884dffbf1bca44a",
+          "bytes": 139114
+        }
+      ],
+      "sameBytes": true,
+      "pageAnchors": [
+        {
+          "page": 1,
+          "checked": 3,
+          "matched": 3,
+          "allMatched": true
+        },
+        {
+          "page": 2,
+          "checked": 7,
+          "matched": 7,
+          "allMatched": true
+        }
+      ],
+      "visualStatus": "official-page-2-visually-checked; prior page-1 receipt",
+      "priorPinMatched": true,
+      "status": "byte-and-anchor-check-passed"
+    },
+    {
+      "decision": "K061805",
+      "decisionDate": "2006-12-06",
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/reviews/K061805.pdf",
+      "capturedUtc": "2026-12-03T18:37:39.061074+00:00",
+      "pages": 5,
+      "captures": [
+        {
+          "sha256": "666e30eed136a0eec78e8677b0866283c99a81deb8c9f21261ef842407c3d184",
+          "bytes": 73526
+        },
+        {
+          "sha256": "666e30eed136a0eec78e8677b0866283c99a81deb8c9f21261ef842407c3d184",
+          "bytes": 73526
+        }
+      ],
+      "sameBytes": true,
+      "pageAnchors": [
+        {
+          "page": 1,
+          "checked": 3,
+          "matched": 3,
+          "allMatched": true
+        },
+        {
+          "page": 2,
+          "checked": 5,
+          "matched": 5,
+          "allMatched": true
+        }
+      ],
+      "visualStatus": "official-page-2-visually-checked",
+      "priorPinMatched": null,
+      "status": "byte-and-anchor-check-passed"
+    },
+    {
+      "decision": "K211485",
+      "decisionDate": "2022-12-23",
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/reviews/K211485.pdf",
+      "capturedUtc": "2026-12-03T18:37:39.491307+00:00",
+      "pages": 13,
+      "captures": [
+        {
+          "sha256": "d83ec3c3c2d574c925097563bf383e1e40314560126161f4af1d72edceffba53",
+          "bytes": 423341
+        },
+        {
+          "sha256": "d83ec3c3c2d574c925097563bf383e1e40314560126161f4af1d72edceffba53",
+          "bytes": 423341
+        }
+      ],
+      "sameBytes": true,
+      "pageAnchors": [
+        {
+          "page": 1,
+          "checked": 2,
+          "matched": 2,
+          "allMatched": true
+        },
+        {
+          "page": 2,
+          "checked": 5,
+          "matched": 5,
+          "allMatched": true
+        }
+      ],
+      "visualStatus": "official-page-2-visually-checked",
+      "priorPinMatched": null,
+      "status": "byte-and-anchor-check-passed"
+    },
+    {
+      "decision": "K142132",
+      "decisionDate": "2014-12-12",
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/reviews/K142132.pdf",
+      "capturedUtc": "2026-12-03T18:37:40.093055+00:00",
+      "pages": 8,
+      "captures": [
+        {
+          "sha256": "77be461cf4bb25ae840bb7c0ddf567d68fcb99499d0839a7d9e971bb5cf1cd9b",
+          "bytes": 127544
+        },
+        {
+          "sha256": "77be461cf4bb25ae840bb7c0ddf567d68fcb99499d0839a7d9e971bb5cf1cd9b",
+          "bytes": 127544
+        }
+      ],
+      "sameBytes": true,
+      "pageAnchors": [
+        {
+          "page": 1,
+          "checked": 2,
+          "matched": 2,
+          "allMatched": true
+        },
+        {
+          "page": 2,
+          "checked": 5,
+          "matched": 5,
+          "allMatched": true
+        }
+      ],
+      "visualStatus": "official-text-inspected; screenshot-unavailable",
+      "priorPinMatched": null,
+      "status": "byte-and-anchor-check-passed"
+    },
+    {
+      "decision": "K260214",
+      "decisionDate": "2026-09-24",
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/reviews/K260214.pdf",
+      "capturedUtc": "2026-12-03T18:37:40.595300+00:00",
+      "pages": 2,
+      "captures": [
+        {
+          "sha256": "2c9019fa188e8f377fcd54bb2ec30f63b99b7c25eeca3064f0aa94790c814235",
+          "bytes": 193440
+        },
+        {
+          "sha256": "2c9019fa188e8f377fcd54bb2ec30f63b99b7c25eeca3064f0aa94790c814235",
+          "bytes": 193440
+        }
+      ],
+      "sameBytes": true,
+      "pageAnchors": [
+        {
+          "page": 1,
+          "checked": 4,
+          "matched": 4,
+          "allMatched": true
+        }
+      ],
+      "visualStatus": "official-text-inspected; screenshot-unavailable",
+      "priorPinMatched": null,
+      "status": "byte-and-anchor-check-passed"
+    }
+  ]
+}
