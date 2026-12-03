@@ -1,6 +1,6 @@
 import {useId,useLayoutEffect,useMemo,useRef,useState,useSyncExternalStore,type MouseEvent} from 'react';
 import type {Release,Route} from '../model';
-import {AtlasMap} from './AtlasMap';
+import {AtlasRenderer} from './AtlasRenderer';
 import {eligibleLocalContext,localContext,type PlaceContext} from './local-place-context';
 import {AtlasLayerGuide} from './AtlasLayerGuide';
 import {atlasPages,geographyName,selectAtlasCohort,type AtlasLayerId,type AtlasRow} from './geographic-atlas-model';
@@ -148,7 +148,7 @@ export function GeographicAtlas({release,route,country,onCountryChange}:Props){
           {showFrenchContext&&<p className="atlas-help" id={id+'map-place'}>Hauts-de-Seine, France · civic address points, not operating sites.</p>}
           {workspace&&<div className="atlas-basemap-switch">
             <label><input type="checkbox" checked={regional} onChange={e=>setRegional(e.currentTarget.checked)}/> Regional basemap detail</label>
-            <span>Reference only. Available when zoomed in.</span>
+            <span>Bundled fallback reference detail only. Available when zoomed in.</span>
           </div>}
           {canShowLocal&&<div className="atlas-local-control">
             <button type="button" aria-pressed={!!activeLocal} onClick={toggleLocal}>Lemgo area context</button>
@@ -157,7 +157,7 @@ export function GeographicAtlas({release,route,country,onCountryChange}:Props){
               <details><summary>Place names in this view</summary><p>{activeLocal.properties.map(row=>row.label).join(' · ')}</p></details>
             </div>}
           </div>}
-          <AtlasMap countries={mapped} country={country} color={paints[layer.id]} expanded={expanded||workspace} workspace={workspace} regional={regional&&workspace} localPlaces={activeLocal?.properties??noLocalContext} points={points} address={selectedPoint?.id??''} onAddressSelect={selectPoint}
+          <AtlasRenderer countries={mapped} country={country} color={paints[layer.id]} expanded={expanded||workspace} workspace={workspace} regional={regional&&workspace} localPlaces={activeLocal?.properties??noLocalContext} points={points} address={selectedPoint?.id??''} onAddressSelect={selectPoint}
             labelledBy={id+'map-assisted'} describedBy={id+'map-help'+(showFrenchContext?' '+id+'map-place':'')} onSelect={apply}/>
           <div className="atlas-legend">
             {layer.rule.geometry!=='none'&&<span><i className={layer.rule.geometry==='administrative-point'?'atlas-legend-point':undefined} style={{background:paints[layer.id]}}/> {layer.rule.geometry==='administrative-point'?'Mapped address point only':layer.label}</span>}
@@ -222,9 +222,9 @@ export function GeographicAtlas({release,route,country,onCountryChange}:Props){
         </div>
       </div>
     </div>
-    <p className="atlas-attribution">Made with <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/" target="_blank" rel="noreferrer">Natural Earth</a> v5.1.1 · public domain, generalized de facto boundaries, not legal borders. Shading France includes its source’s separate French Guiana shape; the address rows themselves do not indicate a site there. Map engine: Leaflet 1.9.4. <a href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-populated-places/" target="_blank" rel="noreferrer">Natural Earth place labels</a> v5.1.2 are public-domain geographic context, not evidence records. There is no street or building map.</p>
+    <p className="atlas-attribution">Made with <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/" target="_blank" rel="noreferrer">Natural Earth</a> v5.1.1 · public domain, generalized de facto boundaries, not legal borders. Shading France includes its source’s separate French Guiana shape; the address rows themselves do not indicate a site there. Offline fallback engine: Leaflet 1.9.4. <a href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-populated-places/" target="_blank" rel="noreferrer">Natural Earth place labels</a> v5.1.2 are public-domain geographic context, not evidence records. The bundled fallback has no street or building map.</p>
     {activeLocal&&<p className="atlas-attribution">Settlement context: <a href="https://www.distributions.informationgrid.eu/trefferanzeige?docuuid=2a6c3d93-9681-42dd-8f2e-60dc96b805e6" target="_blank" rel="noreferrer">GeoBasis NRW ATKIS Basis-DLM</a> · <a href="https://www.govdata.de/dl-de/zero-2-0" target="_blank" rel="noreferrer">DL-DE Zero 2.0</a>. Generalized display, not a complete local basemap or evidence of occupancy or activity.</p>}
-    {workspace&&<p className="atlas-attribution"><a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noreferrer">Natural Earth public-domain terms</a>. Generalized 1:50m context: regional boundaries (v5.1.0; nine countries in this source), selected rivers and lakes (v5.0.0). For orientation only, not evidence or exact administrative, legal or water boundaries. Data and renderer run offline, without street tiles.</p>}
+    {workspace&&<p className="atlas-attribution"><a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noreferrer">Natural Earth public-domain terms</a>. Generalized 1:50m context: regional boundaries (v5.1.0; nine countries in this source), selected rivers and lakes (v5.0.0). For orientation only, not evidence or exact administrative, legal or water boundaries. Bundled fallback data runs offline, without street tiles.</p>}
     {layer.id==='mapped-business-address'&&<p className="atlas-attribution">German administrative entry: GeoBasis NRW / Bezirksregierung Köln · <a href="https://www.opengeodata.nrw.de/produkte/geobasis/lk/akt/gebref_txt/" target="_blank" rel="noreferrer">official catalogue and DL-DE Zero 2.0 terms</a>. ETRS89 / UTM 32N displayed on the global map in WGS 84; measured positional accuracy is unknown.</p>}
     {layer.id==='mapped-business-address'&&<p className="atlas-attribution">French administrative entries: <a href={frenchAuthorityCatalogue} target="_blank" rel="noreferrer">Base Adresse Nationale</a> (IGN/ANCT and publishing communes) · <a href={frenchAuthorityTerms} target="_blank" rel="noreferrer">Open Licence 2.0</a> · 2026-12-02 Hauts-de-Seine CSV-BAL. Source coordinates EPSG:2154; display in WGS 84. Adapted; no endorsement or measured accuracy.</p>}
     <details className="atlas-licence"><summary>Read the map engine licence</summary><pre>{leafletNotice}</pre></details>

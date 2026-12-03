@@ -14,7 +14,7 @@ const worldFrame=latLngBounds([-76,-177],[83,177]);
 const noFill='#e5ecec';
 const standardLine='#879f9f';
 
-type Props={countries:ReadonlySet<string>;country:string;color:string;onSelect:(country:string)=>void;
+export type AtlasMapProps={countries:ReadonlySet<string>;country:string;color:string;onSelect:(country:string)=>void;
   expanded:boolean;workspace:boolean;regional:boolean;localPlaces:PlaceContext[];points:AtlasPoint[];address:string;onAddressSelect:(id:string)=>void;
   labelledBy:string;describedBy:string};
 
@@ -32,7 +32,7 @@ function fitLocal(map:LeafletMap,rows:PlaceContext[],point:AtlasPoint){
   for(const row of rows)for(const p of row.polygons)for(const ring of p)for(const [lon,lat] of ring)bounds.extend([lat,lon]);
   map.fitBounds(bounds,{padding:[16,16],maxZoom,animate:false});
 }
-export function AtlasMap({countries,country,color,onSelect,expanded,workspace,regional,localPlaces,points,address,onAddressSelect,labelledBy,describedBy}:Props){
+export function AtlasMap({countries,country,color,onSelect,expanded,workspace,regional,localPlaces,points,address,onAddressSelect,labelledBy,describedBy}:AtlasMapProps){
   const host=useRef<HTMLDivElement>(null);
   const state=useRef<Engine>(null);
   const live=useRef({onSelect,countries,onAddressSelect,points});
