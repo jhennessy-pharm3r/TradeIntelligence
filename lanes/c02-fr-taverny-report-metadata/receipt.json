@@ -76,8 +76,9 @@
     "loc": "2024 report, PDF p4",
     "scope": "operator statement recounted by agency; not regulator-confirmed overall closure",
     "place": "Franconville",
-    "notificationMonthStated": "2023-09",
-    "claim": "The operator said that in September 2023 it notified the prefect of cessation of an activity at the Franconville site.",
+    "monthInReportedAccount": "2023-09",
+    "exactNotificationDate": null,
+    "claim": "The operator said it had notified the prefect about cessation of an activity at the Franconville site. September 2023 appears in that account; the underlying notice was not reviewed.",
     "exactActivityCessationDate": null,
     "independentFranconvilleFacilityIdentifier": null
   },
