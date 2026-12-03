@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "scope": "Original FDA weekly device registration/listing declaration files. Not transactions.",
+  "publisher": "U.S. Food and Drug Administration",
+  "publisherLayout": "https://www.fda.gov/medical-devices/medical-device-establishment-registration-device-registration-and-listing/establishment-registration-and-medical-device-listing-files-download",
+  "memberPackagingDateUnzoned": "2026-11-30",
+  "reviewedOnUtc": "2026-12-03",
+  "discoveryOnly": {
+    "commit": "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf",
+    "path": "data/stago/importer_relationships/normalized.json",
+    "sha256": "d7cb94ac5d234b56e173d4d4fc3f4aae6c9c0f319d509e2ddae338b8e9370522",
+    "exactCandidatePairs": 4,
+    "priorPositiveControlPairs": 1,
+    "additionalScopedPairs": 3
+  },
+  "priorPinInputs": [
+    {
+      "path": "c-fda-identity/registration-identity-receipt.json",
+      "bytes": 9035,
+      "sha256": "4cfc1199efdb4e17220d8900397e969ce69adbf0396e25ce0708335af740ccfd"
+    },
+    {
+      "path": "gh-fda-declared-pair/receipt.json",
+      "bytes": 4164,
+      "sha256": "95bbfb295a76a511d9a7b499b4f6fd6b262e5e07da2ad06e8c87853d5b7508a0"
+    }
+  ],
+  "originals": [
+    {
+      "kind": "registration",
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Registration.zip",
+      "bytes": 2094568,
+      "sha256": "6b6f3f62e4cbb101bf6d52a90087dbeb6314138e4de4dd7a58c75dbde5976cfd",
+      "member": "Registration.txt",
+      "memberCrc32": "d854d109",
+      "memberBytes": 5340701,
+      "packagingTimestampUnzoned": [
+        2026,
+        11,
+        30,
+        0,
+        47,
+        20
+      ],
+      "logicalDataRecords": 45129,
+      "ambiguousWidthLocatorsExcluded": [
+        12837
+      ],
+      "trailingEmptyFieldLocatorsAligned": [
+        14343
+      ],
+      "acquisition": "existing authorized FDA original; independently byte-validated in this replay"
+    },
+    {
+      "kind": "manufacturer_report",
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Reg_Imp_ID_by_Manu.zip",
+      "bytes": 1277199,
+      "sha256": "b21bcab768593b6023213613e4dc13ed8a6ece564b443641d16cc9cf7b1e4480",
+      "member": "Reg_Imp_ID_by_Manu.txt",
+      "memberCrc32": "440bdc49",
+      "memberBytes": 6476333,
+      "packagingTimestampUnzoned": [
+        2026,
+        11,
+        30,
+        2,
+        43,
+        30
+      ],
+      "logicalDataRecords": 262394,
+      "ambiguousWidthLocatorsExcluded": [],
+      "trailingEmptyFieldLocatorsAligned": [],
+      "acquisition": "ordinary FDA HTTP 200 on 2026-12-03; matched prior reviewed original"
+    },
+    {
+      "kind": "importer_report",
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Manu_ID_by_Imp.zip",
+      "bytes": 1117397,
+      "sha256": "0c8fd2bc3c892bc48c638d75e88dbae8a41205e135596c2827f519af0f1615c7",
+      "member": "Manu_ID_by_Imp.txt",
+      "memberCrc32": "58f2abba",
+      "memberBytes": 4856686,
+      "packagingTimestampUnzoned": [
+        2026,
+        11,
+        30,
+        3,
+        5,
+        42
+      ],
+      "logicalDataRecords": 154892,
+      "ambiguousWidthLocatorsExcluded": [],
+      "trailingEmptyFieldLocatorsAligned": [],
+      "acquisition": "ordinary FDA HTTP 200 on 2026-12-03; matched prior reviewed original"
+    },
+    {
+      "kind": "listing",
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/registration_listing.zip",
+      "bytes": 3140317,
+      "sha256": "a1f858ff7b5d155c2cf1d5182f83a6d23b906a616f933aa1142e9688c2c12a2d",
+      "member": "registration_listing.txt",
+      "memberCrc32": "024f27c8",
+      "memberBytes": 9965612,
+      "packagingTimestampUnzoned": [
+        2026,
+        11,
+        30,
+        1,
+        25,
+        46
+      ],
+      "logicalDataRecords": 339783,
+      "ambiguousWidthLocatorsExcluded": [],
+      "trailingEmptyFieldLocatorsAligned": [],
+      "acquisition": "existing authorized FDA original; independently byte-validated in this replay"
+    }
+  ],
+  "importerAsFiled": {
+    "fei": "2245451",
+    "registrationKey": "12815",
+    "filedAddressCountry": "US",
+    "registrationRowIncludingHeader": 71
+  },
+  "facilityAddressRowsForScopedKeys": 5,
+  "nonFacilityAddressRowsExcludedForScopedKeys": 4,
+  "priorPositiveControl": {
+    "manufacturerFei": "3001573851",
+    "fdaFileId": "1597742044",
+    "bothExactReportLocatorsReproduced": true,
+    "notInAdditionalTotals": true,
+    "counts": {
+      "manufacturerReportRows": 11,
+      "importerReportRows": 11,
+      "distinctPairFileIds": 12,
+      "bothReportingDirections": 10,
+      "bothReportingDirectionsWithExactManufacturerListing": 10,
+      "manufacturerReportOnly": 1,
+      "manufacturerReportOnlyWithExactManufacturerListing": 1,
+      "importerReportOnly": 1,
+      "importerReportOnlyWithExactManufacturerListing": 0,
+      "noExactManufacturerListingForPairFileIds": 1
+    }
+  },
+  "additionalPairs": [
+    {
+      "manufacturerAsFiled": {
+        "fei": "3003565434",
+        "registrationKey": "79594",
+        "filedAddressCountry": "FR",
+        "registrationRowIncludingHeader": 6731
+      },
+      "counts": {
+        "manufacturerReportRows": 113,
+        "importerReportRows": 69,
+        "distinctPairFileIds": 124,
+        "bothReportingDirections": 58,
+        "bothReportingDirectionsWithExactManufacturerListing": 58,
+        "manufacturerReportOnly": 55,
+        "manufacturerReportOnlyWithExactManufacturerListing": 55,
+        "importerReportOnly": 11,
+        "importerReportOnlyWithExactManufacturerListing": 1,
+        "noExactManufacturerListingForPairFileIds": 10
+      },
+      "illustrativeBilateralListedWitness": {
+        "fdaFileId": "1002479912",
+        "manufacturerReportRowIncludingHeader": 115291,
+        "importerReportRowIncludingHeader": 90571,
+        "exactManufacturerListingFirstRowIncludingHeader": 225328
+      }
+    },
+    {
+      "manufacturerAsFiled": {
+        "fei": "3003943960",
+        "registrationKey": "117876",
+        "filedAddressCountry": "DE",
+        "registrationRowIncludingHeader": 1413
+      },
+      "counts": {
+        "manufacturerReportRows": 4,
+        "importerReportRows": 11,
+        "distinctPairFileIds": 11,
+        "bothReportingDirections": 4,
+        "bothReportingDirectionsWithExactManufacturerListing": 4,
+        "manufacturerReportOnly": 0,
+        "manufacturerReportOnlyWithExactManufacturerListing": 0,
+        "importerReportOnly": 7,
+        "importerReportOnlyWithExactManufacturerListing": 0,
+        "noExactManufacturerListingForPairFileIds": 7
+      },
+      "illustrativeBilateralListedWitness": {
+        "fdaFileId": "1001867870",
+        "manufacturerReportRowIncludingHeader": 133279,
+        "importerReportRowIncludingHeader": 104782,
+        "exactManufacturerListingFirstRowIncludingHeader": 28754
+      }
+    },
+    {
+      "manufacturerAsFiled": {
+        "fei": "3008386529",
+        "registrationKey": "117413",
+        "filedAddressCountry": "IE",
+        "registrationRowIncludingHeader": 40935
+      },
+      "counts": {
+        "manufacturerReportRows": 28,
+        "importerReportRows": 56,
+        "distinctPairFileIds": 56,
+        "bothReportingDirections": 28,
+        "bothReportingDirectionsWithExactManufacturerListing": 28,
+        "manufacturerReportOnly": 0,
+        "manufacturerReportOnlyWithExactManufacturerListing": 0,
+        "importerReportOnly": 28,
+        "importerReportOnlyWithExactManufacturerListing": 0,
+        "noExactManufacturerListingForPairFileIds": 28
+      },
+      "illustrativeBilateralListedWitness": {
+        "fdaFileId": "1005954362",
+        "manufacturerReportRowIncludingHeader": 133127,
+        "importerReportRowIncludingHeader": 104614,
+        "exactManufacturerListingFirstRowIncludingHeader": 28642
+      }
+    }
+  ],
+  "additionalTotalsAtPairFileGrain": {
+    "manufacturerReportRows": 145,
+    "importerReportRows": 136,
+    "distinctPairFileIds": 191,
+    "bothReportingDirections": 90,
+    "bothReportingDirectionsWithExactManufacturerListing": 90,
+    "manufacturerReportOnly": 55,
+    "manufacturerReportOnlyWithExactManufacturerListing": 55,
+    "importerReportOnly": 46,
+    "importerReportOnlyWithExactManufacturerListing": 1,
+    "noExactManufacturerListingForPairFileIds": 45
+  },
+  "independentShipmentDetailsRows": null,
+  "roleEffectiveDate": null,
+  "limits": [
+    "The two FDA publication directions can overlap; sum their disjoint pair × FILE ID partitions, not both role counts.",
+    "The same public FDA FILE ID plus filed manufacturer registration key can be found in a separate registration listing file. That is an administrative join, not commercial product identification.",
+    "One-sided FILE IDs are not disproved and absent exact listing companions do not establish absence of registration, permission or activity.",
+    "No conclusion about independent actual importer-of-record, completed shipment, current legal role, current site, ownership or commercial partner; no archive-period or admitted runtime expansion."
+  ]
+}
