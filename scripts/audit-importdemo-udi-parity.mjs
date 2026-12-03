@@ -20,6 +20,7 @@ const release = read('../public/data/release.json');
 const destiny = read('../lanes/d-i-accessgudid-destiny/receipt.json');
 const extraEquipment = read('../src/accessgudid-tcoag-equipment.runtime.json');
 const analyzerAndSoftware = read('../src/accessgudid-analyzer-software.runtime.json');
+const exactReviewedInstrument = read('../src/accessgudid-stago-instrument.runtime.json');
 const legacyPairs = keyOrdinals(legacyDocument.records.map(r => [r.device_identifier, r.public_device_record_key]));
 assert.equal(legacyPairs.size, legacyDocument.matched_distinct_record_keys);
 const canonical = keyOrdinals(release.claims.filter(r => r.udiScope).map(r => {
@@ -27,7 +28,7 @@ const canonical = keyOrdinals(release.claims.filter(r => r.udiScope).map(r => {
   assert.equal(r.id, `gudid-${r.originalId}`, 'Canonical UDI route id disagrees with published DI');
   return [r.originalId, r.udiScope.publicRecordKey];
 }));
-const supporting = keyOrdinals([destiny, ...extraEquipment, ...analyzerAndSoftware].map(({identity: r}) => [
+const supporting = keyOrdinals([destiny, ...extraEquipment, ...analyzerAndSoftware, exactReviewedInstrument].map(({identity: r}) => [
   r.primaryDi, r.publicDeviceRecordKey,
 ]));
 // No separate count for the same FDA record appearing in multiple reader surfaces.

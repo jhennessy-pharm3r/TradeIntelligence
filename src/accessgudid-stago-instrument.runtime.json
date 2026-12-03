@@ -1,0 +1,30 @@
+{
+  "identity": {
+    "primaryDi": "03607450589788",
+    "issuingAgency": "GS1",
+    "publicDeviceRecordKey": "791154e7-f8f0-4a55-b811-bdbdeb55dc75",
+    "reportedLabeler": "DIAGNOSTICA STAGO",
+    "brand": "STA-R Evolution® Expert Series",
+    "versionModelNumber": "58978",
+    "catalogNumber": null,
+    "devicePublishDate": "2016-09-15",
+    "publicVersionDate": "2022-09-16",
+    "publicVersionNumber": 4
+  },
+  "publisher": "National Library of Medicine (AccessGUDID), FDA GUDID data",
+  "observedOn": "2026-12-03",
+  "access": {
+    "diUrl": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=03607450589788",
+    "keyUrl": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?record_key=791154e7-f8f0-4a55-b811-bdbdeb55dc75",
+    "locator": "gudid.device; one identifiers.identifier with deviceIdType=Primary",
+    "bytes": 2768,
+    "sha256": "521364863c9fd45b794451a582551710b57e04f0582f24fa709ed501685e062f"
+  },
+  "termsUrl": "https://accessgudid.nlm.nih.gov/terms",
+  "instrumentWitness": {
+    "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=6785114&pc=JPA",
+    "locator": "Device Information: UDI-Device Identifier and Device Model Number",
+    "observedOn": "2026-12-03",
+    "sha256": "e3f0e51c4b261b3cab93632a2900f20b6e381df19624eb12effff778e724f6db"
+  }
+}

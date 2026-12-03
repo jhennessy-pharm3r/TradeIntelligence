@@ -1163,16 +1163,20 @@
           "canonical",
           "supplemental"
         ],
-        "scope": "17 exact DI and public record-key pairs of 162: 11 canonical and six supporting, no overlap.",
-        "nextGate": "The other 145 comparator pairs lack an exact reader match in this release, not proof of absent devices; no label or REF conflation.",
+        "scope": "18 exact DI and public record-key pairs of 162: 11 canonical and seven supporting, no overlap.",
+        "nextGate": "The other 144 comparator pairs lack an exact reader match, not proof of absent devices; no label or REF conflation.",
         "evidence": [
           {
             "repoPath": "scripts/audit-importdemo-udi-parity.mjs",
-            "sha256": "4cc7c6d98fab1629ad7033070d9a26a48657eecdd23b1f287114e737148988e4"
+            "sha256": "6a7cc569484e1f34c154d3bb8899895352c302c4b175ee150e9e8f487b27434d"
           },
           {
             "repoPath": "docs/lanes/d-i-accessgudid-analyzer-software-reader.md",
             "sha256": "67a4de101be7380bf237c9449698b8ed977e8210f3e4215256d6a572488b605d"
+          },
+          {
+            "repoPath": "docs/lanes/d-i-held-ordinal35-instrument-witness.md",
+            "sha256": "a0aa421ce3e5b016bfef98ed9862800cec5576e9e8117fe854585b89f1ee9e84"
           }
         ]
       }

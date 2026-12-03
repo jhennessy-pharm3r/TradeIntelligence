@@ -21,12 +21,17 @@
     ]
   },
   "targetCommit": "7fb1c6f913227ac4bf041c4daa8942e2486cf89e",
+  "targetSupplement": {
+    "path": "src/accessgudid-stago-instrument.runtime.json",
+    "blob": "6603847e10150e1a8c26eca0170e9432b5167d24",
+    "sourceReceipt": "lanes/d-i-accessgudid-ordinal35/receipt.json"
+  },
   "scope": "Pinned upstream record identities versus existing independently verified evidence readers. Not complete product, current authorization, ownership, or composition coverage. DI/record keys and FDA decisions are different grains and never added. Held records not published as facts.",
   "counts": {
     "udiSourcePairs": 162,
     "udiCanonical": 11,
-    "udiSupporting": 6,
-    "udiHeld": 145,
+    "udiSupporting": 7,
+    "udiHeld": 144,
     "decisionSourceRows": 35,
     "decisionCanonical510k": 8,
     "decisionSupporting510k": 26,
@@ -483,9 +488,15 @@
       "sourceBlob": "898478a0bdc1f3be8e65032d0774d90b9d8de1d4",
       "deviceIdentifier": "03607450589788",
       "publicRecordKey": "791154e7-f8f0-4a55-b811-bdbdeb55dc75",
-      "disposition": "held-original-source-review",
-      "matchMethod": "No exact pair in current verified reader",
-      "targetRecord": null
+      "disposition": "accepted-existing-verified-reader",
+      "matchMethod": "Exact primary DI and public record key",
+      "targetRecord": {
+        "path": "src/accessgudid-stago-instrument.runtime.json",
+        "blob": "6603847e10150e1a8c26eca0170e9432b5167d24",
+        "id": "03607450589788",
+        "route": "#/products?q=03607450589788&country=US",
+        "cohort": "supporting"
+      }
     },
     {
       "sourceKind": "udi",

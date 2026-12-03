@@ -33,6 +33,7 @@ export type ProductObservation={
   locator:string;
   detailHref:string;
   canonicalClaimId?:string;
+  manufacturerReportedInstrumentWitness?:true;
 };
 
 const safeCatalogueRefs=new Set([
@@ -112,7 +113,8 @@ function supportingProductObservations(release:Release,route:Route):ProductObser
         identityContext:i.versionModelNumber,catalogueNumberAsFiled:i.catalogNumber,
         asFiledParty:i.reportedLabeler,asFiledRole:'Labeler as filed',evidenceJurisdiction:'US',
         eventDate:i.devicePublishDate,eventDateRole:'Device publication',publisher:r.publisher,captureDate:r.observedOn.slice(0,10),
-        locator:r.access.locator,detailHref:supportingHref('US',i.primaryDi)});
+        locator:r.access.locator,detailHref:supportingHref('US',i.primaryDi),
+        ...(r.instrumentWitness?{manufacturerReportedInstrumentWitness:true as const}:{})});
     }
   }
   if(within(route,'US')){

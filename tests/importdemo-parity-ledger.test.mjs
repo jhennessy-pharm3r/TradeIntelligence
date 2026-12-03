@@ -18,7 +18,7 @@ test('living ledger regenerates byte-for-byte; every historic comparator path re
   const udi = ledger.paths.find(x=>x.path==='data/stago/udi/catalogue.json');
   assert.equal(udi.upstreamFingerprint.appearances.length,3,'Shared path stays one row across multiple surfaces');
   assert.deepEqual(udi.current.publicationLayers,['canonical','supplemental']);
-  assert.match(udi.current.scope,/17 exact DI and public record-key pairs of 162/);
+  assert.match(udi.current.scope,/18 exact DI and public record-key pairs of 162/);
   const map=ledger.paths.find(x=>x.path.startsWith('data/geo/'));
   assert.equal(map.historicalDisposition,'Open');
   assert.equal(map.current.relation,'scoped_alternative');
