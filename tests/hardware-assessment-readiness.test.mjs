@@ -29,3 +29,20 @@ test('route constraints and invalid public selections fail closed, no source que
  const filtered=hardwareReadiness(release,parseRoute('#/products?q=00801'),'39430-steel','US','device');
  assert.equal(filtered.selected,undefined);
 });
+
+
+test('readiness selection and export share the hardware register filter cohort and preserve source provenance',()=>{
+ const hash='#/products?country=VN&at-hardware-materials-f-ref=%2200801%22';
+ const scoped=parseRoute(hash);
+ const r=hardwareReadiness(release,scoped,'39430-steel','US','device',hash);
+ assert.deepEqual(r.rows.map(x=>x.id),['00801-plastic']);
+ assert.equal(r.selected,undefined);
+ assert.equal(hardwareReadinessExport(release,scoped,'39430-steel','US','device',hash),null);
+ const out=hardwareReadinessExport(release,scoped,'00801-plastic','US','device',hash);
+ assert.ok(out.source_register.version&&out.source_register.as_of);
+ assert.ok(out.independent_source_context.every(x=>x.receipt_path&&Object.hasOwn(x,'reviewed_on')));
+ const search='#/products?at-hardware-materials-search=NO_MATCH_PRIVATE';
+ assert.equal(hardwareReadinessExport(release,parseRoute(search),'00801-plastic','US','device',search),null);
+ const paging='#/products?at-hardware-materials-page=999';
+ assert.equal(hardwareReadiness(release,parseRoute(paging),'00801-plastic','US','device',paging).rows.length,4);
+});

@@ -28,3 +28,30 @@ for(const width of [320,1440])test('exact accessory readiness uses independent p
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
   expect(outbound).toEqual([]);
 });
+
+test('hardware register facets narrow readiness and browser history restores the matching cohort',async({page})=>{
+  await page.goto('/#/products?country=VN');
+  const panel=page.getByRole('region',{name:'Exact accessory assessment readiness'});
+  const table=page.getByRole('region',{name:'Documented hardware materials'});
+  const select=panel.getByLabel('Indexed REF and material');
+  const save=panel.getByRole('button',{name:'Download readiness JSON'});
+  await select.selectOption('39430-steel');
+  await expect(save).toBeEnabled();
+  await table.getByLabel('Exact REF',{exact:true}).selectOption('"00801"');
+  await expect(select.locator('option')).toHaveCount(2);
+  await expect(save).toBeDisabled();
+  await expect(select).toHaveValue('');
+  await select.selectOption('00801-plastic');
+  await expect(save).toBeEnabled();
+  await table.getByLabel('Search this table').fill('NO_MATCH_PRIVATE');
+  await table.getByRole('button',{name:'Search table'}).click();
+  await expect(select.locator('option')).toHaveCount(1);
+  await expect(save).toBeDisabled();
+  await page.goBack();
+  await expect(select.locator('option')).toHaveCount(2);
+  await expect(save).toBeEnabled();
+  await page.goBack();
+  await expect(select.locator('option')).toHaveCount(5);
+  await page.goForward();
+  await expect(select.locator('option')).toHaveCount(2);
+});
