@@ -17,7 +17,7 @@ test('reviewed catalogue coverage reconciles with table search, export, and same
   await expect(panel).toContainText('19 exact catalogue references across 39 edition observations');
   await expect(catalogue).toContainText('39 of 39 reviewed rows');
   await expect(chart.getByRole('button',{name:/Published U.S. device IDs/})).toContainText('11 of 11 reviewed rows');
-  await expect(chart.getByRole('button',{name:/Additional U.S. device IDs/})).toContainText('6 of 6 reviewed rows');
+  await expect(chart.getByRole('button',{name:/Additional U.S. device IDs/})).toContainText('7 of 7 reviewed rows');
   await expect(table.getByRole('button',{name:'Next page'})).toBeEnabled();
   await context.setOffline(true);
   const search=table.getByRole('textbox',{name:'Search this table'});
@@ -94,7 +94,7 @@ test('supporting and canonical counts never combine, and FDA audits follow their
   await expect(panel).not.toContainText('118 pointer rows');
   await chooser.getByRole('button',{name:/Additional U.S. device IDs/}).press('Enter');
   const supports=panel.getByRole('region',{name:'Additional U.S. device IDs register'});
-  await expect(supports.locator('[data-analytical-row]')).toHaveCount(6);
+  await expect(supports.locator('[data-analytical-row]')).toHaveCount(7);
   await expect(supports).toContainText('Supporting observations');
   await page.goBack();
   await expect(search).toHaveValue('K212183');
@@ -130,7 +130,7 @@ test('exported supporting detail opens an exact Italy identifier without the inp
 test('additional 510(k) and De Novo cohorts are searchable and linked at 320px',async({page})=>{
  await page.setViewportSize({width:320,height:850});await page.goto('/#/products?country=US');
  const panel=page.getByRole('region',{name:dashboard,exact:true});const chooser=panel.getByRole('list',{name:'Product evidence cohorts'});
- await panel.getByText('U.S. source inventory reconciliation',{exact:true}).click();await expect(panel).toContainText('17 of 162 exact DI and public record-key pairs');
+ await panel.getByText('U.S. source inventory reconciliation',{exact:true}).click();await expect(panel).toContainText('18 of 162 exact DI and public record-key pairs');
  await chooser.getByRole('button',{name:/Additional FDA 510\(k\) decisions/}).press('Enter');
  const table=panel.getByRole('region',{name:'Additional FDA 510(k) decisions register'});
  await expect(chooser.getByRole('button',{name:/Additional FDA 510\(k\) decisions/})).toContainText('26 of 26 reviewed rows');

@@ -22,6 +22,16 @@ function LabelRecord({view,route}:{view:RegisterRow;route:Route}){
     {view.scopeLabel?
       <p>The filed brand does not link this record to another label or show compatibility. The labeler is not a verified legal-entity match or manufacturer role. The model and catalogue fields are shown as filed, not as a SKU or cross-market identity. These dates do not show authorization, availability, or trade.</p>:
       <p>The labeler string is not a verified legal-entity match or manufacturer role. The model text and missing catalogue number do not establish a SKU, cross-market identity or compatibility. Source dates do not show authorization, current availability, or a shipment.</p>}
+    {view.instrumentWitness&&<details>
+      <summary>Why this label is included as instrument evidence</summary>
+      <p>An FDA-hosted manufacturer report describes an instrument for this exact primary DI. This supports instrument scope only. It does not verify a manufacturer role for the AccessGUDID labeler or fill the AccessGUDID catalogue field.</p>
+      <dl>
+        <dt>Separate source locator</dt><dd>{view.instrumentWitness.locator}</dd>
+        <dt>Separate source retrieved (UTC)</dt><dd><time dateTime={view.instrumentWitness.observedOn}>{view.instrumentWitness.observedOn}</time></dd>
+        <dt>Separate source SHA-256</dt><dd><code>{view.instrumentWitness.sha256}</code></dd>
+      </dl>
+      <p><a href={view.instrumentWitness.url} target="_blank" rel="noreferrer">Optional FDA source (new tab)</a></p>
+    </details>}
     {view.publishedClaimId&&<p><a data-finding-opener={'udi-register:'+view.publishedClaimId} href={routeHref({...route,q:view.identity.primaryDi,record:view.publishedClaimId})}>Open this existing published DI finding</a></p>}
     <details>
       <summary>Audit the original record</summary>
@@ -56,7 +66,7 @@ export function AccessGudidDestiny({route,release}:{route:Route;release:Release}
     <p>This application uses AccessGUDID data provided by the National Library of Medicine (NLM), part of the National Institutes of Health (NIH) within the U.S. Department of Health and Human Services (HHS). NLM is not responsible for and does not endorse this application. <a href="https://accessgudid.nlm.nih.gov/terms" target="_blank" rel="noreferrer">AccessGUDID Terms of Use (new tab)</a></p>
     {!entry&&available===0&&<p role="status">This register cannot reconcile its exact source records in the current release. No records are shown here.</p>}
     {!entry&&available>0&&<>
-      <p>Search by exact DI or record key, or use the literal fields as filed. This register brings together only previously approved records; it adds nothing to published findings, counts or exports.</p>
+      <p>Search by exact DI or record key, or use the literal fields as filed. Supporting label records are separate from the canonical findings and their exports.</p>
       <label>Filter by labeler as filed
         <select value={filedLabeler} onChange={e=>setFiledLabeler(e.currentTarget.value)}>
           <option value="">All filed labelers</option>
@@ -74,7 +84,7 @@ export function AccessGudidDestiny({route,release}:{route:Route;release:Release}
         </ul>}
       <details>
         <summary>Read the checked scope and gaps</summary>
-        <p>{udiRegisterScope.admitted} previously approved label records in a frozen {udiRegisterScope.discoveryPairs}-record discovery list. No new identity was approved for this register. {udiRegisterScope.scopeUnresolved} leads remain held; {udiRegisterScope.previouslyExcluded} were previously excluded; {udiRegisterScope.operatorOnly} were screened by the operator only and lack independent verification; {udiRegisterScope.unassessed} were not assessed for publication. This is not a product count or a complete portfolio.</p>
+        <p>{udiRegisterScope.admitted} reviewed label records in a frozen {udiRegisterScope.discoveryPairs}-record discovery list, including one instrument label corroborated by exact DI. {udiRegisterScope.scopeUnresolved} {udiRegisterScope.scopeUnresolved===1?'lead remains':'leads remain'} held; {udiRegisterScope.previouslyExcluded} were previously excluded; {udiRegisterScope.operatorOnly} were screened by the operator only and lack independent verification; {udiRegisterScope.unassessed} were not assessed for publication. This is not a product count or a complete portfolio.</p>
         <p>Device publication, public version and capture dates are separate. A record does not establish authorization, availability, product equivalence, a shipment or material content.</p>
       </details>
     </>}

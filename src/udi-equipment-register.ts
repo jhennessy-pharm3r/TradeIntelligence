@@ -1,5 +1,5 @@
 import scope from '../lanes/d-udi-equipment-screen/runtime.json' with {type:'json'};
-import {supportingAccessGudidEvidence,supportingAccessGudidMode,type SupportingLabel} from './accessgudid-destiny.ts';
+import {supportingAccessGudidEvidence,supportingAccessGudidMode,separatelyReviewedInstrument,type SupportingLabel} from './accessgudid-destiny.ts';
 import type {Release,Route} from './model.ts';
 
 type RegisterIdentity=Omit<SupportingLabel['identity'],'publicVersionNumber'>&{publicVersionNumber:number|null};
@@ -22,7 +22,8 @@ const approvedKeyProofs=[
 ] as const;
 const publicRecordKeyLocator='gudid.device.publicDeviceRecordKey';
 const sha=(s:string|null):s is string=>typeof s==='string'&&/^[0-9a-f]{64}$/.test(s);
-export const udiRegisterScope=scope.scope;
+// This runtime projection adds one exact held ordinal; the original screen stays immutable.
+export const udiRegisterScope={...scope.scope,admitted:scope.scope.admitted+1,scopeUnresolved:scope.scope.scopeUnresolved-1};
 
 function canonicalRows(release:Release):RegisterRow[]{
   const sources=new Map(release.sources.map(s=>[s.id,s]));
@@ -56,7 +57,13 @@ function exactRoster(release:Release):RegisterRow[]{
   const pairs=prior.map(row=>pair(row.identity.primaryDi,row.identity.publicDeviceRecordKey));
   if(expectedPrior.size!==17||pairs.length!==17||new Set(pairs).size!==17||
       pairs.some(key=>!expectedPrior.has(key)))return [];
-  return scope.scope.admitted===17?prior:[];
+  const additional=separatelyReviewedInstrument;
+  const i=additional.identity;
+  if(scope.scope.admitted!==prior.length||!additional.instrumentWitness||i.catalogNumber!==null||
+      prior.some(r=>r.identity.primaryDi===i.primaryDi||r.identity.publicDeviceRecordKey===i.publicDeviceRecordKey)||
+      release.claims.some(c=>c.udiScope&&(c.originalId===i.primaryDi||c.udiScope.publicRecordKey===i.publicDeviceRecordKey)))
+    return [];
+  return [...prior,additional];
 }
 
 export function udiRegister(release:Release,route:Route,filedLabeler=''){

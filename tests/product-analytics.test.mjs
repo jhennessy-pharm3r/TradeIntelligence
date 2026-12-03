@@ -10,7 +10,7 @@ test('ten explicit evidence grains reconcile independently; catalogue REF is not
   const view=productAnalytics(release,route);
   assert.deepEqual(view.cohorts.map(c=>[c.id,c.cohort,c.reviewed,c.rows.length]),[
     ['catalogue','canonical',39,39],['primary-di','canonical',11,11],['decision','canonical',8,8],
-    ['supporting-decision','supporting',26,26],['denovo','supporting',1,1],['supporting-di','supporting',6,6],['canada','canonical',12,12],['brazil','supporting',3,3],
+    ['supporting-decision','supporting',26,26],['denovo','supporting',1,1],['supporting-di','supporting',7,7],['canada','canonical',12,12],['brazil','supporting',3,3],
     ['italy','supporting',10,10],['taiwan','supporting',6,6]
   ]);
   assert.equal(view.exactRefCount,19);
@@ -22,7 +22,7 @@ test('ten explicit evidence grains reconcile independently; catalogue REF is not
   assert.equal(refRows.length,3);
   assert(refRows.every(r=>r.evidenceJurisdiction===null&&r.eventDate===null));
   const di=[...cohort(view,'primary-di').rows,...cohort(view,'supporting-di').rows];
-  assert.equal(new Set(di.map(r=>r.sourceIdentifier)).size,17);
+  assert.equal(new Set(di.map(r=>r.sourceIdentifier)).size,18);
   assert.equal(new Set(view.cohorts.flatMap(c=>c.rows.map(r=>r.id))).size,
     view.cohorts.reduce((sum,c)=>sum+c.rows.length,0));
   assert(cohort(view,'primary-di').rows.every(r=>r.asFiledRole==='Labeler as filed'));

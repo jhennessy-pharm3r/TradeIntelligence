@@ -5,14 +5,14 @@ import {udiRegister,udiRegisterScope} from '../src/udi-equipment-register.ts';
 
 const route={page:'products',q:'',jurisdiction:'US',record:''};
 
-test('one exact 17-pair cohort, 11 linked published claims and 6 supporting rows',()=>{
+test('one 18 exact pairs, 11 linked published claims and seven supporting rows',()=>{
   const a=udiRegister(release,route);
-  assert.equal(a.available,17);
-  assert.equal(a.rows.length,17);
-  assert.equal(new Set(a.rows.map(r=>r.identity.primaryDi)).size,17);
-  assert.equal(new Set(a.rows.map(r=>r.identity.publicDeviceRecordKey)).size,17);
+  assert.equal(a.available,18);
+  assert.equal(a.rows.length,18);
+  assert.equal(new Set(a.rows.map(r=>r.identity.primaryDi)).size,18);
+  assert.equal(new Set(a.rows.map(r=>r.identity.publicDeviceRecordKey)).size,18);
   assert.equal(a.rows.filter(r=>r.publishedClaimId).length,11);
-  assert.equal(a.rows.filter(r=>r.access.keyUrl).length,6);
+  assert.equal(a.rows.filter(r=>r.access.keyUrl).length,7);
   const {admitted,scopeUnresolved,previouslyExcluded,operatorOnly,unassessed,discoveryPairs}=udiRegisterScope;
   assert.equal(admitted+scopeUnresolved+previouslyExcluded+operatorOnly+unassessed,discoveryPairs);
   assert(a.rows.every(r=>/^[0-9a-f]{64}$/.test(r.access.sha256)));
@@ -49,7 +49,7 @@ test('wrong admission pair or original source invalidates the combined roster in
 test('only the four already-verified canonical equipment pairs gain separately attributed key proof',async()=>{
  const {default:receipt}=await import('../lanes/d-i-accessgudid-equipment/receipt.json',{with:{type:'json'}});
  const {rows,available}=udiRegister(release,route);
- assert.equal(available,17);
+ assert.equal(available,18);
  const proofs=rows.filter(row=>row.publicRecordKeyProof);
  assert.equal(proofs.length,4);
  for(const {identity,captures} of receipt.records){
@@ -64,7 +64,7 @@ test('only the four already-verified canonical equipment pairs gain separately a
   assert.deepEqual(row.publicRecordKeyProof,{url:captures.record_key.url,
     locator:'gudid.device.publicDeviceRecordKey',bytes:captures.record_key.bytes});
  }
- assert.equal(rows.filter(row=>row.access.keyUrl).length,6);
+ assert.equal(rows.filter(row=>row.access.keyUrl).length,7);
  assert.equal(udiRegister(release,{...route,jurisdiction:'FR'}).rows.length,0);
  assert.equal(udiRegister(release,{...route,record:proofs[0].publishedClaimId}).rows.length,0);
 });
@@ -82,7 +82,7 @@ test('similar model, same title and changed original capture cannot borrow a pub
  const sourceId=release.claims.find(row=>row.id===a.publishedClaimId).sourceId;
  for(const change of [{sha256:'0'.repeat(64)},{retrievedAt:'2026-12-03'}]){
   const wrongCapture={...release,sources:release.sources.map(source=>source.id===sourceId?{...source,...change}:source)};
-  assert.equal(udiRegister(wrongCapture,route).available,17);
+  assert.equal(udiRegister(wrongCapture,route).available,18);
   assert.equal(exact(wrongCapture,first).publicRecordKeyProof,undefined);
  }
 });

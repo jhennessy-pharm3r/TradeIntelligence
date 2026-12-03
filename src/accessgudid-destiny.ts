@@ -1,6 +1,7 @@
 import destiny from '../lanes/d-i-accessgudid-destiny/receipt.json' with {type:'json'};
 import equipment from './accessgudid-tcoag-equipment.runtime.json' with {type:'json'};
 import analyzerAndSoftware from './accessgudid-analyzer-software.runtime.json' with {type:'json'};
+import instrument from './accessgudid-stago-instrument.runtime.json' with {type:'json'};
 import type {Route} from './model.ts';
 
 type Original = {url:string;locator:string;bytes:number;sha256:string};
@@ -19,7 +20,11 @@ function project(row:{identity:FiledIdentity;captures:{di:Original;record_key:Or
     access:{diUrl:di.url,keyUrl:record_key.url,locator:di.locator,bytes:di.bytes,sha256:di.sha256},termsUrl};
 }
 
-export type SupportingLabel=ReturnType<typeof project>&{scopeLabel?:string};
+export type SupportingLabel=ReturnType<typeof project>&{
+  scopeLabel?:string;
+  instrumentWitness?:{url:string;locator:string;observedOn:string;sha256:string};
+};
+export const separatelyReviewedInstrument:SupportingLabel=instrument;
 // The as-filed labeler is not joined to an entity and is not in the Stago Group release.
 const labels:SupportingLabel[]=[
   project(destiny,destiny.publisher,destiny.capturedOnUtc,destiny.references.terms),

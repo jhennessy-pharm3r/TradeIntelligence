@@ -14,11 +14,11 @@ for(const width of [320,1440]){
     const panel=page.getByRole('region',{name:'AccessGUDID equipment and software labels'});
     const query=page.getByRole('search').getByLabel('Search published evidence');
     const list=panel.getByRole('list',{name:'Individual AccessGUDID label records'});
-    await expect(panel.getByRole('status')).toHaveText('17 selected label records in view');
-    await expect(list.getByRole('listitem')).toHaveCount(17);
+    await expect(panel.getByRole('status')).toHaveText('18 selected label records in view');
+    await expect(list.getByRole('listitem')).toHaveCount(18);
     await panel.getByText('Read the checked scope and gaps',{exact:true}).press('Enter');
-    await expect(panel).toContainText('No new identity was approved');
-    await expect(panel).toContainText('2 leads remain held; 3 were previously excluded; 18 were screened by the operator only');
+    await expect(panel).toContainText('including one instrument label corroborated by exact DI');
+    await expect(panel).toContainText('1 lead remains held; 3 were previously excluded; 18 were screened by the operator only');
     await expect(panel).toContainText('NLM is not responsible for and does not endorse this application');
     await expect(panel.getByRole('link',{name:'AccessGUDID Terms of Use (new tab)'})).toHaveAttribute('href','https://accessgudid.nlm.nih.gov/terms');
     await expect(panel).toContainText('122 were not assessed for publication');
@@ -66,7 +66,8 @@ test('packaged registry excludes raw and rejected receipts, canonical release by
   expect(distFiles.some(p=>/\.(zip|txt)$/.test(p))).toBe(false);
   expect(js).toContain(di);
   for(const marker of ['historical_capture','843299860ffeb085cc008f49c1574a1d97acd2b81b65bf72a36bd0226c958163',
-    'held_review_lead','deviceHCTP','primary record id for unreviewed'])
+    'held_review_lead','deviceHCTP','primary record id for unreviewed',
+    'fdaHostedManufacturerReportedDeviceFields','previouslyApprovedPairsUnchanged','19321672'])
     expect(js).not.toContain(marker);
   expect(readFileSync('dist/data/release.json')).toEqual(readFileSync('public/data/release.json'));
 });
@@ -81,7 +82,7 @@ for(const width of [320,1440])test('existing canonical equipment public-key proo
  await page.goto('/#/products?country=US');
  const panel=page.getByRole('region',{name:'AccessGUDID equipment and software labels'});
  const search=page.getByRole('search').getByLabel('Search published evidence');
- await expect(panel.getByRole('status')).toHaveText('17 selected label records in view');
+ await expect(panel.getByRole('status')).toHaveText('18 selected label records in view');
  await context.setOffline(true);
  const known=[
   ['03607450589900','e3cceeea-2c45-4ce7-9b7b-feb99bb9ca4b','58990','2,537'],
@@ -110,4 +111,46 @@ for(const width of [320,1440])test('existing canonical equipment public-key proo
  await expect(alias.getByText('Public record-key locator',{exact:true})).toHaveCount(0);
  await expect(alias).toContainText('Original returned by the primary DI selector is pinned in the published record');
  expect(outbound).toEqual([]);
+});
+
+for(const width of [320,1440])test('exact supporting instrument keeps FDA-reported scope separate from the NLM label '+width,async({page,context},info)=>{
+ const di='03607450589788',key='791154e7-f8f0-4a55-b811-bdbdeb55dc75';
+ const outbound:string[]=[],errors:string[]=[];
+ page.on('pageerror',error=>errors.push(error.message));
+ await context.route('**/*',r=>{
+  if(new URL(r.request().url()).hostname==='127.0.0.1')return r.continue();
+  outbound.push(r.request().url());return r.abort();
+ });
+ await page.setViewportSize({width,height:850});
+ await page.goto('/#/products?q='+di+'&country=US');
+ const panel=page.getByRole('region',{name:'AccessGUDID equipment and software labels'});
+ const row=panel.getByRole('article',{name:'STA-R Evolution® Expert Series',exact:true});
+ await expect(row).toBeVisible();
+ await context.setOffline(true);
+ for(const v of [di,key,'58978','2016-09-15','2022-09-16','DIAGNOSTICA STAGO','Explicitly null in the original record'])
+  await expect(row.getByText(v,{exact:true})).toBeVisible();
+ await expect(row.getByRole('link',{name:'Open this existing published DI finding'})).toHaveCount(0);
+ await row.getByText('Why this label is included as instrument evidence',{exact:true}).press('Space');
+ await expect(row).toContainText('An FDA-hosted manufacturer report describes an instrument for this exact primary DI.');
+ await expect(row).toContainText('Device Information: UDI-Device Identifier and Device Model Number');
+ await expect(row).not.toContainText('Device Catalogue Number');
+ await row.getByText('Audit the original record',{exact:true}).press('Space');
+ await expect(row).toContainText('Both exact selectors returned the same 2,768 bytes.');
+ await expect(row.getByRole('link',{name:'Open original by public record key (new tab)'})).toHaveAttribute('href',new RegExp('record_key='+key+'$'));
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ await info.attach('exact instrument source '+width,{body:await row.screenshot(),contentType:'image/png'});
+ const graph=page.getByRole('region',{name:'Product identity and registration evidence'});
+ await graph.getByRole('button',{name:/Additional U.S. device IDs/}).click();
+ await graph.getByRole('link',{name:'Read source details for '+di}).click();
+ await expect(graph.getByRole('article')).toContainText('Instrument scope is supported by an FDA-hosted manufacturer report');
+ await graph.getByRole('link',{name:'Open the full country reader for this identifier'}).click();
+ await expect(row).toBeVisible();
+ const query=page.getByRole('search').getByLabel('Search published evidence');
+ await query.fill(key);await query.press('Enter');
+ await expect(row).toBeVisible();
+ await query.fill(di.slice(0,-1));await query.press('Enter');
+ await expect(row).toHaveCount(0);
+ await page.goBack();await expect(row).toBeVisible();
+ expect(outbound).toEqual([]);
+ expect(errors).toEqual([]);
 });

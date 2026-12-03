@@ -85,7 +85,10 @@ function exactProof(rec){
 
 export function ordinaryEquipmentOwners(documents,{projectedRoster}={}){
   const release=documents.get(releaseInput), admitted=documents.get(scopeInput);
-  const rows=projectedRoster??udiRegister(release,route).rows;
+  // The earlier receipt remains a pinned audit of its original 17 rows.
+  // Exclude only the subsequently reviewed exact pair; never drop a matching DI or key alone.
+  const rows=(projectedRoster??udiRegister(release,route).rows).filter(({identity:i})=>
+    i.primaryDi!=='03607450589788'||i.publicDeviceRecordKey!=='791154e7-f8f0-4a55-b811-bdbdeb55dc75');
   const admittedIndex=blankIndex(), viewIndex=blankIndex(), ownedIndex=blankIndex();
   assert.equal(admitted.scope.admitted,17);
   for(const i of admitted.previousExactPairs)collectUnique(admittedIndex,{primaryDi:i.primaryDi,publicDeviceRecordKey:i.publicRecordKey},'existing admission list');

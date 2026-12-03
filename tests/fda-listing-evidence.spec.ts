@@ -123,7 +123,22 @@ test('production package contains only the selected display evidence, not archiv
   const js=files.filter(path=>path.endsWith('.js')).map(path=>readFileSync('dist/'+path,'utf8')).join('');
   expect(js).toContain('1626399463');
   expect(js).toContain('1773037061');
-  expect(js).not.toContain('791154e7-f8f0-4a55-b811-bdbdeb55dc75');
+  // Ordinal 35 was held when this assertion was introduced. The separately reviewed
+  // exact AccessGUDID label permits only its public key and documented selector.
+  const reviewedKey='791154e7-f8f0-4a55-b811-bdbdeb55dc75';
+  const contextCount=(name:string,value:string)=>{
+    const quoted=JSON.stringify(value), plain=JSON.stringify(name)+':'+quoted;
+    const forms=[name+':'+quoted,plain,JSON.stringify(plain).slice(1,-1)];
+    return forms.reduce((n,form)=>n+js.split(form).length-1,0);
+  };
+  expect(contextCount('publicDeviceRecordKey',reviewedKey)).toBe(1);
+  const selector='https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?record_key='+reviewedKey;
+  expect(contextCount('keyUrl',selector)).toBe(1);
+  expect(js.split(reviewedKey).length-1).toBe(2); // no occurrences outside those exact contexts
+  // The separately scoped ordinal 16 still lacks admissible ordinary-equipment evidence.
+  expect(js).not.toContain('64ec3bc5-95be-4507-bb2f-e60bf9a39b7c');
+  for(const rawReceiptField of ['fdaHostedManufacturerReportedDeviceFields','previouslyApprovedPairsUnchanged'])
+    expect(js).not.toContain(rawReceiptField);
   expect(files.some(path=>/\.(zip|txt)$/i.test(path))).toBe(false);
   expect(readFileSync('dist/data/release.json')).toEqual(readFileSync('public/data/release.json'));
 });

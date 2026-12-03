@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 export function reconcileProductIdentity(upstream,targets,specs,paths,blobs,pin,targetCommit){
-  const [udi,decisions]=upstream,[release,destiny,equipment,analyzer,ggn,other,de]=targets;
+  const [udi,decisions]=upstream,[release,destiny,equipment,analyzer,ggn,other,de,instrument]=targets;
   const assert=(v,msg)=>{if(!v)throw Error(msg);};
   const pair=(di,key)=>JSON.stringify([di,key]);
   const route=(q,record='')=>'#/products?q='+encodeURIComponent(q)+'&country=US'+(record?'&record='+encodeURIComponent(record):'');
@@ -12,7 +12,7 @@ export function reconcileProductIdentity(upstream,targets,specs,paths,blobs,pin,
   const targetDi=new Map();
   const insertDi=(di,key,t)=>{const k=pair(di,key);assert(!targetDi.has(k),'Duplicate exact DI target');targetDi.set(k,t);};
   for(const c of release.claims.filter(c=>c.udiScope))insertDi(c.originalId,c.udiScope.publicRecordKey,target(0,c.id,route(c.originalId,c.id),'canonical'));
-  for(const [i,rows] of [[1,[destiny]],[2,equipment],[3,analyzer]])for(const {identity:v} of rows)insertDi(v.primaryDi,v.publicDeviceRecordKey,target(i,v.primaryDi,route(v.primaryDi),'supporting'));
+  for(const [i,rows] of [[1,[destiny]],[2,equipment],[3,analyzer],[7,[instrument]]])for(const {identity:v} of rows)insertDi(v.primaryDi,v.publicDeviceRecordKey,target(i,v.primaryDi,route(v.primaryDi),'supporting'));
   assert(udi.records.length===udi.matched_distinct_record_keys,'Upstream UDI grain mismatch');
   const seenDi=new Set();const records=udi.records.map((x,i)=>{
     const di=x.device_identifier,key=x.public_device_record_key,k=pair(di,key);
@@ -36,7 +36,7 @@ export function reconcileProductIdentity(upstream,targets,specs,paths,blobs,pin,
   }
   const ds=records.filter(x=>x.sourceKind==='decision'),us=records.filter(x=>x.sourceKind==='udi'),count=(rows,fn)=>rows.filter(fn).length;
   const counts={udiSourcePairs:us.length,udiCanonical:count(us,x=>x.targetRecord?.cohort==='canonical'),udiSupporting:count(us,x=>x.targetRecord?.cohort==='supporting'),udiHeld:count(us,x=>!x.targetRecord),decisionSourceRows:ds.length,decisionCanonical510k:count(ds,x=>x.pathway==='510(k)'&&x.targetRecord?.cohort==='canonical'),decisionSupporting510k:count(ds,x=>x.pathway==='510(k)'&&x.targetRecord?.cohort==='supporting'),decisionSupportingDeNovo:count(ds,x=>x.pathway==='De Novo'&&x.targetRecord?.cohort==='supporting'),decisionHeld:count(ds,x=>!x.targetRecord),decisionPartyCaseDifferences:count(ds,x=>x.reportedPartyComparison==='case-only-difference'),decisionPartyOtherDifferences:count(ds,x=>x.reportedPartyComparison==='different-as-reported-string')};
-  return {schemaVersion:1,upstream:{repository:'jhennessy-pharm3r/ImportDemo',commit:pin,sources:specs.map(s=>({...s,url:'https://github.com/jhennessy-pharm3r/ImportDemo/blob/'+pin+'/'+s.path,grain:s.kind==='udi'?'Exact primary DI and public device record key':'One selected FDA decision key (source filename does not determine pathway)'}))},targetCommit,scope:'Pinned upstream record identities versus existing independently verified evidence readers. Not complete product, current authorization, ownership, or composition coverage. DI/record keys and FDA decisions are different grains and never added. Held records not published as facts.',counts,records};
+  return {schemaVersion:1,upstream:{repository:'jhennessy-pharm3r/ImportDemo',commit:pin,sources:specs.map(s=>({...s,url:'https://github.com/jhennessy-pharm3r/ImportDemo/blob/'+pin+'/'+s.path,grain:s.kind==='udi'?'Exact primary DI and public device record key':'One selected FDA decision key (source filename does not determine pathway)'}))},targetCommit,targetSupplement:{path:paths[7],blob:blobs[7],sourceReceipt:'lanes/d-i-accessgudid-ordinal35/receipt.json'},scope:'Pinned upstream record identities versus existing independently verified evidence readers. Not complete product, current authorization, ownership, or composition coverage. DI/record keys and FDA decisions are different grains and never added. Held records not published as facts.',counts,records};
 }
 const specs=[
   {
@@ -58,7 +58,8 @@ const paths=[
   "src/accessgudid-analyzer-software.runtime.json",
   "lanes/d-i-fda-ggn-reader/runtime.json",
   "lanes/d-i-fda-other-510k-reader/runtime.json",
-  "lanes/d-i-fda-den180017-reader/runtime.json"
+  "lanes/d-i-fda-den180017-reader/runtime.json",
+  "src/accessgudid-stago-instrument.runtime.json"
 ]
 ;
 const blobs=[
@@ -68,7 +69,8 @@ const blobs=[
   "f5499c629cdd65f1c96e39a181ace9c82007c83a",
   "17a50fb45030caa81fbbdb60e80f0e945c733c79",
   "6c9b3daa6341bc97fbc6dad7b555b35942a32afc",
-  "d2ca5b7fdf6d274e185c1a4946152fd117e6870e"
+  "d2ca5b7fdf6d274e185c1a4946152fd117e6870e",
+  "6603847e10150e1a8c26eca0170e9432b5167d24"
 ]
 ;
 const pin='ea81fd570c6f4cadd8531dc827f17dcda5f76f5b';
@@ -76,10 +78,20 @@ const targetCommit='7fb1c6f913227ac4bf041c4daa8942e2486cf89e';
 const root=new URL('../',import.meta.url);
 const gitBlob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 export const summaryFor=ledger=>({upstreamCommit:ledger.upstream.commit,counts:ledger.counts,scope:ledger.scope});
-export async function replay(){
- const docs=await Promise.all(specs.map(async s=>{const res=await fetch('https://raw.githubusercontent.com/jhennessy-pharm3r/ImportDemo/'+pin+'/'+s.path);assert(res.ok,'Upstream access failure '+s.path);const b=Buffer.from(await res.arrayBuffer());assert.equal(gitBlob(b),s.blob,'Pinned source mismatch');return JSON.parse(b);}));
+async function loadOfficialBlob(file){
+ const response=await fetch('https://raw.githubusercontent.com/jhennessy-pharm3r/ImportDemo/'+pin+'/'+file);
+ assert(response.ok,'Upstream access failure '+file);
+ return Buffer.from(await response.arrayBuffer());
+}
+// A local byte supply is also admissible; the exact pinned Git blob must match either way.
+export async function buildLedger(loadSource=loadOfficialBlob){
+ const docs=await Promise.all(specs.map(async s=>{const b=await loadSource(s.path);
+  assert.equal(gitBlob(b),s.blob,'Pinned source mismatch');return JSON.parse(b);}));
  const targets=paths.map((p,i)=>{const b=readFileSync(new URL(p,root));assert.equal(gitBlob(b),blobs[i],'Target reader changed: refresh ledger '+p);return JSON.parse(b);});
- const ledger=reconcileProductIdentity(docs,targets,specs,paths,blobs,pin,targetCommit);
+ return reconcileProductIdentity(docs,targets,specs,paths,blobs,pin,targetCommit);
+}
+export async function replay(loadSource){
+ const ledger=await buildLedger(loadSource);
  assert.deepEqual(ledger,JSON.parse(readFileSync(new URL('docs/parity/stago-product-identity-reconciliation.json',root))));
  assert.deepEqual(summaryFor(ledger),JSON.parse(readFileSync(new URL('src/stago-product-identity-coverage.runtime.json',root))));
  console.log('STAGO PRODUCT IDENTITY RECONCILIATION VERIFIED',JSON.stringify(ledger.counts));
