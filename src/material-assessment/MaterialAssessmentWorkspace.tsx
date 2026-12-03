@@ -4,6 +4,7 @@ import {dateOptions,evaluateMaterialEvidence,jurisdictions,materialAssessmentVer
   type PublicMaterialExample,type PublicMaterialSource} from './material-assessment';
 import './material-assessment.css';
 import {FdaReagentEvidence} from './FdaReagentEvidence';
+import {FdaSubstanceReferences} from './FdaSubstanceReferences';
 
 export type MaterialAssessmentWorkspaceProps={
   examples:readonly PublicMaterialExample[];
@@ -58,7 +59,7 @@ export function MaterialAssessmentWorkspace({examples,source}:MaterialAssessment
     included_count:visible.length,rows:publicAssessmentExport(visible),
   },null,2)+'\n';
   const reset=()=>{setJurisdiction('GB');setTopic('material-reference');setDate(referenceDate);setMaterial('');setOutcome('');setOrder('asc');};
-  return <><FdaReagentEvidence/><section className="material-assessment" aria-labelledby="material-assessment-title">
+  return <><FdaReagentEvidence/><FdaSubstanceReferences/><section className="material-assessment" aria-labelledby="material-assessment-title">
     <div className="ma-heading">
       <p className="kicker">PUBLIC DEMO · EVIDENCE SCOPE</p>
       <h2 id="material-assessment-title">Material Exposure Assessment</h2>
