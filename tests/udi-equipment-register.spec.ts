@@ -70,3 +70,44 @@ test('packaged registry excludes raw and rejected receipts, canonical release by
     expect(js).not.toContain(marker);
   expect(readFileSync('dist/data/release.json')).toEqual(readFileSync('public/data/release.json'));
 });
+
+for(const width of [320,1440])test('existing canonical equipment public-key proof is exact and available offline '+width,async({page,context})=>{
+ const outbound:string[]=[];
+ await context.route('**/*',r=>{
+  if(new URL(r.request().url()).hostname==='127.0.0.1')return r.continue();
+  outbound.push(r.request().url());return r.abort();
+ });
+ await page.setViewportSize({width,height:900});
+ await page.goto('/#/products?country=US');
+ const panel=page.getByRole('region',{name:'AccessGUDID equipment and software labels'});
+ const search=page.getByRole('search').getByLabel('Search published evidence');
+ await expect(panel.getByRole('status')).toHaveText('17 selected label records in view');
+ await context.setOffline(true);
+ const known=[
+  ['03607450589900','e3cceeea-2c45-4ce7-9b7b-feb99bb9ca4b','58990','2,537'],
+  ['03607450590265','d6ff690a-4515-4d03-93c8-3e084dcccd9f','59026','2,860'],
+  ['03607450590135','c16c4828-7b0c-4239-8162-085c94c8c963','59013','2,804'],
+  ['03607450581041','9449a7e5-6de9-4029-899b-c844c0166d14','58104','2,640'],
+ ];
+ for(const [di,recordKey,model,bytes] of known){
+  await search.fill(di);await search.press('Enter');
+  await expect(panel.getByRole('status')).toHaveText('1 selected label record in view');
+  const row=panel.getByRole('article');
+  await expect(row.getByText(model,{exact:true})).toBeVisible();
+  await expect(row.getByRole('link',{name:'Open this existing published DI finding'})).toHaveAttribute('href',new RegExp('record=gudid-'+di+'$'));
+  await row.getByText('Audit the original record',{exact:true}).press('Space');
+  await expect(row.getByText('gudid.device.publicDeviceRecordKey',{exact:true})).toBeVisible();
+  await expect(row).toContainText('Both exact selectors returned the same '+bytes+' bytes. The published finding still pins the primary DI capture.');
+  await expect(row.getByRole('link',{name:'Open original by public record key (new tab)'}))
+   .toHaveAttribute('href','https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?record_key='+recordKey);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ }
+ await search.fill('03607450590272');await search.press('Enter');
+ const alias=panel.getByRole('article');
+ await expect(alias).toContainText('with cap piercing option');
+ await alias.getByText('Audit the original record',{exact:true}).press('Space');
+ await expect(alias.getByRole('link',{name:'Open original by public record key (new tab)'})).toHaveCount(0);
+ await expect(alias.getByText('Public record-key locator',{exact:true})).toHaveCount(0);
+ await expect(alias).toContainText('Original returned by the primary DI selector is pinned in the published record');
+ expect(outbound).toEqual([]);
+});

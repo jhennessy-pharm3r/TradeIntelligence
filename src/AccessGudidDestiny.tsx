@@ -5,6 +5,7 @@ import './udi-equipment-register.css';
 
 function LabelRecord({view,route}:{view:RegisterRow;route:Route}){
   const titleId='supporting-label-'+view.identity.primaryDi;
+  const keyUrl=view.access.keyUrl??view.publicRecordKeyProof?.url;
   return <article className="catalogue-reader" aria-labelledby={titleId}>
     <h3 id={titleId}>{view.identity.brand}{view.scopeLabel&&<> · {view.scopeLabel}</>}</h3>
     <dl>
@@ -29,8 +30,12 @@ function LabelRecord({view,route}:{view:RegisterRow;route:Route}){
         <dt>Retrieved on (UTC)</dt><dd><time dateTime={view.observedOn}>{view.observedOn}</time></dd>
         <dt>Original-byte check</dt><dd>{view.access.bytes===null?'Original returned by the primary DI selector is pinned in the published record.':`Both exact selectors returned the same ${view.access.bytes.toLocaleString('en-US')} bytes.`}</dd>
         <dt>Original SHA-256</dt><dd><code>{view.access.sha256}</code></dd>
+        {view.publicRecordKeyProof&&<>
+          <dt>Public record-key locator</dt><dd><code>{view.publicRecordKeyProof.locator}</code></dd>
+          <dt>Separate source receipt</dt><dd>Both exact selectors returned the same {view.publicRecordKeyProof.bytes.toLocaleString('en-US')} bytes. The published finding still pins the primary DI capture.</dd>
+        </>}
       </dl>
-      <p><a href={view.access.diUrl} target="_blank" rel="noreferrer">Open original by primary DI (new tab)</a>{view.access.keyUrl&&<> · <a href={view.access.keyUrl} target="_blank" rel="noreferrer">Open original by public record key (new tab)</a></>}</p>
+      <p><a href={view.access.diUrl} target="_blank" rel="noreferrer">Open original by primary DI (new tab)</a>{keyUrl&&<> · <a href={keyUrl} target="_blank" rel="noreferrer">Open original by public record key (new tab)</a></>}</p>
       <p>Selected public facts only. No original body or agency endorsement. <a href={view.termsUrl} target="_blank" rel="noreferrer">NLM terms (new tab)</a></p>
     </details>
   </article>;
