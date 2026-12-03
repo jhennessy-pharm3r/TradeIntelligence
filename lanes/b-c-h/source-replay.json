@@ -1,0 +1,129 @@
+{
+  "scope": "Source byte/marker probe, not semantic recertification",
+  "results": [
+    {
+      "document_id": "stago-history-us",
+      "checked_at_utc": "2026-12-01T19:02:06+00:00",
+      "source_url": "https://www.stago-us.com/about-stago/stago-the-coagulation-company/stago-history/",
+      "status": "marker_matched",
+      "missing_markers": [],
+      "http_status": 200,
+      "sha256": "265597a83d176061f3f9987fd389dcd02981a9e45b73db607a9ea3e5e622b03c",
+      "response_bytes": 53694
+    },
+    {
+      "document_id": "fda-k852848",
+      "checked_at_utc": "2026-12-01T19:02:06+00:00",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K852848",
+      "status": "marker_matched",
+      "missing_markers": [],
+      "http_status": 200,
+      "sha256": "74c834acdfbecdefa2202b467c551daa80460b5664f740ba7605a6c4aab9fc43",
+      "response_bytes": 38368
+    },
+    {
+      "document_id": "fda-k942117",
+      "checked_at_utc": "2026-12-01T19:02:06+00:00",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K942117",
+      "status": "marker_matched",
+      "missing_markers": [],
+      "http_status": 200,
+      "sha256": "76dcb02f297db3e3bca625b51458bab5213e088d78a65255830f44f36cb68212",
+      "response_bytes": 38410
+    },
+    {
+      "document_id": "fda-z2473-2025",
+      "checked_at_utc": "2026-12-01T19:02:06+00:00",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRes/res.cfm?id=215095",
+      "status": "marker_matched",
+      "missing_markers": [],
+      "http_status": 200,
+      "sha256": "9ba9478aada48b78dcd1f5a2c6b96f347eb2e78525a147c5047d93f888ae17ac",
+      "response_bytes": 41668
+    },
+    {
+      "document_id": "stago-rd",
+      "checked_at_utc": "2026-12-01T19:02:06+00:00",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/research-development-centers/",
+      "status": "marker_matched",
+      "missing_markers": [],
+      "http_status": 200,
+      "sha256": "e60507e1d5fcf7c4d400797be0ba0852563320620bd9f14bc6c55f1015c31615",
+      "response_bytes": 62548
+    },
+    {
+      "document_id": "stago-manufacturing",
+      "checked_at_utc": "2026-12-01T19:02:06+00:00",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/manufacturing-plant/",
+      "status": "marker_matched",
+      "missing_markers": [],
+      "http_status": 200,
+      "sha256": "032d6fc19ff16152902e269a300fbac0ba1ff954fd654847646e95ad9799dae8",
+      "response_bytes": 64128
+    },
+    {
+      "document_id": "stago-logistics",
+      "checked_at_utc": "2026-12-01T19:02:10+00:00",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/logistics-center/",
+      "status": "marker_matched",
+      "missing_markers": [],
+      "http_status": 200,
+      "sha256": "cbfce840f052113935fc2cf47f2c27790e1141d3afb6084992c43d7dcb649a08",
+      "response_bytes": 61785
+    },
+    {
+      "document_id": "fr-taverny-00078",
+      "checked_at_utc": "2026-12-01T19:02:10+00:00",
+      "source_url": "https://annuaire-entreprises.data.gouv.fr/etablissement/30515140900078",
+      "status": "marker_mismatch",
+      "missing_markers": [
+        "30515140900078",
+        "constantin pecqueur"
+      ],
+      "http_status": 200,
+      "sha256": "d02032286070b4dd9d8fbd985a7bdca8af8edf52b89ff177db3bfcb2c8a9c43d",
+      "response_bytes": 212
+    },
+    {
+      "document_id": "sec-trinity-2013",
+      "checked_at_utc": "2026-12-01T19:02:10+00:00",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/888721/000119312514136374/d710080d20f.htm",
+      "status": "marker_matched",
+      "missing_markers": [],
+      "http_status": 200,
+      "sha256": "8e031528c014f8b44f11d22b38790033a8a4d8d1274f4f1bb77f8755ad56e4ba",
+      "response_bytes": 2703057
+    },
+    {
+      "document_id": "sd-aggregometer",
+      "checked_at_utc": "2026-12-01T19:02:11+00:00",
+      "source_url": "https://en.sd-innovation.fr/product_Agregometer.php",
+      "status": "marker_matched",
+      "missing_markers": [],
+      "http_status": 200,
+      "sha256": "7cb39a70ff384c0a6cc73ccf6819ad9fa1d30a29ea11e6220c99ca83bf0b0863",
+      "response_bytes": 14669
+    },
+    {
+      "document_id": "vn-declaration-632785",
+      "checked_at_utc": "2026-12-01T19:02:11+00:00",
+      "source_url": "https://vimda.moh.gov.vn/van-ban-cong-bo?_vanbancongbo_WAR_trangthietbiyteportlet_hoSoId=707825&_vanbancongbo_WAR_trangthietbiyteportlet_vanBanId=632785&_vanbancongbo_WAR_trangthietbiyteportlet_jspPage=%2Fhtml%2Fttbyte%2Fportlet%2Fvanbancongbo%2Fxemhoso_tuybien.jsp&p_p_id=vanbancongbo_WAR_trangthietbiyteportlet&p_p_lifecycle=0",
+      "status": "blocked",
+      "detail": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "document_id": "vn-declaration-651213",
+      "checked_at_utc": "2026-12-01T19:02:12+00:00",
+      "source_url": "https://vimda.moh.gov.vn/van-ban-cong-bo?_vanbancongbo_WAR_trangthietbiyteportlet_hoSoId=721082&_vanbancongbo_WAR_trangthietbiyteportlet_vanBanId=651213&_vanbancongbo_WAR_trangthietbiyteportlet_jspPage=%2Fhtml%2Fttbyte%2Fportlet%2Fvanbancongbo%2Fxemhoso_tuybien.jsp&p_p_id=vanbancongbo_WAR_trangthietbiyteportlet&p_p_lifecycle=0",
+      "status": "blocked",
+      "detail": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "document_id": "vn-declaration-651212",
+      "checked_at_utc": "2026-12-01T19:02:14+00:00",
+      "source_url": "https://vimda.moh.gov.vn/van-ban-cong-bo?_vanbancongbo_WAR_trangthietbiyteportlet_hoSoId=721083&_vanbancongbo_WAR_trangthietbiyteportlet_vanBanId=651212&_vanbancongbo_WAR_trangthietbiyteportlet_jspPage=%2Fhtml%2Fttbyte%2Fportlet%2Fvanbancongbo%2Fxemhoso_tuybien.jsp&p_p_id=vanbancongbo_WAR_trangthietbiyteportlet&p_p_lifecycle=0",
+      "status": "blocked",
+      "detail": "HTTP Error 503: Service Unavailable"
+    }
+  ]
+}
