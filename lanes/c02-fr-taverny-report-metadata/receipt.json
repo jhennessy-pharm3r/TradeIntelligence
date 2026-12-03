@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "state": "repository-only candidate; not admitted to canonical data or Pages",
+  "jurisdiction": "FR",
+  "municipality": "Taverny",
+  "operatorLabel": "DIAGNOSTICA STAGO",
+  "georisquesEstablishmentCode": "0006510732",
+  "siret": "30515140900078",
+  "siretLocator": "Official establishment detail header, SIRET field; not printed on the report cover",
+  "excludedNeighborSiret": "30515140900144",
+  "upstreamVisitEvidence": "lanes/fr-taverny-georisques-visit-metadata/receipt.json",
+  "upstreamVisitEvidenceSha256": "549b8ae2330968d7050e930d3ac5697231430228b858bdf5735ea497340ae10d",
+  "source": {
+    "authority": "DRIEAT Île-de-France, Unité départementale du Val-d’Oise",
+    "hostingPublisher": "French Ministry for the Ecological Transition, Géorisques",
+    "indexUrl": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006510732",
+    "termsUrl": "https://www.georisques.gouv.fr/cgu",
+    "licence": "Licence Ouverte 2.0, only the narrow state-authored public metadata and attributed paraphrase",
+    "licenceUrl": "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0",
+    "retrievedUtcDate": "2026-12-03",
+    "indexLastPublisherUpdateDate": null,
+    "indexCaptureFingerprints": [
+      {
+        "byteLength": 46688,
+        "sha256": "79e7ec46b205facd36410f808cd3e226d1546cbe89b9e15d094c83d6716612ef"
+      }
+    ],
+    "termsCaptureFingerprints": [
+      {
+        "byteLength": 57679,
+        "sha256": "f70fec929d7e3e25b5d4c0070dec8c593ee979723cdc24e24592a45faf91375a"
+      },
+      {
+        "byteLength": 57679,
+        "sha256": "82be1677c50c0ff85b1cf8ef57ee308704061d2fd1001a2a062b9dcf9df7a617"
+      }
+    ],
+    "indexAuthorFetchesWithIdenticalBytes": 2,
+    "termsAuthorFetches": 2
+  },
+  "records": [
+    {
+      "evidenceId": "fr-aiot-0006510732-report-ud95-2024-0322",
+      "publisherReferenceAsPrinted": "ud95-2024-0322",
+      "existingVisitDateLink": "2024-03-29",
+      "reportDateAsPrinted": "2024-04-22",
+      "coverLocator": "PDF p1: issuing-office date, visit heading, reference and Code AIOT",
+      "publisherIndexLocator": "Inspections › 2024-03-29 › Rapport column",
+      "attachmentLabel": "2024-04-22-Diagnostica_Stago_RAP_INSP_georisques_0340",
+      "datePrefixOnAttachmentLabel": "2024-04-22",
+      "publicPostingDate": null,
+      "lastPublisherUpdateDate": null,
+      "sourceFile": "report-2024.pdf",
+      "sourceByteLength": 102295,
+      "sourceSha256": "40653f64087f43aea76c96b6e6ed9780eaa9272c9e16364eb5442b6d0d534d10",
+      "authorFetchesWithIdenticalBytes": 2
+    },
+    {
+      "evidenceId": "fr-aiot-0006510732-report-ud95-2025-270",
+      "publisherReferenceAsPrinted": "UD95-2025-270",
+      "existingVisitDateLink": "2025-03-25",
+      "reportDateAsPrinted": "2025-04-24",
+      "coverLocator": "PDF p1: issuing-office date, visit heading, reference and Code AIOT",
+      "publisherIndexLocator": "Inspections › 2025-03-25 › Rapport column",
+      "attachmentLabel": "2025-04-29-Diagnostica_Stago_RAP_INSP_GEORISQUE_0270",
+      "datePrefixOnAttachmentLabel": "2025-04-29",
+      "publicPostingDate": null,
+      "lastPublisherUpdateDate": null,
+      "sourceFile": "report-2025.pdf",
+      "sourceByteLength": 93789,
+      "sourceSha256": "c0f37c88f5b0e78f109b7b121e93907e75f730740aef072e7a02885c9b277aa0",
+      "authorFetchesWithIdenticalBytes": 2
+    }
+  ],
+  "attributedHistoricalStatement": {
+    "loc": "2024 report, PDF p4",
+    "scope": "operator statement recounted by agency; not regulator-confirmed overall closure",
+    "place": "Franconville",
+    "notificationMonthStated": "2023-09",
+    "claim": "The operator said that in September 2023 it notified the prefect of cessation of an activity at the Franconville site.",
+    "exactActivityCessationDate": null,
+    "independentFranconvilleFacilityIdentifier": null
+  },
+  "counts": {
+    "indexedReportLinks": 2,
+    "originalPdfReportsByteVerified": 2,
+    "newDatedDocumentRecords": 2,
+    "newVisitEventRows": 0,
+    "existingVisitDatesCitedAsJoinKeys": 2,
+    "neighborSiretExcluded": 1,
+    "additionalCanonicalOrPublishedRows": 0
+  },
+  "limitations": [
+    "No report bodies, technical content, correspondence, or personal information retained.",
+    "Publisher label prefix does not establish posting, signing, or update date.",
+    "No current activity or closure, compliance, physical-site, FEI, ownership, movement or coverage conclusion.",
+    "No additional inspections are inferred and the existing two visits are not counted again."
+  ]
+}
