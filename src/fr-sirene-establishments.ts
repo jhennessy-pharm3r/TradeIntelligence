@@ -1,6 +1,7 @@
 import local from '../lanes/c-b-i-fr-sirene-reader/runtime.json' with {type:'json'};
 import extra from './fr-sirene-seat-secondary.runtime.json' with {type:'json'};
 import denominator from '../lanes/c02-fr-sirene-denominator/receipt.json' with {type:'json'};
+import biocytex from './fr-sirene-biocytex.runtime.json' with {type:'json'};
 import type {Route} from './model.ts';
 
 export function frSireneEvidenceMode(route:Route){
@@ -9,7 +10,7 @@ export function frSireneEvidenceMode(route:Route){
   return route.jurisdiction===''?'entry':'none';
 }
 
-export type FrSireneCapture={queryKey:string;url:string;sourceLocator:string;sha256:string;
+export type FrSireneCapture={queryKey:string;url?:string;sourceLocator:string;sha256:string;
   indexedAuditPage?:string;bytes?:number;capturedOnUtc?:string};
 type Row={siret:string;nic:string;siren:string;registryType:string;registryMunicipalityLabel:string;registryCreationDate:string;
   activityCode?:{naf2008:string;naf2025:string}};
@@ -91,4 +92,76 @@ export function frSireneEvidence(route:Route){
       row.registryCreationDate,snapshot.closureDate??'',label,...(row.activityCode?[row.activityCode.naf2008,row.activityCode.naf2025]:[])]));
   });
   return {legalUnit,unitSource:projection.unitSource,rows,sources,naf2025EditionFrom,totals:projection.totals};
+}
+
+type RegistryReader = {
+  scope: 'full-search'|'exact-keys';
+  legalUnit:{siren:string;legalName:string;legalFormCode?:string;activityCode?:{naf2008:string;naf2025:string}};
+  unitSource:FrSireneCapture;
+  rows:Entry[];
+  sources:{source:string;publisher:string;registryProducer:string;sireneDataLicence:string;sireneDataset:string;
+    nafEditionReference?:string;downloadStartedUtc?:readonly string[]};
+  naf2025EditionFrom?:string;
+  totals:{asOf:string;total:number;open:number;closed:number;source:FrSireneCapture;apiAccessTerms:string;
+    legalUnitSourceFields:{date_mise_a_jour:string;date_mise_a_jour_insee:string;date_mise_a_jour_rne:string;opposition_diffusion_commerciale:boolean}};
+};
+
+function buildExactCohort(packet:typeof biocytex,identity:{siren:string;name:string;seat:string}){
+  const {legalUnit:unit,establishments:records,originals,capturedOnUtc:asOf}=packet;
+  if(packet.schemaVersion!==1||packet.establishmentUpdateTimestampFromMatchingRecords!==null||
+     unit.siren!==identity.siren||unit.name!==identity.name||typeof unit.opposition_diffusion_commerciale!=='boolean'||
+     originals.length!==records.length+1)return;
+  const pin=(key:string):FrSireneCapture|undefined=>{
+    const candidates=originals.filter(s=>s.requestKey===key);
+    if(candidates.length!==1)return;
+    const original=candidates[0];
+    // Keep the registry evidence readable here; do not link to raw multi-field responses.
+    return {queryKey:key,sourceLocator:original.locator,sha256:original.sha256,bytes:original.bytes,capturedOnUtc:asOf};
+  };
+  const unitSource=pin(unit.siren);
+  if(!unitSource)return;
+  const rows:Entry[]=[];
+  const keys=new Set<string>();
+  for(const record of records){
+    const {siret:id,administrativeState:state,registryCreationDate,registryClosureDate:closureDate}=record;
+    const registryType=record.registryRole==='seat'?'registered_seat':
+      record.registryRole==='secondary'?'secondary_establishment':'';
+    const source=pin(id);
+    if(!/^\d{14}$/.test(id)||!id.startsWith(unit.siren)||keys.has(id)||!registryType||!source||
+       (state!=='A'&&state!=='F')||(state==='F')!==Boolean(closureDate)||
+       (registryType==='registered_seat')!==(id===identity.seat))return;
+    keys.add(id);
+    rows.push({row:{siret:id,nic:id.slice(9),siren:unit.siren,registryType,registryCreationDate,registryMunicipalityLabel:''},
+      source,snapshot:{state,closureDate,source}});
+  }
+  const total=rows.length;
+  const open=rows.filter(x=>x.snapshot.state==='A').length;
+  const closed=total-open;
+  if(total!==unit.registryEstablishments||open!==unit.administrativelyOpen||closed!==unit.administrativelyClosed||
+     rows.filter(x=>x.row.registryType==='registered_seat').length!==1)return;
+  const view:RegistryReader={
+    scope:'exact-keys',legalUnit:{siren:unit.siren,legalName:unit.name},unitSource,rows,
+    sources:{source:'Recherche d’entreprises API',registryProducer:'Insee',publisher:'DINUM',
+      sireneDataLicence:'Licence Ouverte 2.0',sireneDataset:packet.dataset},
+    totals:{asOf,total,open,closed,source:unitSource,apiAccessTerms:packet.apiAccessTerms,
+      legalUnitSourceFields:{...unit.updateFieldsAsSupplied,opposition_diffusion_commerciale:unit.opposition_diffusion_commerciale}},
+  };
+  return view;
+}
+
+const exactCohorts=[buildExactCohort(biocytex,{siren:'347897985',name:'BIOCYTEX',seat:'34789798500045'})].filter((x):x is RegistryReader=>!!x);
+export const frSireneAdditionalLegalUnits=exactCohorts.map(({legalUnit})=>legalUnit);
+
+export function frSireneReaderEvidence(route:Route):RegistryReader|undefined{
+  if(frSireneEvidenceMode(route)!=='support')return;
+  const key=route.q.trim().toLowerCase();
+  for(const view of exactCohorts){
+    if(key===view.legalUnit.siren||key===view.legalUnit.legalName.toLowerCase())return view;
+    if(/^\d{14}$/.test(key)&&key.startsWith(view.legalUnit.siren)){
+      // Unknown keys cannot fall through to another unit or display matched facts.
+      return {...view,rows:view.rows.filter(x=>x.row.siret===key)};
+    }
+  }
+  const main=frSireneEvidence(route);
+  return main&&{...main,scope:'full-search'};
 }
