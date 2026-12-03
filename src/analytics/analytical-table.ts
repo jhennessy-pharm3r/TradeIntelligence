@@ -106,6 +106,8 @@ export function analyticalSelection(rows:readonly AnalyticalRow[],columns:readon
 }
 
 const productObservationScopes={
+  'supporting-decision':{country:'US',row:/^supporting-510k:K\d{6}$/},
+  denovo:{country:'US',row:/^supporting-denovo:DEN\d{6}$/},
   'supporting-di':{country:'US',row:/^supporting-di:\d{14}$/},
   canada:{country:'CA',row:/^mdall:\d{1,10}\/\d{1,10}$/},
   brazil:{country:'BR',row:/^anvisa:\d{11}$/},

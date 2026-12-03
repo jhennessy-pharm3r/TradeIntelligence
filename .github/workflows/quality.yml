@@ -32,6 +32,8 @@ jobs:
         run: node scripts/verify-stago-aggregate.mjs
       - name: Replay pinned Stago product identity reconciliation
         run: node scripts/reconcile-stago-product-identities.mjs
+      - name: Replay pinned Stago registration listing directory
+        run: node scripts/reconcile-stago-registration-listings.mjs
       - name: Reconcile exact pinned tariff catalogue projection
         run: node scripts/verify-tariff-catalogue.mjs
       - name: Verify public-domain market geography projection

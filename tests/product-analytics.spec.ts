@@ -136,6 +136,9 @@ test('additional 510(k) and De Novo cohorts are searchable and linked at 320px',
  await expect(chooser.getByRole('button',{name:/Additional FDA 510\(k\) decisions/})).toContainText('26 of 26 reviewed rows');
  const search=table.getByRole('textbox',{name:'Search this table'});await search.fill('K010324');await search.press('Enter');
  await expect(table.locator('[data-analytical-row]')).toHaveCount(1);
+ const download=page.waitForEvent('download');await table.getByRole('button',{name:'Export table JSON'}).press('Enter');
+ const exported=JSON.parse(readFileSync((await(await download).path())!,'utf8'));
+ expect(exported.rows[0].detail_route).toBe('#/products?country=US&at-products-cohort=supporting-decision&at-products-observation=supporting-510k%3AK010324');
  await table.getByRole('link',{name:'Read source details for K010324'}).press('Enter');
  const detail=panel.getByRole('article');await expect(detail).toContainText('K010324');
  await expect(detail.getByRole('link',{name:'Open the full country reader for this identifier'})).toHaveAttribute('href','#/products?q=K010324&country=US');
@@ -143,3 +146,5 @@ test('additional 510(k) and De Novo cohorts are searchable and linked at 320px',
  const de=panel.getByRole('region',{name:'FDA De Novo decisions register'});await expect(de.locator('[data-analytical-row]')).toHaveCount(1);await expect(de).toContainText('DEN180017');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
+
+test('exported De Novo locator reloads exact supporting decision',async({page})=>{await page.goto('/#/products?country=US&at-products-cohort=denovo');const panel=page.getByRole('region',{name:dashboard,exact:true}),t=panel.getByRole('region',{name:'FDA De Novo decisions register'});const download=page.waitForEvent('download');await t.getByRole('button',{name:'Export table JSON'}).click();const report=JSON.parse(readFileSync((await(await download).path())!,'utf8'));expect(report.rows[0].detail_route).toBe('#/products?country=US&at-products-cohort=denovo&at-products-observation=supporting-denovo%3ADEN180017');await page.goto('/'+report.rows[0].detail_route);await expect(panel.getByRole('article')).toContainText('DEN180017');});
