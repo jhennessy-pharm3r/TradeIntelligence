@@ -1,0 +1,1368 @@
+{
+  "schemaVersion": 1,
+  "tier": "reviewed-upstream-reference",
+  "upstreamCommit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+  "upstreamBlob": "a905b8a5634af826d7566effbf6dbbc53cd27248",
+  "upstreamPath": "data/tariff_catalog.json",
+  "edition": "2026 Revision 23",
+  "published": "2026-11-10",
+  "upstreamGenerated": "2026-12-01T14:51:52.701972+00:00",
+  "scope": "U.S. pharmaceutical Section 232 (HTSUS Chapter 99 / 9903.04.60–9903.04.70)",
+  "sources": {
+    "usitc": {
+      "url": "https://www.usitc.gov/sites/default/files/tata/hts/hts_2026_revision_23_json.json",
+      "sha256": "532e0c00ff4300e1e0844b7e4e46d38769f5e66575ad552964d73a12ceabd709"
+    },
+    "commerce": {
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-09-23/html/2026-19498.htm",
+      "sha256": "6321a89b5191a3e8c4ce95427c8352887d289cbdb766b2676c82680a5b12d83a"
+    },
+    "cbp": {
+      "url": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/42cf077",
+      "sha256": "762153fd444623dccd9d22b9252584577b8104f9fc5376ea7a66788e517941b1"
+    }
+  },
+  "rows": [
+    {
+      "code": "2918.99.3000",
+      "chapter": "29",
+      "description": "Drugs",
+      "general": "6.5%",
+      "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,K,KR,MA,OM,P,PA,PE,S,SG)",
+      "column2": "15.4¢/kg + 47.5%",
+      "unit": null
+    },
+    {
+      "code": "2921.49.3800",
+      "chapter": "29",
+      "description": "Antidepressants, tranquilizers and other psychotherapeutic agents",
+      "general": "6.5%",
+      "special": "Free (A+,AU,BH,CL,CO,D, E,IL,JO,K, KR,MA,OM,P, PA,PE,S,SG)",
+      "column2": "15.4¢/kg + 149.5%",
+      "unit": null
+    },
+    {
+      "code": "2921.49.4300",
+      "chapter": "29",
+      "description": "Other",
+      "general": "6.5%",
+      "special": "Free (A+,AU,BH,CL,CO,D, E,IL,JO,K, KR,MA,OM,P, PA,PE,S,SG)",
+      "column2": "15.4¢/kg + 71.5%",
+      "unit": null
+    },
+    {
+      "code": "2922.19.0910",
+      "chapter": "29",
+      "description": "Diphenhydramine (INN) and its salts",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "2922.19.0990",
+      "chapter": "29",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "2922.29.2700",
+      "chapter": "29",
+      "description": "Drugs",
+      "general": "6.5%",
+      "special": "Free (A+,AU,BH,CL,CO,D, E,IL,JO,K, KR,MA,OM,P, PA,PE,S,SG)",
+      "column2": "15.4¢/kg + 71.5%",
+      "unit": null
+    },
+    {
+      "code": "2922.49.2600",
+      "chapter": "29",
+      "description": "Drugs",
+      "general": "6.5%",
+      "special": "Free (A+,AU,BH,CL,CO,D, E,IL,JO,K, KR,MA,OM,P, PA,PE,S,SG)",
+      "column2": "15.4¢/kg + 45%",
+      "unit": null
+    },
+    {
+      "code": "2922.50.1400",
+      "chapter": "29",
+      "description": "Cardiovascular drugs",
+      "general": "6.5%",
+      "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,K,KR,MA,OM,P,PA,PE,S,SG)",
+      "column2": "15.4¢/kg + 65%",
+      "unit": null
+    },
+    {
+      "code": "2922.50.2500",
+      "chapter": "29",
+      "description": "Other",
+      "general": "6.5%",
+      "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,K,KR,MA,OM,P,PA,PE,S,SG)",
+      "column2": "15.4¢/kg + 82%",
+      "unit": null
+    },
+    {
+      "code": "2924.29.6250",
+      "chapter": "29",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "2925.29.2000",
+      "chapter": "29",
+      "description": "Drugs",
+      "general": "6.5%",
+      "special": "Free (A+,AU,BH,CL,CO,D, E,IL,JO, K,KR,MA,OM,P, PA,PE,S,SG)",
+      "column2": "15.4¢/kg + 67.5%",
+      "unit": null
+    },
+    {
+      "code": "2928.00.3000",
+      "chapter": "29",
+      "description": "Drugs",
+      "general": "3.7%",
+      "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,K,KR,MA,OM,P,PA,PE,S,SG)",
+      "column2": "25%",
+      "unit": null
+    },
+    {
+      "code": "2930.90.9235",
+      "chapter": "29",
+      "description": "Drugs",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "2931.90.2200",
+      "chapter": "29",
+      "description": "Drugs",
+      "general": "6.5%",
+      "special": "Free (A+,AU,BH,CL,CO,D, E,IL,JO,K, KR,MA,OM,P, PA,PE,S,SG)",
+      "column2": "15.4¢/kg + 67.5%",
+      "unit": null
+    },
+    {
+      "code": "2932.20.2000",
+      "chapter": "29",
+      "description": "Drugs",
+      "general": "6.5%",
+      "special": "Free (A+,AU,BH,CL,CO,D, E,IL,JO,K, KR,MA,OM,P, PA,PE,S,SG)",
+      "column2": "15.4¢/kg + 53%",
+      "unit": null
+    },
+    {
+      "code": "2933.19.3500",
+      "chapter": "29",
+      "description": "Drugs",
+      "general": "6.5%",
+      "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,K,KR,MA,OM,P,PA,PE,S,SG)",
+      "column2": "15.4¢/kg + 47.5%",
+      "unit": null
+    },
+    {
+      "code": "2933.19.4500",
+      "chapter": "29",
+      "description": "Drugs",
+      "general": "3.7%",
+      "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,K,KR,MA,OM,P,PA,PE,S,SG)",
+      "column2": "25%",
+      "unit": null
+    },
+    {
+      "code": "2933.29.2000",
+      "chapter": "29",
+      "description": "Drugs",
+      "general": "6%",
+      "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,K,KR,MA,OM,P,PA,PE,S,SG)",
+      "column2": "15.4¢/kg + 51%",
+      "unit": null
+    },
+    {
+      "code": "2933.29.4500",
+      "chapter": "29",
+      "description": "Drugs",
+      "general": "3.7%",
+      "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,K,KR,MA,OM,P,PA,PE,S,SG)",
+      "column2": "25%",
+      "unit": null
+    },
+    {
+      "code": "2933.39.4100",
+      "chapter": "29",
+      "description": "Other",
+      "general": "6.5%",
+      "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,K,KR,MA,OM,P,PA,PE,S,SG)",
+      "column2": "15.4¢/kg + 65%",
+      "unit": null
+    },
+    {
+      "code": "2933.49.2600",
+      "chapter": "29",
+      "description": "Other",
+      "general": "6.5%",
+      "special": "Free (A+,AU,BH,CL,CO,D, E,IL,JO,K, KR,MA,OM,P, PA,PE,S,SG)",
+      "column2": "15.4¢/kg + 67.5%",
+      "unit": null
+    },
+    {
+      "code": "2933.59.2100",
+      "chapter": "29",
+      "description": "Antihistamines, including those principally used as anti-nauseants",
+      "general": "6.5%",
+      "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,K,KR,MA,OM,P,PA,PE,S,SG)",
+      "column2": "15.4¢/kg + 82%",
+      "unit": null
+    },
+    {
+      "code": "2933.59.3600",
+      "chapter": "29",
+      "description": "Other",
+      "general": "6.5%",
+      "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,K,KR,MA,OM,P,PA,PE,S,SG)",
+      "column2": "15.4¢/kg + 67.5%",
+      "unit": null
+    },
+    {
+      "code": "2933.59.4600",
+      "chapter": "29",
+      "description": "Antidepressants, tranquilizers and other psychotherapeutic agents",
+      "general": "6.5%",
+      "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,K,KR,MA,OM,P,PA,PE,S,SG)",
+      "column2": "15.4¢/kg + 149.5%",
+      "unit": null
+    },
+    {
+      "code": "2933.59.5300",
+      "chapter": "29",
+      "description": "Other",
+      "general": "6.5%",
+      "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,K,KR,MA,OM,P,PA,PE,S,SG)",
+      "column2": "15.4¢/kg + 45%",
+      "unit": null
+    },
+    {
+      "code": "2933.59.5900",
+      "chapter": "29",
+      "description": "Other",
+      "general": "3.7%",
+      "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,K,KR,MA,OM,P,PA,PE,S,SG)",
+      "column2": "25%",
+      "unit": null
+    },
+    {
+      "code": "2933.79.0800",
+      "chapter": "29",
+      "description": "Products described in additional U.S. note 3 to section VI",
+      "general": "6.5%",
+      "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,K,KR,MA,OM,P,PA,PE,S,SG)",
+      "column2": "15.4¢/kg + 52%",
+      "unit": null
+    },
+    {
+      "code": "2933.79.8500",
+      "chapter": "29",
+      "description": "Other",
+      "general": "6.5%",
+      "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,K,KR,L,MA,OM,P,PA,PE,S,SG)",
+      "column2": "30.5%",
+      "unit": null
+    },
+    {
+      "code": "2933.99.4600",
+      "chapter": "29",
+      "description": "Other",
+      "general": "6.5%",
+      "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,K,KR,MA,OM,P,PA,PE,S,SG)",
+      "column2": "15.4¢/kg + 67.5%",
+      "unit": null
+    },
+    {
+      "code": "2933.99.5300",
+      "chapter": "29",
+      "description": "Other",
+      "general": "6.5%",
+      "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,K,KR,MA,OM,P,PA,PE,S,SG)",
+      "column2": "15.4¢/kg + 65%",
+      "unit": null
+    },
+    {
+      "code": "2933.99.5590",
+      "chapter": "29",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "2933.99.6100",
+      "chapter": "29",
+      "description": "Other",
+      "general": "6.5%",
+      "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,K,KR,MA,OM,P,PA,PE,S,SG)",
+      "column2": "15.4¢/kg + 149.5%",
+      "unit": null
+    },
+    {
+      "code": "2933.99.6500",
+      "chapter": "29",
+      "description": "Anticonvulsants, hypnotics and sedatives",
+      "general": "6.5%",
+      "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,K,KR,MA,OM,P,PA,PE,S,SG)",
+      "column2": "15.4¢/kg + 48.5%",
+      "unit": null
+    },
+    {
+      "code": "2933.99.7000",
+      "chapter": "29",
+      "description": "Other",
+      "general": "6.5%",
+      "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,K,KR,MA,OM,P,PA,PE,S,SG)",
+      "column2": "15.4¢/kg + 58.5%",
+      "unit": null
+    },
+    {
+      "code": "2933.99.7500",
+      "chapter": "29",
+      "description": "Other",
+      "general": "6.5%",
+      "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,K,KR,MA,OM,P,PA,PE,S,SG)",
+      "column2": "15.4¢/kg + 45%",
+      "unit": null
+    },
+    {
+      "code": "2933.99.9000",
+      "chapter": "29",
+      "description": "Drugs",
+      "general": "3.7%",
+      "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,K,KR,MA,OM,P,PA,PE,S,SG)",
+      "column2": "25%",
+      "unit": null
+    },
+    {
+      "code": "2934.30.2300",
+      "chapter": "29",
+      "description": "Antidepressants, tranquilizers and other psychotherapeutic agents",
+      "general": "6.5%",
+      "special": "Free (A+,AU,BH,CL,CO,D, E,IL,JO,K, KR,MA,OM,P, PA,PE,S,SG)",
+      "column2": "15.4¢/kg + 149.5%",
+      "unit": null
+    },
+    {
+      "code": "2934.30.2700",
+      "chapter": "29",
+      "description": "Other",
+      "general": "6.5%",
+      "special": "Free (A+,AU,BH,CL,CO,D, E,IL,JO,K, KR,MA,OM,P, PA,PE,S,SG)",
+      "column2": "15.4¢/kg + 45%",
+      "unit": null
+    },
+    {
+      "code": "2934.99.3000",
+      "chapter": "29",
+      "description": "Drugs",
+      "general": "6.5%",
+      "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,K,KR,MA,OM,P,PA,PE,S,SG)",
+      "column2": "15.4¢/kg + 45%",
+      "unit": null
+    },
+    {
+      "code": "2934.99.4720",
+      "chapter": "29",
+      "description": "Rocuronium (INN) and its salts",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "2934.99.4730",
+      "chapter": "29",
+      "description": "Tacrolimus (INN) and its salts",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "2934.99.4740",
+      "chapter": "29",
+      "description": "Timolol maleate and its salts",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "2934.99.4790",
+      "chapter": "29",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "2935.90.4800",
+      "chapter": "29",
+      "description": "Other",
+      "general": "6.5%",
+      "special": "Free (A+,AU,BH,CL,CO,D, E,IL,JO,K, KR,MA,OM,P, PA,PE,S,SG)",
+      "column2": "15.4¢/kg + 96%",
+      "unit": null
+    },
+    {
+      "code": "2935.90.6000",
+      "chapter": "29",
+      "description": "Other",
+      "general": "6.5%",
+      "special": "Free (A+,AU,BH,CL,CO,D, E,IL, JO,K, KR,MA,OM,P, PA,PE,S,SG)",
+      "column2": "15.4¢/kg + 45%",
+      "unit": null
+    },
+    {
+      "code": "2937.11.0000",
+      "chapter": "29",
+      "description": "Somatotropin, its derivatives and structural analogues",
+      "general": "Free",
+      "special": null,
+      "column2": "10%",
+      "unit": null
+    },
+    {
+      "code": "2937.12.0000",
+      "chapter": "29",
+      "description": "Insulin and its salts",
+      "general": "Free",
+      "special": null,
+      "column2": "10%",
+      "unit": null
+    },
+    {
+      "code": "2937.19.0000",
+      "chapter": "29",
+      "description": "Other",
+      "general": "Free",
+      "special": null,
+      "column2": "25%",
+      "unit": null
+    },
+    {
+      "code": "2937.22.0010",
+      "chapter": "29",
+      "description": "Dexamethasone (INN) and its salts",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "2937.22.0090",
+      "chapter": "29",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "2937.23.1010",
+      "chapter": "29",
+      "description": "Estrogens",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "2937.23.1050",
+      "chapter": "29",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "2937.23.5010",
+      "chapter": "29",
+      "description": "Estrogens",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "2937.23.5020",
+      "chapter": "29",
+      "description": "Progesterone",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "2937.23.5050",
+      "chapter": "29",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "2937.29.9040",
+      "chapter": "29",
+      "description": "Salts and esters of prednisolone",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "2937.29.9050",
+      "chapter": "29",
+      "description": "Anabolic agents and androgens",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "2937.29.9095",
+      "chapter": "29",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "2937.50.0000",
+      "chapter": "29",
+      "description": "Prostaglandins, thromboxanes and leukotrienes, their derivatives and structural analogues",
+      "general": "Free",
+      "special": null,
+      "column2": "25%",
+      "unit": null
+    },
+    {
+      "code": "2937.90.4500",
+      "chapter": "29",
+      "description": "Other",
+      "general": "Free",
+      "special": null,
+      "column2": "25%",
+      "unit": null
+    },
+    {
+      "code": "2937.90.9000",
+      "chapter": "29",
+      "description": "Other",
+      "general": "Free",
+      "special": null,
+      "column2": "25%",
+      "unit": null
+    },
+    {
+      "code": "2938.90.0000",
+      "chapter": "29",
+      "description": "Other",
+      "general": "3.7%",
+      "special": "Free (A*,AU,BH,CL,CO,D,E,IL,JO,K,KR,MA,OM,P,PA,PE,S,SG)",
+      "column2": "50%",
+      "unit": null
+    },
+    {
+      "code": "2939.11.0000",
+      "chapter": "29",
+      "description": "Concentrates of poppy straw; buprenorphine (INN); codeine, dihydrocodeine (INN), ethylmorphine, etorphine (INN), heroin, hydrocodone (INN), hydromorphone (INN), morphine, nicomorphine (INN), oxycodone (INN), oxymorphone (INN), pholcodine (INN), thebacon (INN) and thebaine; salts thereof",
+      "general": "Free",
+      "special": null,
+      "column2": "15.4¢/kg + 50%",
+      "unit": null
+    },
+    {
+      "code": "2939.19.2000",
+      "chapter": "29",
+      "description": "Synthetic",
+      "general": "Free",
+      "special": null,
+      "column2": "15.4¢/kg + 50%",
+      "unit": null
+    },
+    {
+      "code": "2939.19.5000",
+      "chapter": "29",
+      "description": "Other",
+      "general": "Free",
+      "special": null,
+      "column2": "10.6¢/g",
+      "unit": null
+    },
+    {
+      "code": "2941.10.5000",
+      "chapter": "29",
+      "description": "Other",
+      "general": "Free",
+      "special": null,
+      "column2": "15.4¢/kg + 56.5%",
+      "unit": null
+    },
+    {
+      "code": "2941.90.1050",
+      "chapter": "29",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "2941.90.3030",
+      "chapter": "29",
+      "description": "Vancomycin (INN) and its salts",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "2941.90.3090",
+      "chapter": "29",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "2941.90.5030",
+      "chapter": "29",
+      "description": "Clindamycin (INN) and its salts",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "2941.90.5090",
+      "chapter": "29",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "2942.00.0500",
+      "chapter": "29",
+      "description": "Drugs",
+      "general": "6.5%",
+      "special": "Free (A+,AU,BH,CL,CO,D, E,IL,JO,K, KR,MA,OM,P, PA,PE,S,SG)",
+      "column2": "15.4¢/kg + 46%",
+      "unit": null
+    },
+    {
+      "code": "3002.12.0040",
+      "chapter": "30",
+      "description": "Fetal Bovine Serum (FBS)",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3002.13.0010",
+      "chapter": "30",
+      "description": "Monoclonal antibodies",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3002.13.0090",
+      "chapter": "30",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3002.14.0010",
+      "chapter": "30",
+      "description": "Containing monoclonal antibodies",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3002.14.0090",
+      "chapter": "30",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3002.15.0011",
+      "chapter": "30",
+      "description": "Containing monoclonal antibodies",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3002.15.0091",
+      "chapter": "30",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3002.41.0000",
+      "chapter": "30",
+      "description": "Vaccines for human medicine",
+      "general": "Free",
+      "special": null,
+      "column2": "Free",
+      "unit": null
+    },
+    {
+      "code": "3002.42.0000",
+      "chapter": "30",
+      "description": "Vaccines for veterinary medicine",
+      "general": "Free",
+      "special": null,
+      "column2": "Free",
+      "unit": null
+    },
+    {
+      "code": "3002.49.0050",
+      "chapter": "30",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3002.51.0000",
+      "chapter": "30",
+      "description": "Cell therapy products",
+      "general": "Free",
+      "special": null,
+      "column2": "Free",
+      "unit": null
+    },
+    {
+      "code": "3002.59.0000",
+      "chapter": "30",
+      "description": "Other",
+      "general": "Free",
+      "special": null,
+      "column2": "Free",
+      "unit": null
+    },
+    {
+      "code": "3002.90.1000",
+      "chapter": "30",
+      "description": "Ferments",
+      "general": "Free",
+      "special": null,
+      "column2": "25%",
+      "unit": null
+    },
+    {
+      "code": "3002.90.5220",
+      "chapter": "30",
+      "description": "Antiallergenic preparations",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3002.90.5250",
+      "chapter": "30",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3003.20.0000",
+      "chapter": "30",
+      "description": "Other, containing antibiotics",
+      "general": "Free",
+      "special": null,
+      "column2": "25%",
+      "unit": null
+    },
+    {
+      "code": "3003.31.0000",
+      "chapter": "30",
+      "description": "Containing insulin",
+      "general": "Free",
+      "special": null,
+      "column2": "25%",
+      "unit": null
+    },
+    {
+      "code": "3003.39.1000",
+      "chapter": "30",
+      "description": "Artificial mixtures of natural hormones",
+      "general": "Free",
+      "special": null,
+      "column2": "25%",
+      "unit": null
+    },
+    {
+      "code": "3003.39.5000",
+      "chapter": "30",
+      "description": "Other",
+      "general": "Free",
+      "special": null,
+      "column2": "30%",
+      "unit": null
+    },
+    {
+      "code": "3003.49.0000",
+      "chapter": "30",
+      "description": "Other",
+      "general": "Free",
+      "special": null,
+      "column2": "Free",
+      "unit": null
+    },
+    {
+      "code": "3003.90.0120",
+      "chapter": "30",
+      "description": "Antivirals",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3003.90.0140",
+      "chapter": "30",
+      "description": "Antifungals",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3003.90.0180",
+      "chapter": "30",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3003.90.0190",
+      "chapter": "30",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.10.1010",
+      "chapter": "30",
+      "description": "For veterinary use",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.10.5010",
+      "chapter": "30",
+      "description": "For veterinary use",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.20.0010",
+      "chapter": "30",
+      "description": "For veterinary use",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.20.0042",
+      "chapter": "30",
+      "description": "Containing amikacin or its salts",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.20.0058",
+      "chapter": "30",
+      "description": "Containing daptomycin or its salts",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.20.0073",
+      "chapter": "30",
+      "description": "Containing ceftriaxone or its salts",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.20.0074",
+      "chapter": "30",
+      "description": "Containing micafungin or its salts",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.20.0078",
+      "chapter": "30",
+      "description": "Containing tobramycin or its salts",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.20.0085",
+      "chapter": "30",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.31.0010",
+      "chapter": "30",
+      "description": "Containing insulin glargine",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.31.0090",
+      "chapter": "30",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.32.0020",
+      "chapter": "30",
+      "description": "Containing hydrocortisone or its salts",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.32.0080",
+      "chapter": "30",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.39.0010",
+      "chapter": "30",
+      "description": "For veterinary use",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.39.0015",
+      "chapter": "30",
+      "description": "Containing desmopressin acetate",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.39.0080",
+      "chapter": "30",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.41.0000",
+      "chapter": "30",
+      "description": "Containing ephedrine or its salts",
+      "general": "Free",
+      "special": null,
+      "column2": "25%",
+      "unit": null
+    },
+    {
+      "code": "3004.49.0005",
+      "chapter": "30",
+      "description": "For veterinary use",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.49.0010",
+      "chapter": "30",
+      "description": "Cardiovascular medicaments",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.49.0020",
+      "chapter": "30",
+      "description": "Anticonvulsants, hypnotics, and sedatives",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.49.0030",
+      "chapter": "30",
+      "description": "Antidepressants, tranquilizers and other psychotherapeutic agents",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.49.0040",
+      "chapter": "30",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.49.0050",
+      "chapter": "30",
+      "description": "Dermatological agents and local anesthetics",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.49.0060",
+      "chapter": "30",
+      "description": "Medicaments primarily affecting the eyes, ears or respiratory system",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.49.0070",
+      "chapter": "30",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.50.5005",
+      "chapter": "30",
+      "description": "For veterinary use",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.90.1000",
+      "chapter": "30",
+      "description": "Containing antigens or hyaluronic acid or its sodium salt",
+      "general": "Free",
+      "special": null,
+      "column2": "Free",
+      "unit": null
+    },
+    {
+      "code": "3004.90.9201",
+      "chapter": "30",
+      "description": "For veterinary use",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.90.9206",
+      "chapter": "30",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.90.9208",
+      "chapter": "30",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.90.9210",
+      "chapter": "30",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.90.9211",
+      "chapter": "30",
+      "description": "Containing trimethoprim and sulfamethoxazole or their salts",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.90.9212",
+      "chapter": "30",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.90.9215",
+      "chapter": "30",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.90.9216",
+      "chapter": "30",
+      "description": "Containing hydroxyurea or cyclophosphamide or their salts",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.90.9217",
+      "chapter": "30",
+      "description": "Containing tacrolimus or mycophenolate mofetil or its salts",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.90.9218",
+      "chapter": "30",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.90.9226",
+      "chapter": "30",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.90.9236",
+      "chapter": "30",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.90.9243",
+      "chapter": "30",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.90.9246",
+      "chapter": "30",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.90.9249",
+      "chapter": "30",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.90.9251",
+      "chapter": "30",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.90.9252",
+      "chapter": "30",
+      "description": "Laxatives",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.90.9253",
+      "chapter": "30",
+      "description": "Antacids",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.90.9260",
+      "chapter": "30",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.90.9263",
+      "chapter": "30",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.90.9267",
+      "chapter": "30",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.90.9268",
+      "chapter": "30",
+      "description": "Cough and cold preparations",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.90.9270",
+      "chapter": "30",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.90.9271",
+      "chapter": "30",
+      "description": "Containing albuterol sulfate",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.90.9273",
+      "chapter": "30",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    },
+    {
+      "code": "3004.90.9276",
+      "chapter": "30",
+      "description": "Other",
+      "general": null,
+      "special": null,
+      "column2": null,
+      "unit": null
+    }
+  ]
+}
