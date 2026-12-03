@@ -1,0 +1,25 @@
+.reg-source-workspace{min-width:0;max-width:100%;padding:clamp(.65rem,2vw,1.25rem);background:#fff;color:#21393e;border:1px solid #bed0cc;border-radius:.75rem}
+.reg-source-workspace h2,.reg-source-workspace h3{margin:.4rem 0}
+.reg-source-workspace p{max-width:75ch}
+.reg-source-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.65rem;margin:1rem 0;align-items:end}
+.reg-source-controls label{min-width:0;display:grid;gap:.25rem;color:#25464b;font-weight:600}
+.reg-source-controls :is(select,input,button),.reg-source-summary button,.reg-source-record button{width:100%;max-width:100%;min-width:0;min-height:2.5rem;padding:.4rem;color:#21393e;border:1px solid #809f99;border-radius:.35rem;background:#fff}
+.reg-source-summary,.reg-source-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.reg-source-summary button,.reg-source-record button{width:auto}
+.reg-source-workspace :is(button,summary){cursor:pointer}
+.reg-source-workspace button:disabled{cursor:default;opacity:.6}
+.reg-source-workspace :focus-visible{outline:2px solid #035c61;outline-offset:2px}
+.reg-source-workspace table{border-collapse:collapse;table-layout:fixed;width:100%;margin:.6rem 0}
+.reg-source-workspace caption{text-align:left;font-weight:700;margin-block:.45rem}
+.reg-source-workspace :is(th,td){padding:.42rem;text-align:left;vertical-align:top;border-bottom:1px solid #cedbda;overflow-wrap:anywhere}
+.reg-source-workspace thead{background:#ebf1ef}
+.reg-source-workspace td span,.reg-source-workspace small{display:block;margin-top:.22rem}
+.reg-source-table :is(th,td):first-child{width:38%}
+.reg-source-table button{padding:.11rem;background:none;border:none;color:#12545a;text-decoration:underline;text-align:left;overflow-wrap:anywhere;font-weight:700}
+.reg-source-matrix,.reg-source-record{padding:.6rem;margin:.7rem 0;border:1px solid #bed0cc;border-radius:.5rem}
+.reg-source-matrix summary{font-weight:700;overflow-wrap:anywhere}
+.reg-source-record{background:#edf4f1;overflow-wrap:anywhere}
+.reg-source-record dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.55rem;margin:.65rem 0}
+.reg-source-record dt{font-weight:700}
+.reg-source-record dd{margin:0}
+@media(max-width:420px){.reg-source-workspace{font-size:.86rem}.reg-source-workspace :is(td,th){padding:.3rem}.reg-source-controls{gap:.4rem}}
