@@ -7,3 +7,5 @@
 .reagent-evidence .ma-controls{margin:.3rem 0}
 .reagent-evidence .ma-summary div{min-width:0}
 @media(max-width:680px){.reagent-evidence .ma-toolbar{align-items:stretch}.reagent-evidence .ma-export{width:100%}}
+
+.reagent-evidence .ma-detail code{overflow-wrap:anywhere;word-break:break-word}

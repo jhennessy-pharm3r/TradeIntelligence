@@ -9,7 +9,7 @@ for(const width of [320,1440])test('historical FDA reagent evidence roles and lo
   const table=region.getByRole('table',{name:'Historical FDA reagent evidence'});
   await expect(region.getByRole('status')).toContainText('9 of 9');
   await expect(table.getByRole('row')).toHaveCount(10);
-  await expect(region).toContainText('independent original-byte replay is outstanding');
+  await expect(region).toContainText('independent semantic and reuse review remains outstanding');
   const initial=[...requested],url=page.url(),state=await page.evaluate(()=>JSON.stringify(history.state));
   await context.setOffline(true);
   await region.getByRole('combobox',{name:'Reagent material identity'}).selectOption('ufh');
@@ -20,10 +20,12 @@ for(const width of [320,1440])test('historical FDA reagent evidence roles and lo
   await table.getByText('Review source and identity gaps',{exact:true}).press('Enter');
   await expect(table.getByRole('link',{name:'Open FDA review page (new tab)'})).toHaveAttribute('href',/K111822\.pdf#page=1$/);
   await expect(table.getByRole('link',{name:'Open FDA review page (new tab)'})).toHaveAttribute('rel','noreferrer');
+  await expect(table.getByRole('link',{name:'Review original acquisition receipt (new tab)'})).toHaveAttribute('href','https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47123440725');
+  await expect(table.getByRole('link',{name:'Review original acquisition receipt (new tab)'})).toHaveAttribute('rel','noreferrer');
   const [download]=await Promise.all([page.waitForEvent('download'),region.getByRole('button',{name:'Download reagent JSON'}).press('Enter')]);
   const data=JSON.parse(readFileSync((await download.path())!,'utf8'));
   expect(data.row_count).toBe(1);
-  expect(data.rows[0]).toMatchObject({product_family:'STA Liquid Anti-Xa',association_role:'analyte',cas:null,unii:null,source_sha256:null,regulatory_assessment:'not-assessed'});
+  expect(data.rows[0]).toMatchObject({product_family:'STA Liquid Anti-Xa',association_role:'analyte',cas:null,unii:null,source_sha256:'accf34f0ae74aeee6513f3cbd52435b72262f7092be907098884dffbf1bca44a',source_original_bytes:139114,source_anchor_check:'passed',regulatory_assessment:'not-assessed'});
   const [csv]=await Promise.all([page.waitForEvent('download'),region.getByRole('button',{name:'Download reagent CSV'}).press('Enter')]);
   expect(readFileSync((await csv.path())!,'utf8')).toContain('"analyte"');
   await table.screenshot({path:info.outputPath('reagent-evidence-'+width+'.png')});

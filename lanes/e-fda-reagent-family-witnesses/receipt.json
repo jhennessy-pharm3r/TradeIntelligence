@@ -12,11 +12,18 @@
       1,
       2
     ],
-    "access": "official-pdf-page-render-reviewed",
-    "originalSha256": null,
+    "access": "official-pdf-bytes-and-page-anchors-verified",
+    "originalSha256": "accf34f0ae74aeee6513f3cbd52435b72262f7092be907098884dffbf1bca44a",
     "independentReplay": false,
     "rights": "FDA-authored factual summary; link-only; no applicant attachment or source text copied",
-    "policyUrl": "https://www.fda.gov/about-fda/about-website/website-policies"
+    "policyUrl": "https://www.fda.gov/about-fda/about-website/website-policies",
+    "originalBytes": 139114,
+    "originalRetrievedAt": "2026-12-03T14:09:32.563246+00:00",
+    "originalAcquisitionRun": "https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47123440725",
+    "originalAcquisitionHead": "4de4612bca96514f8c199e8eedb425c476e3581c",
+    "originalArtifactId": 15731219229,
+    "originalArtifactZipSha256": "7caf90c1845d8765e76795bc217afaf3d74197ccc5689b8ec1119553b570496c",
+    "originalAnchorCheck": "passed"
   },
   "observations": [
     {

@@ -23,7 +23,7 @@ export function FdaReagentEvidence(){
       <div><strong>{rows.filter(r=>r.association_role!=='analyte').length}</strong><span>Historical component observations</span></div>
       <div><strong>{rows.filter(r=>r.association_role==='analyte').length}</strong><span>Analyte-only observations</span></div>
     </div>
-    <p className="reagent-evidence-boundary"><strong>Source confidence:</strong> official FDA PDF pages inspected, but independent original-byte replay is outstanding. The 510(k) decision date is historical and is not an effective date. No exact CAS, UNII, REF, UDI or current formulation is established by this cohort.</p>
+    <p className="reagent-evidence-boundary"><strong>Source confidence:</strong> official FDA PDF bytes, page count and relevant page anchors verified; independent semantic and reuse review remains outstanding. The 510(k) decision date is historical and is not an effective date. No exact CAS, UNII, REF, UDI or current formulation is established by this cohort.</p>
     <div className="ma-controls">
       <label>Named reagent family<select value={filters.product} onChange={e=>set('product',e.currentTarget.value)}><option value="">All families</option>{products.map(p=><option key={p}>{p}</option>)}</select></label>
       <label>Reagent material identity<select value={filters.material} onChange={e=>set('material',e.currentTarget.value)}><option value="">All material names</option>{materials.map(([id,name])=><option key={id} value={id}>{name}</option>)}</select></label>
@@ -44,9 +44,10 @@ export function FdaReagentEvidence(){
           <details className="ma-detail"><summary>Review source and identity gaps</summary>
             <p>Biological source label: {r.biological_origin??'Not established'}. Exact substance identifiers and variant are not established.</p>
             <p>Regulatory applicability: not assessed. {r.limit}</p>
+            <p>Original publisher PDF: {r.source_original_bytes.toLocaleString('en-US')} bytes, SHA-256 <code>{r.source_sha256}</code>. <a href={r.source_acquisition_run} target="_blank" rel="noreferrer">Review original acquisition receipt (new tab)</a> (PDF check passed; separate archive check failed).</p>
             <p><a href={r.source_url} target="_blank" rel="noreferrer">Open FDA review page (new tab)</a> · <a href={r.register_url} target="_blank" rel="noreferrer">Open FDA decision record (new tab)</a></p>
           </details></td>
       </tr>)}</tbody></table>:<p>No historical evidence matches the selected filters. This does not establish absence.</p>}
-    <details className="ma-method"><summary>Outstanding material evidence</summary><p>Original byte verification and independent source review remain open. Pool Norm FDA review and current exact product SDS/IFU are separate acquisition gates. No historical material association is propagated to a later 510(k), catalogue number, facility, or market. Generic packaging examples below are a separate cohort.</p></details>
+    <details className="ma-method"><summary>Outstanding material evidence</summary><p>Independent semantic and source-specific reuse review remain open. The original publisher PDF has been downloaded and its bytes/page anchors checked. Pool Norm FDA review and current exact product SDS/IFU are separate acquisition gates. No historical material association is propagated to a later 510(k), catalogue number, facility, or market. Generic packaging examples below are a separate cohort.</p></details>
   </section>;
 }
