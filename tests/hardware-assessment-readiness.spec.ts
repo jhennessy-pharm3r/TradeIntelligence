@@ -37,7 +37,7 @@ test('hardware register facets narrow readiness and browser history restores the
   const save=panel.getByRole('button',{name:'Download readiness JSON'});
   await select.selectOption('39430-steel');
   await expect(save).toBeEnabled();
-  await table.getByLabel('Exact REF',{exact:true}).selectOption('"00801"');
+  await table.getByRole('combobox',{name:'Exact REF',exact:true}).selectOption('"00801"');
   await expect(select.locator('option')).toHaveCount(2);
   await expect(save).toBeDisabled();
   await expect(select).toHaveValue('');
