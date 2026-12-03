@@ -1,0 +1,24 @@
+{
+  "schema": "manufacturer-public-document-access-probe.v1",
+  "observedAt": "2026-12-03T14:33:11.175204+00:00",
+  "portal": "https://ifu.stago.com/detail/",
+  "action": "https://mypersonal.stago.com/",
+  "countrySelection": "US",
+  "historicalControl": "00741",
+  "lookup": {
+    "status": 200,
+    "bytes": 12579,
+    "contentType": "text/html",
+    "outcome": "received",
+    "sha256": "f53cc2f10ed736d07cc2272c1063a0cdb8bef7fa0aa4f818ed598ce89bb090af"
+  },
+  "submit": {
+    "errorType": "URLError",
+    "outcome": "transport-error"
+  },
+  "result": "submission-unavailable",
+  "individualOriginalsVerified": 0,
+  "canonicalAdmissions": 0,
+  "reuseCleared": false,
+  "runtimePublication": false
+}
