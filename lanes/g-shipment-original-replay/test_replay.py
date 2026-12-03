@@ -7,7 +7,7 @@ from pathlib import Path
 import tempfile
 import unittest
 import zipfile
-from replay import FIELD_INDEX, compressed_digest, digest_file, evidence_id, verify_archive
+from replay import FIELD_INDEX, PROJECTION_BLOBS, compressed_digest, digest_file, evidence_id, git_json, verify_archive
 
 class OriginalReplayTests(unittest.TestCase):
     def setUp(self):
@@ -45,6 +45,14 @@ class OriginalReplayTests(unittest.TestCase):
             row[i]=value
         row[0]=evidence_id("2016-01","week.csv",2);row[2:5]=[0,2,0]
         self.selected={"week.csv":{2:row},"note.txt":{}}
+
+    def test_all_real_projection_blobs_match_their_exact_pins(self):
+        root=Path(__file__).resolve().parents[2]/"src"/"trade-lines"
+        self.assertEqual(len(PROJECTION_BLOBS),12)
+        for name,pin in PROJECTION_BLOBS.items():
+            with self.subTest(name=name):
+                self.assertRegex(pin,r"^[0-9a-f]{40}$")
+                self.assertIsNotNone(git_json(root/name,pin))
 
     def test_exact_synthetic_original_and_multiline_locator(self):
         receipt=verify_archive(self.path,self.manifest,self.selected)

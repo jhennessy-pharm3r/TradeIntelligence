@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/bounded-original-source-replay.yml'
       - 'lanes/g-shipment-original-replay/acquire_one.py'
+      - 'lanes/g-shipment-original-replay/replay.py'
 permissions:
   contents: read
 jobs:

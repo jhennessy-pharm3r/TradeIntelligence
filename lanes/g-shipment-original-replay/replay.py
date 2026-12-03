@@ -23,7 +23,7 @@ PROJECTION_BLOBS = {
     "2018.json": "9907303572b3e0cfe87c2adb648886049fc25ea8",
     "2019.json": "ffd259c775aa25419b3bf76b27eff48c23bffe0a",
     "2020.json": "6e8c038ada7f037d4f7475fa9e859c4ad8a5cdb7",
-    "2021.json": "afef3462bbdaa4219d3307abd46adcb5d4a5a1",
+    "2021.json": "afef3462bbdaa4219d3307abd46adcb5d4a4e5a1",
     "2022.json": "f417414ecf64737390043b52fda0d7b6129c3459",
     "2023.json": "8e2b17ee9895b9de6b49839bb8ea46f6879952e2",
     "2024.json": "b4c2ec9f2a765c5bf5ecb0504fb9f40c827f44f4",
