@@ -4,6 +4,10 @@
 **Scope approved:** 2026-12-01. Version 1 uses exclusively freely accessible public information. Version 2 may incorporate client-specific data; do not build around it now.
 **Repository:** jhennessy-pharm3r/TradeIntelligence. This is a clean-sheet product; ImportDemo and FacilityTest are upstream research/data contributors, not UI templates.
 
+**Current execution specification:** [DATA_CONSOLIDATION_PLAN.md](DATA_CONSOLIDATION_PLAN.md) · [measured baseline](docs/audits/data-consolidation-baseline-2026-12-03.json).
+
+Owner direction 2026-12-03: review all datasets and pages, eliminate overlapping counts, link records with evidence, improve speed and client usability, and exhaust available public import, facility and product coverage for Stago and every subsidiary/historical identity. [DATA_CONSOLIDATION_PLAN.md](DATA_CONSOLIDATION_PLAN.md) (C00–C09) and [measured baseline](docs/audits/data-consolidation-baseline-2026-12-03.json) define the immediate execution sequence and acceptance gates. One logical source-aware intelligence model, not a single flattened table. No unsupported joins, stale counts, repeated same-grain UI panels or silent omissions. Publish every eligible increment live with existing review, source-rights and exact verification requirements.
+
 ## Mission
 Give a CEO a one-minute understanding of the group's publicly observable global corporate footprint, activities, products, regulated materials, markets, trade and partners, and potential obligations. Give specialists an uninterrupted path from any finding to evidence. Never imply Stago is noncompliant or unaware of a particular obligation without evidence.
 
@@ -28,9 +32,19 @@ Give a CEO a one-minute understanding of the group's publicly observable global 
 7. Evidence Library: browsable public-source detail pages with extracted facts, supporting records, scope and limits, source locators, dates, provenance, data coverage, glossary and methodology. Original links remain available for independent verification.
 Universal search, persistent contextual filters, detail drawers, full profiles and document viewer. Use light neutral surfaces, deep/muted teal and terracotta, accessible typography and restrained warning colors. Desktop and mobile.
 
+## Consolidated client experience
+
+One primary decision and one owning register per data grain, shared KPI/metric definitions, linked Company/Facility/Product/Material 360 profiles, trade/events/rules/source evidence and progressive disclosure. Review all 19 deployed route variants and every discovered deep link. Simplify primary navigation where discoverability is preserved (proposed nine workspaces in plan), retain existing routes and all evidence. One typed filter context with explicit geographic role/date/evidence tier; cross-filter only on evidence-supported relationships. Search every eligible dataset, keep candidates separate. Consistent cards, tables, map, detail and exports; remove redundant same-grain KPI panels.
+
+Stago completeness is P0: all subsidiaries, historical names/IDs, facilities and product variants; all available official periods, missing periods and candidate FEIs; independently replay accessible FDA original files, reconcile business-line/occurrence/role identities, and record public international company-level source limits. All industries, not pharma-only. No exact product/material/HTS import link without evidence. See plan for measured counts, source paths and acceptance tests.
+
 ## Architecture and delivery
 Use modular frontend components and independent reproducible data ingestion. Target React/TypeScript/Vite, ECharts, MapLibre, Cytoscape, PDF.js and virtualized tables where appropriate; no remote runtime dependency required for initial static preview. Python/Polars/PyArrow/DuckDB/Parquet for ingestion and analysis; publish bounded public releases to GitHub Pages, optional authenticated FastAPI later. A native ES-module foundation is acceptable as a first milestone only; document migration/dependency decisions. Do not fetch moving main at runtime. Pin upstream commits; preserve source URL, original IDs/hashes if available, parsed/rejected/published counts and scope. Release manifests, schema contracts and tests are mandatory.
 Canonical entities: organizations, organization relationships, facilities and identifiers/activities, product families/products/variants/registrations/components, materials and identifiers, product-material evidence, trading relationships, trade observations, market statistics, rules, assessments, events, source documents, evidence claims, coverage, ingestion runs, metric definitions and glossary. Stable IDs, explicit relationship type and valid dates, original source grain.
+
+## Performance and incremental delivery
+
+Baseline exact build: 3,776.79 kB minified JS / 1,070.40 kB gzip; measure cold/warm page and filter performance, split heavy route modules and immutable data shards, maintain exact content-hashed manifest/rights/allowlist for every asset, preserve offline research navigation and safe history. Follow plan benchmark budgets and release-first workflow. No new siloed dashboards or detached datasets.
 
 ## Workstreams and priorities
 See BACKLOG.md and master tracking issue. P0: frontend, corporate, facility, global products, material documents, US rules, trade history, trading partners, evidence, QA/deployment. P1: international rules, aggregate commodity/trade context, selected physical site exposures. No ERP, client permit inventory, shipment authorization, insurance scoring or unsupported financial estimates in V1.

@@ -1,0 +1,1085 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-03",
+  "repoHead": "b4b108aa753185dea8ff3ffc6577923a528caeed",
+  "productionRuntime": "6406b811282a3a52f925bc6c74f3646104194358",
+  "manifestSha256": "529d6004c8bf76d431495ef7382101567bd3f0572f02cdc58daac9004c9bfe9f",
+  "upstreamCommit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+  "scope": "Measured pinned public projections and upstream inventory summaries; not a newly independent original corpus replay or complete source migration. Candidate rows are research leads only.",
+  "verification": {
+    "combinedQuality": 47195344009,
+    "publicDeploy": 47196818842,
+    "actualPublicRouteAudit": 47196913066,
+    "chromium": 386,
+    "targetedFirefox": 11,
+    "screenshots": 95,
+    "routeVariants": 19,
+    "viewportWidths": [
+      320,
+      390,
+      768,
+      1440,
+      1920
+    ]
+  },
+  "canonicalRelease": {
+    "id": "integrated-2026-12-02-5a2bebfabeba",
+    "findings": 122,
+    "sources": 50,
+    "uniqueCompositeSourceKeys": 122,
+    "topicCounts": {
+      "organization": 22,
+      "products": 92,
+      "trade": 2,
+      "partners": 0,
+      "regulation": 0,
+      "evidence": 6
+    },
+    "catalogueObservations": 57,
+    "distinctCatalogueRefs": 30,
+    "legacyTradeCoverage": {
+      "refusalGroupsAttempted": 6,
+      "refusalGroupsReplayed": 4,
+      "refusalMissing": [
+        "2014-2018",
+        "2019-2023"
+      ],
+      "shipmentMonthsListed": 130,
+      "shipmentMonthsWithUpstreamReceipts": 67,
+      "shipmentRowsInRelease": 0,
+      "scopedRefusalReport": {
+        "firstMonth": "2014-01",
+        "lastMonth": "2023-12",
+        "countries": [
+          "FR",
+          "IE"
+        ],
+        "attempted": 240,
+        "reconciled": 240,
+        "linesScreened": 4014,
+        "exactMatches": 0,
+        "controls": 2,
+        "identities": [
+          {
+            "fei": "3003565434",
+            "name": "Diagnostica Stago - Taverny Site",
+            "country": "FR",
+            "linesScreened": 3114
+          },
+          {
+            "fei": "3009022753",
+            "name": "Tcoag Ireland Limited",
+            "country": "IE",
+            "linesScreened": 900
+          }
+        ]
+      }
+    }
+  },
+  "corporate": {
+    "sourcePath": "data/stago/facility_registry.json",
+    "counts": {
+      "corporateEvents": 14,
+      "corporateEventsWithExistingContext": 8,
+      "rosterRows": 41,
+      "issuerAddressObservations": 31,
+      "issuerAddressCountries": 20,
+      "rosterOnly": 3,
+      "heldIssuerAddress": 7,
+      "alternateLocations": 5,
+      "alternateLocationsMatched": 1,
+      "alternateLocationsHeld": 4,
+      "additionalFeiLeads": 5,
+      "additionalFeiLeadObservations": 9
+    },
+    "rosterLeadIds": [
+      {
+        "rosterId": "STAGO-001",
+        "reportedName": "Diagnostica Stago, Inc.",
+        "reportedCountry": "US",
+        "reportedFei": "2245451",
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-002",
+        "reportedName": "HemoSonics, LLC",
+        "reportedCountry": "US",
+        "reportedFei": "3014240198",
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-003",
+        "reportedName": "DSRV, Inc.",
+        "reportedCountry": "US",
+        "reportedFei": "3004737529",
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-004",
+        "reportedName": "Diagnostica Stago - Franconville",
+        "reportedCountry": "FR",
+        "reportedFei": "3002806856",
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-005",
+        "reportedName": "Diagnostica Stago - Gennevilliers",
+        "reportedCountry": "FR",
+        "reportedFei": "3001573851",
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-006",
+        "reportedName": "Tcoag Deutschland GmbH",
+        "reportedCountry": "DE",
+        "reportedFei": "3003943960",
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-007",
+        "reportedName": "Tcoag Ireland Limited",
+        "reportedCountry": "IE",
+        "reportedFei": "3009022753",
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-008",
+        "reportedName": "Diagnostica Stago - Taverny",
+        "reportedCountry": "FR",
+        "reportedFei": "3003565434",
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-009",
+        "reportedName": "Tcoag Ireland Limited",
+        "reportedCountry": "IE",
+        "reportedFei": "3008386529",
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-010",
+        "reportedName": "DSRV, Inc.",
+        "reportedCountry": "US",
+        "reportedFei": null,
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-011",
+        "reportedName": "Stago Diagnosis Technology (Tianjin) Co., Ltd.",
+        "reportedCountry": "CN",
+        "reportedFei": null,
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-012",
+        "reportedName": "Agro-Bio",
+        "reportedCountry": "FR",
+        "reportedFei": null,
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-013",
+        "reportedName": "BioCytex",
+        "reportedCountry": "FR",
+        "reportedFei": null,
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-014",
+        "reportedName": "Synapse",
+        "reportedCountry": "NL",
+        "reportedFei": null,
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-015",
+        "reportedName": "Diagnostica Stago - logistics",
+        "reportedCountry": "FR",
+        "reportedFei": null,
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-016",
+        "reportedName": "Diagnostica Stago Inc. Distribution",
+        "reportedCountry": "US",
+        "reportedFei": null,
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-017",
+        "reportedName": "Diagnostica Stago S.A.S.",
+        "reportedCountry": "FR",
+        "reportedFei": null,
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-018",
+        "reportedName": "Stago BioCare",
+        "reportedCountry": "FR",
+        "reportedFei": null,
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-019",
+        "reportedName": "Agro-Bio",
+        "reportedCountry": "FR",
+        "reportedFei": null,
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-020",
+        "reportedName": "Thrombinoscope B.V.",
+        "reportedCountry": "NL",
+        "reportedFei": null,
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-021",
+        "reportedName": "Synapse Research Institute",
+        "reportedCountry": "NL",
+        "reportedFei": null,
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-022",
+        "reportedName": "Artéion",
+        "reportedCountry": "FR",
+        "reportedFei": null,
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-023",
+        "reportedName": "DiagDev",
+        "reportedCountry": "FR",
+        "reportedFei": null,
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-024",
+        "reportedName": "Diagnostica Stago Australia Pty Ltd",
+        "reportedCountry": "AU",
+        "reportedFei": null,
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-025",
+        "reportedName": "Stago Österreich GmbH",
+        "reportedCountry": "AT",
+        "reportedFei": null,
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-026",
+        "reportedName": "Stago Brasil",
+        "reportedCountry": "BR",
+        "reportedFei": null,
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-027",
+        "reportedName": "Diagnostica Stago Ltd./Ltée",
+        "reportedCountry": "CA",
+        "reportedFei": null,
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-028",
+        "reportedName": "Beijing Stago Diagnosis Trading Co. Ltd",
+        "reportedCountry": "CN",
+        "reportedFei": null,
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-029",
+        "reportedName": "Diagnostica Stago Hong Kong Ltd",
+        "reportedCountry": "HK",
+        "reportedFei": null,
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-030",
+        "reportedName": "Stago Deutschland GmbH",
+        "reportedCountry": "DE",
+        "reportedFei": null,
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-031",
+        "reportedName": "Stago India Private Ltd.",
+        "reportedCountry": "IN",
+        "reportedFei": null,
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-032",
+        "reportedName": "Stago Italia S.R.L.",
+        "reportedCountry": "IT",
+        "reportedFei": null,
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-033",
+        "reportedName": "Stago (Dubai branch)",
+        "reportedCountry": "AE",
+        "reportedFei": null,
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-034",
+        "reportedName": "Stago Portugal - Unipessoal, Lda.",
+        "reportedCountry": "PT",
+        "reportedFei": null,
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-035",
+        "reportedName": "Stago K.S.A.",
+        "reportedCountry": "SA",
+        "reportedFei": null,
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-036",
+        "reportedName": "Diagnostica Stago S.L.U.",
+        "reportedCountry": "ES",
+        "reportedFei": null,
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-037",
+        "reportedName": "Stago CH S.A.",
+        "reportedCountry": "CH",
+        "reportedFei": null,
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-038",
+        "reportedName": "Stago BNL B.V.",
+        "reportedCountry": "NL",
+        "reportedFei": null,
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-039",
+        "reportedName": "Stago Türkiye",
+        "reportedCountry": "TR",
+        "reportedFei": null,
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-040",
+        "reportedName": "Diagnostica Stago UK Ltd",
+        "reportedCountry": "GB",
+        "reportedFei": null,
+        "scope": "upstream address/identity research lead; verify independently"
+      },
+      {
+        "rosterId": "STAGO-041",
+        "reportedName": "Tcoag US, Incorporated",
+        "reportedCountry": "US",
+        "reportedFei": "3005261996",
+        "scope": "upstream address/identity research lead; verify independently"
+      }
+    ]
+  },
+  "history": {
+    "sourcePaths": [
+      "data/regulated/stago_import_lines.json",
+      "data/stago/historical/coverage.json",
+      "data/regulated/stago_import_audit.json"
+    ],
+    "publisherInventoryPath": "lanes/g-publisher-archive-inventory/receipt.json",
+    "runtimePath": "src/stago-history/runtime.json",
+    "publisherListedMonths": 131,
+    "firstPublisherMonth": "2016-01",
+    "latestPublisherMonth": "2026-11",
+    "upstreamListedMonths": 130,
+    "upstreamWholeArchiveMonths": 128,
+    "missingWholeArchiveMonths": [
+      "2021-07",
+      "2025-03",
+      "2026-11"
+    ],
+    "groupRows": 4094,
+    "uniqueGroupKeys": 4094,
+    "groupedOccurrences": 13239,
+    "audit": {
+      "archiveRows": 15496,
+      "exact": 13239,
+      "candidates": 2257,
+      "sourceRows": 618060224,
+      "distinctPayloadRows": 15461,
+      "distinctEntryLineIds": 15460,
+      "exactDistinctPayloadRows": 13204,
+      "memberReceipts": 556,
+      "distinctMemberDigests": 555
+    },
+    "distinctImportCodes": 65,
+    "distinctReportedOrigins": 9,
+    "exactFeis": [
+      {
+        "fei": "2245451",
+        "reportedName": "Diagnostica Stago, Inc.",
+        "archiveOccurrences": 57,
+        "inSelectedListingProjection": true
+      },
+      {
+        "fei": "3001573851",
+        "reportedName": "Diagnostica Stago",
+        "archiveOccurrences": 1023,
+        "inSelectedListingProjection": true
+      },
+      {
+        "fei": "3002806856",
+        "reportedName": "Diagnostica Stago",
+        "archiveOccurrences": 628,
+        "inSelectedListingProjection": false
+      },
+      {
+        "fei": "3003565434",
+        "reportedName": "Diagnostica Stago - Taverny Site",
+        "archiveOccurrences": 9379,
+        "inSelectedListingProjection": true
+      },
+      {
+        "fei": "3003943960",
+        "reportedName": "Tcoag Deutschland GmbH",
+        "archiveOccurrences": 52,
+        "inSelectedListingProjection": true
+      },
+      {
+        "fei": "3004737529",
+        "reportedName": "DSRV, Inc",
+        "archiveOccurrences": 192,
+        "inSelectedListingProjection": true
+      },
+      {
+        "fei": "3005261996",
+        "reportedName": "Diagnostica Stago Inc",
+        "archiveOccurrences": 60,
+        "inSelectedListingProjection": false
+      },
+      {
+        "fei": "3008386529",
+        "reportedName": "Tcoag Ireland Limited",
+        "archiveOccurrences": 301,
+        "inSelectedListingProjection": true
+      },
+      {
+        "fei": "3009022753",
+        "reportedName": "Tcoag Ireland Limited",
+        "archiveOccurrences": 1505,
+        "inSelectedListingProjection": false
+      },
+      {
+        "fei": "3014240198",
+        "reportedName": "HEMOSONICS LLC",
+        "archiveOccurrences": 42,
+        "inSelectedListingProjection": true
+      }
+    ],
+    "nameReviewFeis": 30,
+    "olderRegistryCheckedFeis": 22,
+    "olderRegistryMatches": 0,
+    "uncoveredByOlderRegistryCheck": [
+      "3008746432",
+      "3009644491",
+      "3016017440",
+      "3017372954",
+      "3017818992",
+      "3018183191",
+      "3021016783",
+      "3021695086"
+    ],
+    "candidateFeis": [
+      {
+        "fei": "1000174108",
+        "reportedNames": [
+          "Diagnostica Stago"
+        ],
+        "reportedManufacturerCountryCodes": [
+          "FR"
+        ],
+        "observedArchiveMonths": 7,
+        "coveredByOlderCurrentRegistryCheck": true,
+        "identityDisposition": "candidate-historical-identity-unresolved"
+      },
+      {
+        "fei": "3002519602",
+        "reportedNames": [
+          "Biocytex Biotechnology"
+        ],
+        "reportedManufacturerCountryCodes": [
+          "FR"
+        ],
+        "observedArchiveMonths": 44,
+        "coveredByOlderCurrentRegistryCheck": true,
+        "identityDisposition": "candidate-historical-identity-unresolved"
+      },
+      {
+        "fei": "3003221690",
+        "reportedNames": [
+          "Agro Bio"
+        ],
+        "reportedManufacturerCountryCodes": [
+          "FR"
+        ],
+        "observedArchiveMonths": 7,
+        "coveredByOlderCurrentRegistryCheck": true,
+        "identityDisposition": "candidate-historical-identity-unresolved"
+      },
+      {
+        "fei": "3005646812",
+        "reportedNames": [
+          "Thrombinoscope Bv"
+        ],
+        "reportedManufacturerCountryCodes": [
+          "NL"
+        ],
+        "observedArchiveMonths": 103,
+        "coveredByOlderCurrentRegistryCheck": true,
+        "identityDisposition": "candidate-historical-identity-unresolved"
+      },
+      {
+        "fei": "3007167642",
+        "reportedNames": [
+          "Agro Bio"
+        ],
+        "reportedManufacturerCountryCodes": [
+          "FR"
+        ],
+        "observedArchiveMonths": 6,
+        "coveredByOlderCurrentRegistryCheck": true,
+        "identityDisposition": "candidate-historical-identity-unresolved"
+      },
+      {
+        "fei": "3008345427",
+        "reportedNames": [
+          "Tcoag"
+        ],
+        "reportedManufacturerCountryCodes": [
+          "IE"
+        ],
+        "observedArchiveMonths": 3,
+        "coveredByOlderCurrentRegistryCheck": true,
+        "identityDisposition": "candidate-historical-identity-unresolved"
+      },
+      {
+        "fei": "3008746432",
+        "reportedNames": [
+          "Tcoag"
+        ],
+        "reportedManufacturerCountryCodes": [
+          "IE"
+        ],
+        "observedArchiveMonths": 1,
+        "coveredByOlderCurrentRegistryCheck": false,
+        "identityDisposition": "candidate-historical-identity-unresolved"
+      },
+      {
+        "fei": "3009644491",
+        "reportedNames": [
+          "Diagnostica Stago"
+        ],
+        "reportedManufacturerCountryCodes": [
+          "FR"
+        ],
+        "observedArchiveMonths": 3,
+        "coveredByOlderCurrentRegistryCheck": false,
+        "identityDisposition": "candidate-historical-identity-unresolved"
+      },
+      {
+        "fei": "3009856291",
+        "reportedNames": [
+          "Stago Canada"
+        ],
+        "reportedManufacturerCountryCodes": [
+          "CA"
+        ],
+        "observedArchiveMonths": 1,
+        "coveredByOlderCurrentRegistryCheck": true,
+        "identityDisposition": "candidate-historical-identity-unresolved"
+      },
+      {
+        "fei": "3010397973",
+        "reportedNames": [
+          "Diagnostica Stago"
+        ],
+        "reportedManufacturerCountryCodes": [
+          "FR"
+        ],
+        "observedArchiveMonths": 27,
+        "coveredByOlderCurrentRegistryCheck": true,
+        "identityDisposition": "candidate-historical-identity-unresolved"
+      },
+      {
+        "fei": "3010833378",
+        "reportedNames": [
+          "Diagnostica Stago Sas"
+        ],
+        "reportedManufacturerCountryCodes": [
+          "FR"
+        ],
+        "observedArchiveMonths": 34,
+        "coveredByOlderCurrentRegistryCheck": true,
+        "identityDisposition": "candidate-historical-identity-unresolved"
+      },
+      {
+        "fei": "3012137356",
+        "reportedNames": [
+          "BIOCYTEX"
+        ],
+        "reportedManufacturerCountryCodes": [
+          "FR"
+        ],
+        "observedArchiveMonths": 4,
+        "coveredByOlderCurrentRegistryCheck": true,
+        "identityDisposition": "candidate-historical-identity-unresolved"
+      },
+      {
+        "fei": "3012232139",
+        "reportedNames": [
+          "Stago Canada Ltd"
+        ],
+        "reportedManufacturerCountryCodes": [
+          "US"
+        ],
+        "observedArchiveMonths": 1,
+        "coveredByOlderCurrentRegistryCheck": true,
+        "identityDisposition": "candidate-historical-identity-unresolved"
+      },
+      {
+        "fei": "3012356636",
+        "reportedNames": [
+          "TCOAG IRELAND LTD"
+        ],
+        "reportedManufacturerCountryCodes": [
+          "IE"
+        ],
+        "observedArchiveMonths": 30,
+        "coveredByOlderCurrentRegistryCheck": true,
+        "identityDisposition": "candidate-historical-identity-unresolved"
+      },
+      {
+        "fei": "3012393256",
+        "reportedNames": [
+          "THROMBINOSCOPE BV"
+        ],
+        "reportedManufacturerCountryCodes": [
+          "NL"
+        ],
+        "observedArchiveMonths": 9,
+        "coveredByOlderCurrentRegistryCheck": true,
+        "identityDisposition": "candidate-historical-identity-unresolved"
+      },
+      {
+        "fei": "3012563690",
+        "reportedNames": [
+          "AGRO-BIO"
+        ],
+        "reportedManufacturerCountryCodes": [
+          "FR"
+        ],
+        "observedArchiveMonths": 7,
+        "coveredByOlderCurrentRegistryCheck": true,
+        "identityDisposition": "candidate-historical-identity-unresolved"
+      },
+      {
+        "fei": "3012648552",
+        "reportedNames": [
+          "HEMOSONICS LLC"
+        ],
+        "reportedManufacturerCountryCodes": [
+          "US"
+        ],
+        "observedArchiveMonths": 5,
+        "coveredByOlderCurrentRegistryCheck": true,
+        "identityDisposition": "candidate-historical-identity-unresolved"
+      },
+      {
+        "fei": "3012885987",
+        "reportedNames": [
+          "TCOAG IRELAND LTD"
+        ],
+        "reportedManufacturerCountryCodes": [
+          "IE"
+        ],
+        "observedArchiveMonths": 2,
+        "coveredByOlderCurrentRegistryCheck": true,
+        "identityDisposition": "candidate-historical-identity-unresolved"
+      },
+      {
+        "fei": "3012897464",
+        "reportedNames": [
+          "DIAGNOSTICA STAGO TAVERNY"
+        ],
+        "reportedManufacturerCountryCodes": [
+          "FR"
+        ],
+        "observedArchiveMonths": 3,
+        "coveredByOlderCurrentRegistryCheck": true,
+        "identityDisposition": "candidate-historical-identity-unresolved"
+      },
+      {
+        "fei": "3013068604",
+        "reportedNames": [
+          "DIAGNOSTICA STAGO"
+        ],
+        "reportedManufacturerCountryCodes": [
+          "FR"
+        ],
+        "observedArchiveMonths": 7,
+        "coveredByOlderCurrentRegistryCheck": true,
+        "identityDisposition": "candidate-historical-identity-unresolved"
+      },
+      {
+        "fei": "3013091098",
+        "reportedNames": [
+          "HEMOSONICS, LLC."
+        ],
+        "reportedManufacturerCountryCodes": [
+          "US"
+        ],
+        "observedArchiveMonths": 1,
+        "coveredByOlderCurrentRegistryCheck": true,
+        "identityDisposition": "candidate-historical-identity-unresolved"
+      },
+      {
+        "fei": "3013185398",
+        "reportedNames": [
+          "DIAGNOSTICA STAGO - TAVERNY"
+        ],
+        "reportedManufacturerCountryCodes": [
+          "FR"
+        ],
+        "observedArchiveMonths": 11,
+        "coveredByOlderCurrentRegistryCheck": true,
+        "identityDisposition": "candidate-historical-identity-unresolved"
+      },
+      {
+        "fei": "3014775613",
+        "reportedNames": [
+          "STAGO CANADA LTD"
+        ],
+        "reportedManufacturerCountryCodes": [
+          "CA"
+        ],
+        "observedArchiveMonths": 1,
+        "coveredByOlderCurrentRegistryCheck": true,
+        "identityDisposition": "candidate-historical-identity-unresolved"
+      },
+      {
+        "fei": "3016017440",
+        "reportedNames": [
+          "Agro-Bio Controle inc"
+        ],
+        "reportedManufacturerCountryCodes": [
+          "CA"
+        ],
+        "observedArchiveMonths": 1,
+        "coveredByOlderCurrentRegistryCheck": false,
+        "identityDisposition": "candidate-historical-identity-unresolved"
+      },
+      {
+        "fei": "3016075972",
+        "reportedNames": [
+          "SYNAPSE RESEARCH INSTITUTE"
+        ],
+        "reportedManufacturerCountryCodes": [
+          "NL"
+        ],
+        "observedArchiveMonths": 2,
+        "coveredByOlderCurrentRegistryCheck": true,
+        "identityDisposition": "candidate-historical-identity-unresolved"
+      },
+      {
+        "fei": "3017372954",
+        "reportedNames": [
+          "DIAGNOSTICA STAGO FRANCONVILLE"
+        ],
+        "reportedManufacturerCountryCodes": [
+          "FR"
+        ],
+        "observedArchiveMonths": 1,
+        "coveredByOlderCurrentRegistryCheck": false,
+        "identityDisposition": "candidate-historical-identity-unresolved"
+      },
+      {
+        "fei": "3017818992",
+        "reportedNames": [
+          "STAGO DEUTSCHLAND GMBH"
+        ],
+        "reportedManufacturerCountryCodes": [
+          "DE"
+        ],
+        "observedArchiveMonths": 3,
+        "coveredByOlderCurrentRegistryCheck": false,
+        "identityDisposition": "candidate-historical-identity-unresolved"
+      },
+      {
+        "fei": "3018183191",
+        "reportedNames": [
+          "BIOCYTEX"
+        ],
+        "reportedManufacturerCountryCodes": [
+          "FR"
+        ],
+        "observedArchiveMonths": 1,
+        "coveredByOlderCurrentRegistryCheck": false,
+        "identityDisposition": "candidate-historical-identity-unresolved"
+      },
+      {
+        "fei": "3021016783",
+        "reportedNames": [
+          "STAGO CANADA LTD"
+        ],
+        "reportedManufacturerCountryCodes": [
+          "CA"
+        ],
+        "observedArchiveMonths": 1,
+        "coveredByOlderCurrentRegistryCheck": false,
+        "identityDisposition": "candidate-historical-identity-unresolved"
+      },
+      {
+        "fei": "3021695086",
+        "reportedNames": [
+          "TCOAG IRELAND LIMITED"
+        ],
+        "reportedManufacturerCountryCodes": [
+          "IE"
+        ],
+        "observedArchiveMonths": 3,
+        "coveredByOlderCurrentRegistryCheck": false,
+        "identityDisposition": "candidate-historical-identity-unresolved"
+      }
+    ],
+    "upstreamVerifiedExactProductLinks": 0,
+    "upstreamVerifiedMaterialLinks": 0,
+    "upstreamVerifiedHtsLinks": 0,
+    "independentOriginalReplayStatus": "not re-performed in this review; prior source receipts are reviewed upstream"
+  },
+  "importerDeclarations": {
+    "sourcePath": "data/stago/importer_relationships/normalized.json",
+    "reportedRows": 303,
+    "distinctPairs": 4,
+    "distinctImporterRegistrations": 1,
+    "scope": "regulatory declared roles, not customs importer of record or actual shipment"
+  },
+  "catalogue": {
+    "sourcePath": "docs/parity/stago-catalogue-reconciliation.json",
+    "sourceRows": 693,
+    "distinctReferenceStrings": 233,
+    "counts": {
+      "usMaster": {
+        "rows": 129,
+        "exact": 19,
+        "contextOnly": 9,
+        "held": 110,
+        "upstreamNameConflicts": 0
+      },
+      "history": {
+        "rows": 564,
+        "exact": 4,
+        "contextOnly": 0,
+        "held": 560,
+        "upstreamNameConflicts": 218
+      },
+      "historyEditions": [
+        {
+          "edition": "us-2019",
+          "reportedPageCount": 35,
+          "reportedLocatorBeyondPageCount": 98,
+          "rows": 144,
+          "exact": 0,
+          "contextOnly": 0,
+          "held": 144,
+          "upstreamNameConflicts": 72
+        },
+        {
+          "edition": "ca-2022",
+          "reportedPageCount": 31,
+          "reportedLocatorBeyondPageCount": 99,
+          "rows": 145,
+          "exact": 0,
+          "contextOnly": 0,
+          "held": 145,
+          "upstreamNameConflicts": 42
+        },
+        {
+          "edition": "ca-2025",
+          "reportedPageCount": 29,
+          "reportedLocatorBeyondPageCount": 80,
+          "rows": 132,
+          "exact": 1,
+          "contextOnly": 0,
+          "held": 131,
+          "upstreamNameConflicts": 62
+        },
+        {
+          "edition": "it-2022",
+          "reportedPageCount": 31,
+          "reportedLocatorBeyondPageCount": 97,
+          "rows": 143,
+          "exact": 3,
+          "contextOnly": 0,
+          "held": 140,
+          "upstreamNameConflicts": 42
+        }
+      ]
+    }
+  },
+  "deviceListings": {
+    "sourcePath": "src/stago-listing-directory.runtime.json",
+    "counts": {
+      "listingSourceRows": 288,
+      "expandedObservations": 457,
+      "distinctCombinations": 386,
+      "reportedFeis": 7,
+      "distinctCodes": 36,
+      "countsByFei": {
+        "2245451": 117,
+        "3001573851": 11,
+        "3003565434": 116,
+        "3003943960": 4,
+        "3004737529": 9,
+        "3008386529": 28,
+        "3014240198": 3
+      }
+    },
+    "distinctTupleKeys": 386,
+    "distinctNameStrings": 223
+  },
+  "productIdentity": {
+    "sourcePath": "docs/parity/stago-product-identity-reconciliation.json",
+    "udiSourcePairs": 162,
+    "udiCanonical": 11,
+    "udiSupporting": 6,
+    "udiHeld": 145,
+    "decisionSourceRows": 35,
+    "decisionCanonical510k": 8,
+    "decisionSupporting510k": 26,
+    "decisionSupportingDeNovo": 1
+  },
+  "fdaDocuments": {
+    "sourcePath": "data/stago/fda_documents/manifest.json",
+    "distinctKNumbers": 34,
+    "pdfReceipts": 28,
+    "unresolvedKNumbers": [
+      "K003767",
+      "K010324",
+      "K010350",
+      "K010455",
+      "K010963",
+      "K092113"
+    ]
+  },
+  "sds": {
+    "sourcePath": "data/stago/sds/manifest.json",
+    "indexRows": 118,
+    "distinctRefs": 73,
+    "individualSdsDownloaded": 0
+  },
+  "recallEnforcement": {
+    "sourcePath": "docs/parity/stago-fda-event-reconciliation.json",
+    "counts": {
+      "recallRows": 43,
+      "enforcementRows": 27,
+      "exactCrossSourcePairs": 27,
+      "identityConflicts": 0,
+      "recallWithoutExactCompanion": 16,
+      "enforcementWithoutExactCompanion": 0,
+      "upstreamRecallEventIds": 31,
+      "upstreamEnforcementEventIds": 16,
+      "verifiedRecallRows": 7,
+      "verifiedEnforcementRows": 7,
+      "verifiedRecallEventIds": 4,
+      "heldRecallRows": 36,
+      "heldEnforcementRows": 20
+    },
+    "distinctRecallNumbers": 43,
+    "distinctEventIds": 31
+  },
+  "market": {
+    "periods": [
+      "2026-08",
+      "2026-09",
+      "2026-10"
+    ],
+    "selectedArchiveOccurrences": 291602,
+    "industryPrefixes": [
+      "55",
+      "56",
+      "57",
+      "60",
+      "61",
+      "62",
+      "63",
+      "64",
+      "65",
+      "66"
+    ],
+    "stagoOccurrencesSameMonths": [
+      {
+        "month": "2026-08",
+        "allIndustryOccurrences": 61,
+        "eligibleUnderMarketIndustrySelection": 0
+      },
+      {
+        "month": "2026-09",
+        "allIndustryOccurrences": 51,
+        "eligibleUnderMarketIndustrySelection": 0
+      },
+      {
+        "month": "2026-10",
+        "allIndustryOccurrences": 41,
+        "eligibleUnderMarketIndustrySelection": 0
+      }
+    ],
+    "ndcRegistrySourcePath": "data/registries/manifest.json",
+    "ndcRegistryCounts": {
+      "ndcSourceRecords": 138687,
+      "allNdcLabelers": 7804,
+      "ndcProductNameMatched": 30433,
+      "companyNameMatched": 933,
+      "companyRecallNameMatched": 157,
+      "recallReportsNameMatched": 1694,
+      "recallSourceRecords": 18202,
+      "approvalApplicationRecords": 29491,
+      "orangeBookSourceRecords": 48990,
+      "matchedNdcApplications": 5990,
+      "matchedOrangeBookApplications": 5875,
+      "orangeBookDistinctApplications": 27493,
+      "ambiguousNdcLabelerMatches": 23545
+    }
+  },
+  "performance": {
+    "qualityJob": 144571777646,
+    "minifiedJsKb": 3776.79,
+    "gzipJsKb": 1070.4,
+    "cssKb": 160.45,
+    "gzipCssKb": 28.51,
+    "interactionTimingBaseline": "not measured in this review"
+  },
+  "officialLookupSources": [
+    {
+      "url": "https://datadashboard.fda.gov/oii/cd/impentry-table.htm",
+      "checkedOn": "2026-12-03",
+      "scope": "FDA search page; export cap first 10,000 records; manufacturer/filer/date/origin/product/disposition filters; data not extracted from this page in review"
+    },
+    {
+      "url": "https://datadashboard.fda.gov/oii/cd/imports-shipment-details.htm",
+      "checkedOn": "2026-12-03",
+      "scope": "Monthly archive landing page; original bytes not independently replayed"
+    },
+    {
+      "url": "https://datadashboard.fda.gov/oii/cd/imprefusals.htm",
+      "checkedOn": "2026-12-03",
+      "scope": "Current dashboard on/after 2016-10-01; older official report linked"
+    },
+    {
+      "url": "https://www.fda.gov/medical-devices/medical-device-establishment-registration-device-registration-and-listing/establishment-registration-and-medical-device-listing-files-download",
+      "checkedOn": "2026-12-03",
+      "scope": "Weekly registration/listing and declared role files; not import shipments"
+    }
+  ]
+}

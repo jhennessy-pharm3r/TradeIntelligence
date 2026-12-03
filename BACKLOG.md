@@ -1,6 +1,6 @@
 # Workstream backlog
 
-**Current execution priorities and granular task states:** [DEVELOPMENT_MANDATE.md](DEVELOPMENT_MANDATE.md) and [NEXT_PHASE_STATUS.md](NEXT_PHASE_STATUS.md). Keep the latter updated each active session. The original lane matrix below remains the requirements baseline, not a claim of current task status.
+**Current execution priorities and granular task states:** [DEVELOPMENT_MANDATE.md](DEVELOPMENT_MANDATE.md) and [NEXT_PHASE_STATUS.md](NEXT_PHASE_STATUS.md). Keep the latter updated each active session. The original lane matrix below remains the requirements baseline, not a claim of current task status. Owner-directed [DATA_CONSOLIDATION_PLAN.md](DATA_CONSOLIDATION_PLAN.md) defines immediate C00–C09 execution/acceptance: canonical identity/dedup/metric registry, all available Stago group imports/products/facilities, all-route UX consolidation, benchmarked performance and continuous verified release as P0. Existing lanes must satisfy these gates.
 
 Master tracker: [Issue #1](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1). Status vocabulary: NOT STARTED, IN PROGRESS, BLOCKED, VALIDATED, DEPLOYED VERIFIED. Do not confuse an upstream artifact with a validated new-app feature. All lanes below start NOT STARTED until verified integration.
 
