@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "tier": "reviewed-upstream; source-only exact aggregate comparison",
+  "upstreamCommit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+  "inputPins": [
+    {
+      "role": "upstream",
+      "path": "data/regulated/stago_import_audit.json",
+      "bytes": 436279,
+      "sha256": "5226d629299fe1f0f2c745155d4c591238d53848c8206a41247bcbb7e4b13bb4"
+    },
+    {
+      "role": "runtime",
+      "path": "src/stago-history/runtime.json",
+      "bytes": 254227,
+      "sha256": "9e96f42d4d4ec66c815babb5d987b8e1b449a9d82887002a421b4a8ac1427945"
+    },
+    {
+      "role": "member",
+      "path": "lanes/g-current-archive-receipt-reconciliation/receipt.json",
+      "bytes": 84869,
+      "sha256": "efc6dfaadf29ad753f051f380470f04d9044dcda13ce03e9ca216089b9dfd8ca"
+    },
+    {
+      "role": "registry",
+      "path": "docs/audits/stago-original-coverage-recheck-2026-12-03.json",
+      "bytes": 6787,
+      "sha256": "cdad08f9da404bb137b3b7de1ece0547051b51323d924bfb1c585dd3d50c4b8d"
+    },
+    {
+      "role": "publisher",
+      "path": "lanes/g-publisher-archive-inventory/receipt.json",
+      "bytes": 3043,
+      "sha256": "5acd01ee94bc80b57d2acd64ec0e45b2a0def0f188d01b115df132501a30ed26"
+    }
+  ],
+  "coverage": {
+    "reviewedUpstreamMonths": 128,
+    "publisherListedMonths": 131,
+    "publisherMonthsWithoutReviewedWholeArchive": [
+      "2021-07",
+      "2025-03",
+      "2026-11"
+    ],
+    "independentOriginalArchiveObservedCount": null,
+    "filerArchiveObservedCount": null
+  },
+  "marginals": {
+    "manufacturerFei": {
+      "exactBins": 594,
+      "occurrencesInThisProjection": 13239
+    },
+    "reportedOrigin": {
+      "exactBins": 380,
+      "occurrencesInThisProjection": 13239
+    },
+    "fdaCommodityCode": {
+      "exactBins": 3061,
+      "occurrencesInThisProjection": 13239
+    }
+  },
+  "fullRuntimeGroupBins": 4094,
+  "archiveScopedManufacturerOccurrences": 13239,
+  "archiveScopedSeparateNameReviewOccurrences": 2257,
+  "repeatedMemberConditionalBounds": {
+    "months": [
+      "2024-10",
+      "2024-11"
+    ],
+    "commonGroupBins": 26,
+    "commonGroupCapacity": 83,
+    "reportedRepeatedExactOccurrencesPerMonth": 35,
+    "monthsGroupCounts": [
+      30,
+      33
+    ],
+    "monthsExactOccurrenceCounts": [
+      120,
+      106
+    ],
+    "manufacturerFeiBounds": [
+      {
+        "value": "3001573851",
+        "lower": 0,
+        "upper": 9
+      },
+      {
+        "value": "3003565434",
+        "lower": 20,
+        "upper": 35
+      },
+      {
+        "value": "3004737529",
+        "lower": 0,
+        "upper": 1
+      },
+      {
+        "value": "3009022753",
+        "lower": 0,
+        "upper": 5
+      }
+    ],
+    "reportedOriginBounds": [
+      {
+        "value": "FR",
+        "lower": 29,
+        "upper": 35
+      }
+    ],
+    "fdaCommodityCodeBounds": [],
+    "fdaDispositionBounds": [
+      {
+        "value": "MPro Issued",
+        "lower": 23,
+        "upper": 35
+      }
+    ]
+  },
+  "historicalFeisAbsentFromBoundedWeeklyListingProjection": {
+    "weeklyPackagingDate": "2026-11-30",
+    "weeklyQuarantineRows": 1,
+    "sumHistoricalOccurrences": 2193,
+    "distinctArchiveMonthsWithAnyOfTheseFeis": 127,
+    "feis": [
+      {
+        "fei": "3002806856",
+        "historicalOccurrences": 628,
+        "distinctArchiveMonths": 70,
+        "firstObservedArchiveMonth": "2016-01",
+        "lastObservedArchiveMonth": "2023-04"
+      },
+      {
+        "fei": "3005261996",
+        "historicalOccurrences": 60,
+        "distinctArchiveMonths": 18,
+        "firstObservedArchiveMonth": "2016-07",
+        "lastObservedArchiveMonth": "2020-10"
+      },
+      {
+        "fei": "3009022753",
+        "historicalOccurrences": 1505,
+        "distinctArchiveMonths": 94,
+        "firstObservedArchiveMonth": "2016-01",
+        "lastObservedArchiveMonth": "2026-10"
+      }
+    ]
+  },
+  "limitations": [
+    "The three marginal views are exact re-aggregations of the same 13,239 occurrences, not additive.",
+    "Publisher archive availability, archive metadata, and archived activity are distinct; missing months and filer counts remain unknown.",
+    "Overlap bounds are conditional on immutable member equality and identical full grouping for its rows; no overlap allocation, per-line join, identity, origin determination, or unique shipment count is established.",
+    "The current weekly listing projection is not the historical import universe or evidence that a manufacturer, facility or activity ceased.",
+    "The receipt does not admit new FDA originals, line records, corporate roles, products, material links, or regulatory claims."
+  ]
+}
