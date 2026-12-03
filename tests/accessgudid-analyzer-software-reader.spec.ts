@@ -99,7 +99,12 @@ test('bundle includes reviewed administrative projection but not full #154 recei
   const js=await (await page.request.get(asset[0])).text();
   expect(js).toContain(rows[0][7]);
   expect(js).toContain(rows[1][7]);
+  // #301 separately admits exactly one FDA registration label from a pinned
+  // public listing export, not the held alternate AccessGUDID label record.
+  const allowedListing='label:"Quantra Desktop Remote Viewer"';
+  expect(js.split(allowedListing).length-1).toBe(1);
+  const outsideListing=js.replace(allowedListing,'label:"[reviewed listing label]"');
   for(const s of ['accessgudid-exact-analyzer-and-software-labels-v1','unconfirmedControl','843299860ffeb085cc008f49c1574a1d97acd2b81b65bf72a36bd0226c958163',
     'deviceDescription:"Quantra Hemostasis Analyzer"','Quantra Desktop Remote Viewer','10850003761043','64ec3bc5-95be-4507-bb2f-e60bf9a39b7c'])
-    expect(js.includes(s),'excluded from the bundle: '+s).toBe(false);
+    expect(outsideListing.includes(s),'excluded outside the exact reviewed listing label: '+s).toBe(false);
 });

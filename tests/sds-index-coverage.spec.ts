@@ -48,5 +48,10 @@ test('the packaged SDS reader omits repository-only portal probes and lookup ide
   const restrictedRef=/(?<![A-Za-z0-9])(?<!\d\.)(?:00973|00975)(?![A-Za-z0-9]|\.\d)/;
   expect('REF 00973.').toMatch(restrictedRef);
   expect('Coordinates [16.200975, 1.00973, 00975.2]').not.toMatch(restrictedRef);
-  expect(js).not.toMatch(restrictedRef);
+  // #301 admits these three exact proprietary-name labels from a separate
+  // pinned public FDA listing export. They are not SDS identifiers or evidence.
+  const allowedLabels=['label:"STA Cleaner Solution (00973)"','label:"STA - Cleaner Solution (00973)"','label:"STA - Desorb U (00975)"'];
+  let outsideListing=js;
+  for(const label of allowedLabels){expect(outsideListing.split(label).length-1).toBe(1);outsideListing=outsideListing.replace(label,'label:"[reviewed listing label]"');}
+  expect(outsideListing).not.toMatch(restrictedRef);
 });
