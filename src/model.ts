@@ -1,3 +1,4 @@
+import {canonicalEvidenceCounts} from './intelligence-metrics.ts';
 import {mdallClaims,mdallSources,mdallPrefix,mdallSourcePrefix,mdallGrain,mdallReceiptPins,type MdallScope} from './mdall-policy.ts';
 import {insertSource,insertRows,insertClaim,insertPrefix,type InsertScope} from './vn-equipment-insert-policy.ts';
 import {orderCatalogueClaims,orderCataloguePrefix,orderCatalogueSource2024,orderCatalogueSource2025} from './catalogue-order-policy.ts';
@@ -150,11 +151,7 @@ export function selectClaims(r: Release, route: Route): Claim[] {
 }
 
 export function summarizeEvidence(claims: Claim[]) {
-  return {
-    claims: claims.length,
-    sources: new Set(claims.map(c=>c.sourceId)).size,
-    refusalLines: claims.filter(c=>c.grain==='FDA refusal line').length,
-  };
+  return canonicalEvidenceCounts(claims);
 }
 
 export type CatalogueClaim = Claim & {catalogueScope:CatalogueScope};
