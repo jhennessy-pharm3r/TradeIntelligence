@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "capturedOnUtc": "2026-12-03",
+  "publisher": "Insee Sirene, via DINUM",
+  "dataset": "https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret",
+  "licence": "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0",
+  "apiAccessTerms": "https://www.data.gouv.fr/dataservices/api-recherche-dentreprises",
+  "apiFieldDefinitions": "https://github.com/annuaire-entreprises-data-gouv-fr/search-api/blob/8141d574062152883fa19f008c472f5f39c0596c/app/doc/open-api.yml#L1696-L1775",
+  "apiIndexUpdateCode": "https://github.com/annuaire-entreprises-data-gouv-fr/search-infra/blob/654f1eece7703a730ab42550c507ec3a1d14002c/workflows/data_pipelines/elasticsearch/process_unites_legales.py#L271-L288",
+  "rneProspectingRule": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000005634379/LEGISCTA000046069662/",
+  "legalUnit": {
+    "siren": "304578438",
+    "legalName": "AGRO BIO",
+    "registryEstablishments": 2,
+    "administrativelyOpen": 1,
+    "administrativelyClosed": 1,
+    "publicDiffusionCode": "O",
+    "opposition_diffusion_commerciale": false,
+    "updateFieldsAsSupplied": {
+      "date_mise_a_jour": "2026-12-03T09:07:35",
+      "date_mise_a_jour_insee": "2025-12-06T05:15:44",
+      "date_mise_a_jour_rne": "2026-10-05T18:04:31"
+    }
+  },
+  "establishmentUpdateTimestampFromMatchingRecords": null,
+  "establishments": [
+    {
+      "siret": "30457843800018",
+      "registryRole": "secondary",
+      "registryCreationDate": "1975-01-01",
+      "administrativeState": "F",
+      "registryClosureDate": "2021-01-08",
+      "publicDiffusionCode": "O",
+      "coverageDisposition": "new-exact-key"
+    },
+    {
+      "siret": "30457843800026",
+      "registryRole": "seat",
+      "registryCreationDate": "1997-11-03",
+      "administrativeState": "A",
+      "registryClosureDate": null,
+      "publicDiffusionCode": "O",
+      "coverageDisposition": "prior-reviewed-seat"
+    }
+  ],
+  "originals": [
+    {
+      "requestKey": "304578438",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=304578438",
+      "bytes": 3520,
+      "sha256": "bc1446524793e6dd0d48c6dcac8564c24a7d9f0481a7436c00db50af7084799e",
+      "locator": "/results/0"
+    },
+    {
+      "requestKey": "30457843800018",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=30457843800018",
+      "bytes": 4300,
+      "sha256": "55075f78035c95377cd57ed4121ce2dfc7fa39d2d53c14c55068c0a46ffbad26",
+      "locator": "/results/0/matching_etablissements/0"
+    },
+    {
+      "requestKey": "30457843800026",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=30457843800026",
+      "bytes": 4335,
+      "sha256": "b2979388be2c21cd88278ba48c8e536215b67f236aeba4d353f30dd61362ecc8",
+      "locator": "/results/0/matching_etablissements/0"
+    }
+  ]
+}
