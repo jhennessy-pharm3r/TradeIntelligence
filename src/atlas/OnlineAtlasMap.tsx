@@ -141,7 +141,7 @@ export function OnlineAtlasMap({props,onFailure}:{props:AtlasMapProps;onFailure:
   const toggleFull=()=>{if(document.fullscreenElement===container.current){void document.exitFullscreen?.().catch(()=>{});}
     else if(container.current?.requestFullscreen)void container.current.requestFullscreen().catch(()=>{});};
   return <div className="atlas-canvas atlas-vector-canvas" ref={container}>
-    <div className="atlas-vector-top"><span className="atlas-vector-status" role="status">{ready?'Detailed vector basemap':'Loading detailed vector basemap…'}</span>
+    <div className="atlas-vector-top"><span className="atlas-vector-status" aria-live="polite">{ready?'Detailed vector basemap':'Loading detailed vector basemap…'}</span>
       <span>{owner?'Owner-hosted PMTiles':'OpenFreeMap · OpenStreetMap'}</span></div>
     <div ref={host} className={'atlas-map atlas-map-vector'+(props.expanded?' atlas-map-expanded':'')} role="region"
       aria-labelledby={props.labelledBy} aria-describedby={props.describedBy}

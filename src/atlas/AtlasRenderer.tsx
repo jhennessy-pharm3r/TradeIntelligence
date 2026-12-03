@@ -17,7 +17,7 @@ export function AtlasRenderer(props:AtlasMapProps){
   },[]);
   return <>
     <div className="atlas-renderer-switch">
-      {useOffline?<><span role="status">{localOnly?'Bundled settlement-context view':failure||'Offline basemap · bundled geography'}</span>
+      {useOffline?<><span aria-live="polite">{localOnly?'Bundled settlement-context view':failure||'Offline basemap · bundled geography'}</span>
         <button type="button" disabled={localOnly} onClick={()=>{store(false);setOffline(false);setFailure('');}}>Use detailed online map</button></>:
         <button type="button" onClick={()=>{store(true);setOffline(true);}}>Use offline map</button>}
     </div>

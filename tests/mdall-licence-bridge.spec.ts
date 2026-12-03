@@ -125,11 +125,12 @@ test('modifier new tabs share clean absolute targets and send no Referer',async(
   const opener=page.getByRole('link',{name:openingName});
   await expect(opener).toHaveAttribute('rel','noreferrer');
   // Positive control: this same-origin HTTP collector observes a source outer
-  // query when a normal browser new tab has no referrer protection.
+  // query when a test-only link explicitly overrides the new document-wide
+  // no-referrer policy. The real audited links must still send no Referer.
   const controlLabel='Test collector positive control';
   await page.evaluate(({href,label})=>{
     const control=document.createElement('a');
-    control.href=href;control.textContent=label;document.body.append(control);
+    control.href=href;control.referrerPolicy="strict-origin-when-cross-origin";control.textContent=label;document.body.append(control);
   },{href:clean(subpathOrigin,mount+'?control=default-policy',referenceHref),label:controlLabel});
   const control=page.getByRole('link',{name:controlLabel});
   const [controlTab]=await Promise.all([context.waitForEvent('page'),control.click({modifiers:['Control']})]);
