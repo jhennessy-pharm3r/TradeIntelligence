@@ -1,8 +1,14 @@
 # Current status — 2026-12-03 commercial integration
 
+## December 3, 21:57 UTC — second public increment deployed and verified
+
+**Latest verified runtime:** `0e66011cf9177bd15d7d657e38492859bc9ac38f` via [47211710773](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47211710773). Package, Pages deployment and hosted online Atlas verification succeeded. The root, deployment marker and all nine served asset hashes/lengths independently matched manifest `ba679ab1679a562facb2051a61fdc1907ba8bcd5f2949e785ae02c5683abbbbc`; eight actual live Chromium checks passed after adapting the independent test harness to the Pages subpath. [Detailed verification](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7393540329).
+
+Includes rights-cleared Bray planning evidence (#315), Products provenance and mobile source-panel layout (#317), and market filtering/index reuse (#318); source-only #314/#316/#320 do not add canonical runtime records. First scheduled run used the new 20-minute cadence. Active deployment complete. Next: #319 is already merged; review-cleared #321 exact amended head `a23fead90bd09b8d8e97972eeead57e2a9f52f11` awaits hosted checks and integration. Bundle eligible #319 and #321 in the next reviewed exact main, validate and stage, inspect actual manifest, then deploy and verify. Do not use superseded bb154168 whose offline resize clipped a marker. FDA March 2025 and November 2026 archive access remains unresolved from this environment; no verified zero or new shipment claims.
+
 ## December 3, 21:50 UTC — consolidation demo deployed and verified
 
-**Latest verified runtime:** `10c1c832752c009295cae682ba253b6c9ae7a2e6` via [47210440934](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47210440934). Package, deployment and hosted live online Atlas checks passed. Independent normal-HTTPS verification matched the marker, root and all nine assets; six actual live checks at 320/1440 verified the new archive counts and scope, historical CSV/JSON, and source register filters, keyboard and exports. Manifest `09ec786d99b25624e30d899503d8974e61e251b3055b37cb888b33f6ea165421`; canonical evidence release unchanged. [Master issue live receipt](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7393380750).
+**Previous verified runtime:** `10c1c832752c009295cae682ba253b6c9ae7a2e6` via [47210440934](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47210440934). Package, deployment and hosted live online Atlas checks passed. Independent normal-HTTPS verification matched the marker, root and all nine assets; six actual live checks at 320/1440 verified the new archive counts and scope, historical CSV/JSON, and source register filters, keyboard and exports. Manifest `09ec786d99b25624e30d899503d8974e61e251b3055b37cb888b33f6ea165421`; canonical evidence release unchanged. [Master issue live receipt](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7393380750).
 
 ## December 3, 21:35 UTC — next reviewed demo in stage queue (not live yet)
 
