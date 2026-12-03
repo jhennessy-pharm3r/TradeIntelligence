@@ -18,6 +18,7 @@ export function sourceFamilies(r:SourceRow):RegulatoryFamily[]{
   if(r.id==='us-fws')return ['wildlife'];
   if(r.id==='us-epa')return ['chemical','environment'];
   if(r.id==='us-phmsa')return ['dangerous'];
+  if(r.id==='gb-mhra-alert-index')return ['devices','pharma'];
   if(r.topic==='restriction')return ['trade'];
   if(r.topic==='customs')return ['customs'];
   if(['device','establishment','safety'].includes(r.topic))return ['devices'];
