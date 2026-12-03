@@ -1,0 +1,9 @@
+# Regulatory catalogue expansion — 2026-12-03
+
+Nine additional official metadata entries extend the source register from 25 to 34 source slices and from nine to eleven jurisdictions. See [receipt](../../lanes/i-regulatory-catalogue-expansion/receipt.json) for exact publisher links and scope. The six tariff sources are US, CA, EU, GB, AU and NZ. Two EU device registry modules and one UK safety index are additional entries.
+
+All nine are `index` / `manual`: no original tariff files, individual registry results or safety notices replayed; no product, material, duty, permission, restriction or applicability finding admitted. A publisher edition/date is not a verified legal interval. Metadata and links only; underlying redistribution terms remain unassessed. Existing evidence records and source-slice coverage states are preserved. No atlas, trade, packaging or deployment files changed.
+
+## Responsive evidence and immutable source navigation
+Actual artifact 15716666229 (ZIP SHA-256 `69f3569342635d679e88eb557ccd8b4f0b748767f358cb6f53dc37497a14fcd6`) from exact 5d6898a8 showed cramped three-column Canada tables at 320px. Stack both register and matrix rows at narrow widths, preserve explicit table roles and headers, and assert full-width cells, desktop columns, labels, keyboard focus and unchanged exports.
+All 15 distinct receipt paths were fetched at their exact intended immutable commits. The 14 existing paths resolve at `182a7ebe58d504f4bd8e9edd427e37a5527e88cc`; the new nine-source shared receipt resolves at `dc2a856e39ecb33ab924169a4f2bae4c5c327846` (blob `4959aba45cee18cf0ee98a11eeff0f89663ec22e`) and returned 404 at the older pin. Explicit allowlisted per-path pins repair the evidence navigation; future unreviewed paths fail closed. Recheck exact new screenshots and hosted Quality before independent review. No source row or scope changes.
