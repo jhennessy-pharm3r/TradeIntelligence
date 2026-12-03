@@ -49,3 +49,24 @@ test('unknown, malformed and conflicting explicit dates fail closed instead of b
   assert.equal(historicalSelectionCoverage(period,0).status,'period-not-listed');
  }
 });
+
+test('only historical period duplicates retain multiplicity through independent URL-copy paths',async()=>{
+ const {dashboardScopeHref}=await import('../src/dashboard-route.ts');
+ const {carryAnalysisParams}=await import('../src/analytics/analytical-table.ts');
+ const {parseRoute}=await import('../src/model.ts');
+ for(const [name,value] of [['year','2030'],['month','2027-01']]){
+  const field='at-stago-history-'+name;
+  const before='#/trade?'+field+'='+value+'&'+field+'=&at-stago-history-fei=2245451&at-fixt-sort=a&at-fixt-sort=b';
+  const urls=[dashboardScopeHref({...parseRoute(before),jurisdiction:'US'},before),
+              carryAnalysisParams('#/trade?geo=US&'+field+'=2016',before)];
+  for(const url of urls){
+   const params=new URLSearchParams(url.split('?')[1]);
+   assert.deepEqual(params.getAll(field),[value,'']);
+   assert.deepEqual(params.getAll('at-fixt-sort'),['b']);
+   assert.equal(params.get('at-stago-history-fei'),'2245451');
+   assert.equal(parseHistory(url)[name],'unlisted');
+   assert.deepEqual(selectHistory(parseHistory(url)),[]);
+  }
+  assert.equal(carryAnalysisParams('#/trade?geo=US',before,'other'),'#/trade?geo=US');
+ }
+});

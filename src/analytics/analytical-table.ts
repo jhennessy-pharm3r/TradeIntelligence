@@ -81,7 +81,16 @@ export function analysisViewHref(hash:string,id:string,view:AnalyticalView,colum
 export function carryAnalysisParams(href:string,currentHash:string,id?:string) {
   if(!/^#\/[a-z]+(?:\?|$)/.test(href))return href;
   const p=inputParams(href);
-  for(const [name,value] of inputParams(currentHash))if(id?name.startsWith(prefix(id)):name.startsWith('at-'))p.set(name,value);
+  const copiedHistoryDates=new Set<string>();
+  for(const [name,value] of inputParams(currentHash)){
+    if(!(id?name.startsWith(prefix(id)):name.startsWith('at-')))continue;
+    // Keep the history reader's duplicate-date rejection intact when carrying
+    // an exact archive filter (including through an unrelated Atlas change).
+    if(name==='at-stago-history-year'||name==='at-stago-history-month'){
+      if(!copiedHistoryDates.has(name)){p.delete(name);copiedHistoryDates.add(name);}
+      p.append(name,value);
+    }else p.set(name,value);
+  }
   return href.split('?',2)[0]+(p.size?'?'+p.toString():'');
 }
 

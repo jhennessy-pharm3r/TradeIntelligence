@@ -74,3 +74,33 @@ test('an unsupported archive deep link cannot show all-period manufacturer total
  await expect(h.getByRole('button',{name:'Export filtered aggregate CSV'})).toBeDisabled();
  await expect(h.locator('.history-metrics > div').first().locator('strong')).toHaveText('Unknown');
 });
+
+for(const follow of ['jurisdiction','geography'])test('unrelated '+follow+' navigation cannot broaden a duplicate historical archive period',async({page,context})=>{
+ await context.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
+ await page.goto('/#/trade?at-stago-history-month=2027-01&at-stago-history-month=');
+ const initial=page.url();
+ const h=page.getByRole('region',{name:'Historical FDA activity — reported manufacturer identities'});
+ const checkHeld=async()=>{
+  await expect(h.getByRole('status',{name:'Selected archive coverage'})).toContainText('No matching publisher-listed period');
+  await expect(h.locator('.history-metrics > div').first().locator('strong')).toHaveText('Unknown');
+  await expect(h.getByRole('button',{name:'Export filtered aggregate CSV'})).toBeDisabled();
+  expect(new URLSearchParams(new URL(page.url()).hash.split('?')[1]).getAll('at-stago-history-month')).toEqual(['2027-01','']);
+ };
+ await checkHeld();
+ if(follow==='jurisdiction'){
+  await page.getByRole('search').getByLabel('Evidence jurisdiction').selectOption('US');
+  await expect(page).toHaveURL(/country=US/);
+ }else{
+  const atlas=page.getByRole('region',{name:'Global evidence atlas'});
+  await atlas.getByRole('group',{name:'Atlas country selection'}).getByRole('button',{name:'United States',exact:true}).press('Enter');
+  await expect(page).toHaveURL(/geo=US/);
+ }
+ await checkHeld();
+ const next=page.url();
+ await page.goBack();
+ await expect(page).toHaveURL(initial);
+ await checkHeld();
+ await page.goForward();
+ await expect(page).toHaveURL(next);
+ await checkHeld();
+});
