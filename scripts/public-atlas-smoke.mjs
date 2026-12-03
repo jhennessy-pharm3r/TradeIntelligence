@@ -1,0 +1,74 @@
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {mkdirSync,writeFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {createRequire} from 'node:module';
+
+// One ordinary browser session, no tile scraping or prefetch. The working
+// directory is the exact built runtime; this script lives in the release checkout.
+const require=createRequire(resolve('package.json'));
+const {chromium}=require('playwright');
+const live='https://jhennessy-pharm3r.github.io/TradeIntelligence/';
+const base=process.argv[2]??'http://127.0.0.1:4173/';
+if(base!==live&&base!=='http://127.0.0.1:4173/')throw Error('Unapproved smoke origin');
+const provider='https://tiles.openfreemap.org';
+const output=resolve(process.argv[3]??'atlas-public-smoke');
+mkdirSync(output,{recursive:true});
+let server,browser;
+const evidence={base,views:[],unexpectedRequests:[],providerRequests:0};
+try{
+  if(base!==live){
+    server=spawn(process.execPath,[resolve('node_modules/vite/bin/vite.js'),'preview','--host','127.0.0.1','--port','4173','--strictPort'],{stdio:'inherit'});
+    let available=false;
+    for(let i=0;i<60;i++){
+      try{available=(await fetch(base)).ok;if(available)break;}catch{}
+      await new Promise(r=>setTimeout(r,500));
+    }
+    assert(available,'Production preview did not start');
+  }
+  browser=await chromium.launch({headless:true});
+  const context=await browser.newContext({viewport:{width:1440,height:900}});
+  const page=await context.newPage();
+  const home=new URL(base).origin;
+  context.on('request',r=>{
+    const url=new URL(r.url());
+    if(url.origin===provider){
+      evidence.providerRequests++;
+      if(url.search||url.hash||r.headers().referer)evidence.unexpectedRequests.push('Unexpected map request metadata');
+    }else if(url.origin!==home&&!['blob:','data:'].includes(url.protocol))evidence.unexpectedRequests.push(url.origin);
+  });
+  const capture=async(label,minZoom=0)=>{
+    const map=page.locator('[data-atlas-renderer="maplibre"]');
+    await map.waitFor({state:'visible',timeout:35000});
+    await page.waitForFunction(({minZoom})=>{
+      const m=document.querySelector('[data-atlas-renderer="maplibre"]');
+      return m?.getAttribute('data-atlas-ready')==='true'&&
+        Number(m.getAttribute('data-atlas-visible-vector-features'))>0&&
+        Number(m.getAttribute('data-atlas-zoom'))>=minZoom;
+    },{minZoom},{timeout:35000});
+    await map.scrollIntoViewIfNeeded();
+    const record={label,zoom:await map.getAttribute('data-atlas-zoom'),visibleVectorFeatures:await map.getAttribute('data-atlas-visible-vector-features'),tilesReady:await map.getAttribute('data-atlas-tiles-ready')};
+    evidence.views.push(record);
+    await page.screenshot({path:resolve(output,label+'.png')});
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Horizontal overflow: '+label);
+    console.log(JSON.stringify(record));
+  };
+  await page.goto(base+'#/overview?at-atlas-view=workspace',{waitUntil:'domcontentloaded'});
+  await capture('global');
+  await page.goto(base+'#/organization?at-atlas-view=workspace&geo=FR&at-atlas-layer=mapped-business-address',{waitUntil:'domcontentloaded'});
+  const atlas=page.getByRole('region',{name:'Global evidence atlas',exact:true});
+  await atlas.getByRole('table',{name:'Geography, role and source evidence'}).waitFor();
+  assert.equal(await atlas.locator('tbody tr').count(),2,'Expected two separately sourced French civic addresses');
+  await capture('france-region');
+  await atlas.getByRole('button',{name:'Locate mapped business address',exact:true}).first().click();
+  await capture('france-street',13.9);
+  await page.setViewportSize({width:390,height:844});
+  await capture('mobile-street',13.9);
+  assert(evidence.providerRequests>0,'No real provider requests');
+  assert.deepEqual(evidence.unexpectedRequests,[],'Unexpected map network requests');
+  await context.close();
+} finally {
+  writeFileSync(resolve(output,'receipt.json'),JSON.stringify(evidence,null,2)+'\n');
+  await browser?.close();
+  server?.kill();
+}
