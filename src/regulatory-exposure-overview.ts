@@ -14,6 +14,9 @@ export function sourceFamilies(r:SourceRow):RegulatoryFamily[]{
   // Exact, deliberately conservative source-scope classification. A general authority
   // pointer is not a controlled list or an evaluated regulatory provision.
   if(r.id==='us-dea')return ['controlled'];
+  if(r.id==='us-dea-listed-chemical-catalogue')return ['precursors'];
+  if(r.id==='us-fda-cber-import-context'||r.id==='us-fda-hctp-context')return ['human'];
+  if(r.topic==='pharma')return ['pharma'];
   if(r.id==='us-aphis')return ['animal'];
   if(r.id==='us-fws')return ['wildlife'];
   if(r.id==='us-epa')return ['chemical','environment'];

@@ -1,7 +1,7 @@
-export const registerVersion='public-regulatory-sources-2026-12-03.1';
+export const registerVersion='public-regulatory-sources-2026-12-03.2';
 export const registerAsOf='2026-12-03';
 export const jurisdictions={US:'United States',CA:'Canada',GB:'Great Britain',IT:'Italy',TW:'Taiwan',SG:'Singapore',HK:'Hong Kong',KR:'South Korea',EU:'European Union',AU:'Australia',NZ:'New Zealand'} as const;
-export const topics={device:'Device records',establishment:'Establishment records',safety:'Safety records',customs:'Customs reference and data',aggregate:'Market statistics',material:'Specialist material topics',restriction:'Trade restrictions'} as const;
+export const topics={device:'Device records',establishment:'Establishment records',safety:'Safety records',customs:'Customs reference and data',aggregate:'Market statistics',material:'Specialist material topics',restriction:'Trade restrictions',pharma:'Pharmaceutical records'} as const;
 export const coverage={replayed:'Original checked · bounded',index:'Catalogue metadata only',rights:'Held · reuse',access:'Held · original access',referral:'Authority pointer only'} as const;
 export const automation={adapter:'Bounded parser demonstrated',manual:'Manual review',blocked:'Not eligible in this scope'} as const;
 export type SourceRow=Readonly<{
@@ -27,6 +27,7 @@ const receiptPins:Readonly<Record<string,string>>=Object.freeze({
  'lanes/f-administrative/reference.json':initialReceiptPin,
  'lanes/g-shipment-upstream-reconciliation/receipt.json':initialReceiptPin,
  'lanes/i-regulatory-catalogue-expansion/receipt.json':expansionReceiptPin,
+ 'lanes/i-priority-regulatory-source-context/receipt.json':'711b2dfc5352aa1b05d3cfcda60b278ef7df8355',
  'lanes/j-f-ca-licence-record-scope/receipt.json':initialReceiptPin,
  'lanes/j-i-uk-mhra-pard/receipt.json':initialReceiptPin,
  'lanes/k-i-eu-comext-equipment/receipt.json':initialReceiptPin,

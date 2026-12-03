@@ -13,8 +13,11 @@ for(const width of [320,1440])test('regulatory executive workbench reconciles ev
   await work.getByRole('button',{name:/Controlled substances: 1 source slices/}).click();
   await expect(work.getByText('Controlled-substance authority overview')).toBeVisible();
   await expect(work.locator('.rex-source-record').getByText('Authority pointer only',{exact:true})).toBeVisible();
-  await work.getByRole('button',{name:/Chemical precursors: 0 source slices/}).click();
+  await work.getByRole('button',{name:/Chemical precursors: 1 source slices/}).click();
+  await expect(work.getByText('DEA listed chemical reference catalogue')).toBeVisible();
+  await work.getByLabel('Source jurisdiction',{exact:true}).selectOption('CA');
   await expect(work.getByText(/No qualifying source slice/)).toBeVisible();
+  await work.getByLabel('Source jurisdiction',{exact:true}).selectOption('');
   await work.getByRole('button',{name:/Not assessed Product-specific regulatory exposure/}).click();
   await expect(work.getByText(/No admitted material-to-rule assessment cohort|contains no admitted product-specific material-to-rule assessment table/).first()).toBeVisible();
   await work.getByRole('button',{name:'Source gaps',exact:true}).click();
