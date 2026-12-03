@@ -1,17 +1,48 @@
+import {archiveCoverageMetric} from '../archive-coverage-metrics.ts';
+import {shipmentArchiveCurrent} from '../shipment-archive-current.ts';
 import data from './runtime.json' with {type:'json'};
 export type HistoryRow=[month:string,fei:string,origin:string,code:string,disposition:string,lines:number];
 export type HistoryFilter={year:string;month:string;fei:string;origin:string;code:string;disposition:string};
 export const history={...data,rows:data.rows as HistoryRow[]};
 const fields=['year','month','fei','origin','code','disposition'] as const;
 export const emptyFilter:HistoryFilter={year:'',month:'',fei:'',origin:'',code:'',disposition:''};
-const filterValues={year:new Set(history.months.map(m=>m.month.slice(0,4))),month:new Set(history.months.map(m=>m.month)),fei:new Set(history.rows.map(r=>r[1])),origin:new Set(history.rows.map(r=>r[2])),code:new Set(history.rows.map(r=>r[3])),disposition:new Set(history.rows.map(r=>r[4]))};
+const reviewedMonths=new Set(history.months.map(m=>m.month));
+/** Publisher inventory fixes the requested denominator. A receipt outside the pinned
+ * grouped projection is not usable manufacturer coverage until that projection includes it. */
+export const historicalArchiveMonths=[...new Set([
+ ...shipmentArchiveCurrent.months.map(m=>m.month),...archiveCoverageMetric.current.newlyListed,
+])].sort().map(month=>({month,reviewed:reviewedMonths.has(month)}));
+export const historicalArchiveYears=[...new Set(historicalArchiveMonths.map(m=>m.month.slice(0,4)))];
+const filterValues={fei:new Set(history.rows.map(r=>r[1])),origin:new Set(history.rows.map(r=>r[2])),code:new Set(history.rows.map(r=>r[3])),disposition:new Set(history.rows.map(r=>r[4]))};
+
 export function parseHistory(hash:string):HistoryFilter{
  const p=new URLSearchParams(hash.split('?',2)[1]);const result={...emptyFilter};
+ // Retain unsupported explicit dates instead of silently broadening to all periods.
+ // Generic sentinel for malformed values: never echo arbitrary input into the UI/URL.
+ const dateField=(k:'year'|'month',pattern:RegExp)=>{
+  const values=[...new Set(p.getAll('at-stago-history-'+k))],v=values[0]??'';
+  return values.length>1||(v&&!pattern.test(v))?'unlisted':v;
+ };
+ result.year=dateField('year',/^\d{4}$/);
+ result.month=dateField('month',/^\d{4}-(?:0[1-9]|1[0-2])$/);
+ for(const k of Object.keys(filterValues) as (keyof typeof filterValues)[]){
+  const v=p.get('at-stago-history-'+k)??'';if(filterValues[k].has(v))result[k]=v;
+ }
+ return result;
+}
 
- for(const k of fields){const v=p.get('at-stago-history-'+k)??'';if(filterValues[k].has(v))result[k]=v;}return result;
+export function historicalDateMatches(m:string,f:Pick<HistoryFilter,'year'|'month'>){
+ return (!f.year||m.slice(0,4)===f.year)&&(!f.month||m===f.month);
+}
+
+export function historicalSelectionCoverage(f:Pick<HistoryFilter,'year'|'month'>,matchingObservations:number){
+ const listed=historicalArchiveMonths.filter(m=>historicalDateMatches(m.month,f));
+ const reviewed=listed.filter(m=>m.reviewed).length;
+ return {listedMonths:listed.length,reviewedMonths:reviewed,unreviewedMonths:listed.length-reviewed,
+   status:!listed.length?'period-not-listed':!reviewed?'archive-not-covered':matchingObservations>0?'observed':'zero-in-reviewed-selection'} as const;
 }
 export function historyHref(hash:string,filter:HistoryFilter){const [path,q]=hash.split('?',2),p=new URLSearchParams(q);for(const k of fields){p.delete('at-stago-history-'+k);if(filter[k])p.set('at-stago-history-'+k,filter[k]);}return path+(p.size?'?'+p:'');}
-export function selectHistory(f:HistoryFilter){return history.rows.filter(([m,fei,o,c,d])=>(!f.year||m.startsWith(f.year))&&(!f.month||m===f.month)&&(!f.fei||fei===f.fei)&&(!f.origin||o===f.origin)&&(!f.code||c===f.code)&&(!f.disposition||d===f.disposition));}
+export function selectHistory(f:HistoryFilter){return history.rows.filter(([m,fei,o,c,d])=>historicalDateMatches(m,f)&&(!f.fei||fei===f.fei)&&(!f.origin||o===f.origin)&&(!f.code||c===f.code)&&(!f.disposition||d===f.disposition));}
 /** The source projection has one row per archive/FEI/origin/code/disposition.
  * Never sum duplicated group keys (even identical values) or an invalid weight.
  * This does not deduplicate original occurrences across different archives. */

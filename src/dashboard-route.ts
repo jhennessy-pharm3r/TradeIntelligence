@@ -31,6 +31,15 @@ export function dashboardScopeHref(route:Route,currentHash:string):string{
   const before=new URLSearchParams(currentHash.split('?',2)[1]);
   const [base,search]=href.split('?',2);
   const after=new URLSearchParams(search);
-  for(const [key,value] of before)if(key.startsWith('at-')&&!key.endsWith('-page'))after.set(key,value);
+  const copiedHistoryDates=new Set<string>();
+  for(const [key,value] of before){
+    if(!key.startsWith('at-')||key.endsWith('-page'))continue;
+    // The history reader rejects conflicting dates. Keep the duplicates so an
+    // unrelated evidence filter cannot turn an invalid period into all dates.
+    if(key==='at-stago-history-year'||key==='at-stago-history-month'){
+      if(!copiedHistoryDates.has(key)){after.delete(key);copiedHistoryDates.add(key);}
+      after.append(key,value);
+    }else after.set(key,value);
+  }
   return base+(after.size?'?'+after.toString():'');
 }
