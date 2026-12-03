@@ -5,6 +5,12 @@
 **Overall:** IN PROGRESS — public demo; not final client-ready V1.
 **Immediate execution plan:** [DATA_CONSOLIDATION_PLAN.md](DATA_CONSOLIDATION_PLAN.md) (C00–C09) · [measured baseline](docs/audits/data-consolidation-baseline-2026-12-03.json).
 
+### Current release-first checkpoint — 2026-12-03 21:29 UTC
+
+Independent exact-head review and hosted PR Quality completed for [#312](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/312), [#310](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/310) and [#313](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/313); all merged to `10c1c832752c009295cae682ba253b6c9ae7a2e6`. Local combined candidate passed 342 model checks and 12 targeted Chromium checks (desktop/mobile). Exact combined [main Quality 47206985995](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47206985995) started; next stage that exact runtime, verify the staged content manifest, then request the pinned deploy and verify affected public routes. **Not live yet.** Direct HTTPS rechecked `6406b811` plus all nine manifest assets at 21:26:58 UTC. [Issue checkpoint](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7392838380).
+
+C02 Bray administrative facility original evidence and C04 FDA exact listing tuple comparison are active and separate from #311. C08 market avoids repeated count work and reuses verified data on route return; 3 targeted production Chromium cases passed; paired benchmark and PR pending. Closed-world, exhaustive Stago and final client acceptance are not claimed.
+
 ## Resume first
 
 1. Reconcile fresh main, active lane claims, PRs, Actions and the explicit release request before editing.
