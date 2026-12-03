@@ -36,7 +36,7 @@ def policy_from_pins(registry_path, rule_path):
     aliases=next(ast.literal_eval(node.value) for node in parsed.body
                  if isinstance(node,ast.Assign) and isinstance(node.value,ast.List)
                  and any(isinstance(t,ast.Name) and t.id=="ALIASES" for t in node.targets))
-    require(isinstance(aliases,list) and len(aliases)==28
+    require(isinstance(aliases,list) and len(aliases)==29
             and all(isinstance(s,str) and normalize(s) for s in aliases),
             "Current rule alias inventory mismatch")
     return feis,tuple(normalize(s) for s in aliases)
