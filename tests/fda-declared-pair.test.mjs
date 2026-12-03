@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {facilityArchive,selectFacilityEvidence} from '../src/fda-facility-evidence.ts';
@@ -72,4 +73,25 @@ test('additional exact reporting summaries are a separately owned allowlist, wit
   }
   const ireland=rows.find(r=>r.fei==='3008386529');
   assert.equal(additionalFdaDeclaredPairsFor({...ireland,fei:'3009022753'},facilityArchive.sha256),undefined);
+});
+
+test('weekly boundary addendum is restricted to fixed aggregate receipt values',()=>{
+  const original=readFileSync(new URL('../lanes/c03-fda-weekly-directional-boundary/receipt.json',import.meta.url));
+  const source=JSON.parse(original),[held]=source.outsideMatrixHeldReporting;
+  assert.equal(held.scopeEndpointFei,'2245451');
+  const projection=read('boundary.runtime.json');
+  assert.equal(createHash('sha256').update(original).digest('hex'),'11f74f8469c04a87a666350ba8cb9ae11380657aa3454c890eedacb5d78102d3');
+  assert.deepEqual(projection,{
+    packagingDate:source.memberPackagingDateUnzoned,registrationSha256:facilityArchive.sha256,
+    checkedRegistrationKeys:source.scopeIdentityCounts.exactWeeklyFiledFeis,
+    alreadyReviewedPairs:source.pairMatrixStatusCounts.already_replayed_exact_pair,
+    noLiteralMatchPairs:source.pairMatrixStatusCounts.no_literal_match_in_either_replayed_file,
+    heldImporterReportRows:held.importerReportRows,
+    unresolvedManufacturerKeys:held.distinctUnresolvedCounterpartyRegistrationKeys,
+    heldFileKeysAlsoInReviewedPairs:held.bareFileIdsAlsoInReviewedExactPairs,
+    receiptSha256:'11f74f8469c04a87a666350ba8cb9ae11380657aa3454c890eedacb5d78102d3',
+    methodUrl:'https://github.com/jhennessy-pharm3r/TradeIntelligence/blob/e9db2e5ddb97155873ba3be6305cefbe353ff8f0/lanes/c03-fda-weekly-directional-boundary/README.md',
+  });
+  assert.equal(additionalFdaDeclaredPairsFor(rows.find(r=>r.fei==='3001573851'),facilityArchive.sha256),undefined);
+  assert.deepEqual(additionalFdaDeclaredPairsFor(rows.find(r=>r.fei==='2245451'),facilityArchive.sha256).scopeCheck,projection);
 });

@@ -19,6 +19,7 @@ test('offline 320px original FDA role observation retains its exact facility rec
   await expect(detail).toBeFocused();
   await expect(page).toHaveURL(/#\/organization\?q=Gennevilliers&country=US&record=fda-facility-3001573851$/);
   await section.getByText('Read the archived FDA role observation',{exact:true}).press('Enter');
+  await expect(section.getByRole('link',{name:'Weekly reporting scope and limitations (new tab)'})).toHaveCount(0);
   for(const label of ['Manufacturer identified by importer','Importer identified by manufacturer','2026-11-30','2026-12-01','Not reported']){
     await expect(section.getByText(label,{exact:true})).toBeVisible();
   }
@@ -68,6 +69,7 @@ test('built assets exclude the importer proof inventory, probe counts and unadmi
     'manufacturer_report_only_file_ids','admitted_role_source_rows','distinct_pair_file_ids',
     'data/stago/importer_relationships/normalized.json','d7cb94ac5d234b56e173d4d4fc3f4aae6c9c0f319d509e2ddae338b8e9370522',
     'illustrativeBilateralListedWitness','manufacturerReportRowIncludingHeader',
+    'outsideMatrixHeldReporting','pairMatrixStatusCounts','unresolvedCounterpartyFei',
     '2019578742','1816693842'
   ])expect(js).not.toContain(marker);
 });
@@ -92,6 +94,10 @@ test('additional FDA reports follow only exact filed identities and remain disti
   await expect(extra.locator('dd')).toHaveText(['28','56','56','28','0','28','28']);
   await expect(extra).toContainText('not a role effective date');
   await expect(extra).toContainText('do not establish product identity');
+  await expect(extra).toContainText('searched 7 verified registration keys in both reporting roles');
+  await expect(extra).toContainText('reproduced 4 previously reviewed pairs');
+  await expect(extra).toContainText('other 45 combinations, neither of these two weekly FDA files contained an exact match');
+  await expect(extra).not.toContainText('57 reports for this importer key');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await extra.getByRole('link',{name:'Open companion FDA facility record for FEI 2245451'}).press('Enter');
   await expect(known.getByText('Read the archived FDA role observation',{exact:true})).toBeVisible();
@@ -99,6 +105,12 @@ test('additional FDA reports follow only exact filed identities and remain disti
   await expect(extra.getByRole('heading')).toHaveCount(3);
   await expect(extra.getByRole('heading').filter({hasText:'Gennevilliers'})).toHaveCount(0);
   await expect(extra).toContainText('They do not include the separate Gennevilliers observation.');
+  await expect(extra).toContainText('57 reports for this importer key and 1 unresolved manufacturer key');
+  await expect(extra).toContainText('52 used a file ID also seen in a reviewed pair');
+  await expect(extra).toContainText('these reports stay outside the counts above');
+  await expect(extra.getByRole('link',{name:'Weekly reporting scope and limitations (new tab)'}))
+    .toHaveAttribute('href',/blob\/e9db2e5ddb97155873ba3be6305cefbe353ff8f0\//);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await page.goBack();
   await expect(page).toHaveURL(/record=fda-facility-3008386529$/);
   await expect(known.getByText('Read the archived FDA role observation',{exact:true})).toHaveCount(0);
