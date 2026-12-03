@@ -1,0 +1,408 @@
+{
+  "checkedOn": "2026-12-03",
+  "method": "Manual inspection of issuer webpage content using public web retrieval. Factual paraphrase/administrative addresses only; no raw-byte original or current registry replay claimed. Corporate milestones are reported at year precision.",
+  "sources": {
+    "timeline": {
+      "url": "https://www.stago.com/stago-group/key-figures/",
+      "title": "Stago — corporate milestones"
+    },
+    "affiliates": {
+      "url": "https://www.stago.com/stago-group/stago-worldwide/worldwide-stago-affiliates/",
+      "title": "Stago — worldwide affiliates"
+    },
+    "production": {
+      "url": "https://www.stago.com/fr/le-groupe-stago/stago-dans-le-monde/unites-de-production/",
+      "title": "Stago — production directory (French)"
+    },
+    "rnd": {
+      "url": "https://www.stago.com/stago-group/stago-worldwide/research-development-centers/",
+      "title": "Stago — research and development directory"
+    },
+    "logistics": {
+      "url": "https://www.stago.com/stago-group/stago-worldwide/logistics-center/",
+      "title": "Stago — logistics directory"
+    },
+    "headquarters": {
+      "url": "https://www.stago.com/stago-group/stago-worldwide/headquarters/",
+      "title": "Stago — headquarters directory"
+    },
+    "regional": {
+      "url": "https://ksa.stago.com/about-stago/stago-anz-location-contact-details/manufacturing-plants/",
+      "title": "Stago regional site — manufacturing plants"
+    },
+    "privacy": {
+      "url": "https://www.stago.com/media/280/",
+      "title": "Stago — affiliate privacy contact list (original unavailable for visual verification)"
+    }
+  },
+  "events": [
+    [
+      1945,
+      "Laboratoire Stago",
+      "Stago traces its founding in Paris to 1945.",
+      [],
+      "additional issuer milestone"
+    ],
+    [
+      1976,
+      "Diagnostica Stago",
+      "Stago reports the change of business name and focus to haemostasis in 1976.",
+      [],
+      "additional issuer milestone"
+    ],
+    [
+      1985,
+      "Diagnostica Stago Inc.",
+      "The group reports opening its US subsidiary in 1985.",
+      [
+        "org-stago-us"
+      ],
+      "same year and bounded event"
+    ],
+    [
+      1994,
+      "BioCytex",
+      "The group dates BioCytex joining it to 1994.",
+      [
+        "org-biocytex"
+      ],
+      "same year and bounded event"
+    ],
+    [
+      2000,
+      "Taverny",
+      "A reagent production unit at Taverny is recorded in the 2000 chronology.",
+      [],
+      "additional issuer milestone"
+    ],
+    [
+      2003,
+      "China affiliate",
+      "Stago reports establishing a subsidiary in China in 2003.",
+      [],
+      "additional issuer milestone"
+    ],
+    [
+      2009,
+      "DSRV Inc.",
+      "Stago dates the formation of DSRV in Clarkston to 2009, following acquisition of Life Diagnostics' diagnostic activity.",
+      [
+        "org-dsrv"
+      ],
+      "related group listing; not a matching dated transaction"
+    ],
+    [
+      2009,
+      "Synapse / Thrombinoscope",
+      "The group reports acquisition of Synapse and Thrombinoscope in 2009.",
+      [
+        "org-synapse"
+      ],
+      "existing claim covers Synapse only"
+    ],
+    [
+      2010,
+      "Tcoag Ireland Limited",
+      "The group dates Tcoag Ireland's formation following the Trinity coagulation-business purchase to 2010.",
+      [
+        "org-tcoag-ie",
+        "org-trinity-coagulation-assets"
+      ],
+      "same formation year plus separately scoped seller transaction"
+    ],
+    [
+      2017,
+      "HemoSonics LLC",
+      "The company reports buying HemoSonics in 2017.",
+      [
+        "org-hemosonics"
+      ],
+      "same year and bounded event"
+    ],
+    [
+      2017,
+      "Stago Türkiye",
+      "The chronology dates Albio becoming a group subsidiary to 2017.",
+      [
+        "org-tr-albio-subsidiary-2017",
+        "org-tr-direct-operations-2016"
+      ],
+      "separate subsidiary statement and prior operational milestone; no exact closing date"
+    ],
+    [
+      2018,
+      "Stago BioCare",
+      "The group reports establishing BioCare for point-of-care distribution in 2018.",
+      [],
+      "additional issuer milestone"
+    ],
+    [
+      2020,
+      "Stago KSA",
+      "The chronology identifies MediServ joining the group in 2020.",
+      [],
+      "additional issuer milestone"
+    ],
+    [
+      2026,
+      "Stago group",
+      "Stago identifies ARCHIMED as majority shareholder and La Caisse as minority shareholder in the 2026 change.",
+      [
+        "org-stago-ownership-shareholders-2026",
+        "org-stago-ownership-purchase-reported-2026",
+        "org-stago-ownership-authorization-2026"
+      ],
+      "same issuer year plus separate announcement and authorization; not an effective date"
+    ]
+  ],
+  "addresses": [
+    [
+      1,
+      "affiliates",
+      "United States",
+      "Diagnostica Stago Inc.",
+      "5 Century Drive, Parsippany, NJ 07054",
+      "Affiliate directory"
+    ],
+    [
+      5,
+      "production",
+      "Instruments & consumables",
+      "Diagnostica Stago",
+      "125 Avenue Louis Roche, 92230 Gennevilliers",
+      "Production directory"
+    ],
+    [
+      6,
+      "rnd",
+      "Tcoag Deutschland GmbH",
+      "Tcoag Deutschland GmbH",
+      "Lehbrinksweg 59, 32657 Lemgo",
+      "Research and development directory"
+    ],
+    [
+      8,
+      "production",
+      "Reagents",
+      "Diagnostica Stago",
+      "23-29 Rue Constantin Pecqueur, 95150 Taverny",
+      "Production directory"
+    ],
+    [
+      9,
+      "rnd",
+      "Tcoag Ireland Limited",
+      "Tcoag Ireland Limited",
+      "IDA Business Park, Southern Cross Road, Bray, Co. Wicklow",
+      "Research and development directory; source does not state Irishtown"
+    ],
+    [
+      10,
+      "production",
+      "DSRV Inc.",
+      "DSRV Inc.",
+      "780 Park North Blvd., Suite 100, Clarkston, GA 30021",
+      "Production directory"
+    ],
+    [
+      11,
+      "production",
+      "Stago Diagnosis Technology (Tianjin) Co., Ltd.",
+      "Stago Diagnosis Technology (Tianjin) Co., Ltd.",
+      "No. 208 Jing Si Road, Tianjin Airport Economic Area, 300308 Tianjin",
+      "Production directory"
+    ],
+    [
+      12,
+      "production",
+      "Agro-Bio",
+      "Agro-Bio",
+      "2 Allée de la Chavannerie, 45240 La Ferté-Saint-Aubin",
+      "Production directory"
+    ],
+    [
+      13,
+      "rnd",
+      "Flow Cytometry",
+      "BioCytex",
+      "140 Chemin de l'Armée d'Afrique, 13010 Marseille",
+      "Research and development directory"
+    ],
+    [
+      14,
+      "rnd",
+      "Thrombin Generation",
+      "Synapse",
+      "Oxfordlaan 70, 6229 EV Maastricht",
+      "Research and development directory"
+    ],
+    [
+      15,
+      "logistics",
+      "Diagnostica Stago",
+      "Diagnostica Stago",
+      "14-16 Avenue des Béthunes, 95310 Saint-Ouen-l'Aumône",
+      "Logistics directory"
+    ],
+    [
+      16,
+      "logistics",
+      "Diagnostica Stago Inc. Distribution",
+      "Diagnostica Stago Inc. Distribution",
+      "330 Waterloo Valley Road, Mount Olive, NJ 07828",
+      "Logistics directory; not DSRV's FDA record"
+    ],
+    [
+      17,
+      "headquarters",
+      "Diagnostica Stago S.A.S.",
+      "Diagnostica Stago S.A.S.",
+      "3 allée Thérésa, CS 10009, 92665 Asnières-sur-Seine Cedex",
+      "Headquarters directory"
+    ],
+    [
+      19,
+      "regional",
+      "Agro-Bio",
+      "Agro-Bio",
+      "Villeny, 41220 La Ferté-Saint-Cyr",
+      "Regional production directory; undated additional address"
+    ],
+    [
+      24,
+      "affiliates",
+      "Australia / New Zealand",
+      "Diagnostica Stago Australia Pty Ltd",
+      "351 Burwood Highway, Forest Hill, VIC 3131",
+      "Affiliate directory"
+    ],
+    [
+      25,
+      "affiliates",
+      "Austria",
+      "Stago Österreich GmbH",
+      "Wienerbergstraße 11, 1100 Wien",
+      "Affiliate directory"
+    ],
+    [
+      26,
+      "affiliates",
+      "Brazil",
+      "Stago Brasil",
+      "Av. Eng. Luis Carlo Berrini 105, Ed. Berrini One, 28th floor, São Paulo 04571-010",
+      "Affiliate directory; address spelling as reported"
+    ],
+    [
+      27,
+      "affiliates",
+      "Canada",
+      "Diagnostica Stago Ltd/Ltée",
+      "6790 Century Avenue, Suite 102, Mississauga, ON L5N 2V8",
+      "Affiliate directory"
+    ],
+    [
+      28,
+      "affiliates",
+      "China",
+      "Beijing Stago Diagnosis Trading Co. Ltd",
+      "Champ City Building, Floor 11, No. 12 Taiyanggong Middle Road, Beijing 100028",
+      "Affiliate directory"
+    ],
+    [
+      29,
+      "affiliates",
+      "Asia East (Distribution Office)",
+      "Diagnostica Stago Hong Kong Ltd",
+      "Suite 1211, 12/F, 1111 King's Road, Taikoo Shing",
+      "Affiliate directory"
+    ],
+    [
+      30,
+      "affiliates",
+      "Germany",
+      "Stago Deutschland GmbH",
+      "Cecilienallee 6-7, 40474 Düsseldorf",
+      "Affiliate directory"
+    ],
+    [
+      31,
+      "affiliates",
+      "India",
+      "Stago India Private Ltd.",
+      "Units 1005-1008, 10th Floor, IRIS Tech Park, Sector 48, Sohna Road, Gurugram 122018",
+      "Affiliate directory"
+    ],
+    [
+      32,
+      "affiliates",
+      "Italy",
+      "Stago Italia S.R.L. unipersonale",
+      "Via Giovanni Antonio Amadeo 59, 20134 Milano",
+      "Affiliate directory"
+    ],
+    [
+      33,
+      "affiliates",
+      "Middle East (Distribution office)",
+      "Stago (Branch)",
+      "Phase 5, Office 5EA-501, Dubai Airport Free Zone, P.O. Box 293859, Dubai",
+      "Affiliate directory"
+    ],
+    [
+      34,
+      "affiliates",
+      "Portugal",
+      "Stago Portugal - Unipessoal, Lda.",
+      "Avenida do Forte 3, Edifício Suécia III, Piso -1, 2790-073 Carnaxide",
+      "Affiliate directory"
+    ],
+    [
+      35,
+      "affiliates",
+      "Saudi Arabia",
+      "Stago K.S.A.",
+      "4146 Al Imam Abdullah Ibn Saud Ibn Abdul Aziz Rd, Riyadh",
+      "Affiliate directory"
+    ],
+    [
+      36,
+      "affiliates",
+      "Spain",
+      "Diagnostica Stago S.L.U.",
+      "Plaza Europa 9-11, Planta 17, 08908 L'Hospitalet de Llobregat, Barcelona",
+      "Affiliate directory"
+    ],
+    [
+      37,
+      "affiliates",
+      "Switzerland",
+      "Stago CH S.A.",
+      "Sägereistrasse 20, 8152 Glattbrugg",
+      "Affiliate directory"
+    ],
+    [
+      38,
+      "affiliates",
+      "The Netherlands",
+      "Stago BNL B.V.",
+      "Kanaalpark 140, 2321 JV Leiden",
+      "Affiliate directory; repeated Belgium heading not counted again"
+    ],
+    [
+      39,
+      "affiliates",
+      "Turkey",
+      "Stago Türkiye",
+      "İçerenköy Mah., Bahçelerarası Sk. No 43, Kat 2, Mete Plaza, Ataşehir, Istanbul 34752",
+      "Affiliate directory"
+    ],
+    [
+      40,
+      "affiliates",
+      "United Kingdom",
+      "Diagnostica Stago UK Ltd",
+      "2 Theale Lakes Business Park, Moulden Way, Theale RG7 4GB",
+      "Affiliate directory"
+    ]
+  ]
+}
