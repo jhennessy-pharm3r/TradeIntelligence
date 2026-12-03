@@ -11,6 +11,7 @@ test('three exact historical FDA cohorts preserve separate component, subset, an
   assert.deepEqual(['component','component-subset','analyte','test-sample'].map(role=>reagentRows.filter(r=>r.association_role===role).length),[12,2,2,1]);
   const sample=reagentRows.find(r=>r.id==='neoptimal-sample');
   assert.equal(sample.association_role,'test-sample');
+  assert.equal(sample.source_locator,'PDF page 2 · III.B Indication(s) for Use');
   assert.match(sample.limit,/not a reagent ingredient/);
   assert.deepEqual(reagentRows.filter(r=>r.decision_id==='K061805').map(r=>r.product_family),Array(4).fill('STA Staclot dRVV Screen and Confirm (combined historical description)'));
   assert.ok(reagentRows.filter(r=>r.decision_id==='K061805').every(r=>r.limit.includes('describes Screen and Confirm together')));

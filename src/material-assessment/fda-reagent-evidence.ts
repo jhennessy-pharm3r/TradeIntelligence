@@ -212,7 +212,7 @@ const policy={
       "materialId": "human-plasma",
       "role": "test-sample",
       "page": 2,
-      "section": "Device Description",
+      "section": "III.B Indication(s) for Use",
       "decision": "K211485"
     }
   ]
