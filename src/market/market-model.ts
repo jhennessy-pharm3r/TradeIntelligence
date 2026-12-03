@@ -33,8 +33,17 @@ export function summarize(rows:Fact[]){
     add(maps.origin,origin,n);add(maps.company,fei,n);add(maps.product,code,n);
     add(maps.action,action,n);add(maps.category,category(code),n);add(maps.week,p+' '+week,n);
   }
-  const rank=(m:Map<string,number>):Rank[]=>[...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
-  return {total,refusal,origins:maps.origin.size,feis:maps.company.size,codes:maps.product.size,maps,ranks:{origin:rank(maps.origin),company:rank(maps.company),product:rank(maps.product),action:rank(maps.action),category:rank(maps.category),week:[...maps.week].sort((a,b)=>a[0].localeCompare(b[0]))}};
+  // Counters and origin geometry share these maps. Most routes do not render
+  // every ranking; defer order work until a chart or directory needs it.
+  const ordered:Partial<Record<keyof typeof maps,Rank[]>>={};
+  const rank=(key:keyof typeof maps):Rank[]=>ordered[key]??=Array.from(maps[key]).sort(
+    key==='week'?(a,b)=>a[0].localeCompare(b[0]):(a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+  const ranks={
+    get origin(){return rank('origin');},get company(){return rank('company');},
+    get product(){return rank('product');},get action(){return rank('action');},
+    get category(){return rank('category');},get week(){return rank('week');},
+  };
+  return {total,refusal,origins:maps.origin.size,feis:maps.company.size,codes:maps.product.size,maps,ranks};
 }
 export function csv(rows:Fact[],pin:string){
   const cell=(x:string|number)=>'"'+String(x).replace(/^[=+@\-\t\r]/,"'$&").replace(/"/g,'""')+'"';
