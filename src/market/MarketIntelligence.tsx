@@ -4,6 +4,7 @@ import {marketBoundaryCodes} from '../atlas/AtlasMap';
 import {AtlasRenderer} from '../atlas/AtlasRenderer';
 import {categories,periods,parseMarket,marketHref,facts,select,summarize,csv,type MarketFilter,type MarketIndex,type Month,type Rank,type Period} from './market-model';
 import './market.css';
+import {PageHeading} from '../ApplicationShell';
 const base=import.meta.env.BASE_URL+'data/';
 declare const __MARKET_INDEX_SHA256__: string|null;
 const cache=new Map<string,Promise<Month>>();
@@ -52,7 +53,7 @@ function MarketCohort({filter}:{filter:MarketFilter}){
   const visibleRecords=rows.filter(r=>!q||r.join(' ').toLowerCase().includes(q)||name(r[1]).toLowerCase().includes(q)||product(r[2]).toLowerCase().includes(q));
   const download=()=>{if(!index||!months)return;const url=URL.createObjectURL(new Blob([csv(rows,index.upstream)],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='pharm3r-fda-market-intersections.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
   return <div className="market-workspace">
-    <div className="market-hero"><div><p className="kicker">GLOBAL MARKET INTELLIGENCE · UNITED STATES</p><h1>Import exposure intelligence</h1><p>Explore reported manufacturers, FDA product codes, origins and regulatory actions across the selected pharmaceutical-related source cohort.</p></div><a className="market-button" href="#/overview">Stago enterprise intelligence ↗</a></div>
+    <PageHeading kicker="GLOBAL MARKET INTELLIGENCE · UNITED STATES" title="Import exposure intelligence" description="Explore reported manufacturers, FDA product codes, origins and regulatory actions across the selected pharmaceutical-related source cohort."><a className="market-button" href="#/overview">Stago enterprise intelligence ↗</a></PageHeading>
     <nav className="market-tabs" aria-label="Market workspaces">{links.map(([v,l])=><a key={v} href={marketHref({...filter,view:v})} aria-current={mode===v?'page':undefined}>{l}</a>)}</nav>
     {error?<div role="alert" className="notice">{error} No counts are published for the failed view. <button onClick={()=>retry(n=>n+1)}>Retry</button></div>:!index||!months?<p role="status">Loading the selected, integrity-checked market dataset…</p>:<>
       <div className="market-scope"><strong>Reviewed upstream data · not independent original-source replay</strong><span>{index.scope}</span></div>

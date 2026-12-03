@@ -1,0 +1,53 @@
+import type {MouseEventHandler,ReactNode,Ref} from 'react';
+import {topics,type Route,type Topic} from './model';
+import './application-shell.css';
+
+export const sections:Record<'overview'|Topic,string>={overview:'Executive brief',organization:'Organization',products:'Products & materials',trade:'Global trade',partners:'Trading partners',regulation:'Regulatory exposure',evidence:'Evidence library'};
+type CompanyPage=Route['page'];
+export type PrimaryPage=CompanyPage|'market'|'tariffs'|'tariff-reference';
+const companyPages=['overview',...topics] as const;
+const marketPages=['market','tariffs','tariff-reference'] as const;
+const labels:Record<PrimaryPage,string>={...sections,market:'Global market intelligence',tariffs:'Tariff reference','tariff-reference':'Historical schedules'};
+const scopeFor=(page:PrimaryPage)=>page==='market'?'Global market':page==='tariffs'||page==='tariff-reference'?'Tariff intelligence':'Diagnostica Stago';
+
+export function ApplicationShell({active,sectionHref,contextTitle,subPage=false,mainRef,mainLabelledBy,onMainClickCapture,children}:{
+  active:PrimaryPage; sectionHref:(page:CompanyPage)=>string; contextTitle?:string; subPage?:boolean;
+  mainRef?:Ref<HTMLElement>;mainLabelledBy?:string;onMainClickCapture?:MouseEventHandler<HTMLElement>;children:ReactNode;
+}){
+  const href=(page:PrimaryPage)=>companyPages.includes(page as CompanyPage)?sectionHref(page as CompanyPage):'#/'+page;
+  const navLink=(page:PrimaryPage)=><a key={page} href={href(page)} aria-current={page===active?(subPage?'location':'page'):undefined}>{labels[page]}</a>;
+  return <>
+    <a className="skip" href="#content" onClick={e=>{e.preventDefault();document.getElementById('content')?.focus();}}>Skip to content</a>
+    <div className={'frame app-shell'+(active==='market'||active==='tariffs'?' market-active':'')}>
+      <aside className="rail" aria-label="Workspace">
+        <a href={sectionHref('overview')} className="wordmark"><span className="brand-icon" aria-hidden="true">P</span><span>Pharm3r <small>GLOBAL TRADE INTELLIGENCE</small></span></a>
+        <label className="section-picker">Section<select value={active} onChange={e=>{location.hash=href(e.currentTarget.value as PrimaryPage);}}>
+          <optgroup label="Stago intelligence">{companyPages.map(page=><option key={page} value={page}>{labels[page]}</option>)}</optgroup>
+          <optgroup label="Market & tariffs">{marketPages.map(page=><option key={page} value={page}>{labels[page]}</option>)}</optgroup>
+        </select></label>
+        <nav aria-label="Main navigation">
+          <span className="app-nav-group" aria-hidden="true">Stago intelligence</span>
+          {companyPages.map(navLink)}
+          <span className="app-nav-group" aria-hidden="true">Market &amp; tariffs</span>
+          {marketPages.map(navLink)}
+        </nav>
+        <p className="rail-note">PUBLIC INTELLIGENCE EDITION<br/><strong>Public-data demonstration</strong></p>
+      </aside>
+      <div className="workspace">
+        <header className="app-masthead"><div className="app-location"><span>{scopeFor(active)}</span><span className="app-separator" aria-hidden="true">/</span><strong>{contextTitle??labels[active]}</strong></div><div className="badge">PUBLIC DATA PILOT</div></header>
+        <main id="content" ref={mainRef} aria-labelledby={mainLabelledBy} tabIndex={-1} onClickCapture={onMainClickCapture}>{children}</main>
+      </div>
+    </div>
+  </>;
+}
+
+export function PageHeading({kicker,title,description,titleRef,titleId,focusable=false,children}:{
+  kicker:string;title:string;description:string;titleRef?:Ref<HTMLHeadingElement>;titleId?:string;focusable?:boolean;children?:ReactNode;
+}){
+  return <div className="hero app-page-heading">
+    <p className="kicker">{kicker}</p>
+    <h1 id={titleId} ref={titleRef} tabIndex={focusable?-1:undefined}>{title}</h1>
+    <p className="page-description">{description}</p>
+    {children&&<div className="page-actions">{children}</div>}
+  </div>;
+}

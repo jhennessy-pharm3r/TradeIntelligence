@@ -4,6 +4,7 @@ import {parseRoute,routeHref} from './model';
 import {referenceHref,parseReferenceRoute,normalizeCode,isReferenceRoute,columns,chapterLink,loadUsitcReference,selectReference,
   type UsitcReference,type ReferenceRow,type ReferenceEdition} from './usitc-reference';
 import './trade-reference.css';
+import {ApplicationShell,PageHeading} from './ApplicationShell';
 
 const subscribe=(cb:()=>void)=>{window.addEventListener('hashchange',cb);return ()=>window.removeEventListener('hashchange',cb);};
 const hash=()=>location.hash;
@@ -68,13 +69,8 @@ function ReferencePage({current}:{current:string}){
     const target=referenceHref({edition:formEdition.id,code:exact,returnHref:route.returnHref?returnHref:''});
     if(target===current)finding.current?.focus();else location.hash=target;
   };
-  return <main className="trade-reference" aria-labelledby="usitc-title">
-    <a href={returnHref}>Back to Global trade</a>
-    <header className="trade-reference-hero">
-      <p className="kicker">U.S. SCHEDULE EVIDENCE · HISTORICAL SNAPSHOTS</p>
-      <h1 id="usitc-title" ref={header} tabIndex={-1}>Historical USITC reference</h1>
-      <p>Read selected statistical codes and their published source text. Company search and country filters do not apply here.</p>
-    </header>
+  return <ApplicationShell active="tariff-reference" sectionHref={page=>page==='trade'?returnHref:'#/'+page} contextTitle="Historical USITC reference" mainLabelledBy="usitc-title"><div className="trade-reference">
+    <PageHeading kicker="U.S. SCHEDULE EVIDENCE · HISTORICAL SNAPSHOTS" title="Historical USITC reference" titleId="usitc-title" titleRef={header} focusable description="Read selected statistical codes and their published source text. Company search and country filters do not apply here."><a className="atlas-view-link" href={returnHref}>Back to Global trade</a></PageHeading>
     <section className="notice" aria-label="Important reference limits">
       <strong>Not current tariff advice or a product classification.</strong>
       <p>Dates identify source editions, not legal applicability to an entry. Nothing here assigns a code to a company, product, or shipment, calculates amounts due, or determines origin, preference eligibility, government-agency flags or Chapter 99 applicability.</p>
@@ -101,7 +97,7 @@ function ReferencePage({current}:{current:string}){
       {row&&selected&&<ReferenceRecord db={data} edition={selected} row={row} headingRef={finding}/>}
       <footer><a href={archive} target="_blank" rel="noreferrer">Browse the official USITC historical archive (new tab)</a></footer>
     </>}
-  </main>;
+  </div></ApplicationShell>;
 }
 
 function ReferenceRecord({db,edition,row,headingRef}:{db:UsitcReference;edition:ReferenceEdition;row:ReferenceRow;headingRef:{current:HTMLHeadingElement|null}}){

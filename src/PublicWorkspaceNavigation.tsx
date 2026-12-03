@@ -1,4 +1,5 @@
 import {useEffect,useLayoutEffect,useRef,type MouseEvent,type ReactNode,type RefObject} from 'react';
+import {PageHeading} from './ApplicationShell';
 import {
   isPublicWorkspace,parsePublicWorkspace,publicWorkspaceEntries,publicWorkspaceOpenerKey,
   publicWorkspaceReturn,publicWorkspaceUrl,publicWorkspaces,type PublicWorkspace,type WorkspaceOrigin,
@@ -94,16 +95,13 @@ function cleanReturn(workspace:PublicWorkspace){
 export function PublicWorkspacePanel({workspace,title,peerEnabled,children}:{workspace:PublicWorkspace;title:RefObject<HTMLHeadingElement|null>;peerEnabled:boolean;children:ReactNode}){
   const info=publicWorkspaces[workspace];
   return <>
-    <div className="hero">
-      <p className="kicker">PUBLIC RESEARCH WORKSPACE</p>
-      <h1 ref={title} tabIndex={-1}>{info.title}</h1>
-      <p>{info.intro}</p>
-      <p><a className="atlas-view-link" href={cleanReturn(workspace)} rel="noreferrer">
+    <PageHeading kicker="PUBLIC RESEARCH WORKSPACE" title={info.title} description={info.intro} titleRef={title} focusable>
+      <a className="atlas-view-link" href={cleanReturn(workspace)} rel="noreferrer">
         {workspace==='material-assessment'?'Return to Products & materials':'Return to Regulatory exposure'}
       </a> {peerEnabled&&<a className="atlas-view-link" rel="noreferrer" href={publicWorkspaceUrl(window.location.href,workspace==='material-assessment'?'regulatory-sources':'material-assessment')}>
         {workspace==='material-assessment'?'Browse regulatory source coverage':'Open public material examples'}
-      </a>}</p>
-    </div>
+      </a>}
+    </PageHeading>
     {children}
   </>;
 }
