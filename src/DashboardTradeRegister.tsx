@@ -1,3 +1,4 @@
+import {StagoHistoricalTrade} from './stago-history/StagoHistoricalTrade';
 import {AnalyticalTable,type AnalyticalColumn} from './analytics/AnalyticalTable';
 import {dashboardRouteHref} from './dashboard-route';
 import {parseRoute,type Release,type Route} from './model';
@@ -16,9 +17,9 @@ export function DashboardTradeRegister({release,route,geography}:{release:Releas
   const rows=tradeRefusalRows(release,route).map(row=>({...row,detail:{
     ...row.detail,href:dashboardRouteHref(parseRoute(row.detail.href),geography),
   }}));
-  return <AnalyticalTable id="trade-fda-refusals" title="Published FDA refusal records" rows={rows} columns={columns}
+  return <><StagoHistoricalTrade/><AnalyticalTable id="trade-fda-refusals" title="Published FDA refusal records" rows={rows} columns={columns}
     empty="No FDA refusal line matches this evidence view. This is not evidence of absence."
     scope={{cohort:'canonical',grain:'One row per exact original-byte FDA refusal line',
       releaseId:release.releaseId,context:{evidenceJurisdiction:route.jurisdiction||null,pageSearchApplied:!!route.q},
-      limit:'The FDA jurisdiction is not shipment origin. Reported manufacturer FEI is not importer or destination, and no company shipment denominator is published.'}}/>;
+      limit:'The FDA jurisdiction is not shipment origin. Reported manufacturer FEI is not importer or destination, and no company shipment denominator is published.'}}/></>;
 }
