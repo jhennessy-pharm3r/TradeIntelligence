@@ -15,7 +15,7 @@ import urllib.error
 import urllib.request
 import zipfile
 
-from replay import COVERAGE_SHA256, UPSTREAM, load_pins, verify_archive
+from replay import COVERAGE_SHA256, UPSTREAM, MONTHS, UNKNOWN, load_pins, verify_archive
 
 MONTH = "2021-09"
 SIZE = 112877558
@@ -79,8 +79,12 @@ def manifest_inventory(path):
             if match:
                 periods.append(match.group(1))
     require(bool(periods) and len(periods)==len(set(periods)), "Invalid publisher archive inventory")
+    require(all(1 <= int(m[5:]) <= 12 for m in periods), "Invalid publisher archive inventory")
     return {"listedMonthCount":len(periods),"targetMonthListed":MONTH in periods,
-            "firstListedMonth":min(periods),"lastListedMonth":max(periods)}
+            "firstListedMonth":min(periods),"lastListedMonth":max(periods),
+            "listedMonths":sorted(periods),"addedSincePinnedCoverage":sorted(set(periods)-set(MONTHS)),
+            "absentSincePinnedCoverage":sorted(set(MONTHS)-set(periods)),
+            "notReplayedInPinnedCoverage":sorted(set(periods)-(set(MONTHS)-set(UNKNOWN)))}
 
 def classify(exc):
     if isinstance(exc, urllib.error.HTTPError):
@@ -95,8 +99,21 @@ def classify(exc):
               "Empty or incomplete publisher response","Invalid publisher archive inventory",
               "Publisher archive hash or size mismatch","Pinned coverage digest mismatch",
               "Target month absent from publisher inventory","Invalid FDA PDF",
-              "Unexpected PDF page count","PDF page evidence anchor mismatch")
-        if message in safe or re.fullmatch(r"Selected field mismatch at original CSV record \d+",message):
+              "Unexpected PDF page count","PDF page evidence anchor mismatch",
+              "Pinned upstream coverage digest mismatch","Period inventory mismatch",
+              "Archive inventory mismatch","Missing whole ZIP pin","Unexpected filer-only cohort",
+              "Member inventory mismatch","Projection receipt mismatch","Invalid projection row",
+              "Invalid or repeated observation locator","Global projected cohort mismatch",
+              "Selected counts do not match pinned member receipt","Whole ZIP size mismatch",
+              "Whole ZIP SHA-256 mismatch","Receipt member inventory mismatch",
+              "Original ZIP member inventory mismatch","Original compressed member mismatch",
+              "Original CSV schema mismatch","Selected-field schema mismatch",
+              "Selected source row rejected by original schema","Selected row identity mismatch",
+              "Original uncompressed member size/hash mismatch","Selected row locator absent from original member",
+              "Original member count reconciliation mismatch","Original archive count identity mismatch",
+              "Original archive totals mismatch","Invalid local member header","Truncated compressed member")
+        if (message in safe or re.fullmatch(r"Selected field mismatch at original CSV record \d+",message)
+                or re.fullmatch(r"Pinned projection Git blob mismatch: (?:20(?:1[6-9]|2[0-6])|receipt)\.json",message)):
             return {"status":"validation-failed","reason":message}
     return {"status":"failed","errorType":type(exc).__name__}
 
@@ -131,11 +148,12 @@ def main(output):
             try:
                 p=tmp/"coverage.json"
                 coverage=fetch(COVERAGE_URL,p)
+                results["coverage"]={"status":"downloaded",**coverage}
                 require(coverage["sha256"]==COVERAGE_SHA256,"Pinned coverage digest mismatch")
                 manifests,selected=load_pins(p,root/"src"/"trade-lines")
                 results["coverage"]={"status":"verified",**coverage}
             except Exception as exc:
-                results["coverage"]={"url":COVERAGE_URL,**classify(exc)}
+                results["coverage"]={**results.get("coverage",{"url":COVERAGE_URL}),**classify(exc)}
                 manifests=None
             stop_archive=False
             try:
