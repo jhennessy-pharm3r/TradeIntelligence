@@ -22,11 +22,12 @@ const results=[];
 try{
  for(let round=0;round<count;round++)for(const variant of (round%2?[1,0]:[0,1]))for(const width of [320,1440])for(const route of ['overview','evidence','vector-fixture']){
   const site=sites[variant],online=route==='vector-fixture';
-  const ctx=await browser.newContext({viewport:{width,height:900}});
+  const ctx=await browser.newContext({viewport:{width,height:900}, serviceWorkers:'block'});
   try{
    const p=await ctx.newPage(),cdp=await ctx.newCDPSession(p);
    const unexpected=new Set(),errors=[];
    p.on('pageerror',e=>errors.push(e.message));
+   await ctx.routeWebSocket('**/*',socket=>{unexpected.add('WebSocket');socket.close();});
    await ctx.route('**/*',r=>{
     const u=new URL(r.request().url());if(u.origin===site.origin)return r.continue();
     if(online&&u.origin===provider&&u.pathname==='/styles/positron')return r.fulfill({json:style,headers:{'access-control-allow-origin':'*'}});
