@@ -1,12 +1,13 @@
 import {expect,test} from '@playwright/test';
 
 for(const width of [1440,320]){
-  test(width+'px Trade analytical comparisons preserve publication grain and receipt drill-down offline',async({page,context})=>{
+  test(width+'px Trade analytical comparisons preserve publication grain and receipt drill-down offline',async({page,context,baseURL})=>{
+    const origin=new URL(baseURL!).origin;
     const requested:string[]=[];
     await context.route('**/*',route=>{
       const url=new URL(route.request().url());
       requested.push(url.href);
-      return url.origin==='http://127.0.0.1:4173'?route.continue():route.abort();
+      return url.origin===origin?route.continue():route.abort();
     });
     await page.setViewportSize({width,height:900});
     await page.goto('/#/trade?country=US');
@@ -46,29 +47,51 @@ for(const width of [1440,320]){
     await expect(issue('April 2025').getByRole('link',{name:'Open original revision notice (new tab)'}))
       .toHaveAttribute('href','https://www.bea.gov/sites/default/files/2025-06/trad0425.pdf#page=5');
 
-    await archive.locator('summary').press('Enter');
-    await expect(archive).toContainText('67 of 130 listed archive months');
-    await expect(archive).toContainText('63 listed months remain unknown, not zero');
+    await archive.locator(':scope > summary').press('Enter');
+    await expect(archive).toContainText('128 of 130 listed archive months');
+    await expect(archive).toContainText('2 listed months remain unknown, not zero');
     await expect(year).toHaveValue('2026');
     const heat=archive.getByRole('list',{name:'2026 archive status heatmap'});
     await expect(heat.getByRole('listitem')).toHaveCount(12);
     await expect(heat.getByText('Not listed',{exact:true})).toHaveCount(2);
     await expect(heat.getByRole('button',{name:/November 2026/})).toHaveCount(0);
-    const oct=heat.getByRole('button',{name:'October 2026: Upstream member receipts only'});
+    const oct=heat.getByRole('button',{name:'October 2026: Upstream ZIP and member receipts'});
     await oct.press('Enter');
     await expect(oct).toHaveAttribute('aria-pressed','true');
     const single=archive.getByRole('table',{name:'October 2026 archive receipt status'});
     await expect(single.getByRole('row')).toHaveCount(2);
     await expect(single).toContainText('4 member receipts');
-    const jan=heat.getByRole('button',{name:/^January 2026: Unknown/});
-    await jan.click();
-    await expect(jan).toHaveAttribute('aria-pressed','true');
-    const unknown=archive.getByRole('table',{name:'January 2026 archive receipt status'});
-    await expect(unknown).toContainText('Unknown (no verified upstream receipt)');
-    await expect(unknown).not.toContainText('0 member receipts');
     await archive.getByRole('button',{name:'Show all 2026 listed months'}).press('Enter');
-    await expect(jan).toBeFocused();
+    await expect(oct).toBeFocused();
     await expect(archive.getByRole('table',{name:'2026 archive months in the pinned inventory'}).getByRole('row')).toHaveCount(11);
+    for(const [value,label] of [['2021','July 2021'],['2025','March 2025']]){
+      await year.selectOption(value);
+      const tile=archive.getByRole('button',{name:label+': Unknown (no verified upstream receipt)'});
+      await tile.press('Enter');
+      const unknown=archive.getByRole('table',{name:label+' archive receipt status'});
+      await expect(unknown).toContainText('Unknown (no verified upstream receipt)');
+      await expect(unknown).not.toContainText('0 member receipts');
+      await archive.getByRole('button',{name:'Show all '+value+' listed months'}).press('Enter');
+      await expect(tile).toBeFocused();
+    }
+    await year.selectOption('2024');
+    for(const label of ['October 2024','November 2024']){
+      await archive.getByRole('button',{name:label+': Upstream ZIP and member receipts; repeated member payload reported'}).press('Enter');
+      await expect(archive.getByRole('table',{name:label+' archive receipt status'})).toContainText('Repeated member payload across October and November 2024');
+    }
+    const counts=archive.getByText('ImportDemo archive-scoped counts',{exact:true});
+    await expect(archive.getByText(/ImportDemo reported 618,060,224 scanned rows/)).toBeHidden();
+    await counts.press('Enter');
+    await expect(archive.getByText(/13,239 manufacturer-FEI-selected lines, and 2,257 separate manufacturer-name-review lines/)).toBeVisible();
+    await expect(archive.getByText(/They do not count unique lines, shipments/)).toBeVisible();
+    const historical=archive.getByText('Historical ImportDemo receipt snapshot',{exact:true});
+    await expect(archive.getByText(/snapshot had 67 of 130/)).toBeHidden();
+    await historical.press('Enter');
+    await expect(archive.getByText(/snapshot had 67 of 130/)).toBeVisible();
+    await expect(archive.getByRole('link',{name:'Open historical pinned ImportDemo receipt (new tab)'}))
+      .toHaveAttribute('href',/d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf/);
+    await expect(archive.getByRole('link',{name:'Open current pinned ImportDemo receipt (new tab)'}))
+      .toHaveAttribute('href',/ea81fd570c6f4cadd8531dc827f17dcda5f76f5b/);
     await year.press('Home');
     await expect(year).toHaveValue('2016');
     await expect(archive.getByRole('table',{name:'2016 archive months in the pinned inventory'}).getByRole('row')).toHaveCount(13);
@@ -79,7 +102,7 @@ for(const width of [1440,320]){
     await expect(page).toHaveURL('#/trade?country=FR');
     await expect(market.getByRole('status')).toContainText('National figures are hidden');
     await expect(market.getByRole('figure')).toHaveCount(0);
-    await expect(archive).toContainText('67 of 130 listed archive months');
+    await expect(archive).toContainText('128 of 130 listed archive months');
     await page.goBack();
     await expect(page).toHaveURL('#/trade?country=US');
     await expect(choice('Same month across releases')).toBeChecked();

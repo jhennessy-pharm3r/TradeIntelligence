@@ -1,0 +1,33 @@
+name: Bounded original source replay
+on:
+  push:
+    branches: ['dot/takeover-integrated-trade-workspaces']
+    paths:
+      - '.github/workflows/bounded-original-source-replay.yml'
+      - 'lanes/g-shipment-original-replay/acquire_one.py'
+      - 'lanes/g-shipment-original-replay/replay.py'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Install Ubuntu PDF inspection tools if missing
+        run: |
+          if ! command -v pdfinfo >/dev/null || ! command -v pdftotext >/dev/null; then
+            sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils || echo "PDF tools unavailable; PDF validation will fail closed"
+          fi
+      - name: Reconcile exact projection and replay bounded public FDA sources
+        run: python3 -B lanes/g-shipment-original-replay/acquire_one.py --receipt "$RUNNER_TEMP/public-source-receipt.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: public-source-receipt
+          path: ${{ runner.temp }}/public-source-receipt.json
+          if-no-files-found: error
+          retention-days: 7

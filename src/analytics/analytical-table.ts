@@ -131,6 +131,14 @@ function publicDetail(href:string|undefined,rowId:string,datasetId:string,cohort
     safe.set('at-products-observation',rowId);
     return path+'?'+safe.toString();
   }
+  const shipment=p.getAll('at-shipment-line');
+  if(shipment.length){
+    // Only the exact public, dataset-produced observation ID is exported.
+    if(path!=='#/trade'||cohort!=='supporting'||datasetId!=='shipment-line-observations'||p.has('record')||
+      shipment.length!==1||shipment[0]!==rowId||!/^FDA-STAGO-[a-f0-9]{16}$/.test(rowId))return null;
+    safe.set('at-shipment-line',rowId);
+    return path+'?'+safe.toString();
+  }
   const gaps=p.getAll('at-coverage-gap');
   if(gaps.length){
     const views=p.getAll('at-view');

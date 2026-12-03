@@ -1,0 +1,40 @@
+{
+  "schema": "fda-original-archive-replay-witness.v1",
+  "upstreamCommit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+  "coverageSha256": "17cd21a99abd66aa5c0ce48f2bb68cbaa13437802f12949f221c13a7f6d69379",
+  "scope": "Direct original ZIP/member bytes and pinned selected-field correspondence; not independent selection recall, reuse clearance, ownership, product identity, compliance or physical shipment evidence.",
+  "acquisition": {
+    "run": "https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47124613337",
+    "head": "b47988405277fe10585eea122b25d6f334bf43e1",
+    "artifactId": 15732595103,
+    "artifactZipSha256": "65a5d959df9156082c43ac5c56e8f305d8a7da9d256fb642d4da70ba0b6dd6b1",
+    "conclusion": "success",
+    "projectionTreeMatches": true,
+    "projectionCheckoutMatches": true
+  },
+  "archives": [
+    {
+      "month": "2021-09",
+      "sourceUrl": "https://datadashboard.fda.gov/content/sdata/Shipment-Details-2021-09.zip",
+      "retrievedAt": "2026-12-03T14:18:01.549408+00:00",
+      "httpStatus": 200,
+      "archiveBytes": 112877558,
+      "archiveSha256": "f62b11fb64d126bd2b8eb8a608461a783102ee7f30439b60ed4e37f18971429b",
+      "membersChecked": 4,
+      "ancillaryNonCsvMembers": 0,
+      "zipCommentCount": 0,
+      "rowsScanned": 3873365,
+      "rowsAccepted": 3873365,
+      "rowsRejected": 0,
+      "unmatched": 3873257,
+      "feiSelected": 98,
+      "nameReview": 10,
+      "selectedFieldLocatorsChecked": 108
+    }
+  ],
+  "independentSelectionRecall": false,
+  "independentReview": false,
+  "reuseCleared": false,
+  "canonicalAdmissions": 0,
+  "runtimePublication": false
+}
