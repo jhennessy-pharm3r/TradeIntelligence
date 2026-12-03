@@ -1,5 +1,16 @@
 # Next phase status — operational resume tracker
 
+### December 3, 21:35 UTC — active release and parallel evidence checkpoint
+
+[Stage-only 47207833345](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47207833345) was queued from `6d1eb89401e831ff74122cec3b0179bf34403ac0`; its workflow fails closed and is waiting for exact main [Quality 47206985995](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47206985995). No deploy request. Independent local artifact candidate SHA-256 is `09ec786d99b25624e30d899503d8974e61e251b3055b37cb888b33f6ea165421`. Next: compare stage job digest and nine source-*asset* hashes (including unchanged pinned data), request the exact reviewed deploy, check served marker/assets then affected routes in browser at desktop/mobile. Owner replaced 15-minute cadence with every 20 minutes.
+
+| Lane | New measured candidate evidence | Next gate |
+|---|---|---|
+| C02 | [#315](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/315) superseding head `bd188dc05933f39a677676785819dbb6666743cc`. One Bray public planning case from CC BY national data; Council sources link-only. Earlier issuer text excluded. Dated Franconville statement is operator-attributed evidence, not confirmed site closure or FEI crosswalk. | Re-review exact new head/tree and run hosted Quality. |
+| C03 | [#316](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/316) exact `024e9f2091459f2b9f4e79a152e4f5ee138c758a`, official dashboard and gap archives returned 403 from this environment. 80 role-specific unsearched cells retain unknown; metadata validator 10 tests. | Review/CI and preserve distinct source-access statuses. No new import records. |
+| C04 | [#314](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/314) source replay reproduced independently: 465 raw → 457 occurrences / 386 per-side tuple keys / 384 exact matches. Two keys held on each side. Dependent [#317](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/317) attaches the coverage explanation to the existing directory and fixes source-panel mobile overflow. | Exact CI/review #314 before retargeting #317. No original label identity admission. |
+| C08 | [#318](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/318) exact `947744f5d97e83b0068ca8214f86b4b542bf94be`; 335 model and 3 production Chromium tests. Market warm filter p95 from 661.4 to 263.2 ms in a desktop local lab (20 interactions/build); bundle/startup targets still open. | Exact branch and integrated re-review/Quality, independently of active release. |
+
 **Mandate:** [DEVELOPMENT_MANDATE.md](DEVELOPMENT_MANDATE.md) · [Master issue #1](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1) · [Detailed release history](STATUS.md)
 **Baseline inspected:** 2026-12-03, main `9c80463ac428393f2daa440f991038a3bec1d78f` (before this original-source audit checkpoint).
 **Overall:** IN PROGRESS — public demo; not final client-ready V1.
