@@ -55,7 +55,11 @@ for(const width of [320,1440])test('source coverage from the production route at
  const [file]=await Promise.all([page.waitForEvent('download'),register.getByRole('button',{name:'Download source JSON'}).press('Enter')]);
  const payload=JSON.parse(readFileSync((await file.path())!,'utf8'));
  expect(payload.sources.map((r:{id:string})=>r.id)).toEqual(['ca-customs-tariff','ca-licence-reference','ca-mdall','ca-mdel-index']);
- expect(payload.sources.every((r:{effectiveFrom:string|null})=>r.effectiveFrom===null)).toBe(true);
+ expect(payload.sources.every((r:{effectiveFrom:string|null;receipt_url:string})=>r.effectiveFrom===null&&/\/blob\/[a-f0-9]{40}\//.test(r.receipt_url))).toBe(true);
+ const [csvFile]=await Promise.all([page.waitForEvent('download'),register.getByRole('button',{name:'Download source CSV'}).press('Enter')]);
+ const csv=readFileSync((await csvFile.path())!,'utf8');
+ expect(csv.trimEnd().split('\r\n')).toHaveLength(payload.sources.length+1);
+ for(const row of payload.sources)expect(csv).toContain('"'+row.receipt_url+'"');
  const input=register.getByLabel('Search public source metadata');
  await input.fill('PRIVATE-SENTINEL-WITH-NO-REVIEWED-MATCH');
  await expect(register.getByText(/No reviewed sources match/)).toBeVisible();

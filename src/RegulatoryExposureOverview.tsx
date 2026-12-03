@@ -3,7 +3,7 @@ import type {Release} from './model';
 import type {PublicMaterialExample,PublicMaterialSource} from './material-assessment/material-assessment';
 import {regulatorySourceRows} from './regulatory-source-register-data';
 import {coverage,jurisdictions,sourceReceiptUrl,type SourceRow} from './regulatory-source-register';
-import {coverageFamilyMatrix,exposureSummary,filterExposureSources,regulatoryFamilies,sourceFamilies,exposureInvestigationExport,exposureInvestigationCsv} from './regulatory-exposure-overview';
+import {coverageFamilyMatrix,exposureSummary,filterExposureSources,regulatoryFamilies,sourceFamilies,exposureInvestigationExport,exposureInvestigationCsv,latestReviewedSources} from './regulatory-exposure-overview';
 import {materialRegisterHrefForRef} from './material-evidence';
 import {publicWorkspaceUrl} from './public-workspaces';
 import './regulatory-exposure-overview.css';
@@ -38,7 +38,7 @@ export function RegulatoryExposureOverview({release,examples,source}:{release:Re
     document.body.append(a);a.click();a.remove();window.setTimeout(()=>URL.revokeObjectURL(url),5000);
   };
   const matrix=useMemo(()=>coverageFamilyMatrix(filterExposureSources(regulatorySourceRows,jurisdiction,'','',false)),[jurisdiction]);
-  const latest=regulatorySourceRows.filter(r=>r.reviewedOn).sort((a,b)=>(b.reviewedOn??'').localeCompare(a.reviewedOn??'')).slice(0,6);
+  const latest=useMemo(()=>latestReviewedSources(regulatorySourceRows,jurisdiction),[jurisdiction]);
   const open=(next:Panel,opts:{family?:string;status?:string;priority?:boolean;resetJurisdiction?:boolean}={})=>{
     setPanel(next);if(opts.resetJurisdiction)setJurisdiction('');setFamily(opts.family??'');setStatus(opts.status??'');setPriority(!!opts.priority);
     requestAnimationFrame(()=>panelHeading.current?.focus());
@@ -66,7 +66,7 @@ export function RegulatoryExposureOverview({release,examples,source}:{release:Re
         <button type="button" className="rex-investigation" onClick={()=>open('gaps',{priority:true,resetJurisdiction:true})}><strong>{summary.priority.length} P0 source reviews</strong><span>Inspect evidence limits, source rights and missing scope.</span></button>
         <button type="button" className="rex-investigation" onClick={()=>open('materials')}><strong>Confirm material identity and composition</strong><span>Keep exact REF, general material names and generic examples separate.</span></button>
         <button type="button" className="rex-investigation" onClick={()=>open('assessments')}><strong>Resolve applicability inputs</strong><span>Intended use, origin, jurisdiction, date and verified rule conditions remain necessary.</span></button>
-        <button type="button" className="rex-investigation" onClick={()=>open('updates')}><strong>Review source updates</strong><span>{latest.length} most recent recorded reviews shown; not effective dates.</span></button></div></div>
+        <button type="button" className="rex-investigation" onClick={()=>open('updates')}><strong>Review source updates</strong><span>{latest.length} most recent recorded reviews in {jurisdiction?jurisdictions[jurisdiction as keyof typeof jurisdictions]:'all reviewed jurisdictions'}; not effective dates.</span></button></div></div>
     <div className="rex-panel" aria-labelledby={id+'panel'}>
       <div className="rex-heading"><h3 id={id+'panel'} ref={panelHeading} tabIndex={-1}>{title}</h3>
         <a rel="noreferrer" href={publicWorkspaceUrl(window.location.href,'regulatory-sources')}>Open full source register</a></div>
@@ -84,7 +84,7 @@ export function RegulatoryExposureOverview({release,examples,source}:{release:Re
       {panel==='assessments'&&<><p className="rex-empty"><strong>Not assessed.</strong> The current public release contains no admitted product-specific material-to-rule assessment table. Generic source references do not establish a requirement, authorization or noncompliance.</p>
         <h4>Inputs required before evaluating applicability</h4><div className="rex-material-list">{['Exact product/variant and original component evidence','Substance identifier, composition and origin where relevant','Documented intended use and activity','Actual jurisdiction and assessment date','Verified legal provision, conditions, exclusions and effective interval','Qualified specialist review where required'].map(x=><div key={x}><strong>{x}</strong><span>Missing or not verified at the required assessment grain</span></div>)}</div>
         <a href={publicWorkspaceUrl(window.location.href,'material-assessment')} rel="noreferrer">Review admitted public material examples</a></>}
-      {panel==='updates'&&<><p>No legal-change event or effective-date transition is established by these source metadata dates. The latest recorded reviews are a separate research activity measure.</p><SourceList rows={latest}/></>}
+      {panel==='updates'&&<><p>No legal-change event or effective-date transition is established by these source metadata dates. The latest recorded reviews are a separate research activity measure. This list follows the source jurisdiction, not family, coverage or P0 filters.</p><p role="status">{latest.length} recent source reviews in {jurisdiction?jurisdictions[jurisdiction as keyof typeof jurisdictions]:'all reviewed jurisdictions'}.</p><SourceList rows={latest}/></>}
     </div>
   </section>;
 }

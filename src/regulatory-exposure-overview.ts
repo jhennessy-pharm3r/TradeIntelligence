@@ -53,6 +53,12 @@ export function filterExposureSources(sources:readonly SourceRow[],jurisdiction:
     (!status||(status==='gap'?r.coverage!=='replayed':r.coverage===status))&&(!priorityOnly||r.priority==='P0'));
 }
 
+/** Recent project source reviews within the selected jurisdiction, not legal-change events. */
+export function latestReviewedSources(sources:readonly SourceRow[],jurisdiction:string){
+  return filterExposureSources(sources,jurisdiction,'','').filter(r=>r.reviewedOn!==null)
+    .sort((a,b)=>b.reviewedOn!.localeCompare(a.reviewedOn!)||a.id.localeCompare(b.id)).slice(0,6);
+}
+
 export type ExposureQueueFilter={jurisdiction:string;family:string;status:string;priorityOnly:boolean};
 // Recompute from the validated public catalogue rather than trusting displayed row IDs.
 export function exposureInvestigationExport(sources:readonly SourceRow[],releaseId:string,filter:ExposureQueueFilter){

@@ -45,7 +45,9 @@ test('downloads accept exact public IDs only, omit search and extra fields, and 
  const out=sourceExport([{...r,private:des}],['ca-mdall','not-reviewed',des,'ca-mdall']);
  const exported=JSON.parse(out.json);
  assert.equal(out.count,1);assert.equal(exported.sources.length,1);
- assert.deepEqual(Object.keys(exported.sources[0]),fields);
+ assert.deepEqual(Object.keys(exported.sources[0]),[...fields,'receipt_url']);
+ assert.equal(exported.sources[0].receipt_url,sourceReceiptUrl(r.receipt));
+ assert.ok(out.csv.includes('"'+sourceReceiptUrl(r.receipt)+'"'));
  assert.equal(exported.sources[0].effectiveFrom,null);assert.equal(exported.sources[0].edition,null);
  assert.doesNotMatch(out.json+out.csv,/PRIVATE ANALYST QUERY|not-reviewed/);
  assert.match(sourceExport([{...r,title:'  =2+2'}],[r.id]).csv,/"'  =2\+2"/);
@@ -90,4 +92,14 @@ test('priority gap metadata reconciles to the immutable publisher receipt withou
   assert.equal(row.coverage,'index');assert.equal(row.automation,'manual');
   assert.deepEqual([row.effectiveFrom,row.effectiveThrough],[null,null]);
  }
+});
+
+test('source register spreadsheet guard handles Unicode formula prefixes and preserves exact JSON facts',()=>{
+ const r=byId('ca-mdall');
+ for(const title of ['\u200b =2+2','\u202e@value','＝2+2','\tplain','\nleading','＋42','－1','＠foo']){
+  const out=sourceExport([{...r,title}],[r.id]);
+  assert.ok(out.csv.includes('"\''+title+'"'));
+  assert.equal(JSON.parse(out.json).sources[0].title,title);
+ }
+ assert.throws(()=>sourceExport([{...r,receipt:'lanes/not-reviewed/receipt.json'}],[r.id]),/No reviewed receipt pin/);
 });
