@@ -1,0 +1,73 @@
+{
+  "retrievedOnUtc": "2026-12-03",
+  "ukRegister": {
+    "companyNumber": "04524238",
+    "registeredName": "TCOAG UK LIMITED",
+    "incorporatedOn": "2002-09-02",
+    "statusAtCapture": "Dissolved",
+    "dissolvedOn": "2013-12-24",
+    "priorName": {
+      "name": "TRINITY BIOTECH (UK SALES) LIMITED",
+      "periodFrom": "2002-09-02",
+      "periodTo": "2010-06-09"
+    }
+  },
+  "indexEvents": [
+    {
+      "indexType": "RESOLUTIONS",
+      "indexedFilingDate": "2010-06-09",
+      "resolutionDate": "2010-05-04"
+    },
+    {
+      "indexType": "CONNOT",
+      "indexedFilingDate": "2010-06-09"
+    },
+    {
+      "indexType": "GAZ1(A)",
+      "indexedFilingDate": "2013-09-10"
+    },
+    {
+      "indexType": "GAZ2(A)",
+      "indexedFilingDate": "2013-12-24"
+    }
+  ],
+  "sellerReportedContext": {
+    "filer": "Trinity Biotech plc",
+    "closingAnnouncementDate": "2010-05-05",
+    "productLineEffectiveDateReportedInJulyResults": "2010-04-30",
+    "julyResultsAnnouncementDate": "2010-07-29",
+    "taxItemTransferDateReportedInFY2010": "2010-04-30",
+    "exactUKShareTransferOrLegalClosingDate": null,
+    "exactUKBuyerIdentifier": null,
+    "sellerReportIdentifierJoinEstablished": false
+  },
+  "companiesHouseReuse": "https://www.gov.uk/government/publications/companies-house-accreditation-to-information-fair-traders-scheme/public-task-copyright-and-crown-copyright",
+  "secReuse": "https://www.sec.gov/about/webmaster-frequently-asked-questions",
+  "officialLinks": [
+    {
+      "fileName": "overview.html",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/04524238",
+      "locator": "Overview company-number/status/creation/cessation and previousNameTable"
+    },
+    {
+      "fileName": "history.html",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/04524238/filing-history",
+      "locator": "Exact rows RESOLUTIONS (RES15), CONNOT, GAZ1(A), GAZ2(A)"
+    },
+    {
+      "fileName": "closing.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/888721/000095012310045235/c00481e6vk.htm",
+      "locator": "Form 6-K first press release, dated 5 May 2010; opening paragraph"
+    },
+    {
+      "fileName": "july.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/888721/000095012310070156/c03995e6vk.htm",
+      "locator": "Form 6-K press release dated 29 July 2010; Quarter 2 Results revenue paragraphs 1 and 4"
+    },
+    {
+      "fileName": "fy2010.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/888721/000095012311035540/c15519e20vf.htm",
+      "locator": "FY 2010 Form 20-F, financial statements Note 9(b), paragraph on carried-forward losses"
+    }
+  ]
+}

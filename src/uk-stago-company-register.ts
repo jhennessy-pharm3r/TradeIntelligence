@@ -1,4 +1,5 @@
 import local from '../lanes/b-c-i-uk-stago-reader/runtime.json' with {type:'json'};
+import historical from './uk-tcoag-historical.runtime.json' with {type:'json'};
 import type {Route} from './model.ts';
 
 export function ukStagoEvidenceMode(route:Route){
@@ -15,4 +16,13 @@ export function ukStagoEvidence(route:Route){
     company.incorporationDate,index.filingCategoryCode,certificate.companyNumberAsPrinted,
     ...company.registeredSic.flatMap(({code,labelAsDisplayed})=>[code,labelAsDisplayed])];
   return (!q||terms.some(v=>v.toLowerCase().includes(q)))?local:undefined;
+}
+
+export const ukHistoricalStagoKey=historical.ukRegister.companyNumber;
+
+export function ukHistoricalStagoEvidence(route:Route){
+  if(ukStagoEvidenceMode(route)!=='support')return;
+  const {companyNumber,registeredName,priorName}=historical.ukRegister;
+  const q=route.q.trim().toLowerCase();
+  if([companyNumber,registeredName.toLowerCase(),priorName.name.toLowerCase()].includes(q))return historical;
 }

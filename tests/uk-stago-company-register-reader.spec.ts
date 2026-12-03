@@ -59,6 +59,8 @@ test('UK reader never appears in France/Pakistan scopes, record routes, partners
     ['/organization?country=PK','Pakistan supporting source evidence'],
     ['/organization?country=GB&record=05335357',''],
     ['/partners?country=GB',''],['/evidence?q=05335357&country=GB',''],
+    ['/organization?q=04524238&country=US',''],['/organization?country=GB&record=04524238',''],
+    ['/evidence?q=04524238&country=GB',''],
   ]){
     await page.goto('/#'+url);
     await expect(page.getByRole('heading',{name:/Findings you can verify|Public evidence records/})).toBeVisible();
@@ -68,3 +70,63 @@ test('UK reader never appears in France/Pakistan scopes, record routes, partners
   await expect(page.getByRole('button',{name:/Download CSV/})).toBeDisabled();
   await expect(page.getByRole('button',{name:/Download JSON/})).toBeDisabled();
 });
+
+for(const width of [320,1440]){
+  test(`${width}px historical UK exact drill, role dates and Back stay offline and separate`,async({page,context},info)=>{
+    const outbound:string[]=[];
+    const errors:string[]=[];
+    page.on('pageerror',x=>errors.push(x.message));
+    await context.route('**/*',r=>{
+      const u=new URL(r.request().url());
+      if(u.hostname==='127.0.0.1')return r.continue();
+      outbound.push(u.href);return r.abort();
+    });
+    await page.setViewportSize({width,height:900});
+    await page.goto('/#/organization?country=GB');
+    const reader=page.getByRole('region',{name:'United Kingdom company register evidence'});
+    const opener=reader.getByRole('link',{name:'View historical TCOAG UK register evidence (04524238)'});
+    const old=reader.getByRole('article',{name:'TCOAG UK LIMITED',exact:true});
+    const peer=reader.getByRole('article',{name:'DIAGNOSTICA STAGO UK LTD',exact:true});
+    await expect(peer).toBeVisible();
+    await context.setOffline(true);
+    await opener.press('Enter');
+    await expect(page).toHaveURL(/organization\?q=04524238&country=GB$/);
+    await expect(old.getByRole('heading',{name:'TCOAG UK LIMITED',exact:true})).toBeFocused();
+    await expect(peer).toHaveCount(0);
+    const value=(label:string)=>old.getByText(label,{exact:true}).and(old.locator('dt')).locator('xpath=following-sibling::dd[1]');
+    await expect(value('Company number')).toHaveText('04524238');
+    const captured=value('Companies House status at capture');
+    await expect(captured).toHaveText('Dissolved · captured 2026-12-03 UTC');
+    await expect(captured.locator('time')).toHaveAttribute('datetime','2026-12-03');
+    await expect(old.locator('time[datetime="2026-12-03"]')).toHaveCount(1);
+    for(const label of ['Name-change notice filed','Dissolved / final notice indexed','Closing announcement',
+      'Effective date reported for the product-line divestiture','Separate annual-report tax-accounting transfer'])
+      await expect(value(label)).not.toContainText('2026-12-03');
+    await expect(value('Name-change resolution (index description)')).toHaveText('2010-05-04');
+    await expect(value('Name-change notice filed')).toHaveText('2010-06-09');
+    await expect(value('Dissolved / final notice indexed')).toHaveText('2013-12-24');
+    await expect(value('Closing announcement')).toContainText('2010-05-05');
+    await expect(value('Effective date reported for the product-line divestiture')).toContainText('2010-04-30');
+    await expect(value('Separate annual-report tax-accounting transfer')).toContainText('Not the exact legal closing date');
+    await expect(old.getByRole('link',{name:/July 29 results/})).toHaveAttribute('href',/000095012310070156\/c03995e6vk.htm$/);
+    await expect(old.locator('a[href$=".pdf"],a[href*="exv10wc"],a[href*="/officers/"]')).toHaveCount(0);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await old.screenshot({path:info.outputPath('tcoag-uk-'+width+'.png')});
+    await page.goBack();
+    await expect(opener).toBeFocused();
+    await expect(peer).toBeVisible();
+    await page.goForward();
+    await expect(old).toBeVisible();
+    const q=page.getByRole('search').getByLabel('Search published evidence');
+    await q.fill('05335357');await q.press('Enter');
+    await expect(peer).toBeVisible();
+    await expect(old).toHaveCount(0);
+    await expect(peer.getByText('Companies House status at capture',{exact:true})).toHaveCount(0);
+    for(const wrong of ['4524238','0452423','TCOAG','2010-04-30']){
+      await q.fill(wrong);await q.press('Enter');
+      await expect(reader).toContainText('No selected UK register records match this search');
+    }
+    expect(outbound).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+}
