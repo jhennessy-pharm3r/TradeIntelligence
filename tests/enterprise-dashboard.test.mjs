@@ -60,10 +60,14 @@ test('atlas geography is distinct from exact canonical jurisdiction and never le
 test('six executive business indicators are scoped and distinguish measured counts from unknown',()=>{
   const all=scope('#/overview').decisionMetrics;
   assert.deepEqual(all.map(m=>[m.topic,m.value,m.status??null]),[
-    ['organization',7,null],['products',30,null],['trade',null,'Not measured'],
+    ['organization',7,null],['products',30,null],['trade',13239,null],
     ['partners',null,'Not verified'],['regulation',null,'Not assessed'],['evidence',50,null],
   ]);
-  assert.match(all.find(m=>m.topic==='trade').note,/2 published FDA refusal lines/);
+  assert.match(all.find(m=>m.topic==='trade').note,/2 published FDA refusal lines are separate/);
+  assert.equal(all.find(m=>m.topic==='trade').unit,'FEI-selected FDA line observations');
+  assert.match(all.find(m=>m.topic==='trade').note,/128\/131 publisher months with receipts/);
+  assert.match(all.find(m=>m.topic==='trade').note,/Company shipments, ownership and refusal rates not measured/);
+  assert.equal(scope('#/trade').metrics.find(m=>m.id==='trade-receipts').unit,'of 131 currently listed');
   const refusal=scope('#/overview?q=3009022753&country=US').decisionMetrics;
   assert.deepEqual(refusal.map(x=>x.value),[0,0,null,null,null,1]);
   assert.match(refusal.find(m=>m.topic==='trade').note,/1 published FDA refusal line/);
