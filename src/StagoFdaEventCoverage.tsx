@@ -1,4 +1,4 @@
-import summary from './stago-fda-event-coverage.runtime.json' with {type:'json'}';
+import summary from './stago-fda-event-coverage.runtime.json' with {type:'json'};
 import type {Route} from './model';
 
 export function StagoFdaEventCoverage({route}:{route:Route}){
