@@ -3,12 +3,31 @@ import type {Release,Route} from './model';
 import data from './stago-listing-directory.runtime.json' with {type:'json'};
 import {selectListingDirectory} from './stago-listing-directory';
 const cols:AnalyticalColumn[]=[{key:'label',label:'Proprietary name as filed',primary:true},{key:'establishment',label:'Registration establishment'},{key:'fei',label:'Reported FEI'},{key:'country',label:'Filed facility country'},{key:'code',label:'FDA product code'},{key:'application',label:'Reported application'},{key:'registration',label:'Registration number',defaultVisible:false},{key:'created',label:'Source creation dates',defaultVisible:false},{key:'roles',label:'Reported registration roles',defaultVisible:false},{key:'source_rows',label:'Pinned listing source row ordinals',defaultVisible:false},{key:'index_row',label:'Pinned product-index row ordinal',defaultVisible:false},{key:'occurrences',label:'Expanded observations',defaultVisible:false}];
+// Small, fixed-vintage disclosure only. Keep the per-record audit out of the application bundle.
+const originalAudit={
+ checkedOn:'2026-12-03',
+ upstreamCommit:'ea81fd570c6f4cadd8531dc827f17dcda5f76f5b',
+ sourceExportDate:'2026-11-30',
+ reviewedCombinationKeys:386,
+ originalZipCount:5,
+ exactCombinationKeys:384,
+ labelDifferences:2,
+ rawExpandedOccurrences:465,
+ distinctListingOccurrences:457,
+ href:'https://github.com/jhennessy-pharm3r/TradeIntelligence/blob/14191df63dfd57b767737b8765c679719894fbe5/lanes/d-fda-listing-parity/receipt.json',
+} as const;
 const facets=[{key:'fei',label:'Reported establishment FEI'},{key:'country',label:'Filed facility country'},{key:'code',label:'FDA code'}];
 export function StagoListingDirectory({release,route}:{release:Release;route:Route}){
  const rows=selectListingDirectory(route);if(!rows)return null;const c=data.counts;
+ const sameAuditedCohort=data.upstream.commit===originalAudit.upstreamCommit
+  && data.upstream.sourceDate===originalAudit.sourceExportDate
+  && c.distinctCombinations===originalAudit.reviewedCombinationKeys;
  return <section className="ledger" aria-labelledby="stago-registration-directory-title"><p className="kicker">REVIEWED UPSTREAM · FDA EXPORT</p><h2 id="stago-registration-directory-title">FDA registration and listing directory</h2>
  <p>Find reported device labels by facility FEI, FDA product code or application. The pinned source export contains <strong>{c.listingSourceRows} listing rows</strong>, {c.expandedObservations} exploded name/code observations and <strong>{c.distinctCombinations} distinct reported combinations</strong> across {c.reportedFeis} FEIs. Those fixed source counts are not summed or interpreted as unique products.</p>
  <p>FDA is the evidence jurisdiction; the filed facility country is a separate table filter. Click a name to open the independently checked facility address, not a verified product-to-site or listing-ID relationship. This directory does not establish present authorization or manufacturing, import, material or ownership facts.</p>
  <AnalyticalTable id="stago-registration-directory" title="Reviewed upstream registration combinations" rows={rows} columns={cols} facets={facets} scope={{cohort:'supporting',grain:'One distinct FEI, exact proprietary name, FDA code and reported application combination',releaseId:release.releaseId,context:{evidenceTier:'reviewed-upstream',sourceCommit:data.upstream.commit,sourceExportDate:data.upstream.sourceDate,evidenceJurisdiction:'US'},limit:data.scope}}/>
- <details><summary>Source vintage and reconciliation</summary><p>FDA export date <time dateTime={data.upstream.sourceDate}>{data.upstream.sourceDate}</time>. Source and product index share an identical set of {c.distinctCombinations} combinations; individual upstream row ordinals and index ordinals are retained in the table. Source creation dates are fields as reported, not approval dates. Independently checked registration identity is not an original listing replay.</p><ul>{data.upstream.sources.map(s=><li key={s.path}><a href={s.url} target="_blank" rel="noreferrer">{s.path} (pinned source, new tab)</a></li>)}</ul></details></section>;
+ <details><summary>Source vintage and reconciliation</summary><p>FDA export date <time dateTime={data.upstream.sourceDate}>{data.upstream.sourceDate}</time>. The pinned upstream export and product index share an identical set of {c.distinctCombinations} combinations; individual upstream row ordinals and index ordinals are retained in the table. Source creation dates are fields as reported, not approval dates. The independent facility-address check is separate from the listing cross-check.</p>
+ {sameAuditedCohort&&<><p><strong>Original FDA archive cross-check:</strong> in the audit on <time dateTime={originalAudit.checkedOn}>{originalAudit.checkedOn}</time>, {originalAudit.originalZipCount} FDA archives reproduced <strong>{originalAudit.exactCombinationKeys} of {originalAudit.reviewedCombinationKeys} exact combination keys</strong> in the full cohort (FEI, name, FDA code and reported application). For {originalAudit.labelDifferences} combinations, the original FDA name text differed. Those links were not confirmed. The published directory remains the reviewed-upstream view; this comparison does not verify individual product identities, source dates or reported roles.</p>
+ <p>The originals contained {originalAudit.rawExpandedOccurrences} expanded observations. Retaining repeated source name rows as evidence but counting each listing ID and exact combination once gives {originalAudit.distinctListingOccurrences}. These audit totals describe the full source cohort, not the filtered directory rows. <a href={originalAudit.href} target="_blank" rel="noreferrer">Original FDA archive audit receipt (new tab)</a>.</p></>}
+ <ul>{data.upstream.sources.map(s=><li key={s.path}><a href={s.url} target="_blank" rel="noreferrer">{s.path.endsWith('/registrationlisting.json')?'Pinned registration and listing export':s.path.endsWith('/product_index.json')?'Pinned product index':'Pinned upstream source'} (new tab)</a></li>)}</ul></details></section>;
 }

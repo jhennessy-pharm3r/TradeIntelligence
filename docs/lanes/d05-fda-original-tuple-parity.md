@@ -26,3 +26,9 @@ python3 lanes/d-fda-listing-parity/replay.py --archives /path/to/verified-fda-we
 ```
 
 **Next:** Independent review the two presentation holds and existing eligibility boundaries before adding an original corroboration badge or replacing any projection labels. Do not increase the public coverage count from 386 or fold source-role rows into product counts. This lane does not touch #311's separate qualification/gap-month work.
+
+## Candidate client disclosure (dependent on the source audit)
+
+The Products registration directory adds one collapsed original-archive comparison under **Source vintage and reconciliation**. Scope the 384-of-386 comparison to the exact reviewed upstream commit, export date and complete cohort. It is not a row filter, an original-evidence badge, or an extra data population. A future source or denominator change hides this disclosure rather than reusing an obsolete comparison. The two held text differences remain unresolved. Existing exports, table identifiers, FEI anchors, focus, and totals are unchanged. The app does not load the per-record audit; its immutable link is an optional out-of-app review trail. Two existing raw-path link captions have been replaced with readable source names to remove width overflow when the disclosure is expanded on a narrow screen.
+
+Review and merge the repository-only audit before integrating the dependent reader, then validate the exact combined main runtime and explicit Pages request. Nothing was deployed by this candidate.
