@@ -1,0 +1,100 @@
+{
+  "schema": "fda-substance-reference-witnesses.v1",
+  "publisher": "U.S. Food and Drug Administration — Global Substance Registration System",
+  "observedOn": "2026-12-03",
+  "access": "official-public-reference-page-inspected",
+  "originalSha256": null,
+  "independentOriginalReplay": false,
+  "policyUrl": "https://www.fda.gov/about-fda/about-website/website-policies",
+  "references": [
+    {
+      "unii": "T2410KM04A",
+      "preferredName": "HEPARIN",
+      "casMapping": "9005-49-6",
+      "aliases": [
+        "Heparin [WHO-DD]"
+      ],
+      "group": "ufh",
+      "relationship": "Related reference",
+      "sourceUrl": "https://precision.fda.gov/uniisearch/srs/unii/T2410KM04A"
+    },
+    {
+      "unii": "ZZ45AB24CA",
+      "preferredName": "HEPARIN SODIUM",
+      "casMapping": "9041-08-1",
+      "aliases": [
+        "SODIUM HEPARIN",
+        "HEPARIN SODIUM UNFRACTIONATED"
+      ],
+      "group": "ufh",
+      "relationship": "Distinct salt reference",
+      "sourceUrl": "https://precision.fda.gov/uniisearch/srs/unii/ZZ45AB24CA"
+    },
+    {
+      "unii": "M4F288ZCTR",
+      "preferredName": "HEPARIN CALCIUM",
+      "casMapping": "37270-89-6",
+      "aliases": [
+        "HEPARIN CALCIUM SALT [MI]"
+      ],
+      "group": "ufh",
+      "relationship": "Distinct salt reference",
+      "sourceUrl": "https://precision.fda.gov/uniisearch/srs/unii/M4F288ZCTR"
+    },
+    {
+      "unii": "8NZ41MIK1O",
+      "preferredName": "ENOXAPARIN SODIUM",
+      "casMapping": "679809-58-6",
+      "aliases": [
+        "ENOXAPARIN SODIUM SALT"
+      ],
+      "group": "lmwh",
+      "relationship": "Distinct class example",
+      "sourceUrl": "https://precision.fda.gov/uniisearch/srs/unii/8NZ41MIK1O"
+    },
+    {
+      "unii": "12M44VTJ7B",
+      "preferredName": "DALTEPARIN SODIUM",
+      "casMapping": "9041-08-1",
+      "aliases": [
+        "DALTEPARIN SODIUM [USAN]"
+      ],
+      "group": "lmwh",
+      "relationship": "Distinct class example",
+      "sourceUrl": "https://precision.fda.gov/uniisearch/srs/unii/12M44VTJ7B"
+    },
+    {
+      "unii": "3S182ET3UA",
+      "preferredName": "TINZAPARIN SODIUM",
+      "casMapping": "9041-08-1",
+      "aliases": [
+        "TINZAPARIN NA"
+      ],
+      "group": "lmwh",
+      "relationship": "Distinct class example",
+      "sourceUrl": "https://precision.fda.gov/uniisearch/srs/unii/3S182ET3UA"
+    },
+    {
+      "unii": "T74K1VTI2X",
+      "preferredName": "HUMAN PLASMA",
+      "casMapping": null,
+      "aliases": [
+        "BLOOD PLASMA"
+      ],
+      "group": "plasma",
+      "relationship": "Reference-name match only",
+      "sourceUrl": "https://precision.fda.gov/uniisearch/srs/unii/T74K1VTI2X"
+    },
+    {
+      "unii": "6D53G0FD0Z",
+      "preferredName": "PLASMA PROTEIN FRACTION (HUMAN)",
+      "casMapping": null,
+      "aliases": [
+        "HUMAN PLASMA PROTEIN FRACTION"
+      ],
+      "group": "plasma",
+      "relationship": "Distinct fraction reference",
+      "sourceUrl": "https://precision.fda.gov/uniisearch/srs/unii/6D53G0FD0Z"
+    }
+  ]
+}

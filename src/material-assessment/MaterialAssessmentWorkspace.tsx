@@ -3,6 +3,8 @@ import {dateOptions,evaluateMaterialEvidence,jurisdictions,materialAssessmentVer
   publicAssessmentCsv,publicAssessmentExport,referenceDate,topics,type EvidenceRow,type Outcome,
   type PublicMaterialExample,type PublicMaterialSource} from './material-assessment';
 import './material-assessment.css';
+import {FdaReagentEvidence} from './FdaReagentEvidence';
+import {FdaSubstanceReferences} from './FdaSubstanceReferences';
 
 export type MaterialAssessmentWorkspaceProps={
   examples:readonly PublicMaterialExample[];
@@ -57,7 +59,7 @@ export function MaterialAssessmentWorkspace({examples,source}:MaterialAssessment
     included_count:visible.length,rows:publicAssessmentExport(visible),
   },null,2)+'\n';
   const reset=()=>{setJurisdiction('GB');setTopic('material-reference');setDate(referenceDate);setMaterial('');setOutcome('');setOrder('asc');};
-  return <section className="material-assessment" aria-labelledby="material-assessment-title">
+  return <><FdaReagentEvidence/><FdaSubstanceReferences/><section className="material-assessment" aria-labelledby="material-assessment-title">
     <div className="ma-heading">
       <p className="kicker">PUBLIC DEMO · EVIDENCE SCOPE</p>
       <h2 id="material-assessment-title">Material Exposure Assessment</h2>
@@ -65,7 +67,7 @@ export function MaterialAssessmentWorkspace({examples,source}:MaterialAssessment
     </div>
     <div className="ma-summary" aria-label="Cohort scope">
       <div><strong>{inventory.filter(x=>x.evidence==='known').length}</strong><span>Published examples</span></div>
-      <div><strong>None verified</strong><span>Exact product links</span></div>
+      <div><strong>None verified</strong><span>Exact product links in generic examples</span></div>
       <div><strong>Not assessed</strong><span>Regulatory applicability</span></div>
     </div>
     <div className="ma-box">
@@ -138,5 +140,5 @@ export function MaterialAssessmentWorkspace({examples,source}:MaterialAssessment
         </tr>)}</tbody>
       </table>:<p>{inventory.length?'No examples match the selected register filters.':'No checked public example cohort is available.'}</p>}
     </div>
-  </section>;
+  </section></>;
 }
