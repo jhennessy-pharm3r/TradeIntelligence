@@ -31,3 +31,31 @@ test('global market full cohort, cross-filter, exact manufacturer drill-through 
  await page.getByRole('navigation',{name:'Market workspaces'}).getByRole('link',{name:'Source coverage'}).click();
  await expect(page.getByText('Unfiltered archive context',{exact:false})).toBeVisible();
 });
+
+test('market index retries invalid bytes and reuses the verified index on return',async({page})=>{
+ let requests=0;
+ await page.route('**/data/market-index.json?*',async route=>{
+   if(++requests===1)await route.fulfill({status:200,contentType:'application/json',body:'{}'});
+   else await route.continue();
+ });
+ await page.goto('/#/market?view=records&period=2026-08');
+ await expect(page.getByRole('alert').filter({hasText:'No counts are published'})).toBeVisible();
+ await expect(page.locator('.market-kpis')).toHaveCount(0);
+ await page.getByRole('button',{name:'Retry',exact:true}).click();
+ await expect(page.locator('.market-kpis')).toBeVisible();
+ const initial=await page.locator('.market-kpis').textContent();
+ const pager=page.locator('.market-pager span');
+ const all=await pager.innerText();
+ const search=page.locator('.market-search input');
+ await search.fill('definitely not a market record');
+ await expect(pager).toHaveText('0 of 0 records');
+ await expect(page.locator('.market-kpis')).toHaveText(initial!);
+ await search.clear();
+ await expect(pager).toHaveText(all);
+ await page.evaluate(()=>{location.hash='#/overview';});
+ await expect(page.locator('.market-kpis')).toHaveCount(0);
+ await page.goBack();
+ await expect(page).toHaveURL(/view=records&period=2026-08/);
+ await expect(page.locator('.market-kpis')).toHaveText(initial!);
+ expect(requests).toBe(2);
+});
