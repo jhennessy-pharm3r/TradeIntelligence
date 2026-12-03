@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "checkedOn": "2026-12-03",
+  "baseCommit": "9c80463ac428393f2daa440f991038a3bec1d78f",
+  "runtime": "6406b811282a3a52f925bc6c74f3646104194358",
+  "upstreamCommit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+  "lane": {
+    "pr": 311,
+    "head": "6580f0f8c09b5446f626888a65279ec1bec6a949",
+    "sourceRuns": [
+      47202242954,
+      47202537063,
+      47202814354
+    ],
+    "scope": "Source-only original acquisition and reconciliation; not canonical admission or public runtime."
+  },
+  "inventory": {
+    "listedMonths": 131,
+    "upstreamWholeArchiveReceipts": 128,
+    "sourceSha256": "d564a560b0c677bccf7381396155d6bf7ed73618d6d8d2eb51618a98b5928a68",
+    "bytes": 29480,
+    "artifact": 15773412044,
+    "artifactSha256": "84769273df10264deba3872893d973a3bc6b7e99a8bf75a2dbe1244df31529e9"
+  },
+  "gapAttempts": [
+    {
+      "month": "2021-07",
+      "outcome": "ZIP member CRC validation failed",
+      "member": "WEEK - 30.csv",
+      "artifact": 15774180294,
+      "artifactSha256": "a6fea4ac11ac1c85be95a4e9d9b591c3ec018d9d54f9d2ec752793295ba4d645",
+      "acceptedLines": null
+    },
+    {
+      "month": "2025-03",
+      "outcome": "Acquisition exceeded 2 GiB/180s combined budget; exact limiting condition not distinguished",
+      "artifact": 15772519899,
+      "artifactSha256": "9bc0a10b575468ef2b34ceaa563dbe9ca52ad64c6ac4be4adebe3f3d784b40d1",
+      "acceptedLines": null
+    },
+    {
+      "month": "2026-11",
+      "outcome": "Acquisition exceeded 2 GiB/180s combined budget; exact limiting condition not distinguished",
+      "artifact": 15773082306,
+      "artifactSha256": "438ce46f2df124ddb09f66c3ec925a01c8d11319dbcfaeb057183fb71b308309",
+      "acceptedLines": null
+    }
+  ],
+  "registry": {
+    "artifact": 15771573421,
+    "artifactSha256": "5a1d33580f48630f15e29a8d88b4719ff9c81029d4b1b4b5a611713217b609b0",
+    "weeklyPackagingDate": "2026-11-30",
+    "sourceRows": 45129,
+    "screened": 45128,
+    "quarantined": 1,
+    "quarantine": {
+      "row": 12837,
+      "fields": 16,
+      "expected": 15
+    },
+    "sourceSha256": "6b6f3f62e4cbb101bf6d52a90087dbeb6314138e4de4dd7a58c75dbde5976cfd",
+    "knownFeisScreened": 10,
+    "knownFeisWithFiledAddressMatches": 7,
+    "historicalCandidateFeisScreened": 30,
+    "historicalCandidateFeisWithScreenedMatches": 0,
+    "scope": "Not historical identity adjudication; one source record still quarantined. No absence conclusion from current register.",
+    "newNameLeads": [
+      {
+        "fei": "1318354",
+        "reportedName": "Trinity Biotech USA",
+        "listingIds": 68
+      },
+      {
+        "fei": "1931251",
+        "reportedName": "Trinity Biotech (Primus Corporation dba Trinity Biotech)",
+        "listingIds": 4
+      },
+      {
+        "fei": "3002546385",
+        "reportedName": "TRINITY BIOTECH, PLC",
+        "listingIds": 14
+      },
+      {
+        "fei": "3005868392",
+        "reportedName": "SYNAPSE BIOMEDICAL INC.",
+        "listingIds": 4
+      },
+      {
+        "fei": "3032069621",
+        "reportedName": "Trinity Biotech do Brasil",
+        "listingIds": 2
+      }
+    ],
+    "newNameLeadState": "held; no Stago ownership or product attribution, scoped acquisition and ambiguous name false positives likely",
+    "listingSources": [
+      {
+        "table": "registration_listing",
+        "rows": 339783,
+        "sha256": "a1f858ff7b5d155c2cf1d5182f83a6d23b906a616f933aa1142e9688c2c12a2d"
+      },
+      {
+        "table": "Listing_PCD",
+        "rows": 331020,
+        "sha256": "ddce2cca4931cd576a113b1c99f5a0b730dba89c7d62879d369ec2c2479fdbff"
+      },
+      {
+        "table": "Listing_Proprietary_Name",
+        "rows": 739644,
+        "sha256": "c0d406095edf807d4891f2e635ed1fad4b71ec31d65a9bf1a5930def65536d0e"
+      },
+      {
+        "table": "listing_estabtypes",
+        "rows": 415995,
+        "sha256": "83fe0e8286708da3fa6740fabf8fd9dcd46b31e325196952d239ecb80a969db4"
+      }
+    ],
+    "knownCohort": {
+      "listingIds": 288,
+      "fileIds": 286,
+      "codeRows": 313,
+      "proprietaryNameRows": 413,
+      "roleRows": 415,
+      "distinctCodes": 36,
+      "distinctNameStrings": 223,
+      "missingCodeFiles": 0,
+      "missingNameFiles": 0,
+      "expandedNameCodeApplicationTuples": 465,
+      "distinctTuples": 386,
+      "upstreamExpandedTuples": 457,
+      "upstreamDistinctTuples": 386,
+      "scope": "Exact counts independently calculated from original artifact; equal distinct counts are not verified set equality. Preserve original listing IDs; investigate eight expansion difference before admission.",
+      "listingIdsByFei": {
+        "2245451": 117,
+        "3001573851": 11,
+        "3003565434": 116,
+        "3003943960": 4,
+        "3004737529": 9,
+        "3008386529": 28,
+        "3014240198": 3
+      }
+    },
+    "heldNameLeadListingIds": 92
+  },
+  "additionalProductSourceLeads": [
+    {
+      "url": "https://agrobio.stago.com/products/antibodies/",
+      "scope": "Issuer antibody REF, host and pack information; verify original source rights and exact material role; no import inference"
+    },
+    {
+      "url": "https://hemosonics.com/products/",
+      "scope": "US component and accessory REF table"
+    },
+    {
+      "url": "https://hemosonics.com/products-international/",
+      "scope": "International component and accessory REF table; preserve market-specific refs"
+    },
+    {
+      "url": "https://www.stago.com/products-services/catalogue/",
+      "scope": "Issuer catalogue landing, multiple regions; discover product/document links"
+    },
+    {
+      "url": "https://www.stago.com/stago-group/key-figures/",
+      "scope": "Issuer timeline for predecessor name leads Life Diagnostics, Trinity Biotech coagulation, Albio, MediServ; scoped businesses, not whole-company ownership"
+    }
+  ],
+  "next": [
+    "Reconcile quarantined registration row 12837 with exact source fields and validate original listing tuple set vs reviewed upstream; investigate 465 vs 457 expanded rows.",
+    "Preserve 288 actual listing IDs and linked source records in canonical contract; review #311 and publish eligible increment after exact gates.",
+    "Acquire March 2025 and November 2026 with larger bounded streamed transfer, separate byte/time diagnostics; preserve exact archive hash, all members and complete counts.",
+    "Recover July 2021 using legitimate FDA search partitions and/or verified replacement original; never admit CRC-failed member as complete.",
+    "Adjudicate five new name leads and all 30 historical candidates using dated identity evidence; rescreen all accessible original periods for expanded aliases/roles.",
+    "Inventory each subsidiary's full current/historical product families, regional REF and material/document sources; no SKU/import inference."
+  ]
+}
