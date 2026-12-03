@@ -72,7 +72,7 @@ export function OnlineAtlasMap({props,onFailure}:{props:AtlasMapProps;onFailure:
       const m=map;mapRef.current=m;
       m.touchZoomRotate.disableRotation();
       // A failed individual glyph or tile must not destroy an otherwise usable map.
-      m.on('error',()=>{ if(!m.isStyleLoaded() && !m.getStyle()?.layers?.length) return; });
+      m.on('error',()=>{if(!m.getStyle()?.layers?.length)fail('provider-or-renderer');});
       m.getCanvas().addEventListener('webglcontextlost',contextLost);
       timeout=setTimeout(()=>fail('initial-timeout'),24000);
       observer=new ResizeObserver(()=>m.resize());observer.observe(host.current);
@@ -133,8 +133,9 @@ export function OnlineAtlasMap({props,onFailure}:{props:AtlasMapProps;onFailure:
           const checkReady=()=>{
             if(stopped||failed)return;
             // Wait for all visible tiles rather than treating a transient empty idle event as a fatal error.
-            if(!vectorIds.some(id=>m.isSourceLoaded(id))||!m.queryRenderedFeatures().some(f=>vectorIds.includes(f.source)))return;
-            m.off('idle',checkReady);clearTimeout(timeout);setReady(true);setZoom(m.getZoom());
+            const visible=m.queryRenderedFeatures().filter(f=>vectorIds.includes(f.source)).length;
+            if(!visible)return;
+            m.off('idle',checkReady);clearTimeout(timeout);setVisibleVectorFeatures(visible);setReady(true);setZoom(m.getZoom());
           };
           m.on('idle',checkReady);
           m.on('idle',()=>{
