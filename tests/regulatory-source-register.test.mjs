@@ -83,6 +83,7 @@ test('priority gap metadata reconciles to the immutable publisher receipt withou
  const receipt=read('lanes/i-priority-regulatory-source-context/receipt.json');
  assert.equal(receipt.originalRecordsAdmitted,0);
  assert.equal(receipt.sources.length,4);
+ assert.deepEqual(rows.filter(row=>row.receipt==='lanes/i-priority-regulatory-source-context/receipt.json').map(row=>row.id).sort(),receipt.sources.map(item=>item.id).sort());
  for(const item of receipt.sources){
   const row=byId(item.id);assert.ok(row);
   for(const [k,v] of Object.entries(item))assert.deepEqual(row[k],v);
