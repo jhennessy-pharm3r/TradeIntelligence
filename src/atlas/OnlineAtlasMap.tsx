@@ -2,7 +2,7 @@ import {useEffect,useRef,useState} from 'react';
 import {Map as GLMap,Popup,LngLatBounds,addProtocol,type GeoJSONSource,type MapMouseEvent} from 'maplibre-gl';
 import {Protocol} from 'pmtiles';
 import type {FeatureCollection,Point,Polygon,MultiPolygon} from 'geojson';
-import type {AtlasMapProps} from './AtlasMap';
+import {atlasCountryColor,type AtlasMapProps} from './AtlasMap';
 import {allowedBasemapRequest,ownerBasemap,OPENFREEMAP_STYLE} from './basemap-policy';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import world from './world-boundaries.json' with {type:'json'};
@@ -18,7 +18,7 @@ function worldView(map:GLMap,duration=0){
 let pmtilesRegistered=false;
 function countryData(p:AtlasMapProps):FeatureCollection<Polygon|MultiPolygon>{
   return {type:'FeatureCollection',features:shapes.features.filter(f=>p.points.length===0&&f.properties.country&&p.countries.has(f.properties.country))
-    .map(f=>({...f,properties:{country:f.properties.country,selected:f.properties.country===p.country,color:p.color}}))};
+    .map(f=>({...f,properties:{country:f.properties.country,selected:f.properties.country===p.country,color:atlasCountryColor(f.properties.country!,p.color,p.countryValues)}}))};
 }
 function pointData(p:AtlasMapProps):FeatureCollection<Point>{
   return {type:'FeatureCollection',features:p.points.map(a=>({type:'Feature',geometry:{type:'Point',coordinates:[a.longitude,a.latitude]},
@@ -156,7 +156,7 @@ export function OnlineAtlasMap({props,onFailure}:{props:AtlasMapProps;onFailure:
       void Promise.resolve((m.getSource(countriesId) as GeoJSONSource).setData(countryData(props))).catch(()=>failure.current(reason));
       void Promise.resolve((m.getSource(pointsId) as GeoJSONSource).setData(pointData(props))).catch(()=>failure.current(reason));
     }catch{failure.current(reason);}
-  },[props.countries,props.country,props.color,props.points,props.address,ready]);
+  },[props.countries,props.country,props.color,props.countryValues,props.points,props.address,ready]);
   useEffect(()=>{const m=mapRef.current;if(m&&ready)focus(m,latest.current);},[props.country,props.address,ready]);
   const reset=()=>{if(mapRef.current)worldView(mapRef.current,350);};
   const toggleFull=()=>{if(document.fullscreenElement===container.current){void document.exitFullscreen?.().catch(()=>{});}

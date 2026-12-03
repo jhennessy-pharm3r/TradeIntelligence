@@ -1,0 +1,21 @@
+import {test,expect} from '@playwright/test';
+test('global market full cohort, cross-filter, exact manufacturer drill-through and export',async({page})=>{
+ await page.goto('/#/market');
+ const k=page.getByRole('region',{name:'Market cohort metrics'});
+ const metrics=page.locator('.market-kpis');
+ await expect(metrics).toContainText('291,602');
+ await expect(metrics).toContainText('19,029');
+ await expect(metrics).toContainText('13,957');
+ await page.getByLabel('Reported origin',{exact:true}).selectOption('IN');
+ await expect(metrics).toContainText('57,765');
+ await page.getByRole('navigation',{name:'Market workspaces'}).getByRole('link',{name:'Manufacturers'}).click();
+ await expect(page).toHaveURL(/origin=IN/);
+ await page.locator('.market-table-scroll tbody a').first().click();
+ await expect(page).toHaveURL(/fei=\d+/);
+ await expect(page.locator('.market-chips')).toContainText('FEI');
+ const dl=page.waitForEvent('download');await page.getByRole('button',{name:'Export cohort CSV'}).click();expect((await dl).suggestedFilename()).toBe('pharm3r-fda-market-intersections.csv');
+ await page.reload();await expect(page.locator('.market-chips')).toContainText('FEI');
+ await page.getByRole('button',{name:'Reset filters'}).click();await expect(metrics).toContainText('291,602');
+ await page.getByRole('navigation',{name:'Market workspaces'}).getByRole('link',{name:'Source coverage'}).click();
+ await expect(page.getByText('Unfiltered archive context',{exact:false})).toBeVisible();
+});

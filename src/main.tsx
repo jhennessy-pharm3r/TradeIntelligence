@@ -1,3 +1,5 @@
+import {MarketIntelligence} from './market/MarketIntelligence';
+import {parseMarket} from './market/market-model';
 import {MdallCanonicalDetail} from './MdallCanonicalDetail';
 import React, {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
@@ -78,6 +80,7 @@ declare const __RELEASE_CONTENT_SHA256__: string;
 function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,React.ReactNode>>}){
   const {route,setRoute,searchText,setDraft,searchInput}=useEvidenceSearchRoute(()=>parseRoute(location.hash));
   const dashboardHash=useAnalyticalHash();
+  const marketFilter=parseMarket(dashboardHash);
   const requestedWorkspace=parsePublicWorkspace(dashboardHash);
   const publicWorkspace=requestedWorkspace&&workspacePanels[requestedWorkspace]!=null?requestedWorkspace:null;
   const enabledWorkspaces=Object.keys(workspacePanels).filter(isPublicWorkspace);
@@ -131,7 +134,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
   const filtering=!!(route.q||route.jurisdiction);
   const workspaceRequested=atlasIsAvailable(route.page)&&readAtlasWorkspace(dashboardHash).workspace;
   const atlasWorkspace=workspaceRequested&&!route.record;
-  useEffect(()=>{document.title=(publicWorkspace?publicWorkspaces[publicWorkspace].title:atlasWorkspace?'Geographic workspace':sections[route.page])+' · Pharm3r Trade Intelligence';},[publicWorkspace,atlasWorkspace,route.page]);
+  useEffect(()=>{document.title=(marketFilter?'Global market intelligence':publicWorkspace?publicWorkspaces[publicWorkspace].title:atlasWorkspace?'Geographic workspace':sections[route.page])+' · Pharm3r Trade Intelligence';},[publicWorkspace,atlasWorkspace,route.page,!!marketFilter]);
   const previousWorkspace=useRef({page:route.page,record:route.record,active:atlasWorkspace});
   const workspaceTitle=useRef<HTMLHeadingElement>(null);
   const workspaceEntry=useRef<HTMLAnchorElement>(null);
@@ -163,17 +166,18 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
   const jurisdictions=evidenceJurisdictionOptions(release?.claims.map(c=>c.jurisdiction)??[],route.page,route.jurisdiction);
   return <>
     <a className="skip" href="#content" onClick={e=>{e.preventDefault();document.getElementById('content')?.focus();}}>Skip to content</a>
-    <div className="frame">
+    <div className={"frame"+(marketFilter?" market-active":"")}>
       <aside className="rail" aria-label="Workspace">
         <a href={layoutLink('overview')} className="wordmark"><span className="brand-icon" aria-hidden="true">P</span><span>Pharm3r <small>GLOBAL TRADE INTELLIGENCE</small></span></a>
+        <a className="market-mode-link" href="#/market" aria-current={marketFilter?"page":undefined}>Global market intelligence ↗</a>
         <label className="section-picker">Section<select value={activeSection} onChange={e=>{location.hash=layoutLink(e.currentTarget.value as Route['page']);}}>{(['overview',...topics] as const).map(page=><option key={page} value={page}>{sections[page]}</option>)}</select></label>
-        <nav aria-label="Main navigation">{(['overview',...topics] as const).map((name,i)=><a key={name} href={layoutLink(name)} aria-current={name===activeSection?(publicWorkspace?'location':'page'):undefined}><span>{String(i+1).padStart(2,'0')}</span>{sections[name]}</a>)}</nav>
+        <nav aria-label="Main navigation">{(['overview',...topics] as const).map((name,i)=><a key={name} href={layoutLink(name)} aria-current={!marketFilter&&name===activeSection?(publicWorkspace?'location':'page'):undefined}><span>{String(i+1).padStart(2,'0')}</span>{sections[name]}</a>)}</nav>
         <p className="rail-note">PUBLIC INTELLIGENCE EDITION<br/><strong>Diagnostica Stago</strong></p>
       </aside>
       <div className="workspace">
-        <header><div>INTELLIGENCE WORKSPACE <span>/</span> STAGO</div><div className="badge">PUBLIC DATA PILOT</div></header>
+        <header><div>INTELLIGENCE WORKSPACE <span>/</span> {marketFilter?"GLOBAL MARKET":"STAGO"}</div><div className="badge">PUBLIC DATA PILOT</div></header>
         <main id="content" ref={mainNode} tabIndex={-1} onClickCapture={onFindingLink}>
-          {publicWorkspace?<PublicWorkspacePanel workspace={publicWorkspace} title={publicWorkspaceTitle} peerEnabled={enabledWorkspaces.length>1}>{workspacePanels[publicWorkspace]}</PublicWorkspacePanel>:<>
+          {marketFilter?<MarketIntelligence filter={marketFilter}/>:publicWorkspace?<PublicWorkspacePanel workspace={publicWorkspace} title={publicWorkspaceTitle} peerEnabled={enabledWorkspaces.length>1}>{workspacePanels[publicWorkspace]}</PublicWorkspacePanel>:<>
           <div className="hero"><p className="kicker">STAGO PUBLIC INTELLIGENCE</p><h1 ref={workspaceTitle} tabIndex={atlasWorkspace?-1:undefined}>{atlasWorkspace?'Geographic workspace':route.page==='overview'?'Executive brief':sections[route.page]}</h1>
           <p>{atlasWorkspace?'Explore eligible country and address evidence without assuming a facility or trade route.':route.page==='overview'?'What public records show about Stago’s products, operations and trade. Follow each finding to its source, and see what is still unknown.':questions[route.page]}</p>
           {!route.record&&!atlasWorkspace&&(route.page==='products'||route.page==='regulation'||route.page==='evidence')&&<PublicWorkspaceLinks page={route.page} enabled={enabledWorkspaces}/> }

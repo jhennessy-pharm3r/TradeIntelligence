@@ -122,6 +122,10 @@ jobs:
           files = {p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()}
           assets = set(m['assets'])
           fixed = {'index.html','data/release.json'}
+          market = {'data/market-index.json','data/market-2026-08.json','data/market-2026-09.json','data/market-2026-10.json'}
+          if assets & market:
+              if not market <= assets: raise ValueError('Incomplete reviewed market asset group')
+              fixed |= market
           derived = assets-fixed
           if not fixed <= assets or len(derived) != 2 or not all(re.fullmatch(r'assets/index-[A-Za-z0-9_-]+\.(js|css)',p) for p in derived) or {Path(p).suffix for p in derived} != {'.js','.css'} or files != assets|{'build-manifest.json'}:
               raise ValueError('Unexpected public asset inventory')
