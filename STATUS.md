@@ -1,5 +1,9 @@
 # Current status — 2026-12-03 commercial integration
 
+## December 3, 21:35 UTC — next reviewed demo in stage queue (not live yet)
+
+Merged #312, #310 and #313 to exact runtime `10c1c832752c009295cae682ba253b6c9ae7a2e6`; public runtime is still `6406b811`. [Main Quality 47206985995](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47206985995) is the mandatory gate for [queued stage-only 47207833345](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47207833345). Candidate SHA-256 computed locally `09ec786d99b25624e30d899503d8974e61e251b3055b37cb888b33f6ea165421` is not the hosted stage receipt. [Operational tracker](NEXT_PHASE_STATUS.md) records parallel work. Owner changed scheduled execution from 15 to 20 minutes (existing schedule replaced).
+
 **Operational resume:** [DATA_CONSOLIDATION_PLAN.md](DATA_CONSOLIDATION_PLAN.md), [DEVELOPMENT_MANDATE.md](DEVELOPMENT_MANDATE.md) and [NEXT_PHASE_STATUS.md](NEXT_PHASE_STATUS.md) contain the new comprehensive owner direction, latest actionable task states and next actions. Use them with this historical release ledger.
 
 
