@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "subjectClaimId": "org-tcoag-ie",
+  "retrievedOn": "2026-12-03",
+  "companyNumber": "482053",
+  "planning": {
+    "localApplicationNumber": "20/59",
+    "nationalApplicationNumber": "2059",
+    "authority": "Wicklow County Council",
+    "receivedOn": "2020-01-24",
+    "decisionOn": "2020-03-11",
+    "decisionAsListed": "CONDITIONAL",
+    "grantDateField": "2020-06-10",
+    "expiryDateField": "2025-06-09",
+    "applicationStatusAsListed": "APPLICATION FINALISED",
+    "nationalAddressAsListed": "IDA Business Park , Southern Cross Road , Irishtown"
+  },
+  "npad": {
+    "publisher": "Department of Housing, Local Government and Heritage",
+    "catalogueUrl": "https://data.gov.ie/dataset/national-planning-applications",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "licence": "CC BY 4.0",
+    "dataset": "National Planning Applications"
+  },
+  "sources": {
+    "recv": {
+      "url": "https://www.wicklow.ie/Portals/0/Documents/Planning/Planning%20Applications/Weekly%20Planning%20Lists/Weekly%20Planning%20Lists%202020/Received%2020.01.2020-24.01.2020.pdf",
+      "bytes": 36807,
+      "sha256": "0296ba69f80dcc6829d826ba2511176a7c4fe870580d591ad931e4f53ce62391",
+      "physicalPage": 15,
+      "printedPage": 15,
+      "reportDate": "2020-01-28"
+    },
+    "grant": {
+      "url": "https://www.wicklow.ie/Portals/0/Documents/Planning/Planning%20Applications/Weekly%20Planning%20Lists/Weekly%20Planning%20Lists%202020/Granted%2009.03.2020-13.03.2020.pdf",
+      "bytes": 29636,
+      "sha256": "167166c806629391fcd145c77e0389f5496ca8158bcd0ee962ad7debc3bc6239",
+      "physicalPage": 7,
+      "printedPage": 7,
+      "reportDate": "2020-03-31"
+    },
+    "pts": {
+      "url": "https://services.arcgis.com/NzlPQPKn5QF9v2US/arcgis/rest/services/IrishPlanningApplications/FeatureServer/0/query?f=pjson&where=ApplicationNumber%20IN%20('2059'%2C'20%2F59')%20AND%20PlanningAuthority%20LIKE%20'%25Wicklow%25'&outFields=OBJECTID%2CPlanningAuthority%2CApplicationNumber%2CApplicationStatus%2CDecision%2CReceivedDate%2CDecisionDate%2CGrantDate%2CExpiryDate%2CDevelopmentAddress&returnGeometry=false",
+      "bytes": 3203,
+      "sha256": "283c74dcc30b05a109574a791b21951f2532210a7474e351d43b851c623b6700",
+      "layer": 0,
+      "objectId": 374335
+    },
+    "site": {
+      "url": "https://services.arcgis.com/NzlPQPKn5QF9v2US/arcgis/rest/services/IrishPlanningApplications/FeatureServer/1/query?f=pjson&where=ApplicationNumber%20IN%20('2059'%2C'20%2F59')%20AND%20PlanningAuthority%20LIKE%20'%25Wicklow%25'&outFields=OBJECTID%2CPlanningAuthority%2CApplicationNumber%2CApplicationStatus%2CDecision%2CReceivedDate%2CDecisionDate%2CGrantDate%2CExpiryDate%2CDevelopmentAddress&returnGeometry=false",
+      "bytes": 3209,
+      "sha256": "220028f2b044142a3e01f19feb30cf376157c29147e9ebf18b3f1b1711228d64",
+      "layer": 1,
+      "objectId": 497956
+    }
+  }
+}

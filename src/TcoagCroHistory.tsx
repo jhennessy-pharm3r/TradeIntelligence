@@ -1,15 +1,46 @@
 import type {Claim,Route,Source} from './model';
 import {tcoagCroHistory} from './tcoag-cro-history';
+import bray from '../lanes/c02-ie-bray/runtime.json' with {type:'json'};
 
 function DateValue({date,asShown}:{date:string;asShown?:string}){
   return <time dateTime={date}>{asShown??date}</time>;
+}
+
+function BrayAddressEvidence(){
+  const {planning,npad,sources}=bray;
+  return <section className="catalogue-reader" aria-labelledby="tcoag-bray-title">
+    <h4 id="tcoag-bray-title">Bray business address and planning history</h4>
+    <p>One planning application in the national register, linked to this company by the local council’s published record. This is not an additional site.</p>
+    <section className="catalogue-reader-panel" aria-labelledby="tcoag-bray-plan">
+        <h5 id="tcoag-bray-plan">Wicklow planning case {planning.localApplicationNumber}</h5>
+        <dl>
+          <dt>Address in national register</dt><dd>{planning.nationalAddressAsListed.split(' , ').join(', ')}</dd>
+          <dt>Application received</dt><dd><DateValue date={planning.receivedOn}/></dd>
+          <dt>Decision</dt><dd>Conditional, <DateValue date={planning.decisionOn}/></dd>
+          <dt>Grant date in national register</dt><dd><DateValue date={planning.grantDateField}/></dd>
+          <dt>Expiry date in national register</dt><dd><DateValue date={planning.expiryDateField}/></dd>
+        </dl>
+        <p>One case appears in both the national points and sites layers under number {planning.nationalApplicationNumber}. The grant and expiry dates are as recorded in that register.</p>
+      </section>
+    <p>These sources do not establish that the works were carried out, current planning status or operations, a mapped site, or a link to any FDA facility or imports.</p>
+    <details>
+      <summary>Audit the Bray address sources</summary>
+      <ul>
+        <li><a href={sources.recv.url+'#page='+sources.recv.physicalPage} target="_blank" rel="noreferrer">Council received register, page {sources.recv.physicalPage} (new tab)</a> · Report dated <DateValue date={sources.recv.reportDate}/> · SHA-256 <code>{sources.recv.sha256}</code></li>
+        <li><a href={sources.grant.url+'#page='+sources.grant.physicalPage} target="_blank" rel="noreferrer">Council granted register, page {sources.grant.physicalPage} (new tab)</a> · Report dated <DateValue date={sources.grant.reportDate}/> · SHA-256 <code>{sources.grant.sha256}</code></li>
+        <li><a href={sources.pts.url} target="_blank" rel="noreferrer">National register, points layer (new tab)</a> · Object {sources.pts.objectId} · SHA-256 <code>{sources.pts.sha256}</code></li>
+        <li><a href={sources.site.url} target="_blank" rel="noreferrer">National register, sites layer (new tab)</a> · Object {sources.site.objectId} · SHA-256 <code>{sources.site.sha256}</code></li>
+        </ul>
+      <p>Originals checked <DateValue date={bray.retrievedOn}/> UTC. National register data: <a href={npad.catalogueUrl} target="_blank" rel="noreferrer">{npad.dataset}</a> by the {npad.publisher}, <a href={npad.licenceUrl} target="_blank" rel="noreferrer">{npad.licence}</a>. The county PDFs are linked for corroboration; this licence is not asserted for them.</p>
+    </details>
+  </section>;
 }
 
 export function TcoagCroHistory({route,claim,source}:{route:Route;claim:Claim;source:Source}){
   const approved=tcoagCroHistory(route,claim,source);
   if(!approved)return null;
   const {notice,register,publisher,retrievedOn}=approved;
-  return <section className="catalogue-reader" aria-labelledby="tcoag-cro-title">
+  return <><section className="catalogue-reader" aria-labelledby="tcoag-cro-title">
     <h4 id="tcoag-cro-title">Irish CRO: company name history</h4>
     <p>Supporting source evidence from {publisher} for company number <strong>{notice.companyNumberAsShown}</strong>. This is a historical name registration, not a new company or transaction finding.</p>
     <div className="catalogue-reader-grid">
@@ -49,5 +80,5 @@ export function TcoagCroHistory({route,claim,source}:{route:Route;claim:Claim;so
       <p><a href={register.catalogueUrl} target="_blank" rel="noreferrer">Open the CRO Company Records catalogue (new tab)</a></p>
     </details>
     <p><strong>Register metadata only:</strong> {register.attribution} <a href={register.licenceUrl} target="_blank" rel="noreferrer">Read CC BY 4.0 (new tab)</a>. This licence is not asserted for the Gazette.</p>
-  </section>;
+  </section>{claim.id===bray.subjectClaimId&&notice.companyNumberAsShown===bray.companyNumber&&<BrayAddressEvidence/>}</>;
 }
