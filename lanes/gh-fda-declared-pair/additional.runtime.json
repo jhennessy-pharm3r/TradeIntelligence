@@ -1,0 +1,66 @@
+{
+  "packagingDate": "2026-11-30",
+  "reviewedOn": "2026-12-03",
+  "jurisdiction": "US",
+  "registrationSha256": "6b6f3f62e4cbb101bf6d52a90087dbeb6314138e4de4dd7a58c75dbde5976cfd",
+  "receiptUrl": "https://github.com/jhennessy-pharm3r/TradeIntelligence/blob/cf2ec9cdbbd1f2def57602c977e3563edec7c00a/lanes/c03-fda-registered-import-reporting/receipt.json",
+  "pairs": [
+    {
+      "manufacturer": {
+        "fei": "3003565434",
+        "name": "Diagnostica Stago - Taverny",
+        "registrationKey": "79594",
+        "registrationNumber": "9710666",
+        "filedCountry": "FR",
+        "record": 6731
+      },
+      "counts": {
+        "manufacturerReportRows": 113,
+        "importerReportRows": 69,
+        "distinctPairFileIds": 124,
+        "bothReportingDirections": 58,
+        "manufacturerReportOnly": 55,
+        "importerReportOnly": 11,
+        "exactManufacturerListingCompanions": 114
+      }
+    },
+    {
+      "manufacturer": {
+        "fei": "3003943960",
+        "name": "TCOAG DEUTSCHLAND GMBH",
+        "registrationKey": "117876",
+        "registrationNumber": "3003943960",
+        "filedCountry": "DE",
+        "record": 1413
+      },
+      "counts": {
+        "manufacturerReportRows": 4,
+        "importerReportRows": 11,
+        "distinctPairFileIds": 11,
+        "bothReportingDirections": 4,
+        "manufacturerReportOnly": 0,
+        "importerReportOnly": 7,
+        "exactManufacturerListingCompanions": 4
+      }
+    },
+    {
+      "manufacturer": {
+        "fei": "3008386529",
+        "name": "TCOAG IRELAND LIMITED",
+        "registrationKey": "117413",
+        "registrationNumber": "3008386529",
+        "filedCountry": "IE",
+        "record": 40935
+      },
+      "counts": {
+        "manufacturerReportRows": 28,
+        "importerReportRows": 56,
+        "distinctPairFileIds": 56,
+        "bothReportingDirections": 28,
+        "manufacturerReportOnly": 0,
+        "importerReportOnly": 28,
+        "exactManufacturerListingCompanions": 28
+      }
+    }
+  ]
+}

@@ -1,12 +1,12 @@
 import {Fragment} from 'react';
 import {facilityArchive,selectFacilityEvidence,type FacilityEvidenceRecord} from './fda-facility-evidence';
-import {fdaDeclaredPairFor} from './fda-declared-pair';
+import {additionalFdaDeclaredPairsFor,fdaDeclaredPairFor} from './fda-declared-pair';
 import {routeHref,type Route} from './model';
 import './fda-declared-pair.css';
 
-export function FdaDeclaredPairEvidence({record,route}:{record:FacilityEvidenceRecord;route:Route}){
-  const evidence=fdaDeclaredPairFor(record,facilityArchive.sha256);
-  if(!evidence)return null;
+type DeclaredPairEvidence=NonNullable<ReturnType<typeof fdaDeclaredPairFor>>;
+
+function ArchivedObservation({evidence,route}:{evidence:DeclaredPairEvidence;route:Route}){
   const {pair,other,registration}=evidence;
   const otherId='fda-facility-'+other.fei;
   const inSearch=selectFacilityEvidence(route).some(entry=>entry.id===otherId);
@@ -15,8 +15,7 @@ export function FdaDeclaredPairEvidence({record,route}:{record:FacilityEvidenceR
     {role:'Manufacturer identified by importer',entry:pair.manufacturer},
     {role:'Importer identified by manufacturer',entry:pair.importer}
   ];
-  return <section className="fda-declared-pair" aria-labelledby="fda-declared-pair-title">
-    <h4 id="fda-declared-pair-title">FDA-reported manufacturer and importer</h4>
+  return <>
     <p>In one archived FDA observation, two published reports name the same establishments for the same FDA file key. This is U.S. FDA evidence, even when a filed address is outside the United States.</p>
     <details>
       <summary>Read the archived FDA role observation</summary>
@@ -54,5 +53,41 @@ export function FdaDeclaredPairEvidence({record,route}:{record:FacilityEvidenceR
         <a href={pair.layoutUrl} target="_blank" rel="noreferrer">FDA weekly file layout (new tab)</a>
       </details>
     </details>
+  </>;
+}
+
+export function FdaDeclaredPairEvidence({record,route}:{record:FacilityEvidenceRecord;route:Route}){
+  const earlier=fdaDeclaredPairFor(record,facilityArchive.sha256);
+  const additional=additionalFdaDeclaredPairsFor(record,facilityArchive.sha256);
+  if(!earlier&&!additional)return null;
+  return <section className="fda-declared-pair" aria-labelledby="fda-declared-pair-title">
+    <h4 id="fda-declared-pair-title">FDA-reported manufacturer and importer</h4>
+    {earlier&&<ArchivedObservation evidence={earlier} route={route}/>}
+    {additional&&<details>
+      <summary>Read additional FDA registration reporting</summary>
+      <p>Weekly FDA registration and listing files packaged on <time dateTime={additional.packagingDate}>{additional.packagingDate}</time> and checked on <time dateTime={additional.reviewedOn}>{additional.reviewedOn}</time> UTC. The packaging date is not a role effective date.</p>
+      <p>Counts cover only the exact pairs below. They do not include the separate Gennevilliers observation. The two reporting directions can name the same FDA file key, so their report counts should not be added.</p>
+      {additional.visible.map(({manufacturer,counts})=>{
+        const other=additional.isImporter?manufacturer:additional.importer;
+        const otherId='fda-facility-'+other.fei;
+        const inSearch=selectFacilityEvidence(route).some(entry=>entry.id===otherId);
+        return <div key={manufacturer.fei}>
+          <h5>{manufacturer.name} · FEI {manufacturer.fei}</h5>
+          <p>Reported importer: {additional.importer.name} · FEI {additional.importer.fei}.</p>
+          <dl>
+            <dt>Manufacturer reports</dt><dd>{counts.manufacturerReportRows}</dd>
+            <dt>Importer reports</dt><dd>{counts.importerReportRows}</dd>
+            <dt>Distinct FDA file keys for this pair</dt><dd>{counts.distinctPairFileIds}</dd>
+            <dt>Reported in both directions</dt><dd>{counts.bothReportingDirections}</dd>
+            <dt>Manufacturer report only</dt><dd>{counts.manufacturerReportOnly}</dd>
+            <dt>Importer report only</dt><dd>{counts.importerReportOnly}</dd>
+            <dt>Matched to a manufacturer registration listing</dt><dd>{counts.exactManufacturerListingCompanions}</dd>
+          </dl>
+          <p><a href={routeHref({...route,record:otherId,q:inSearch?route.q:''})}>Open companion FDA facility record for FEI {other.fei}</a>{!inSearch&&<span> (outside your current search; clears search only)</span>}</p>
+        </div>;
+      })}
+      <p>One-sided reporting or a missing listing match does not disprove a relationship. These records do not establish product identity, current roles, ownership, trading partners, customs importer-of-record status or shipments.</p>
+      <p><a href={additional.receiptUrl} target="_blank" rel="noreferrer">FDA source receipts and scope (new tab)</a></p>
+    </details>}
   </section>;
 }
