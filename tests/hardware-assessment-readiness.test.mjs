@@ -46,3 +46,21 @@ test('readiness selection and export share the hardware register filter cohort a
  const paging='#/products?at-hardware-materials-page=999';
  assert.equal(hardwareReadiness(release,parseRoute(paging),'00801-plastic','US','device',paging).rows.length,4);
 });
+
+
+test('regulatory family and topic intersect, including all-topic context and immutable receipts',()=>{
+ const family=(name,topic='')=>hardwareReadinessExport(release,route,'39430-steel','US',topic,'',name);
+ const controlled=family('controlled');
+ assert.deepEqual(controlled.research_question,{jurisdiction:'US',topic:null,family:'controlled'});
+ assert.deepEqual(controlled.independent_source_context.map(r=>r.id),['us-dea']);
+ assert.deepEqual(family('precursors').independent_source_context.map(r=>r.id),['us-dea-listed-chemical-catalogue']);
+ assert.deepEqual(family('controlled','device').independent_source_context,[]);
+ assert.equal(family('constructor'),null);
+ assert.equal(family('controlled').regulatory_assessment,'not-assessed');
+ for(const row of family('human').independent_source_context){
+  assert.match(row.receipt_url,/^https:\/\/github\.com\/jhennessy-pharm3r\/TradeIntelligence\/blob\/[a-f0-9]{40}\//);
+  assert.ok(row.receipt_url.endsWith('/'+row.receipt_path));
+  assert.ok(row.next_review&&row.reuse_scope);
+ }
+ assert.ok(family('human').independent_source_context.length>=2);
+});
