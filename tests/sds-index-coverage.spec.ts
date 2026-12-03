@@ -50,8 +50,18 @@ test('the packaged SDS reader omits repository-only portal probes and lookup ide
   expect('Coordinates [16.200975, 1.00973, 00975.2]').not.toMatch(restrictedRef);
   // #301 admits these three exact proprietary-name labels from a separate
   // pinned public FDA listing export. They are not SDS identifiers or evidence.
-  const allowedLabels=['label:"STA Cleaner Solution (00973)"','label:"STA - Cleaner Solution (00973)"','label:"STA - Desorb U (00975)"'];
+  const allowedLabels=['STA Cleaner Solution (00973)','STA - Cleaner Solution (00973)','STA - Desorb U (00975)'];
   let outsideListing=js;
-  for(const label of allowedLabels){expect(outsideListing.split(label).length-1).toBe(1);outsideListing=outsideListing.replace(label,'label:"[reviewed listing label]"');}
+  for(const value of allowedLabels){
+    const label=JSON.stringify(value);
+    const plain=JSON.stringify("label")+":"+label;
+    // Cover object expressions and Vite's escaped JSON.parse representation.
+    const forms=[`label:${label}`,plain,JSON.stringify(plain).slice(1,-1)];
+    const matchingForms=forms.filter(form=>outsideListing.includes(form));
+    expect(matchingForms).toHaveLength(1);
+    const field=matchingForms[0];
+    expect(outsideListing.split(field).length-1).toBe(1);
+    outsideListing=outsideListing.replace(field,'[reviewed listing label]');
+  }
   expect(outsideListing).not.toMatch(restrictedRef);
 });
