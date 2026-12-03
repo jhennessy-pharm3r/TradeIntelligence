@@ -1,3 +1,4 @@
+import {csvCell} from './evidence-export.ts';
 import {materialEvidence} from './material-evidence.ts';
 import {preparePublicMaterials,type PublicMaterialExample,type PublicMaterialSource} from './material-assessment/material-assessment.ts';
 import {coverage,fields,jurisdictions,registerAsOf,registerLimit,registerVersion,sourceReceiptUrl,type SourceRow} from './regulatory-source-register.ts';
@@ -65,4 +66,23 @@ export function exposureInvestigationExport(sources:readonly SourceRow[],release
     filters:{jurisdiction:jurisdiction||null,family:family||null,coverage:status||null,priority_only:priorityOnly},
     row_count:selected.length,regulatory_assessment:'not-assessed',limit:registerLimit,
     rows:selected.map(r=>({...Object.fromEntries(fields.map(k=>[k,r[k]])),families:sourceFamilies(r),receipt_url:sourceReceiptUrl(r.receipt)}))};
+}
+
+/** Spreadsheet handoff of the same validated, selected source slices as JSON.
+ * No free-text input, private data or evaluated requirements are introduced. */
+export function exposureInvestigationCsv(sources:readonly SourceRow[],releaseId:string,filter:ExposureQueueFilter){
+  const result=exposureInvestigationExport(sources,releaseId,filter);
+  if(!result)return null;
+  const metadata=['release_id','register_version','register_as_of','grain','filter_jurisdiction','filter_family','filter_coverage','filter_priority_only','filtered_row_count','regulatory_assessment','limit'];
+  const columns=[...fields,'families','receipt_url'];
+  const prefix=[result.release_id,result.source_register.version,result.source_register.as_of,result.grain,result.filters.jurisdiction,
+    result.filters.family,result.filters.coverage,String(result.filters.priority_only),String(result.row_count),result.regulatory_assessment,result.limit];
+  const records=result.rows.map(row=>{
+    const values=new Map<string,unknown>(Object.entries(row));
+    return [...prefix,...columns.map(key=>{
+      const v=values.get(key);
+      return typeof v==='string'?v:Array.isArray(v)?v.join('; '):null;
+    })];
+  });
+  return '\ufeff'+[[...metadata,...columns],...records].map(row=>row.map(csvCell).join(',')).join('\r\n')+'\r\n';
 }

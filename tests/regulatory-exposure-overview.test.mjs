@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {coverageFamilyMatrix,exposureSummary,filterExposureSources,sourceFamilies,regulatoryFamilies,exposureInvestigationExport} from '../src/regulatory-exposure-overview.ts';
+import {coverageFamilyMatrix,exposureSummary,filterExposureSources,sourceFamilies,regulatoryFamilies,exposureInvestigationExport,exposureInvestigationCsv} from '../src/regulatory-exposure-overview.ts';
 import {regulatorySourceRows} from '../src/regulatory-source-register-data.ts';
 import {publicMaterialInputs} from '../src/public-material-receipt.ts';
 const release=JSON.parse(readFileSync(new URL('../public/data/release.json',import.meta.url)));
@@ -48,4 +48,24 @@ test('investigation queue exports exact filtered source slices with immutable re
   assert.equal(exposureInvestigationExport(regulatorySourceRows,release.releaseId,{...filter,jurisdiction:'CA'}).row_count,0);
   for(const override of [{jurisdiction:'PRIVATE_SENTINEL'},{family:'unknown'},{status:'unknown'},{priorityOnly:'false'}])
     assert.equal(exposureInvestigationExport(regulatorySourceRows,release.releaseId,{...filter,...override}),null);
+});
+
+test('spreadsheet investigation export has identical source IDs, filtered scope and immutable receipts; guards cells',()=>{
+  const filter={jurisdiction:'US',family:'human',status:'index',priorityOnly:true};
+  const result=exposureInvestigationExport(regulatorySourceRows,release.releaseId,filter);
+  const csv=exposureInvestigationCsv(regulatorySourceRows,release.releaseId,{...filter,extra:'PRIVATE_SENTINEL'});
+  assert.ok(csv.startsWith('\ufeff"release_id","register_version","register_as_of","grain"'));
+  assert.ok(csv.includes('"filtered_row_count","regulatory_assessment","limit","id"'));
+  // The source register fields contain no CR/LF in the checked cohort.
+  assert.equal(csv.trimEnd().split('\r\n').length,result.row_count+1);
+  for(const row of result.rows){
+    assert.ok(csv.includes('"'+row.id+'"'));
+    assert.ok(csv.includes('"'+row.receipt_url+'"'));
+  }
+  assert.ok(csv.includes('"not-assessed"'));
+  assert.ok(!csv.includes('PRIVATE_SENTINEL'));
+  const malicious=[{...regulatorySourceRows.find(r=>r.id===result.rows[0].id),title:'\u200b =HYPERLINK("bad")'}];
+  assert.ok(exposureInvestigationCsv(malicious,release.releaseId,filter).includes('"\'\u200b =HYPERLINK(""bad"")"'));
+  assert.equal(exposureInvestigationCsv(regulatorySourceRows,release.releaseId,{...filter,family:'unknown'}),null);
+  assert.equal(exposureInvestigationCsv(regulatorySourceRows,release.releaseId,{...filter,jurisdiction:'CA'}).trimEnd().split('\r\n').length,1);
 });
