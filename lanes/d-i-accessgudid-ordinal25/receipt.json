@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "state": "exact-label-verified; independent-exact-instrument-scope-not-established",
+  "sourceBase": "2727ed7337f32a2c9d55853b00449764e00fd89f",
+  "discovery": {
+    "commit": "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf",
+    "path": "data/stago/udi/catalogue.json",
+    "sha256": "b5452db01fd99db00983a2c53ffe9ac27e5d04d9ccfa1229e72232a523e69b0c",
+    "ordinal": 25,
+    "pairs": 162
+  },
+  "captures": [
+    {
+      "file": "di.json",
+      "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=03607450582307",
+      "returnedUrl": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=03607450582307",
+      "httpStatus": 200,
+      "bytes": 2705,
+      "sha256": "cee216a5da23d568982ee650718303318bf4971d98a08465c52e2a126e380b3d",
+      "accessRequestedAtUtc": "2026-12-03T23:17:10Z"
+    },
+    {
+      "file": "key.json",
+      "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?record_key=9f0d0195-cd64-41d6-b391-425a3da26565",
+      "returnedUrl": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?record_key=9f0d0195-cd64-41d6-b391-425a3da26565",
+      "httpStatus": 200,
+      "bytes": 2705,
+      "sha256": "cee216a5da23d568982ee650718303318bf4971d98a08465c52e2a126e380b3d",
+      "accessRequestedAtUtc": "2026-12-03T23:17:10Z"
+    },
+    {
+      "file": "nlm-record.html",
+      "url": "https://accessgudid.nlm.nih.gov/devices/03607450582307",
+      "returnedUrl": "https://accessgudid.nlm.nih.gov/devices/03607450582307",
+      "httpStatus": 200,
+      "bytes": 50072,
+      "sha256": "0edfdd2e309012d840b8b36c6dff79db91e787c6cdb66ea4737d0bfe2536be2a",
+      "accessRequestedAtUtc": "2026-12-03T23:17:10Z"
+    },
+    {
+      "file": "fda-classification.html",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=GKP",
+      "returnedUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=GKP",
+      "httpStatus": 200,
+      "bytes": 34064,
+      "sha256": "d1c09f89354571ccf039f11342df05485f8b41aad644aac328838a6229b3a48a",
+      "accessRequestedAtUtc": "2026-12-03T23:17:10Z"
+    }
+  ],
+  "identity": {
+    "primaryDi": "03607450582307",
+    "issuingAgency": "GS1",
+    "publicDeviceRecordKey": "9f0d0195-cd64-41d6-b391-425a3da26565",
+    "reportedLabeler": "DIAGNOSTICA STAGO",
+    "brand": "ST art®",
+    "versionModelNumber": "58230",
+    "catalogNumber": null,
+    "devicePublishDate": "2016-09-15",
+    "publicVersionDate": "2018-07-06",
+    "publicVersionNumber": 3
+  },
+  "codeContext": {
+    "nlmFiledCode": "GKP",
+    "nlmFiledCodeName": "INSTRUMENT, COAGULATION, AUTOMATED",
+    "fdaCode": "GKP",
+    "fdaCodeDeviceName": "instrument, coagulation, automated",
+    "fdaCodeRegulationNumber": "864.5400",
+    "fdaCodeClass": "2",
+    "fdaPageGrain": "generic product code, not a DI record"
+  },
+  "filedLimits": {
+    "deviceDescription": "explicit-null",
+    "catalogueNumber": "explicit-null",
+    "genericCodeDoesNotEstablishExactDeviceType": true
+  },
+  "counts": {
+    "reviewedCandidates": 1,
+    "successfulResponses": 4,
+    "exactLabelIdentityMatches": 1,
+    "independentExactEquipmentWitnesses": 0,
+    "newReaderRows": 0
+  },
+  "reuse": {
+    "nlmTerms": "https://accessgudid.nlm.nih.gov/terms",
+    "fdaWebsitePolicies": "https://www.fda.gov/about-fda/about-website/website-policies"
+  },
+  "unresolved": [
+    "An independent original tying an explicit ordinary-equipment description to this exact DI or otherwise uniquely keyed model was not established.",
+    "Not a finding about current authorization, commercial use, supplier/manufacturer roles, site, product equivalence, REF, or trade."
+  ]
+}
