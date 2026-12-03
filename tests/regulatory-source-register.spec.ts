@@ -1,7 +1,7 @@
 import {expect,test} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 
-for(const width of [320,1440])test('source coverage from the production route at '+width,async({page,context})=>{
+for(const width of [320,1440])test('source coverage from the production route at '+width,async({page,context},testInfo)=>{
  await page.setViewportSize({width,height:900});
  const requests:string[]=[],errors:string[]=[];
  page.on('request',r=>requests.push(r.url()));page.on('pageerror',e=>errors.push(e.message));
@@ -15,6 +15,7 @@ for(const width of [320,1440])test('source coverage from the production route at
  await register.getByText('Coverage matrix · jurisdiction × authority × topic',{exact:true}).press('Enter');
  const matrix=register.getByRole('table',{name:'Selected source slices by coverage state'});
  await expect(matrix.locator('tbody tr')).toHaveCount(4);
+ await register.screenshot({path:testInfo.outputPath('regulatory-coverage-canada-'+width+'.png')});
  const opener=register.getByRole('button',{name:'Read Health Canada MDALL product listing',exact:true});
  await opener.press('Enter');
  const heading=register.getByRole('heading',{name:'Health Canada MDALL product listing',exact:true});
@@ -22,6 +23,7 @@ for(const width of [320,1440])test('source coverage from the production route at
  const evidence=register.getByRole('article',{name:'Health Canada MDALL product listing',exact:true});
  await expect(evidence).toContainText('No MDEL, current authorization or cross-market identity.');
  await expect(evidence.getByRole('link',{name:'Official source (new tab)'})).toHaveAttribute('rel','noreferrer');
+ await evidence.screenshot({path:testInfo.outputPath('regulatory-source-detail-'+width+'.png')});
  await heading.press('Escape');
  await expect(opener).toBeFocused();
  const [file]=await Promise.all([page.waitForEvent('download'),register.getByRole('button',{name:'Download source JSON'}).press('Enter')]);
@@ -37,6 +39,7 @@ for(const width of [320,1440])test('source coverage from the production route at
  await register.getByLabel('Source jurisdiction').selectOption('AU');
  await expect(register.getByRole('status')).toHaveText('1 of 34 selected public sources shown.');
  await expect(register.getByRole('button',{name:'Read Australian Border Force Working Tariff',exact:true})).toBeVisible();
+ await register.screenshot({path:testInfo.outputPath('regulatory-coverage-australia-'+width+'.png')});
  await register.getByRole('button',{name:'Clear source filters'}).press('Enter');
  expect(page.url()).toBe(sourceRoute);
  expect(requests).toEqual(baseline);
