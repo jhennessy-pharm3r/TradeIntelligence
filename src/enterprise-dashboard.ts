@@ -1,3 +1,4 @@
+import {history,summarizeHistory} from './stago-history/model.ts';
 import {shipmentArchiveCurrent} from './shipment-archive-current.ts';
 import {publisherArchiveInventory} from './fda-publisher-archive-inventory.ts';
 import {routeHref,topics,type Claim,type Release,type Route,type Topic} from './model.ts';
@@ -16,6 +17,7 @@ export type DashboardChart={id:string,title:string,scope:string,rows:ChartDatum[
 export type DecisionMetric={topic:Topic; label:string; value:number|null; status?:string; unit?:string; note:string; href:string};
 export type DashboardScope={label:string,summary:string,metrics:DashboardMetric[],decisionMetrics?:DecisionMetric[],chart?:DashboardChart,checks?:{label:string,state:string,note:string,href?:string}[]};
 
+const historicalOverview=summarizeHistory(history.rows);
 const count=(rows:Claim[],predicate:(row:Claim)=>boolean)=>rows.filter(predicate).length;
 const groups=(definitions:readonly [string,string,string,(c:Claim)=>boolean][],visible:Claim[])=>definitions.map(([id,label,note,test])=>
   ({id,label,note,count:count(visible,test)}));
@@ -68,7 +70,8 @@ export function getDashboardScope(release:Release,route:Route,visible:Claim[]):D
         decision('organization','Where is the group documented?',addresses,'FDA-filed addresses, not a verified operating footprint.',undefined,'filed FDA establishment IDs'),
         {...decision('products','Which products are documented?',refs,'Exact catalogue strings across editions, not unique products or formulas.',undefined,'distinct catalogue REFs'),
           href:pageLink(route,'products')+(route.q||route.jurisdiction?'&':'?')+new URLSearchParams({'at-published-evidence-f-grain':JSON.stringify('Catalogue observation')})},
-        decision('trade','How much does the company trade?',null,refusalLines+' published FDA refusal '+(refusalLines===1?'line':'lines')+' in view; not a shipment volume or rate.','Not measured'),
+        filtered?decision('trade','What FDA activity is documented?',null,refusalLines+' published FDA refusal '+(refusalLines===1?'line':'lines')+' in view; historical archive cohort has separate filters. Company shipment volume not measured.','Not measured'):
+          decision('trade','What FDA activity is documented?',historicalOverview.total,'Reviewed upstream: '+historicalOverview.by.fei.size+' reported manufacturer FEIs, '+history.months.length+'/'+publisherArchiveInventory.listedCount+' publisher months with receipts. Company shipments, ownership and refusal rates not measured. '+refusalLines+' published FDA refusal lines are separate.',undefined,'FEI-selected FDA line observations'),
         decision('partners','Are any external firms verified?',externalRoles||null,externalRoles?'This is a count of qualifying roles, not unique companies.':'No qualifying external role is published in this scope. Reviewed leads are not partners.',externalRoles?undefined:'Not verified',externalRoles?'qualifying published roles':undefined),
         decision('regulation','Which rules apply to the company?',null,regulationRecords?'Check the scope of each published finding; individual applicability is not established.':'No company-specific applicability is published; U.S. examples are hypothetical.','Not assessed'),
         {...decision('evidence','How well is this evidence supported?',sources.length,original+' with verified original bytes; not a measure of company coverage.',undefined,'contributing public sources'),href:evidenceLink(route,'sources')},
@@ -100,7 +103,7 @@ export function getDashboardScope(release:Release,route:Route,visible:Claim[]):D
       for(const c of visible.filter(isRefusal)){const year=c.date?.slice(0,4)??'Undated';years.set(year,(years.get(year)??0)+1);}
       return scoped({summary:inView+' FDA refusal lines are not shipments, volumes or rates.',
         metrics:[stat('trade-refusals','FDA refusal lines',count(visible,isRefusal),'One count per exact published FDA refusal line matching the evidence filters.','#dashboard-analytical-register'),
-          stat('trade-receipts','Upstream archive months',coverage.upstreamWholeZipMonths,'Pinned ImportDemo whole archive hashes; current FDA publisher inventory lists '+publisherArchiveInventory.listedCount+' months. Not an independent replay or company coverage. Unchanged by company filters.','#trade-coverage',`of ${coverage.listedMonths}`),
+          stat('trade-receipts','Upstream archive months',coverage.upstreamWholeZipMonths,'Pinned ImportDemo whole archive hashes; current FDA publisher inventory lists '+publisherArchiveInventory.listedCount+' months. Not an independent replay or company coverage. Unchanged by company filters.','#trade-coverage',`of ${publisherArchiveInventory.listedCount} currently listed`),
           stat('trade-volumes','Company shipment volumes',null,'No independently admitted Shipment Details rows or verified denominator.','#trade-coverage')],
         chart:{id:'trade-dates',title:'Observed FDA refusal lines by year',scope:'Calendar year of the exact recorded FDA refusal date; years without observations are not plotted as zero.',rows:Array.from(years).sort(([a],[b])=>a.localeCompare(b)).map(([id,count])=>({id,label:id,count,note:'Published FDA refusal lines for this record year, within the current evidence filters.'}))}}); }
     case 'partners': {

@@ -22,14 +22,33 @@ function writeFindingEntry(entry:FindingEntry) {
   }
 }
 
-function focusLink(root:HTMLElement|null,key:string,target:string) {
+function focusLink(root:HTMLElement|null,key:string,target:string,restoreDisclosure=false) {
   const matches=Array.from(root?.querySelectorAll<HTMLAnchorElement>('a[data-finding-opener]')??[])
-    .filter(link=>link.dataset.findingOpener===key&&routeHref(parseRoute(link.hash))===target&&
-      link.getClientRects().length>0&&
-      getComputedStyle(link).visibility==='visible'&&!link.closest('[inert]'));
-  if(matches.length!==1)return false;
-  matches[0].focus();
-  return document.activeElement===matches[0];
+    .filter(link=>link.dataset.findingOpener===key&&routeHref(parseRoute(link.hash))===target);
+  const visible=(link:HTMLAnchorElement)=>link.getClientRects().length>0&&
+    getComputedStyle(link).visibility==='visible'&&!link.closest('[inert]')&&!link.closest('details:not([open])');
+  const visibleMatches=matches.filter(visible);
+  if(visibleMatches.length===1){
+    visibleMatches[0].focus();
+    return document.activeElement===visibleMatches[0];
+  }
+  // Only an exact, remembered history opener may restore opt-in disclosures.
+  // Do not open arbitrary hidden/inert elements or ambiguous matches.
+  if(!restoreDisclosure||visibleMatches.length||matches.length!==1)return false;
+  const link=matches[0];
+  if(link.closest('[inert]'))return false;
+  const closed:HTMLDetailsElement[]=[];
+  for(let node=link.parentElement;node&&node!==root;node=node.parentElement){
+    if(node instanceof HTMLDetailsElement&&!node.open)closed.push(node);
+  }
+  if(!closed.length||closed.some(d=>!d.hasAttribute('data-restore-finding-disclosure')))return false;
+  for(const d of closed)d.open=true;
+  if(visible(link)){
+    link.focus();
+    if(document.activeElement===link)return true;
+  }
+  for(const d of closed)d.open=false;
+  return false;
 }
 
 export function useFindingFocus(route:Route, detailId:string|undefined, ready:boolean, facility:boolean) {
@@ -90,7 +109,7 @@ export function useFindingFocus(route:Route, detailId:string|undefined, ready:bo
     // The original history ID, not an identical hash in a different history entry,
     // identifies a return into another open finding.
     if(returning?.from===routeKey&&(returnToList||entry?.id===returning.fromEntry)&&
-       focusLink(mainNode.current,returning.key,returning.to))return;
+       focusLink(mainNode.current,returning.key,returning.to,true))return;
     if(detailId) {
       detailNode.current?.focus();
     } else if(returnToList&&!focusLink(mainNode.current,'finding:'+old.record,routeHref({...route,record:old.record}))) {
