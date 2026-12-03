@@ -1,15 +1,15 @@
 # Next phase status — operational resume tracker
 
 **Mandate:** [DEVELOPMENT_MANDATE.md](DEVELOPMENT_MANDATE.md) · [Master issue #1](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1) · [Detailed release history](STATUS.md)
-**Baseline inspected:** 2026-12-03, main `5ec26fad0ac1427eadbc9e4af54b0e06c1847906` before mandate documentation commit. Refresh on every active session; do not assume these states remain current.
+**Baseline inspected:** 2026-12-03, integrated runtime main `224bfd18a9be928c599069ef74be874b6dfd559c` (before this tracker/stage-request commit). Refresh on every active session; do not assume these states remain current.
 **Overall:** IN PROGRESS — public demo; not final client-ready V1.
 
 ## Resume first
 
 1. Fetch fresh main/PRs/Actions and release-requests/public-demo.json; verify exact current public runtime and active claims before changing any release request.
-2. Review #297 geometry and #296 material/readiness; resolve remaining review/CI gates, coordinate integration. #294/#295 already merged with successful main Quality, absent from last verified runtime at baseline.
-3. Stage exact integrated main, inspect manifest and real-browser map/page screenshots, deploy eligible approved increment through existing release workflow, verify served assets and routes. Do not wait for unrelated external data.
-4. Create updated machine-readable Stago per-dataset and per-source-key/partition reconciliation ledger. Start organization/facility and product crosswalks in parallel with unified Company Overview layout; link eligible existing data before collecting redundant sources.
+2. #296 and #297 are merged after exact branch Quality and independent reviews. #294/#295 already merged. Check exact integrated main Quality 47166876975 and the newly requested stage-only workflow before publication. Do not mistake staging for deployment.
+3. Stage request pins `224bfd18a9be928c599069ef74be874b6dfd559c` / Quality 47166876975; wait for actual successful jobs, inspect real vector-map receipts/screenshots and candidate manifest. Only then change the request to deploy with the exact reviewed SHA-256; check served assets/routes. Do not wait for unrelated external data.
+4. Review #298 (70-row FDA safety-event ledger and scoped facility coverage reader). Check exact push/PR Quality and independent review; resolve findings and integrate. Continue D01 per-source-key/partition reconciliation with UDI/510(k) and corporate/facility cohorts; link eligible existing data before collecting redundant sources.
 5. Update this file, STATUS.md and issue #1 with actual outcomes and next action.
 
 ## Verified release snapshot
@@ -23,8 +23,10 @@
 | Exact runtime Quality | [47161187640](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47161187640) |
 | Baseline main Quality | [47162657127](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47162657127) success |
 | Combined tariff/NDC Quality | [47162069382](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47162069382) success |
-| Candidate geography | [#297](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/297), head 7d2808b2f7ba5e953eade5eb9e72a150d71a38d4; [Quality 47162161793](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47162161793) and [47162181140](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47162181140) success; independent review/merge/live not verified |
-| Candidate readiness | [#296](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/296); current candidate review/CI/merge not verified |
+| Integrated geography | [#297](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/297), head 7d2808b2f7ba5e953eade5eb9e72a150d71a38d4; [Quality 47162161793](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47162161793) and [47162181140](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47162181140) success; exact independent [review](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/297#issuecomment-7387115548) clean; merged at `224bfd18a9be928c599069ef74be874b6dfd559c`; stage/live pending |
+| Integrated readiness | [#296](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/296), merged `0de939fc81230038a124cdb20e016fc8e694c253`; exact independent review and branch Quality passed; live pending |
+| Combined runtime Quality | [47166876975](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47166876975) for `224bfd18a9be928c599069ef74be874b6dfd559c`; queued at inspection; explicit stage requested, no manifest yet |
+| FDA event reconciliation candidate | [#298](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/298), `6f0a662f1f1852b05517a1581284969fee1ec5b7`; exact source-key reconciliation performed; hosted Quality and review pending |
 | Upstream pin | [ImportDemo ea81fd5](https://github.com/jhennessy-pharm3r/ImportDemo/tree/ea81fd570c6f4cadd8531dc827f17dcda5f76f5b), 216 tracked blobs / 132 allowlisted assets |
 
 The reviewing environment did not perform a fresh direct live browser visit; deployment job and source/CI receipts support the baseline. Obtain new real screenshots of all routes in subsequent work.
@@ -39,10 +41,10 @@ States: NOT STARTED / IN PROGRESS / BLOCKED / VALIDATED / MERGED / STAGED / DEPL
 | R02 P0 | Stago historical trade | DEPLOYED VERIFIED (grouped upstream subset) | [#293](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/293); link reported manufacturer profiles, verify route and scope on next release |
 | R03 P0 | Tariff catalogue | MERGED | [#294](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/294); stage/deploy and verify #/tariffs |
 | R04 P0 | NDC registry directory | MERGED | [#295](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/295); stage/deploy and verify #/market?view=registry |
-| R05 P0 | Market geography repair | VALIDATED (branch CI only) | #297 review and merge; verify 135/137 origin geometry, full counts, two unmapped codes, real map |
-| R06 P0 | Exact material readiness context | IN PROGRESS | #296 review CI, integrate eligible work, verify export and linked sources |
+| R05 P0 | Market geography repair | MERGED | #297 exact review/branch CI passed; integrated Quality and stage pending; verify 135/137 origin geometry, full counts, two unmapped codes, real map |
+| R06 P0 | Exact material readiness context | MERGED | #296 exact review/branch CI passed; verify export and linked sources on combined release |
 | R07 P0 | Combined verified release | IN PROGRESS | Coordinate active request, exact main QA, staged manifest, deploy, check all updated served routes |
-| D01 P0 | Complete ImportDemo migration/coverage ledger | IN PROGRESS | Existing 216-blob inventory and 34-path ledger; refresh record-key dispositions and live route evidence |
+| D01 P0 | Complete ImportDemo migration/coverage ledger | IN PROGRESS | 216-blob inventory and 34-path ledger; #298 accounts for all 70 recall/enforcement source keys (14 existing verified reader matches, 56 held). Next: review and extend other cohorts |
 | D02 P0 | Stago legal entities and ownership | IN PROGRESS | Reconcile 14 corporate events, all affiliates, local registries and historical date edges |
 | D03 P0 | Stago facilities and identifiers | IN PROGRESS | Reconcile 41 address records and 10 known/historical FEIs plus candidates; exact facility profiles |
 | D04 P0 | Global product master | IN PROGRESS | Reconcile 129 US REFs, 564 dated observations/218 name conflicts and regional variants |
@@ -50,7 +52,7 @@ States: NOT STARTED / IN PROGRESS / BLOCKED / VALIDATED / MERGED / STAGED / DEPL
 | D06 P0 | Original SDS/IFU & document links | BLOCKED (individual originals unresolved; other research possible) | 118 index pointers/73 REFs, zero upstream individual SDS; legitimate source lookup; document exact access/rights gaps |
 | D07 P0 | Material/component graph | IN PROGRESS | Separate exact variant, family/history, analyte and candidate material evidence; link admissible facts |
 | D08 P0 | Historical archive/identity reconciliation | IN PROGRESS | 128/131 receipt months; independent replay/access, 3 missing months, historical FEI review |
-| D09 P0 | Recalls, inspections, enforcement | IN PROGRESS | Reconcile 43 recall/27 enforcement upstream rows, inspection records, dedupe by source/event key |
+| D09 P0 | Recalls, inspections, enforcement | IN PROGRESS | [#298](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/298) reconciles 43 recall/27 enforcement source rows, 27 exact cross-source pairs, zero identity conflicts, 7+7 existing verified reader matches; 36/20 held. Review, integrate, then recheck original sources and inspections |
 | D10 P1 | Partner roles and group relationships | IN PROGRESS | Group vs independent vs review leads, source dated role and product links |
 | D11 P1 | Regulatory rule library and assessment | IN PROGRESS | Material × jurisdiction × activity workflow; verify conditions/exceptions/effective dates; add source augmentation |
 | D12 P1 | Global market/device/IVD and tariff expansion | IN PROGRESS | Expand scoped categories/periods, registry crosslinks, authoritative tariff dates and measures |
@@ -62,7 +64,7 @@ States: NOT STARTED / IN PROGRESS / BLOCKED / VALIDATED / MERGED / STAGED / DEPL
 | U05 P1 | Trade Activity | IN PROGRESS | Historical trends, map, meaningful names, filterable groups, secondary coverage |
 | U06 P1 | Trading Partners | IN PROGRESS | External/group/review views, profile links |
 | U07 P1 | Regulatory Exposure / Material Assessment / Sources | IN PROGRESS | Material-first business workflow, gap and next-action outputs, source augmentation |
-| U08 P0 | Atlas | IN PROGRESS | Genuine online basemap retained; map shading fix and integrated linked layers |
+| U08 P0 | Atlas | IN PROGRESS | Genuine online basemap retained; #297 merged; actual staged/live map verification and linked layers pending |
 | U09 P1 | Global market and registry | IN PROGRESS | Improve Company/Product 360 and distinct market scope |
 | U10 P1 | Tariffs and historical reference | IN PROGRESS | Consolidated workspace and effective-dated reference UI |
 | U11 P1 | Evidence and data coverage | IN PROGRESS | Consolidate records and methods into a searchable library; technical detail one click away |
@@ -94,3 +96,5 @@ States: NOT STARTED / IN PROGRESS / BLOCKED / VALIDATED / MERGED / STAGED / DEPL
 ## Milestones
 
 - 2026-12-03: Owner approved comprehensive Stago integration and client-facing redesign. Review and implementation plan recorded in [issue comment 7386845516](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7386845516). Permanent mandate and operational tracker introduced; documentation only, no new app release claimed. Next: resume R05/R06/R07 and D01 against fresh state.
+
+- 2026-12-03 continuation: #296 merged at `0de939f`; #297 exact-head independent [review](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/297#issuecomment-7387115548) clean and merged at `224bfd1`. Integrated Quality [47166876975](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47166876975) queued; stage-only request pins this source and run with null manifest. Last verified live remains `51107e5` / 47162358901. D01/D09 claim [7387093575](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7387093575): #298 at `6f0a662` contains deterministic row ledger, replay, count-only runtime, facility link, unit/browser tests and handoff. 70 source rows, 27 exact cross-source pairs, 16 recall rows without a selected enforcement companion, 31/16 source-specific event IDs, 7+7 exact matches to existing verified reader (4 event IDs), 36/20 held. No new canonical claims; no current status, new confirmed recall count or affected site inference. Direct FDA and Pages marker requests unavailable in current web environment; hosted workflows provide release verification. Next: check stage jobs and manifest/screenshots, publish exact reviewed candidate if eligible, review #298 exact CI and Codex findings, then D01 product/UDI/facility reconciliation. No final acceptance.
