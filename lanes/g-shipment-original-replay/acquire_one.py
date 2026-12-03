@@ -5,8 +5,9 @@ The caller controls a temporary directory; only aggregate verification receipts
 are emitted. This does not authorize redistribution or runtime network access.
 """
 import datetime as dt
-from hashlib import sha256
+from hashlib import sha1, sha256
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -15,7 +16,7 @@ import urllib.error
 import urllib.request
 import zipfile
 
-from replay import COVERAGE_SHA256, UPSTREAM, MONTHS, UNKNOWN, load_pins, verify_archive
+from replay import COVERAGE_SHA256, UPSTREAM, MONTHS, UNKNOWN, PROJECTION_BLOBS, load_pins, verify_archive
 
 MONTH = "2021-09"
 SIZE = 112877558
@@ -111,7 +112,8 @@ def classify(exc):
               "Selected source row rejected by original schema","Selected row identity mismatch",
               "Original uncompressed member size/hash mismatch","Selected row locator absent from original member",
               "Original member count reconciliation mismatch","Original archive count identity mismatch",
-              "Original archive totals mismatch","Invalid local member header","Truncated compressed member")
+              "Original archive totals mismatch","Invalid local member header","Truncated compressed member",
+              "Hosted checkout head mismatch","Immutable projection tree mismatch")
         if (message in safe or re.fullmatch(r"Selected field mismatch at original CSV record \d+",message)
                 or re.fullmatch(r"Pinned projection Git blob mismatch: (?:20(?:1[6-9]|2[0-6])|receipt)\.json",message)):
             return {"status":"validation-failed","reason":message}
@@ -136,6 +138,35 @@ def pdf_receipt(path):
     return {"pages":9,"checkedPages":[1,2],"anchorCheck":"passed",
             "scope":"Byte hash, page count and bounded text anchors only; no document reuse or independent semantic review implied."}
 
+def projection_from_git(root, destination):
+    """Reconcile HEAD tree, immutable object bytes, and checkout bytes separately."""
+    def git(*args):
+        return subprocess.run(["git","-C",str(root),*args],check=True,
+                              capture_output=True,timeout=30).stdout
+    def blob(data):
+        return sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
+    head=git("rev-parse","HEAD").decode("ascii").strip()
+    require(not os.environ.get("GITHUB_SHA") or os.environ["GITHUB_SHA"]==head,
+            "Hosted checkout head mismatch")
+    destination.mkdir()
+    entries=[]
+    for name,expected in PROJECTION_BLOBS.items():
+        path="src/trade-lines/"+name
+        tree_pin=git("rev-parse","HEAD:"+path).decode("ascii").strip()
+        data=git("cat-file","blob",tree_pin)
+        actual=blob(data)
+        working=(root/path).read_bytes()
+        checkout_pin=blob(working)
+        entries.append({"file":name,"expected":expected,"tree":tree_pin,
+                        "object":actual,"checkout":checkout_pin,
+                        "objectBytes":len(data),"checkoutBytes":len(working)})
+        if tree_pin==actual==expected:
+            (destination/name).write_bytes(data)
+    tree_ok=all(x["expected"]==x["tree"]==x["object"] for x in entries)
+    checkout_ok=all(x["checkout"]==x["expected"] for x in entries)
+    return {"head":head,"treeMatches":tree_ok,"checkoutMatches":checkout_ok,
+            "files":entries}
+
 def main(output):
     out={"schema":"fda-bounded-source-acquisition.v1","upstreamCommit":UPSTREAM,
          "archiveMonth":MONTH,"runtimePublication":False,"reuseCleared":False,
@@ -150,7 +181,12 @@ def main(output):
                 coverage=fetch(COVERAGE_URL,p)
                 results["coverage"]={"status":"downloaded",**coverage}
                 require(coverage["sha256"]==COVERAGE_SHA256,"Pinned coverage digest mismatch")
-                manifests,selected=load_pins(p,root/"src"/"trade-lines")
+                projection=projection_from_git(root,tmp/"projection")
+                results["projection"]={"status":"verified" if projection["treeMatches"] and projection["checkoutMatches"] else "validation-failed",**projection}
+                require(projection["treeMatches"],"Immutable projection tree mismatch")
+                # Replay exact Git objects, never an altered working copy. A checkout
+                # discrepancy remains an explicit failed release gate.
+                manifests,selected=load_pins(p,tmp/"projection")
                 results["coverage"]={"status":"verified",**coverage}
             except Exception as exc:
                 results["coverage"]={**results.get("coverage",{"url":COVERAGE_URL}),**classify(exc)}
@@ -199,7 +235,7 @@ def main(output):
         output.write_text(json.dumps(out,indent=2,sort_keys=True)+"\n",encoding="utf-8")
         print(json.dumps(out,indent=2,sort_keys=True))
     return 0 if all(results.get(k,{}).get("status")=="verified"
-                    for k in ("coverage","archive","pdf")) else 1
+                    for k in ("coverage","projection","archive","pdf")) else 1
 
 if __name__=="__main__":
     import argparse
