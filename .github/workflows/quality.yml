@@ -30,6 +30,8 @@ jobs:
         run: node scripts/verify-stago-aggregate.mjs
       - name: Reconcile exact pinned tariff catalogue projection
         run: node scripts/verify-tariff-catalogue.mjs
+      - name: Verify public-domain market geography projection
+        run: node scripts/verify-market-geography.mjs
       - run: npm run validate && npm test && npm run build
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test

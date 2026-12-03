@@ -8,6 +8,9 @@ test('global market full cohort, cross-filter, exact manufacturer drill-through 
  await expect(metrics).toContainText('291,602');
  await expect(metrics).toContainText('19,029');
  await expect(metrics).toContainText('13,957');
+ await expect(page.getByText('135 of 137 reported origins have approximate Natural Earth boundaries.',{exact:false})).toBeVisible();
+ await expect(page.getByText('Unmapped source codes:',{exact:false})).toContainText('GP');
+ await expect(page.getByText('Unmapped source codes:',{exact:false})).toContainText('WE');
  await page.screenshot({path:info.outputPath('market-overview-desktop.png'),fullPage:false});
  await page.getByRole('combobox',{name:'Reported origin',exact:true}).selectOption('IN');
  await expect(metrics).toContainText('57,765');

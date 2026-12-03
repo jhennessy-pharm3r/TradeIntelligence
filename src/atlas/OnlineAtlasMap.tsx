@@ -2,7 +2,7 @@ import {useEffect,useRef,useState} from 'react';
 import {Map as GLMap,Popup,LngLatBounds,addProtocol,type GeoJSONSource,type MapMouseEvent} from 'maplibre-gl';
 import {Protocol} from 'pmtiles';
 import type {FeatureCollection,Point,Polygon,MultiPolygon} from 'geojson';
-import {atlasCountryColor,type AtlasMapProps} from './AtlasMap';
+import {atlasCountryColor,marketGeometry,type AtlasMapProps} from './AtlasMap';
 import {allowedBasemapRequest,ownerBasemap,OPENFREEMAP_STYLE} from './basemap-policy';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import world from './world-boundaries.json' with {type:'json'};
@@ -17,8 +17,8 @@ function worldView(map:GLMap,duration=0){
 }
 let pmtilesRegistered=false;
 function countryData(p:AtlasMapProps):FeatureCollection<Polygon|MultiPolygon>{
-  return {type:'FeatureCollection',features:shapes.features.filter(f=>p.points.length===0&&f.properties.country&&p.countries.has(f.properties.country))
-    .map(f=>({...f,properties:{country:f.properties.country,selected:f.properties.country===p.country,color:atlasCountryColor(f.properties.country!,p.color,p.countryValues)}}))};
+  return {type:'FeatureCollection',features:(p.countryValues?marketGeometry:shapes).features.filter(f=>p.points.length===0&&f.properties.country&&p.countries.has(f.properties.country))
+    .map(f=>({...f,properties:{country:f.properties.country,selected:f.properties.country===p.country,quantitative:!!p.countryValues,color:atlasCountryColor(f.properties.country!,p.color,p.countryValues)}}))};
 }
 function pointData(p:AtlasMapProps):FeatureCollection<Point>{
   return {type:'FeatureCollection',features:p.points.map(a=>({type:'Feature',geometry:{type:'Point',coordinates:[a.longitude,a.latitude]},
@@ -28,7 +28,7 @@ function fit(map:GLMap,p:AtlasMapProps){
   if(p.points.length===1){const a=p.points[0];map.easeTo({center:[a.longitude,a.latitude],zoom:12,duration:450});return;}
   const b=new LngLatBounds();
   if(p.points.length>1){for(const a of p.points)b.extend([a.longitude,a.latitude]);}
-  else for(const f of shapes.features){
+  else for(const f of (p.countryValues?marketGeometry:shapes).features){
     const c=f.properties.country;
     if(!c||!(p.country?c===p.country:p.countries.has(c)))continue;
     const polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;
@@ -89,7 +89,7 @@ export function OnlineAtlasMap({props,onFailure}:{props:AtlasMapProps;onFailure:
           if(!vectorIds.length||!style.layers.some(l=>'source' in l&&vectorIds.includes(String(l.source)))){fail('vector-style');return;}
           m.addSource(countriesId,{type:'geojson',data:countryData(latest.current)});
           m.addLayer({id:fills,type:'fill',source:countriesId,paint:{'fill-color':['get','color'],
-            'fill-opacity':['interpolate',['linear'],['zoom'],0,['case',['boolean',['get','selected'],false],0.25,0.13],4,0.12,7,0]}});
+            'fill-opacity':['interpolate',['linear'],['zoom'],0,['case',['boolean',['get','quantitative'],false],0.72,['case',['boolean',['get','selected'],false],0.25,0.13]],4,['case',['boolean',['get','quantitative'],false],0.35,0.12],7,0]}});
           m.addLayer({id:lines,type:'line',source:countriesId,paint:{'line-color':'#286260',
             'line-width':['case',['boolean',['get','selected'],false],2,1],
             'line-opacity':['interpolate',['linear'],['zoom'],0,0.85,4,0.65,7,0]}});

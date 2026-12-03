@@ -175,7 +175,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
         <a className="market-mode-link" href="#/tariffs" aria-current={tariffMode?"page":undefined}>Tariff reference ↗</a>
         <label className="section-picker">Section<select value={activeSection} onChange={e=>{location.hash=layoutLink(e.currentTarget.value as Route['page']);}}>{(['overview',...topics] as const).map(page=><option key={page} value={page}>{sections[page]}</option>)}</select></label>
         <nav aria-label="Main navigation">{(['overview',...topics] as const).map((name,i)=><a key={name} href={layoutLink(name)} aria-current={!marketFilter&&!tariffMode&&name===activeSection?(publicWorkspace?'location':'page'):undefined}><span>{String(i+1).padStart(2,'0')}</span>{sections[name]}</a>)}</nav>
-        <p className="rail-note">PUBLIC INTELLIGENCE EDITION<br/><strong>Diagnostica Stago</strong></p>
+        <p className="rail-note">PUBLIC INTELLIGENCE EDITION<br/><strong>{tariffMode?'Tariff reference':marketFilter?'Global market':'Diagnostica Stago'}</strong></p>
       </aside>
       <div className="workspace">
         <header><div>INTELLIGENCE WORKSPACE <span>/</span> {tariffMode?"TARIFF REFERENCE":marketFilter?"GLOBAL MARKET":"STAGO"}</div><div className="badge">PUBLIC DATA PILOT</div></header>

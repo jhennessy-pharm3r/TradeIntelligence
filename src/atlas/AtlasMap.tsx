@@ -6,10 +6,13 @@ import {regionalContextInView,regionalContextZoom,type RegionalContextKind} from
 import type {PlaceContext} from './local-place-context';
 import type {AtlasPoint} from './mapped-address-atlas';
 import world from './world-boundaries.json' with {type:'json'};
+import marketWorld from './market-boundaries.json' with {type:'json'};
 
 type CountryProps={country:string|null};
 type WorldShape=Feature<Polygon|MultiPolygon,CountryProps>;
 const worldGeometry=world as FeatureCollection<Polygon|MultiPolygon,CountryProps>;
+export const marketGeometry=marketWorld as FeatureCollection<Polygon|MultiPolygon,CountryProps>;
+export const marketBoundaryCodes=new Set(marketGeometry.features.map(f=>f.properties.country).filter((c):c is string=>!!c));
 const worldFrame=latLngBounds([-76,-177],[83,177]);
 export function atlasCountryColor(key:string,fallback:string,values?:ReadonlyMap<string,number>){if(!values)return fallback;const max=Math.max(1,...values.values()),t=Math.sqrt((values.get(key)??0)/max);return '#'+[221,239,234].map((v,i)=>Math.round(v+([48,111,112][i]-v)*t).toString(16).padStart(2,'0')).join('');}
 const noFill='#e5ecec';
@@ -58,7 +61,7 @@ export function AtlasMap({countries,country,color,countryValues,onSelect,expande
       });
       map=engine;
       const features=new Map<string,LeafletPolygon>();
-      geoJSON(worldGeometry,{
+      geoJSON(countryValues?marketGeometry:worldGeometry,{
         interactive:true,
         style:{color:standardLine,fillColor:noFill,fillOpacity:1,weight:0.8},
         onEachFeature:(feature:WorldShape,path)=>{
