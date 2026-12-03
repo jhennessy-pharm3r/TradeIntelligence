@@ -36,7 +36,7 @@ function fitLocal(map:LeafletMap,rows:PlaceContext[],point:AtlasPoint){
   for(const row of rows)for(const p of row.polygons)for(const ring of p)for(const [lon,lat] of ring)bounds.extend([lat,lon]);
   map.fitBounds(bounds,{padding:[16,16],maxZoom,animate:false});
 }
-export function AtlasMap({countries,country,color,countryValues,onSelect,expanded,workspace,regional,localPlaces,points,address,onAddressSelect,labelledBy,describedBy}:AtlasMapProps){
+export function AtlasMap({countries,country,color,countryValues,onSelect,expanded,workspace,regional,localPlaces,points,address,onAddressSelect,labelledBy,describedBy,containerResizeOnly=false}:AtlasMapProps&{containerResizeOnly?:boolean}){
   const host=useRef<HTMLDivElement>(null);
   const state=useRef<Engine>(null);
   const live=useRef({onSelect,countries,onAddressSelect,points});
@@ -56,6 +56,9 @@ export function AtlasMap({countries,country,color,countryValues,onSelect,expande
     try{
       const engine=makeMap(host.current,{
         crs:CRS.EPSG4326,zoomControl:false,attributionControl:false,maxBounds:[[-91,-200],[91,200]],
+        // Container resize is already tracked; avoid Leaflet's delayed window
+        // resize callback outliving the dedicated map on detail navigation.
+        trackResize:!containerResizeOnly,
         scrollWheelZoom:false,keyboard:false,boxZoom:false,minZoom:-2,maxZoom,
         zoomSnap:0.25,zoomDelta:0.5,inertia:false,zoomAnimation:false,fadeAnimation:false,markerZoomAnimation:false,
       });
@@ -152,7 +155,12 @@ export function AtlasMap({countries,country,color,countryValues,onSelect,expande
       // The SVG is attached only after the initial viewport is set.
       for(const [key,shape] of features)shape.getElement()?.setAttribute('data-atlas-country',key);
       observe();
-      observer=new ResizeObserver(()=>engine.invalidateSize({animate:false,pan:false}));
+      observer=new ResizeObserver(()=>{
+        if(state.current?.map!==engine)return;
+        // Move the dedicated map pane by the size delta to keep the same
+        // geographic center. Run synchronously so no timer survives teardown.
+        engine.invalidateSize({animate:false,pan:containerResizeOnly,debounceMoveend:false});
+      });
       observer.observe(host.current);
     }catch{
       map?.remove();
@@ -160,7 +168,7 @@ export function AtlasMap({countries,country,color,countryValues,onSelect,expande
       setMapAvailable(false);
     }
     return ()=>{context.current=null;observer?.disconnect();if(state.current){state.current.map.remove();state.current=null;}};
-  },[]);
+  },[containerResizeOnly]);
 
   useEffect(()=>{
     const engine=state.current;

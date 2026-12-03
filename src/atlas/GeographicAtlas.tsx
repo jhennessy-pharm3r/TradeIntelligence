@@ -1,4 +1,4 @@
-import {useId,useLayoutEffect,useMemo,useRef,useState,useSyncExternalStore,type MouseEvent} from 'react';
+import {useId,useLayoutEffect,useMemo,useRef,useState,useSyncExternalStore,type MouseEvent,type ReactNode} from 'react';
 import type {Release,Route} from '../model';
 import {AtlasRenderer} from './AtlasRenderer';
 import {eligibleLocalContext,localContext,type PlaceContext} from './local-place-context';
@@ -45,8 +45,8 @@ const activatePublicFrenchSource=(e:MouseEvent<HTMLAnchorElement>)=>{
   if(openAtlasFrenchSource(e.currentTarget.href))e.preventDefault();
 };
 
-type Props={release:Release;route:Route;country:string;onCountryChange:(country:string)=>void};
-export function GeographicAtlas({release,route,country,onCountryChange}:Props){
+type Props={release:Release;route:Route;country:string;onCountryChange:(country:string)=>void;workspaceScope?:ReactNode};
+export function GeographicAtlas({release,route,country,onCountryChange,workspaceScope}:Props){
   const id=useId();
   const field=useRef<HTMLInputElement>(null);
   const publicField=useRef<HTMLInputElement>(null);
@@ -107,13 +107,19 @@ export function GeographicAtlas({release,route,country,onCountryChange}:Props){
     const target=writeAtlasWorkspace(current,{address:next});
     if(current!==target)window.location.hash=target;
   };
+  const atlasSearch=<form className="atlas-search" onSubmit={e=>{e.preventDefault();applyAtlas({search:searchInput});setDraft(undefined);}}>
+          <label>Search atlas evidence <input ref={field} value={searchInput} maxLength={160} onChange={e=>setDraft({hash,value:e.currentTarget.value})} placeholder="Country, record or source" type="search"/></label>
+          <button type="submit">Search atlas</button>
+          {(searchInput||search)&&<button type="button" onClick={()=>{applyAtlas({search:''});setDraft(undefined);field.current?.focus();}}>Clear atlas search</button>}
+        </form>;
+  const frenchContext=showFrenchContext?<p className="atlas-help" id={id+'map-place'}>Hauts-de-Seine, France · civic address points, not operating sites.</p>:null;
   return <section className={'geographic-atlas'+(workspace?' geographic-atlas-workspace':'')} aria-labelledby={id+'heading'}>
     <div className="atlas-heading">
-      <div>
+      {workspace?<h2 className="atlas-sr-only" id={id+'heading'}>Global evidence atlas</h2>:<div>
         <p className="atlas-kicker">GEOGRAPHIC INTELLIGENCE</p>
         <h2 id={id+'heading'}>Global evidence atlas</h2>
         <p>Compare what the sources document. A shaded country is not a site, shipment or sales market.</p>
-      </div>
+      </div>}
       <div className="atlas-view-actions">
         <a className="atlas-view-link" href={writeAtlasWorkspace(hash,{workspace:!workspace})}>{workspace?'Return to dashboard':'Open full map workspace'}</a>
         {workspace?<button type="button" aria-expanded={panelOpen} aria-controls={id+'atlas-side'} onClick={()=>setPanelOpen(!panelOpen)}>
@@ -122,30 +128,23 @@ export function GeographicAtlas({release,route,country,onCountryChange}:Props){
           {expanded?'Compact view':'Expand map'}
         </button>}
       </div>
+      {workspace&&workspaceScope}
     </div>
-    {publicPermalink&&<details className="atlas-permalink">
-      <summary>Public permalink</summary>
-      <p>This link excludes searches and other analysis filters. Copying your current browser address includes any submitted searches.</p>
-      <label htmlFor={id+'public-permalink'}>Public workspace URL</label>
-      <div><input id={id+'public-permalink'} ref={publicField} value={publicPermalink} readOnly/>
-        <button type="button" onClick={()=>{publicField.current?.focus();publicField.current?.select();}}>Select permalink</button></div>
-    </details>}
     <div id={id+'atlas-body'} className={'atlas-body'+(expanded?' atlas-expanded':'')+(workspace&&!panelOpen?' atlas-panel-closed':'')}>
       <div className="atlas-controls">
         <label><span id={id+'layer-label'}>Evidence layer</span> <select aria-labelledby={id+'layer-label'} value={activeLayer} onChange={e=>applyAtlas({layer:e.currentTarget.value as AtlasLayerId})}>
           {layers.map(l=><option key={l.id} value={l.id}>{l.label}{l.state==='not-assessed'?' · not assessed':''}</option>)}
         </select></label>
-        <form className="atlas-search" onSubmit={e=>{e.preventDefault();applyAtlas({search:searchInput});setDraft(undefined);}}>
-          <label>Search atlas evidence <input ref={field} value={searchInput} maxLength={160} onChange={e=>setDraft({hash,value:e.currentTarget.value})} placeholder="Country, record or source" type="search"/></label>
-          <button type="submit">Search atlas</button>
-          {(searchInput||search)&&<button type="button" onClick={()=>{applyAtlas({search:''});setDraft(undefined);field.current?.focus();}}>Clear atlas search</button>}
-        </form>
+        {!workspace&&atlasSearch}
       </div>
-      {workspace&&<AtlasLayerGuide layers={layers} active={activeLayer} onSelect={layer=>applyAtlas({layer})}/>}
       <div className="atlas-main">
         <div>
-          <h3 className="atlas-kicker" id={id+'map-assisted'}>{layer.label} · map</h3>
-          {showFrenchContext&&<p className="atlas-help" id={id+'map-place'}>Hauts-de-Seine, France · civic address points, not operating sites.</p>}
+          <h3 className={workspace?'atlas-sr-only':'atlas-kicker'} id={id+'map-assisted'}>{layer.label} · map</h3>
+          {!workspace&&frenchContext}
+          <AtlasRenderer countries={mapped} country={country} color={paints[layer.id]} expanded={expanded||workspace} workspace={workspace} regional={regional&&workspace} localPlaces={activeLocal?.properties??noLocalContext} points={points} address={selectedPoint?.id??''} onAddressSelect={selectPoint}
+            mapFirst={workspace} labelledBy={id+'map-assisted'} describedBy={id+'map-help'+(showFrenchContext?' '+id+'map-place':'')} onSelect={apply}/>
+          {workspace&&<div className="atlas-controls atlas-workspace-search">{atlasSearch}</div>}
+          {workspace&&frenchContext}
           {workspace&&<div className="atlas-basemap-switch">
             <label><input type="checkbox" checked={regional} onChange={e=>setRegional(e.currentTarget.checked)}/> Regional basemap detail</label>
             <span>Bundled fallback reference detail only. Available when zoomed in.</span>
@@ -157,8 +156,6 @@ export function GeographicAtlas({release,route,country,onCountryChange}:Props){
               <details><summary>Place names in this view</summary><p>{activeLocal.properties.map(row=>row.label).join(' · ')}</p></details>
             </div>}
           </div>}
-          <AtlasRenderer countries={mapped} country={country} color={paints[layer.id]} expanded={expanded||workspace} workspace={workspace} regional={regional&&workspace} localPlaces={activeLocal?.properties??noLocalContext} points={points} address={selectedPoint?.id??''} onAddressSelect={selectPoint}
-            labelledBy={id+'map-assisted'} describedBy={id+'map-help'+(showFrenchContext?' '+id+'map-place':'')} onSelect={apply}/>
           <div className="atlas-legend">
             {layer.rule.geometry!=='none'&&<span><i className={layer.rule.geometry==='administrative-point'?'atlas-legend-point':undefined} style={{background:paints[layer.id]}}/> {layer.rule.geometry==='administrative-point'?'Mapped address point only':layer.label}</span>}
             {activeLocal&&<span className="atlas-map-settlement-key"><i/> Generalized settlement outline; not a company location</span>}
@@ -222,6 +219,17 @@ export function GeographicAtlas({release,route,country,onCountryChange}:Props){
         </div>
       </div>
     </div>
+    {workspace&&<div className="atlas-workspace-references">
+      <p className="atlas-help">Compare what the sources document. A shaded country is not a site, shipment or sales market.</p>
+      <AtlasLayerGuide layers={layers} active={activeLayer} onSelect={layer=>applyAtlas({layer})}/>
+      {publicPermalink&&<details className="atlas-permalink">
+      <summary>Public permalink</summary>
+      <p>This link excludes searches and other analysis filters. Copying your current browser address includes any submitted searches.</p>
+      <label htmlFor={id+'public-permalink'}>Public workspace URL</label>
+      <div><input id={id+'public-permalink'} ref={publicField} value={publicPermalink} readOnly/>
+        <button type="button" onClick={()=>{publicField.current?.focus();publicField.current?.select();}}>Select permalink</button></div>
+    </details>}
+    </div>}
     <p className="atlas-attribution">Made with <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/" target="_blank" rel="noreferrer">Natural Earth</a> v5.1.1 · public domain, generalized de facto boundaries, not legal borders. Shading France includes its source’s separate French Guiana shape; the address rows themselves do not indicate a site there. Offline fallback engine: Leaflet 1.9.4. <a href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-populated-places/" target="_blank" rel="noreferrer">Natural Earth place labels</a> v5.1.2 are public-domain geographic context, not evidence records. The bundled fallback has no street or building map.</p>
     {activeLocal&&<p className="atlas-attribution">Settlement context: <a href="https://www.distributions.informationgrid.eu/trefferanzeige?docuuid=2a6c3d93-9681-42dd-8f2e-60dc96b805e6" target="_blank" rel="noreferrer">GeoBasis NRW ATKIS Basis-DLM</a> · <a href="https://www.govdata.de/dl-de/zero-2-0" target="_blank" rel="noreferrer">DL-DE Zero 2.0</a>. Generalized display, not a complete local basemap or evidence of occupancy or activity.</p>}
     {workspace&&<p className="atlas-attribution"><a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noreferrer">Natural Earth public-domain terms</a>. Generalized 1:50m context: regional boundaries (v5.1.0; nine countries in this source), selected rivers and lakes (v5.0.0). For orientation only, not evidence or exact administrative, legal or water boundaries. Bundled fallback data runs offline, without street tiles.</p>}
