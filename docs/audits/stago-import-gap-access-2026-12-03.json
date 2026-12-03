@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "observedDateUtc": "2026-12-03",
+  "scope": "One direct-execution environment, ordinary requests only. Observations are not global publisher availability and do not supersede #311 hosted audit.",
+  "archiveProbes": [
+    {
+      "month": "2025-03",
+      "url": "https://datadashboard.fda.gov/content/sdata/Shipment-Details-2025-03.zip",
+      "methods": [{"method": "HEAD", "httpStatus": 403, "contentType": "text/html", "declaredResponseBytes": 1233}],
+      "archiveByteCount": null,
+      "rangeCapability": null,
+      "verifiedArchiveRows": null
+    },
+    {
+      "month": "2026-11",
+      "url": "https://datadashboard.fda.gov/content/sdata/Shipment-Details-2026-11.zip",
+      "methods": [
+        {"method": "HEAD", "httpStatus": 403, "contentType": "text/html", "declaredResponseBytes": 1233},
+        {"method": "GET", "requestRange": "bytes=-65557", "httpStatus": 403, "contentType": "text/html", "receivedResponseBytes": 1233, "errorBodySha256": "c55f527e536de44c7980fecece7428ae5a765647495e47008a8a54fa1e434736"}
+      ],
+      "archiveByteCount": null,
+      "rangeCapability": null,
+      "verifiedArchiveRows": null
+    }
+  ],
+  "dashboard": {
+    "url": "https://datadashboard.fda.gov/oii/cd/impentry-table.htm",
+    "httpStatus": 403,
+    "receivedResponseBytes": 1233,
+    "errorBodySha256": "c55f527e536de44c7980fecece7428ae5a765647495e47008a8a54fa1e434736",
+    "queryExecuted": false,
+    "exportedRows": null,
+    "indexedPublicInterfaceReviewed": true,
+    "displayedExportCap": 10000
+  },
+  "archiveIndex": {
+    "url": "https://datadashboard.fda.gov/oii/cd/imports-shipment-details.htm",
+    "httpStatus": 403,
+    "receivedResponseBytes": 1233,
+    "errorBodySha256": "c55f527e536de44c7980fecece7428ae5a765647495e47008a8a54fa1e434736",
+    "inventoryAdmitted": false
+  },
+  "publication": {
+    "newArchiveReceipts": 0,
+    "newVerifiedImportObservations": 0,
+    "runtimeChanged": false
+  }
+}
