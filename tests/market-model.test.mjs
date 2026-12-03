@@ -25,3 +25,22 @@ test('market full-period reuse preserves original row order, weights and filters
  assert.equal(summarize(all).refusal,19);
  assert.deepEqual(summarize(all).ranks.week,[['2026-08 W31',9],['2026-08 W32',3],['2026-09 W36',17]]);
 });
+
+test('on-demand ranks remain stable per summary with existing tie, chronology and count semantics',()=>{
+ const rows=facts([{period:'2026-08',rows:[
+  ['300','60ZZZ','US','FDA release','W35',5],['200','55BBB','CA','FDA refusal','W31',7],
+  ['200','60AAA','US','FDA release','W32',5],['100','55AAA','GB','FDA refusal','W35',7],
+ ]}]);
+ const stats=summarize(rows);
+ assert.equal(stats.total,24);
+ assert.deepEqual([...stats.maps.origin],[['US',10],['CA',7],['GB',7]]);
+ assert.deepEqual(stats.ranks.origin,[['US',10],['CA',7],['GB',7]]);
+ assert.deepEqual(stats.ranks.company,[['200',12],['100',7],['300',5]]);
+ assert.deepEqual(stats.ranks.product,[['55AAA',7],['55BBB',7],['60AAA',5],['60ZZZ',5]]);
+ assert.deepEqual(stats.ranks.week,[['2026-08 W31',7],['2026-08 W32',5],['2026-08 W35',12]]);
+ assert.strictEqual(stats.ranks.company,stats.ranks.company);
+ const narrowed=summarize(select(rows,parseMarket('#/market?origin=US')));
+ assert.deepEqual(narrowed.ranks.company,[['200',5],['300',5]]);
+ assert.notStrictEqual(narrowed.ranks.company,stats.ranks.company);
+ assert.deepEqual(summarize([]).ranks.product,[]);
+});

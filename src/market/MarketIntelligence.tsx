@@ -45,6 +45,7 @@ function Bars({title,rows,label,onSelect}:{title:string;rows:Rank[];label:(s:str
   const top=rows.slice(0,10),max=top[0]?.[1]??1;
   return <section className="market-panel"><h2>{title}</h2>{top.length?top.map(([key,n])=><button key={key} className="market-bar" disabled={!onSelect} onClick={()=>onSelect?.(key)}><span>{label(key)}</span><span className="market-bar-track"><i style={{width:100*n/max+'%'}}/></span><strong>{nf.format(n)}</strong></button>):<p>No matching observations.</p>}</section>;
 }
+const emptyDirectory:Rank[]=[];
 export function MarketIntelligence({filter}:{filter:MarketFilter}){return filter.view==='registry'?<MarketRegistry filter={filter}/>:<MarketCohort filter={filter}/>;}
 function MarketCohort({filter}:{filter:MarketFilter}){
   const [index,setIndex]=useState<MarketIndex>(),[loaded,setLoaded]=useState<{key:string;months:Month[]}>(),[error,setError]=useState(''),[attempt,retry]=useState(0),[local,setLocal]=useState(''),[page,setPage]=useState(0);
@@ -66,7 +67,7 @@ function MarketCohort({filter}:{filter:MarketFilter}){
   const mapped=useMemo(()=>new Set(mapValues.keys()),[mapValues]);
   const unavailable=[...mapped].filter(c=>!marketBoundaryCodes.has(c));
   const chooseOrigin=(origin:string)=>change({origin:filter.origin===origin?'':origin});
-  const mode=filter.view,dir=mode==='companies'?stats.ranks.company:stats.ranks.product;
+  const mode=filter.view,dir=mode==='companies'?stats.ranks.company:mode==='products'?stats.ranks.product:emptyDirectory;
   const q=local.trim().toLowerCase();
   const directory=useMemo(()=>{
     if(!q||(mode!=='companies'&&mode!=='products'))return dir;
