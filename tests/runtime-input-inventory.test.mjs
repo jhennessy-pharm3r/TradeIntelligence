@@ -1,0 +1,19 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {buildRuntimeInventory} from '../scripts/runtime-input-inventory.mjs';
+
+test('C00 accounts for tracked data inputs, 19 route roots, and generated public projections',()=>{
+  const r=buildRuntimeInventory();
+  assert.equal(r.counts.routeVariants,19);
+  assert.equal(r.publicProjections.length,6);
+  assert.ok(r.publicProjections.every(x=>x.producerTracked&&x.consumerFilesTracked));
+  assert.ok(r.runtimeReachable.includes('src/main.tsx'));
+  assert.ok(r.runtimeReachable.includes('src/stago-history/runtime.json'));
+  assert.ok(r.runtimeReachable.includes('lanes/g-publisher-archive-inventory/receipt.json'));
+  assert.ok(r.inputs.some(x=>x.path==='src/stago-history/runtime.json'&&x.directConsumers.includes('src/stago-history/model.ts')&&x.candidateRouteConsumers.includes('#/trade')));
+  assert.equal(new Set(r.inputs.map(x=>x.path)).size,r.inputs.length);
+  assert.ok(r.inputs.every(x=>/^[a-f0-9]{64}$/.test(x.sha256)&&x.bytes>=0&&x.disposition));
+  assert.ok(r.counts.trackedInputs>r.counts.staticRuntimeInputs);
+  assert.deepEqual(r.unresolved.filter(x=>x.reachableFromMain&&x.kind!=='asset-url'),[]);
+  console.log('C00 RUNTIME INPUT INVENTORY '+JSON.stringify(r.counts));
+});

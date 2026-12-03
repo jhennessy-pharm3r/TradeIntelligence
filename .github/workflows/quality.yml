@@ -43,6 +43,8 @@ jobs:
       - name: Replay pinned Stago catalogue source coverage
         run: node scripts/reconcile-stago-catalogues.mjs
       - run: npm run validate && npm test && npm run build
+      - name: Produce source-to-runtime inventory receipt
+        run: node scripts/runtime-input-inventory.mjs --output audit-results/runtime-input-inventory.json
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test
       - name: Install targeted Firefox browser
@@ -57,4 +59,6 @@ jobs:
         if: always()
         with:
           name: browser-evidence
-          path: test-results/
+          path: |
+            test-results/
+            audit-results/runtime-input-inventory.json

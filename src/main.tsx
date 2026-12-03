@@ -15,8 +15,7 @@ import {EurostatEquipmentContext} from './analytics/EurostatEquipmentContext';
 import {CimtEquipmentContext} from './analytics/CimtEquipmentContext';
 import {GermanyRefusalReport} from './GermanyRefusalReport';
 import {ShipmentReceiptCalendar} from './ShipmentReceiptCalendar';
-import {shipmentArchiveCurrent} from './shipment-archive-current';
-import {publisherArchiveInventory} from './fda-publisher-archive-inventory';
+import {archiveCoverageMetric} from './archive-coverage-metrics';
 import {OriginalFdaRefusalArchiveAudit} from './OriginalFdaRefusalArchiveAudit';
 import {FdaRoleScreen} from './FdaRoleScreen';
 import {FdaRegistrationReference} from './FdaRegistrationReference';
@@ -196,20 +195,20 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
 
             {atlasWorkspace?atlas:<>
             {route.page==='regulation'&&!route.record&&<RegulatoryExposureOverview release={release} {...publicMaterialInputs(packagingReceipt)}/>}
+            {route.page==='overview'&&<section className="brief" aria-label="Evidence at a glance">
+              <div><p className="kicker">EVIDENCE AT A GLANCE</p><h2>What’s supported by public records?</h2><p>These counts describe the evidence in view, not Stago’s full footprint, portfolio, or trade activity.</p></div>
+              <div className="metrics" role="group" aria-label="Published release counts">
+                <a data-metric-id="published-findings" href={layoutLink('evidence')}><strong>{visibleMetrics.claims}</strong><span>Documented findings</span><small>Counted once per finding</small></a>
+                <a data-metric-id="contributing-sources" href={layoutLink('evidence')}><strong>{visibleMetrics.sources}</strong><span>Public source records</span><small>Counted once per source</small></a>
+                <a data-metric-id="published-refusal-lines" href={layoutLink('trade')}><strong>{visibleMetrics.refusalLines}</strong><span>FDA refusal lines</span><small>Not shipment or rate data</small></a>
+              </div>
+            </section>}
             <EnterpriseDashboard release={release} route={route} visible={visible} geography={geography}
               atlas={route.page!=='overview'?atlas:undefined}
               analysis={route.page==='organization'?<OrganizationAnalytics release={release} route={route} visible={visible} hrefFor={target=>dashboardRouteHref(target,geography)}/>:route.page==='products'?<><ProductAnalytics release={release} route={route}/><StagoListingDirectory release={release} route={route}/><MaterialEvidence release={release} route={route}/></>:undefined}
               table={route.page==='evidence'?<EvidenceLibraryRegister release={release} route={route} visible={visible}/>:
                 route.page==='trade'?<DashboardTradeRegister release={release} route={route} geography={geography}/>:route.page!=='overview'?<CanonicalFindingRegister release={release} route={route} visible={visible} geography={geography}/>:undefined}/>
             {route.page==='evidence'&&<EvidenceExport release={release} route={route}/>}
-            {route.page==='overview'&&<section className="brief" aria-label="Evidence at a glance">
-              <div><p className="kicker">EVIDENCE AT A GLANCE</p><h2>What’s supported by public records?</h2><p>These counts describe the evidence in view, not Stago’s full footprint, portfolio, or trade activity.</p></div>
-              <div className="metrics">
-                <a href={layoutLink('evidence')}><strong>{visibleMetrics.claims}</strong><span>Documented findings</span><small>Counted once per finding</small></a>
-                <a href={layoutLink('evidence')}><strong>{visibleMetrics.sources}</strong><span>Public source records</span><small>Counted once per source</small></a>
-                <a href={layoutLink('trade')}><strong>{visibleMetrics.refusalLines}</strong><span>FDA refusal lines</span><small>Not shipment or rate data</small></a>
-              </div>
-            </section>}
             {executiveAnswers&&<section aria-label="Executive questions" className="questions">
               {topics.map((topic,i)=>{
                 const answer=executiveAnswers[topic];
@@ -222,7 +221,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
             {route.page==='overview'&&<>{atlas}<ExecutiveCoverage release={release} route={route} visible={visible}/>
               <CanonicalFindingRegister release={release} route={route} visible={visible} geography={geography}/></>}
             {route.page!=='overview'&&route.page!=='evidence'&&<div className="notice">{route.page==='regulation'?'No company-specific regulatory assessments are published in this evidence release. The optional scenario tool below is separate.':release.coverage.find(c=>c.topic===route.page)?.scope}</div>}
-            {route.page==='trade'&&<section className="ledger" aria-labelledby="trade-coverage"><p className="kicker">SOURCE COVERAGE · ALL PERIODS</p><h2 id="trade-coverage">What the FDA records cover</h2><ul><li><strong>Refusal archives:</strong> {release.tradeCoverage.refusalGroupsReplayed} of {release.tradeCoverage.refusalGroupsAttempted} attempted archive groups replayed. The {release.tradeCoverage.refusalMissing.join(' and ')} groups were unavailable in this run.</li><li><strong>Shipment Details:</strong> {shipmentArchiveCurrent.counts.upstreamWholeZipMonths} of {shipmentArchiveCurrent.counts.listedMonths} archive months have a whole-archive hash reported by ImportDemo. {shipmentArchiveCurrent.counts.unknownMonths} months remain unknown. TradeIntelligence has not replayed these originals and shows no independently verified Shipment Details lines.</li></ul><p data-testid="fda-publisher-inventory-summary"><strong>Latest FDA publisher inventory ({publisherArchiveInventory.reviewedOn}):</strong> {publisherArchiveInventory.pinnedWholeZipCount} of {publisherArchiveInventory.listedCount} currently listed months have upstream-reported whole ZIP hashes; {publisherArchiveInventory.noPinnedWholeZipReceipt.length} months lack a pinned upstream whole ZIP receipt. November 2026 is newly listed, not replayed.</p><p>Search and country filters apply to findings below, not to archive availability. The evidence jurisdiction is the regulator's jurisdiction, not the shipment origin.</p><p><a href="https://github.com/jhennessy-pharm3r/TradeIntelligence/blob/dcbdb1ea86b13ce62050f73fd0df6f000346a908/docs/lanes/g-current-archive-receipt-reconciliation.md" target="_blank" rel="noreferrer">Review the current Shipment Details coverage audit (new tab)</a></p><p><a href="https://github.com/jhennessy-pharm3r/TradeIntelligence/blob/9bbfb44c5735c6523f52647215c1f96e558b1d2c/docs/lanes/g.md" target="_blank" rel="noreferrer">Review the refusal archive audit and prior Shipment Details snapshot (new tab)</a></p>
+            {route.page==='trade'&&<section className="ledger" aria-labelledby="trade-coverage"><p className="kicker">SOURCE COVERAGE · ALL PERIODS</p><h2 id="trade-coverage">What the FDA records cover</h2><ul><li><strong>Refusal archives:</strong> {release.tradeCoverage.refusalGroupsReplayed} of {release.tradeCoverage.refusalGroupsAttempted} attempted archive groups replayed. The {release.tradeCoverage.refusalMissing.join(' and ')} groups were unavailable in this run.</li><li><strong>Shipment Details:</strong> TradeIntelligence has not replayed these originals and shows no independently verified Shipment Details lines. The earlier pinned archive inventory is available in the receipt calendar below.</li></ul><p data-testid="fda-publisher-inventory-summary"><strong>Latest FDA publisher inventory ({archiveCoverageMetric.current.reviewedOn}):</strong> {archiveCoverageMetric.current.receiptMonths} of {archiveCoverageMetric.current.listedMonths} currently listed months have upstream-reported whole ZIP hashes; {archiveCoverageMetric.current.unknownMonths.length} months lack a pinned upstream whole ZIP receipt. November 2026 is newly listed, not replayed.</p><p>Search and country filters apply to findings below, not to archive availability. The evidence jurisdiction is the regulator's jurisdiction, not the shipment origin.</p><p><a href="https://github.com/jhennessy-pharm3r/TradeIntelligence/blob/dcbdb1ea86b13ce62050f73fd0df6f000346a908/docs/lanes/g-current-archive-receipt-reconciliation.md" target="_blank" rel="noreferrer">Review the current Shipment Details coverage audit (new tab)</a></p><p><a href="https://github.com/jhennessy-pharm3r/TradeIntelligence/blob/9bbfb44c5735c6523f52647215c1f96e558b1d2c/docs/lanes/g.md" target="_blank" rel="noreferrer">Review the refusal archive audit and prior Shipment Details snapshot (new tab)</a></p>
               {!route.record&&<ShipmentReceiptCalendar/>}
               <OriginalFdaRefusalArchiveAudit route={route}/>
             </section>}

@@ -1,3 +1,4 @@
+import {selectClaimMetric} from './intelligence-metrics.ts';
 import {selectFacilityEvidence} from './fda-facility-evidence.ts';
 import {summarizeEvidence, type Claim,type Route,type Topic} from './model.ts';
 
@@ -14,8 +15,8 @@ export function executiveQuestionCohorts(visible:Claim[],route:Route):Record<Top
   const exactFeis=new Set(selectFacilityEvidence({...route,page:'organization',record:''})
     .filter(row=>row.kind==='facility').map(row=>row.fei)).size;
   const products=of('products');
-  const refs=new Set(products.filter(row=>row.catalogueScope).map(row=>row.relatedKey)).size;
-  const partners=of('partners').filter(row=>row.roleProfile?.affiliation==='external-verified');
+  const refs=selectClaimMetric('catalogue-ref-strings',products).value;
+  const partnerCount=selectClaimMetric('qualifying-external-roles',visible).value;
   const assessments=of('regulation');
   const {refusalLines,sources}=summarizeEvidence(visible);
   return {
@@ -41,9 +42,9 @@ export function executiveQuestionCohorts(visible:Claim[],route:Route):Record<Top
       metric:refusalLines?n(refusalLines,'FDA refusal line','FDA refusal lines'):noMatch,
     },
     partners:{
-      summary:partners.length?'Review documented external commercial roles, distinct from group entities and unclassified role evidence.':
+      summary:partnerCount?'Review documented external commercial roles, distinct from group entities and unclassified role evidence.':
         'No verified external partner is shown. An importer or manufacturer role alone does not establish legal independence.',
-      metric:partners.length?n(partners.length,'verified external role','verified external roles'):'Not assessed',
+      metric:partnerCount?n(partnerCount,'verified external role','verified external roles'):'Not assessed',
     },
     regulation:{
       summary:assessments.length?'Read the published regulatory findings and check their scope before applying them to a transaction.':

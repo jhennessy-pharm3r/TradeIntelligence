@@ -1,10 +1,11 @@
+import {selectClaimMetric} from './intelligence-metrics';
 import {type Claim,type Release,type Route,routeHref,summarizeEvidence} from './model';
 import {referenceHref} from './usitc-reference';
 import './executive-coverage.css';
 
 export function ExecutiveCoverage({release,route,visible}:{release:Release;route:Route;visible:Claim[]}){
   const href=(page:Route['page'])=>routeHref({...route,page,record:''});
-  const count=(topic:Claim['topic'])=>visible.filter(c=>c.topic===topic).length;
+  const count=(topic:Claim['topic'])=>selectClaimMetric('published-findings',visible,topic).value;
   const noun=(n:number,one:string,many:string)=>n+' '+(n===1?one:many);
   const filtered=!!(route.q||route.jurisdiction);
   const findings=(n:number)=>n?noun(n,'documented finding','documented findings'):
