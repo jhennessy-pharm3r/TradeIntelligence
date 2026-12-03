@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "capturedOnUtc": "2026-12-03",
+  "dataset": "https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret",
+  "apiAccessTerms": "https://www.data.gouv.fr/dataservices/api-recherche-dentreprises",
+  "establishmentUpdateTimestampFromMatchingRecords": null,
+  "legalUnit": {
+    "siren": "304578438",
+    "registryEstablishments": 2,
+    "administrativelyOpen": 1,
+    "administrativelyClosed": 1,
+    "opposition_diffusion_commerciale": false,
+    "updateFieldsAsSupplied": {
+      "date_mise_a_jour": "2026-12-03T09:07:35",
+      "date_mise_a_jour_insee": "2025-12-06T05:15:44",
+      "date_mise_a_jour_rne": "2026-10-05T18:04:31"
+    },
+    "name": "AGRO BIO"
+  },
+  "establishments": [
+    {
+      "siret": "30457843800018",
+      "registryRole": "secondary",
+      "registryCreationDate": "1975-01-01",
+      "administrativeState": "F",
+      "registryClosureDate": "2021-01-08"
+    },
+    {
+      "siret": "30457843800026",
+      "registryRole": "seat",
+      "registryCreationDate": "1997-11-03",
+      "administrativeState": "A",
+      "registryClosureDate": null
+    }
+  ],
+  "originals": [
+    {
+      "requestKey": "304578438",
+      "locator": "/results/0",
+      "sha256": "bc1446524793e6dd0d48c6dcac8564c24a7d9f0481a7436c00db50af7084799e",
+      "bytes": 3520
+    },
+    {
+      "requestKey": "30457843800018",
+      "locator": "/results/0/matching_etablissements/0",
+      "sha256": "55075f78035c95377cd57ed4121ce2dfc7fa39d2d53c14c55068c0a46ffbad26",
+      "bytes": 4300
+    },
+    {
+      "requestKey": "30457843800026",
+      "locator": "/results/0/matching_etablissements/0",
+      "sha256": "b2979388be2c21cd88278ba48c8e536215b67f236aeba4d353f30dd61362ecc8",
+      "bytes": 4335
+    }
+  ]
+}

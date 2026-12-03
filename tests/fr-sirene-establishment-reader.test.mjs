@@ -123,7 +123,7 @@ test('the BIOCYTEX reader uses only the allowlisted registry projection and neve
       ({siret,registryRole,registryCreationDate,administrativeState,registryClosureDate})),
     originals:packet.originals.map(({requestKey,locator,sha256,bytes})=>({requestKey,locator,sha256,bytes})),
   });
-  assert.deepEqual(frSireneAdditionalLegalUnits,[{siren:'347897985',legalName:'BIOCYTEX'}]);
+  assert.deepEqual(frSireneAdditionalLegalUnits,[{siren:'347897985',legalName:'BIOCYTEX'},{siren:'304578438',legalName:'AGRO BIO'}]);
   assert.doesNotMatch(JSON.stringify(projection),/registeredMunicipality|ALLAUCH|MARSEILLE|search\?q=/);
   const all=frSireneReaderEvidence({...route,q:legalUnit.siren});
   assert.deepEqual([all.totals.total,all.totals.open,all.totals.closed],[3,1,2]);
@@ -150,4 +150,48 @@ test('the BIOCYTEX reader uses only the allowlisted registry projection and neve
     assert.equal(other.legalUnit.siren,'305151409');
     assert.ok(other.rows.every(r=>r.row.siren==='305151409'));
   }
+});
+
+test('AGRO BIO adds only the two exact administrative identities and no published or map records',async()=>{
+  const projection=JSON.parse(load('../src/fr-sirene-agrobio.runtime.json'));
+  const packet=JSON.parse(load('../lanes/c02-agrobio-sirene-denominator/receipt.json'));
+  const {frSireneReaderEvidence}=await import('../src/fr-sirene-establishments.ts');
+  const {frBanAtlasRows}=await import('../src/atlas/fr-ban-address-atlas.ts');
+  const {mdallReleaseWithSameCompanyWitness}=await import('../src/mapped-business-address.ts');
+  const {schemaVersion,capturedOnUtc,dataset,apiAccessTerms,legalUnit:u,establishmentUpdateTimestampFromMatchingRecords}=packet;
+  const legalUnit={siren:u.siren,name:u.legalName,registryEstablishments:u.registryEstablishments,
+    administrativelyOpen:u.administrativelyOpen,administrativelyClosed:u.administrativelyClosed,
+    opposition_diffusion_commerciale:u.opposition_diffusion_commerciale,updateFieldsAsSupplied:u.updateFieldsAsSupplied};
+  assert.deepEqual(projection,{schemaVersion,capturedOnUtc,dataset,apiAccessTerms,legalUnit,establishmentUpdateTimestampFromMatchingRecords,
+    establishments:packet.establishments.map(({siret,registryRole,registryCreationDate,administrativeState,registryClosureDate})=>
+      ({siret,registryRole,registryCreationDate,administrativeState,registryClosureDate})),
+    originals:packet.originals.map(({requestKey,locator,sha256,bytes})=>({requestKey,locator,sha256,bytes})),
+  });
+  assert.doesNotMatch(JSON.stringify(projection),/municipality|villeny|aubin|address|search\?q=/i);
+  const all=frSireneReaderEvidence({...route,q:legalUnit.siren});
+  assert.deepEqual([all.totals.total,all.totals.open,all.totals.closed],[2,1,1]);
+  assert.deepEqual(all.rows.map(x=>x.row.siret),['30457843800018','30457843800026']);
+  assert.equal(frSireneReaderEvidence({...route,q:' AGRO BIO '}).legalUnit.siren,'304578438');
+  for(const {siret,administrativeState,registryClosureDate} of packet.establishments){
+    const q={...route,q:siret};
+    const matched=frSireneReaderEvidence(q);
+    assert.equal(matched.rows.length,1);
+    assert.equal(matched.rows[0].row.siret,siret);
+    assert.equal(matched.rows[0].snapshot.state,administrativeState);
+    assert.equal(matched.rows[0].snapshot.closureDate,registryClosureDate);
+    assert.equal(matched.rows[0].row.registryMunicipalityLabel,'');
+    assert.equal(matched.rows[0].source.url,undefined);
+    assert.deepEqual(selectClaims(release,q),[]);
+    assert.deepEqual(evidenceExportRows(release,{...q,page:'evidence'}),[]);
+    assert.deepEqual(frBanAtlasRows(q,mdallReleaseWithSameCompanyWitness),[]);
+    assert.equal(frSireneEvidence(q).rows.length,0);
+  }
+  for(const negative of ['30457843800019','3045784380002','STAGO-019','VILLENY','2021-01-08','AGRO']){
+    assert.equal(frSireneReaderEvidence({...route,q:negative}).rows.length,0,negative);
+    assert.deepEqual(frBanAtlasRows({...route,q:negative},mdallReleaseWithSameCompanyWitness),[],negative);
+  }
+  for(const x of [{jurisdiction:'GB'},{jurisdiction:''},{record:'30457843800018'},{page:'evidence'},{page:'partners'}])
+    assert.equal(frSireneReaderEvidence({...route,q:'30457843800018',...x}),undefined);
+  assert.equal(frSireneReaderEvidence(route).legalUnit.siren,'305151409');
+  assert.equal(frSireneReaderEvidence({...route,q:'347897985'}).rows.length,3);
 });
