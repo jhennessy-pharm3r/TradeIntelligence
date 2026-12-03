@@ -32,7 +32,7 @@ for(const width of [1440,320]){
     await expect(summary).toBeVisible();
     await expect(body).not.toHaveAttribute('open','');
     await expect(coverage).toContainText('4 of 6 attempted archive groups replayed');
-    await expect(coverage).toContainText('128 of 130 archive months have a whole-archive hash reported by ImportDemo');
+    await expect(coverage).toContainText('128 of 131 currently listed months have upstream-reported whole ZIP hashes');
     await expect(coverage).toContainText('shows no independently verified Shipment Details lines');
     await expect(legacy).toContainText('4,014 refusal lines');
     expect(requested.every(url=>new URL(url).origin==='http://127.0.0.1:4173')).toBeTruthy();
@@ -170,7 +170,7 @@ for(const width of [1440,320]){
     await expect(body).not.toContainText(/91,411|129,639|159,521|197,749|221,050|289,160|Taverny|3003943960|2012-07-13|REFUSAL_ENTRY_2011_2013|REFUSAL_ENTRY_2002_2006/);
     await expect(legacy).toContainText('4,014 refusal lines');
     await expect(coverage).toContainText('4 of 6 attempted archive groups replayed');
-    await expect(coverage).toContainText('128 of 130 archive months have a whole-archive hash reported by ImportDemo');
+    await expect(coverage).toContainText('128 of 131 currently listed months have upstream-reported whole ZIP hashes');
     await expect(coverage).toContainText('shows no independently verified Shipment Details lines');
     await expect(page.getByLabel('Search published evidence')).toHaveValue('Tcoag');
     await expect(page.getByLabel('Evidence jurisdiction')).toHaveValue('US');

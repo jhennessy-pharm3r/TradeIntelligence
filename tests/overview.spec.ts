@@ -55,7 +55,7 @@ test('catalogue reference drills into distinct documented roles, not shipments',
 test('trade view separates record counts, rejected entry and archive availability',async({page})=>{
   await page.goto('/#/trade');
   await expect(page.getByText(/4 of 6 attempted archive groups/)).toBeVisible();
-  await expect(page.getByText(/128 of 130 archive months have a whole-archive hash reported by ImportDemo/)).toBeVisible();
+  await expect(page.getByText(/128 of 131 currently listed months have upstream-reported whole ZIP hashes/)).toBeVisible();
   const currentAudit=page.getByRole('link',{name:'Review the current Shipment Details coverage audit (new tab)',exact:true});
   await expect(currentAudit).toBeVisible();
   await expect(currentAudit).toHaveAttribute('href',/dcbdb1ea86b13ce62050f73fd0df6f000346a908\/docs\/lanes\/g-current-archive-receipt-reconciliation\.md$/);

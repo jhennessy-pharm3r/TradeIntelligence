@@ -36,7 +36,7 @@ for(const width of [1440,320]){
     await expect(table(page)).toHaveCount(0);
     await expect(page.getByRole('heading',{name:oldScope,exact:true})).toBeVisible();
     await expect(page.getByText(/4 of 6 attempted archive groups replayed/)).toBeVisible();
-    await expect(page.getByText(/128 of 130 archive months have a whole-archive hash reported by ImportDemo/)).toBeVisible();
+    await expect(page.getByText(/128 of 131 currently listed months have upstream-reported whole ZIP hashes/)).toBeVisible();
     await expect(page.getByText(/shows no independently verified Shipment Details lines/)).toBeVisible();
     const canonical=page.locator('a[data-finding-opener="finding:fda-refusal-line-ca5a98fe036e92e7ea23"]');
     await expect(canonical).toHaveAttribute('href',base+'&record=fda-refusal-line-ca5a98fe036e92e7ea23');
