@@ -55,7 +55,11 @@ test('six scoped executive KPIs distinguish evidence from unmeasured scope and d
   await expect(priorities.getByRole('link')).toHaveCount(3);
   await expect(decisions.getByRole('link',{name:/Where is the group documented/})).toContainText('7 filed FDA establishment IDs');
   await expect(decisions.getByRole('link',{name:/Which products are documented/})).toContainText('30 distinct catalogue REFs');
-  await expect(decisions.getByRole('link',{name:/How much does the company trade/})).toContainText('Not measured');
+  const archiveTrade=decisions.getByRole('link',{name:/What FDA activity is documented/});
+  await expect(archiveTrade).toContainText('13,239 FEI-selected FDA line observations');
+  await expect(archiveTrade).toContainText('128/131 publisher months with receipts');
+  await expect(archiveTrade).toContainText('Company shipments, ownership and refusal rates not measured');
+  await expect(archiveTrade).toHaveAttribute('href','#/trade');
   await expect(decisions.getByRole('link',{name:/Are any external firms verified/})).toContainText('Not verified');
   await expect(decisions.getByRole('link',{name:/Which rules apply/})).toContainText('Not assessed');
   const evidence=decisions.getByRole('link',{name:/How well is this evidence supported/});
@@ -64,8 +68,10 @@ test('six scoped executive KPIs distinguish evidence from unmeasured scope and d
   await expect(evidence).toContainText('not a measure of company coverage');
   await context.setOffline(true);
   await page.evaluate(()=>{location.hash='#/overview?q=3009022753&country=US&geo=DE';});
-  const trade=decisions.getByRole('link',{name:/How much does the company trade/});
+  const trade=decisions.getByRole('link',{name:/What FDA activity is documented/});
   await expect(trade).toContainText('1 published FDA refusal line');
+  await expect(trade).toContainText('Not measured');
+  await expect(trade).not.toContainText('13,239');
   await expect(trade).toHaveAttribute('href','#/trade?q=3009022753&country=US&geo=DE');
   await expect(decisions.getByRole('link',{name:/How well is this evidence supported/})).toHaveAttribute('href','#/evidence?q=3009022753&country=US&at-view=sources');
   await trade.press('Enter');
