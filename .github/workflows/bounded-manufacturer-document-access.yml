@@ -1,0 +1,26 @@
+name: Bounded manufacturer document access
+on:
+  push:
+    branches: [dot/e-original-document-access-probe]
+    paths:
+      - lanes/e-original-document-access/**
+      - .github/workflows/bounded-manufacturer-document-access.yml
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Test fail-closed public lookup controls
+        run: python -B -m unittest discover -s lanes/e-original-document-access -v
+      - name: Observe one previously reviewed public lookup
+        run: python -B lanes/e-original-document-access/probe.py --receipt "$RUNNER_TEMP/public-document-access.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: public-document-access-receipt
+          path: ${{ runner.temp }}/public-document-access.json
+          if-no-files-found: warn
+          retention-days: 7
