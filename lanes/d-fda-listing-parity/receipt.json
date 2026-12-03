@@ -1,0 +1,2689 @@
+{
+  "schemaVersion": 1,
+  "checkedOn": "2026-12-03",
+  "upstream": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+  "sourceReplayStatus": "five exact pinned original archives; repository-only comparison",
+  "sourceInputs": [
+    {
+      "path": "src/stago-listing-directory.runtime.json",
+      "sha256": "0e0deb26857099bcd4e7e497749d3aa6cc9ffc16becc352ef31295f811def811"
+    },
+    {
+      "path": "lanes/c-fda-identity/registration-identity-receipt.json",
+      "sha256": "4cfc1199efdb4e17220d8900397e969ce69adbf0396e25ce0708335af740ccfd"
+    },
+    {
+      "path": "docs/audits/stago-original-coverage-recheck-2026-12-03.json",
+      "sha256": "cdad08f9da404bb137b3b7de1ece0547051b51323d924bfb1c585dd3d50c4b8d"
+    }
+  ],
+  "sources": [
+    {
+      "table": "Registration",
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Registration.zip",
+      "zipBytes": 2094568,
+      "sha256": "6b6f3f62e4cbb101bf6d52a90087dbeb6314138e4de4dd7a58c75dbde5976cfd",
+      "member": "Registration.txt",
+      "memberBytes": 5340701,
+      "memberSha256": "cb1334acb0d7d87b09d77b695305a10c12c1aa5a049deec784387759b7df30b4",
+      "memberCrc32": "d854d109",
+      "packagingDate": [
+        2026,
+        11,
+        30
+      ],
+      "encoding": "cp1252",
+      "rowCounts": {
+        "nonblank": 45129,
+        "screened": 45128,
+        "extraEmptyFields": 1
+      },
+      "quarantinedLocators": [
+        {
+          "record": 12837,
+          "fieldCount": 16,
+          "expected": 15
+        }
+      ]
+    },
+    {
+      "table": "registration_listing",
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/registration_listing.zip",
+      "zipBytes": 3140317,
+      "sha256": "a1f858ff7b5d155c2cf1d5182f83a6d23b906a616f933aa1142e9688c2c12a2d",
+      "member": "registration_listing.txt",
+      "memberBytes": 9965612,
+      "memberSha256": "913db182bbe85146abb032f5a3019c4e1794e8a33bfcde04494a1c2cd2237148",
+      "memberCrc32": "024f27c8",
+      "packagingDate": [
+        2026,
+        11,
+        30
+      ],
+      "encoding": "utf-8-sig",
+      "rowCounts": {
+        "nonblank": 339783,
+        "screened": 339783
+      },
+      "quarantinedLocators": []
+    },
+    {
+      "table": "Listing_PCD",
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Listing_PCD.zip",
+      "zipBytes": 3652993,
+      "sha256": "ddce2cca4931cd576a113b1c99f5a0b730dba89c7d62879d369ec2c2479fdbff",
+      "member": "Listing_PCD.txt",
+      "memberBytes": 12095263,
+      "memberSha256": "4b10f30c39fa010da1beb6f99fc7fffae171ae4d4e1262d9f33fc02d7fabbf7a",
+      "memberCrc32": "4de24581",
+      "packagingDate": [
+        2026,
+        11,
+        30
+      ],
+      "encoding": "utf-8-sig",
+      "rowCounts": {
+        "nonblank": 331020,
+        "screened": 331020
+      },
+      "quarantinedLocators": []
+    },
+    {
+      "table": "Listing_Proprietary_Name",
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Listing_Proprietary_Name.zip",
+      "zipBytes": 10234307,
+      "sha256": "c0d406095edf807d4891f2e635ed1fad4b71ec31d65a9bf1a5930def65536d0e",
+      "member": "Listing_Proprietary_Name.txt",
+      "memberBytes": 38396827,
+      "memberSha256": "e29a483a264c04fdeb5ad8a9351fed2a7525f7c22fef6e273e77d2774714be0c",
+      "memberCrc32": "486bd26f",
+      "packagingDate": [
+        2026,
+        11,
+        30
+      ],
+      "encoding": "cp1252",
+      "rowCounts": {
+        "nonblank": 739644,
+        "screened": 739644
+      },
+      "quarantinedLocators": []
+    },
+    {
+      "table": "listing_estabtypes",
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/listing_estabtypes.zip",
+      "zipBytes": 1034519,
+      "sha256": "83fe0e8286708da3fa6740fabf8fd9dcd46b31e325196952d239ecb80a969db4",
+      "member": "listing_estabtypes.txt",
+      "memberBytes": 6933846,
+      "memberSha256": "d23bb5f6d0c275c27c0bd168b0f231c4d93a7234cad0aaf4a5dd2211da45058b",
+      "memberCrc32": "4c3a8117",
+      "packagingDate": [
+        2026,
+        11,
+        30
+      ],
+      "encoding": "utf-8-sig",
+      "rowCounts": {
+        "nonblank": 415995,
+        "screened": 415995
+      },
+      "quarantinedLocators": []
+    }
+  ],
+  "locatorColumns": [
+    "registrationListingId",
+    "fileId",
+    "listingRecord",
+    "proprietaryNameId",
+    "proprietaryNameRecord",
+    "codeRecord"
+  ],
+  "counts": {
+    "exactFiledAddressFeis": 7,
+    "exactListingIds": 288,
+    "distinctFileIds": 286,
+    "codeSourceRows": 313,
+    "proprietaryNameSourceRows": 413,
+    "establishmentRoleSourceRows": 415,
+    "rawExpandedOccurrences": 465,
+    "distinctListingTupleOccurrences": 457,
+    "repeatedSameListingTupleOccurrences": 8,
+    "originalDistinctTuples": 386,
+    "upstreamDistinctTuples": 386
+  },
+  "scope": "No new product/account/authorization identity, material, current operation, historical ownership, trade, role-label parity, source date parity, or runtime admission.",
+  "exactTupleMatches": 384,
+  "originalOnlyKeysHeld": 2,
+  "upstreamOnlyKeysHeld": 2,
+  "excessRawOccurrenceRows": [
+    {
+      "targetId": "registration-index-0036",
+      "originalRawOccurrences": 5,
+      "distinctListingOccurrences": 3,
+      "listingAndProprietaryNameLocators": [
+        [
+          "881698",
+          "1042621470",
+          225283,
+          "4705741",
+          461020,
+          250634
+        ],
+        [
+          "881698",
+          "1042621470",
+          225283,
+          "4705743",
+          461022,
+          250634
+        ],
+        [
+          "881699",
+          "1042621470",
+          225284,
+          "4705741",
+          461020,
+          250634
+        ],
+        [
+          "881699",
+          "1042621470",
+          225284,
+          "4705743",
+          461022,
+          250634
+        ],
+        [
+          "881773",
+          "1682372197",
+          225343,
+          "4705828",
+          461094,
+          85085
+        ]
+      ]
+    },
+    {
+      "targetId": "registration-index-0039",
+      "originalRawOccurrences": 5,
+      "distinctListingOccurrences": 3,
+      "listingAndProprietaryNameLocators": [
+        [
+          "881694",
+          "1727568005",
+          225281,
+          "4705737",
+          461016,
+          43578
+        ],
+        [
+          "881694",
+          "1727568005",
+          225281,
+          "4705739",
+          461018,
+          43578
+        ],
+        [
+          "881695",
+          "1727568005",
+          225282,
+          "4705737",
+          461016,
+          43578
+        ],
+        [
+          "881695",
+          "1727568005",
+          225282,
+          "4705739",
+          461018,
+          43578
+        ],
+        [
+          "881772",
+          "1704093333",
+          225342,
+          "4705826",
+          461092,
+          291642
+        ]
+      ]
+    },
+    {
+      "targetId": "registration-index-0055",
+      "originalRawOccurrences": 5,
+      "distinctListingOccurrences": 3,
+      "listingAndProprietaryNameLocators": [
+        [
+          "881698",
+          "1042621470",
+          225283,
+          "4705740",
+          461019,
+          250634
+        ],
+        [
+          "881698",
+          "1042621470",
+          225283,
+          "4705742",
+          461021,
+          250634
+        ],
+        [
+          "881699",
+          "1042621470",
+          225284,
+          "4705740",
+          461019,
+          250634
+        ],
+        [
+          "881699",
+          "1042621470",
+          225284,
+          "4705742",
+          461021,
+          250634
+        ],
+        [
+          "881773",
+          "1682372197",
+          225343,
+          "4705827",
+          461093,
+          85085
+        ]
+      ]
+    },
+    {
+      "targetId": "registration-index-0119",
+      "originalRawOccurrences": 5,
+      "distinctListingOccurrences": 3,
+      "listingAndProprietaryNameLocators": [
+        [
+          "881694",
+          "1727568005",
+          225281,
+          "4705736",
+          461015,
+          43578
+        ],
+        [
+          "881694",
+          "1727568005",
+          225281,
+          "4705738",
+          461017,
+          43578
+        ],
+        [
+          "881695",
+          "1727568005",
+          225282,
+          "4705736",
+          461015,
+          43578
+        ],
+        [
+          "881695",
+          "1727568005",
+          225282,
+          "4705738",
+          461017,
+          43578
+        ],
+        [
+          "881772",
+          "1704093333",
+          225342,
+          "4705825",
+          461091,
+          291642
+        ]
+      ]
+    }
+  ],
+  "dispositionRows": [
+    {
+      "targetId": "registration-index-0001",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0002",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0003",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0004",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0005",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0006",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0007",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0008",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0009",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0010",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0011",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0012",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0013",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0014",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0015",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0016",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0017",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0018",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0019",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0020",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0021",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0022",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0023",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0024",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0025",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0026",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0027",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0028",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0029",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0030",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0031",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0032",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0033",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0034",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0035",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0036",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 5,
+      "originalDistinctListingOccurrences": 3
+    },
+    {
+      "targetId": "registration-index-0037",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0038",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0039",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 5,
+      "originalDistinctListingOccurrences": 3
+    },
+    {
+      "targetId": "registration-index-0040",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0041",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0042",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0043",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0044",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0045",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0046",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0047",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0048",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0049",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0050",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0051",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0052",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0053",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0054",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0055",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 5,
+      "originalDistinctListingOccurrences": 3
+    },
+    {
+      "targetId": "registration-index-0056",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0057",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0058",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0059",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0060",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0061",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0062",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0063",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0064",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0065",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0066",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0067",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0068",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0069",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0070",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0071",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0072",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0073",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0074",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0075",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0076",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0077",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0078",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0079",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0080",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0081",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0082",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0083",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0084",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0085",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0086",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0087",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0088",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0089",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0090",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0091",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0092",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0093",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0094",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0095",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0096",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0097",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0098",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0099",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0100",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0101",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0102",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0103",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0104",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0105",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0106",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0107",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0108",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0109",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0110",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0111",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0112",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0113",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0114",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0115",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0116",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0117",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0118",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0119",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 5,
+      "originalDistinctListingOccurrences": 3
+    },
+    {
+      "targetId": "registration-index-0120",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 2,
+      "originalDistinctListingOccurrences": 2
+    },
+    {
+      "targetId": "registration-index-0121",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0122",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0123",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0124",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0125",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0126",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0127",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0128",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0129",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0130",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0131",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0132",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0133",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0134",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0135",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0136",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0137",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0138",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0139",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0140",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0141",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0142",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0143",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0144",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0145",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0146",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0147",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0148",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0149",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0150",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0151",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0152",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0153",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0154",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0155",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0156",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0157",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0158",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0159",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0160",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0161",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0162",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0163",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0164",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0165",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0166",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0167",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0168",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0169",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0170",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0171",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0172",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0173",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0174",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0175",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0176",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0177",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0178",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0179",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0180",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0181",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0182",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0183",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0184",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0185",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0186",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0187",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0188",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0189",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0190",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0191",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0192",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0193",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0194",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0195",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0196",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0197",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0198",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0199",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0200",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0201",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0202",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0203",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0204",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0205",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0206",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0207",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0208",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0209",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0210",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0211",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0212",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0213",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0214",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0215",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0216",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0217",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0218",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0219",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0220",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0221",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0222",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0223",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0224",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0225",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0226",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0227",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0228",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0229",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0230",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0231",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0232",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0233",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0234",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0235",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0236",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0237",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0238",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0239",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0240",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0241",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0242",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0243",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0244",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0245",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0246",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0247",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0248",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0249",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0250",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0251",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0252",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0253",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0254",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0255",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0256",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0257",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0258",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0259",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0260",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0261",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0262",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0263",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0264",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0265",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0266",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0267",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0268",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0269",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0270",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0271",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0272",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0273",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0274",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0275",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0276",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0277",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0278",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0279",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0280",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0281",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0282",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0283",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0284",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0285",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0286",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0287",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0288",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0289",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0290",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0291",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0292",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0293",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0294",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0295",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0296",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0297",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0298",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0299",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0300",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0301",
+      "disposition": "held-label-not-exact",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1,
+      "observedDifference": "one literal .0 insertion in the original label",
+      "candidateLocatorsNotIdentity": [
+        [
+          "721166",
+          "1990061419",
+          155205,
+          "3009160",
+          271996,
+          311849
+        ]
+      ]
+    },
+    {
+      "targetId": "registration-index-0302",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0303",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0304",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0305",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0306",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0307",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0308",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0309",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0310",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0311",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0312",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0313",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0314",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0315",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0316",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0317",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0318",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0319",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0320",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0321",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0322",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0323",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0324",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0325",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0326",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0327",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0328",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0329",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0330",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0331",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0332",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0333",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0334",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0335",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0336",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0337",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0338",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0339",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0340",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0341",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0342",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0343",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0344",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0345",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0346",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0347",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0348",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0349",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0350",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0351",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0352",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0353",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0354",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0355",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0356",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0357",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0358",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0359",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0360",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0361",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0362",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0363",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0364",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0365",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0366",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0367",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0368",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0369",
+      "disposition": "held-label-not-exact",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1,
+      "observedDifference": "one literal .0 insertion in the original label",
+      "candidateLocatorsNotIdentity": [
+        [
+          "253306",
+          "1482719515",
+          28646,
+          "400161",
+          21352,
+          252833
+        ]
+      ]
+    },
+    {
+      "targetId": "registration-index-0370",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0371",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0372",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0373",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0374",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0375",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0376",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0377",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0378",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0379",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0380",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0381",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0382",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0383",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0384",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0385",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    },
+    {
+      "targetId": "registration-index-0386",
+      "disposition": "exact-tuple-matched",
+      "originalRawOccurrences": 1,
+      "originalDistinctListingOccurrences": 1
+    }
+  ]
+}
