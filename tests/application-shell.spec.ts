@@ -38,7 +38,10 @@ for(const width of [320,390,768,1440,1920])test('shared application shell and al
     const padding=await main.evaluate(e=>getComputedStyle(e).paddingInlineStart);
     if(headingFont===undefined){headingFont=font;mainPadding=padding;}
     expect(font).toBe(headingFont);expect(padding).toBe(mainPadding);
-    if(width<=900){await expect(picker).toBeVisible();await expect(picker.locator('option:checked')).toHaveText(item.nav);}
+    if(width<=900){
+      await expect(picker).toBeVisible();await expect(picker.locator('option:checked')).toHaveText(item.nav);
+      await expect.poll(()=>nav.evaluate(node=>{const a=node.querySelector('a[aria-current]')!;const n=node.getBoundingClientRect(),b=a.getBoundingClientRect();return b.left>=n.left-1&&b.right<=n.right+1;})).toBe(true);
+    }
     else await expect(picker).toBeHidden();
     // Wait for the actual workspace data, not just its heading, when applicable.
     if(item.path==='market')await expect(page.locator('.market-kpis')).toContainText('291,602');

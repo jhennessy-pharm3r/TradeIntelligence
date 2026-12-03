@@ -1,4 +1,4 @@
-import type {MouseEventHandler,ReactNode,Ref} from 'react';
+import {useLayoutEffect,useRef,type MouseEventHandler,type ReactNode,type Ref} from 'react';
 import {topics,type Route,type Topic} from './model';
 import './application-shell.css';
 
@@ -17,6 +17,21 @@ export function ApplicationShell({active,sectionHref,contextTitle,scopeTitle,sub
   mainRef?:Ref<HTMLElement>;mainLabelledBy?:string;onMainClickCapture?:MouseEventHandler<HTMLElement>;children:ReactNode;
 }){
   const href=(page:PrimaryPage)=>companyPages.includes(page as CompanyPage)?sectionHref(page as CompanyPage):'#/'+page;
+  const navRef=useRef<HTMLElement>(null);
+  useLayoutEffect(()=>{
+    const nav=navRef.current;
+    if(!nav)return;
+    const reveal=()=>{
+      const current=nav.querySelector<HTMLElement>('a[aria-current]');
+      if(!current||nav.scrollWidth<=nav.clientWidth)return;
+      const bounds=nav.getBoundingClientRect(),link=current.getBoundingClientRect();
+      if(link.left<bounds.left+4)nav.scrollLeft+=link.left-bounds.left-4;
+      else if(link.right>bounds.right-4)nav.scrollLeft+=link.right-bounds.right+4;
+    };
+    reveal();
+    const observer=new ResizeObserver(reveal);observer.observe(nav);
+    return()=>observer.disconnect();
+  },[active,subPage]);
   const navLink=(page:PrimaryPage)=><a key={page} href={href(page)} aria-current={page===active?(subPage?'location':'page'):undefined}>{labels[page]}</a>;
   return <>
     <a className="skip" href="#content" onClick={e=>{e.preventDefault();document.getElementById('content')?.focus();}}>Skip to content</a>
@@ -28,7 +43,7 @@ export function ApplicationShell({active,sectionHref,contextTitle,scopeTitle,sub
           <optgroup label="Global intelligence">{marketPages.map(page=><option key={page} value={page}>{labels[page]}</option>)}</optgroup>
           <optgroup label="Research & assessment">{researchPages.map(page=><option key={page} value={page}>{labels[page]}</option>)}</optgroup>
         </select></label>
-        <nav aria-label="Main navigation">
+        <nav ref={navRef} aria-label="Main navigation">
           <span className="app-nav-group" aria-hidden="true">Company intelligence</span>
           {enterprisePages.map(navLink)}
           <span className="app-nav-group" aria-hidden="true">Global intelligence</span>

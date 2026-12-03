@@ -30,7 +30,8 @@
 .frame.app-shell .workspace>main{width:100%;max-width:1680px;margin:0 auto;padding:var(--app-padding);min-width:0}
 .frame.app-shell .workspace .app-page-heading{display:block;position:relative;overflow:visible;color:var(--app-ink);background:var(--app-paper);border:1px solid var(--app-border);border-left:4px solid var(--app-accent);border-radius:var(--app-radius);box-shadow:none;margin:0 0 var(--app-gap);padding:clamp(13px,1.6vw,22px);min-width:0}
 .frame.app-shell .app-page-heading .kicker{color:#93452e;font-size:10px;letter-spacing:.09em;margin:0 0 5px}
-.frame.app-shell .app-page-heading h1{font-size:clamp(26px,3vw,39px);line-height:1.12;letter-spacing:-.035em;font-weight:740;max-width:none;margin:0 0 6px;color:var(--app-ink);overflow-wrap:anywhere}
+.frame.app-shell .app-page-heading h1{font-size:clamp(26px,3vw,39px);line-height:1.12;letter-spacing:-.035em;font-weight:740;width:fit-content;max-width:100%;margin:0 0 6px;color:var(--app-ink);overflow-wrap:anywhere}
+.frame.app-shell .app-page-heading h1:focus-visible{outline:2px solid var(--app-accent);outline-offset:4px;border-radius:2px}
 .frame.app-shell .app-page-heading .page-description{font-size:14px;line-height:1.45;color:var(--app-muted);max-width:86ch;margin:0}
 .frame.app-shell .page-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
 .frame.app-shell .page-actions:empty{display:none}
