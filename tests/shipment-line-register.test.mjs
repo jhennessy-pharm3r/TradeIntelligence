@@ -46,9 +46,9 @@ test('source jurisdiction and origin remain separate; chart and export use same 
 test('only exact original-source checked month rows receive original check status',()=>{
   const rows=shipmentRows();
   const checked=rows.filter(r=>r.cells.sourceReplay==='Original ZIP and selected fields checked');
-  assert.equal(checked.length,108);
-  assert.ok(checked.every(r=>r.cells.month==='2021-09'&&r.cells.archiveSha256==='f62b11fb64d126bd2b8eb8a608461a783102ee7f30439b60ed4e37f18971429b'));
-  assert.equal(checked.filter(r=>r.cells.match==='Exact manufacturer-FEI match').length,98);
-  assert.equal(checked.filter(r=>r.cells.match==='Manufacturer name review').length,10);
-  assert.equal(rows.filter(r=>r.cells.sourceReplay==='Upstream-reported; original not replayed here').length,15388);
+  assert.equal(checked.length,379);
+  assert.deepEqual(distribution(checked,'month').sort((a,b)=>a.value.localeCompare(b.value)),[{value:'2021-04',count:134},{value:'2021-09',count:108},{value:'2023-02',count:38},{value:'2023-08',count:99}]);
+  assert.equal(checked.filter(r=>r.cells.match==='Exact manufacturer-FEI match').length,361);
+  assert.equal(checked.filter(r=>r.cells.match==='Manufacturer name review').length,18);
+  assert.equal(rows.filter(r=>r.cells.sourceReplay==='Upstream-reported; original not replayed here').length,15117);
 });

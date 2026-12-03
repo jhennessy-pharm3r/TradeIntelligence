@@ -95,16 +95,17 @@ for(const chartFirst of [true,false])test('same-turn chart/table filters reconci
 test('direct original replay is filterable and distinct from canonical admissions',async({page},info)=>{
   await page.goto('/#/trade');
   const scope=page.locator('#shipment-line-register');
-  await expect(scope.getByTestId('shipment-original-replay')).toContainText('108 selected observation locators checked');
+  await expect(scope.getByTestId('shipment-original-replay')).toContainText('379 selected observation locators checked');
   await expect(scope.getByTestId('shipment-original-replay')).toContainText('0 canonical admissions');
   const table=scope.getByRole('region',{name:'Upstream FDA archive observations'});
   await table.getByRole('combobox',{name:'Original source check',exact:true}).selectOption({label:'Original ZIP and selected fields checked'});
-  await expect(scope.getByTestId('shipment-observation-count')).toHaveText('108');
+  await expect(scope.getByTestId('shipment-observation-count')).toHaveText('379');
   await table.getByRole('link',{name:/Inspect FDA archive observation/}).first().click();
   const detail=scope.getByRole('article',{name:'Selected archive observation'});
   await expect(detail).toContainText('Original ZIP and selected fields checked');
-  await expect(detail).toContainText('2021-09');
+  await expect(detail).toContainText(/2021-04|2021-09|2023-02|2023-08/);
+  await expect(scope.getByTestId('shipment-original-replay')).toContainText('3 months also reconciled');
   await detail.screenshot({path:info.outputPath('shipment-original-source-detail.png')});
   await page.goBack();
-  await expect(scope.getByTestId('shipment-observation-count')).toHaveText('108');
+  await expect(scope.getByTestId('shipment-observation-count')).toHaveText('379');
 });

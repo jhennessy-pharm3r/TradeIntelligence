@@ -30,7 +30,7 @@ for(const width of [1440,320]){
     await expect(calendarOpener).toBeFocused();
     await expect(calendar).toContainText('128 of 130 listed archive months have upstream-reported whole ZIP hashes and member receipts');
     await expect(calendar).toContainText('2 listed months remain unknown, not zero');
-    await expect(calendar.getByTestId('fda-original-replay-witness')).toContainText('1 of 131 currently listed months; 108 selected field locators checked');
+    await expect(calendar.getByTestId('fda-original-replay-witness')).toContainText('4 of 131 currently listed months; 379 selected field locators checked');
     await expect(calendar.getByTestId('fda-original-replay-witness')).toContainText('0 canonical admissions');
     await expect(calendar).not.toContainText(/103,953|7,679|248,068,055/);
     const years=calendar.getByLabel('Archive year');
