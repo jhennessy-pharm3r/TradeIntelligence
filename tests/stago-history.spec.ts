@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test';
+import {readFileSync} from 'node:fs';
 test('reviewed upstream historical activity is separate from canonical refusal records',async({page})=>{
  await page.goto('/#/trade');
  const h=page.getByRole('region',{name:'Historical FDA activity — reported manufacturer identities'});
@@ -11,3 +12,65 @@ test('reviewed upstream historical activity is separate from canonical refusal r
 });
 
 for(const width of [320,1440])test('exact historical FEI link navigates both directions without asserting a site '+width,async({page,context})=>{await page.setViewportSize({width,height:900});await context.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());const fei='2245451';await page.goto('/#/organization?country=US&record=fda-facility-'+fei);const panel=page.getByRole('region',{name:'Historical FDA trade observations'});await expect(panel).toContainText('57 FDA line observations');await panel.getByRole('link',{name:/Explore historical FDA activity/}).press('Enter');await expect(page).toHaveURL(/at-stago-history-fei=2245451/);const h=page.getByRole('region',{name:'Historical FDA activity — reported manufacturer identities'});await expect(h.getByLabel('Reported manufacturer FEI',{exact:true})).toHaveValue(fei);await expect(h).toContainText('57');const opener=h.getByRole('region',{name:'Selected FEI source links'}).getByRole('link',{name:'Open FDA facility record ↗'});await opener.press('Enter');await expect(panel).toBeVisible();await page.goBack();await expect(opener).toBeFocused();expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);await h.getByLabel('Reported manufacturer FEI',{exact:true}).selectOption('3005261996');const links=h.getByRole('region',{name:'Selected FEI source links'});await expect(links).toContainText('No exact reader in the checked weekly FEI cohort');await expect(links.getByRole('link')).toHaveCount(0);});
+
+for(const width of [320,1440])test('manufacturer archive coverage, scoped zero and missing-date links remain distinct '+width,async({page,context})=>{
+ await page.setViewportSize({width,height:900});
+ await context.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
+ const exact='/#/trade?at-stago-history-fei=2245451';
+ await page.goto(exact+'&at-stago-history-month=2026-11');
+ const h=page.getByRole('region',{name:'Historical FDA activity — reported manufacturer identities'});
+ const status=h.getByRole('status',{name:'Selected archive coverage'});
+ const month=h.getByRole('combobox',{name:'Source archive month',exact:true});
+ const year=h.getByRole('combobox',{name:'Source archive year',exact:true});
+ const download=h.getByRole('button',{name:'Export filtered aggregate CSV'});
+ const total=h.locator('.history-metrics > div').first().locator('strong');
+ await expect(month).toHaveValue('2026-11');
+ await expect(month.locator('option:checked')).toHaveText('2026-11 · Not covered');
+ await expect(status).toContainText('Archive not covered');
+ await expect(status).toContainText('unknown, not zero');
+ await expect(total).toHaveText('Unknown');
+ await expect(h.locator('.history-metrics strong')).toHaveText(['Unknown','Unknown','Unknown','Unknown']);
+ await expect(download).toBeDisabled();
+ await expect(h.locator('.history-chart,.history-rank-grid,.history-pager')).toHaveCount(0);
+ await expect(h.getByRole('link',{name:'Open FDA facility record ↗'})).toHaveAttribute('href','#/organization?country=US&record=fda-facility-2245451');
+ await year.selectOption('2021');
+ await expect(month).toHaveValue('');
+ await expect(status).toContainText('11 of 12 publisher-listed months');
+ await expect(status).toContainText('1 month remains unknown');
+ await month.selectOption('2021-07');
+ await expect(page).toHaveURL(/at-stago-history-year=2021.*at-stago-history-month=2021-07/);
+ await expect(status).toContainText('Archive not covered');
+ await expect(total).toHaveText('Unknown');
+ await page.goBack();
+ await expect(month).toHaveValue('');
+ await expect(status).toContainText('11 of 12 publisher-listed months');
+ await page.goBack();
+ await expect(month).toHaveValue('2026-11');
+ await expect(download).toBeDisabled();
+ await month.selectOption('2016-02');
+ await expect(status).toContainText('No matching observations in reviewed archives');
+ await expect(status).toContainText('not to physical shipments, company or importer activity');
+ await expect(total).toHaveText('0');
+ await expect(download).toBeEnabled();
+ const emptyCsv=page.waitForEvent('download');
+ await download.click();
+ const csv=readFileSync((await(await emptyCsv).path())!,'utf8').trimEnd().split('\r\n');
+ expect(csv).toEqual(['archive_month,reported_manufacturer_fei,reported_origin,fda_product_code,fda_disposition,archive_line_observations,evidence_tier,upstream_commit']);
+ await month.selectOption('2016-01');
+ await expect(status).toContainText('Observed in reviewed archives');
+ await expect(total).toHaveText('7');
+ await expect(h.locator('.history-chart button').filter({hasText:'2015'})).toHaveCount(0);
+ await expect(h.locator('.history-chart button').filter({hasText:'2026'})).toContainText('Not selected');
+ await h.getByRole('button',{name:'Reset historical filters'}).click();
+ await expect(page).toHaveURL(/#\/trade$/);
+ await expect(total).toHaveText('13,239');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+});
+test('an unsupported archive deep link cannot show all-period manufacturer totals',async({page})=>{
+ await page.goto('/#/trade?at-stago-history-fei=2245451&at-stago-history-month=2027-01');
+ const h=page.getByRole('region',{name:'Historical FDA activity — reported manufacturer identities'});
+ await expect(h.getByRole('combobox',{name:'Source archive month',exact:true})).toHaveValue('2027-01');
+ await expect(h.getByRole('status',{name:'Selected archive coverage'})).toContainText('No matching publisher-listed period');
+ await expect(h.getByRole('button',{name:'Export filtered aggregate CSV'})).toBeDisabled();
+ await expect(h.locator('.history-metrics > div').first().locator('strong')).toHaveText('Unknown');
+});
