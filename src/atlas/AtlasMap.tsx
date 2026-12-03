@@ -36,7 +36,7 @@ function fitLocal(map:LeafletMap,rows:PlaceContext[],point:AtlasPoint){
   for(const row of rows)for(const p of row.polygons)for(const ring of p)for(const [lon,lat] of ring)bounds.extend([lat,lon]);
   map.fitBounds(bounds,{padding:[16,16],maxZoom,animate:false});
 }
-export function AtlasMap({countries,country,color,countryValues,onSelect,expanded,workspace,regional,localPlaces,points,address,onAddressSelect,labelledBy,describedBy,containerResizeOnly=false}:AtlasMapProps&{containerResizeOnly?:boolean}){
+export function AtlasMap({countries,country,color,countryValues,onSelect,expanded,workspace,regional,localPlaces,points,address,onAddressSelect,labelledBy,describedBy}:AtlasMapProps){
   const host=useRef<HTMLDivElement>(null);
   const state=useRef<Engine>(null);
   const live=useRef({onSelect,countries,onAddressSelect,points});
@@ -52,13 +52,21 @@ export function AtlasMap({countries,country,color,countryValues,onSelect,expande
 
   useEffect(()=>{
     if(!host.current)return;
-    let map:LeafletMap|undefined,observer:ResizeObserver|undefined;
+    let map:LeafletMap|undefined,observer:ResizeObserver|undefined,stopObserving:(()=>void)|undefined;
+    const dispose=()=>{
+      context.current=null;
+      observer?.disconnect();
+      stopObserving?.();
+      state.current=null;
+      map?.remove();
+      map=undefined;
+    };
     try{
       const engine=makeMap(host.current,{
         crs:CRS.EPSG4326,zoomControl:false,attributionControl:false,maxBounds:[[-91,-200],[91,200]],
-        // Container resize is already tracked; avoid Leaflet's delayed window
-        // resize callback outliving the dedicated map on detail navigation.
-        trackResize:!containerResizeOnly,
+        // The container observer handles both viewport and layout changes.
+        // Leaflet's debounced window resize can fire after its pane is removed.
+        trackResize:false,
         scrollWheelZoom:false,keyboard:false,boxZoom:false,minZoom:-2,maxZoom,
         zoomSnap:0.25,zoomDelta:0.5,inertia:false,zoomAnimation:false,fadeAnimation:false,markerZoomAnimation:false,
       });
@@ -151,24 +159,23 @@ export function AtlasMap({countries,country,color,countryValues,onSelect,expande
         drawRegional();
       };
       engine.on('moveend resize',observe);
+      stopObserving=()=>{engine.off('moveend resize',observe);};
       engine.fitBounds(worldFrame,{padding:[10,10],animate:false});
       // The SVG is attached only after the initial viewport is set.
       for(const [key,shape] of features)shape.getElement()?.setAttribute('data-atlas-country',key);
       observe();
       observer=new ResizeObserver(()=>{
         if(state.current?.map!==engine)return;
-        // Move the dedicated map pane by the size delta to keep the same
-        // geographic center. Run synchronously so no timer survives teardown.
-        engine.invalidateSize({animate:false,pan:containerResizeOnly,debounceMoveend:false});
+        // Move the pane by the size delta to preserve the geographic center.
+        engine.invalidateSize({animate:false,pan:true,debounceMoveend:false});
       });
       observer.observe(host.current);
     }catch{
-      map?.remove();
-      state.current=null;
+      dispose();
       setMapAvailable(false);
     }
-    return ()=>{context.current=null;observer?.disconnect();if(state.current){state.current.map.remove();state.current=null;}};
-  },[containerResizeOnly]);
+    return dispose;
+  },[]);
 
   useEffect(()=>{
     const engine=state.current;
