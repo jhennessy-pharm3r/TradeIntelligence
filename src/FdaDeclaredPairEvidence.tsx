@@ -86,6 +86,11 @@ export function FdaDeclaredPairEvidence({record,route}:{record:FacilityEvidenceR
           <p><a href={routeHref({...route,record:otherId,q:inSearch?route.q:''})}>Open companion FDA facility record for FEI {other.fei}</a>{!inSearch&&<span> (outside your current search; clears search only)</span>}</p>
         </div>;
       })}
+      {additional.scopeCheck&&<>
+        <p>A separate check searched {additional.scopeCheck.checkedRegistrationKeys} verified registration keys in both reporting roles. It reproduced {additional.scopeCheck.alreadyReviewedPairs} previously reviewed pairs. For the other {additional.scopeCheck.noLiteralMatchPairs} combinations, neither of these two weekly FDA files contained an exact match. This does not rule out a relationship or import activity.</p>
+        {additional.isImporter&&<p>The importer-side file also had {additional.scopeCheck.heldImporterReportRows} reports for this importer key and {additional.scopeCheck.unresolvedManufacturerKeys} unresolved manufacturer key. Of these, {additional.scopeCheck.heldFileKeysAlsoInReviewedPairs} used a file ID also seen in a reviewed pair. A file ID alone cannot identify the manufacturer, so these reports stay outside the counts above.</p>}
+        <p><a href={additional.scopeCheck.methodUrl} target="_blank" rel="noreferrer">Weekly reporting scope and limitations (new tab)</a></p>
+      </>}
       <p>One-sided reporting or a missing listing match does not disprove a relationship. These records do not establish product identity, current roles, ownership, trading partners, customs importer-of-record status or shipments.</p>
       <p><a href={additional.receiptUrl} target="_blank" rel="noreferrer">FDA source receipts and scope (new tab)</a></p>
     </details>}

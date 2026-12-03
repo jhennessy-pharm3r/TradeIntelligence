@@ -1,6 +1,7 @@
 import type {FacilityEvidenceRecord} from './fda-facility-evidence.ts';
 import pair from '../lanes/gh-fda-declared-pair/runtime.json' with {type:'json'};
 import additional from '../lanes/gh-fda-declared-pair/additional.runtime.json' with {type:'json'};
+import boundary from '../lanes/gh-fda-declared-pair/boundary.runtime.json' with {type:'json'};
 
 function matchesFiledIdentity(record:FacilityEvidenceRecord,entity:typeof pair.manufacturer,member:string){
   return record.kind==='facility'&&record.fei===entity.fei&&record.name===entity.name&&
@@ -25,5 +26,7 @@ export function additionalFdaDeclaredPairsFor(record:FacilityEvidenceRecord,regi
   const visible=additional.pairs.filter(row=>isImporter||matchesFiledIdentity(record,row.manufacturer,registration.member));
   if(!visible.length)return;
   return {visible,isImporter,importer:pair.importer,packagingDate:additional.packagingDate,
-    reviewedOn:additional.reviewedOn,receiptUrl:additional.receiptUrl};
+    reviewedOn:additional.reviewedOn,receiptUrl:additional.receiptUrl,
+    scopeCheck:boundary.registrationSha256===registrationArchiveSha256&&boundary.packagingDate===additional.packagingDate
+      ?boundary:undefined};
 }

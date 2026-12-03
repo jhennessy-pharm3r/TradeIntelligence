@@ -1,0 +1,12 @@
+{
+  "packagingDate": "2026-11-30",
+  "registrationSha256": "6b6f3f62e4cbb101bf6d52a90087dbeb6314138e4de4dd7a58c75dbde5976cfd",
+  "checkedRegistrationKeys": 7,
+  "alreadyReviewedPairs": 4,
+  "noLiteralMatchPairs": 45,
+  "heldImporterReportRows": 57,
+  "unresolvedManufacturerKeys": 1,
+  "heldFileKeysAlsoInReviewedPairs": 52,
+  "receiptSha256": "11f74f8469c04a87a666350ba8cb9ae11380657aa3454c890eedacb5d78102d3",
+  "methodUrl": "https://github.com/jhennessy-pharm3r/TradeIntelligence/blob/e9db2e5ddb97155873ba3be6305cefbe353ff8f0/lanes/c03-fda-weekly-directional-boundary/README.md"
+}
