@@ -7,11 +7,11 @@ for(const width of [320,1440])test('source coverage from the production route at
  page.on('request',r=>requests.push(r.url()));page.on('pageerror',e=>errors.push(e.message));
  await page.goto('/#/regulatory-sources');
  const register=page.getByRole('region',{name:'Regulatory source coverage',exact:true});
- await expect(register.getByRole('status')).toHaveText('34 of 34 selected public sources shown.');
+ await expect(register.getByRole('status')).toHaveText('38 of 38 selected public sources shown.');
  const sourceRoute=page.url(), baseline=[...requests];
  await context.setOffline(true);
  await register.getByLabel('Source jurisdiction').selectOption('CA');
- await expect(register.getByRole('status')).toHaveText('4 of 34 selected public sources shown.');
+ await expect(register.getByRole('status')).toHaveText('4 of 38 selected public sources shown.');
  await register.getByText('Coverage matrix · jurisdiction × authority × topic',{exact:true}).press('Enter');
  const matrix=register.getByRole('table',{name:'Selected source slices by coverage state'});
  await expect(matrix.locator('tbody tr')).toHaveCount(4);
@@ -61,9 +61,9 @@ for(const width of [320,1440])test('source coverage from the production route at
  await expect(register.getByText(/No reviewed sources match/)).toBeVisible();
  await expect(register.getByRole('button',{name:'Download source CSV'})).toBeDisabled();
  await register.getByRole('button',{name:'Clear source filters'}).press('Enter');
- await expect(register.getByRole('status')).toHaveText('34 of 34 selected public sources shown.');
+ await expect(register.getByRole('status')).toHaveText('38 of 38 selected public sources shown.');
  await register.getByLabel('Source jurisdiction').selectOption('AU');
- await expect(register.getByRole('status')).toHaveText('1 of 34 selected public sources shown.');
+ await expect(register.getByRole('status')).toHaveText('1 of 38 selected public sources shown.');
  await expect(register.getByRole('button',{name:'Read Australian Border Force Working Tariff',exact:true})).toBeVisible();
  await register.screenshot({path:testInfo.outputPath('regulatory-coverage-australia-'+width+'.png')});
  await register.getByRole('button',{name:'Clear source filters'}).press('Enter');

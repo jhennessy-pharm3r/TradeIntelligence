@@ -1,0 +1,69 @@
+{
+  "receiptVersion": 1,
+  "reviewedOn": "2026-12-03",
+  "method": "Official publisher HTML retrieval through web search; reviewed category/directory metadata only. No original rule or underlying database replay.",
+  "originalRecordsAdmitted": 0,
+  "scope": "Bibliographic source context only. No operational substance lists, permit advice, product association or legal outcome.",
+  "sources": [
+    {
+      "id": "us-dea-listed-chemical-catalogue",
+      "title": "DEA listed chemical reference catalogue",
+      "jurisdiction": "US",
+      "authority": "DEA Diversion Control Division",
+      "topic": "material",
+      "source": "https://www.deadiversion.usdoj.gov/chem_prog/34chems.html",
+      "grain": "Official category reference page; no chemical records",
+      "identifiers": "21 CFR 1300.02 and 1310.02 references",
+      "locator": "Publisher List I and List II category headings and regulatory references",
+      "scope": "Official source identifies distinct listed chemical categories and their cited regulations. No substance-level data or transaction conditions admitted.",
+      "gap": "No verified identity, formulation, thresholds, exemptions, effective interval or product-specific applicability.",
+      "format": "Public HTML reference",
+      "cadence": "Not assessed"
+    },
+    {
+      "id": "us-fda-cber-import-context",
+      "title": "FDA CBER-regulated import context",
+      "jurisdiction": "US",
+      "authority": "FDA CBER",
+      "topic": "material",
+      "source": "https://www.fda.gov/industry/importing-fda-regulated-products/importing-biologics-and-cber-regulated-products",
+      "grain": "Agency import overview by regulated product category",
+      "identifiers": "Product category; CBER jurisdiction reference",
+      "locator": "Overview / What does CBER regulate?",
+      "scope": "FDA describes regulated biologics, blood products, specific human tissue uses and certain associated devices. This is category context, not a rule for every human-derived ingredient.",
+      "gap": "No exact reagent composition, intended use, product jurisdiction, rule applicability or authorization verified.",
+      "format": "Public HTML overview",
+      "cadence": "Not assessed"
+    },
+    {
+      "id": "us-fda-hctp-context",
+      "title": "FDA human cells and tissue product context",
+      "jurisdiction": "US",
+      "authority": "FDA CBER",
+      "topic": "material",
+      "source": "https://www.fda.gov/vaccines-blood-biologics/tissue-tissue-products",
+      "grain": "Agency product-category overview and reference index",
+      "identifiers": "HCT/P category; 21 CFR Parts 1270 and 1271 reference",
+      "locator": "Opening overview and compliance/registration reference sections",
+      "scope": "FDA identifies recipient-use tissue products as a distinct category. Human-derived diagnostic reagents are not assumed to fall within that category.",
+      "gap": "No original provision, date-specific classification, human-origin reagent coverage or product-specific legal assessment.",
+      "format": "Public HTML overview",
+      "cadence": "Not assessed"
+    },
+    {
+      "id": "us-fda-drugs-database-index",
+      "title": "FDA drug approvals and database index",
+      "jurisdiction": "US",
+      "authority": "FDA CDER",
+      "topic": "pharma",
+      "source": "https://www.fda.gov/drugs/development-approval-process-drugs/drug-approvals-and-databases",
+      "grain": "Agency database directory; no product records",
+      "identifiers": "Database name and advertised record types",
+      "locator": "Drugs@FDA, National Drug Code Directory, drug establishment and related database entries",
+      "scope": "Directory of official pharmaceutical research sources; each database has a different evidence grain.",
+      "gap": "No application, NDC, establishment, drug material, import classification or approval status matched or assessed.",
+      "format": "Public HTML index",
+      "cadence": "Not assessed"
+    }
+  ]
+}

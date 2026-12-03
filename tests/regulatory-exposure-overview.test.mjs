@@ -19,10 +19,12 @@ test('family coverage preserves authority pointer status and unassessed gaps',()
   const m=coverageFamilyMatrix(regulatorySourceRows);
   assert.equal(m.length,12);assert.equal(m.length,regulatoryFamilies.length);
   assert.equal(m.find(r=>r.id==='controlled').counts.referral,1);
-  assert.equal(m.find(r=>r.id==='precursors').rows.length,0);
-  assert.equal(m.find(r=>r.id==='human').rows.length,0);
+  assert.equal(m.find(r=>r.id==='precursors').rows.length,1);
+  assert.equal(m.find(r=>r.id==='precursors').counts.index,1);
+  assert.equal(m.find(r=>r.id==='human').rows.length,2);
+  assert.equal(m.find(r=>r.id==='human').counts.index,2);
   const mhra=regulatorySourceRows.find(r=>r.id==='gb-mhra-alert-index');
-  assert.equal(m.find(r=>r.id==='pharma').rows.length,mhra?1:0);
+  assert.equal(m.find(r=>r.id==='pharma').rows.length,mhra?2:1);
   if(mhra)assert.deepEqual(sourceFamilies(mhra),['devices','pharma']);
   for(const r of m)assert.equal(Object.values(r.counts).reduce((a,b)=>a+b,0),r.rows.length);
   assert.deepEqual(sourceFamilies(regulatorySourceRows.find(r=>r.id==='us-cdc')),[]);

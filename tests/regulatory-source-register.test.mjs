@@ -7,11 +7,11 @@ const filter=(partial)=>sourceFilter(rows,{...blankFilters,...partial});
 const byId=id=>rows.find(r=>r.id===id);
 const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url)));
 test('fixed register metadata reconciles and receipt paths exist; it admits no applicability interval',()=>{
- assert.equal(rows.length,34);
+ assert.equal(rows.length,38);
  assert.equal(new Set(rows.map(r=>r.jurisdiction)).size,11);
- assert.equal(new Set(rows.map(r=>r.topic)).size,7);
+ assert.equal(new Set(rows.map(r=>r.topic)).size,8);
  assert.deepEqual(Object.fromEntries(['replayed','index','rights','access','referral'].map(k=>[k,filter({coverage:k}).length])),
-  {replayed:14,index:10,rights:1,access:2,referral:7});
+  {replayed:14,index:14,rights:1,access:2,referral:7});
  for(const r of rows){
   assert.deepEqual([r.effectiveFrom,r.effectiveThrough],[null,null]);
   assert.ok(readFileSync(new URL('../'+r.receipt,import.meta.url)).length>0);
@@ -68,12 +68,25 @@ test('new official catalogue rows preserve receipt-level metadata and never admi
 
 test('all audited receipt links are immutable and newly added metadata uses its own checked receipt pin',()=>{
  const paths=new Set(rows.map(r=>r.receipt));
- assert.equal(paths.size,15);
+ assert.equal(paths.size,16);
  for(const p of paths){
   const pin=p==='lanes/i-regulatory-catalogue-expansion/receipt.json'
-   ?'dc2a856e39ecb33ab924169a4f2bae4c5c327846':'182a7ebe58d504f4bd8e9edd427e37a5527e88cc';
+   ?'dc2a856e39ecb33ab924169a4f2bae4c5c327846':p==='lanes/i-priority-regulatory-source-context/receipt.json'?'711b2dfc5352aa1b05d3cfcda60b278ef7df8355':'182a7ebe58d504f4bd8e9edd427e37a5527e88cc';
   assert.equal(sourceReceiptUrl(p),'https://github.com/jhennessy-pharm3r/TradeIntelligence/blob/'+pin+'/'+p);
  }
  assert.throws(()=>sourceReceiptUrl('lanes/not-reviewed/receipt.json'),/No reviewed receipt pin/);
  assert.throws(()=>validateSourceMetadata([{...rows[0],receipt:'lanes/not-reviewed/receipt.json'}]),/Invalid regulatory source metadata/);
+});
+
+
+test('priority gap metadata reconciles to the immutable publisher receipt without any underlying rule or product record',()=>{
+ const receipt=read('lanes/i-priority-regulatory-source-context/receipt.json');
+ assert.equal(receipt.originalRecordsAdmitted,0);
+ assert.equal(receipt.sources.length,4);
+ for(const item of receipt.sources){
+  const row=byId(item.id);assert.ok(row);
+  for(const [k,v] of Object.entries(item))assert.deepEqual(row[k],v);
+  assert.equal(row.coverage,'index');assert.equal(row.automation,'manual');
+  assert.deepEqual([row.effectiveFrom,row.effectiveThrough],[null,null]);
+ }
 });

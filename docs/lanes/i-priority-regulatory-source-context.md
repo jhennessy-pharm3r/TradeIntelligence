@@ -1,0 +1,3 @@
+# Priority regulatory source context
+
+Adds four official publisher metadata slices addressing three priority workbench gaps: DEA listed-chemical category references, FDA CBER import and HCT/P category overviews, and FDA pharmaceutical database directory. 38 total source slices, 11 jurisdictions; no underlying control-list or database rows, exact applicability, authorization or product association. Human-derived reagents are not assumed to meet HCT/P or other CBER classifications. The immutable receipt is pinned at 711b2dfc5352aa1b05d3cfcda60b278ef7df8355. Review model and browser tests before merging; no deployment claim.
