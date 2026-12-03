@@ -1,4 +1,5 @@
 import {expect,test} from '@playwright/test';
+import {readFileSync} from 'node:fs';
 import {regulatorySourceRows} from '../src/regulatory-source-register-data';
 const caGaps=regulatorySourceRows.filter(r=>r.jurisdiction==='CA'&&r.coverage!=='replayed').length;
 for(const width of [320,1440])test('regulatory executive workbench reconciles evidence, source gaps and assessment boundaries '+width,async({page},info)=>{
@@ -31,5 +32,31 @@ for(const width of [320,1440])test('regulatory executive workbench reconciles ev
   await work.getByLabel('Source jurisdiction',{exact:true}).selectOption('CA');
   await expect(work.locator('.rex-source-record')).toHaveCount(caGaps);
   await work.screenshot({path:info.outputPath('regulatory-exposure-'+width+'.png')});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
+});
+
+for(const width of [320,1440])test('executive investigation export and exact REF readiness drill-through '+width,async({page},info)=>{
+  await page.setViewportSize({width,height:900});await page.goto('/#/regulation');
+  const work=page.getByRole('region',{name:'Regulatory exposure overview',exact:true});
+  await work.getByRole('button',{name:/Chemical precursors: 1 source slices/}).click();
+  const button=work.getByRole('button',{name:'Download investigation JSON'});
+  const [file]=await Promise.all([page.waitForEvent('download'),button.click()]);
+  const result=JSON.parse(readFileSync((await file.path())!,'utf8'));
+  expect(result.row_count).toBe(1);
+  expect(result.rows.map((r:{id:string})=>r.id)).toEqual(['us-dea-listed-chemical-catalogue']);
+  expect(result.rows[0].receipt_url).toMatch(/\/blob\/[a-f0-9]{40}\//);
+  expect(result.regulatory_assessment).toBe('not-assessed');
+  await work.getByLabel('Source jurisdiction',{exact:true}).selectOption('CA');
+  await expect(button).toBeDisabled();
+  await work.getByRole('button',{name:/3 Exact accessory references/}).click();
+  const link=work.getByRole('link',{name:'Investigate REF 39430 readiness',exact:true}).first();
+  await expect(link).toHaveAttribute('href',/#\/products\?country=VN&at-hardware-materials-f-ref=%2239430%22/);
+  await link.click();
+  const readiness=page.getByRole('region',{name:'Exact accessory assessment readiness',exact:true});
+  await expect(readiness).toBeVisible();
+  await expect(readiness.getByLabel('Indexed REF and material').locator('option')).toHaveCount(3);
+  await expect(readiness.getByText('2 matching hardware material observations.',{exact:false})).toBeVisible();
+  await expect(readiness.getByRole('button',{name:'Download readiness JSON'})).toBeDisabled();
+  await readiness.screenshot({path:info.outputPath('regulatory-investigation-readiness-'+width+'.png')});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
 });
