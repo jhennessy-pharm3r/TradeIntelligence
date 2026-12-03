@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "retrievedOnUtc": "2026-12-03",
+  "jurisdiction": "GB",
+  "companiesHouseReuse": "https://www.gov.uk/government/publications/companies-house-accreditation-to-information-fair-traders-scheme/public-task-copyright-and-crown-copyright",
+  "secReuse": "https://www.sec.gov/about/webmaster-frequently-asked-questions",
+  "ukRegister": {
+    "companyNumber": "04524238",
+    "registeredName": "TCOAG UK LIMITED",
+    "incorporatedOn": "2002-09-02",
+    "statusAtCapture": "Dissolved",
+    "dissolvedOn": "2013-12-24",
+    "priorName": {
+      "name": "TRINITY BIOTECH (UK SALES) LIMITED",
+      "periodFrom": "2002-09-02",
+      "periodTo": "2010-06-09"
+    }
+  },
+  "indexEvents": [
+    {
+      "indexType": "RESOLUTIONS",
+      "indexedFilingDate": "2010-06-09",
+      "resolutionDate": "2010-05-04"
+    },
+    {
+      "indexType": "CONNOT",
+      "indexedFilingDate": "2010-06-09"
+    },
+    {
+      "indexType": "GAZ1(A)",
+      "indexedFilingDate": "2013-09-10"
+    },
+    {
+      "indexType": "GAZ2(A)",
+      "indexedFilingDate": "2013-12-24"
+    }
+  ],
+  "distinctPeerControl": {
+    "companyNumber": "05335357",
+    "registeredName": "DIAGNOSTICA STAGO UK LTD"
+  },
+  "sellerReportedContext": {
+    "filer": "Trinity Biotech plc",
+    "closingAnnouncementDate": "2010-05-05",
+    "productLineEffectiveDateReportedInJulyResults": "2010-04-30",
+    "julyResultsAnnouncementDate": "2010-07-29",
+    "taxItemTransferDateReportedInFY2010": "2010-04-30",
+    "exactUKShareTransferOrLegalClosingDate": null,
+    "exactUKBuyerIdentifier": null,
+    "sellerReportIdentifierJoinEstablished": false
+  },
+  "referenceOnly": {
+    "url": "https://www.sec.gov/Archives/edgar/data/888721/000095012311035540/c15519exv10wc.htm",
+    "locator": "Exhibit 10(c), clause 15.7(c), conditional Share Purchaser/Business Asset Purchaser designation",
+    "treatment": "Issuer-filed March 10 agreement permits designation of wholly owned affiliates subject to timely notice and confirmation of continuing joint and several liability; no nomination or share transfer verified. Rendered reference only, not an original in this capture set.",
+    "exactNomineeIdentified": false
+  },
+  "originals": [
+    {
+      "fileName": "overview.html",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/04524238",
+      "authority": "Companies House",
+      "locator": "Overview company-number/status/creation/cessation and previousNameTable",
+      "bytes": 35686,
+      "sha256": "02321dcaa714eb27c571f06ce38dfa555f7a569a2c4a816eeee596dee1e54db5"
+    },
+    {
+      "fileName": "history.html",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/04524238/filing-history",
+      "authority": "Companies House",
+      "locator": "Exact rows RESOLUTIONS (RES15), CONNOT, GAZ1(A), GAZ2(A)",
+      "bytes": 63604,
+      "sha256": "01c2ef763d1759be0fc69e67b66aea3e31eab7f036ffecf8d0b445971901f630"
+    },
+    {
+      "fileName": "peer.html",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/05335357",
+      "authority": "Companies House",
+      "locator": "Overview company-number and heading; distinct-company control only",
+      "bytes": 35657,
+      "sha256": "f3d542ee63dbef079b30d1e3faf55fdf5d532be1f932e985b4bc9484272b5c18"
+    },
+    {
+      "fileName": "closing.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/888721/000095012310045235/c00481e6vk.htm",
+      "authority": "Trinity Biotech plc",
+      "locator": "Form 6-K first press release, dated 5 May 2010; opening paragraph",
+      "bytes": 20177,
+      "sha256": "ad581f9b63323686c7aa562e3404a9ef057caf11e92e45aeace64d86acbf66a3"
+    },
+    {
+      "fileName": "july.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/888721/000095012310070156/c03995e6vk.htm",
+      "authority": "Trinity Biotech plc",
+      "locator": "Form 6-K press release dated 29 July 2010; Quarter 2 Results revenue paragraphs 1 and 4",
+      "bytes": 105646,
+      "sha256": "4cb9abfcc720a4d1bff13b79c536b65324734f577a9246007718bf64be9d4d48"
+    },
+    {
+      "fileName": "fy2010.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/888721/000095012311035540/c15519e20vf.htm",
+      "authority": "Trinity Biotech plc",
+      "locator": "FY 2010 Form 20-F, financial statements Note 9(b), paragraph on carried-forward losses",
+      "bytes": 1781606,
+      "sha256": "ce124d6b48aeae1498ac7be499f7f441eb3be0a58c7eb0569e71419f2d3d8454"
+    }
+  ]
+}
