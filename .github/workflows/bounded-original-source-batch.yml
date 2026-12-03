@@ -1,0 +1,31 @@
+name: Bounded original source batch
+on:
+  push:
+    branches: ['dot/takeover-integrated-trade-workspaces']
+    paths:
+      - '.github/workflows/bounded-original-source-batch.yml'
+      - 'lanes/g-shipment-original-replay/acquire_batch.py'
+      - 'lanes/g-shipment-original-replay/selection_audit.py'
+permissions:
+  contents: read
+concurrency:
+  group: bounded-fda-original-source-batch
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Reconcile three exact FDA originals and compare current pinned manufacturer rule
+        run: python3 -B lanes/g-shipment-original-replay/acquire_batch.py --receipt "$RUNNER_TEMP/public-source-batch.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: public-source-batch-receipt
+          path: ${{ runner.temp }}/public-source-batch.json
+          if-no-files-found: error
+          retention-days: 7
