@@ -12,6 +12,11 @@ test('offline mobile recall grouping, keyboard drilldown, distinct dates, same-r
   });
   await page.setViewportSize({width:320,height:840});
   await page.goto('/#/organization?country=US');
+  const listUrl=page.url();
+  const search=page.getByRole('search').getByLabel('Search published evidence');
+  const jurisdiction=page.getByRole('search').getByLabel('Evidence jurisdiction');
+  await expect(search).toHaveValue('');
+  await expect(jurisdiction).toHaveValue('US');
   const facilities=page.getByRole('region',{name:'FDA facility address records'});
   const list=facilities.getByRole('list',{name:'FDA establishment IDs in view'});
   const link=list.getByRole('link',{name:/2245451/});
@@ -38,10 +43,28 @@ test('offline mobile recall grouping, keyboard drilldown, distinct dates, same-r
   await evidence.getByText('Show FDA recall source fingerprint',{exact:true}).click();
   await expect(evidence.getByText('feb560019dd3bcc99ae92e057f1d98f166e4a42b7252c4d35c3676e942d874f6',{exact:true})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
-  await page.reload();
+  const detailUrl=page.url();
+  const historyEntry=()=>page.evaluate(()=>({length:history.length,state:history.state}));
+  const beforeReload=await historyEntry();
+  // See #220: Firefox Playwright page.reload() can insert a second navigation
+  // instead of reloading the current fragment entry. Require a genuine reload.
+  await Promise.all([
+    page.waitForEvent('load'),
+    page.evaluate(()=>{setTimeout(()=>location.reload(),0);}),
+  ]);
+  expect(await page.evaluate(()=>(performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming).type)).toBe('reload');
+  await expect(page).toHaveURL(detailUrl);
+  await expect(parent).toBeFocused();
   await expect(evidence).toBeVisible();
+  await expect(search).toHaveValue('');
+  await expect(jurisdiction).toHaveValue('US');
+  expect(await historyEntry()).toEqual(beforeReload);
   await page.goBack();
+  await expect(page).toHaveURL(listUrl);
   await expect(evidence).toHaveCount(0);
+  await expect(link).toBeFocused();
+  await expect(search).toHaveValue('');
+  await expect(jurisdiction).toHaveValue('US');
   await list.getByRole('link',{name:/3004737529/}).click();
   await expect(facilities.getByRole('article',{name:'DSRV, INC.'})).toBeVisible();
   await expect(facilities.getByRole('region',{name:'FDA device recall records for this FEI'})).toHaveCount(0);
