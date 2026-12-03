@@ -1,0 +1,46 @@
+name: Bounded Atlas and live baseline verification
+on:
+  push:
+    branches: ['verify/atlas-provider-2026-12-03']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Verify previously pinned live baseline over HTTPS
+        run: |
+          mkdir -p verification
+          node scripts/verify-demo.mjs --source-commit dcbdb1ea86b13ce62050f73fd0df6f000346a908 --release integrated-2026-12-02-5a2bebfabeba --manifest-sha256 1a1af63418f377cd805f97df93d26a8270a61a848397e711effc910ba6de821e | tee verification/live-baseline.json
+        shell: bash
+      - name: Build candidate
+        if: always()
+        run: npm ci && npm run build
+      - name: Browser dependencies
+        if: always()
+        run: npx playwright install --with-deps chromium firefox
+      - name: Isolated Firefox renderer and fallback tests
+        if: always()
+        run: npx playwright test tests/atlas-online-vector.spec.ts --browser=firefox
+      - name: One bounded normal browser provider smoke
+        if: always()
+        run: |
+          npm exec vite preview -- --host 127.0.0.1 --port 4173 --strictPort > /tmp/atlas-preview.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:4173/ -o /dev/null && break; sleep 1; done
+          node scripts/atlas-provider-smoke.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: atlas-and-live-verification
+          path: |
+            verification/
+            test-results/
