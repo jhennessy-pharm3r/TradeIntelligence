@@ -1,0 +1,31 @@
+.shipment-workspace{margin:1rem 0;padding:1.1rem;border:1px solid #d3e0dd;border-radius:12px;background:#fbfdfc;color:#173b3d;min-width:0}
+.shipment-head h3{font-size:1.35rem;margin:.3rem 0 .5rem;line-height:1.25}.shipment-head p{max-width:76ch}
+.shipment-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin:1rem 0}
+.shipment-kpis>div{display:flex;flex-direction:column;gap:.35rem;border:1px solid #d8e4e0;background:white;padding:.85rem;border-radius:9px;min-width:0}
+.shipment-kpis>div>span{font-weight:600;font-size:.8rem}.shipment-kpis strong{font-size:clamp(1.25rem,2.1vw,2.05rem);color:#216c66;line-height:1.1}.shipment-kpis small{font-size:.73rem;color:#536e6c}
+.shipment-source{font-size:.87rem;padding:.8rem;border-left:3px solid #ac674e;background:#f5f0ea;overflow-wrap:anywhere}.shipment-source p{margin:.45rem 0}
+.shipment-charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:1rem 0 .4rem}.shipment-chart{border:1px solid #d8e4e0;background:#fff;border-radius:9px;padding:.75rem;min-width:0}.shipment-chart h4{margin:0 0 .65rem;font-size:.94rem}.shipment-chart ol{list-style:none;margin:0;padding:0;display:grid;gap:.28rem}
+.shipment-chart button{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(1rem,1fr) auto;align-items:center;text-align:left;gap:.35rem;width:100%;padding:.35rem .25rem;color:#173b3d;background:transparent;border:1px solid transparent;border-radius:4px;font:inherit;font-size:.75rem;cursor:pointer}.shipment-chart button:hover,.shipment-chart button[aria-pressed=true]{background:#e7f1ee;border-color:#a7c7c0}.shipment-chart button:focus-visible{outline:2px solid #216c66}.shipment-chart button>span:first-child{overflow-wrap:anywhere}.shipment-chart button strong{font-variant-numeric:tabular-nums}.shipment-bar-track{height:9px;background:#e5eeeb;border-radius:3px;display:block;overflow:hidden}.shipment-bar-track>span{background:#428b81;height:100%;display:block}.shipment-chart:nth-child(2) .shipment-bar-track>span{background:#b76e55}
+.shipment-note,.shipment-chart small{font-size:.77rem;color:#536e6c}.shipment-detail{background:#fff;border:1px solid #acc9c2;border-radius:8px;padding:.8rem;margin:1rem 0;overflow-wrap:anywhere}.shipment-detail-head{display:flex;justify-content:space-between;gap:.75rem;align-items:start}.shipment-detail-head h4{margin:0;font-size:1.05rem}.shipment-detail dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}.shipment-detail dl>div{border-bottom:1px solid #e0e8e5;padding:.3rem 0;min-width:0}.shipment-detail dt{font-size:.75rem;color:#536e6c}.shipment-detail dd{margin:.2rem 0;font-size:.85rem}
+@media(max-width:900px){.shipment-charts{grid-template-columns:1fr}.shipment-detail dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.shipment-workspace{padding:.65rem}.shipment-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.shipment-kpis>div{padding:.55rem}.shipment-detail dl{grid-template-columns:1fr}.shipment-detail-head{flex-wrap:wrap}}
+
+/* Keep the historical register within its containing dashboard at narrow widths.
+   Long labels and record values must wrap, and a wide table scrolls locally. */
+.shipment-workspace{max-width:100%;overflow-wrap:anywhere}
+.shipment-workspace :is(.shipment-charts,.shipment-chart ol,.shipment-chart li,.shipment-chart button,.shipment-kpis,.shipment-detail-head,.analytical-register,.analytical-toolbar,.analytical-search,.analytical-search div,.analytical-page,.analytical-exports,.analytical-scroll){min-width:0;max-width:100%}
+.shipment-chart ol{grid-template-columns:minmax(0,1fr)}
+.shipment-chart button>span{min-width:0}
+.shipment-workspace .analytical-toolbar select,.shipment-workspace .analytical-sort-control select{min-width:0;width:100%}
+.shipment-workspace .analytical-scroll :is(th,td){overflow-wrap:anywhere}
+@media(max-width:690px){
+  .shipment-workspace .analytical-scroll{overflow-x:auto}
+  .shipment-workspace .analytical-columns{max-width:100%}
+  .shipment-workspace .analytical-columns fieldset{position:static;min-width:0;max-width:100%;width:min(16rem,100%);box-shadow:none}
+}
+@media(max-width:560px){
+  .shipment-workspace .analytical-search div{flex-wrap:wrap}
+  .shipment-workspace .analytical-search input{flex:1 1 100%;width:100%;min-width:0}
+  .shipment-workspace .analytical-toolbar>label{width:100%}
+  .shipment-workspace .analytical-scroll tbody td{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
