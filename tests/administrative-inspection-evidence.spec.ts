@@ -54,7 +54,7 @@ for(const width of [320,1440]){
     await expect(reader).toContainText('not a complete inspection history');
     await expect(reader).toContainText('does not enter published counts or exports');
     await expect(reader).toContainText('Ministry for the Ecological Transition (France), Géorisques');
-    await expect(page.getByRole('region',{name:'Selected establishment entries'})).toHaveCount(0);
+    await expect(page.getByRole('region',{name:'Selected establishment entries'}).getByRole('article',{name:'SIRET '+key,exact:true})).toHaveCount(1);
     const audit=reader.getByText('Audit the original Géorisques record',{exact:true});
     await audit.press('Space');
     await expect(audit).toBeFocused();

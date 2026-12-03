@@ -71,7 +71,7 @@ test('only the France Organization branch serves this history; exact namespaces 
     assert.equal(frenchLegalHistoryFor({...route,q:'401011168',...override}),undefined);
   }
   assert.equal(frSireneEvidence(route)?.legalUnit.siren,'305151409');
-  assert.equal(frSireneEvidence(route)?.rows.length,5);
+  assert.equal(frSireneEvidence(route)?.rows.length,13);
   for(const q of ['401011168','GOSTA','STAGO INTERNATIONAL','40101116800028','40101116800036']){
     const evidence=parseRoute('#/evidence?'+new URLSearchParams({q,country:'FR'}));
     assert.deepEqual(selectClaims(released,evidence),[]);

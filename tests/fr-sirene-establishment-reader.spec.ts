@@ -19,7 +19,7 @@ test('French registry receipts are exact, keyboard-readable at 320px, and requir
   const search=page.getByRole('search');
   await expect(search.getByLabel('Evidence jurisdiction')).toHaveValue('FR');
   const rows=reader.getByRole('region',{name:'Selected establishment entries'});
-  await expect(rows.getByRole('article')).toHaveCount(2);
+  await expect(rows.getByRole('article')).toHaveCount(7);
   const unit=reader.getByRole('article',{name:'Common legal unit: SIREN 305151409'});
   await expect(unit).toContainText('SAS (registry code 5710)');
   const first=rows.getByRole('article',{name:'SIRET 30515140900094'});
@@ -36,7 +36,7 @@ test('French registry receipts are exact, keyboard-readable at 320px, and requir
   await expect(reader).toContainText('2027-01-01');
   await expect(reader).toContainText('underlying Sirene dataset');
   await expect(reader).toContainText('their HTML was not captured or hashed');
-  const foldout=second.locator('summary');
+  const foldout=second.getByText('Audit source for 30515140900128',{exact:true});
   await foldout.focus();
   await page.keyboard.press('Space');
   await expect(foldout).toBeFocused();
@@ -52,7 +52,7 @@ test('French registry receipts are exact, keyboard-readable at 320px, and requir
   await expect(entry).toBeVisible();
   await expect(rows).toHaveCount(0);
   await page.goForward();
-  await expect(rows.getByRole('article')).toHaveCount(2);
+  await expect(rows.getByRole('article')).toHaveCount(7);
 
   const q=search.getByLabel('Search published evidence');
   await q.fill('30515140900144');
@@ -124,7 +124,7 @@ for(const width of [1440,320]){
       await expect(card).toContainText(city);
       await expect(card.getByText('Registry creation date',{exact:true}).locator('xpath=following-sibling::dd[1]//time')).toHaveAttribute('datetime',date);
       await expect(card.getByText(/NAF 2008|NAF 2025|FEI|current legal status/)).toHaveCount(0);
-      const foldout=card.locator('summary');
+      const foldout=card.getByText('Audit source for '+siret,{exact:true}).first();
       await foldout.press('Space');
       await expect(foldout).toBeFocused();
       await expect(card).toContainText('Two matching responses on 2026-12-02');
@@ -148,6 +148,105 @@ for(const width of [1440,320]){
     await expect(page).toHaveURL(href('3009022753'));
     await expect(reader).toContainText('No selected Sirene records match this search');
     await expect(cards).toHaveCount(0);
+    expect(outbound).toEqual([]);
+  });
+}
+
+const snapshotKeys=[
+  ['00029','FRANCONVILLE','1978-01-01','2024-05-29'],
+  ['00037','GENNEVILLIERS','1990-04-01','1993-04-01'],
+  ['00045','ASNIERES-SUR-SEINE','1991-07-01','2014-04-14'],
+  ['00052','GENNEVILLIERS','1993-01-01',null],
+  ['00060','GENNEVILLIERS','1997-10-01','2003-12-31'],
+  ['00102','GENNEVILLIERS','2007-05-01',null],
+  ['00110','GENNEVILLIERS','2007-05-02',null],
+] as const;
+
+for(const width of [320,1440]){
+  test(`${width}px historical Sirene snapshot reconciles once and drills through all seven exact records without outbound requests`,async({page,context},info)=>{
+    const outbound:string[]=[];
+    const errors:string[]=[];
+    page.on('pageerror',error=>errors.push(error.message));
+    await context.route('**/*',request=>{
+      const url=new URL(request.request().url());
+      if(url.hostname==='127.0.0.1')return request.continue();
+      outbound.push(url.href);return request.abort();
+    });
+    const href=(q='')=>'/#/organization?'+new URLSearchParams(q?{q,country:'FR'}:{country:'FR'});
+    await page.setViewportSize({width,height:900});
+    await page.goto(href());
+    const reader=page.getByRole('region',{name:'French Sirene register evidence'});
+    const rows=reader.getByRole('region',{name:'Selected establishment entries'});
+    const snapshot=reader.getByRole('region',{name:'Register snapshot: 13 establishment records'});
+    const cards=rows.getByRole('article');
+    await expect(cards).toHaveCount(13);
+    await expect(rows.getByText('Administratively open (A)',{exact:true})).toHaveCount(9);
+    await expect(rows.getByText('Administratively closed (F)',{exact:true})).toHaveCount(4);
+    await expect(snapshot).toContainText('Captured 2026-12-03 UTC');
+    await expect(snapshot).toContainText('not commercial prospecting or solicitation');
+    await expect(snapshot).toContainText('Not included in published findings or exports');
+    for(const prior of ['00078','00086','00094','00128','00136','00144'])
+      await expect(rows.getByRole('article',{name:'SIRET 305151409'+prior,exact:true})).toHaveCount(1);
+    await snapshot.getByText('Register snapshot dates and attribution',{exact:true}).press('Space');
+    for(const clock of ['2026-12-03T09:08:01','2025-12-06T07:27:22','2026-09-22T10:45:15'])
+      await expect(snapshot.getByText(clock,{exact:true})).toBeVisible();
+    await expect(snapshot).toContainText('did not give update timestamps');
+    await expect(snapshot.getByText('2025-12-05T18:24:41',{exact:true})).toHaveCount(0);
+    await context.setOffline(true);
+
+    const first='30515140900029';
+    const link=rows.getByRole('link',{name:'View only SIRET '+first,exact:true});
+    await link.press('Enter');
+    await expect(page).toHaveURL(href(first));
+    await expect(rows.getByRole('heading',{name:'SIRET '+first,exact:true})).toBeFocused();
+    await expect(cards).toHaveCount(1);
+    await page.goBack();
+    await expect(link).toBeFocused();
+    await expect(cards).toHaveCount(13);
+    await page.goForward();
+    await expect(rows.getByRole('heading',{name:'SIRET '+first,exact:true})).toBeFocused();
+
+    const search=page.getByRole('search').getByLabel('Search published evidence');
+    const query=async(q:string)=>{
+      await search.fill(q);await search.press('Enter');
+      await expect(page).toHaveURL(href(q));
+    };
+    for(const [nic,city,created,closed] of snapshotKeys){
+      const key='305151409'+nic;
+      if(key!==first)await query(key);
+      const card=rows.getByRole('article',{name:'SIRET '+key,exact:true});
+      await expect(cards).toHaveCount(1);
+      await expect(card).toContainText(city);
+      await expect(card.getByText('Registry creation date',{exact:true}).locator('xpath=following-sibling::dd[1]//time')).toHaveAttribute('datetime',created);
+      await expect(card).toContainText(closed?'Administratively closed (F)':'Administratively open (A)');
+      const closure=card.getByText('Registry closure date',{exact:true}).locator('xpath=following-sibling::dd[1]');
+      if(closed)await expect(closure.locator('time')).toHaveAttribute('datetime',closed);
+      else await expect(closure).toHaveText('Not supplied');
+      await expect(card).not.toContainText(/NAF 2008|NAF 2025|September 2023|3002806856|2026-12-03T09:08:01/);
+      await card.getByText('Audit source for '+key,{exact:true}).press('Space');
+      await expect(card).toContainText('/results/0/matching_etablissements/0');
+      await expect(card.locator('code').nth(1)).toHaveText(/^[a-f0-9]{64}$/);
+      await expect(card.getByRole('link',{name:'Open exact API endpoint (new tab)'}))
+        .toHaveAttribute('href','https://recherche-entreprises.api.gouv.fr/search?q='+key);
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      if(key===first)await card.screenshot({path:info.outputPath('sirene-franconville-'+width+'.png')});
+    }
+    await query('2014-04-14');
+    await expect(cards).toHaveCount(2);
+    await expect(rows.getByRole('article',{name:'SIRET 30515140900045'})).toContainText('Administratively closed (F)');
+    await expect(rows.getByRole('article',{name:'SIRET 30515140900136'})).toContainText('Registered seat');
+    await query('30515140900078');
+    await expect(cards).toHaveCount(1);
+    await expect(reader.getByRole('region',{name:'French administrative inspection evidence'})).toContainText('2024-03-29');
+    await query('30515140900144');
+    await expect(cards).toHaveCount(1);
+    await expect(reader.getByRole('region',{name:'French administrative inspection evidence'})).toHaveCount(0);
+    for(const negative of ['30515140900028','30457843800029','3002806856']){
+      await query(negative);
+      await expect(reader).toContainText('No selected Sirene records match this search');
+      await expect(rows).toHaveCount(0);
+    }
+    expect(errors).toEqual([]);
     expect(outbound).toEqual([]);
   });
 }
