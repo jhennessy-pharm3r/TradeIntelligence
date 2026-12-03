@@ -60,8 +60,9 @@ try{
   const atlas=page.getByRole('region',{name:'Global evidence atlas',exact:true});
   await atlas.getByRole('table',{name:'Geography, role and source evidence'}).waitFor();
   await page.waitForFunction(()=>document.querySelectorAll('.geographic-atlas .atlas-table tbody tr').length===2,null,{timeout:15000});
-  assert.equal(await atlas.locator('tbody tr').count(),2,'Expected two separately sourced French civic addresses');
-  await capture('france-region');
+  const addressTable=atlas.getByRole('table',{name:'Geography, role and source evidence'});
+  assert.equal(await addressTable.locator('tbody tr').count(),2,'Expected two separately sourced French civic addresses');
+  await capture('france-region',5);
   await atlas.getByRole('button',{name:'Locate mapped business address',exact:true}).first().click();
   await capture('france-street',13.9);
   await page.setViewportSize({width:390,height:844});
