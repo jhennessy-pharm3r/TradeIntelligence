@@ -1,0 +1,631 @@
+{
+  "schemaVersion": 1,
+  "scope": "Pinned weekly FDA registered-importer reporting only; no Shipment Details or refusal observations.",
+  "authority": "U.S. Food and Drug Administration",
+  "publisherLayout": "https://www.fda.gov/medical-devices/medical-device-establishment-registration-device-registration-and-listing/establishment-registration-and-medical-device-listing-files-download",
+  "memberPackagingDateUnzoned": "2026-11-30",
+  "reviewedOnUtc": "2026-12-03",
+  "upstreamReceipts": [
+    {
+      "role": "identity",
+      "path": "lanes/c-fda-identity/registration-identity-receipt.json",
+      "bytes": 9035,
+      "sha256": "4cfc1199efdb4e17220d8900397e969ce69adbf0396e25ce0708335af740ccfd"
+    },
+    {
+      "role": "baseline",
+      "path": "docs/audits/data-consolidation-baseline-2026-12-03.json",
+      "bytes": 32940,
+      "sha256": "95400c1d6c168db1d784d3eaa57981179f8fc7a87aea41cd73d7f870c5c5ee89"
+    },
+    {
+      "role": "prior",
+      "path": "lanes/c03-fda-registered-import-reporting/receipt.json",
+      "bytes": 8986,
+      "sha256": "d151c91ce9ff27b5c8b4788c4a452d2a158e756539ddad6a258449f5cee396a5"
+    },
+    {
+      "role": "reader",
+      "path": "lanes/c03-fda-registered-import-reporting/replay.py",
+      "bytes": 14985,
+      "sha256": "9b5a884e296d3c4cd5dae8e9632f6ec5100491e05c9a886a9787227d72eded3b"
+    }
+  ],
+  "originalSources": [
+    {
+      "kind": "registration",
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Registration.zip",
+      "bytes": 2094568,
+      "sha256": "6b6f3f62e4cbb101bf6d52a90087dbeb6314138e4de4dd7a58c75dbde5976cfd",
+      "member": "Registration.txt",
+      "memberCrc32": "d854d109",
+      "memberBytes": 5340701,
+      "packagingTimestampUnzoned": [
+        2026,
+        11,
+        30,
+        0,
+        47,
+        20
+      ],
+      "logicalDataRecords": 45129,
+      "ambiguousWidthLocatorsExcluded": [
+        12837
+      ],
+      "trailingEmptyFieldLocatorsAligned": [
+        14343
+      ]
+    },
+    {
+      "kind": "manufacturer_report",
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Reg_Imp_ID_by_Manu.zip",
+      "bytes": 1277199,
+      "sha256": "b21bcab768593b6023213613e4dc13ed8a6ece564b443641d16cc9cf7b1e4480",
+      "member": "Reg_Imp_ID_by_Manu.txt",
+      "memberCrc32": "440bdc49",
+      "memberBytes": 6476333,
+      "packagingTimestampUnzoned": [
+        2026,
+        11,
+        30,
+        2,
+        43,
+        30
+      ],
+      "logicalDataRecords": 262394,
+      "ambiguousWidthLocatorsExcluded": [],
+      "trailingEmptyFieldLocatorsAligned": []
+    },
+    {
+      "kind": "importer_report",
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Manu_ID_by_Imp.zip",
+      "bytes": 1117397,
+      "sha256": "0c8fd2bc3c892bc48c638d75e88dbae8a41205e135596c2827f519af0f1615c7",
+      "member": "Manu_ID_by_Imp.txt",
+      "memberCrc32": "58f2abba",
+      "memberBytes": 4856686,
+      "packagingTimestampUnzoned": [
+        2026,
+        11,
+        30,
+        3,
+        5,
+        42
+      ],
+      "logicalDataRecords": 154892,
+      "ambiguousWidthLocatorsExcluded": [],
+      "trailingEmptyFieldLocatorsAligned": []
+    },
+    {
+      "kind": "listing",
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/registration_listing.zip",
+      "bytes": 3140317,
+      "sha256": "a1f858ff7b5d155c2cf1d5182f83a6d23b906a616f933aa1142e9688c2c12a2d",
+      "member": "registration_listing.txt",
+      "memberCrc32": "024f27c8",
+      "memberBytes": 9965612,
+      "packagingTimestampUnzoned": [
+        2026,
+        11,
+        30,
+        1,
+        25,
+        46
+      ],
+      "logicalDataRecords": 339783,
+      "ambiguousWidthLocatorsExcluded": [],
+      "trailingEmptyFieldLocatorsAligned": []
+    }
+  ],
+  "wholeDirectionRowPartitions": {
+    "manufacturer_report": {
+      "bothScopedKeys": 156,
+      "knownManufacturerKeyOnly": 0,
+      "knownImporterKeyOnly": 0,
+      "neitherScopedKey": 262238
+    },
+    "importer_report": {
+      "bothScopedKeys": 147,
+      "knownManufacturerKeyOnly": 0,
+      "knownImporterKeyOnly": 57,
+      "neitherScopedKey": 154688
+    }
+  },
+  "scopeIdentityCounts": {
+    "historicalSelectedFeis": 10,
+    "exactWeeklyFiledFeis": 7,
+    "historicalFeisWithoutExactRoleKey": 3,
+    "matchedNonFacilityAddressRowsExcluded": 4
+  },
+  "pairMatrix": [
+    {
+      "manufacturerFei": "2245451",
+      "importerFei": "2245451",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "2245451",
+      "importerFei": "3001573851",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "2245451",
+      "importerFei": "3003565434",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "2245451",
+      "importerFei": "3003943960",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "2245451",
+      "importerFei": "3004737529",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "2245451",
+      "importerFei": "3008386529",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "2245451",
+      "importerFei": "3014240198",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3001573851",
+      "importerFei": "2245451",
+      "manufacturerReportRows": 11,
+      "importerReportRows": 11,
+      "bothDirectionsAtPairFileGrain": 10,
+      "distinctPairFileIds": 12,
+      "status": "already_replayed_exact_pair"
+    },
+    {
+      "manufacturerFei": "3001573851",
+      "importerFei": "3001573851",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3001573851",
+      "importerFei": "3003565434",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3001573851",
+      "importerFei": "3003943960",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3001573851",
+      "importerFei": "3004737529",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3001573851",
+      "importerFei": "3008386529",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3001573851",
+      "importerFei": "3014240198",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3003565434",
+      "importerFei": "2245451",
+      "manufacturerReportRows": 113,
+      "importerReportRows": 69,
+      "bothDirectionsAtPairFileGrain": 58,
+      "distinctPairFileIds": 124,
+      "status": "already_replayed_exact_pair"
+    },
+    {
+      "manufacturerFei": "3003565434",
+      "importerFei": "3001573851",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3003565434",
+      "importerFei": "3003565434",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3003565434",
+      "importerFei": "3003943960",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3003565434",
+      "importerFei": "3004737529",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3003565434",
+      "importerFei": "3008386529",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3003565434",
+      "importerFei": "3014240198",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3003943960",
+      "importerFei": "2245451",
+      "manufacturerReportRows": 4,
+      "importerReportRows": 11,
+      "bothDirectionsAtPairFileGrain": 4,
+      "distinctPairFileIds": 11,
+      "status": "already_replayed_exact_pair"
+    },
+    {
+      "manufacturerFei": "3003943960",
+      "importerFei": "3001573851",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3003943960",
+      "importerFei": "3003565434",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3003943960",
+      "importerFei": "3003943960",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3003943960",
+      "importerFei": "3004737529",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3003943960",
+      "importerFei": "3008386529",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3003943960",
+      "importerFei": "3014240198",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3004737529",
+      "importerFei": "2245451",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3004737529",
+      "importerFei": "3001573851",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3004737529",
+      "importerFei": "3003565434",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3004737529",
+      "importerFei": "3003943960",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3004737529",
+      "importerFei": "3004737529",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3004737529",
+      "importerFei": "3008386529",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3004737529",
+      "importerFei": "3014240198",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3008386529",
+      "importerFei": "2245451",
+      "manufacturerReportRows": 28,
+      "importerReportRows": 56,
+      "bothDirectionsAtPairFileGrain": 28,
+      "distinctPairFileIds": 56,
+      "status": "already_replayed_exact_pair"
+    },
+    {
+      "manufacturerFei": "3008386529",
+      "importerFei": "3001573851",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3008386529",
+      "importerFei": "3003565434",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3008386529",
+      "importerFei": "3003943960",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3008386529",
+      "importerFei": "3004737529",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3008386529",
+      "importerFei": "3008386529",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3008386529",
+      "importerFei": "3014240198",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3014240198",
+      "importerFei": "2245451",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3014240198",
+      "importerFei": "3001573851",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3014240198",
+      "importerFei": "3003565434",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3014240198",
+      "importerFei": "3003943960",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3014240198",
+      "importerFei": "3004737529",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3014240198",
+      "importerFei": "3008386529",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    },
+    {
+      "manufacturerFei": "3014240198",
+      "importerFei": "3014240198",
+      "manufacturerReportRows": 0,
+      "importerReportRows": 0,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctPairFileIds": 0,
+      "status": "no_literal_match_in_either_replayed_file"
+    }
+  ],
+  "pairMatrixStatusCounts": {
+    "no_literal_match_in_either_replayed_file": 45,
+    "already_replayed_exact_pair": 4
+  },
+  "selfRoleControls": 7,
+  "heldHistoricalFeisNotSearchedAsExactRoleKeys": [
+    {
+      "historicalFei": "3002806856",
+      "weeklyRoleKey": null,
+      "manufacturerReportRows": null,
+      "importerReportRows": null
+    },
+    {
+      "historicalFei": "3005261996",
+      "weeklyRoleKey": null,
+      "manufacturerReportRows": null,
+      "importerReportRows": null
+    },
+    {
+      "historicalFei": "3009022753",
+      "weeklyRoleKey": null,
+      "manufacturerReportRows": null,
+      "importerReportRows": null
+    }
+  ],
+  "outsideMatrixHeldReporting": [
+    {
+      "scopeEndpointFei": "2245451",
+      "scopeEndpointRole": "reportedImporter",
+      "unresolvedCounterpartyFei": null,
+      "distinctUnresolvedCounterpartyRegistrationKeys": 1,
+      "manufacturerReportRows": 0,
+      "importerReportRows": 57,
+      "bothDirectionsAtPairFileGrain": 0,
+      "distinctFilesAtUnresolvedEndpoint": 57,
+      "bareFileIdsAlsoInReviewedExactPairs": 52,
+      "exactCounterpartyRegistrationAddressRows": 0,
+      "listingRowsWithExactUnresolvedRegistrationKey": 0,
+      "listingKeyFilePairsMatchingHeldReports": 0,
+      "status": "held_unresolved_counterparty_not_promoted"
+    }
+  ],
+  "independentShipmentsObserved": null,
+  "limits": [
+    "No literal directed result is a zero within the two replayed files and seven selected registration keys only.",
+    "An unresolved key and shared FILE IDs do not establish a dated identity bridge or assign a counterpart.",
+    "No report pairing establishes actual imports, importer-of-record, prior or current registration status, ownership, sites, products, tariffs, or trading partner status. Packaging date is not a role effective date."
+  ]
+}
