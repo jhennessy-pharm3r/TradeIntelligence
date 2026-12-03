@@ -2,7 +2,7 @@ name: Quality
 on:
   pull_request:
   push:
-    branches: ['dot/**']
+    branches: ['main', 'dot/**']
 permissions:
   contents: read
 jobs:
@@ -33,6 +33,10 @@ jobs:
         run: npx playwright install --with-deps firefox
       - name: Verify genuine FDA facility and recall reload in Firefox
         run: npx playwright test --browser=firefox --output=test-results/firefox tests/fda-facility-evidence.spec.ts tests/fda-recall-evidence.spec.ts
+      - name: Verify detailed Atlas in Firefox with functioning WebGL
+        run: xvfb-run -a npx playwright test tests/atlas-online-vector.spec.ts --browser=firefox --headed --output=test-results/firefox-atlas
+      - name: Verify headless Firefox provider and WebGL failure fallback
+        run: npx playwright test tests/atlas-online-vector.spec.ts --browser=firefox --grep 'failed provider|unavailable WebGL' --output=test-results/firefox-fallback
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
