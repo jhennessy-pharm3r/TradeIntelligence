@@ -1,11 +1,11 @@
 import {useId,useMemo,useRef,useState,useLayoutEffect} from 'react';
 import {regulatorySourceRows} from './regulatory-source-register-data';
-import {automation,blankFilters,coverage,coverageMatrix,jurisdictions,registerAsOf,registerLimit,sourceExport,sourceFilter,topics,type RegisterFilter,type SourceRow} from './regulatory-source-register';
+import {automation,blankFilters,coverage,coverageMatrix,jurisdictions,registerAsOf,registerLimit,sourceExport,sourceFilter,sourceReceiptUrl,topics,type RegisterFilter,type SourceRow} from './regulatory-source-register';
 import './regulatory-source-register.css';
 
 const optionEntries=(o:Record<string,string>)=>Object.entries(o).sort((a,b)=>a[1].localeCompare(b[1],'en'));
 const authorities=optionEntries(Object.fromEntries(regulatorySourceRows.map(row=>[row.authority,row.authority])));
-const receiptBase='https://github.com/jhennessy-pharm3r/TradeIntelligence/blob/182a7ebe58d504f4bd8e9edd427e37a5527e88cc/';
+const CellLabel=({children}:{children:string})=><span className="reg-source-cell-label" aria-hidden="true">{children}</span>;
 function download(content:string,format:'csv'|'json'){
  const url=URL.createObjectURL(new Blob([content],{type:format==='csv'?'text/csv;charset=utf-8':'application/json'}));
  const a=document.createElement('a');a.href=url;a.download='regulatory-source-coverage.'+format;
@@ -61,11 +61,11 @@ export function RegulatorySourceRegister(){
   <details className="reg-source-matrix">
    <summary>Coverage matrix · jurisdiction × authority × topic</summary>
    <p>Only groups represented in this review appear. A category omitted within a group is not a coverage or legal conclusion.</p>
-   {matrix.length>0?<table><caption>Selected source slices by coverage state</caption>
-    <thead><tr><th scope="col">Jurisdiction and authority</th><th scope="col">Topic</th><th scope="col">Source counts</th></tr></thead>
-    <tbody>{matrix.map(m=><tr key={[m.jurisdiction,m.authority,m.topic].join(':')}>
-     <th scope="row">{jurisdictions[m.jurisdiction]}<small>{m.authority}</small></th><td>{topics[m.topic]}</td>
-     <td>{(Object.entries(m.counts) as [keyof typeof coverage,number][]).filter(([,n])=>n>0)
+   {matrix.length>0?<table role="table"><caption>Selected source slices by coverage state</caption>
+    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Jurisdiction and authority</th><th role="columnheader" scope="col">Topic</th><th role="columnheader" scope="col">Source counts</th></tr></thead>
+    <tbody role="rowgroup">{matrix.map(m=><tr role="row" key={[m.jurisdiction,m.authority,m.topic].join(':')}>
+     <th role="rowheader" scope="row">{jurisdictions[m.jurisdiction]}<small>{m.authority}</small></th><td role="cell"><CellLabel>Topic</CellLabel>{topics[m.topic]}</td>
+     <td role="cell"><CellLabel>Source counts</CellLabel>{(Object.entries(m.counts) as [keyof typeof coverage,number][]).filter(([,n])=>n>0)
        .map(([k,n])=><span key={k}>{coverage[k]}: {n}</span>)}</td>
     </tr>)}</tbody></table>:<p>No reviewed groups match these filters.</p>}
   </details>
@@ -74,15 +74,15 @@ export function RegulatorySourceRegister(){
    <p className="kicker">SOURCE ID · {active.id}</p>
    <dl>{details(active).map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
    <p className="reg-source-actions"><a href={active.source} target="_blank" rel="noreferrer">Official source (new tab)</a>
-    <a href={receiptBase+active.receipt} target="_blank" rel="noreferrer">Project review receipt (new tab)</a>
+    <a href={sourceReceiptUrl(active.receipt)} target="_blank" rel="noreferrer">Project review receipt (new tab)</a>
     <button type="button" onClick={close}>Close source details</button></p>
   </article>}
-  {rows.length?<table className="reg-source-table">
+  {rows.length?<table role="table" className="reg-source-table">
    <caption>Public regulatory source and gap register</caption>
-   <thead><tr><th scope="col">Source and authority</th><th scope="col">Coverage and readiness</th><th scope="col">Gap</th></tr></thead>
-   <tbody>{rows.map(r=><tr key={r.id}><th scope="row"><button type="button" aria-expanded={r.id===active?.id} aria-controls={r.id===active?.id?id+'detail':undefined}
+   <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Source and authority</th><th role="columnheader" scope="col">Coverage and readiness</th><th role="columnheader" scope="col">Gap</th></tr></thead>
+   <tbody role="rowgroup">{rows.map(r=><tr role="row" key={r.id}><th role="rowheader" scope="row"><button type="button" aria-expanded={r.id===active?.id} aria-controls={r.id===active?.id?id+'detail':undefined}
     onClick={e=>{opener.current=e.currentTarget;setSelected(r.id);}}>Read {r.title}</button><small>{jurisdictions[r.jurisdiction]} · {r.authority}</small></th>
-    <td>{coverage[r.coverage]}<small>{automation[r.automation]}</small></td><td>{r.gap}</td></tr>)}</tbody>
+    <td role="cell"><CellLabel>Coverage and readiness</CellLabel>{coverage[r.coverage]}<small>{automation[r.automation]}</small></td><td role="cell"><CellLabel>Gap</CellLabel>{r.gap}</td></tr>)}</tbody>
   </table>:<p>No reviewed sources match these filters. This does not establish absence outside the selected cohort.</p>}
  </section>;
 }

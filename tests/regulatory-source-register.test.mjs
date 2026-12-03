@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {regulatorySourceRows as rows} from '../src/regulatory-source-register-data.ts';
-import {blankFilters,coverageMatrix,fields,sourceExport,sourceFilter,validateSourceMetadata} from '../src/regulatory-source-register.ts';
+import {blankFilters,coverageMatrix,fields,sourceExport,sourceFilter,sourceReceiptUrl,validateSourceMetadata} from '../src/regulatory-source-register.ts';
 const filter=(partial)=>sourceFilter(rows,{...blankFilters,...partial});
 const byId=id=>rows.find(r=>r.id===id);
 const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url)));
@@ -64,4 +64,16 @@ test('new official catalogue rows preserve receipt-level metadata and never admi
  assert.deepEqual(filter({jurisdiction:'AU'}).map(r=>r.id),['au-working-tariff']);
  assert.deepEqual(filter({jurisdiction:'NZ'}).map(r=>r.id),['nz-working-tariff']);
  assert.equal(receipt.originalRecordsAdmitted,0);
+});
+
+test('all audited receipt links are immutable and newly added metadata uses its own checked receipt pin',()=>{
+ const paths=new Set(rows.map(r=>r.receipt));
+ assert.equal(paths.size,15);
+ for(const p of paths){
+  const pin=p==='lanes/i-regulatory-catalogue-expansion/receipt.json'
+   ?'dc2a856e39ecb33ab924169a4f2bae4c5c327846':'182a7ebe58d504f4bd8e9edd427e37a5527e88cc';
+  assert.equal(sourceReceiptUrl(p),'https://github.com/jhennessy-pharm3r/TradeIntelligence/blob/'+pin+'/'+p);
+ }
+ assert.throws(()=>sourceReceiptUrl('lanes/not-reviewed/receipt.json'),/No reviewed receipt pin/);
+ assert.throws(()=>validateSourceMetadata([{...rows[0],receipt:'lanes/not-reviewed/receipt.json'}]),/Invalid regulatory source metadata/);
 });

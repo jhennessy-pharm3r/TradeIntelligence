@@ -15,6 +15,24 @@ for(const width of [320,1440])test('source coverage from the production route at
  await register.getByText('Coverage matrix · jurisdiction × authority × topic',{exact:true}).press('Enter');
  const matrix=register.getByRole('table',{name:'Selected source slices by coverage state'});
  await expect(matrix.locator('tbody tr')).toHaveCount(4);
+ const sourceTable=register.getByRole('table',{name:'Public regulatory source and gap register'});
+ await expect(sourceTable.locator('tbody tr')).toHaveCount(4);
+ if(width===320){
+  for(const table of [matrix,sourceTable]){
+   const row=table.locator('tbody tr').first();
+   const cells=row.locator('th,td');
+   const bounds=await cells.evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,bottom:r.bottom};}));
+   expect(bounds.length).toBe(3);
+   expect(bounds[1].y).toBeGreaterThanOrEqual(bounds[0].bottom-1);
+   expect(bounds[2].y).toBeGreaterThanOrEqual(bounds[1].bottom-1);
+   expect(bounds[1].w).toBeGreaterThan(170);
+   expect(Math.abs(bounds[0].x-bounds[2].x)).toBeLessThan(1);
+   await expect(cells.nth(1).locator('.reg-source-cell-label')).toBeVisible();
+  }
+ }else{
+  const bounds=await sourceTable.locator('tbody tr').first().locator('th,td').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().y));
+  expect(Math.max(...bounds)-Math.min(...bounds)).toBeLessThan(1);
+ }
  await register.screenshot({path:testInfo.outputPath('regulatory-coverage-canada-'+width+'.png')});
  const opener=register.getByRole('button',{name:'Read Health Canada MDALL product listing',exact:true});
  await opener.press('Enter');
@@ -23,9 +41,16 @@ for(const width of [320,1440])test('source coverage from the production route at
  const evidence=register.getByRole('article',{name:'Health Canada MDALL product listing',exact:true});
  await expect(evidence).toContainText('No MDEL, current authorization or cross-market identity.');
  await expect(evidence.getByRole('link',{name:'Official source (new tab)'})).toHaveAttribute('rel','noreferrer');
+ await expect(evidence.getByRole('link',{name:'Project review receipt (new tab)'})).toHaveAttribute('href','https://github.com/jhennessy-pharm3r/TradeIntelligence/blob/182a7ebe58d504f4bd8e9edd427e37a5527e88cc/lanes/d-j-ca-mdall-canonical/admission.json');
  await evidence.screenshot({path:testInfo.outputPath('regulatory-source-detail-'+width+'.png')});
  await heading.press('Escape');
  await expect(opener).toBeFocused();
+ const tariff=register.getByRole('button',{name:'Read CBSA Canadian Customs Tariff',exact:true});
+ await tariff.press('Enter');
+ const tariffDetail=register.getByRole('article',{name:'CBSA Canadian Customs Tariff',exact:true});
+ await expect(tariffDetail.getByRole('link',{name:'Project review receipt (new tab)'})).toHaveAttribute('href','https://github.com/jhennessy-pharm3r/TradeIntelligence/blob/dc2a856e39ecb33ab924169a4f2bae4c5c327846/lanes/i-regulatory-catalogue-expansion/receipt.json');
+ await tariffDetail.getByRole('button',{name:'Close source details'}).press('Enter');
+ await expect(tariff).toBeFocused();
  const [file]=await Promise.all([page.waitForEvent('download'),register.getByRole('button',{name:'Download source JSON'}).press('Enter')]);
  const payload=JSON.parse(readFileSync((await file.path())!,'utf8'));
  expect(payload.sources.map((r:{id:string})=>r.id)).toEqual(['ca-customs-tariff','ca-licence-reference','ca-mdall','ca-mdel-index']);
