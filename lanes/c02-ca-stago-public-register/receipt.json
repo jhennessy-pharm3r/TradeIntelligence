@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "capturedOnUtc": "2026-12-03",
+  "disposition": "negative coverage and distinct-program control only; no Canada legal ID, address or active status admitted",
+  "license": "https://open.canada.ca/en/open-government-licence-canada",
+  "federal": {
+    "publisher": "Innovation, Science and Economic Development Canada (Corporations Canada)",
+    "dataset": "https://open.canada.ca/data/dataset/0032ce54-c5dd-4b66-99a0-320a7b5e99f2",
+    "catalogueRecordUrl": "https://open.canada.ca/data/api/action/package_show?id=0032ce54-c5dd-4b66-99a0-320a7b5e99f2",
+    "capturedCatalogueSha256": "473c535b104cb28b36f3eba259dc73dca94c88c9f59b5e299c4a07a3ad75ff63",
+    "catalogueMetadataModifiedAsSupplied": "2026-12-03T11:01:52.394772",
+    "resources": [
+      {
+        "fileName": "corporations-active-cbca-en.csv",
+        "url": "https://d4bf66bykfyaf.cloudfront.net/corporations-active-cbca-en.csv",
+        "language": "en",
+        "subset": "active",
+        "httpLastModified": "Thu, 03 Dec 2026 11:06:26 GMT",
+        "catalogResourceLastModified": "2026-12-02T11:06:39.980097",
+        "bytes": 103928249,
+        "sha256": "8253bc8091fb1dcfa2df0131e4b6495f4b301d2a2d4a64bef75741f862f81913",
+        "counts": {
+          "recordsScanned": 646285,
+          "malformedRows": 0,
+          "stagoWordMatches": 0,
+          "stagoSubstringOnlyMatches": 2,
+          "airCanadaControlMatches": 1
+        }
+      },
+      {
+        "fileName": "corporations-actives-lcsa-fr.csv",
+        "url": "https://d4bf66bykfyaf.cloudfront.net/corporations-actives-lcsa-fr.csv",
+        "language": "fr",
+        "subset": "active",
+        "httpLastModified": "Thu, 03 Dec 2026 11:06:37 GMT",
+        "catalogResourceLastModified": "2026-12-02T11:06:51.343277",
+        "bytes": 111779624,
+        "sha256": "52e3fd8b39c98f8362449aaed3bdb44ef04b7ea906f5cc8dc2ba15a4adeacd3e",
+        "counts": {
+          "recordsScanned": 646285,
+          "malformedRows": 0,
+          "stagoWordMatches": 0,
+          "stagoSubstringOnlyMatches": 2,
+          "airCanadaControlMatches": 1
+        }
+      },
+      {
+        "fileName": "corporations-inactive-or-dissolved-cbca-en.csv",
+        "url": "https://d4bf66bykfyaf.cloudfront.net/corporations-inactive-or-dissolved-cbca-en.csv",
+        "language": "en",
+        "subset": "inactive-or-dissolved",
+        "httpLastModified": "Thu, 03 Dec 2026 11:06:32 GMT",
+        "catalogResourceLastModified": "2026-12-02T11:06:46.197109",
+        "bytes": 159659698,
+        "sha256": "75372063c738e6682a146b7fa944bf899287749978a7d67ebc57befdd8d5d9a2",
+        "counts": {
+          "recordsScanned": 843126,
+          "malformedRows": 0,
+          "stagoWordMatches": 0,
+          "stagoSubstringOnlyMatches": 1,
+          "airCanadaControlMatches": 2
+        }
+      },
+      {
+        "fileName": "corporations-inactives-ou-dissoutes-lcsa-fr.csv",
+        "url": "https://d4bf66bykfyaf.cloudfront.net/corporations-inactives-ou-dissoutes-lcsa-fr.csv",
+        "language": "fr",
+        "subset": "inactive-or-dissolved",
+        "httpLastModified": "Thu, 03 Dec 2026 11:06:43 GMT",
+        "catalogResourceLastModified": "2026-12-02T11:06:57.458118",
+        "bytes": 169579704,
+        "sha256": "185cce96bd4e03863de27ab24ca078716069d8328d6f6a7dce7a00ad9730e373",
+        "counts": {
+          "recordsScanned": 843126,
+          "malformedRows": 0,
+          "stagoWordMatches": 0,
+          "stagoSubstringOnlyMatches": 1,
+          "airCanadaControlMatches": 2
+        }
+      }
+    ],
+    "searchPredicate": "Exact normalized STAGO word token in either official corporate-name column; no assumed registered-name alias."
+  },
+  "mdall": {
+    "publisher": "Health Canada",
+    "dataset": "https://open.canada.ca/data/en/dataset/c801a084-210b-4cd2-8513-26a00b66eb6f",
+    "catalogueRecordUrl": "https://open.canada.ca/data/api/action/package_show?id=c801a084-210b-4cd2-8513-26a00b66eb6f",
+    "capturedCatalogueSha256": "aec468ec03e463fc79245d58b5ff614b97d481ae623385002e781df43c4e38df",
+    "selectorMeaning": "Previously verified OGL France program-company control only. No Canadian program/company selector in this packet.",
+    "requests": [
+      {
+        "fileName": "103099.json",
+        "requestId": 103099,
+        "url": "https://health-products.canada.ca/api/medical-devices/company/?id=103099&type=json",
+        "bytes": 230,
+        "sha256": "4af6120fa64e6c4ef4d6486be104619c28b7fd8d4272c07890012a6b314b6c40",
+        "result": "distinct-France-control",
+        "companyRecordReturned": true,
+        "companyId": 103099,
+        "companyName": "DIAGNOSTICA STAGO SAS",
+        "countryCode": "FR",
+        "statusField": "A"
+      }
+    ],
+    "controlProvenance": "docs/lanes/d-j-ca-mdall-equipment-receipt.md"
+  },
+  "notAdmitted": {
+    "nationalFederatedPortal": {
+      "url": "https://ised-isde.canada.ca/cbr-rec/faq",
+      "reason": "Publisher prohibits automated searches, copying or scraping; not queried."
+    },
+    "provincialBusinessRegister": "No openly reusable original provincial identity established by this packet.",
+    "establishmentPublicService": {
+      "url": "https://health-products.canada.ca/mdel-leim/",
+      "rights": "https://www.canada.ca/en/transparency/terms.html",
+      "reason": "Source-specific open reuse licence not established; link only. No result, selector, identifier or record field retained."
+    }
+  }
+}
