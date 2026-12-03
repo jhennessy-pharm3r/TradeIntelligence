@@ -12,6 +12,10 @@
 4. #307 corrected sample locator `3db160ae`, semantic/reuse and code review clean, exact push/PR Quality passed; merged `4527838f`, [integrated Quality 47185041018](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47185041018) active. #308 exact browser and review gates pending. Publish eligible merged work through exact stage/deploy/served verification. Continue original SDS/IFU and profiles.
 5. Maintain this file, STATUS.md and issue #1, with measured results and next action.
 
+### Independent regulatory investigation checkpoint
+
+2026-12-03 19:31 UTC — independent D07/F/U07: [#309](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/309) `6933d5d330ff5288ff50354dbe1998b041e8abde` implements explicit independent historical evidence/source-context investigation and JSON with missing inputs and immutable receipts. Exact [push 47185415454](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47185415454) / [PR 47185449164](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47185449164) validation, model tests and build successful; browsers pending. **Independent review blocked** by Codex quota exhaustion ([#309 receipt](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/309#issuecomment-7389764017), [#308 receipt](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/308#issuecomment-7389770406)); no approval inferred. Coordinate independent reviewer with Lawrence or resume after reset. Do not block already reviewed #307 on unrelated review; stage after exact integrated Quality 47185041018/47185235415 passes. Current live runtime `7b3874c0`, deploy job 144527531968 verified HTTPS assets/root at 19:16:37 UTC; artifact 15764502212 verified ZIP SHA-256 `c91a8660561cb739b88b0c31da8f904b96c138c437bf979381582f993454b5b9`, seven actual screenshots inspected, ready region/street/mobile, global and market not fully tile-ready, no unexpected requests. [Issue evidence and next actions](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7389835770).
+
 ## Verified release snapshot
 
 | Item | Baseline / proof |
