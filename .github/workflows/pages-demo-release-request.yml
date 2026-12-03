@@ -1,0 +1,172 @@
+name: Stage or publish explicitly requested public demo
+on:
+  push:
+    branches: [main]
+    paths: ['release-requests/public-demo.json']
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: trade-intelligence-public-demo-pages
+  cancel-in-progress: false
+jobs:
+  package:
+    if: github.repository == 'jhennessy-pharm3r/TradeIntelligence' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      mode: ${{ steps.request.outputs.mode }}
+      source: ${{ steps.request.outputs.source }}
+      manifest: ${{ steps.stage.outputs.manifest }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify explicit release request and exact completed Quality run
+        id: request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.request
+          from pathlib import Path
+          request = json.loads(Path('release-requests/public-demo.json').read_text())
+          if set(request) != {'mode','source_commit','quality_run','manifest_sha256'}:
+              raise ValueError('Unexpected request schema')
+          mode, source, run, manifest = (request[k] for k in ('mode','source_commit','quality_run','manifest_sha256'))
+          if mode not in ('stage','deploy') or not isinstance(source,str) or not re.fullmatch('[0-9a-f]{40}',source) or type(run) is not int or run < 1:
+              raise ValueError('Invalid release request')
+          if mode == 'stage' and manifest is not None or mode == 'deploy' and (not isinstance(manifest,str) or not re.fullmatch('[0-9a-f]{64}',manifest)):
+              raise ValueError('Deploy requires the exact reviewed manifest digest; staging requires null')
+          repo = os.environ['GITHUB_REPOSITORY']
+          api = os.environ['GITHUB_API_URL'] + '/repos/' + repo
+          def get(path):
+              req = urllib.request.Request(api+path, headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  return json.load(response)
+          result = get('/actions/runs/'+str(run))
+          if (result.get('name'),result.get('path'),result.get('event'),result.get('head_branch'),result.get('head_sha'),result.get('status'),result.get('conclusion')) != ('Quality','.github/workflows/quality.yml','push','main',source,'completed','success'):
+              raise ValueError('Exact main-branch Quality run is not successful')
+          if result['repository']['full_name'] != repo or result['head_repository']['full_name'] != repo:
+              raise ValueError('Quality run belongs to another repository')
+          comparison = get('/compare/'+source+'...'+os.environ['GITHUB_SHA'])
+          if comparison['merge_base_commit']['sha'] != source:
+              raise ValueError('Requested source is not an ancestor of the release request')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out:
+              for k,v in {'mode':mode,'source':source,'manifest':manifest or ''}.items():
+                  print(k+'='+v,file=out)
+          print('Verified explicit '+mode+' request for '+source+' with Quality run '+str(run))
+          PY
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ steps.request.outputs.source }}
+          path: runtime
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: runtime/package-lock.json
+      - name: Build exact reviewed runtime
+        working-directory: runtime
+        run: npm ci && npm run validate && npm test && npm run build
+      - name: Verify exact public asset allowlist and manifest hashes
+        id: stage
+        env:
+          SOURCE: ${{ steps.request.outputs.source }}
+          MODE: ${{ steps.request.outputs.mode }}
+          EXPECTED: ${{ steps.request.outputs.manifest }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re, shutil
+          from pathlib import Path
+          root = Path('runtime/dist')
+          def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+          manifest_path = root/'build-manifest.json'
+          digest = sha(manifest_path)
+          m = json.loads(manifest_path.read_bytes())
+          if set(m) != {'releaseId','algorithm','assets'} or m['algorithm'] != 'sha256':
+              raise ValueError('Unexpected manifest schema')
+          if any(p.is_symlink() for p in root.rglob('*')):
+              raise ValueError('Unexpected symlink')
+          files = {p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()}
+          assets = set(m['assets'])
+          fixed = {'index.html','data/release.json'}
+          derived = assets-fixed
+          if not fixed <= assets or len(derived) != 2 or not all(re.fullmatch(r'assets/index-[A-Za-z0-9_-]+\.(js|css)',p) for p in derived) or {Path(p).suffix for p in derived} != {'.js','.css'} or files != assets|{'build-manifest.json'}:
+              raise ValueError('Unexpected public asset inventory')
+          for name, v in m['assets'].items():
+              p = root/name
+              if set(v) != {'bytes','sha256'} or p.stat().st_size != v['bytes'] or sha(p) != v['sha256']:
+                  raise ValueError('Asset mismatch: '+name)
+          if json.loads((root/'data/release.json').read_text())['releaseId'] != m['releaseId']:
+              raise ValueError('Evidence release mismatch')
+          if os.environ['MODE'] == 'deploy' and os.environ['EXPECTED'] != digest:
+              raise ValueError('Rebuilt artifact does not match reviewed manifest')
+          shutil.copytree(root,'site')
+          marker = {'channel':'public-demo','source_commit':os.environ['SOURCE'],'demonstration_release':m['releaseId'],'build_manifest_sha256':digest}
+          Path('site/deployment.json').write_text(json.dumps(marker,indent=2)+'\n')
+          Path('site/.nojekyll').touch()
+          print('Reviewed candidate manifest SHA-256: '+digest)
+          print(json.dumps(marker))
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out:
+              print('manifest='+digest,file=out)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: reviewed-public-demo-stage
+          path: site
+          include-hidden-files: true
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        if: steps.request.outputs.mode == 'deploy'
+        with:
+          path: site
+  deploy:
+    needs: package
+    if: needs.package.outputs.mode == 'deploy'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publish explicitly requested and hash-matched public demo
+        id: publish
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
+      - name: Verify actual served artifact bytes
+        env:
+          SOURCE: ${{ needs.package.outputs.source }}
+          EXPECTED: ${{ needs.package.outputs.manifest }}
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,os,time,urllib.request
+          base='https://jhennessy-pharm3r.github.io/TradeIntelligence/'
+          def fetch(path):
+              req=urllib.request.Request(base+path,headers={'Cache-Control':'no-cache'})
+              with urllib.request.urlopen(req,timeout=25) as response:
+                  return response.read()
+          def sha(b): return hashlib.sha256(b).hexdigest()
+          for attempt in range(8):
+              try:
+                  marker=json.loads(fetch('deployment.json'))
+                  if marker['source_commit']!=os.environ['SOURCE'] or marker['build_manifest_sha256']!=os.environ['EXPECTED']:
+                      raise ValueError('Public deployment marker not updated')
+                  raw=fetch('build-manifest.json')
+                  if sha(raw)!=os.environ['EXPECTED']: raise ValueError('Public manifest mismatch')
+                  manifest=json.loads(raw)
+                  for path,meta in manifest['assets'].items():
+                      b=fetch(path)
+                      if sha(b)!=meta['sha256'] or len(b)!=meta['bytes']: raise ValueError('Public asset mismatch: '+path)
+                  if sha(fetch(''))!=manifest['assets']['index.html']['sha256']: raise ValueError('Public root mismatch')
+                  print('Verified live deployment and all manifest assets: '+os.environ['SOURCE'])
+                  break
+              except Exception as e:
+                  if attempt==7: raise
+                  print('Public verification retry:',type(e).__name__)
+                  time.sleep(10)
+          PY
