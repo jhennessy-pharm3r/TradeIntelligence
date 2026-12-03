@@ -113,11 +113,27 @@ def rows_zip(path,required,select):
             cols=[field(c) for c in next(rd)]
             if len(cols)!=len(set(cols)) or not set(required)<=set(cols): raise ValueError("Unexpected registry header "+str(cols))
             count=0
+            aligned=collections.Counter()
+            held=[]
             for i,row in enumerate(rd,2):
-                if len(row)!=len(cols): raise ValueError("Malformed registry row")
+                if not row or not any(row):
+                    aligned["blank"]+=1
+                    continue
                 count+=1
+                if len(row)>len(cols) and not any(row[len(cols):]):
+                    aligned["extraEmptyFields"]+=1
+                    row=row[:len(cols)]
+                elif len(row)<len(cols) and all(cols.index(k)<len(row) for k in required):
+                    aligned["missingOptionalTrailingFields"]+=1
+                    row=row+[""]*(len(cols)-len(row))
+                if len(row)!=len(cols):
+                    aligned["quarantined"]+=1
+                    held.append({"row":i,"fields":len(row),"expectedFields":len(cols)})
+                    continue
                 select(dict(zip(cols,row)),m.filename,i)
-            members.append({"member":m.filename,"rows":count,"sha256":digest(raw),"crc32":f"{m.CRC:08x}","bytes":len(raw),"columns":cols,"encoding":encoding,"packagingDate":list(m.date_time[:3])})
+                aligned["screened"]+=1
+            if count!=aligned["screened"]+aligned["quarantined"]:raise ValueError("Registry source row accounting mismatch")
+            members.append({"member":m.filename,"rows":count,"sha256":digest(raw),"crc32":f"{m.CRC:08x}","bytes":len(raw),"columns":cols,"encoding":encoding,"packagingDate":list(m.date_time[:3]),"rowShapeCounts":dict(aligned),"quarantinedRowLocators":held})
             found+=1
         if not found: raise ValueError("No expected table members")
     return members
@@ -144,7 +160,7 @@ def registry(temp):
         physical=[r for r in matches if r["addressType"]=="F"]
         keys={r["registrationKey"] for r in physical if r["registrationKey"]}
         if not keys:raise ValueError("No positive-control registration rows")
-        out.update(state="checked",registration=rec,selectedRegistrationRows=matches,exactFeiDispositions=[{"fei":f,"cohort":"known" if f in KNOWN else "candidate","filedFacilityAddressRows":sum(r["fei"]==f for r in physical),"allMatchingAddressRows":sum(r["fei"]==f for r in matches),"ownershipAtImportDate":"unresolved"} for f in sorted(KNOWN|CANDIDATES)],newNameLeadFeis=sorted({r["fei"] for r in physical if r["fei"] and r["fei"] not in KNOWN|CANDIDATES}),aliasCoverage=[{"alias":a,"filedFacilityAddressRows":sum(a in r["matchedAliasRules"] for r in physical)} for a in sorted({a for a,_ in ALIASES})])
+        out.update(state="checked_with_quarantine" if any(m["rowShapeCounts"].get("quarantined",0) for m in rec["members"]) else "checked",registration=rec,selectedRegistrationRows=matches,exactFeiDispositions=[{"fei":f,"cohort":"known" if f in KNOWN else "candidate","filedFacilityAddressRows":sum(r["fei"]==f for r in physical),"allMatchingAddressRows":sum(r["fei"]==f for r in matches),"ownershipAtImportDate":"unresolved"} for f in sorted(KNOWN|CANDIDATES)],newNameLeadFeis=sorted({r["fei"] for r in physical if r["fei"] and r["fei"] not in KNOWN|CANDIDATES}),aliasCoverage=[{"alias":a,"filedFacilityAddressRows":sum(a in r["matchedAliasRules"] for r in physical)} for a in sorted({a for a,_ in ALIASES})])
     except Exception as e:
         out["registration"]=failure(url,e)
         if rec:out["registration"]["downloadReceipt"]=rec
@@ -186,7 +202,7 @@ def registry(temp):
             receipt["members"]=rows_zip(z,required,accept)
             receipt["rows"]=sum(m["rows"] for m in receipt["members"])
             receipt["selectedRows"]=len(rows)
-            sources[k]={"state":"checked",**receipt}
+            sources[k]={"state":"checked_with_quarantine" if any(m["rowShapeCounts"].get("quarantined",0) for m in receipt["members"]) else "checked",**receipt}
             joined[k]=rows
             if k=="registrationListing":
                 fileids={r["fileid"] for r in rows if r["fileid"]}
