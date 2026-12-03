@@ -44,7 +44,8 @@ class ScopeTests(unittest.TestCase):
 
     def test_exact_operator_statement_is_not_a_closure_date(self):
         claim = replay.historical_statement(STATEMENT)
-        self.assertEqual(claim["notificationMonthStated"], "2023-09")
+        self.assertEqual(claim["monthInReportedAccount"], "2023-09")
+        self.assertIsNone(claim["exactNotificationDate"])
         self.assertIsNone(claim["exactActivityCessationDate"])
         self.assertIsNone(claim["independentFranconvilleFacilityIdentifier"])
         self.assertIn("not regulator-confirmed", claim["scope"])
