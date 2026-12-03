@@ -97,7 +97,7 @@ for(const width of [320,1440])test('Regulatory Exposure links the separately cou
  const work=page.getByRole('region',{name:'Regulatory exposure overview',exact:true});
  await work.getByLabel('Source jurisdiction',{exact:true}).selectOption('CA');
  await work.getByRole('button',{name:/Confirm material identity and composition/}).click();
- const summary=work.getByLabel('Historical reagent evidence summary');
+ const summary=work.getByRole('region',{name:'Historical reagent evidence summary'});
  await expect(summary).toContainText('17 historical source observations');
  await expect(summary).toContainText('6 named reagent families · 3 FDA decisions');
  await expect(summary).toContainText('12 · Historical documented component');
