@@ -69,3 +69,24 @@ for(const width of [320,1440])test('executive investigation export and exact REF
   await readiness.screenshot({path:info.outputPath('regulatory-investigation-readiness-'+width+'.png')});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
 });
+
+for(const width of [320,1440])test('source review recency follows the jurisdiction offline '+width,async({page,context},info)=>{
+ await page.setViewportSize({width,height:900});await page.goto('/#/regulation');
+ const work=page.getByRole('region',{name:'Regulatory exposure overview',exact:true});
+ await expect(work.getByLabel('Source jurisdiction',{exact:true})).toBeVisible();
+ const requests:string[]=[];page.on('request',r=>requests.push(r.url()));
+ await context.setOffline(true);
+ await work.getByLabel('Source jurisdiction',{exact:true}).selectOption('CA');
+ await work.getByRole('button',{name:'Source updates',exact:true}).click();
+ const count=regulatorySourceRows.filter(r=>r.jurisdiction==='CA'&&r.reviewedOn!==null).length;
+ await expect(work.getByRole('status')).toHaveText(count+' recent source reviews in Canada.');
+ await expect(work.locator('.rex-source-record')).toHaveCount(count);
+ for(const card of await work.locator('.rex-source-record').all())await expect(card.locator('summary small')).toContainText('Canada');
+ await expect(work.getByText(/No legal-change event or effective-date transition/)).toBeVisible();
+ await work.screenshot({path:info.outputPath('scoped-source-reviews-'+width+'.png')});
+ await work.getByLabel('Source jurisdiction',{exact:true}).selectOption('');
+ await expect(work.getByRole('status')).toHaveText('6 recent source reviews in all reviewed jurisdictions.');
+ await expect(work.locator('.rex-source-record')).toHaveCount(6);
+ expect(requests).toEqual([]);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+});

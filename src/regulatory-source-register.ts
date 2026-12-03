@@ -1,3 +1,5 @@
+import {csvCell} from './evidence-export.ts';
+
 export const registerVersion='public-regulatory-sources-2026-12-03.2';
 export const registerAsOf='2026-12-03';
 export const jurisdictions={US:'United States',CA:'Canada',GB:'Great Britain',IT:'Italy',TW:'Taiwan',SG:'Singapore',HK:'Hong Kong',KR:'South Korea',EU:'European Union',AU:'Australia',NZ:'New Zealand'} as const;
@@ -75,13 +77,9 @@ export function coverageMatrix(rows:readonly SourceRow[]){
 export const registerLimit='Counts describe only the selected public source slices. A source not assessed is not evidence of no law or no requirement. Nothing here determines applicability, permission or current regulatory status.';
 export function sourceExport(rows:readonly SourceRow[],selectedIds:readonly string[]){
  const include=new Set(selectedIds);
- const output=rows.filter(r=>include.has(r.id)).sort((a,b)=>compare(a.id,b.id)).map(r=>Object.fromEntries(fields.map(k=>[k,r[k]])));
- const cell=(s:string|null)=>{
-  let v=s??'';
-  if(/^\s*[=+\-@]/.test(v)||/^[\t\r\n]/.test(v))v="'"+v;
-  return '"'+v.replaceAll('"','""')+'"';
- };
- return {count:output.length,csv:[['registerVersion','registerAsOf',...fields].map(cell).join(','),...output.map(r=>
-   [registerVersion,registerAsOf,...fields.map(k=>r[k])].map(cell).join(','))].join('\r\n')+'\r\n',
+ const output=rows.filter(r=>include.has(r.id)).sort((a,b)=>compare(a.id,b.id))
+  .map(r=>({...Object.fromEntries(fields.map(k=>[k,r[k]])) as Record<typeof fields[number],string|null>,receipt_url:sourceReceiptUrl(r.receipt)}));
+ return {count:output.length,csv:[['registerVersion','registerAsOf',...fields,'receipt_url'].map(csvCell).join(','),...output.map(r=>
+   [registerVersion,registerAsOf,...fields.map(k=>r[k]),r.receipt_url].map(csvCell).join(','))].join('\r\n')+'\r\n',
    json:JSON.stringify({version:registerVersion,asOf:registerAsOf,grain:'one selected public reference-source slice',limit:registerLimit,sources:output},null,2)+'\n'};
 }

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {coverageFamilyMatrix,exposureSummary,filterExposureSources,sourceFamilies,regulatoryFamilies,exposureInvestigationExport,exposureInvestigationCsv} from '../src/regulatory-exposure-overview.ts';
+import {coverageFamilyMatrix,exposureSummary,filterExposureSources,sourceFamilies,regulatoryFamilies,exposureInvestigationExport,exposureInvestigationCsv,latestReviewedSources} from '../src/regulatory-exposure-overview.ts';
 import {regulatorySourceRows} from '../src/regulatory-source-register-data.ts';
 import {publicMaterialInputs} from '../src/public-material-receipt.ts';
 const release=JSON.parse(readFileSync(new URL('../public/data/release.json',import.meta.url)));
@@ -68,4 +68,17 @@ test('spreadsheet investigation export has identical source IDs, filtered scope 
   assert.ok(exposureInvestigationCsv(malicious,release.releaseId,filter).includes('"\'\u200b =HYPERLINK(""bad"")"'));
   assert.equal(exposureInvestigationCsv(regulatorySourceRows,release.releaseId,{...filter,family:'unknown'}),null);
   assert.equal(exposureInvestigationCsv(regulatorySourceRows,release.releaseId,{...filter,jurisdiction:'CA'}).trimEnd().split('\r\n').length,1);
+});
+
+test('recent reviews follow source jurisdiction, omit undated rows, and break date ties by stable ID',()=>{
+ const ca=latestReviewedSources(regulatorySourceRows,'CA');
+ const expected=regulatorySourceRows.filter(r=>r.jurisdiction==='CA'&&r.reviewedOn!==null);
+ assert.equal(ca.length,expected.length);
+ assert.ok(ca.length>0&&ca.every(r=>r.jurisdiction==='CA'&&r.reviewedOn!==null));
+ assert.deepEqual(latestReviewedSources([...regulatorySourceRows].reverse(),'CA'),ca);
+ assert.equal(latestReviewedSources(regulatorySourceRows,'').length,6);
+ assert.deepEqual(latestReviewedSources(regulatorySourceRows,'XX'),[]);
+ const fixture=[{...ca[0],id:'b',reviewedOn:'2026-12-02'},{...ca[0],id:'a',reviewedOn:'2026-12-02'},
+  {...ca[0],id:'c',reviewedOn:'2026-12-03'},{...ca[0],id:'undated',reviewedOn:null}];
+ assert.deepEqual(latestReviewedSources(fixture,'CA').map(r=>r.id),['c','a','b']);
 });
