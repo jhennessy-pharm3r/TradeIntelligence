@@ -6,7 +6,7 @@ test('historical row register filters, counts, evidence and exports reconcile',a
   const table=scope.getByRole('region',{name:'Upstream FDA archive observations'});
   await expect(table).toContainText('15496');
   await scope.getByRole('region',{name:'FDA reported origin'}).getByRole('button',{name:/France/}).click();
-  await table.getByLabel('Match status').selectOption({label:'Exact manufacturer-FEI match'});
+  await table.getByRole('combobox',{name:'Match status',exact:true}).selectOption({label:'Exact manufacturer-FEI match'});
   await expect(scope.getByTestId('shipment-observation-count')).toHaveText('11,014');
   await expect(table).toContainText('11014');
   await table.getByRole('link',{name:/Inspect FDA archive observation/}).first().click();
@@ -21,9 +21,14 @@ test('historical row register filters, counts, evidence and exports reconcile',a
   await page.setViewportSize({width:1440,height:900});
   await scope.scrollIntoViewIfNeeded();
   await page.screenshot({path:testInfo.outputPath('shipment-register-desktop.png')});
-  await page.setViewportSize({width:390,height:844});
+  await page.setViewportSize({width:320,height:844});
   await scope.scrollIntoViewIfNeeded();
   await expect(scope.getByTestId('shipment-observation-count')).toHaveText('11,014');
   await page.screenshot({path:testInfo.outputPath('shipment-register-mobile.png')});
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBeTruthy();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  const columns=table.locator('details.analytical-columns');
+  await columns.locator('summary').click();
+  await expect(columns.locator('fieldset')).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+
 });

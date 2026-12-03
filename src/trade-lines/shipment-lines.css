@@ -9,3 +9,23 @@
 .shipment-note,.shipment-chart small{font-size:.77rem;color:#536e6c}.shipment-detail{background:#fff;border:1px solid #acc9c2;border-radius:8px;padding:.8rem;margin:1rem 0;overflow-wrap:anywhere}.shipment-detail-head{display:flex;justify-content:space-between;gap:.75rem;align-items:start}.shipment-detail-head h4{margin:0;font-size:1.05rem}.shipment-detail dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}.shipment-detail dl>div{border-bottom:1px solid #e0e8e5;padding:.3rem 0;min-width:0}.shipment-detail dt{font-size:.75rem;color:#536e6c}.shipment-detail dd{margin:.2rem 0;font-size:.85rem}
 @media(max-width:900px){.shipment-charts{grid-template-columns:1fr}.shipment-detail dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.shipment-workspace{padding:.65rem}.shipment-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.shipment-kpis>div{padding:.55rem}.shipment-detail dl{grid-template-columns:1fr}.shipment-detail-head{flex-wrap:wrap}}
+
+/* Keep the historical register within its containing dashboard at narrow widths.
+   Long labels and record values must wrap, and a wide table scrolls locally. */
+.shipment-workspace{max-width:100%;overflow-wrap:anywhere}
+.shipment-workspace :is(.shipment-charts,.shipment-chart ol,.shipment-chart li,.shipment-chart button,.shipment-kpis,.shipment-detail-head,.analytical-register,.analytical-toolbar,.analytical-search,.analytical-search div,.analytical-page,.analytical-exports,.analytical-scroll){min-width:0;max-width:100%}
+.shipment-chart ol{grid-template-columns:minmax(0,1fr)}
+.shipment-chart button>span{min-width:0}
+.shipment-workspace .analytical-toolbar select,.shipment-workspace .analytical-sort-control select{min-width:0;width:100%}
+.shipment-workspace .analytical-scroll :is(th,td){overflow-wrap:anywhere}
+@media(max-width:690px){
+  .shipment-workspace .analytical-scroll{overflow-x:auto}
+  .shipment-workspace .analytical-columns{max-width:100%}
+  .shipment-workspace .analytical-columns fieldset{position:static;min-width:0;max-width:100%;width:min(16rem,100%);box-shadow:none}
+}
+@media(max-width:560px){
+  .shipment-workspace .analytical-search div{flex-wrap:wrap}
+  .shipment-workspace .analytical-search input{flex:1 1 100%;width:100%;min-width:0}
+  .shipment-workspace .analytical-toolbar>label{width:100%}
+  .shipment-workspace .analytical-scroll tbody td{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}

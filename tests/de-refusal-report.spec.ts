@@ -36,7 +36,7 @@ for(const width of [1440,320]){
     await expect(table(page)).toHaveCount(0);
     await expect(page.getByRole('heading',{name:oldScope,exact:true})).toBeVisible();
     await expect(page.getByText(/4 of 6 attempted archive groups replayed/)).toBeVisible();
-    await expect(page.getByText(/No Shipment Details records are shown/)).toBeVisible();
+    await expect(page.getByText(/No independently replayed Shipment Details records are included in canonical findings/)).toBeVisible();
     const canonical=page.locator('a[data-finding-opener="finding:fda-refusal-line-ca5a98fe036e92e7ea23"]');
     await expect(canonical).toHaveAttribute('href',base+'&record=fda-refusal-line-ca5a98fe036e92e7ea23');
     const loaded=calls();
