@@ -22,7 +22,7 @@ export function AtlasRenderer({mapFirst=false,...props}:AtlasMapProps&{mapFirst?
     </div>;
   return <>
     {!mapFirst&&modeControl}
-    {useOffline?<AtlasMap {...props} containerResizeOnly={mapFirst}/>:<OnlineAtlasMap props={props} onFailure={setFailure}/>}
+    {useOffline?<AtlasMap {...props}/>:<OnlineAtlasMap props={props} onFailure={setFailure}/>}
     {mapFirst&&modeControl}
   </>;
 }
