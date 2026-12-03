@@ -2,7 +2,7 @@ import {useId,useMemo,useRef,useState} from 'react';
 import type {Release} from './model';
 import type {PublicMaterialExample,PublicMaterialSource} from './material-assessment/material-assessment';
 import {regulatorySourceRows} from './regulatory-source-register-data';
-import {coverage,jurisdictions,type SourceRow} from './regulatory-source-register';
+import {coverage,jurisdictions,sourceReceiptUrl,type SourceRow} from './regulatory-source-register';
 import {coverageFamilyMatrix,exposureSummary,filterExposureSources,regulatoryFamilies,sourceFamilies} from './regulatory-exposure-overview';
 import {publicWorkspaceUrl} from './public-workspaces';
 import './regulatory-exposure-overview.css';
@@ -18,7 +18,7 @@ function SourceList({rows}:{rows:readonly SourceRow[]}){
       <dt>Source identifier / locator</dt><dd>{r.identifiers} · {r.locator}</dd><dt>Publication / review date</dt><dd>{r.edition??'Not established'} · {r.reviewedOn??'Review date not established'}. {r.editionMeans}</dd>
       <dt>Effective interval</dt><dd>{r.effectiveFrom??'Not established'} – {r.effectiveThrough??'Not established'}</dd>
       <dt>Open gap</dt><dd>{r.gap}</dd><dt>Reuse scope</dt><dd>{r.rights}</dd><dt>Next review</dt><dd>{r.next}</dd></dl>
-    <a href={r.source} target="_blank" rel="noreferrer">Official source (new tab)</a>
+    <a href={r.source} target="_blank" rel="noreferrer">Official source (new tab)</a>{' · '}<a href={sourceReceiptUrl(r.receipt)} target="_blank" rel="noreferrer">Project review receipt (new tab)</a>
   </details>)}</div>;
 }
 export function RegulatoryExposureOverview({release,examples,source}:{release:Release;examples:readonly PublicMaterialExample[];source?:PublicMaterialSource}){
@@ -46,7 +46,7 @@ export function RegulatoryExposureOverview({release,examples,source}:{release:Re
       <p>Identify documented material evidence, relevant source context and the missing inputs for a qualified assessment.</p></div>
       <a className="rex-primary" rel="noreferrer" href={publicWorkspaceUrl(window.location.href,'material-assessment')}>Open assessment workspace</a></div>
     <div className="rex-metrics">{metrics.map(m=><button type="button" key={m.label} onClick={m.action}><strong>{m.value}</strong><span>{m.label}</span><small>{m.note}</small></button>)}</div>
-    <div className="rex-grid"><div className="rex-card"><div className="rex-heading"><div><h3>Coverage across regulatory families</h3><p>Source slices only · families can overlap.</p></div>
+    <div className="rex-grid"><div className="rex-card"><div className="rex-heading"><div><h3>Coverage across regulatory families</h3><p>Source slices only · families can overlap. These local filters do not change the dashboard evidence filters.</p></div>
       <label><span id={id+'source-jurisdiction-label'}>Source jurisdiction</span><select aria-labelledby={id+'source-jurisdiction-label'} value={jurisdiction} onChange={e=>setJurisdiction(e.target.value)}><option value="">All reviewed jurisdictions</option>{[...new Set(regulatorySourceRows.map(r=>r.jurisdiction))].sort().map(j=><option key={j} value={j}>{jurisdictions[j]}</option>)}</select></label></div>
       <div className="rex-family-list">{matrix.map(row=><button type="button" key={row.id} onClick={()=>open('sources',{family:row.id})} aria-label={row.label+': '+row.rows.length+' source slices'}>
         <span>{row.label}</span><span className="rex-bar" aria-hidden="true">{row.rows.length>0&&<><i style={{width:(row.counts.replayed/row.rows.length*100)+'%'}}/><b style={{width:((row.rows.length-row.counts.replayed)/row.rows.length*100)+'%'}}/></>}</span><strong>{row.rows.length}</strong></button>)}</div>
