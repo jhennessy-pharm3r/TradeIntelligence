@@ -38,39 +38,63 @@ class CoverageTests(unittest.TestCase):
         result = reconcile("2026-11", [])
         self.assertEqual(len(result["coverage"]), 80)
         self.assertEqual(len(result["summary"]), 4)
-        self.assertIsNone(record(result)["observedQueryRows"])
+        self.assertIsNone(record(result)["receiptValidatedQueryRows"])
 
     def test_valid_partitions_and_role_separation(self):
         result = reconcile("2026-11", [
             receipt(start="2026-11-16"),
-            receipt(end="2026-11-15", displayedCount=0, exportedCount=None, exportSha256=None),
+            receipt(end="2026-11-15", witnessSha256="c" * 64, displayedCount=0, exportedCount=None, exportSha256=None),
         ])
         row = record(result)
-        self.assertEqual((row["verifiedDays"], row["observedQueryRows"]), (30, 4))
+        self.assertEqual((row["receiptValidatedDays"], row["receiptValidatedQueryRows"]), (30, 4))
         self.assertEqual(row["state"], "covered-for-query")
-        self.assertIsNone(record(result, "filer")["observedQueryRows"])
+        self.assertIsNone(record(result, "filer")["receiptValidatedQueryRows"])
 
     def test_visible_zero_without_export(self):
         result = reconcile("2026-11", [receipt(displayedCount=0, exportedCount=None, exportSha256=None)])
-        self.assertEqual(record(result)["observedQueryRows"], 0)
-        self.assertEqual(record(result)["windows"][0]["disposition"], "verified-query-zero")
+        self.assertEqual(record(result)["receiptValidatedQueryRows"], 0)
+        self.assertEqual(record(result)["windows"][0]["disposition"], "receipt-validated-query-zero")
 
     def test_capped_or_inaccessible_cannot_claim_zero(self):
         for state in ("capped", "unavailable"):
             with self.subTest(state=state):
                 row = record(reconcile("2026-11", [receipt(state=state, displayedCount=None, exportedCount=None, exportSha256=None)]))
-                self.assertEqual((row["verifiedDays"], row["heldDays"], row["observedQueryRows"]), (0, 30, None))
+                self.assertEqual((row["receiptValidatedDays"], row["heldDays"], row["receiptValidatedQueryRows"]), (0, 30, None))
+
+    def test_inclusive_window_requires_a_later_utc_attempt_day(self):
+        for attempted in ("2026-11-28T01:00:00Z", "2026-11-30T23:59:59Z"):
+            for counts in ({}, {"displayedCount": 0, "exportedCount": None, "exportSha256": None}):
+                with self.subTest(attempted=attempted, counts=counts), self.assertRaisesRegex(ValueError, "precede the UTC attempt"):
+                    reconcile("2026-11", [receipt(attemptedAtUtc=attempted, **counts)])
+        row = record(reconcile("2026-11", [receipt(attemptedAtUtc="2026-12-01T00:00:00Z")]))
+        self.assertEqual(row["receiptValidatedDays"], 30)
+
+    def test_executed_result_witness_must_be_unique_across_reviewed_scopes(self):
+        for reused in (
+            [receipt(end="2026-11-15"), receipt(start="2026-11-16")],
+            [receipt(), receipt(role="filer")],
+            [receipt(), receipt(fei="3001573851")],
+        ):
+            with self.subTest(reused=reused), self.assertRaisesRegex(ValueError, "Duplicate executed-result witness"):
+                reconcile("2026-11", reused)
+
+    def test_unavailable_witness_may_repeat_across_scopes(self):
+        held = dict(state="unavailable", displayedCount=None, exportedCount=None, exportSha256=None)
+        result = reconcile("2026-11", [receipt(**held), receipt(role="filer", **held)])
+        self.assertIsNone(record(result)["receiptValidatedQueryRows"])
+        self.assertIsNone(record(result, "filer")["receiptValidatedQueryRows"])
+        self.assertEqual(record(result, "filer")["heldDays"], 30)
 
     def test_partial_windows_keep_unsearched_days(self):
         row = record(reconcile("2026-11", [receipt(end="2026-11-20")]))
-        self.assertEqual((row["verifiedDays"], row["unsearchedDays"]), (20, 10))
+        self.assertEqual((row["receiptValidatedDays"], row["unsearchedDays"]), (20, 10))
 
     def test_invalid_evidence_fails_closed(self):
         for invalid in (
             [receipt(displayedCount=10000, exportedCount=10000)],
             [receipt(displayedCount=0, exportedCount=0)],
             [receipt(exportedCount=3)],
-            [receipt(end="2026-11-08"), receipt(start="2026-11-08")],
+            [receipt(end="2026-11-08"), receipt(start="2026-11-08", witnessSha256="c" * 64)],
             [receipt(end="2026-12-01")],
             [receipt(witnessSha256="")],
             [receipt(exportSha256=None)],

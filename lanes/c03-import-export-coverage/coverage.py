@@ -72,10 +72,10 @@ def reviewed_result(record):
     if displayed == 0:
         if exported is not None or record["exportSha256"] is not None:
             raise ValueError("Confirmed zero requires the executed-result witness, not an empty export")
-        return "verified-query-zero"
+        return "receipt-validated-query-zero"
     if not count(exported) or exported != displayed or not sha(record["exportSha256"]):
         raise ValueError("Nonzero reviewed window requires matching export count and digest")
-    return "verified-query-export"
+    return "receipt-validated-query-export"
 
 
 def classify(record):
@@ -103,6 +103,7 @@ def reconcile(month, receipts):
     days = (end - start).days + 1
     registry = cohort()
     windows = defaultdict(list)
+    reviewed_witnesses = set()
     if not isinstance(receipts, list):
         raise ValueError("Expected receipt list")
     for record in receipts:
@@ -113,6 +114,13 @@ def reconcile(month, receipts):
         lo, hi = day(record["start"]), day(record["end"])
         if not start <= lo <= hi <= end:
             raise ValueError("Window outside selected submission month")
+        if record["state"] == "reviewed":
+            if hi >= dt.datetime.fromisoformat(record["attemptedAtUtc"]).date():
+                raise ValueError("Reviewed window end must precede the UTC attempt date")
+            witness = record["witnessSha256"]
+            if witness in reviewed_witnesses:
+                raise ValueError("Duplicate executed-result witness for reviewed windows")
+            reviewed_witnesses.add(witness)
         windows[role, fei].append((lo, hi, result, record))
 
     coverage = []
@@ -123,17 +131,17 @@ def reconcile(month, receipts):
             for earlier, later in zip(w, w[1:]):
                 if earlier[1] >= later[0]:
                     raise ValueError("Overlapping or duplicate windows")
-            verified_days = sum((hi-lo).days+1 for lo, hi, result, _ in w if result.startswith("verified-"))
+            receipt_validated_days = sum((hi-lo).days+1 for lo, hi, result, _ in w if result.startswith("receipt-validated-"))
             attempted_days = sum((hi-lo).days+1 for lo, hi, _, _ in w)
-            state = ("covered-for-query" if verified_days == days else
-                     "partially-covered-for-query" if verified_days else
+            state = ("covered-for-query" if receipt_validated_days == days else
+                     "partially-covered-for-query" if receipt_validated_days else
                      "attempted-unresolved" if w else "unsearched")
             summary[(role, tier, state)] += 1
             coverage.append({
                 "role": role, "fei": fei, "identityTier": tier, "state": state,
-                "verifiedDays": verified_days, "heldDays": attempted_days - verified_days,
+                "receiptValidatedDays": receipt_validated_days, "heldDays": attempted_days - receipt_validated_days,
                 "unsearchedDays": days - attempted_days,
-                "observedQueryRows": sum(r["displayedCount"] for _, _, k, r in w if k.startswith("verified-")) if verified_days else None,
+                "receiptValidatedQueryRows": sum(r["displayedCount"] for _, _, k, r in w if k.startswith("receipt-validated-")) if receipt_validated_days else None,
                 "windows": [{**record, "disposition": result} for _, _, result, record in w],
             })
     return {
@@ -147,11 +155,13 @@ def reconcile(month, receipts):
                     for (role, tier, state), n in sorted(summary.items())],
         "coverage": coverage,
         "limitations": [
+            "Receipt-validated means aggregate metadata checks passed; source evidence was not authenticated.",
+            "UTC attempt date must follow the inclusive window. Confirm source-local day closure during review.",
             "Navigation aid and aggregate query receipts only. No FDA request was made by this tool.",
             "Submission Date coverage is not monthly Shipment Details ZIP coverage.",
             "FEI and role are scoped to the displayed query; candidates do not establish group membership.",
             "Do not sum results across roles or FEIs into a shipment count.",
-            "A null count means no verified query observation, not zero.",
+            "A null count means no receipt-validated query observation, not zero.",
         ],
     }
 
