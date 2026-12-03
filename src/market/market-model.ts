@@ -4,14 +4,14 @@ export type MarketRow=[fei:string,code:string,origin:string,action:string,week:s
 export type Fact=[period:Period,...MarketRow];
 export type Month={period:Period;sourceRows:number;selectedRows:number;groups:number;companies:Record<string,string>;rows:MarketRow[]};
 export type MarketIndex={schemaVersion:1;tier:'reviewed-upstream';upstream:string;source:string;scope:string;rights:string;policy:string;portal:string;labels:Record<string,string>;periods:{period:Period;file:string;sourceUrl:string;sourceRows:number;selectedRows:number;groups:number;sha256:string;input:{path:string;url:string;sha256:string};weeklySources:{week:number;archiveMember:string;selectedRows:number;uncompressedSha256:string}[]}[];totals:{sourceRows:number;selectedRows:number;groups:number;feis:number;codes:number;origins:number}};
-export type MarketFilter={period:''|Period;origin:string;fei:string;code:string;action:string;category:string;view:'overview'|'companies'|'products'|'records'|'atlas'|'sources'};
+export type MarketFilter={period:''|Period;origin:string;fei:string;code:string;action:string;category:string;view:'overview'|'companies'|'products'|'records'|'atlas'|'sources'|'registry'};
 export const categories=['Pharmaceutical necessities','Antibiotics','Biologics','Drug products'];
 export function category(code:string){return ({'55':categories[0],'56':categories[1],'57':categories[2]} as Record<string,string>)[code.slice(0,2)]??categories[3];}
 export function parseMarket(hash:string):MarketFilter|null{
   const [path,query]=hash.split('?',2);if(path!=='#/market')return null;
   const p=new URLSearchParams(query),get=(key:string,pattern:RegExp)=>{const s=p.get(key)??'';return pattern.test(s)?s:'';};
   const period=p.get('period')??'',view=p.get('view')??'overview',cat=p.get('category')??'';
-  return {period:periods.includes(period as Period)?period as Period:'',origin:get('origin',/^[A-Z]{2}$/),fei:get('fei',/^\d{1,15}$/),code:get('code',/^[A-Z0-9]{3,20}$/),action:get('action',/^[A-Za-z /-]{1,79}$/),category:categories.includes(cat)?cat:'',view:['overview','companies','products','records','atlas','sources'].includes(view)?view as MarketFilter['view']:'overview'};
+  return {period:periods.includes(period as Period)?period as Period:'',origin:get('origin',/^[A-Z]{2}$/),fei:get('fei',/^\d{1,15}$/),code:get('code',/^[A-Z0-9]{3,20}$/),action:get('action',/^[A-Za-z /-]{1,79}$/),category:categories.includes(cat)?cat:'',view:['overview','companies','products','records','atlas','sources','registry'].includes(view)?view as MarketFilter['view']:'overview'};
 }
 export function marketHref(f:MarketFilter){const p=new URLSearchParams();for(const [k,v] of Object.entries(f))if(v&&(k!=='view'||v!=='overview'))p.set(k,v);return '#/market'+(p.size?'?'+p:'');}
 export function facts(months:Month[]):Fact[]{return months.flatMap(m=>m.rows.map(r=>[m.period,...r] as Fact));}

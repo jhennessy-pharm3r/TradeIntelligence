@@ -6,6 +6,7 @@ import {createRoot} from 'react-dom/client';
 import {flushSync} from 'react-dom';
 import {parseRoute,routeHref,selectClaims,validateRelease,summarizeEvidence,catalogueFileClaims,topics, type Route,type Release,type Topic} from './model';
 import './style.css';
+import {TariffCatalogue} from './market/TariffCatalogue';
 import {TradeReferenceEntry,TradeReferenceSwitch} from './TradeReference';
 import {Ft900MarketContext} from './Ft900MarketContext';
 import {EurostatEquipmentContext} from './analytics/EurostatEquipmentContext';
@@ -81,6 +82,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
   const {route,setRoute,searchText,setDraft,searchInput}=useEvidenceSearchRoute(()=>parseRoute(location.hash));
   const dashboardHash=useAnalyticalHash();
   const marketFilter=parseMarket(dashboardHash);
+  const tariffMode=dashboardHash.split('?')[0]==='#/tariffs';
   const requestedWorkspace=parsePublicWorkspace(dashboardHash);
   const publicWorkspace=requestedWorkspace&&workspacePanels[requestedWorkspace]!=null?requestedWorkspace:null;
   const enabledWorkspaces=Object.keys(workspacePanels).filter(isPublicWorkspace);
@@ -166,18 +168,19 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
   const jurisdictions=evidenceJurisdictionOptions(release?.claims.map(c=>c.jurisdiction)??[],route.page,route.jurisdiction);
   return <>
     <a className="skip" href="#content" onClick={e=>{e.preventDefault();document.getElementById('content')?.focus();}}>Skip to content</a>
-    <div className={"frame"+(marketFilter?" market-active":"")}>
+    <div className={"frame"+(marketFilter||tariffMode?" market-active":"")}>
       <aside className="rail" aria-label="Workspace">
         <a href={layoutLink('overview')} className="wordmark"><span className="brand-icon" aria-hidden="true">P</span><span>Pharm3r <small>GLOBAL TRADE INTELLIGENCE</small></span></a>
         <a className="market-mode-link" href="#/market" aria-current={marketFilter?"page":undefined}>Global market intelligence ↗</a>
+        <a className="market-mode-link" href="#/tariffs" aria-current={tariffMode?"page":undefined}>Tariff reference ↗</a>
         <label className="section-picker">Section<select value={activeSection} onChange={e=>{location.hash=layoutLink(e.currentTarget.value as Route['page']);}}>{(['overview',...topics] as const).map(page=><option key={page} value={page}>{sections[page]}</option>)}</select></label>
-        <nav aria-label="Main navigation">{(['overview',...topics] as const).map((name,i)=><a key={name} href={layoutLink(name)} aria-current={!marketFilter&&name===activeSection?(publicWorkspace?'location':'page'):undefined}><span>{String(i+1).padStart(2,'0')}</span>{sections[name]}</a>)}</nav>
-        <p className="rail-note">PUBLIC INTELLIGENCE EDITION<br/><strong>{marketFilter?'Global market':'Diagnostica Stago'}</strong></p>
+        <nav aria-label="Main navigation">{(['overview',...topics] as const).map((name,i)=><a key={name} href={layoutLink(name)} aria-current={!marketFilter&&!tariffMode&&name===activeSection?(publicWorkspace?'location':'page'):undefined}><span>{String(i+1).padStart(2,'0')}</span>{sections[name]}</a>)}</nav>
+        <p className="rail-note">PUBLIC INTELLIGENCE EDITION<br/><strong>{tariffMode?'Tariff reference':marketFilter?'Global market':'Diagnostica Stago'}</strong></p>
       </aside>
       <div className="workspace">
-        <header><div>INTELLIGENCE WORKSPACE <span>/</span> {marketFilter?"GLOBAL MARKET":"STAGO"}</div><div className="badge">PUBLIC DATA PILOT</div></header>
+        <header><div>INTELLIGENCE WORKSPACE <span>/</span> {tariffMode?"TARIFF REFERENCE":marketFilter?"GLOBAL MARKET":"STAGO"}</div><div className="badge">PUBLIC DATA PILOT</div></header>
         <main id="content" ref={mainNode} tabIndex={-1} onClickCapture={onFindingLink}>
-          {marketFilter?<MarketIntelligence filter={marketFilter}/>:publicWorkspace?<PublicWorkspacePanel workspace={publicWorkspace} title={publicWorkspaceTitle} peerEnabled={enabledWorkspaces.length>1}>{workspacePanels[publicWorkspace]}</PublicWorkspacePanel>:<>
+          {tariffMode?<TariffCatalogue hash={dashboardHash}/>:marketFilter?<MarketIntelligence filter={marketFilter}/>:publicWorkspace?<PublicWorkspacePanel workspace={publicWorkspace} title={publicWorkspaceTitle} peerEnabled={enabledWorkspaces.length>1}>{workspacePanels[publicWorkspace]}</PublicWorkspacePanel>:<>
           <div className="hero"><p className="kicker">STAGO PUBLIC INTELLIGENCE</p><h1 ref={workspaceTitle} tabIndex={atlasWorkspace?-1:undefined}>{atlasWorkspace?'Geographic workspace':route.page==='overview'?'Executive brief':sections[route.page]}</h1>
           <p>{atlasWorkspace?'Explore eligible country and address evidence without assuming a facility or trade route.':route.page==='overview'?'What public records show about Stago’s products, operations and trade. Follow each finding to its source, and see what is still unknown.':questions[route.page]}</p>
           {!route.record&&!atlasWorkspace&&(route.page==='products'||route.page==='regulation'||route.page==='evidence')&&<PublicWorkspaceLinks page={route.page} enabled={enabledWorkspaces}/> }

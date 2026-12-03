@@ -111,7 +111,8 @@ export async function verifyDemo({
   const style = paths.filter(p => cssPattern.test(p));
   const marketAssets=["data/market-index.json","data/market-2026-08.json","data/market-2026-09.json","data/market-2026-10.json"];
   const hasMarket=paths.some(p=>marketAssets.includes(p));
-  if ((hasMarket?(paths.length!==8||!marketAssets.every(p=>paths.includes(p))):paths.length!==4) || !paths.includes('index.html') || !paths.includes('data/release.json') ||
+  const hasRegistry=paths.includes('data/market-ndc-index.json');
+  if ((hasMarket?(paths.length!==(hasRegistry?9:8)||!marketAssets.every(p=>paths.includes(p))):paths.length!==4) || !paths.includes('index.html') || !paths.includes('data/release.json') ||
       app.length !== 1 || style.length !== 1) throw Error('build-manifest.json: unexpected asset paths');
   for (const path of paths) {
     const entry = manifest.assets[path];
