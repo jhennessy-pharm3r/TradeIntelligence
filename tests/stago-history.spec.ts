@@ -104,3 +104,36 @@ for(const follow of ['jurisdiction','geography'])test('unrelated '+follow+' navi
  await expect(page).toHaveURL(next);
  await checkHeld();
 });
+
+test('archive overlap explanation stays separate from the selected counts and CSV',async({page,context})=>{
+ const outbound:string[]=[];
+ await page.setViewportSize({width:320,height:900});
+ await context.route('**/*',r=>{
+  if(new URL(r.request().url()).hostname==='127.0.0.1')return r.continue();
+  outbound.push(r.request().url());return r.abort();
+ });
+ await page.goto('/#/trade?at-stago-history-fei=3003565434&at-stago-history-month=2024-10');
+ const h=page.getByRole('region',{name:'Historical FDA activity — reported manufacturer identities'});
+ const total=h.locator('.history-metrics > div').first().locator('strong');
+ await expect(total).toHaveText('97');
+ await context.setOffline(true);
+ await h.getByText('Source coverage and duplicate reconciliation',{exact:true}).press('Space');
+ await expect(h.getByText('three views of the same archive observations',{exact:false})).toBeVisible();
+ await expect(h.getByText('filtered totals and CSVs keep the reported archive counts',{exact:false})).toBeVisible();
+ await expect(h.getByText('Original-byte independent replay remains outstanding',{exact:false})).toBeVisible();
+ await expect(h.getByRole('link',{name:'See the aggregate check and its limits'})).toHaveAttribute('href',
+  'https://github.com/jhennessy-pharm3r/TradeIntelligence/blob/263706a6f0290810547e0d3d5d1ae6bdf809e551/lanes/c03-archive-marginal-overlap/README.md');
+ await expect(total).toHaveText('97');
+ await h.getByLabel('Source archive month',{exact:true}).selectOption('2024-11');
+ await expect(total).toHaveText('78');
+ await expect(h.getByLabel('Reported manufacturer FEI',{exact:true})).toHaveValue('3003565434');
+ const download=page.waitForEvent('download');
+ await h.getByRole('button',{name:'Export filtered aggregate CSV'}).click();
+ const [, ...rows]=readFileSync((await(await download).path())!,'utf8').trimEnd().split('\r\n');
+ expect(rows).toHaveLength(23);
+ expect(rows.every(row=>row.startsWith('"2024-11","3003565434",'))).toBe(true);
+ const weights=rows.map(row=>Number(row.match(/,"(\d+)","reviewed-upstream","[a-f0-9]{40}"$/)?.[1]));
+ expect(weights.reduce((count,row)=>count+row,0)).toBe(78);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+ expect(outbound).toEqual([]);
+});
