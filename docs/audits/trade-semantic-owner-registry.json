@@ -1,0 +1,554 @@
+{
+  "schemaVersion": 1,
+  "scope": "Reviewed semantic ownership of bounded Trade-facing data inputs. Hashes pin checked-in/build projection bytes, not new publisher acquisition, proof of legal applicability, row identity certification or exhaustive lineage.",
+  "generatedFixture": "Locally built stage candidate 10c1c832752c009295cae682ba253b6c9ae7a2e6; generated data pins verified only when exact files are supplied.",
+  "datasets": [
+    {
+      "id": "stago-fda-archive-history",
+      "ownerDomain": "company-trade",
+      "primaryView": "#/trade",
+      "primaryComponent": "src/stago-history/StagoHistoricalTrade.tsx",
+      "tier": "reviewed-upstream-aggregate",
+      "grainKey": [
+        "archiveMonth",
+        "manufacturerFei",
+        "reportedOrigin",
+        "fdaCode",
+        "disposition"
+      ],
+      "dateSemantics": "archive month, not arrival or filing date",
+      "filterSemantics": "Archive, selected exact manufacturer FEI, reported origin, FDA code and disposition. Search and regulatory country are separate.",
+      "unknownPolicy": "unknown-period-is-not-zero",
+      "selectedSecondaryComponents": [
+        "src/EnterpriseDashboard.tsx",
+        "src/stago-history/fei-profile.ts"
+      ],
+      "inputs": [
+        {
+          "path": "src/stago-history/runtime.json",
+          "kind": "tracked-projection",
+          "directConsumers": [
+            "src/stago-history/model.ts"
+          ],
+          "projectionSha256": "9e96f42d4d4ec66c815babb5d987b8e1b449a9d82887002a421b4a8ac1427945"
+        }
+      ],
+      "metrics": [
+        {
+          "id": "historical.group_rows",
+          "operation": "count-distinct-group-key",
+          "unit": "group rows",
+          "expected": 4094
+        },
+        {
+          "id": "historical.manufacturer_feis",
+          "operation": "count-distinct-manufacturer-fei",
+          "unit": "reported manufacturer FEIs",
+          "expected": 10
+        },
+        {
+          "id": "historical.exact_occurrences",
+          "operation": "sum-group-row-weight",
+          "unit": "archive-scoped FEI line occurrences",
+          "expected": 13239
+        }
+      ]
+    },
+    {
+      "id": "fda-shipment-receipt-coverage",
+      "ownerDomain": "trade-source-coverage",
+      "primaryView": "#/trade",
+      "primaryComponent": "src/ShipmentReceiptCalendar.tsx",
+      "tier": "publisher-inventory-and-reviewed-upstream-receipts",
+      "grainKey": [
+        "publisher",
+        "archiveMonth",
+        "inventoryVintage"
+      ],
+      "dateSemantics": "archive month plus pinned and publisher review dates",
+      "filterSemantics": "Fixed source inventory; neither company nor origin filters apply.",
+      "unknownPolicy": "missing-receipt-is-not-zero-activity",
+      "selectedSecondaryComponents": [
+        "src/stago-history/StagoHistoricalTrade.tsx",
+        "src/EnterpriseDashboard.tsx"
+      ],
+      "inputs": [
+        {
+          "path": "lanes/g-current-archive-receipt-reconciliation/calendar.runtime.json",
+          "kind": "tracked-projection",
+          "directConsumers": [
+            "src/shipment-archive-current.ts"
+          ],
+          "projectionSha256": "7eb7f738420deaad0b08a22513caadc8434617def2eede1a4fa5ef4fd781095c"
+        },
+        {
+          "path": "lanes/g-publisher-archive-inventory/receipt.json",
+          "kind": "tracked-projection",
+          "directConsumers": [
+            "src/fda-publisher-archive-inventory.ts"
+          ],
+          "projectionSha256": "5acd01ee94bc80b57d2acd64ec0e45b2a0def0f188d01b115df132501a30ed26"
+        }
+      ],
+      "metrics": [
+        {
+          "id": "coverage.publisher_months",
+          "operation": "count-distinct-current-inventory-month",
+          "unit": "listed archive months",
+          "expected": 131
+        },
+        {
+          "id": "coverage.pinned_whole_zip_months",
+          "operation": "count-distinct-pinned-whole-zip-month",
+          "unit": "upstream receipt months",
+          "expected": 128
+        },
+        {
+          "id": "coverage.older_pinned_listed_months",
+          "operation": "count-distinct-pinned-inventory-month",
+          "unit": "historic inventory months",
+          "expected": 130
+        }
+      ]
+    },
+    {
+      "id": "canonical-trade-refusals",
+      "ownerDomain": "canonical-evidence",
+      "primaryView": "#/trade",
+      "primaryComponent": "src/DashboardTradeRegister.tsx",
+      "tier": "canonical-release-evidence",
+      "grainKey": [
+        "claimId"
+      ],
+      "dateSemantics": "as reported on each FDA refusal claim; not archive membership",
+      "filterSemantics": "Canonical evidence query and jurisdiction.",
+      "unknownPolicy": "outside-release-is-not-zero",
+      "selectedSecondaryComponents": [
+        "src/EnterpriseDashboard.tsx",
+        "src/analytics/EvidenceLibraryRegister.tsx"
+      ],
+      "inputs": [
+        {
+          "path": "public/data/release.json",
+          "kind": "tracked-public-fetch",
+          "directConsumers": [
+            "src/main.tsx"
+          ],
+          "projectionSha256": "ce78d4e9a1db6e8b9040de3550693e6165c41e178059b5b5f9d94bc148d990d9",
+          "producer": "scripts/build-integrated-pilot.mjs"
+        }
+      ],
+      "metrics": [
+        {
+          "id": "canonical.trade_findings",
+          "operation": "count-distinct-canonical-trade-claim",
+          "unit": "canonical Trade findings",
+          "expected": 2
+        }
+      ]
+    },
+    {
+      "id": "fda-refusal-original-audit",
+      "ownerDomain": "trade-source-coverage",
+      "primaryView": "#/trade",
+      "primaryComponent": "src/OriginalFdaRefusalArchiveAudit.tsx",
+      "tier": "bounded-original-replay-receipts",
+      "grainKey": [
+        "archiveGroup",
+        "year",
+        "roleScope"
+      ],
+      "dateSemantics": "source archive group and year; not final disposition date",
+      "filterSemantics": "Fixed source scope, reported role and explicit controls.",
+      "unknownPolicy": "unavailable-group-is-not-zero",
+      "selectedSecondaryComponents": [],
+      "inputs": [
+        {
+          "path": "lanes/g-2002-06-filed-fei/runtime.json",
+          "kind": "tracked-projection",
+          "directConsumers": [
+            "src/OriginalFdaRefusalArchiveAudit.tsx"
+          ],
+          "projectionSha256": "34715fad09d662136ef65f959aeb99bef19422bdd78b197f0fe70a25920f9d00"
+        },
+        {
+          "path": "lanes/g-2007-10-filed-fei/runtime.json",
+          "kind": "tracked-projection",
+          "directConsumers": [
+            "src/OriginalFdaRefusalArchiveAudit.tsx"
+          ],
+          "projectionSha256": "49e04ff56b395e08b07f718e39a99064487cfd5a425e135d496721c5f2562931"
+        },
+        {
+          "path": "lanes/g-2011-13-filed-fei/runtime.json",
+          "kind": "tracked-projection",
+          "directConsumers": [
+            "src/OriginalFdaRefusalArchiveAudit.tsx"
+          ],
+          "projectionSha256": "0a0b4c9ece5bc23e662efb002d19769d23917f8859b91cc2511eb3cecee79e85"
+        },
+        {
+          "path": "lanes/g-2024-fixed-filed-fei/runtime.json",
+          "kind": "tracked-projection",
+          "directConsumers": [
+            "src/OriginalFdaRefusalArchiveAudit.tsx"
+          ],
+          "projectionSha256": "dba380a0faeb18e0b6c847a721952ee67932c98e6d6e0ec0f641947e973f5e67"
+        }
+      ],
+      "metrics": [
+        {
+          "id": "refusal.replayed_archive_groups",
+          "operation": "count-distinct-replay-receipt",
+          "unit": "replayed refusal archive groups",
+          "expected": 4
+        }
+      ]
+    },
+    {
+      "id": "fda-germany-legacy-refusal-audit",
+      "ownerDomain": "trade-source-coverage",
+      "primaryView": "#/trade",
+      "primaryComponent": "src/GermanyRefusalReport.tsx",
+      "tier": "bounded-public-report-audit",
+      "grainKey": [
+        "reportedCountry",
+        "period",
+        "reportVintage",
+        "scope"
+      ],
+      "dateSemantics": "monthly report windows and capture date",
+      "filterSemantics": "Germany-only official fallback report audits; selected period and control. Not national ZIP coverage.",
+      "unknownPolicy": "unavailable-original-is-not-zero",
+      "selectedSecondaryComponents": [],
+      "inputs": [
+        {
+          "path": "lanes/g-de-legacy-refusals-2014-18/runtime.json",
+          "kind": "tracked-projection",
+          "directConsumers": [
+            "src/GermanyRefusalReport.tsx"
+          ],
+          "projectionSha256": "581b6122e9cc3c548e44fe0cb477f08abb039a38eeb66c86b124b3b70c422c14"
+        },
+        {
+          "path": "lanes/g-de-legacy-refusals/runtime.json",
+          "kind": "tracked-projection",
+          "directConsumers": [
+            "src/GermanyRefusalReport.tsx"
+          ],
+          "projectionSha256": "f326f13b83ed1c670ae98a3f440f443cbc23c78dab1a35d33847801f53d0cb27"
+        }
+      ],
+      "metrics": [
+        {
+          "id": "refusal.de_month_windows",
+          "operation": "count-audited-de-country-month",
+          "unit": "Germany fallback report windows",
+          "expected": 120
+        }
+      ]
+    },
+    {
+      "id": "market-fda-import-shards",
+      "ownerDomain": "market-intelligence",
+      "primaryView": "#/market",
+      "primaryComponent": "src/market/MarketIntelligence.tsx",
+      "tier": "reviewed-upstream-aggregate",
+      "grainKey": [
+        "archiveMonth",
+        "manufacturerFei",
+        "fdaCode",
+        "reportedOrigin",
+        "disposition",
+        "sourceWeek"
+      ],
+      "dateSemantics": "archive month and source-week membership",
+      "filterSemantics": "Market filters and pinned industry code prefixes 55, 56, 57 and 60–66; excludes Stago lines outside this upstream cohort.",
+      "unknownPolicy": "excluded-industry-is-not-zero-company-imports",
+      "selectedSecondaryComponents": [],
+      "inputs": [
+        {
+          "path": "public/data/market-index.json",
+          "kind": "generated-public-shard",
+          "producer": "scripts/build-market-data.mjs",
+          "directConsumers": [
+            "src/market/MarketIntelligence.tsx"
+          ],
+          "projectionSha256": "5d31c553589d74a400e727d5e73f8a3bb08b5c5d345204d69a39d1c1ee768bd3"
+        },
+        {
+          "path": "public/data/market-2026-08.json",
+          "kind": "generated-public-shard",
+          "producer": "scripts/build-market-data.mjs",
+          "directConsumers": [
+            "src/market/MarketIntelligence.tsx"
+          ],
+          "projectionSha256": "067c5b5510896cd31ec903baed14593abb1bee9d3d9a41ab76a5541c39bd65b6"
+        },
+        {
+          "path": "public/data/market-2026-09.json",
+          "kind": "generated-public-shard",
+          "producer": "scripts/build-market-data.mjs",
+          "directConsumers": [
+            "src/market/MarketIntelligence.tsx"
+          ],
+          "projectionSha256": "47e242a67249cf0b8a4ffac44ae30eb9f1b7da05dbb9ea983d3851045c8e7889"
+        },
+        {
+          "path": "public/data/market-2026-10.json",
+          "kind": "generated-public-shard",
+          "producer": "scripts/build-market-data.mjs",
+          "directConsumers": [
+            "src/market/MarketIntelligence.tsx"
+          ],
+          "projectionSha256": "49111e4a9117fcb7ecbe812c38aa1bbbea7f1cedd239245688f89c0183210704"
+        }
+      ],
+      "metrics": [
+        {
+          "id": "market.group_rows",
+          "operation": "count-distinct-market-intersection",
+          "unit": "market group rows",
+          "expected": 82875
+        },
+        {
+          "id": "market.line_occurrences",
+          "operation": "sum-market-group-row-weight",
+          "unit": "market archive line occurrences",
+          "expected": 291602
+        }
+      ]
+    },
+    {
+      "id": "ndc-review-directory",
+      "ownerDomain": "drug-registry",
+      "primaryView": "#/market?view=registry",
+      "primaryComponent": "src/market/MarketRegistry.tsx",
+      "tier": "reviewed-upstream-registry",
+      "grainKey": [
+        "productNdc"
+      ],
+      "dateSemantics": "public source as-of; joins are application-scope only",
+      "filterSemantics": "Exact product NDC; labeler-name candidate FEI, not verified manufacturing identity.",
+      "unknownPolicy": "outside-candidate-population-is-not-zero",
+      "selectedSecondaryComponents": [],
+      "inputs": [
+        {
+          "path": "public/data/market-ndc-index.json",
+          "kind": "generated-public-shard",
+          "producer": "scripts/build-registry-data.mjs",
+          "directConsumers": [
+            "src/market/MarketRegistry.tsx"
+          ],
+          "projectionSha256": "f94afda9f086955eead99a98952227b43bf6fcb0e9043860c9b5f7d8ae54a0b7"
+        }
+      ],
+      "metrics": [
+        {
+          "id": "registry.ndc_products",
+          "operation": "count-distinct-product-ndc",
+          "unit": "selected NDC product records",
+          "expected": 30433
+        }
+      ]
+    },
+    {
+      "id": "tariff-catalogue",
+      "ownerDomain": "tariff-reference",
+      "primaryView": "#/tariffs",
+      "primaryComponent": "src/market/TariffCatalogue.tsx",
+      "tier": "reviewed-upstream-reference",
+      "grainKey": [
+        "edition",
+        "code"
+      ],
+      "dateSemantics": "edition and reported publication, not legal-effective date",
+      "filterSemantics": "Dated HTSUS reference, code/description; no company/import join.",
+      "unknownPolicy": "missing-code-is-not-zero-duty",
+      "selectedSecondaryComponents": [],
+      "inputs": [
+        {
+          "path": "src/market/tariff-reference-data.json",
+          "kind": "tracked-projection",
+          "directConsumers": [
+            "src/market/TariffCatalogue.tsx"
+          ],
+          "projectionSha256": "51e4bf029f3efc7d8e8557ad1858efc03378e37223000092c1cd9f2800692a6e"
+        }
+      ],
+      "metrics": [
+        {
+          "id": "tariff.catalogue_entries",
+          "operation": "count-distinct-edition-code",
+          "unit": "catalogue entries",
+          "expected": 149
+        }
+      ]
+    },
+    {
+      "id": "usitc-historical-reference",
+      "ownerDomain": "tariff-reference",
+      "primaryView": "#/tariff-reference",
+      "primaryComponent": "src/TradeReference.tsx",
+      "tier": "bounded-original-reference-projection",
+      "grainKey": [
+        "edition",
+        "code"
+      ],
+      "dateSemantics": "explicit source edition and source interval",
+      "filterSemantics": "Historical HTS reference edition, code and printed source columns. Not tariff applicability.",
+      "unknownPolicy": "missing-value-is-not-zero-duty",
+      "selectedSecondaryComponents": [],
+      "inputs": [
+        {
+          "path": "lanes/k/usitc-reference.json.gz",
+          "kind": "tracked-projection",
+          "directConsumers": [
+            "src/TradeReference.tsx"
+          ],
+          "projectionSha256": "1193fc082e3c95c9234836da1227a9b869bda4113009d7cef70f1af3338e8f1c"
+        }
+      ],
+      "metrics": [
+        {
+          "id": "tariff.usitc_edition_rows",
+          "operation": "count-distinct-archived-edition-code",
+          "unit": "edition rows",
+          "expected": 470
+        }
+      ]
+    },
+    {
+      "id": "census-ft900-issues",
+      "ownerDomain": "national-statistics",
+      "primaryView": "#/trade",
+      "primaryComponent": "src/Ft900MarketContext.tsx",
+      "tier": "bounded-original-national-context",
+      "grainKey": [
+        "statisticalMonth",
+        "releaseDate",
+        "series"
+      ],
+      "dateSemantics": "as-issued release date separate from statistical period and revision markers",
+      "filterSemantics": "US national series context only; never a company shipment or simple additive panel.",
+      "unknownPolicy": "missing-value-is-not-zero",
+      "selectedSecondaryComponents": [
+        "src/atlas/geographic-atlas-model.ts"
+      ],
+      "inputs": [
+        {
+          "path": "src/ft900-jan-sep-2025.runtime.json",
+          "kind": "tracked-projection",
+          "directConsumers": [
+            "src/Ft900MarketContext.tsx",
+            "src/atlas/geographic-atlas-model.ts"
+          ],
+          "projectionSha256": "f491b0cea7cd9814a16eb64c02d7e3e3a8ee7871009b09b3b8ce33e62a4e5cc0"
+        },
+        {
+          "path": "src/ft900-q4-2025.runtime.json",
+          "kind": "tracked-projection",
+          "directConsumers": [
+            "src/Ft900MarketContext.tsx",
+            "src/atlas/geographic-atlas-model.ts"
+          ],
+          "projectionSha256": "e5024f4d1c866159a4b89f149862f76df37150db0db4a115dc1f3f1eec706961"
+        },
+        {
+          "path": "lanes/k-i-ft900-2026-vintage-cohort/runtime.json",
+          "kind": "tracked-projection",
+          "directConsumers": [
+            "src/Ft900MarketContext.tsx",
+            "src/atlas/geographic-atlas-model.ts"
+          ],
+          "projectionSha256": "d7b47b7a49d295559362d5decb2e3417967a5eeca27a9abe0af7fe73c4272a27"
+        }
+      ],
+      "metrics": [
+        {
+          "id": "national.ft900_issues",
+          "operation": "count-distinct-statistical-month-release",
+          "unit": "as-issued publication rows",
+          "expected": 21
+        }
+      ]
+    },
+    {
+      "id": "eurostat-equipment",
+      "ownerDomain": "national-statistics",
+      "primaryView": "#/trade",
+      "primaryComponent": "src/analytics/EurostatEquipmentContext.tsx",
+      "tier": "bounded-original-national-context",
+      "grainKey": [
+        "reporter",
+        "partner",
+        "flow",
+        "statisticalYear",
+        "productCode",
+        "unit"
+      ],
+      "dateSemantics": "annual statistical period and extraction snapshot",
+      "filterSemantics": "Fixed EU27/non-EU report flow, commodity and year; separate national context.",
+      "unknownPolicy": "missing-value-is-not-zero",
+      "selectedSecondaryComponents": [],
+      "inputs": [
+        {
+          "path": "src/analytics/eurostat-equipment.runtime.json",
+          "kind": "tracked-projection",
+          "directConsumers": [
+            "src/analytics/eurostat-equipment-context.ts"
+          ],
+          "projectionSha256": "c6bb2cab3d6966a3d2ed029f48e0d923132356639be7994835adc8d4af6ebbfd"
+        }
+      ],
+      "metrics": [
+        {
+          "id": "national.eurostat_rows",
+          "operation": "count-distinct-year-code",
+          "unit": "EU statistical rows",
+          "expected": 10
+        }
+      ]
+    },
+    {
+      "id": "cimt-equipment",
+      "ownerDomain": "national-statistics",
+      "primaryView": "#/trade",
+      "primaryComponent": "src/analytics/CimtEquipmentContext.tsx",
+      "tier": "bounded-original-national-context",
+      "grainKey": [
+        "reportedOrigin",
+        "month",
+        "productCode"
+      ],
+      "dateSemantics": "statistical month and archive vintage; annual is derived separately",
+      "filterSemantics": "Canada aggregate series with independently retained month and annual coverage.",
+      "unknownPolicy": "null-month-prohibits-annual-total",
+      "selectedSecondaryComponents": [],
+      "inputs": [
+        {
+          "path": "src/analytics/cimt-equipment.runtime.json",
+          "kind": "tracked-projection",
+          "directConsumers": [
+            "src/analytics/cimt-equipment-context.ts"
+          ],
+          "projectionSha256": "9f3b01167340adff322a72391bd0b6f55f9320718a66ed1adfd6c1a512600a7f"
+        }
+      ],
+      "metrics": [
+        {
+          "id": "national.cimt_month_slots",
+          "operation": "count-distinct-origin-month-code",
+          "unit": "statistical slots",
+          "expected": 96
+        },
+        {
+          "id": "national.cimt_observed_month_slots",
+          "operation": "count-non-null-origin-month-code",
+          "unit": "observed statistical slots",
+          "expected": 95
+        }
+      ]
+    }
+  ]
+}
