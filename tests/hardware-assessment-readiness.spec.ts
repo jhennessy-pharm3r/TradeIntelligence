@@ -55,3 +55,29 @@ test('hardware register facets narrow readiness and browser history restores the
   await page.goForward();
   await expect(select.locator('option')).toHaveCount(2);
 });
+
+
+for(const width of [320,1440])test('family-specific research intersects topic and exports the immutable receipt '+width,async({page,context},info)=>{
+ await page.setViewportSize({width,height:900});
+ const outbound:string[]=[];
+ await context.route('**/*',r=>{if(new URL(r.request().url()).hostname==='127.0.0.1')return r.continue();outbound.push(r.request().url());return r.abort();});
+ await page.goto('/#/products?country=VN');
+ const panel=page.getByRole('region',{name:'Exact accessory assessment readiness'});
+ await expect(panel).toBeVisible();await context.setOffline(true);
+ await panel.getByLabel('Indexed REF and material').selectOption('39430-steel');
+ await panel.getByLabel('Research regulatory family').selectOption('controlled');
+ await expect(panel.getByRole('status',{name:'Research source count'})).toHaveText('0 selected source slices');
+ await panel.getByLabel('Research source topic').selectOption('');
+ await expect(panel.getByRole('status',{name:'Research source count'})).toHaveText('1 selected source slices');
+ await panel.getByText(/Controlled-substance authority overview/).click();
+ const receipt=panel.getByRole('link',{name:'Project review receipt (new tab)'});
+ await expect(receipt).toHaveAttribute('href',/\/blob\/[a-f0-9]{40}\//);
+ const [file]=await Promise.all([page.waitForEvent('download'),panel.getByRole('button',{name:'Download readiness JSON'}).click()]);
+ const data=JSON.parse(await readFile((await file.path())!,'utf8'));
+ expect(data.research_question).toEqual({jurisdiction:'US',topic:null,family:'controlled'});
+ expect(data.independent_source_context.map((r:{id:string})=>r.id)).toEqual(['us-dea']);
+ expect(data.independent_source_context[0].receipt_url).toBe(await receipt.getAttribute('href'));
+ expect(data.verified_requirement_link).toBeNull();
+ await panel.screenshot({path:info.outputPath('hardware-family-context-'+width+'.png')});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();expect(outbound).toEqual([]);
+});
