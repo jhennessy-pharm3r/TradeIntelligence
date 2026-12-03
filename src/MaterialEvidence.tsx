@@ -1,3 +1,4 @@
+import {HardwareAssessmentReadiness} from './HardwareAssessmentReadiness';
 import {AnalyticalTable} from './analytics/AnalyticalTable';
 import {materialColumns,materialEvidence,materialFacets,materialTableId} from './material-evidence';
 import {insertSource} from './vn-equipment-insert-policy';
@@ -15,5 +16,5 @@ export function MaterialEvidence({release,route}:{release:Release;route:Route}){
       releaseId:release.releaseId,context:{evidenceJurisdiction:'VN',publisher:insertSource.publisher,
         sourceAccess:'official-index',sourceRetrieved:insertSource.retrievedAt,
         originalFingerprint:null,verifiedIssueOrRevisionDate:null,qualifiedRequirementLink:null},
-      limit:'A separate view of already published findings, not additional findings. General material names only; exact grades and complete composition are unknown. The official index is not a retrieved original or catalogue edition. No qualified product-specific requirement link; not assessed.'}}/></div>;
+      limit:'A separate view of already published findings, not additional findings. General material names only; exact grades and complete composition are unknown. The official index is not a retrieved original or catalogue edition. No qualified product-specific requirement link; not assessed.'}}/><HardwareAssessmentReadiness release={release} route={route}/></div>;
 }
