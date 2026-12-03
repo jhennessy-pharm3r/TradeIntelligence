@@ -19,9 +19,35 @@ test('historical row register filters, counts, evidence and exports reconcile',a
   const download=await downloadPromise;
   expect(download.suggestedFilename()).toContain('shipment-line-observations-supporting');
   await page.setViewportSize({width:1440,height:900});
+  const header=scope.locator('.shipment-head');
+  const readableHeading=async()=>{
+    const geometry=await header.evaluate(el=>{
+      const heading=el.querySelector('h3')!, kicker=el.querySelector('p:first-child')!, description=el.querySelector('p:last-child')!;
+      const box=el.getBoundingClientRect(), title=heading.getBoundingClientRect();
+      const lineHeight=parseFloat(getComputedStyle(heading).lineHeight);
+      return {display:getComputedStyle(el).display,widthRatio:title.width/box.width,lines:title.height/lineHeight,
+        ordered:kicker.getBoundingClientRect().bottom<=title.top&&title.bottom<=description.getBoundingClientRect().top};
+    });
+    expect(geometry.display).toBe('block');
+    expect(geometry.widthRatio).toBeGreaterThan(.9);
+    expect(geometry.lines).toBeLessThanOrEqual(5);
+    expect(geometry.ordered).toBe(true);
+  };
+  await readableHeading();
+  const fei=table.locator('tbody tr').first().getByRole('cell').nth(1).locator('span:last-child');
+  await expect(fei).toHaveText(/^\d{10}$/);
+  expect(await fei.evaluate(el=>{const r=document.createRange();r.selectNodeContents(el);return r.getClientRects().length;})).toBe(1);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(1440);
+  await header.screenshot({path:testInfo.outputPath('shipment-header-desktop.png')});
+  await table.locator('.analytical-scroll').screenshot({path:testInfo.outputPath('shipment-table-desktop.png')});
   await scope.scrollIntoViewIfNeeded();
   await page.screenshot({path:testInfo.outputPath('shipment-register-desktop.png')});
   await page.setViewportSize({width:320,height:844});
+  await readableHeading();
+  const kpis=scope.locator('.shipment-kpis');
+  expect(await kpis.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(1);
+  await header.screenshot({path:testInfo.outputPath('shipment-header-mobile.png')});
+  await kpis.screenshot({path:testInfo.outputPath('shipment-kpis-mobile.png')});
   await scope.scrollIntoViewIfNeeded();
   await expect(scope.getByTestId('shipment-observation-count')).toHaveText('11,014');
   await page.screenshot({path:testInfo.outputPath('shipment-register-mobile.png')});

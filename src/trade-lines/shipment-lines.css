@@ -29,3 +29,23 @@
   .shipment-workspace .analytical-toolbar>label{width:100%}
   .shipment-workspace .analytical-scroll tbody td{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
+
+/* The application shell uses a global flex header. The analytical workspace is
+   a separate content header: stack its kicker, title and readable explanation. */
+.shipment-workspace .shipment-head{display:block;padding:0 0 .85rem;background:transparent;border-bottom:1px solid #d3e0dd;font-size:1rem;font-weight:400;letter-spacing:normal;color:inherit;overflow-wrap:break-word}
+.shipment-head .dash-kicker{font-size:.72rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:#92503c;margin:0 0 .3rem}
+.shipment-head h3{font-size:clamp(1.15rem,2.5vw,1.5rem);line-height:1.25}
+.shipment-head p:last-child{font-size:.9rem;line-height:1.5;margin:0;color:#405e5d}
+@media(min-width:691px){
+  /* Preserve complete identifiers and normal word breaks; scroll the register,
+     never the application, when optional columns exceed the available width. */
+  .shipment-workspace .analytical-scroll table{min-width:66rem}
+  .shipment-workspace .analytical-scroll :is(th,td){overflow-wrap:normal;word-break:normal}
+}
+@media(max-width:400px){
+  .shipment-kpis{grid-template-columns:minmax(0,1fr);gap:.45rem}
+  .shipment-kpis>div{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.6rem;row-gap:.25rem;align-items:center;padding:.65rem}
+  .shipment-kpis>div>span{grid-column:1;grid-row:1}
+  .shipment-kpis strong{grid-column:2;grid-row:1;white-space:nowrap}
+  .shipment-kpis small{grid-column:1/-1;grid-row:2}
+}
