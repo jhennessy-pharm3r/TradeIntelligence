@@ -5,8 +5,8 @@ import {selectListingDirectory} from './stago-listing-directory.ts';
 import {selectFacilityEvidence} from './fda-facility-evidence.ts';
 import directory from './stago-listing-directory.runtime.json' with {type:'json'};
 
-export type NodeKind='catalogue-ref'|'catalogue-edition'|'reported-ref'|'application'|'device-id'|'international-register'|'listing'|'filed-fei'|'document'|'role'|'material'|'facility-context';
-export type LinkKind='ref-edition'|'ref-document'|'ref-role'|'ref-indexed-material'|'di-reported-ref'|'listing-application-primary-code'|'listing-filed-fei'|'fei-reported-refusal';
+export type NodeKind='catalogue-ref'|'catalogue-edition'|'reported-ref'|'listing-ref'|'application'|'device-id'|'international-register'|'listing'|'filed-fei'|'document'|'role'|'material'|'facility-context';
+export type LinkKind='ref-edition'|'ref-document'|'ref-role'|'ref-indexed-material'|'di-reported-ref'|'listing-application-primary-code'|'listing-filed-fei'|'listing-reported-ref'|'fei-reported-refusal';
 export type EvidenceNode={id:string;kind:NodeKind;identifier:string;label:string;jurisdiction:string|null;href:string|null;locator:string;asFiledParty?:string|null;date?:string|null;anchor:boolean};
 export type EvidenceEdge={from:string;to:string;kind:LinkKind};
 export type Product360Graph={nodes:Map<string,EvidenceNode>;edges:EvidenceEdge[];adjacency:Map<string,EvidenceEdge[]>};
@@ -103,6 +103,14 @@ export function buildProduct360(release:Release):Product360Graph{
       put({id,kind:'listing',identifier:l.id,label:l.label,jurisdiction:'US',href:listingHref(l.id,l.application),locator:'FDA registration/listing directory · '+l.id+' · original tuple parity',asFiledParty:l.establishment,anchor:true});
       ensure({id:fei,kind:'filed-fei',identifier:l.fei,label:l.establishment,jurisdiction:'US',href:facilityRecord?routeHref({...facilityRoute,record:facilityRecord}):null,locator:'Reported FDA establishment identifier; not proof of operating site',anchor:true});
       link(id,fei,'listing-filed-fei');
+      // A literal parenthetical five-digit token in a reviewed listing label is
+      // a reported listing identifier, not an admitted manufacturer catalogue REF.
+      // Keep each filing establishment namespace separate, even for 00973.
+      for(const match of l.label.matchAll(/\((\d{5})\)/g)){
+        const token=match[1],ref='listing-ref:'+l.fei+':'+token;
+        ensure({id:ref,kind:'listing-ref',identifier:token,label:l.establishment+' · listed reference token',jurisdiction:'US',href:null,locator:'Exact parenthetical token in reviewed FDA listing label; not independently verified catalogue identity',asFiledParty:l.establishment,anchor:true});
+        link(id,ref,'listing-reported-ref');
+      }
       if(l.application&&appCodes.get(l.application)===l.code&&nodes.has(applicationId(l.application)))link(id,applicationId(l.application),'listing-application-primary-code');
     }
     for(const c of release.claims.filter(c=>c.topic==='trade'&&c.grain==='FDA refusal line')){
@@ -122,10 +130,11 @@ export const linkLabels:Record<LinkKind,string>={
   'di-reported-ref':'Catalogue number as filed in device record',
   'listing-application-primary-code':'Exact reported application and primary FDA code',
   'listing-filed-fei':'Reported registration establishment',
+  'listing-reported-ref':'Reference token as written in FDA listing label',
   'fei-reported-refusal':'Refusal evidence at reported FEI (not a product link)',
 };
 export const nodeLabels:Record<NodeKind,string>={
-  'catalogue-ref':'Catalogue reference dossier','catalogue-edition':'Catalogue edition','reported-ref':'Labeler-reported REF',
+  'catalogue-ref':'Catalogue reference dossier','catalogue-edition':'Catalogue edition','reported-ref':'Labeler-reported REF','listing-ref':'FDA listing reference token',
   'application':'FDA application dossier','device-id':'Device identifier dossier','international-register':'International register record',
   'listing':'FDA listing combination','filed-fei':'Reported establishment dossier','document':'Source document','role':'Documented role',
   'material':'Indexed material','facility-context':'Facility-level context'

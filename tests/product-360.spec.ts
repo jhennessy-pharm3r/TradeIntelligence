@@ -92,3 +92,18 @@ for(const width of [320,1440])test(`Product 360 catalogue gate, exact facility a
  expect(outside).toEqual([]);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
 });
+
+
+test('Exact DSRV and Tcoag listing tokens remain separate and reverse navigate',async({page})=>{
+ await page.goto('/#/products?q=00973&country=US');
+ const profile=page.getByRole('region',{name:'Product 360 source dossier'});
+ const articles=profile.getByRole('article',{name:'FDA listing reference token 00973',exact:true});
+ await expect(articles).toHaveCount(2);
+ const dsrv=articles.filter({hasText:'DSRV, INC.'});
+ await expect(dsrv).toContainText('manufacturer catalogue identity is not established');
+ await expect(profile.getByRole('article',{name:'Catalogue reference dossier 00973',exact:true})).toHaveCount(0);
+ await dsrv.getByRole('link',{name:'Open FDA listing combination',exact:true}).click();
+ await expect(page.getByRole('region',{name:'FDA registration and listing directory'}).locator('[data-analytical-row="registration-index-0332"]')).toBeVisible();
+ await page.goBack();await expect(articles).toHaveCount(2);
+ await page.goto('/#/products?q=00973&country=CA');await expect(articles).toHaveCount(0);
+});
