@@ -130,7 +130,7 @@ export function buildInvestigationIndex(release:Release,graph:Product360Graph):I
     }
   };
   // Reuse the exact typed historical evidence path without sibling bleed.
-  const byObservation=new Map(reagentRows.map(row=>[row.id,row]));
+  const byObservation=new Map<string,(typeof reagentRows)[number]>(reagentRows.map(row=>[row.id,row]));
   const addHistoricalObservation=(ids:WritableIDs,rowId:string)=>{
     const row=byObservation.get(rowId);
     const observation=graph.nodes.get('historical-material:'+rowId);
