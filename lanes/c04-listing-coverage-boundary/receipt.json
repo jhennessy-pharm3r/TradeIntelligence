@@ -1,0 +1,36 @@
+{
+  "schema_version": "c04-listing-coverage-boundary.1",
+  "input_sha256": {
+    "parity": "6b4793884c36f6f4f6aa6275dd51c06cc562d18831d1c46bf8da0c6548fa5ddc",
+    "proof": "fa4e763d52a822f071fe147ffc50e812f2f606b609aca716b0f0db28c2503d89",
+    "directory": "0e0deb26857099bcd4e7e497749d3aa6cc9ffc16becc352ef31295f811def811",
+    "runtimeBridge": "0648e11eb34a8df429cd40ed61e06050f40a202eef49a88f8ab7c3f097590f0b"
+  },
+  "upstream_commit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+  "packaged_on": "2026-11-30",
+  "coverage": {
+    "ordinary_proof": {
+      "upstream_directory_keys": 34,
+      "original_raw_name_occurrences": 34,
+      "original_distinct_listing_occurrences": 34,
+      "upstream_directory_occurrences": 34,
+      "keys_with_repeated_original_occurrences": 0
+    },
+    "other_exact_parity_only": {
+      "upstream_directory_keys": 350,
+      "original_raw_name_occurrences": 429,
+      "original_distinct_listing_occurrences": 421,
+      "upstream_directory_occurrences": 421,
+      "keys_with_repeated_original_occurrences": 4
+    },
+    "upstream_text_held": {
+      "upstream_directory_keys": 2,
+      "original_raw_name_occurrences": 2,
+      "original_distinct_listing_occurrences": 2,
+      "upstream_directory_occurrences": 2,
+      "keys_with_repeated_original_occurrences": 0
+    }
+  },
+  "original_only_keys_separately_held": 2,
+  "new_original_captures_or_admissions": 0
+}
