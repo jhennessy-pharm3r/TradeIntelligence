@@ -5,3 +5,14 @@
 
 /* Leave room for the date and its coverage qualifier; wrap rather than crop. */
 .history-filters>.history-archive-month{min-width:min(100%,13.75rem)}
+
+/* Keep every native table column and indicate narrow horizontal overflow. */
+.history-coverage-scroll-tools:not([hidden]){display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.history-coverage-scroll-tools p{flex-basis:100%;margin:0}
+.history-coverage-scroll-tools button{min-height:30px}
+.history-coverage-table:focus-visible{outline:2px solid #407e79;outline-offset:2px}
+@media(max-width:520px){
+ .history-coverage-table tbody th[scope=row]{position:sticky;left:0;z-index:1;background:white;box-shadow:1px 0 #dce7e1}
+ .history-coverage-table thead th{z-index:2}
+ .history-coverage-table thead th:first-child{left:0;z-index:3;box-shadow:1px 0 #dce7e1}
+}
