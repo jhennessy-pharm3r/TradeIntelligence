@@ -32,6 +32,50 @@ test('shared claim registry is keyed, deduplicated and scoped; repeated join row
     assert.deepEqual(fanout.chart?.rows.map(x=>x.count),normal.chart?.rows.map(x=>x.count));
   }
 });
+test('canonical count-only projection visits each row once and agrees with the full registry',()=>{
+  const first=release.claims[0];
+  const refusal=release.claims.find(row=>row.grain==='FDA refusal line');
+  assert.ok(refusal);
+  const cohort=Object.freeze([first,first,refusal,
+    {...refusal,sourceId:first.sourceId},{...first,id:'distinct',sourceId:first.sourceId}]);
+  const exact=(rows)=>({
+    claims:selectClaimMetric('published-findings',rows).value,
+    sources:selectClaimMetric('contributing-sources',rows).value,
+    refusalLines:selectClaimMetric('published-refusal-lines',rows).value,
+  });
+  for(const rows of [cohort,[],[...cohort].reverse(),...[
+    '#/overview','#/overview?q=not-found','#/overview?country=FR',
+    '#/evidence?q=3009022753','#/products?country=CA',
+  ].map(hash=>selectClaims(release,parseRoute(hash)))]){
+    let visits=0;
+    const tracked=new Proxy(rows,{get(target,key,receiver){
+      if(typeof key==='string'&&/^\d+$/.test(key))visits++;
+      return Reflect.get(target,key,receiver);
+    }});
+    assert.deepEqual(canonicalEvidenceCounts(tracked),exact(rows));
+    assert.equal(visits,rows.length);
+  }
+});
+test('count-only and full metric paths both exclude only null keys',()=>{
+  const first=release.claims.find(row=>row.grain!=='FDA refusal line');
+  const refusal=release.claims.find(row=>row.grain==='FDA refusal line');
+  assert.ok(first&&refusal);
+  const noClaim={...refusal,id:null,sourceId:'source-without-claim'};
+  const noSource={...refusal,id:'claim-without-source',sourceId:null};
+  const neither={...first,id:null,sourceId:null};
+  assert.deepEqual(canonicalEvidenceCounts([neither]),{claims:0,sources:0,refusalLines:0});
+  assert.deepEqual(canonicalEvidenceCounts([noClaim]),{claims:0,sources:1,refusalLines:0});
+  assert.deepEqual(canonicalEvidenceCounts([noSource]),{claims:1,sources:0,refusalLines:1});
+  const blank={...refusal,id:'',sourceId:''};
+  const duplicateRegular={...first,id:'claim-without-source',sourceId:'source-without-claim'};
+  const cohort=[neither,noSource,noClaim,noSource,blank,duplicateRegular,blank];
+  assert.deepEqual(canonicalEvidenceCounts(cohort),{claims:2,sources:2,refusalLines:2});
+  assert.deepEqual(canonicalEvidenceCounts(cohort),{
+    claims:selectClaimMetric('published-findings',cohort).value,
+    sources:selectClaimMetric('contributing-sources',cohort).value,
+    refusalLines:selectClaimMetric('published-refusal-lines',cohort).value,
+  });
+});
 test('one current publisher denominator and explicitly separate prior snapshot; unknown never zero',()=>{
   const r=archiveCoverageMetric;
   assert.equal(r.current.listedMonths,131);assert.equal(r.current.receiptMonths,128);

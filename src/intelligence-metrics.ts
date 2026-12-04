@@ -13,13 +13,13 @@ export const claimMetricDefinitions={
 } as const;
 export type ClaimMetricId=keyof typeof claimMetricDefinitions;
 type KeySelector=(c:Claim)=>string|null;
-const keyOf:Record<ClaimMetricId,KeySelector>={
+const keyOf={
   'published-findings':c=>c.id,
   'contributing-sources':c=>c.sourceId,
   'published-refusal-lines':c=>c.grain==='FDA refusal line'?c.id:null,
   'catalogue-ref-strings':c=>c.topic==='products'&&!!c.catalogueScope&&!!c.relatedKey?c.relatedKey:null,
   'qualifying-external-roles':c=>c.topic==='partners'&&c.roleProfile?.affiliation==='external-verified'?c.id:null,
-};
+} satisfies Record<ClaimMetricId,KeySelector>;
 export function selectClaimMetric(id:ClaimMetricId,rows:readonly Claim[],topic?:Topic){
   const keys=new Set<string>(),claimIds=new Set<string>();
   for(const row of rows){
@@ -30,7 +30,16 @@ export function selectClaimMetric(id:ClaimMetricId,rows:readonly Claim[],topic?:
   return {id,definition:claimMetricDefinitions[id],value:keys.size,keys:[...keys].sort(),claimIds:[...claimIds].sort()};
 }
 export function canonicalEvidenceCounts(rows:readonly Claim[]){
-  return {claims:selectClaimMetric('published-findings',rows).value,
-    sources:selectClaimMetric('contributing-sources',rows).value,
-    refusalLines:selectClaimMetric('published-refusal-lines',rows).value};
+  // Counts do not need the sorted key and contributing-claim lists used by
+  // evidence audits. Select the same keys once without materializing lists.
+  const claims=new Set<string>(),sources=new Set<string>(),refusalLines=new Set<string>();
+  for(const row of rows){
+    const claim=keyOf['published-findings'](row);
+    const source=keyOf['contributing-sources'](row);
+    const refusal=keyOf['published-refusal-lines'](row);
+    if(claim!==null)claims.add(claim);
+    if(source!==null)sources.add(source);
+    if(refusal!==null)refusalLines.add(refusal);
+  }
+  return {claims:claims.size,sources:sources.size,refusalLines:refusalLines.size};
 }
