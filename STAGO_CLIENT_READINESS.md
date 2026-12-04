@@ -4,6 +4,12 @@
 
 **Repository:** [TradeIntelligence](https://github.com/jhennessy-pharm3r/TradeIntelligence) · [Live application](https://jhennessy-pharm3r.github.io/TradeIntelligence/) · [Issue #1](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1).
 
+## P0 owner priority — full worldwide group product portfolio (December 4)
+
+The owner has confirmed the analyst mapping as an internal baseline and explicitly prioritizes ALL Stago products, including all subsidiaries, brands, predecessor/acquired product lines, regional variants, instruments, reagents, controls, calibrators, consumables, accessories, software, RUO and other non-US/non-FDA commercial products. Product discovery/reconciliation and enrichment are the primary remaining implementation workstream, ahead of discretionary visual redesign; S0 scope/privacy and exact release gates remain mandatory. The analyst list is a seed, not a cap. Never publish user-only seed records as public facts.
+
+Read [group-wide portfolio reconciliation lane](docs/lanes/p0-stago-full-group-portfolio.md) and [pinned audit](docs/audits/stago-full-group-portfolio-2026-12-04.json). Rebuild the complete evidence-backed product master by traversing every source in BOTH directions: FDA applications (regardless of original applicant) ↔ device listing/registration/FEI ↔ UDI ↔ actual catalogue REF/model/edition/market ↔ product documentation ↔ materials ↔ facility/trade/recall/event records. Preserve dated entity roles; document external original applicant/current owner unknown vs verified group holder. Resolve all discovered records including analyst-only leads, and all unmatched public records; record exemption, non-US, research-use, discontinued, unknown, or unresolved only with evidence. No arbitrary stopping at existing 35 decisions or the 249 analyst keys. Use independently verified public sources before admission.
+
 ## 1. Product definition and non-negotiable scope
 
 Deliver Pharm3r Diagnostica Stago Intelligence: a unified, client-readable public-data product that answers what Stago makes, where it operates, which products/materials move or may move across borders, and what regulatory requirements may apply. Retain the entire evidenced Stago group, including subsidiaries, historical identities, acquired/divested companies at the correct dates, affiliates/brands where documented, and products across all relevant device and other business lines. Scope is Stago, not the wider pharmaceutical or IVD market.
