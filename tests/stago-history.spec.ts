@@ -281,3 +281,68 @@ for(const width of [320,1440])test('self-contained archive JSON distinguishes re
  expect(observed.rows.reduce((n:number,row:{archive_line_observations:number})=>n+row.archive_line_observations,0)).toBe(1128);
  expect(observed.archive_line_observations).toBe(1128);
 });
+
+for(const width of [320,1440])test('refusal drill-through and Close keep the exact sibling archive export scoped '+width,async({page,context})=>{
+ await page.setViewportSize({width,height:900});
+ await context.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
+ const selection='at-stago-history-month=2021-06&at-stago-history-origin=DE';
+ const h=page.getByRole('region',{name:'Historical FDA activity — reported manufacturer identities'});
+ const status=h.getByRole('status',{name:'Selected archive coverage'});
+ const exportJson=h.getByRole('button',{name:'Export rows and coverage (JSON)'});
+ const exportCsv=h.getByRole('button',{name:'Export filtered aggregate CSV (rows only)'});
+ const refusal=page.getByRole('region',{name:'Published FDA refusal records'});
+ const refusalLinks=refusal.getByRole('link',{name:'Open refusal evidence'});
+ const detail=refusalLinks.first();
+ const close=page.getByRole('link',{name:'Close detail',exact:true});
+ const getScope=(url:string,key:string)=>new URLSearchParams(url.split('?')[1]).getAll('at-stago-history-'+key);
+ const readJson=async()=>{
+  const event=page.waitForEvent('download');await exportJson.click();
+  return JSON.parse(readFileSync((await(await event).path())!,'utf8'));
+ };
+ const checkZero=async()=>{
+  await expect(status).toContainText('1 of 1 publisher-listed months');
+  await expect(h.locator('.history-metrics > div').first().locator('strong')).toHaveText('0');
+  const data=await readJson();
+  expect(data.status).toBe('zero-in-reviewed-selection');
+  expect(data.selected_filters.archive_month).toBe('2021-06');
+  expect(data.selected_filters.reported_origin).toBe('DE');
+  expect(data.coverage).toEqual({listed_months:['2021-06'],reviewed_months:['2021-06'],unknown_months:[]});
+  expect(data.rows).toEqual([]);
+  return data;
+ };
+ const initial='/#/trade?country=US&'+selection+'&at-stago-history-unrecognized=ignored&at-unrelated=ignored';
+ await page.goto(initial);
+ await expect(refusalLinks).toHaveCount(2);
+ const before=await checkZero();
+ const href=(await detail.getAttribute('href'))!;
+ expect(getScope(href,'month')).toEqual(['2021-06']);
+ expect(getScope(href,'origin')).toEqual(['DE']);
+ expect(href).not.toContain('unrecognized');
+ expect(href).not.toContain('at-unrelated');
+ await detail.press('Enter');
+ await expect(close).toBeVisible();
+ expect(getScope(page.url(),'month')).toEqual(['2021-06']);
+ expect(getScope(page.url(),'origin')).toEqual(['DE']);
+ await page.goBack();
+ await expect(page).toHaveURL(initial);
+ await expect(detail).toBeFocused();
+ await page.goForward();
+ await expect(close).toBeVisible();
+ await close.press('Enter');
+ await expect(refusalLinks).toHaveCount(2);
+ expect(await checkZero()).toEqual(before);
+
+ await page.goto('/#/trade?country=US&'+selection+'&at-stago-history-origin=');
+ await expect(status).toContainText('Requested filter is not supported');
+ await expect(refusalLinks).toHaveCount(2);
+ expect(getScope((await detail.getAttribute('href'))!,'origin')).toEqual(['DE','']);
+ await detail.press('Enter');
+ await expect(close).toBeVisible();
+ expect(getScope(page.url(),'origin')).toEqual(['DE','']);
+ await close.press('Enter');
+ expect(getScope(page.url(),'origin')).toEqual(['DE','']);
+ await expect(status).toContainText('not a reviewed zero');
+ await expect(exportJson).toBeDisabled();
+ await expect(exportCsv).toBeDisabled();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+});
