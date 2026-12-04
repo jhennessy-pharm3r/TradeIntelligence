@@ -1,4 +1,9 @@
-import type {readDirectoryFilingTarget} from './stago-listing-directory-bridge.ts';
+import {fdaFilingNameParam,readDirectoryFilingTarget} from './stago-listing-directory-bridge.ts';
+import {facilityArchive,selectFacilityEvidence} from './fda-facility-evidence.ts';
+import {selectFdaListingEvidence} from './fda-listing-evidence.ts';
+import {decisionClaim,decisionGrain,decisionRows,decisionSource} from './decision-policy.ts';
+import {routeHref,type Claim,type Route,type Source} from './model.ts';
+import directory from './stago-listing-directory.runtime.json' with {type:'json'};
 
 type FilingTarget=NonNullable<ReturnType<typeof readDirectoryFilingTarget>>;
 
@@ -43,4 +48,39 @@ export function filedApplicationReference(target:FilingTarget,filingPackagedOn:s
 // in another tab. Use the clean absolute path only if that query exists.
 export function filedApplicationHref(hash:string,current:Pick<Location,'origin'|'pathname'|'search'>){
   return current.search?current.origin+current.pathname+hash:hash;
+}
+
+
+export function decisionFiledNameReferences(route:Route,claim:Claim,source:Source){
+  const rows=links.filter(([,,,application])=>application===claim.originalId);
+  const scope=claim.decisionScope;
+  if(!rows.length||!scope||route.page!=='products'||route.record!==claim.id||
+     (route.jurisdiction!==''&&route.jurisdiction!=='US')||claim.grain!==decisionGrain)return;
+  const pinned=decisionRows.find(row=>row.kNumber===claim.originalId);
+  if(!pinned||Object.entries(pinned).some(([k,v])=>scope[k as keyof typeof scope]!==v)||
+     Object.entries(decisionSource).some(([k,v])=>source[k as keyof Source]!==v))return;
+  const {decisionScope:_decisionScope,...expected}=decisionClaim(pinned);
+  if(Object.entries(expected).some(([k,v])=>claim[k as keyof Claim]!==v))return;
+  const q=route.q.trim().toLowerCase();
+  if(q&&![claim.title,claim.finding,claim.originalId,claim.grain,scope.productCode,scope.applicant].some(value=>value.toLowerCase().includes(q)))return;
+
+  const origin:Route={page:'organization',q:'',jurisdiction:'US',record:''};
+  const facilities=selectFacilityEvidence(origin);
+  const names=rows.flatMap(([directoryId,listingId,nameId,application,date])=>{
+    const indexed=directory.rows.find(row=>row.id===directoryId);
+    const address=facilities.find(row=>row.id===indexed?.facilityRecord);
+    if(!indexed||!address||indexed.code!==scope.productCode||indexed.application!==application||date!==claim.date)return [];
+    const evidence=selectFdaListingEvidence(address,facilityArchive.sha256);
+    if(!evidence)return [];
+    const targetRoute={...origin,record:address.id};
+    const hash=routeHref(targetRoute)+'&'+fdaFilingNameParam+'='+nameId;
+    const target=readDirectoryFilingTarget(hash,targetRoute,address,evidence);
+    if(!target||target.directoryId!==directoryId||target.row.id!==listingId||target.label.id!==nameId||
+       filedApplicationReference(target,evidence.packagedOn)?.claimId!==claim.id)return [];
+    return [{listingId,nameId,hash,label:target.label.text}];
+  });
+  // Do not silently publish a partial cohort when any formerly reviewed link
+  // loses the exact authoritative filing route or a typed identifier changes.
+  if(names.length!==rows.length||new Set(names.map(name=>name.hash)).size!==names.length)return;
+  return {packagedOn:vintage,names};
 }
