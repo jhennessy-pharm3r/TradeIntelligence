@@ -1,3 +1,4 @@
+import {Product360} from './Product360';
 import {useEffect,useMemo,useRef,type ReactNode} from 'react';
 import {routeHref,type Claim,type Release,type Route} from './model';
 import {analyticalFacets,analyticalSelection,parseAnalysisView,type AnalyticalColumn,
@@ -6,6 +7,7 @@ import {AnalyticalTable,useAnalyticalHash} from './analytics/AnalyticalTable';
 import {productAnalytics,type ProductObservation,type ProductObservationKind} from './product-analytics';
 import './product-analytics.css';
 import {StagoCatalogueCoverage} from './StagoCatalogueCoverage';
+import {recoveredApplicationCount} from './stago-application-gap';
 import identityCoverage from './stago-product-identity-coverage.runtime.json' with {type:'json'};
 
 type Props={release:Release;route:Route;renderLink?:(claim:Claim,label?:string)=>ReactNode};
@@ -121,13 +123,13 @@ export function ProductAnalytics({release,route}:Props){
   const decision=cohorts.find(c=>c.id==='decision');
   const docs=decision?view.documentContext.auditedDecisionReferences.filter(id=>decision.filtered.some(row=>row.cells.identifier===id)).length:0;
   const tableTitle=active?active.title+' register':'Selected cohort';
-  return <section className="product-analytics" aria-labelledby="product-analytics-title">
+  return <><Product360 release={release} route={route}/><section className="product-analytics" aria-labelledby="product-analytics-title">
     <header>
       <p className="kicker">PRODUCT COVERAGE</p>
       <h2 id="product-analytics-title">Product identity and registration evidence</h2>
       <p>Choose a source cohort to inspect its records. Selected public records, not a product census. Identification does not establish material composition.</p>
     </header>
-    {!route.q&&(!route.jurisdiction||route.jurisdiction==='US')&&<details className="product-analytics-note"><summary>U.S. source inventory reconciliation</summary><p><strong>{identityCoverage.counts.udiCanonical+identityCoverage.counts.udiSupporting} of {identityCoverage.counts.udiSourcePairs} exact DI and public record-key pairs</strong> have verified reader matches; {identityCoverage.counts.udiHeld} are not in the verified reader set. The separate decision inventory has {identityCoverage.counts.decisionCanonical510k+identityCoverage.counts.decisionSupporting510k} matched 510(k) records and {identityCoverage.counts.decisionSupportingDeNovo} matched De Novo record. Fixed pinned source coverage, not a filtered company product count.</p><p>Decision pathways, canonical evidence and supporting records remain separate. No material, ownership, current authorization or product-to-UDI relationship is established by these counts.</p></details>}
+    {!route.q&&(!route.jurisdiction||route.jurisdiction==='US')&&<details className="product-analytics-note"><summary>U.S. source inventory reconciliation</summary><p><strong>{identityCoverage.counts.udiCanonical+identityCoverage.counts.udiSupporting} of {identityCoverage.counts.udiSourcePairs} exact DI and public record-key pairs</strong> have verified reader matches; {identityCoverage.counts.udiHeld} are not in the verified reader set. The separate decision inventory has {identityCoverage.counts.decisionCanonical510k+identityCoverage.counts.decisionSupporting510k} matched 510(k) records and {identityCoverage.counts.decisionSupportingDeNovo} matched De Novo record. That original decision-source baseline excludes {recoveredApplicationCount} additional archive decisions recovered through exact listing references. Fixed pinned source coverage, not a filtered company product count.</p><p>Decision pathways, canonical evidence and supporting records remain separate. No material, ownership, current authorization or product-to-UDI relationship is established by these counts.</p></details>}
     <StagoCatalogueCoverage route={route}/>
     {catalogue&&<p><strong>{exactRefs} exact catalogue reference{exactRefs===1?'':'s'}</strong> across {catalogue.filtered.length} edition observation{catalogue.filtered.length===1?'':'s'} in view. A REF shown in multiple editions is counted once in the reference total, but each source edition remains visible.</p>}
     <div className="product-analytics-note">Each bar compares matching selected rows with that cohort’s reviewed total. Unlike counts are not added together.</div>
@@ -172,5 +174,5 @@ export function ProductAnalytics({release,route}:Props){
         <p>The separate SDS index check does not support searching by product or evidence jurisdiction here.</p>}
       <p>Only a reviewed ordinary-equipment and software slice is plotted. Unverified associations, other records and restricted content are not charted. A shared trade name is not a family, model, material or legal entity match across regulators. No coverage of complete company inventory or any current authorization is claimed.</p>
     </details>
-  </section>;
+  </section></>;
 }

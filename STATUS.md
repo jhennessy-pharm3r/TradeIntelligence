@@ -1,5 +1,9 @@
 # Current status — 2026-12-03 commercial integration
 
+## December 4 — P0 FDA decision reference integration and catalogue source receipts (publication pending)
+
+[PR #443](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/443) merged `fca47abb8da1efb597589d009bbb5f825978d7fe` after exact paired Quality 47340092661/47340103946 and independent no-findings review. 93 supporting decisions and 211 exact non-held application/primary-code listing links added; 128 distinct decision identifiers. [#444](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/444) merged `cd66f1957f1d0d520247cd0096b2325c1ea0feda` after original 158/158 catalogue reference capture, pinned receipt and exact paired Quality 47340273780/47340281589. Source-only. Explicit stage request targets combined main Quality 47341914545; packaging is gated on success and subsequent exact artifact/hosted verification. Prior verified live deployment `af2ca731249da971adb8eb10991e25d9972f5622` / manifest `de170c884f29ec52dbfa187a6cca4ac1085c0dabbff39909dae820077f6c1b1e` / publication 47336911393 remains rollback. No new live release claim. See NEXT_PHASE_STATUS.md for UDI and Product 360 candidates, coverage gaps and next actions.
+
 ## December 4 morning review — eligible overnight queue consolidated on main (publication pending)
 
 Last verified live `ab20ad04ec9dbdbc9cdb933c5f5024d361dc2b9a` / manifest `3117f2681af8ee03b75c7f1ddd0d73a67b40e995e55f0bddd9d5a9568df92e7c`; [publication 47300248305](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47300248305) deploy log matched HTTPS root and all 11 manifest assets. Downloaded actual hosted Atlas ZIP 15823468753, SHA-256 `42697f272303b964e8f5490c446765e89125855b7a6ef6b6ae7bd69c93e02c8d`, CRC passed, all seven screenshots inspected. Five settled/vector-positive views (57/3944/1459/347/50 visible features respectively), manufacturer drill-through, 90 provider requests and zero unexpected.

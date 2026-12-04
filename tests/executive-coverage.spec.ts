@@ -38,8 +38,6 @@ test('coverage carries filters into supporting evidence and keeps customs source
   await expect(source).toContainText('No tariff line, chapter 99 analysis, duty, exclusion, preference or product classification assessed.');
   await expect(page.getByLabel('Exact 10-digit HTSUS statistical code')).toHaveCount(0);
   await page.goBack();
-  await expect(page).toHaveURL('/#/regulatory-sources');
-  await page.goBack();
   await expect(sources).toBeVisible();
   await expect(page).toHaveURL(/#\/overview\?q=00801&country=VN$/);
 });

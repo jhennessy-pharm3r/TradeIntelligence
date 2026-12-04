@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "scope": "Public FDA HTML rendered field observations only. Not original byte capture, current application ownership, exact product equivalence or runtime admission. No analyst-only keys, contacts or addresses. Names as filed.",
+  "reviewedOn": "2026-12-04",
+  "cohort": {
+    "auditCommit": "37ec2e5e7b2183f6f2d717a775c708fbf53b38fa",
+    "publicGapKeys": 96,
+    "attemptedIndividualPages": 22,
+    "complete": 12,
+    "partialOfficialSearchResults": 2,
+    "unavailable": 8,
+    "notAttempted": 74
+  },
+  "complete": [
+    {
+      "application": "K000528",
+      "applicant": "Sigma Diagnostics, Inc.",
+      "deviceName": "ACCUCLOT DRVVT CONFIRM, CATALOG NO. A62119",
+      "decisionDate": "2000-04-07",
+      "productCode": "GIR",
+      "decisionCode": "SESE",
+      "submissionType": "Traditional",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K000528",
+      "status": "official-html-rendered-reviewed-not-original-bytes"
+    },
+    {
+      "application": "K003267",
+      "applicant": "Sigma Diagnostics, Inc.",
+      "deviceName": "SIGMA DIAGNOSTICS AUTO D-DIMER, MODEL CRS126-A",
+      "decisionDate": "2001-03-15",
+      "productCode": "DAP",
+      "decisionCode": "SESE",
+      "submissionType": "Traditional",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K003267",
+      "status": "official-html-rendered-reviewed-not-original-bytes"
+    },
+    {
+      "application": "K013544",
+      "applicant": "Sigma Diagnostics, Inc.",
+      "deviceName": "SIGMA DIAGNOSTICS AUTO D-DIMER CONTROL, LEVEL 2, MODEL A8096",
+      "decisionDate": "2001-11-15",
+      "productCode": "DAP",
+      "decisionCode": "SESE",
+      "submissionType": "Traditional",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K013544",
+      "status": "official-html-rendered-reviewed-not-original-bytes"
+    },
+    {
+      "application": "K013545",
+      "applicant": "Sigma Diagnostics, Inc.",
+      "deviceName": "SIGMA DIAGNOSTICS AUTO D-DIMER CONTROL, LEVEL 3, MODEL A8221",
+      "decisionDate": "2001-11-15",
+      "productCode": "DAP",
+      "decisionCode": "SESE",
+      "submissionType": "Traditional",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K013545",
+      "status": "official-html-rendered-reviewed-not-original-bytes"
+    },
+    {
+      "application": "K021162",
+      "applicant": "Sigma Diagnostics, Inc.",
+      "deviceName": "AMAX DENSITY COAGULATION ANALYZER, AMAX DENSTINY COAGULATION ANALYZER-EU, AMAX DESTINY COAGULATION ANALYZER-REFURBISHED",
+      "decisionDate": "2002-08-30",
+      "productCode": "JPA",
+      "decisionCode": "SESE",
+      "submissionType": "Traditional",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K021162",
+      "status": "official-html-rendered-reviewed-not-original-bytes"
+    },
+    {
+      "application": "K083896",
+      "applicant": "Trinity Biotech",
+      "deviceName": "DESTINY MAX COAGULATION ANALYZER",
+      "decisionDate": "2009-07-02",
+      "productCode": "JPA",
+      "decisionCode": "SESE",
+      "submissionType": "Traditional",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K083896",
+      "status": "official-html-rendered-reviewed-not-original-bytes"
+    },
+    {
+      "application": "K142132",
+      "applicant": "Diagnostics Stago S.A.S.",
+      "deviceName": "POOL NORM",
+      "decisionDate": "2014-12-12",
+      "productCode": "GGN",
+      "decisionCode": "SESE",
+      "submissionType": "Traditional",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K142132",
+      "status": "official-html-rendered-reviewed-not-original-bytes"
+    },
+    {
+      "application": "K220728",
+      "applicant": "Siemens Healthcare Diagnostics Products GmbH",
+      "deviceName": "vWF Ag",
+      "decisionDate": "2023-06-02",
+      "productCode": "GGP",
+      "decisionCode": "SESE",
+      "submissionType": "Traditional",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K220728",
+      "status": "official-html-rendered-reviewed-not-original-bytes"
+    },
+    {
+      "application": "K832592",
+      "applicant": "Wellcome Diagnostics",
+      "deviceName": "DIACROM * ATIII",
+      "decisionDate": "1983-09-29",
+      "productCode": "JBQ",
+      "decisionCode": "SESE",
+      "submissionType": "Traditional",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K832592",
+      "status": "official-html-rendered-reviewed-not-original-bytes"
+    },
+    {
+      "application": "K840211",
+      "applicant": "Wellcome Diagnostics",
+      "deviceName": "FIBRI-PREST AUTOMATE HA34",
+      "decisionDate": "1984-03-02",
+      "productCode": "KQJ",
+      "decisionCode": "SESE",
+      "submissionType": "Traditional",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K840211",
+      "status": "official-html-rendered-reviewed-not-original-bytes"
+    },
+    {
+      "application": "K860371",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "ASSERACHROM VWF KIT",
+      "decisionDate": "1986-04-04",
+      "productCode": "GGP",
+      "decisionCode": "SESE",
+      "submissionType": "Traditional",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K860371",
+      "status": "official-html-rendered-reviewed-not-original-bytes"
+    },
+    {
+      "application": "K861190",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "PTT AUTOMATE TEST KIT",
+      "decisionDate": "1986-06-23",
+      "productCode": "GGW",
+      "decisionCode": "SESE",
+      "submissionType": "Traditional",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K861190",
+      "status": "official-html-rendered-reviewed-not-original-bytes"
+    }
+  ],
+  "partial": [
+    {
+      "application": "K000527",
+      "applicant": "Sigma Diagnostics, Inc.",
+      "deviceName": "ACCUCLOT DRVVT SCREEN, CATALOG NO. A6094",
+      "decisionDate": "2000-04-07",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/TextResults.cfm?dls=421&pf=0&pn=10&q=&rcount=500&sc=cn",
+      "status": "official-search-result-only-incomplete-fields"
+    },
+    {
+      "application": "K003328",
+      "applicant": "Sigma Diagnostics, Inc.",
+      "deviceName": "ACCUCLOT CONTROL I, MODEL A4089",
+      "decisionDate": "2001-03-01",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/TextResults.cfm?dls=421&pf=0&pn=10&q=&rcount=500&sc=cn",
+      "status": "official-search-result-only-incomplete-fields"
+    }
+  ],
+  "unavailable": [
+    {
+      "application": "K792048",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K792048",
+      "status": "rendered-page-unavailable-not-negative-evidence"
+    },
+    {
+      "application": "K832591",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K832591",
+      "status": "rendered-page-unavailable-not-negative-evidence"
+    },
+    {
+      "application": "K840210",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K840210",
+      "status": "rendered-page-unavailable-not-negative-evidence"
+    },
+    {
+      "application": "K854015",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K854015",
+      "status": "rendered-page-unavailable-not-negative-evidence"
+    },
+    {
+      "application": "K854016",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K854016",
+      "status": "rendered-page-unavailable-not-negative-evidence"
+    },
+    {
+      "application": "K854312",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K854312",
+      "status": "rendered-page-unavailable-not-negative-evidence"
+    },
+    {
+      "application": "K854762",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K854762",
+      "status": "rendered-page-unavailable-not-negative-evidence"
+    },
+    {
+      "application": "K861079",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K861079",
+      "status": "rendered-page-unavailable-not-negative-evidence"
+    }
+  ]
+}

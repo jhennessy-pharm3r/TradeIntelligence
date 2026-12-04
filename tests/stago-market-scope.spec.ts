@@ -54,3 +54,4 @@ for(const width of [320,1440])test('all retired market routes fail closed withou
   await expect(page.getByRole('heading',{name:'Market view retired',level:1})).toBeVisible();
   expect(errors).toEqual([]);
 });
+

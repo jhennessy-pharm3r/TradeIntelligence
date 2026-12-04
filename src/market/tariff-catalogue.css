@@ -1,1 +1,25 @@
-.tariff-catalogue{color:#263f42;font-size:14px;min-width:0}.tariff-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.tariff-catalogue .market-panel code{overflow-wrap:anywhere}.tariff-catalogue .market-panel h2{margin-top:8px}@media(max-width:700px){.tariff-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Scoped retained tariff presentation during S0b. No Market data or reader import. */
+.tariff-catalogue{color:#263f42;font-size:14px;min-width:0}
+.tariff-catalogue .market-scope{display:flex;flex-direction:column;gap:4px;font-size:12px;background:#eef4f0;padding:10px 12px;border-left:3px solid #407e79;margin-bottom:12px}
+.tariff-catalogue .market-filters{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tariff-catalogue .market-filters label{display:grid;gap:4px;font-weight:650;font-size:12px;min-width:130px;flex:1}
+.tariff-catalogue .market-button,.tariff-catalogue .market-pager button{border:1px solid #b8ccc4;background:white;padding:8px 12px;color:#244349;font-weight:650;border-radius:6px;cursor:pointer;text-decoration:none;font-size:12px}
+.tariff-catalogue .market-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.tariff-catalogue .market-kpis>div{background:white;border:1px solid #dce6e1;border-radius:9px;padding:12px;display:flex;flex-direction:column;gap:5px}
+.tariff-catalogue .market-kpis span{font-weight:650;font-size:12px}
+.tariff-catalogue .market-kpis strong{font-size:clamp(23px,2.4vw,32px);letter-spacing:-.8px;line-height:1.1}
+.tariff-catalogue .market-kpis small{font-size:11px}
+.tariff-catalogue .market-panel{background:white;border:1px solid #dce6e1;border-radius:9px;padding:15px;margin-bottom:12px;min-width:0;box-shadow:0 3px 15px #24434909}
+.tariff-catalogue .market-panel h2{font-size:18px;margin:8px 0;letter-spacing:-.35px}
+.tariff-catalogue .market-panel p{font-size:12px;margin:4px 0 9px;color:#48635b}
+.tariff-catalogue .market-table-scroll{overflow:auto;max-height:580px;margin:10px 0}
+.tariff-catalogue .market-panel table{width:100%;border-collapse:collapse;font-size:12px;text-align:left}
+.tariff-catalogue .market-panel th{position:sticky;top:0;background:#edf3ef;padding:8px}
+.tariff-catalogue .market-panel td{padding:8px;border-bottom:1px solid #e5ece7;vertical-align:top}
+.tariff-catalogue .market-panel td:last-child{font-variant-numeric:tabular-nums}
+.tariff-catalogue .market-pager{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.tariff-catalogue .market-pager span{margin-right:auto}
+.tariff-catalogue .market-pager button:disabled,.tariff-catalogue .market-button:disabled{opacity:.45}
+.tariff-catalogue .market-panel code{overflow-wrap:anywhere}
+.tariff-catalogue .market-panel details{padding:10px 0;border-bottom:1px solid #dce6e1}
+@media(max-width:700px){.tariff-catalogue .market-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.tariff-catalogue .market-filters label{min-width:45%}}
