@@ -10,7 +10,14 @@ import './product-network.css';
 const number=(n:number)=>n.toLocaleString('en-US');
 const groupName=(id:NetworkGroup)=>networkGroups.find(g=>g[0]===id)![1];
 const groupDescription=(id:NetworkGroup)=>networkGroups.find(g=>g[0]===id)![2];
-const center=(id:NetworkGroup)=>{
+const center=(id:NetworkGroup,compact=false)=>{
+  if(compact){
+    if(id==='materials')return {x:150,y:150};
+    const ring=networkGroups.filter(g=>g[0]!=='materials');
+    const i=ring.findIndex(g=>g[0]===id);
+    const angle=i*Math.PI*2/ring.length-Math.PI/2;
+    return {x:150+104*Math.cos(angle),y:150+104*Math.sin(angle)};
+  }
   const i=networkGroups.findIndex(g=>g[0]===id);
   return {x:50+100*(i%3),y:50+100*Math.floor(i/3)};
 };
@@ -160,13 +167,13 @@ function NetworkBrowser({release,route,heading,hash,compact}:{release:Release;ro
       <div className="pn-map">
         <svg viewBox="0 0 300 300" preserveAspectRatio="none" className="pn-lines" aria-hidden="true" focusable="false">
           {scope.connections.filter(e=>e.from!==e.to).map(e=>{
-            const a=center(e.from),b=center(e.to),highlight=e.from===active||e.to===active;
+            const a=center(e.from,compact),b=center(e.to,compact),highlight=e.from===active||e.to===active;
             return <line key={e.from+':'+e.to} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={highlight?'#197e72':'#9db4b7'} strokeWidth={Math.min(3.5,0.7+Math.log10(e.count+1))} strokeOpacity={highlight?0.9:0.55}/>;
           })}
         </svg>
         <div className="pn-clusters" aria-label="Evidence record types">{networkGroups.map(([id,label])=>{
           const count=scope.buckets.get(id)!.length;
-          return <button key={id} type="button" className={'pn-node pn-'+id} aria-pressed={active===id} disabled={!count} onClick={()=>choose(id)}><strong>{number(count)}</strong><span>{label}</span></button>;
+          return <button key={id} type="button" className={'pn-node pn-'+id} style={compact?{left:center(id,true).x/3+'%',top:center(id,true).y/3+'%'}:undefined} aria-pressed={active===id} disabled={!count} onClick={()=>choose(id)}><strong>{number(count)}</strong><span>{label}</span></button>;
         })}</div>
         <p className="pn-note">Lines join record categories only when a source-backed link exists. Thicker lines represent more links; internal links within a category remain in the record details.</p>
       </div>

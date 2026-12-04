@@ -1,7 +1,8 @@
 import {test,expect} from '@playwright/test';
 
 const pages=[
-  {path:'overview',title:'Executive brief',nav:'Executive brief'},
+  {path:'overview',title:'Stago group intelligence',nav:'Executive brief'},
+  {path:'overview?at-atlas-view=workspace',title:'Geographic workspace',nav:'Global atlas',sub:true},
   {path:'organization',title:'Organization',nav:'Organization'},
   {path:'organization?org-view=facilities',title:'Facilities & Operations',nav:'Facilities & Operations'},
   {path:'products',title:'Products & materials',nav:'Products & materials'},

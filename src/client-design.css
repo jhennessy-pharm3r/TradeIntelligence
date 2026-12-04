@@ -55,7 +55,7 @@ a.client-kpi:hover{border-color:#82b5ae;background:#f8fbfa}
 .client-card-header p{margin:0;font-size:11px;color:#647b88}
 .client-card-header>a{font-size:11px;font-weight:650;color:#13776e;text-decoration:none;white-space:normal;text-align:right}
 .client-graph .pn-workspace{margin:0;padding:12px;border:0;border-radius:0;background:white}
-.client-graph .pn-heading{display:none}
+.client-graph .pn-compact .pn-heading{display:none}
 .client-graph .pn-summary{font-size:11px;padding:0 0 7px}
 .client-graph .pn-note{font-size:10px!important;line-height:1.4}
 .client-graph .pn-layout{grid-template-columns:minmax(0,1fr);gap:8px}
@@ -71,7 +71,7 @@ a.client-kpi:hover{border-color:#82b5ae;background:#f8fbfa}
 .client-atlas .dashboard-atlas-boundary{margin:0}
 .client-atlas .dashboard-atlas-boundary>p{border:0;margin:0;border-radius:0;background:#f7fafb;font-size:11px;padding:8px 12px}
 .client-atlas .geographic-atlas{border:0;background:#fff;border-radius:0;margin:0;padding:12px}
-.client-atlas .atlas-heading>div:first-child{display:none}
+.client-atlas .atlas-heading h2{font-size:15px;margin:0 0 3px}.client-atlas .atlas-heading p{font-size:11px;margin:0 0 6px}.client-atlas .atlas-kicker{font-size:10px}
 .client-atlas .atlas-main{grid-template-columns:minmax(0,1fr)}
 .client-atlas .atlas-map:not(.atlas-map-expanded){height:clamp(250px,24vw,340px);min-height:0}
 .client-atlas .atlas-controls{background:#f7fafb;padding:6px;gap:5px}
@@ -107,3 +107,17 @@ a.client-kpi:hover{border-color:#82b5ae;background:#f8fbfa}
 }
 @media(max-width:600px){.client-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.client-kpi{padding:9px}.client-kpi>strong{font-size:24px}.client-kpi>span,.client-kpi>small{font-size:10px}.client-investigate{padding:10px}.client-graph .pn-clusters,.client-graph .pn-lines{height:285px}.client-graph .pn-node{min-height:76px;padding:5px}.client-graph .pn-node span{font-size:9px}}
 @media(max-width:380px){.frame.app-shell.client-shell .rail{grid-template-columns:minmax(0,1fr)}.frame.app-shell.client-shell .section-picker{grid-column:1;grid-row:2;padding:0 var(--app-padding) 6px}.frame.app-shell.client-shell .app-rail-shortcuts{grid-row:3}}
+
+.client-vintage{font-size:11px;color:#647b88;margin:0 0 8px;text-align:right}
+.client-graph .pn-compact .pn-clusters{display:block;position:relative;height:330px;padding:0}
+.client-graph .pn-compact .pn-lines{height:330px}
+.client-graph .pn-compact .pn-node{position:absolute;transform:translate(-50%,-50%);width:clamp(72px,8.5vw,112px);min-height:78px;max-width:30%;border-radius:50%}
+.client-graph .pn-compact .pn-materials{border-width:2px;background:#fcf4e6}
+.client-graph .pn-compact .pn-map{padding:0}
+.client-graph .pn-compact .pn-map>.pn-note{padding:0 8px 6px;margin-bottom:0}
+@media(max-width:600px){
+ .client-graph .pn-compact .pn-clusters,.client-graph .pn-compact .pn-lines{height:310px}
+ .client-graph .pn-compact .pn-node{width:clamp(60px,22vw,88px);min-height:68px;padding:5px 3px}
+ .client-graph .pn-compact .pn-node strong{font-size:17px}
+ .client-graph .pn-compact .pn-node span{font-size:9px;line-height:1.15}
+}

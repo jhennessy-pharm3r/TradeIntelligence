@@ -168,7 +168,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
   const filtering=!!(route.q||route.jurisdiction);
   const workspaceRequested=!networkWorkspace&&atlasIsAvailable(route.page)&&readAtlasWorkspace(dashboardHash).workspace;
   const atlasWorkspace=workspaceRequested&&!route.record;
-  const routeTitle=facilitiesWorkspace?facilitiesTitle:sections[route.page];
+  const routeTitle=facilitiesWorkspace?facilitiesTitle:route.page==='overview'?'Stago group intelligence':sections[route.page];
   useEffect(()=>{document.title=(retired?retiredTitle(retired):publicWorkspace?publicWorkspaces[publicWorkspace].title:networkWorkspace?globalNetworkTitle:atlasWorkspace?'Geographic workspace':routeTitle)+' · Pharm3r Trade Intelligence';},[publicWorkspace,networkWorkspace,atlasWorkspace,routeTitle,retired]);
   const previousWorkspace=useRef({page:route.page,record:route.record,active:atlasWorkspace});
   const workspaceTitle=useRef<HTMLHeadingElement>(null);
@@ -258,7 +258,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
               {!route.record||facilityRecord?<FdaFacilityEvidence route={route} record={facilityRecord} hrefFor={facilityHrefFor} standalone/>:<p role="status" className="notice">This facility record is unavailable in the current evidence scope. <a href={facilityHrefFor({...route,record:''})}>Clear record selection</a></p>}
             </>:<>
 
-            {route.page==='overview'&&!route.record&&<ClientOverview release={release} route={route} geography={geography} atlas={atlas}
+            {route.page==='overview'&&!route.record&&<ClientOverview release={release} route={route} atlas={atlas}
               coverage={<ExecutiveCoverage release={release} route={route} visible={visible}/>}/>}
             {route.page==='regulation'&&!route.record&&<RegulatoryExposureOverview release={release}/>}
             {route.page==='overview'&&<section className="brief" aria-label="Evidence at a glance">

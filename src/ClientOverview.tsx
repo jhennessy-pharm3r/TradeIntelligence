@@ -11,13 +11,11 @@ import {footprint} from './stago-corporate-footprint';
 import {reagentRows} from './material-assessment/fda-reagent-evidence';
 import {materialEvidence} from './material-evidence';
 import {history,summarizeHistory} from './stago-history/model';
-import {dashboardRouteHref} from './dashboard-route';
-import {writeAtlasWorkspace} from './atlas/atlas-location';
 
 const allProducts:Route={page:'products',q:'',jurisdiction:'',record:''};
 const historicalTotal=summarizeHistory(history.rows).total;
 const fmt=(n:number|null)=>n===null?'—':n.toLocaleString('en-US');
-export function ClientOverview({release,route,geography,atlas,coverage}:{release:Release;route:Route;geography:string;atlas?:ReactNode;coverage:ReactNode}){
+export function ClientOverview({release,route,atlas,coverage}:{release:Release;route:Route;atlas?:ReactNode;coverage:ReactNode}){
   const hash=useAnalyticalHash();
   const graph=useMemo(()=>buildProduct360(release),[release]);
   const filters=useMemo(()=>{
@@ -40,7 +38,7 @@ export function ClientOverview({release,route,geography,atlas,coverage}:{release
   ];
   const materialGroups=Array.from(new Map(reagentRows.filter(r=>r.association_role==='component'||r.association_role==='component-subset').map(r=>[r.material_id,r.material_name])));
   return <section className="client-overview" aria-label="Stago group intelligence">
-    <div className="client-overview-title"><div><h2>Stago group intelligence</h2><p>One connected view of products, materials, geography and regulatory exposure.</p></div><span>Evidence through {release.asOf}</span></div>
+    <p className="client-vintage">Evidence through <time dateTime={release.asOf}>{release.asOf}</time></p>
     <div className="client-kpis" role="group" aria-label="Portfolio and regulatory evidence measures">
       {metrics.map(m=>{
         const body=<><span>{m.label}</span><strong>{fmt(m.value)}</strong><small>{m.note}</small></>;
@@ -53,7 +51,7 @@ export function ClientOverview({release,route,geography,atlas,coverage}:{release
       <div className="client-graph"><div className="client-card-header"><div><h3>Global relationship network</h3><p>Choose a node to inspect connected records.</p></div><a href={networkHref}>Expand network</a></div>
         <ProductNetwork release={release} route={route} compact/>
       </div>
-      <div className="client-atlas"><div className="client-card-header"><div><h3>Global geographic intelligence</h3><p>Explore reported locations and geographic evidence.</p></div><a href={writeAtlasWorkspace(dashboardRouteHref({...route,page:'overview',record:''},geography),{workspace:true})}>Expand atlas</a></div>{atlas}</div>
+      <div className="client-atlas">{atlas}</div>
     </div>
     <div className="client-paired client-lower">
       <section className="client-materials"><div className="client-card-header"><div><h3>Priority material investigations</h3><p>Historical component evidence · applicability not assessed</p></div><a href="#/material-assessment">View evidence</a></div>
@@ -61,7 +59,7 @@ export function ClientOverview({release,route,geography,atlas,coverage}:{release
         <div className="client-material-table"><table><thead><tr><th scope="col">Material</th><th scope="col">Named product family</th><th scope="col">Evidence</th></tr></thead><tbody>
           {materialGroups.slice(0,6).map(([id,name])=>{
             const rows=reagentRows.filter(r=>r.material_id===id&&(r.association_role==='component'||r.association_role==='component-subset'));
-            return <tr key={id}><th scope="row"><a href="#/material-assessment">{name}</a></th><td>{Array.from(new Set(rows.map(r=>r.product_family))).join('; ')}</td><td>{rows.length} historical {rows.length===1?'observation':'observations'}</td></tr>;
+            return <tr key={id}><th scope="row">{name}</th><td>{Array.from(new Set(rows.map(r=>r.product_family))).join('; ')}</td><td>{rows.length} historical {rows.length===1?'observation':'observations'}</td></tr>;
           })}
         </tbody></table></div>
         <div className="client-card-footer"><a href="#/regulation">Review historical and indexed material evidence →</a><span>No current formulation or legal requirement established.</span></div>
