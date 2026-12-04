@@ -95,6 +95,7 @@ test('historical material selection stays exact across Product 360 and Regulator
   await expect(page).toHaveURL(url=>url.hash===productHash);
   await expect(page.getByRole('combobox',{name:'Material',exact:true})).toHaveValue(bovine);
   await expect(materials.getByRole('link')).toHaveCount(1);
+  await expect(source).toBeFocused();
   await nav.getByRole('link',{name:'Regulatory exposure',exact:true}).press('Enter');
   await expect(source).toBeVisible();
   const regulatorySelection=new URL(page.url()).hash;
@@ -102,6 +103,7 @@ test('historical material selection stays exact across Product 360 and Regulator
   await expect(page.getByRole('heading',{name:'Historical reagent observation · K111822',exact:true})).toBeVisible();
   await page.goBack();
   await expect(page).toHaveURL(url=>url.hash===regulatorySelection);
+  await expect(source).toBeFocused();
   await expect(page.getByRole('combobox',{name:'Material',exact:true})).toHaveValue(bovine);
   const assessment=page.getByRole('combobox',{name:'Assessment jurisdiction (research only)',exact:true});
   await assessment.selectOption('CA');
@@ -223,4 +225,23 @@ for(const width of [320,1440])test('shared application selection preserves addit
  await network.getByRole('combobox',{name:'Connection layer',exact:true}).selectOption('listing-application-subsequent-code');
  await expect(network).toContainText('2 documented links in this layer');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+});
+
+
+test('international product identifiers remain exact in selectors and regulatory workspace actions',async({page})=>{
+ for(const product of ['register:canada:63771/240324','register:taiwan:衛署醫器輸字第020970號']){
+   await page.goto('/#/global-network');
+   const select=page.getByRole('combobox',{name:'Product',exact:true});
+   await select.selectOption(product);
+   await expect(select).toHaveValue(product);
+   await expect(page).toHaveURL(url=>new URLSearchParams(url.hash.split('?')[1]).get('stago-product')===product);
+   const link=page.getByRole('region',{name:'Explore the Stago evidence network',exact:true}).getByRole('link',{name:'Investigate regulatory exposure',exact:true});
+   await link.press('Enter');
+   await expect(select).toHaveValue(product);
+   await expect(page).toHaveURL(url=>url.hash.startsWith('#/regulation?')&&new URLSearchParams(url.hash.split('?')[1]).get('stago-product')===product);
+   await page.goBack();await expect(select).toHaveValue(product);
+ }
+ await page.goto('/#/overview?stago-material='+encodeURIComponent(bovine));
+ await page.getByRole('region',{name:'Global relationship network',exact:true}).getByRole('link',{name:'Investigate regulatory exposure',exact:true}).press('Enter');
+ await expect(page.getByRole('combobox',{name:'Material',exact:true})).toHaveValue(bovine);
 });

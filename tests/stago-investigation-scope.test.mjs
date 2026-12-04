@@ -168,3 +168,20 @@ test('shared product scope retains all and only exact reviewed subsequent-code e
  assert.equal(projectInvestigationGraph(graph,listing).edges.filter(e=>e.kind===kind).length,1);
  assert.equal(resolve({product:'listing:registration-index-0057',material:'historical-observation:anti-xa-factor'}).noMatches,true);
 });
+
+
+test('every actual admitted investigation selector round trips and resolves exactly',()=>{
+ for(const dimension of ['company','product','material'])for(const option of index.options[dimension]){
+   const selection={[dimension]:option.id};
+   const hash=writeInvestigationScope('#/products',selection);
+   assert(hash,'selector cannot be written: '+option.id);
+   assert.deepEqual(readInvestigationScope(hash),{status:'selected',selection});
+   assert.equal(resolveInvestigationScope(index,readInvestigationScope(hash)).status,'selected',option.id);
+   assert.deepEqual(readInvestigationScope(preserveInvestigationScope(hash,'#/regulation')),{status:'selected',selection});
+ }
+ for(const id of ['register:canada:63771/240324','register:taiwan:衛署醫器輸字第020970號']){
+   assert(index.byId.product.has(id),id);
+   assert.equal(resolve({product:id}).status,'selected');
+ }
+ assert.equal(resolve({product:'register:taiwan:不存在/000'}).status,'blocked');
+});

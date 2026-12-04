@@ -13,3 +13,7 @@ Merge main `b5ea04437d69b2ca74ed06a6dcb2c87b82c3fa07` into #479. Historical fami
 ## Combined subsequent-code evidence and investigation scope
 
 Stacked on exact #483 candidate 5df2a3f8bffef46aac3d2688bc37dc541bb6c99c (includes latest filed/civic address changes and in-app original FDA source disclosure). Preserve both scope-aware Product/Network projections and source disclosures; the distinct subsequent-code edge participates in the exact direct product selection in both directions. No FEI expansion, transitive material attribution, new product or ownership assertion. Model tests cover all 30 edges and jurisdiction/mismatch checks. Desktop/mobile browser test verifies exact source details, listing reader, native Back, and retained application selection with two links on the network. Do not integrate scope ahead of independently accepted #483; fresh combined Quality and independent review required.
+
+## Independent review corrections
+
+Addressed all three P2 findings on c11d24b: slash and Unicode letter/mark/number support for actual international register IDs while retaining encoded percent validation, exact membership, duplicate and malformed fragment rejection; both Network regulatory investigation links retain scope; exact historical material reader history ticket restores keyboard focus on native Back from Products and Regulatory. Exhaustive admitted-option round-trip test and targeted Canada/Taiwan and source-focus browser assertions added. Fresh exact CI and review required.
