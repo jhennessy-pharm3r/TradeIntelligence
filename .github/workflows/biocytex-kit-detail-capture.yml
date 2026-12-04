@@ -1,0 +1,24 @@
+name: P0 BioCytex original kit detail capture
+on:
+  push:
+    branches: [pharm3r/p0-biocytex-global-catalogue-bridge-20261204]
+    paths: ['.github/workflows/biocytex-kit-detail-capture.yml','scripts/capture-biocytex-product-details.py','scripts/test-biocytex-product-details.py']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 scripts/test-biocytex-product-details.py
+      - run: python3 scripts/capture-biocytex-product-details.py --output original-evidence/biocytex-kit-detail-receipt.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: biocytex-kit-detail-minimized-receipt
+          path: original-evidence/biocytex-kit-detail-receipt.json
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,14 @@
+import importlib.util,pathlib,unittest
+p=pathlib.Path(__file__).with_name("capture-biocytex-product-details.py")
+s=importlib.util.spec_from_file_location("detail",p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
+class DetailTests(unittest.TestCase):
+    def test_exact_li_anchor_and_disambiguation(self):
+        h=b'<ul><li>7008 <a href="/products-services/catalogue/detail/product/one/">Item</a></li><li>70080 <a href="/products-services/catalogue/detail/product/other/">Other</a></li></ul>'
+        a=m.discover(m.parse(h,"utf-8",m.CATALOG),["7008","7009"])
+        self.assertEqual(a[0]["status"],"exact_unique_detail_locator");self.assertEqual(a[1]["status"],"held_missing_or_multiple_locator")
+    def test_status_requires_reference_and_safe_pdf(self):
+        h=b'<p>Reference</p><p>7008</p><p>Status</p><p>RUO</p><a href="/sites/a.pdf">EN</a><a href="https://example.com/b.pdf">Other</a>'
+        p=m.parse(h,"utf-8",m.CATALOG)
+        self.assertEqual(m.detail(p,"7008")["statusFields"],["RUO"]);self.assertEqual(m.detail(p,"7009")["statusFields"],[])
+        self.assertEqual(len(m.detail(p,"7008")["publisherPdfPointers"]),1)
+if __name__=="__main__":unittest.main()
