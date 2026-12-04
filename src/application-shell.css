@@ -82,7 +82,7 @@
   .frame.app-shell .rail{grid-template-columns:minmax(0,1fr);row-gap:4px;padding-block:8px}
 }
 
-/* Shared secondary navigation: one strip, clear selection, local overflow. */
+/* Shared secondary navigation: keep each destination visible at narrow widths. */
 .frame.app-shell .workspace .app-workspace-nav{display:flex;align-items:center;flex-wrap:wrap;gap:5px;background:var(--app-paper);border:1px solid var(--app-border);border-radius:var(--app-radius);padding:6px;margin:0 0 var(--app-gap);min-width:0;max-width:100%}
 .frame.app-shell .workspace .app-workspace-nav a{display:inline-flex;align-items:center;min-height:34px;padding:7px 11px;border-radius:6px;text-decoration:none;color:var(--app-accent);font:650 13px/1.35 system-ui,sans-serif;white-space:nowrap;flex:none}
 .frame.app-shell .workspace .app-workspace-nav a:hover{background:#e9f3ef}
@@ -90,8 +90,8 @@
 .frame.app-shell .workspace .app-workspace-nav a:focus-visible{outline:2px solid var(--app-accent);outline-offset:2px}
 .frame.app-shell .workspace .reg-source-controls label{font-size:12px;color:var(--app-ink)}
 @media(max-width:900px){
-  .frame.app-shell .workspace .app-workspace-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:6px;margin-bottom:12px}
-  .frame.app-shell .workspace .app-workspace-nav a{font-size:12px;min-height:36px}
+  .frame.app-shell .workspace .app-workspace-nav{margin-bottom:12px}
+  .frame.app-shell .workspace .app-workspace-nav a{font-size:12px;min-height:36px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 }
 @media(max-width:700px){
   .frame.app-shell .workspace form.filters[role=search]{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end}
