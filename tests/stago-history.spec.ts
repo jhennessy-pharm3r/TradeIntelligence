@@ -218,3 +218,66 @@ test('unsupported origin, code and disposition remain explicit instead of showin
   await expect(h.locator('.history-metrics > div').first().locator('strong')).toHaveText('13,239');
  }
 });
+
+for(const width of [320,1440])test('self-contained archive JSON distinguishes reviewed zero from partial zero without changing CSV '+width,async({page,context},testInfo)=>{
+ await page.setViewportSize({width,height:900});
+ await context.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
+ const h=page.getByRole('region',{name:'Historical FDA activity — reported manufacturer identities'});
+ const status=h.getByRole('status',{name:'Selected archive coverage'});
+ const csv=h.getByRole('button',{name:'Export filtered aggregate CSV (rows only)',exact:true});
+ const receipt=h.getByRole('button',{name:'Export rows and coverage (JSON)',exact:true});
+ const group=h.getByRole('group',{name:'Historical archive downloads'});
+ const download=async(button:typeof receipt,filename:string)=>{
+  const event=page.waitForEvent('download');
+  await button.click();
+  const item=await event;
+  expect(item.suggestedFilename()).toBe(filename);
+  return readFileSync((await item.path())!,'utf8');
+ };
+ const json=async()=>JSON.parse(await download(receipt,'stago-upstream-fda-aggregate-with-coverage.json'));
+ const open=(filter:string)=>page.goto('/#/trade?at-stago-history-fei=3005261996&'+filter);
+ const csvName='stago-upstream-fda-aggregate.csv';
+ await open('at-stago-history-year=2021');
+ await expect(status).toContainText('11 of 12 publisher-listed months');
+ await expect(status).toContainText('1 month remains unknown');
+ await group.scrollIntoViewIfNeeded();
+ await group.screenshot({path:testInfo.outputPath('archive-export-options.png')});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ const yearCsv=await download(csv,csvName);
+ const partial=await json();
+ expect(partial.status).toBe('zero-in-reviewed-selection');
+ expect(partial.selected_filters.archive_year).toBe('2021');
+ expect(partial.coverage.listed_months).toHaveLength(12);
+ expect(partial.coverage.reviewed_months).toHaveLength(11);
+ expect(partial.coverage.unknown_months).toEqual(['2021-07']);
+ expect(partial.grouped_row_count).toBe(0);
+ expect(partial.archive_line_observations).toBe(0);
+ expect(partial.rows).toEqual([]);
+ await open('at-stago-history-month=2021-06');
+ const monthCsv=await download(csv,csvName);
+ expect(monthCsv).toBe(yearCsv);
+ expect(monthCsv.trimEnd().split('\r\n')).toHaveLength(1);
+ const full=await json();
+ expect(full.status).toBe('zero-in-reviewed-selection');
+ expect(full.selected_filters.archive_month).toBe('2021-06');
+ expect(full.coverage).toEqual({listed_months:['2021-06'],reviewed_months:['2021-06'],unknown_months:[]});
+ expect(full.rows).toEqual([]);
+ for(const filters of ['at-stago-history-month=2021-07','at-stago-history-month=2027-01',
+                       'at-stago-history-origin=unsupported','at-stago-history-fei=2245451']){
+  await open(filters);
+  await expect(csv).toBeDisabled();
+  await expect(receipt).toBeDisabled();
+ }
+ await h.getByLabel('Reported manufacturer FEI',{exact:true}).selectOption('2245451');
+ const corrected=await json();
+ expect(corrected.archive_line_observations).toBe(57);
+ expect(corrected.grouped_row_count).toBe(25);
+ await page.goto('/#/trade?at-stago-history-year=2021');
+ const observed=await json();
+ expect(observed.status).toBe('observed');
+ expect(observed.coverage.unknown_months).toEqual(['2021-07']);
+ expect(observed.grouped_row_count).toBe(345);
+ expect(observed.rows).toHaveLength(345);
+ expect(observed.rows.reduce((n:number,row:{archive_line_observations:number})=>n+row.archive_line_observations,0)).toBe(1128);
+ expect(observed.archive_line_observations).toBe(1128);
+});
