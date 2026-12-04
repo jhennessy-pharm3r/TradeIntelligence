@@ -78,6 +78,7 @@ export function Product360({release,route,preview,cohortId,cohortTitle,registerT
   const dossierPanel=<div className="portfolio-dossier">
         {!dossiers.length? <section ref={quick.preview} className="portfolio-preview" aria-labelledby="portfolio-preview-title">
           <h3 id="portfolio-preview-title">{search?'No exact dossier in view':'Choose a record to investigate'}</h3>
+          {search&&<p className="product-analytics-note">No exact dossier matches this search with the current filters. Check the identifier or open the register below.</p>}
           {reviewed.length>0?<><p>{cohortTitle} · {reviewed[0].record.cohort==='canonical'?'Published evidence':'Supporting observations'}. Each row is one reviewed source record, not one unique product.</p>
             <ul className="portfolio-preview-list">{reviewed.map(({record,sourceHref})=>{
               const dossier=record.cohort==='canonical'&&selectProduct360(graph,{...route,q:record.sourceIdentifier}).length>0;
@@ -86,7 +87,8 @@ export function Product360({release,route,preview,cohortId,cohortTitle,registerT
                 {dossier?<a href={next} data-product-preview-opener={record.id} onClick={e=>quick.follow(e,record.id)} aria-label={'View dossier for '+record.sourceIdentifier+(record.identityContext?' · '+record.identityContext:'')}>View dossier</a>
                   :<a href={sourceHref} aria-label={'Open evidence for '+record.sourceIdentifier}>View source</a>}</li>;
             })}</ul></>:
-            <p>{search?'No exact dossier matches the current search. Check the identifier or open the register below.':'No reviewed rows can be previewed with these filters. This is not evidence of absence.'}</p>}
+            !search&&<p>No reviewed rows can be previewed with these filters. This is not evidence of absence.</p>}
+          {!search&&<p>Enter an exact catalogue REF, device identifier, or application number to open its dossier.</p>}
           <a href={'#'+registerTarget} onClick={event=>{
             const heading=document.getElementById(registerTarget);if(!heading)return;
             event.preventDefault();heading.focus();
