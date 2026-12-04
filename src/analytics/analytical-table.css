@@ -53,3 +53,8 @@
   .analytical-scroll tbody td {display:grid;grid-template-columns:minmax(0,6.4rem) minmax(0,1fr);gap:.5rem}
   .analytical-scroll tbody td .analytical-field-label {display:block;color:var(--at-muted);font-size:.77rem;font-weight:650}
 }
+
+@media(max-width:530px){
+  .analytical-toolbar>.analytical-sort-wide-mobile {width:100%}
+  .analytical-sort-wide-mobile select {padding-inline:.25rem}
+}

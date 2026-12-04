@@ -18,6 +18,7 @@ type Props = {
   id:string; title:string; rows:readonly AnalyticalRow[]; columns:readonly AnalyticalColumn[];
   facets?:readonly AnalyticalFacet[]; scope:AnalyticalScope;
   empty?:string;
+  wideMobileSort?:boolean;
 };
 const noFacets:readonly AnalyticalFacet[]=[];
 const scopeLabels={canonical:'Published evidence',supporting:'Supporting observations',candidate:'Unverified candidates',context:'Context only'};
@@ -28,7 +29,7 @@ function download(filename:string,bytes:string,type:string){
   window.setTimeout(()=>URL.revokeObjectURL(url),15_000);
 }
 
-export function AnalyticalTable({id,title,rows,columns,scope,facets=noFacets,empty}:Props){
+export function AnalyticalTable({id,title,rows,columns,scope,facets=noFacets,empty,wideMobileSort}:Props){
   const uid=useId();
   const observedHash=useAnalyticalHash();
   const [pendingHash,setPendingHash]=useState('');
@@ -85,14 +86,14 @@ export function AnalyticalTable({id,title,rows,columns,scope,facets=noFacets,emp
           <option value="">All</option>{f.options.map(o=><option key={o.key} value={o.key}>{o.label}</option>)}
         </select>
       </label>)}
-      <label className="analytical-sort-control">Sort by
+      <label className={wideMobileSort?"analytical-sort-control analytical-sort-wide-mobile":"analytical-sort-control"}>Sort by
         <select value={view.sort?view.sort.key+':'+view.sort.direction:''} onChange={e=>{
           const value=e.currentTarget.value;const [key,direction]=value.split(':');
           patch({sort:key?{key,direction:direction==='desc'?'desc':'asc'}:null,page:1});
         }}>
           <option value="">Source order</option>{columns.flatMap(c=>[
-            <option key={c.key+'-asc'} value={c.key+':asc'}>{c.label} ↑</option>,
-            <option key={c.key+'-desc'} value={c.key+':desc'}>{c.label} ↓</option>,
+            <option key={c.key+'-asc'} value={c.key+':asc'}>{c.sortOptionLabel??c.label} ↑</option>,
+            <option key={c.key+'-desc'} value={c.key+':desc'}>{c.sortOptionLabel??c.label} ↓</option>,
           ])}
         </select>
       </label>

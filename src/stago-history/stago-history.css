@@ -2,3 +2,6 @@
 .history-metrics-unknown strong{font-size:18px}
 
 .history-exports{display:flex;gap:8px;flex-wrap:wrap;max-width:100%}
+
+/* Leave room for the date and its coverage qualifier; wrap rather than crop. */
+.history-filters>.history-archive-month{min-width:min(100%,13.75rem)}
