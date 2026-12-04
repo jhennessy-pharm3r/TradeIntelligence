@@ -2,7 +2,7 @@
 
 ## December 4 — P0 Tcoag multilingual catalogue reconciliation (source-only candidate)
 
-- 70 distinct scoped identifiers across 181 indexed page witnesses; 51 witnessed in both editions. 2 with exact literal source candidates, 68 without. Preserve AK Calibrant 5010004 versus T5010004 discrepancy and Qualiris/related-mention scope. [Lane](docs/lanes/p0-tcoag-catalogue-editions.md). Native capture and independent review outstanding. No new runtime claims. Vietnam original source acquisition failure verified as URLError, not source absence. Existing Stago-only publication handled by release train.
+- 70 distinct scoped identifiers across 181 indexed page witnesses; 51 witnessed in both editions. 2 with exact literal source candidates, 68 without. Preserve AK Calibrant 5010004 versus T5010004 discrepancy and Qualiris/related-mention scope. [Lane](docs/lanes/p0-tcoag-catalogue-editions.md). Native original capture 47350492419 succeeded: 181/181 seeded witnesses, all 70 references in both PDFs, 254 total code/page pairs. Independently verified artifact fingerprint. Independent review and rights outstanding. No new runtime claims. Vietnam original source acquisition failure verified as URLError, not source absence. Existing Stago-only publication handled by release train.
 
 ## December 4, 13:53 UTC — Stago-only candidate merged; exact release checks underway
 

@@ -10,3 +10,7 @@ The same AK Calibrant is shown as `5010004` in the product table (page index 12)
 - Native original-byte capture checks both official URLs, fingerprints, expected pages and bounded exact identifiers, discovers additional token candidates only. Rights, visual row-level verification and independent review remain outstanding; no runtime admission or release claim.
 
 Related active work: #449 US/Canada Tcoag register boundary, #451 historical Vietnam, #450 original UDI crosswalk, #453 HemoSonics. Vietnam #451 first original-capture run 47349677214 failed with URLError, verified retained artifact 15848472506 ZIP SHA-256 d148b4c6ac6b6d28aa3f15fe7474719e6b5ccb4e36c41c0fc6a484fcc1ab58dc. Do not treat network failure as absence.
+
+## Native original-byte verification
+
+Run [47350492419](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47350492419) succeeded after installing Poppler. Independently downloaded [artifact 15850297761](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47350492419/artifacts/15850297761), verified ZIP SHA-256, CRC and inner JSON digest. [Compact receipt](../audits/tcoag-catalogue-original-receipt-2026-12-04.json): 118/118 English and 63/63 Spanish seeded page witnesses; all 70 investigated refs occur in both originals, identical 127 code/page pairs per edition (254 total; 73 additional page witnesses). H02000 held as possible prefix of H02000 PACK. Original page text is not table-row identity. Independent row-level visual, rights, and exact code review remain required. No runtime admission.

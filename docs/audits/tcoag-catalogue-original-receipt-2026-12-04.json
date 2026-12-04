@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "scope": "Original-byte and text-layer code/page witnesses only; no table-row identity, rights clearance, current sale, owner, manufacturer or unique SKU conclusion. All product links held.",
+  "workflow": {
+    "run": 47350492419,
+    "head": "e43a6bf7d3f3449ec5920c7c760edb2a762c9587",
+    "artifact": 15850297761,
+    "zipSha256": "75b388acafd613e73af28f4be21d87bb7dc822eb822f737d5725b4e066f32f89",
+    "memberSha256": "2d528b2204a39f56441a9d2b88295995bd4c47ca78427cbadf58258dd6654f71",
+    "zipCrc": "passed",
+    "nativeFixtures": "3/3 passed"
+  },
+  "sources": [
+    {
+      "edition": "en-2024",
+      "url": "https://www.tcoag.com/fileadmin/user_upload/PDF/Reagents/Catalogue_TCoag_2024-Web.pdf",
+      "bytes": 7747544,
+      "sha256": "48282018996a51a4beb075b56b33313b370a45482e88591294ac20b52f52c2fa",
+      "pageCount": 32,
+      "seededExpected": 118,
+      "seededPageMatches": 118
+    },
+    {
+      "edition": "es-2024",
+      "url": "https://www.tcoag.com/fileadmin/user_upload/PDF/Reagents/Catalogue_TCoag_ES_Web_2024.pdf",
+      "bytes": 7891594,
+      "sha256": "9f2a650a5aa1a8345edd48d40baee1ed46b57c2abd4744e30a7840a3566d4a75",
+      "pageCount": 32,
+      "seededExpected": 63,
+      "seededPageMatches": 63
+    }
+  ],
+  "identicalKnownRefPageMapBothEditions": {
+    "50705": [
+      20
+    ],
+    "242360": [
+      24
+    ],
+    "626065": [
+      24
+    ],
+    "838830": [
+      26
+    ],
+    "852015": [
+      26
+    ],
+    "5010004": [
+      12
+    ],
+    "01044": [
+      16
+    ],
+    "01045": [
+      16
+    ],
+    "626060-01": [
+      24
+    ],
+    "B01000": [
+      28
+    ],
+    "DTF": [
+      24
+    ],
+    "DTW": [
+      24
+    ],
+    "G05000": [
+      26
+    ],
+    "H02000 PACK": [
+      24
+    ],
+    "N04000PACK": [
+      26
+    ],
+    "T1103": [
+      5,
+      17
+    ],
+    "T1104": [
+      5,
+      17
+    ],
+    "T1201": [
+      6,
+      17
+    ],
+    "T1203": [
+      6,
+      17
+    ],
+    "T1204": [
+      6,
+      17
+    ],
+    "T1205": [
+      6,
+      17
+    ],
+    "T1212": [
+      6,
+      17
+    ],
+    "T1301": [
+      7,
+      17
+    ],
+    "T1302": [
+      7,
+      17
+    ],
+    "T1411": [
+      7,
+      17
+    ],
+    "T1414": [
+      7,
+      17
+    ],
+    "T1502": [
+      8,
+      17
+    ],
+    "T1505": [
+      8,
+      17
+    ],
+    "T1507": [
+      8,
+      17
+    ],
+    "T1508": [
+      8,
+      17
+    ],
+    "T1509": [
+      8,
+      17
+    ],
+    "T1510": [
+      8,
+      17
+    ],
+    "T1511": [
+      8,
+      17
+    ],
+    "T1512": [
+      8,
+      17
+    ],
+    "T1604": [
+      10,
+      17
+    ],
+    "T1605": [
+      10,
+      17
+    ],
+    "T1607": [
+      10,
+      17
+    ],
+    "T1608": [
+      10,
+      17
+    ],
+    "T1901": [
+      7,
+      8,
+      17
+    ],
+    "T1902": [
+      6,
+      8,
+      17
+    ],
+    "T1903": [
+      8,
+      17
+    ],
+    "T2602": [
+      11,
+      17
+    ],
+    "T2608": [
+      8
+    ],
+    "T3101": [
+      9,
+      17
+    ],
+    "T3104": [
+      9,
+      17
+    ],
+    "T4101": [
+      13,
+      14,
+      17
+    ],
+    "T4102": [
+      13,
+      14,
+      17
+    ],
+    "T4104": [
+      13,
+      14,
+      17
+    ],
+    "T4111": [
+      13,
+      17
+    ],
+    "T4203": [
+      10,
+      13,
+      14,
+      17
+    ],
+    "T4303": [
+      9,
+      13
+    ],
+    "T4304": [
+      9,
+      13,
+      14,
+      17
+    ],
+    "T4305": [
+      9,
+      13,
+      14,
+      17
+    ],
+    "T4306": [
+      9,
+      13,
+      14,
+      17
+    ],
+    "T5010004": [
+      17
+    ],
+    "T5102": [
+      12,
+      17
+    ],
+    "T5104": [
+      7,
+      12,
+      17
+    ],
+    "T5105": [
+      12,
+      17
+    ],
+    "T6002": [
+      19
+    ],
+    "T6003": [
+      18,
+      19
+    ],
+    "T6004": [
+      18,
+      19
+    ],
+    "T6007": [
+      19
+    ],
+    "T6008": [
+      19
+    ],
+    "T6010": [
+      19
+    ],
+    "Z01000": [
+      26
+    ],
+    "Z04050": [
+      24
+    ],
+    "Z05100": [
+      26
+    ],
+    "Z05111": [
+      26
+    ],
+    "Z09160": [
+      26
+    ],
+    "Z09165": [
+      26
+    ]
+  },
+  "extraPatternTokenCandidates": [
+    {
+      "token": "H02000",
+      "pageIndex": 24,
+      "editions": [
+        "en-2024",
+        "es-2024"
+      ],
+      "disposition": "held prefix candidate of H02000 PACK; no separate product assumed"
+    }
+  ],
+  "summary": {
+    "seededWitnesses": 181,
+    "verifiedSeededWitnesses": 181,
+    "distinctScopedRefs": 70,
+    "refsInBothEditions": 70,
+    "codePagePairsPerEdition": 127,
+    "allCodePagePairs": 254,
+    "additionalPageWitnesses": 73,
+    "additionalIndependentRefs": 0
+  }
+}
