@@ -1,5 +1,24 @@
 # Next phase status — operational resume tracker
 
+## December 4 — owner-directed Stago-only client-readiness reset (new implementation priorities)
+
+Latest verified runtime `8bd8ee57399845cd2338bb280247868dbd1837cf`, manifest `f309b17b67954afb946911461497241fb6b37d60a556f05cf45128bc61362868`; [Quality 47319262424](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47319262424) passed 460 model / 587 Chromium / 11 Firefox (2 optional model skips). [Publication 47320702880](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47320702880) package, deploy and final live map jobs all succeeded; HTTPS root and 11 manifest assets matched. Prior “publication pending” entry is historical. Review: 19 routes, desktop/mobile exact build and [actual hosted map captures](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47320702880/artifacts/15831978758). No new runtime changes in this guide update.
+
+**Latest owner direction — 2026-12-04: Stago-only client edition.** [STAGO_CLIENT_READINESS.md](STAGO_CLIENT_READINESS.md) is the controlling scope, client experience and implementation sequence. Build on the existing application, not a restart. Include only Stago group products and evidence-supported relationships to its entities, facilities, materials, trade and regulatory exposure. Remove unrelated manufacturers, products, general Market Intelligence datasets/routes and generic examples from the published runtime, search and exports. Regulatory and tariff references are contextual to Stago investigations only. Preserve historical evidence, upstream source/research artifacts and reusable infrastructure; do not confuse keeping repository history with shipping unrelated datasets. Where earlier requirements call for broad industry/market dashboards or generic examples, this directive supersedes those requirements, not public-only, provenance, independent review, privacy or exact release gates.
+
+| Batch | State at directive | Next |
+| --- | --- | --- |
+| S0 scope isolation | NOT STARTED | Inventory, admit/hold/exclude and remove unrelated public runtime assets/routes/search/exports; preserve Stago parity |
+| S1 navigation/overview | NOT STARTED | Eight sections, clear client language and progressive disclosure |
+| S2 Product 360 | IN PROGRESS (existing readers) | Unified product master, exact variants and evidence |
+| S3 materials/assessment | IN PROGRESS (source matrix, historical evidence) | Original SDS/IFU, exact material roles, contextual rules and bounded assessments |
+| S4 organization/facilities | IN PROGRESS (existing roster/Atlas) | Dated entity hierarchy and facility 360, address vs site |
+| S5 trade | IN PROGRESS (existing archive cohorts) | Missing months, candidate FEIs, dedup, single coverage metric |
+| S6 partners/reports | IN PROGRESS (limited evidence) | Verified external roles and client reports |
+| S7 verification | IN PROGRESS (public demo verified) | Scoped regression, screenshots, client comprehension and remaining manual gates |
+
+Next: claim S0/S1 and coordinate with active lanes. General Market-only #369 is not a release priority under the new scope; preserve evidence/review holds for #279/#281/#284 and other drafts. Use [STAGO_CLIENT_READINESS.md](STAGO_CLIENT_READINESS.md) for exact acceptance and resume prompt. Do not claim scope changes already implemented. [Owner-scope coordination receipt](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7410859882).
+
 ## December 4 morning review — eligible overnight queue consolidated on main (publication pending)
 
 Last verified live `ab20ad04ec9dbdbc9cdb933c5f5024d361dc2b9a` / manifest `3117f2681af8ee03b75c7f1ddd0d73a67b40e995e55f0bddd9d5a9568df92e7c`; [publication 47300248305](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47300248305) deploy log matched HTTPS root and all 11 manifest assets. Downloaded actual hosted Atlas ZIP 15823468753, SHA-256 `42697f272303b964e8f5490c446765e89125855b7a6ef6b6ae7bd69c93e02c8d`, CRC passed, all seven screenshots inspected. Five settled/vector-positive views (57/3944/1459/347/50 visible features respectively), manufacturer drill-through, 90 provider requests and zero unexpected.

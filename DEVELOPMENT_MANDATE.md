@@ -1,5 +1,7 @@
 # Pharm3r Global Trade & Regulatory Intelligence — permanent execution mandate
 
+**Latest owner direction — 2026-12-04: Stago-only client edition.** [STAGO_CLIENT_READINESS.md](STAGO_CLIENT_READINESS.md) is the controlling scope, client experience and implementation sequence. Build on the existing application, not a restart. Include only Stago group products and evidence-supported relationships to its entities, facilities, materials, trade and regulatory exposure. Remove unrelated manufacturers, products, general Market Intelligence datasets/routes and generic examples from the published runtime, search and exports. Regulatory and tariff references are contextual to Stago investigations only. Preserve historical evidence, upstream source/research artifacts and reusable infrastructure; do not confuse keeping repository history with shipping unrelated datasets. Where earlier requirements call for broad industry/market dashboards or generic examples, this directive supersedes those requirements, not public-only, provenance, independent review, privacy or exact release gates.
+
 **Owner direction:** 2026-12-03. **Priority:** integrated deduplicated data and all-page UX/performance; all available Stago group import/product/facility coverage; release-first verified publication.
 **Repository:** https://github.com/jhennessy-pharm3r/TradeIntelligence
 **Live:** https://jhennessy-pharm3r.github.io/TradeIntelligence/

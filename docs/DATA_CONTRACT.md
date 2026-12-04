@@ -1,5 +1,7 @@
 # Canonical public intelligence contract (v0.1 proposal)
 
+**Stago-only public projection (owner scope 2026-12-04):** [STAGO_CLIENT_READINESS.md](../STAGO_CLIENT_READINESS.md) governs release admission. Each source record has a typed disposition (admitted Stago fact, supporting Stago evidence, Stago candidate, contextual rule/reference, out-of-scope research), with source grain, rights, dates and reasons. Keep unrelated raw/source research outside the published package and exclude it from route/search/filter/metric/export projections. Products require evidenced Stago identity/relationship; candidates remain separate. Do not conflate a general-market record or contextual regulation with Stago activity. Preserve immutable provenance and stable IDs across the scope migration.
+
 Stable IDs across releases, immutable source records, normalized entities and independently typed relationships. Use separate public release manifest with schema version, release ID, organization ID, creation/retrieval timestamps, source vintages, upstream pinned commit/path/hash, build command, per-table counts, accepted/rejected/deduped counts and explicit coverage. Record hash algorithm and actual digest; do not fabricate hashes. Do not load moving main into deployed browser.
 
 ## Canonical tables
