@@ -1,3 +1,4 @@
+import {Product360} from './Product360';
 import {useEffect,useMemo,useRef,type ReactNode} from 'react';
 import {routeHref,type Claim,type Release,type Route} from './model';
 import {analyticalFacets,analyticalSelection,parseAnalysisView,type AnalyticalColumn,
@@ -122,7 +123,7 @@ export function ProductAnalytics({release,route}:Props){
   const decision=cohorts.find(c=>c.id==='decision');
   const docs=decision?view.documentContext.auditedDecisionReferences.filter(id=>decision.filtered.some(row=>row.cells.identifier===id)).length:0;
   const tableTitle=active?active.title+' register':'Selected cohort';
-  return <section className="product-analytics" aria-labelledby="product-analytics-title">
+  return <><Product360 release={release} route={route}/><section className="product-analytics" aria-labelledby="product-analytics-title">
     <header>
       <p className="kicker">PRODUCT COVERAGE</p>
       <h2 id="product-analytics-title">Product identity and registration evidence</h2>
@@ -173,5 +174,5 @@ export function ProductAnalytics({release,route}:Props){
         <p>The separate SDS index check does not support searching by product or evidence jurisdiction here.</p>}
       <p>Only a reviewed ordinary-equipment and software slice is plotted. Unverified associations, other records and restricted content are not charted. A shared trade name is not a family, model, material or legal entity match across regulators. No coverage of complete company inventory or any current authorization is claimed.</p>
     </details>
-  </section>;
+  </section></>;
 }
