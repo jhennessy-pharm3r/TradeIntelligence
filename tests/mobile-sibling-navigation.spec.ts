@@ -21,24 +21,19 @@ async function expectWholeNavigation(nav:Locator,linkCount:number){
   for(const [label,visible] of result.links)expect(visible,label??'Workspace').toBe(true);
 }
 
-for(const width of [320,390,768,1440])test(`all Market destinations are readable without sideways scrolling at ${width}px`,async({page},testInfo)=>{
+for(const width of [320,390,768,1440])test(`retired Market links present an accessible Stago return at ${width}px`,async({page},testInfo)=>{
   await page.setViewportSize({width,height:900});
   await page.goto('/#/market?origin=IN&period=2026-08');
-  const nav=page.getByRole('navigation',{name:'Market workspaces',exact:true});
-  await expect(nav.getByRole('link',{name:'Overview',exact:true})).toHaveAttribute('aria-current','page');
-  await expectWholeNavigation(nav,7);
-  if(width===320||width===1440)await nav.screenshot({path:testInfo.outputPath(`market-navigation-${width}.png`)});
-  if(width===320){
-    // Measure text geometry under a larger system-font surrogate as well.
-    await page.addStyleTag({content:'.app-workspace-nav a{font-family:"DejaVu Sans",sans-serif!important;font-size:16px!important}'});
-    await expectWholeNavigation(nav,7);
-  }
-  await nav.getByRole('link',{name:'Line explorer',exact:true}).press('Enter');
-  const filter=new URLSearchParams(new URL(page.url()).hash.split('?')[1]);
-  expect(Object.fromEntries(filter)).toEqual({origin:'IN',period:'2026-08',view:'records'});
-  await expect(nav.getByRole('link',{name:'Line explorer',exact:true})).toHaveAttribute('aria-current','page');
+  await expect(page.getByRole('heading',{name:'Market view retired',level:1})).toBeVisible();
+  await expect(page.getByRole('navigation',{name:'Market workspaces',exact:true})).toHaveCount(0);
+  const main=page.locator('main');
+  await expect(main.locator('a[href="#/products"]')).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  if(width===320||width===1440)await page.screenshot({path:testInfo.outputPath(`retired-market-${width}.png`)});
+  await main.locator('a[href="#/products"]').press('Enter');
+  await expect(page).toHaveURL('/#/products');
   await page.goBack();
-  await expect(nav.getByRole('link',{name:'Overview',exact:true})).toHaveAttribute('aria-current','page');
+  await expect(page.getByRole('heading',{name:'Market view retired',level:1})).toBeVisible();
 });
 
 test('both Tariff destinations are fully visible and maintain native history at 320px',async({page})=>{

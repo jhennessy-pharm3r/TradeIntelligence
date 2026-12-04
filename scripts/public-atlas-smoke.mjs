@@ -115,6 +115,28 @@ async function runSmoke(){
       await page.screenshot({path:resolve(output,'market-manufacturer-mobile.png')});
       evidence.market={tier:'reviewed-upstream',cohort:291602,india:57765,manufacturerDrillThrough:true};
     }
+    if(manifest.assetProfile==='market-free-online-atlas-v1'){
+      const retired=['market-index.json','market-2026-08.json','market-2026-09.json','market-2026-10.json','market-ndc-index.json'];
+      const responses=[];
+      for(const name of retired){
+        assert(!Object.hasOwn(manifest.assets,'data/'+name),'Retired asset in manifest: '+name);
+        const response=await fetch(base+'data/'+name,{headers:{accept:'application/json'},redirect:'manual',cache:'no-store'});
+        assert([404,410].includes(response.status),'Retired asset still accessible: '+name+' HTTP '+response.status);
+        responses.push({name,status:response.status});
+        await response.body?.cancel();
+      }
+      for(const width of [1440,390]){
+        await page.setViewportSize({width,height:900});
+        await page.goto(base+'#/market?view=registry&origin=IN&fei=3009530424',{waitUntil:'domcontentloaded'});
+        await page.getByRole('heading',{name:'Market view retired',level:1}).waitFor();
+        assert.equal(await page.locator('main').getByRole('search').count(),0);
+        assert.equal(await page.getByRole('navigation',{name:'Market workspaces'}).count(),0);
+        assert.equal(await page.locator('main a[href="#/products"]').count(),1);
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Retired market overflow');
+        await page.screenshot({path:resolve(output,'retired-market-'+width+'.png')});
+      }
+      evidence.retiredMarket={assets:responses,desktop:true,mobile:true};
+    }
     assert(evidence.providerRequests>0,'No real provider requests');
     assert.deepEqual(evidence.unexpectedRequests,[],'Unexpected map network requests');
     await context.close();

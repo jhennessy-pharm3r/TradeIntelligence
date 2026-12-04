@@ -14,8 +14,8 @@ for(const width of [320,390])test(`primary rail presents complete starting short
   const nav=page.getByRole('navigation',{name:'Main navigation',exact:true});
   const picker=page.getByRole('combobox',{name:'Go to section',exact:true});
   await expect(picker).toHaveValue('trade');
-  await expect(picker.locator('option')).toHaveCount(12);
-  await expect(nav.getByRole('link')).toHaveCount(12);
+  await expect(picker.locator('option')).toHaveCount(11);
+  await expect(nav.getByRole('link')).toHaveCount(11);
   await expect.poll(()=>nav.evaluate(scan)).toMatchObject({leadingFragment:false,activeFits:true});
   await page.locator('.app-shell .rail').screenshot({path:info.outputPath(`shortcuts-${width}.png`)});
   const more=page.getByRole('button',{name:'Show more section shortcuts'});
@@ -56,7 +56,7 @@ test('desktop keeps the complete vertical primary rail without shortcut scroll c
   await page.goto('/#/trade');
   const nav=page.getByRole('navigation',{name:'Main navigation',exact:true});
   await expect(nav).toHaveCSS('display','grid');
-  await expect(nav.getByRole('link')).toHaveCount(12);
+  await expect(nav.getByRole('link')).toHaveCount(11);
   await expect(nav.getByRole('link',{name:'Global trade',exact:true})).toHaveAttribute('aria-current','page');
   await expect(page.getByRole('button',{name:/section shortcuts/})).toHaveCount(0);
   await expect(page.getByRole('combobox',{name:'Go to section'})).toHaveCount(0);

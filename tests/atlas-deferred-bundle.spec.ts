@@ -1,6 +1,6 @@
 import {expect,test,type BrowserContext,type Page,type Route} from '@playwright/test';
 import {readFileSync} from 'node:fs';
-import {assertAssetInventory,SPLIT_PROFILE} from '../scripts/asset-profiles.mjs';
+import {assertAssetInventory,MARKET_FREE_PROFILE} from '../scripts/asset-profiles.mjs';
 
 test.use({storageState:{cookies:[],origins:[]}});
 const manifest=JSON.parse(readFileSync('dist/build-manifest.json','utf8'));
@@ -71,7 +71,7 @@ async function expectFrenchEvidence(page:Page){
 
 const pageErrors=new WeakMap<Page,string[]>();
 test.beforeEach(({page})=>{
-  expect(manifest.assetProfile).toBe(SPLIT_PROFILE);
+  expect(manifest.assetProfile).toBe(MARKET_FREE_PROFILE);
   const errors:string[]=[];
   pageErrors.set(page,errors);
   page.on('pageerror',error=>errors.push(error.message));

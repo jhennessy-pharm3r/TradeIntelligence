@@ -5,6 +5,9 @@ const ndc='data/market-ndc-index.json';
 const dynamic='src/atlas/OnlineAtlasMap.tsx';
 const byPattern=(prefix,ext)=>new RegExp('^assets/'+prefix+'-[A-Za-z0-9_-]+\\.'+ext+'$');
 export const SPLIT_PROFILE='deferred-online-atlas-v1';
+// Earlier split profile remains supported for exact rollback verification.
+export const MARKET_FREE_PROFILE='market-free-online-atlas-v1';
+export const isSplitProfile=profile=>profile===SPLIT_PROFILE||profile===MARKET_FREE_PROFILE;
 const equalKeys=(value,expected)=>!!value&&typeof value==='object'&&!Array.isArray(value)&&exact(Object.keys(value),expected);
 const exact=(a,b)=>a.length===b.length&&new Set(a).size===a.length&&b.every(x=>a.includes(x));
 const exactArray=(a,b)=>Array.isArray(a)&&exact(a,b);
@@ -14,7 +17,7 @@ function matching(paths,stem,ext){
  return found[0];
 }
 export function assertAssetInventory(paths,profile=undefined){
- if(profile!==undefined&&profile!==SPLIT_PROFILE)throw Error('Unknown asset profile');
+ if(profile!==undefined&&!isSplitProfile(profile))throw Error('Unknown asset profile');
  if(!Array.isArray(paths)||paths.some(x=>typeof x!=='string'))throw Error('Expected path array');
  const app=matching(paths,'index','js'),css=matching(paths,'index','css');
  if(profile===undefined){
@@ -24,7 +27,8 @@ export function assertAssetInventory(paths,profile=undefined){
   return {entryJs:app,entryCss:css};
  }
  const vectorJs=matching(paths,'OnlineAtlasMap','js'),vectorCss=matching(paths,'OnlineAtlasMap','css');
- if(!exact(paths,[...base,...market,ndc,app,css,vectorJs,vectorCss]))throw Error('Unexpected vector inventory');
+ const data=profile===MARKET_FREE_PROFILE?base:[...base,...market,ndc];
+ if(!exact(paths,[...data,app,css,vectorJs,vectorCss]))throw Error('Unexpected vector inventory');
  return {entryJs:app,entryCss:css,vectorJs,vectorCss};
 }
 export function verifyViteGraph(graph,n){

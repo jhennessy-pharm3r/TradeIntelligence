@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {existsSync,mkdirSync,mkdtempSync,readdirSync,readFileSync,rmSync,symlinkSync,writeFileSync} from 'node:fs';
 import {dirname,join} from 'node:path';
 import {tmpdir} from 'node:os';
-import {SPLIT_PROFILE,vettedPrototypeIndex} from '../scripts/asset-profiles.mjs';
+import {SPLIT_PROFILE,MARKET_FREE_PROFILE,vettedPrototypeIndex} from '../scripts/asset-profiles.mjs';
 import {prepareReviewedStage} from '../scripts/prepare-reviewed-stage.mjs';
 const entryJs='assets/index-js0.js',entryCss='assets/index-css0.css';
 const vectorJs='assets/OnlineAtlasMap-js1.js',vectorCss='assets/OnlineAtlasMap-css1.css';
@@ -95,4 +95,17 @@ test('stage refuses wrong mode pins and unknown canonical release ID',t=>{
  assert.throws(()=>prepareReviewedStage({...a,mode:'stage',expectedManifest:a.expected}),/parameters/);
  a.manifest.releaseId='integrated-mismatch';a.writeManifest();
  assert.throws(()=>prepareReviewedStage({...a,mode:'stage'}),/Evidence release mismatch/);
+});
+
+test('market-free profile stages exactly six assets and refuses each retired public projection',t=>{
+ const retained=[...base,vectorJs,vectorCss];
+ const a=fixture(t,{paths:retained,profile:MARKET_FREE_PROFILE});
+ const r=prepareReviewedStage({...a,mode:'deploy',expectedManifest:a.expected});
+ assert.equal(r.manifestSha256,a.expected);
+ assert.equal(readdirSync(a.to,{recursive:true,withFileTypes:true}).filter(f=>f.isFile()).length,9);
+ for(const path of [...market,ndc]){
+  const b=fixture(t,{paths:[...retained,path],profile:MARKET_FREE_PROFILE});
+  assert.throws(()=>prepareReviewedStage({...b,mode:'stage'}),/inventory/);
+  assert(!existsSync(b.to));
+ }
 });

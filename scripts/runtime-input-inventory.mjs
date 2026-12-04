@@ -17,13 +17,13 @@ const routeRoots={
   '#/partners':['src/OrganizationStructure.tsx','src/analytics/EvidenceLibraryRegister.tsx','src/PartnerLeadEvidence.tsx'],
   '#/regulation':['src/RegulatoryExposureOverview.tsx','src/FdaRoleScreen.tsx','src/EofInvimaLotNotices.tsx','src/FdaRegistrationReference.tsx','src/MhraPardGuidance.tsx','src/CaLicenceReference.tsx'],
   '#/evidence':['src/analytics/EvidenceLibraryRegister.tsx','src/EvidenceExport.tsx','src/EvidenceGlossary.tsx','src/PartnerLeadEvidence.tsx'],
-  '#/market':['src/market/MarketIntelligence.tsx'],
-  '#/market?view=companies':['src/market/MarketIntelligence.tsx'],
-  '#/market?view=products':['src/market/MarketIntelligence.tsx'],
-  '#/market?view=records':['src/market/MarketIntelligence.tsx'],
-  '#/market?view=atlas':['src/market/MarketIntelligence.tsx','src/atlas/AtlasRenderer.tsx'],
-  '#/market?view=registry':['src/market/MarketRegistry.tsx'],
-  '#/market?view=sources':['src/market/MarketIntelligence.tsx'],
+  '#/market':['src/RetiredMarketView.tsx'],
+  '#/market?view=companies':['src/RetiredMarketView.tsx'],
+  '#/market?view=products':['src/RetiredMarketView.tsx'],
+  '#/market?view=records':['src/RetiredMarketView.tsx'],
+  '#/market?view=atlas':['src/RetiredMarketView.tsx'],
+  '#/market?view=registry':['src/RetiredMarketView.tsx'],
+  '#/market?view=sources':['src/RetiredMarketView.tsx'],
   '#/tariffs':['src/market/TariffCatalogue.tsx'],
   '#/tariff-reference':['src/TradeReference.tsx'],
   '#/material-assessment':['src/material-assessment/MaterialAssessmentWorkspace.tsx'],
@@ -32,6 +32,8 @@ const routeRoots={
 };
 const publicProjections=[
   {path:'public/data/release.json',producer:'scripts/build-integrated-pilot.mjs',consumers:['src/main.tsx'],scope:'canonical public claims and source records'},
+];
+const retiredPublicProjections=[
   {path:'public/data/market-index.json',producer:'scripts/build-market-data.mjs',consumers:['src/market/MarketIntelligence.tsx'],scope:'market index'},
   ...['2026-08','2026-09','2026-10'].map(m=>({path:'public/data/market-'+m+'.json',producer:'scripts/build-market-data.mjs',consumers:['src/market/MarketIntelligence.tsx'],scope:'one pinned market archive shard'})),
   {path:'public/data/market-ndc-index.json',producer:'scripts/build-registry-data.mjs',consumers:['src/market/MarketRegistry.tsx'],scope:'NDC name-match candidate registry'},
@@ -109,7 +111,7 @@ export function buildRuntimeInventory(directory=root){
   const generated=publicProjections.map(p=>({...p,tracked:known.has(p.path),producerTracked:known.has(p.producer),consumerFilesTracked:p.consumers.every(present)}));
   return {schemaVersion:1,scope:'Tracked source dependency inventory; conservative static route roots, not proof of actual per-route loading, ownership, source-row disposition or rights. Computed/network inputs require manual review.',
     entrypoint:'src/main.tsx',sharedRoots,routeInputs,trackedSourceFiles:tracked.filter(p=>p.startsWith('src/')),
-    runtimeReachable:runtime,modules,inputs,publicProjections:generated,unresolved,dynamicSites:dynamicSites.sort((a,b)=>a.path.localeCompare(b.path)||a.line-b.line),
+    runtimeReachable:runtime,modules,inputs,publicProjections:generated,retiredPublicProjections:retiredPublicProjections.map(p=>({...p,tracked:known.has(p.path),producerTracked:known.has(p.producer),consumerFilesTracked:p.consumers.every(present),disposition:'out-of-scope research; excluded from public staging'})),unresolved,dynamicSites:dynamicSites.sort((a,b)=>a.path.localeCompare(b.path)||a.line-b.line),
     counts:{routeVariants:Object.keys(routeInputs).length,trackedInputs:inputs.length,staticRuntimeInputs:inputs.filter(x=>x.reachableFromMain).length,
       trackedSourceFiles:tracked.filter(p=>p.startsWith('src/')).length,runtimeReachable:runtime.length,modules:modules.length,
       unresolvedRuntimeImports:unresolved.filter(x=>x.reachableFromMain).length,publicProjections:generated.length}};

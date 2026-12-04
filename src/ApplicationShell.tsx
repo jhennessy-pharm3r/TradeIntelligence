@@ -8,11 +8,11 @@ export const sections:Record<'overview'|Topic,string>={overview:'Executive brief
 type CompanyPage=Route['page'];
 export type PrimaryPage=CompanyPage|'market'|'tariffs'|'tariff-reference'|PublicWorkspace;
 const companyPages=['overview',...topics] as const;
-const marketPages=['market','tariffs','tariff-reference'] as const;
+const marketPages=['tariffs','tariff-reference'] as const;
 const allResearchWorkspaces=['material-assessment','regulatory-sources'] as const;
 const enterprisePages=companyPages.filter(page=>page!=='regulation'&&page!=='evidence');
-const labels:Record<PrimaryPage,string>={...sections,market:'Global market intelligence',tariffs:'Tariff reference','tariff-reference':'Historical schedules','material-assessment':'Material assessment','regulatory-sources':'Regulatory sources'};
-const scopeFor=(page:PrimaryPage)=>isPublicWorkspace(page)?'Public research':page==='market'?'Global market':page==='tariffs'||page==='tariff-reference'?'Tariff intelligence':'Diagnostica Stago';
+const labels:Record<PrimaryPage,string>={...sections,market:'Market view retired',tariffs:'Tariff reference','tariff-reference':'Historical schedules','material-assessment':'Material assessment','regulatory-sources':'Regulatory sources'};
+const scopeFor=(page:PrimaryPage)=>isPublicWorkspace(page)?'Public research':page==='tariffs'||page==='tariff-reference'?'Tariff intelligence':'Diagnostica Stago';
 
 // Align the leading edge to a complete shortcut while keeping the target visible.
 function showThrough(nav:HTMLElement,target:HTMLElement){
@@ -170,10 +170,11 @@ export function ApplicationShell({active,sectionHref,contextTitle,scopeTitle,sub
     }:undefined}>{labels[page]}</a>;
   return <>
     <a className="skip" href="#content" onClick={e=>{e.preventDefault();document.getElementById('content')?.focus();}}>Skip to content</a>
-    <div className={'frame app-shell'+(active==='market'||active==='tariffs'?' market-active':'')}>
+    <div className={'frame app-shell'+(active==='tariffs'?' market-active':'')}>
       <aside className="rail" aria-label="Workspace">
         <a href={sectionHref('overview')} className="wordmark"><span className="brand-icon" aria-hidden="true">P</span><span>Pharm3r <small>GLOBAL TRADE INTELLIGENCE</small></span></a>
         <label className="section-picker">Go to section<select aria-label="Go to section" data-public-workspace-picker value={active} onChange={e=>pick(e.currentTarget.value as PrimaryPage)}>
+          {active==='market'&&<option value="market" disabled>Market view retired</option>}
           <optgroup label="Company intelligence">{enterprisePages.map(page=><option key={page} value={page}>{labels[page]}</option>)}</optgroup>
           <optgroup label="Global intelligence">{marketPages.map(page=><option key={page} value={page}>{labels[page]}</option>)}</optgroup>
           <optgroup label="Research & assessment">{researchPages.map(page=><option key={page} value={page}>{labels[page]}</option>)}</optgroup>
