@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-for(const width of [320,1440])test('reported-origin map shares archive filters and keeps domestic records separate '+width,async({page,context,baseURL})=>{
+for(const width of [320,1440])test('reported-origin map shares archive filters and keeps domestic records separate '+width,async({page,context,baseURL},info)=>{
  await page.setViewportSize({width,height:900});
  await context.addInitScript(()=>localStorage.setItem('pharm3r-atlas-mode','offline'));
  const external:string[]=[];const origin=new URL(baseURL!).origin;
@@ -14,6 +14,13 @@ for(const width of [320,1440])test('reported-origin map shares archive filters a
  await expect(map.locator('[data-reporting-jurisdiction="US"]')).toHaveCount(1);
  const lines=await map.locator('[data-reported-origin]').evaluateAll(nodes=>[...new Set(nodes.map(n=>n.getAttribute('data-reported-origin')))]);
  expect(lines.sort()).toEqual(['CN','DE','FR','IE','IT','NL','SK','TW']);
+ if(width===320){
+    const frame=await map.boundingBox();
+    expect(frame).not.toBeNull();
+    expect(frame!.height/frame!.width).toBeLessThanOrEqual(.8);
+    expect(frame!.height).toBeGreaterThanOrEqual(128);
+  }
+ await map.screenshot({path:info.outputPath('historical-reporting-offline-'+width+'.png')});
  await panel.getByRole('button',{name:/France · Reported origin/}).press('Enter');
  await expect(history.getByLabel('Reported origin',{exact:true})).toHaveValue('FR');
  await expect(history.locator('.history-table tbody tr').first()).toContainText('France');
@@ -22,6 +29,7 @@ for(const width of [320,1440])test('reported-origin map shares archive filters a
  await history.getByLabel('Reported origin',{exact:true}).selectOption('US');
  await expect(panel.getByRole('status')).toContainText('0 international reporting connections');
  await expect(map.locator('[data-reported-origin]')).toHaveCount(0);
+ await map.screenshot({path:info.outputPath('historical-reporting-offline-domestic-'+width+'.png')});
  await panel.getByRole('button',{name:'Clear reported-origin filter',exact:true}).press('Enter');
  await expect(history.getByLabel('Reported origin',{exact:true})).toHaveValue('');
  await expect(panel.getByRole('button',{name:'Hide reported-origin map',exact:true})).toBeFocused();

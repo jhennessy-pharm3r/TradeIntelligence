@@ -51,6 +51,8 @@ export function OnlineAtlasMap({props,onFailure}:{props:AtlasMapProps;onFailure:
   latest.current=props;failure.current=onFailure;
   const [ready,setReady]=useState(false),[zoom,setZoom]=useState(worldZoom),[owner,setOwner]=useState(false),[full,setFull]=useState(false),[tilesReady,setTilesReady]=useState(false);
   const [visibleVectorFeatures,setVisibleVectorFeatures]=useState(0);
+  // Diagnose actual rendered reporting overlays, not expected source counts.
+  const [renderedOrigins,setRenderedOrigins]=useState(''),[renderedReportingJurisdiction,setRenderedReportingJurisdiction]=useState('');
   useEffect(()=>{
     if(!host.current)return;
     let map:GLMap|undefined,observer:ResizeObserver|undefined,stopped=false,failed=false;
@@ -147,7 +149,15 @@ export function OnlineAtlasMap({props,onFailure}:{props:AtlasMapProps;onFailure:
             if(stopped||failed)return;
             const settled=m.areTilesLoaded()&&vectorIds.some(id=>m.isSourceLoaded(id));
             setTilesReady(settled);
-            if(settled)setVisibleVectorFeatures(m.queryRenderedFeatures().filter(f=>vectorIds.includes(f.source)).length);
+            if(settled){
+               const rendered=m.queryRenderedFeatures();
+               setVisibleVectorFeatures(rendered.filter(f=>vectorIds.includes(f.source)).length);
+               const origins=latest.current.reportedOriginContext?[...new Set(rendered.filter(f=>f.layer.id==='pharm3r-origin-context-lines')
+                 .map(f=>String(f.properties.origin)))].sort().join(','):'';
+               setRenderedOrigins(origins);
+               setRenderedReportingJurisdiction(latest.current.reportedOriginContext&&rendered.some(f=>
+                 f.layer.id==='pharm3r-reporting-context-marker'&&f.properties.jurisdiction==='US')?'US':'');
+             }
           });
         }catch{fail('overlay');}
       });
@@ -175,6 +185,7 @@ export function OnlineAtlasMap({props,onFailure}:{props:AtlasMapProps;onFailure:
       aria-labelledby={props.labelledBy} aria-describedby={props.describedBy}
       data-atlas-renderer="maplibre" data-atlas-ready={ready?'true':'false'} data-atlas-tiles-ready={tilesReady?'true':'false'}
       data-atlas-visible-vector-features={visibleVectorFeatures} data-atlas-zoom={zoom.toFixed(2)}
+       data-atlas-rendered-reporting-origins={renderedOrigins} data-atlas-rendered-reporting-jurisdiction={renderedReportingJurisdiction}
       onFocus={()=>{if(props.workspace)mapRef.current?.scrollZoom.enable();}}
       onBlur={()=>mapRef.current?.scrollZoom.disable()}/>
     <div className="atlas-map-actions" aria-label="Map viewport controls">
