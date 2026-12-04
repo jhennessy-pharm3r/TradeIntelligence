@@ -1,6 +1,7 @@
 import type {Release} from './model';
 import {materialEvidence} from './material-evidence';
 import {reagentRoles,reagentRows} from './material-assessment/fda-reagent-evidence';
+import {historicalReviewHref} from './historical-reagent-links';
 import type {InvestigationDimension,InvestigationIndex,ResolvedInvestigationScope} from './stago-investigation-scope';
 import './investigation-scope.css';
 
@@ -42,13 +43,13 @@ export function InvestigationMaterialEvidence({release,scope,keepHref}:{
     <h2 id="investigation-material-heading">Material evidence in this investigation</h2>
     <p>Historical and indexed observations are separate. Neither establishes current composition, sourcing, shipments or regulatory applicability.</p>
     {!historical.length&&!indexed.length?<p>No exact material observations are linked to this selection.</p>:<ul className="records">
-      {historical.map(row=><li key={row.id}><a href={row.source_url} target="_blank" rel="noreferrer">
+      {historical.map(row=><li key={row.id}><a href={historicalReviewHref(row.decision_id,row.id)??undefined}>
         <div><small>Historical source · {row.product_family} · {reagentRoles[row.association_role]}</small><strong>{row.material_name}</strong></div>
-        <span>{row.decision_id} · {row.source_locator.split(' · ')[0]} ↗</span></a></li>)}
+        <span>{row.decision_id} · {row.source_locator.split(' · ')[0]} · Open reviewed record ↗</span></a></li>)}
       {indexed.map(row=>row.detail&&<li key={row.id}><a href={keepHref(row.detail.href)}>
         <div><small>Official index · {row.cells.product} · REF {row.cells.ref}</small><strong>{row.cells.material} · {row.cells.component}</strong></div>
         <span>Open evidence ↗</span></a></li>)}
     </ul>}
-    <p>Search and evidence jurisdiction apply to the published findings separately, not to these exact supporting source observations.</p>
+    <p>Open a reviewed record in its own source view; use Back to return to this selection. Search and evidence jurisdiction apply to published findings separately, not to these exact supporting observations.</p>
   </section>;
 }

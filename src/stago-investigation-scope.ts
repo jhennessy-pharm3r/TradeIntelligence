@@ -91,7 +91,7 @@ export type InvestigationIndex={
   options:Readonly<Record<InvestigationDimension,readonly InvestigationOption[]>>;
   byId:Readonly<Record<InvestigationDimension,ReadonlyMap<string,Readonly<{option:InvestigationOption;ids:InvestigationIDs}>>>>;
 };
-const productNodes:ReadonlySet<NodeKind>=new Set(['catalogue-ref','reported-ref','listing-ref','application','device-id','international-register','listing']);
+const productNodes:ReadonlySet<NodeKind>=new Set(['catalogue-ref','reported-ref','listing-ref','application','device-id','international-register','listing','historical-review']);
 // Never include a refusal at the next FEI hop, or an unrelated product at that FEI.
 const productEdges:ReadonlySet<LinkKind>=new Set(['ref-edition','ref-document','ref-role','ref-indexed-material','di-reported-ref','listing-application-primary-code','listing-reported-ref']);
 const enc=encodeURIComponent;
@@ -120,12 +120,34 @@ export function buildInvestigationIndex(release:Release,graph:Product360Graph):I
     const claim=canonicalByNode.get(node.id);
     if(claim)ids.canonicalClaimIds.add(claim);
     if(node.kind==='material'&&node.id.startsWith('material:'))ids.indexedObservationIds.add(node.id.slice('material:'.length));
+    if(node.kind==='historical-material'&&node.id.startsWith('historical-material:'))ids.historicalObservationIds.add(node.id.slice('historical-material:'.length));
   };
   const addDirect=(ids:WritableIDs,node:EvidenceNode,kinds:ReadonlySet<LinkKind>)=>{
     for(const edge of graph.adjacency.get(node.id)??[]){
       if(!kinds.has(edge.kind))continue;
       const other=graph.nodes.get(edge.from===node.id?edge.to:edge.from);
       if(other)addGraph(ids,other);
+    }
+  };
+  // Reuse the exact typed historical evidence path without sibling bleed.
+  const byObservation=new Map(reagentRows.map(row=>[row.id,row]));
+  const addHistoricalObservation=(ids:WritableIDs,rowId:string)=>{
+    const row=byObservation.get(rowId);
+    const observation=graph.nodes.get('historical-material:'+rowId);
+    if(!row||observation?.kind!=='historical-material')return;
+    const review=graph.nodes.get('historical-review:'+row.decision_id);
+    if(review?.kind!=='historical-review'||!(graph.adjacency.get(observation.id)??[]).some(e=>
+      e.kind==='review-historical-material'&&e.from===review.id&&e.to===observation.id))return;
+    addGraph(ids,observation);addGraph(ids,review);
+    addDirect(ids,review,new Set<LinkKind>(['application-reviewed-document']));
+  };
+  const addHistoricalReview=(ids:WritableIDs,review:EvidenceNode)=>{
+    if(review.kind!=='historical-review')return;
+    addGraph(ids,review);
+    for(const edge of graph.adjacency.get(review.id)??[]){
+      if(edge.kind!=='review-historical-material'||edge.from!==review.id)continue;
+      const observation=graph.nodes.get(edge.to);
+      if(observation?.kind==='historical-material')addHistoricalObservation(ids,observation.identifier);
     }
   };
   for(const n of graph.nodes.values()){
@@ -139,6 +161,14 @@ export function buildInvestigationIndex(release:Release,graph:Product360Graph):I
     if(n.anchor&&productNodes.has(n.kind)){
       const ids=add('product',n.id,n.label+' · '+n.identifier+' · '+nodeLabels[n.kind],'exact-product-360-record',contextNote);
       addGraph(ids,n);addDirect(ids,n,productEdges);
+      if(n.kind==='historical-review')addHistoricalReview(ids,n);
+      if(n.kind==='application'){
+        for(const edge of graph.adjacency.get(n.id)??[]){
+          if(edge.kind!=='application-reviewed-document'||edge.from!==n.id)continue;
+          const review=graph.nodes.get(edge.to);
+          if(review?.kind==='historical-review')addHistoricalReview(ids,review);
+        }
+      }
     }
   }
   for(const claim of release.claims){
@@ -171,11 +201,11 @@ export function buildInvestigationIndex(release:Release,graph:Product360Graph):I
   for(const row of reagentRows){
     const family=add('product','historical-family:'+row.decision_id+':'+enc(row.product_family),
       row.product_family+' · '+row.decision_id+' · historical family','reviewed-historical-family',
-      'A source-named historical family, not a current REF, UDI, or verified graph connection.');
-    family.historicalObservationIds.add(row.id);
+      'A source-named historical family linked only to its reviewed historical observations, not a current REF, UDI or formulation.');
+    family.historicalObservationIds.add(row.id);addHistoricalObservation(family,row.id);
     const observation=add('material','historical-observation:'+row.id,row.material_name+' · '+reagentRoles[row.association_role]+' · '+row.product_family,
       'reviewed-historical-observation','Exact reviewed FDA source observation. Role is recorded as stated, not projected to current products or legal applicability.');
-    observation.historicalObservationIds.add(row.id);
+    observation.historicalObservationIds.add(row.id);addHistoricalObservation(observation,row.id);
   }
   return {byId:options,options:{company:sorted('company'),product:sorted('product'),material:sorted('material')}};
   function sorted(d:InvestigationDimension){return [...options[d].values()].map(x=>x.option)

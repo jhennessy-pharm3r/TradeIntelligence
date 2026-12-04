@@ -108,13 +108,28 @@ test('historical FDA material roles can intersect only within the exact historic
   assert.match(ufh.label,/Measured analyte/);
   const resolved=resolve({product:product.id,material:bovine.id});
   assert.deepEqual([...resolved.ids.historicalObservationIds],['anti-xa-factor']);
-  assert.equal(resolved.ids.graphNodeIds.size,0);
+  const reviewId='historical-review:K111822',appId='application:K111822';
+  const baseIds=[reviewId,...(graph.edges.some(e=>e.kind==='application-reviewed-document'&&e.from===appId&&e.to===reviewId)?[appId]:[])];
+  assert.deepEqual([...resolved.ids.graphNodeIds].sort(),[...baseIds,'historical-material:anti-xa-factor'].sort());
+  const scoped=projectInvestigationGraph(graph,resolved);
+  assert(scoped.edges.some(e=>e.kind==='review-historical-material'&&e.from===reviewId&&e.to==='historical-material:anti-xa-factor'));
+  assert(!scoped.nodes.has('historical-material:anti-xa-ufh'));
+  assert(!scoped.nodes.has('historical-review:K061805'));
+  const byReview=resolve({product:reviewId,material:bovine.id});
+  assert.deepEqual([...byReview.ids.graphNodeIds].sort(),[...resolved.ids.graphNodeIds].sort());
+  assert.deepEqual([...byReview.ids.historicalObservationIds],['anti-xa-factor']);
+  if(baseIds.includes(appId)){
+    const byApp=resolve({product:appId,material:bovine.id});
+    assert.deepEqual([...byApp.ids.graphNodeIds].sort(),[...resolved.ids.graphNodeIds].sort());
+    assert.deepEqual([...byApp.ids.historicalObservationIds],['anti-xa-factor']);
+  }
   assert.equal(resolved.ids.canonicalClaimIds.size,0);
   assert.equal(resolved.ids.indexedObservationIds.size,0);
   assert.equal(resolve({product:'catalogue-ref:stago:00801',material:bovine.id}).noMatches,true);
   const analyte=resolve({product:product.id,material:ufh.id});
   assert.deepEqual([...analyte.ids.historicalObservationIds],['anti-xa-ufh']);
-  assert.equal(analyte.ids.graphNodeIds.size,0);
+  assert.deepEqual([...analyte.ids.graphNodeIds].sort(),[...baseIds,'historical-material:anti-xa-ufh'].sort());
+  assert(!projectInvestigationGraph(graph,analyte).nodes.has('historical-material:anti-xa-factor'));
 });
 
 test('dedicated Network route allows only the exact shared selector namespace',async()=>{
