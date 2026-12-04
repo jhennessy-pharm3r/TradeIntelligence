@@ -141,7 +141,7 @@ export function OrganizationCandidateRoster({route}:{route:Route}){
               {selected.issuerContextRef&&<p><a href={handoff+selected.issuerContextRef} target="_blank" rel="noreferrer">Open separate issuer context (new tab)</a></p>}
               {selected.separateIssuerContextProvenance&&<p><a href="#/organization?country=CA">Read separate Canada issuer statements</a> (not register evidence).</p>}
               {registryDossiersFor(selected.candidateId).map(entry=><div key={entry.id}>
-                <p><a href={link(entry.id)}>{entry.kind==='brazil'?'Open exact CNPJ '+entry.facts.cnpjAsPublished:'Open exact Zefix dossier '+entry.facts.identifiers.EHRAID}</a></p>
+                <p><a href={link(entry.id)}>{entry.openLabel}</a></p>
                 <OrganizationRegistryDossier entry={entry} link={link}/>
               </div>)}
               {selected.observationRefs?.map(id=>{const entry=rosterObservation(id);return entry&&<ObservationFacts key={id} entry={entry}/>;})}
@@ -167,7 +167,7 @@ export function OrganizationCandidateRoster({route}:{route:Route}){
           <>
             <p>{Object.entries(dispositions).map(([key,label])=>
               `${rosterScope.counts[key as Disposition]} ${label.toLowerCase()}`).join(' · ')}.</p>
-            <p>These disposition counts describe the frozen review. Separate registry follow-up is available for two leads without changing those counts.</p>
+            <p>These disposition counts describe the frozen review. Separate registry follow-up does not change those counts.</p>
             <p>Search can match shown candidate IDs, inventory country codes, dispositions or selected source names/keys.</p>
             <label>Roster disposition <select value={filter} onChange={e=>setFilter(e.target.value as Disposition|'')}>
               <option value="">All dispositions</option>

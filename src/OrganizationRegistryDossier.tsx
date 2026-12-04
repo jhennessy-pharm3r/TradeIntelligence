@@ -8,7 +8,7 @@ export function OrganizationRegistryDossier({entry,link}:{entry:RegistryDossier;
   const f=entry.facts;
   return <section className="catalogue-reader" aria-labelledby={heading}>
     <h4 id={heading}>{f.nameAsPublished}</h4>
-    {entry.kind==='brazil'?<BrazilNotice entry={entry}/>:<SwissLegalUnit entry={entry}/>}
+    {entry.kind==='brazil'?<BrazilNotice entry={entry}/>:entry.kind==='swiss'?<SwissLegalUnit entry={entry}/>:<IndiaLegalUnit entry={entry}/>}
     <p><a href={link(entry.leadId)}>Discovery lead {entry.leadId}</a></p>
   </section>;
 }
@@ -55,6 +55,30 @@ function SwissLegalUnit({entry}:{entry:Extract<RegistryDossier,{kind:'swiss'}>})
         <a href={entry.reuse.federalDatasetMetadata} target="_blank" rel="noreferrer">Open federal dataset metadata (new tab)</a>{' · '}
         <a href={entry.reuse.federalDatasetRights} target="_blank" rel="noreferrer">Open source-credit terms (new tab)</a>{' · '}
         <a href={cohort} target="_blank" rel="noreferrer">Read source and reuse review (new tab)</a>.</p>
+    </details>
+  </>;
+}
+
+function IndiaLegalUnit({entry}:{entry:Extract<RegistryDossier,{kind:'india'}>}){
+  const f=entry.facts;
+  return <>
+    <dl>
+      <dt>Evidence type</dt><dd>Legal identity, GLEIF Level 1</dd>
+      <dt>Legal Entity Identifier (LEI)</dt><dd>{f.identifiers.LEI}</dd>
+      <dt>Indian company identifier (CIN)</dt><dd>{f.identifiers.CIN}</dd>
+      <dt>Registration authority</dt><dd>{f.authorityRegistry}, India’s {f.authorityName} ({f.authorityCode})</dd>
+      <dt>Entity creation recorded by GLEIF (UTC)</dt><dd><time dateTime={f.clocks.entityCreationAsSupplied}>{f.clocks.entityCreationAsSupplied}</time></dd>
+      <dt>Initial LEI registration (UTC)</dt><dd><time dateTime={f.clocks.leiInitialRegistrationAsSupplied}>{f.clocks.leiInitialRegistrationAsSupplied}</time></dd>
+      <dt>LEI record last updated (UTC)</dt><dd><time dateTime={f.clocks.leiRecordLastUpdateAsSupplied}>{f.clocks.leiRecordLastUpdateAsSupplied}</time></dd>
+      <dt>Source captured (UTC)</dt><dd><time dateTime={entry.capture}>{entry.capture}</time></dd>
+      <dt>Source and locator</dt><dd>{entry.publisher}. Level 1 record for LEI {f.identifiers.LEI}; Registration Authorities List v{f.authorityVersion}, code {f.authorityCode}.</dd>
+      <dt>Reuse terms</dt><dd>GLEIF Level 1 data, CC0 1.0.</dd>
+    </dl>
+    <p>One legal entity, two identifiers. The creation timestamp is shown as supplied, not as a separate Indian incorporation date. This is not a direct Indian company-register extract and does not establish affiliation, ownership, a facility or operating site, current legal standing, or shipments.</p>
+    <details><summary>Source audit for GLEIF {f.identifiers.LEI}</summary>
+      <p>GLEIF’s registered and validated fields agree on the CIN and authority code. The publisher labels the record {f.corroboration.toLowerCase().replaceAll('_',' ')}. No original files are reproduced.</p>
+      <p><a href={entry.terms} target="_blank" rel="noreferrer">Read GLEIF data terms (new tab)</a>{' · '}
+        <a href={entry.licence} target="_blank" rel="noreferrer">Open CC0 1.0 dedication (new tab)</a>.</p>
     </details>
   </>;
 }
