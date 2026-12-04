@@ -87,7 +87,17 @@ export function InvestigationMaterialEvidence({release,scope,keepHref}:{
     const links=Array.from(root.current?.querySelectorAll<HTMLAnchorElement>('a[data-investigation-material-opener]')??[])
       .filter(a=>a.dataset.investigationMaterialOpener===ticket.observation&&a.hash===ticket.target&&
         a.getClientRects().length&&!a.closest('[inert]')&&!a.closest('details:not([open])'));
-    if(links.length===1){materialReturn=undefined;links[0].focus();}
+    if(links.length!==1)return;
+    // Cross-workspace Back can mount the list before the parent workspace and
+    // browser history traversal finish their own focus restoration.
+    // Retain the exact return ticket until the rendered anchor receives focus.
+    const frame=requestAnimationFrame(()=>{
+      if(materialReturn!==ticket||location.href!==ticket.href||!links[0].isConnected||
+         !links[0].getClientRects().length||links[0].closest('[inert]'))return;
+      links[0].focus();
+      if(document.activeElement===links[0])materialReturn=undefined;
+    });
+    return()=>cancelAnimationFrame(frame);
   },[hash,scope]);
   const historical=reagentRows.filter(row=>scope.ids.historicalObservationIds.has(row.id));
   const indexed=materialEvidence(release,{page:'products',q:'',jurisdiction:'VN',record:''})
