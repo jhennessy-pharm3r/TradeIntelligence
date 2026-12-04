@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "run": 47373102424,
+  "artifact": 15860856648,
+  "acquisitionCommit": "685ecb5a67dc5dfd7619ceaae6906ace3a4f1f12",
+  "zipSha256": "0ea0b6400086d2adfdfc63edde49bd0494f5e248e7375dfc7572b1f3fc49af05",
+  "zipCrc": "passed",
+  "receiptSha256": "27ee944fe0633241e41a050bdaa6133dabe9101ba4ffb87a3a6b20c53d90afd2",
+  "receiptBytes": 7927,
+  "receiptGitBlob": "3854a1ffcaffc3ac63c97e7f67a1b90a5d7af310",
+  "scope": "Minimized exact source-field receipt; one verified original FDA detail, two transport failures, no runtime admissions."
+}

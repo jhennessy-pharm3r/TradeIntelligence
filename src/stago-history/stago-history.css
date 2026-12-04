@@ -23,5 +23,4 @@
  * Match its available width on phones, while preserving map controls and full screen. */
 @media(max-width:760px){
  .history-origin-map .atlas-canvas:not(:fullscreen) .atlas-map{height:auto;min-height:8rem;aspect-ratio:5/3;}
- .history-origin-map .atlas-context-label{font-size:.65rem;}
 }

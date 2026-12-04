@@ -1,14 +1,16 @@
 import {routeHref,type Claim,type Release,type Route} from './model.ts';
 import {productAnalytics,type ProductObservation} from './product-analytics.ts';
 import {materialEvidence} from './material-evidence.ts';
+import {historicalReviewGroups,historicalReviewHref,historicalObservationLabel} from './historical-reagent-links.ts';
 import {selectListingDirectory} from './stago-listing-directory.ts';
 import {selectFacilityEvidence} from './fda-facility-evidence.ts';
 import directory from './stago-listing-directory.runtime.json' with {type:'json'};
+import {subsequentCodeEvidence,type SubsequentCodeLinkEvidence} from './stago-subsequent-code-evidence.ts';
 
-export type NodeKind='catalogue-ref'|'catalogue-edition'|'reported-ref'|'listing-ref'|'application'|'device-id'|'international-register'|'listing'|'filed-fei'|'document'|'role'|'material'|'facility-context';
-export type LinkKind='ref-edition'|'ref-document'|'ref-role'|'ref-indexed-material'|'di-reported-ref'|'listing-application-primary-code'|'listing-filed-fei'|'listing-reported-ref'|'fei-reported-refusal';
+export type NodeKind='catalogue-ref'|'catalogue-edition'|'reported-ref'|'listing-ref'|'application'|'device-id'|'international-register'|'listing'|'filed-fei'|'document'|'role'|'material'|'facility-context'|'historical-review'|'historical-material';
+export type LinkKind='ref-edition'|'ref-document'|'ref-role'|'ref-indexed-material'|'di-reported-ref'|'listing-application-primary-code'|'listing-application-subsequent-code'|'listing-filed-fei'|'listing-reported-ref'|'fei-reported-refusal'|'review-historical-material'|'application-reviewed-document';
 export type EvidenceNode={id:string;kind:NodeKind;identifier:string;label:string;jurisdiction:string|null;href:string|null;locator:string;asFiledParty?:string|null;date?:string|null;anchor:boolean};
-export type EvidenceEdge={from:string;to:string;kind:LinkKind};
+export type EvidenceEdge={from:string;to:string;kind:LinkKind;evidence?:SubsequentCodeLinkEvidence};
 export type Product360Graph={nodes:Map<string,EvidenceNode>;edges:EvidenceEdge[];adjacency:Map<string,EvidenceEdge[]>};
 const route:Route={page:'products',q:'',jurisdiction:'',record:''};
 const refId=(v:string)=>'catalogue-ref:stago:'+v;
@@ -37,12 +39,12 @@ export function buildProduct360(release:Release):Product360Graph{
   const edgeIds=new Set<string>();
   const put=(n:EvidenceNode)=>{if(nodes.has(n.id))throw Error('duplicate Product 360 node: '+n.id);nodes.set(n.id,n);};
   const ensure=(n:EvidenceNode)=>{if(!nodes.has(n.id))put(n);};
-  const link=(from:string,to:string,kind:LinkKind)=>{
+  const link=(from:string,to:string,kind:LinkKind,evidence?:SubsequentCodeLinkEvidence)=>{
     if(from===to||!nodes.has(from)||!nodes.has(to))throw Error('invalid Product 360 edge');
     const key=from+'|'+kind+'|'+to;
     if(edgeIds.has(key))return;
     edgeIds.add(key);
-    const e={from,to,kind};edges.push(e);
+    const e:EvidenceEdge={from,to,kind,...(evidence?{evidence}:{})};edges.push(e);
     for(const id of [from,to])adjacency.set(id,[...(adjacency.get(id)??[]),e]);
   };
   const sources=new Map(release.sources.map(s=>[s.id,s]));
@@ -92,6 +94,25 @@ export function buildProduct360(release:Release):Product360Graph{
       link(id,ref,'di-reported-ref');
     }
   }
+  // A separately reviewed FDA document is not an admitted application archive
+  // decision or current product identity. Only its pinned source observations
+  // are attached here, with distinct component/analyte/test-sample roles.
+  for(const group of historicalReviewGroups()){
+    const source=group.source,id='historical-review:'+group.decision;
+    put({id,kind:'historical-review',identifier:group.decision,label:'FDA historical reagent review · '+group.decision,
+      jurisdiction:'US',href:historicalReviewHref(group.decision),locator:source.source_publisher+' · independently replayed PDF and page anchors',
+      date:source.decision_date,anchor:true});
+    const application=nodes.get(applicationId(group.decision));
+    if(application?.jurisdiction==='US'&&application.date===source.decision_date)
+      link(application.id,id,'application-reviewed-document');
+    for(const row of group.observations){
+      const target='historical-material:'+row.id;
+      put({id:target,kind:'historical-material',identifier:row.id,label:historicalObservationLabel(row),
+        jurisdiction:'US',href:historicalReviewHref(group.decision,row.id),locator:row.source_publisher+' · '+row.source_locator,
+        date:row.decision_date,anchor:false});
+      link(id,target,'review-historical-material');
+    }
+  }
   if(originalDirectory){
     const reviewed=new Set((selectListingDirectory({...route,jurisdiction:'US'})??[]).map(row=>row.id));
     const facilityRoute:Route={page:'organization',q:'',jurisdiction:'US',record:''};
@@ -111,7 +132,17 @@ export function buildProduct360(release:Release):Product360Graph{
         ensure({id:ref,kind:'listing-ref',identifier:token,label:l.establishment+' · listed reference token',jurisdiction:'US',href:null,locator:'Exact parenthetical token in reviewed FDA listing label; not independently verified catalogue identity',asFiledParty:l.establishment,anchor:true});
         link(id,ref,'listing-reported-ref');
       }
-      if(l.application&&appCodes.get(l.application)===l.code&&nodes.has(applicationId(l.application)))link(id,applicationId(l.application),'listing-application-primary-code');
+      if(l.application){
+        const app=nodes.get(applicationId(l.application));
+        if(app){
+          const primary=appCodes.get(l.application);
+          if(primary===l.code)link(id,app.id,'listing-application-primary-code');
+          else {
+            const evidence=subsequentCodeEvidence(l,primary,app.date);
+            if(evidence)link(id,app.id,'listing-application-subsequent-code',evidence);
+          }
+        }
+      }
     }
     for(const c of release.claims.filter(c=>c.topic==='trade'&&c.grain==='FDA refusal line')){
       const fei=feiId(c.originalId),s=sources.get(c.sourceId);if(!nodes.has(fei)||!s)continue;
@@ -129,15 +160,18 @@ export const linkLabels:Record<LinkKind,string>={
   'ref-indexed-material':'Indexed material observation',
   'di-reported-ref':'Catalogue number as filed in device record',
   'listing-application-primary-code':'Exact reported application and primary FDA code',
+  'listing-application-subsequent-code':'FDA-declared subsequent product code',
   'listing-filed-fei':'Reported registration establishment',
   'listing-reported-ref':'Reference token as written in FDA listing label',
   'fei-reported-refusal':'Refusal evidence at reported FEI (not a product link)',
+  'review-historical-material':'Historical FDA review material observation',
+  'application-reviewed-document':'Same FDA decision identifier and decision date',
 };
 export const nodeLabels:Record<NodeKind,string>={
   'catalogue-ref':'Catalogue reference dossier','catalogue-edition':'Catalogue edition','reported-ref':'Labeler-reported REF','listing-ref':'FDA listing reference token',
   'application':'FDA application dossier','device-id':'Device identifier dossier','international-register':'International register record',
   'listing':'FDA listing combination','filed-fei':'Reported establishment dossier','document':'Source document','role':'Documented role',
-  'material':'Indexed material','facility-context':'Facility-level context'
+  'material':'Indexed material','facility-context':'Facility-level context','historical-review':'Historical FDA review dossier','historical-material':'Historical reagent material observation'
 };
 export function selectProduct360(graph:Product360Graph,route:Route){
   const q=route.q.trim().toLowerCase();
@@ -146,7 +180,7 @@ export function selectProduct360(graph:Product360Graph,route:Route){
   return [...graph.nodes.values()].filter(n=>n.anchor&&n.identifier.toLowerCase()===q).flatMap(node=>{
     const related=(graph.adjacency.get(node.id)??[]).flatMap(e=>{
       const target=graph.nodes.get(e.from===node.id?e.to:e.from)!;
-      return visible(target)?[{node:target,relation:e.kind}]:[];
+      return visible(target)?[{node:target,relation:e.kind,...(e.evidence?{evidence:e.evidence}:{})}]:[];
     });
     if(!visible(node)&&!(node.kind==='catalogue-ref'&&related.length))return [];
     return [{node,related}];
