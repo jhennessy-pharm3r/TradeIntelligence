@@ -10,14 +10,14 @@ const us={page:'products',jurisdiction:'US',q:'',record:''};
 const p=(cohort)=>'lanes/d-i-accessgudid-'+cohort+'/receipt.json';
 const roster=()=>structuredClone(udiRegister(release,us).rows);
 
-test('existing Products register owns nine ordinary equipment labels without recounting four canonical mirrors',()=>{
+test('existing Products register owns ten ordinary equipment labels without recounting four canonical mirrors',()=>{
  const metrics=validateOwnership(receipt);
- assert.deepEqual(metrics,{labelRegisterExactPairs:17,ordinaryEquipmentExactLabelPairs:9,
-  existingCanonicalOwners:4,existingSupportingOwners:5,otherRegisterLabelsOutsideThisAudit:8,
-  dualSelectorReceiptPairs:9,newPublisherCaptures:0,newCanonicalFacts:0});
+ assert.deepEqual(metrics,{labelRegisterExactPairs:18,ordinaryEquipmentExactLabelPairs:10,
+  existingCanonicalOwners:4,existingSupportingOwners:6,otherRegisterLabelsOutsideThisAudit:8,
+  dualSelectorReceiptPairs:10,newPublisherCaptures:0,newCanonicalFacts:0});
  assert.equal(receipt.owners.filter(r=>r.owner==='canonical-finding'&&r.canonicalHref).length,4);
- assert.equal(receipt.owners.filter(r=>r.owner==='supporting-label-record'&&r.canonicalHref===null).length,5);
- assert.equal(receipt.inputs.length,8);
+ assert.equal(receipt.owners.filter(r=>r.owner==='supporting-label-record'&&r.canonicalHref===null).length,6);
+ assert.equal(receipt.inputs.length,11);
  for(const {primaryDi,publicRecordKey,registerHref} of receipt.owners){
   const [row]=udiRegister(release,parseRoute(registerHref)).rows;
   assert.equal(row.identity.primaryDi,primaryDi);
@@ -73,4 +73,38 @@ test('supporting and canonical publication roles remain separately owned',()=>{
  supporting.publishedClaimId=published.publishedClaimId;
  delete published.publishedClaimId;
  assert.throws(()=>ordinaryEquipmentOwners(readEquipmentInputs(),{projectedRoster}),/canonical mirror/);
+});
+
+test('the separately reviewed ordinal 35 has one supporting owner, while ordinal 25 remains held',()=>{
+ const reviewed=receipt.owners.find(r=>r.discoveryOrdinal===35);
+ assert(reviewed);
+ assert.equal(reviewed.owner,'supporting-label-record');
+ assert.equal(reviewed.canonicalHref,null);
+ const [row]=udiRegister(release,parseRoute(reviewed.registerHref)).rows;
+ assert.equal(row.identity.versionModelNumber,'58978');
+ assert.equal(row.identity.catalogNumber,null);
+ assert(row.instrumentWitness);
+ assert.equal(udiRegister(release,{...us,q:'03607450582307'}).rows.length,0);
+ assert.equal(udiRegister(release,{...us,q:'9f0d0195-cd64-41d6-b391-425a3da26565'}).rows.length,0);
+ assert(!receipt.owners.some(r=>r.discoveryOrdinal===25));
+});
+
+test('fail closed if the supplement is omitted, replaced by the held pair, or loses its exact evidence',()=>{
+ const without=roster().filter(r=>r.identity.primaryDi!=='03607450589788');
+ assert.throws(()=>ordinaryEquipmentOwners(readEquipmentInputs(),{projectedRoster:without}),/preserve exactly/);
+ for(const substitution of [
+  {primaryDi:'03607450582307'},
+  {publicDeviceRecordKey:'9f0d0195-cd64-41d6-b391-425a3da26565'},
+ ]){
+  const rows=roster();
+  Object.assign(rows.find(r=>r.identity.primaryDi==='03607450589788').identity,substitution);
+  assert.throws(()=>ordinaryEquipmentOwners(readEquipmentInputs(),{projectedRoster:rows}),/held identity/);
+ }
+ const docs=readEquipmentInputs();
+ const filed=docs.get(p('ordinal35'));
+ filed.lookups[3].sha256='0'.repeat(64);
+ assert.throws(()=>ordinaryEquipmentOwners(docs),/witness differs/);
+ const altered=roster();
+ delete altered.find(r=>r.identity.primaryDi==='03607450589788').instrumentWitness;
+ assert.throws(()=>ordinaryEquipmentOwners(readEquipmentInputs(),{projectedRoster:altered}),/witness binding differs/);
 });

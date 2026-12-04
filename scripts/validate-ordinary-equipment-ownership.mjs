@@ -15,7 +15,16 @@ const view='#/products';
 const component='src/AccessGudidDestiny.tsx';
 const selector='src/udi-equipment-register.ts';
 const supportingSelector='src/accessgudid-destiny.ts';
-const auditBase='da4d10daea4c5fda36462554348b77f554ea6ce7';
+const auditBase='40bba2935f250e8cbb5c05f664daab5952295f87';
+const admittedInstrument={
+  ordinal:35, di:'03607450589788', key:'791154e7-f8f0-4a55-b811-bdbdeb55dc75',
+  projection:'src/accessgudid-stago-instrument.runtime.json',
+  receipt:'lanes/d-i-accessgudid-ordinal35/receipt.json',
+};
+const heldInstrument={
+  ordinal:25, di:'03607450582307', key:'9f0d0195-cd64-41d6-b391-425a3da26565',
+  receipt:'lanes/d-i-accessgudid-ordinal25/receipt.json',
+};
 const regulator='https://accessgudid.nlm.nih.gov';
 const lookup=regulator+'/api/v3/devices/lookup.json?';
 const terms=regulator+'/terms';
@@ -36,6 +45,9 @@ const inputRoles=[
   ['src/accessgudid-tcoag-equipment.runtime.json','supporting-register-projection'],
   ['src/accessgudid-analyzer-software.runtime.json','supporting-register-projection'],
   ...cohorts.map(c=>[c.receipt,c.runtime===c.receipt?'supporting-record-and-proof':'audit-proof']),
+  [admittedInstrument.projection,'separately-reviewed-supporting-projection'],
+  [admittedInstrument.receipt,'audit-proof'],
+  [heldInstrument.receipt,'audit-proof'],
 ];
 const identityFields=['primaryDi','issuingAgency','publicDeviceRecordKey','brand','reportedLabeler',
   'versionModelNumber','catalogNumber','devicePublishDate','publicVersionNumber','publicVersionDate'];
@@ -83,19 +95,56 @@ function exactProof(rec){
   return di;
 }
 
+function checkSupplement(documents,row){
+  const i=row.identity,a=admittedInstrument;
+  const receipt=documents.get(a.receipt), projection=documents.get(a.projection);
+  assert.equal(receipt.discovery.rowOrdinal,a.ordinal);
+  assert.deepEqual([i.primaryDi,i.publicDeviceRecordKey],[a.di,a.key]);
+  assert.deepEqual(identityView(i),identityView(receipt.identity),'Separately reviewed identity changed');
+  assert.deepEqual(identityView(i),identityView(projection.identity),'Separately reviewed projection changed');
+  assert.equal(row.publisher,projection.publisher,'Retain AccessGUDID publisher attribution');
+  assert.equal(row.access.locator,projection.access.locator,'Retain the primary device selector locator');
+  const [di,key,witness,repeat]=receipt.lookups;
+  assert.equal(receipt.lookups.length,4);
+  assert(receipt.lookups.every(hit=>hit.httpStatus===200&&Number.isSafeInteger(hit.bytes)&&hit.bytes>0),
+    'Pinned selector observations must be exact original successes');
+  exactProof({identity:i,captures:{di,record_key:key}});
+  assert.deepEqual([row.access.diUrl,row.access.keyUrl,row.access.bytes,row.access.sha256],
+    [di.url,key.url,di.bytes,di.sha256],'Separately reviewed selector fingerprints differ');
+  assert.equal(row.termsUrl,terms);
+  assert.equal(row.observedOn,di.accessRequestedAtUtc.slice(0,10),'Preserve the NLM capture date');
+  assert.equal(row.observedOn,key.accessRequestedAtUtc.slice(0,10),'Selector capture dates differ');
+  assert.equal(receipt.fdaHostedManufacturerReportedDeviceFields['UDI-Device Identifier'],i.primaryDi,
+    'Instrument witness must support the same exact DI');
+  assert.match(witness.sha256,sha256);
+  assert.deepEqual([witness.url,witness.sha256,witness.bytes],[repeat.url,repeat.sha256,repeat.bytes],
+    'Repeated independent instrument witness differs');
+  assert.deepEqual(row.instrumentWitness,{url:witness.url,sha256:witness.sha256,
+    locator:'Device Information: UDI-Device Identifier and Device Model Number',
+    observedOn:witness.accessRequestedAtUtc.slice(0,10)},'Exact instrument witness binding differs');
+  assert.equal(row.publishedClaimId,undefined,'Supplement must remain supporting only');
+}
+
 export function ordinaryEquipmentOwners(documents,{projectedRoster}={}){
   const release=documents.get(releaseInput), admitted=documents.get(scopeInput);
-  // The earlier receipt remains a pinned audit of its original 17 rows.
-  // Exclude only the subsequently reviewed exact pair; never drop a matching DI or key alone.
-  const rows=(projectedRoster??udiRegister(release,route).rows).filter(({identity:i})=>
-    i.primaryDi!=='03607450589788'||i.publicDeviceRecordKey!=='791154e7-f8f0-4a55-b811-bdbdeb55dc75');
+  // Count the 17 historical pairs plus the one already-reviewed supplement. No other held
+  // pair can enter this audit by brand, model, labels or a generic code.
+  const rows=projectedRoster??udiRegister(release,route).rows;
   const admittedIndex=blankIndex(), viewIndex=blankIndex(), ownedIndex=blankIndex();
   assert.equal(admitted.scope.admitted,17);
-  for(const i of admitted.previousExactPairs)collectUnique(admittedIndex,{primaryDi:i.primaryDi,publicDeviceRecordKey:i.publicRecordKey},'existing admission list');
+  for(const i of admitted.previousExactPairs)collectUnique(admittedIndex,{primaryDi:i.primaryDi,publicDeviceRecordKey:i.publicRecordKey},'historical admission list');
+  collectUnique(admittedIndex,{primaryDi:admittedInstrument.di,publicDeviceRecordKey:admittedInstrument.key},
+    'separately reviewed existing admission');
   const byPair=new Map(rows.map(r=>[collectUnique(viewIndex,r.identity,'public equipment and software register'),r]));
+  const held=documents.get(heldInstrument.receipt);
+  assert.deepEqual([held.discovery.ordinal,held.identity.primaryDi,held.identity.publicDeviceRecordKey],
+    [heldInstrument.ordinal,heldInstrument.di,heldInstrument.key],'Held source identity changed');
+  assert(!viewIndex.dis.has(heldInstrument.di)&&!viewIndex.publicKeys.has(heldInstrument.key)&&
+    !release.claims.some(c=>c.udiScope&&(c.originalId===heldInstrument.di||c.udiScope.publicRecordKey===heldInstrument.key)),
+    'Reviewed-but-held identity must not have an owning register row');
   assert.deepEqual(viewIndex.pairs,admittedIndex.pairs,'Owning register must preserve exactly the existing approved pairs');
   assert.equal(rows.filter(r=>r.publishedClaimId).length,11);
-  assert.equal(rows.filter(r=>!r.publishedClaimId).length,6);
+  assert.equal(rows.filter(r=>!r.publishedClaimId).length,7);
   const owners=[];
   for(const c of cohorts){
     const receipt=documents.get(c.receipt);
@@ -139,8 +188,18 @@ export function ordinaryEquipmentOwners(documents,{projectedRoster}={}){
         registerHref,canonicalHref});
     }
   }
+  const a=admittedInstrument;
+  const supplement=byPair.get(JSON.stringify([a.di,a.key]));
+  assert(supplement,'Missing separately reviewed existing admission');
+  checkSupplement(documents,supplement);
+  assert(!release.claims.some(c=>c.udiScope&&(c.originalId===a.di||c.udiScope.publicRecordKey===a.key)),
+    'Supporting supplement must not overlap a canonical owner');
+  collectUnique(ownedIndex,supplement.identity,'separately reviewed instrument');
+  owners.push({primaryDi:a.di,publicRecordKey:a.key,cohort:'separately-reviewed-stago-instrument',
+    owner:'supporting-label-record',owningInput:a.projection,sourceReceipt:a.receipt,
+    discoveryOrdinal:a.ordinal,registerHref:routeHref({...route,q:a.di}),canonicalHref:null});
   const canonical=owners.filter(r=>r.owner==='canonical-finding').length;
-  assert.deepEqual([owners.length,canonical,ownedIndex.pairs.size],[9,4,9]);
+  assert.deepEqual([owners.length,canonical,ownedIndex.pairs.size],[10,4,10]);
   return {owners,metrics:{labelRegisterExactPairs:rows.length,ordinaryEquipmentExactLabelPairs:owners.length,
     existingCanonicalOwners:canonical,existingSupportingOwners:owners.length-canonical,
     otherRegisterLabelsOutsideThisAudit:rows.length-owners.length,dualSelectorReceiptPairs:owners.length,
@@ -158,6 +217,7 @@ function verifyBindings(inventory){
   const expectedConsumers=new Map([
     [scopeInput,[selector]],
     ...cohorts.filter(c=>c.runtime!==releaseInput).map(c=>[c.runtime,[supportingSelector]]),
+    [admittedInstrument.projection,[supportingSelector]],
   ]);
   return inputRoles.map(([path,role])=>{
     const input=inventory.inputs.find(d=>d.path===path);
@@ -174,7 +234,7 @@ function verifyBindings(inventory){
 export function replayOwnership(directory=root){
   const paths=verifyBindings(buildRuntimeInventory(directory));
   const result=ordinaryEquipmentOwners(readEquipmentInputs(directory));
-  return {schemaVersion:1,scopeBaseCommit:auditBase,semanticOwner:'existing-products-accessgudid-register',
+  return {schemaVersion:2,scopeBaseCommit:auditBase,semanticOwner:'existing-products-accessgudid-register',
     primaryView:view,primaryComponent:component,
     exactGrainKey:['primaryDi','publicRecordKey'],
     inputs:paths.map(p=>({...p,sha256:digest(read(p.path,directory))})),

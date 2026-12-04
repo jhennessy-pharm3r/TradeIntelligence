@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 1,
-  "scopeBaseCommit": "da4d10daea4c5fda36462554348b77f554ea6ce7",
+  "schemaVersion": 2,
+  "scopeBaseCommit": "40bba2935f250e8cbb5c05f664daab5952295f87",
   "semanticOwner": "existing-products-accessgudid-register",
   "primaryView": "#/products",
   "primaryComponent": "src/AccessGudidDestiny.tsx",
@@ -48,6 +48,21 @@
       "path": "lanes/d-i-accessgudid-hemosonics-equipment/receipt.json",
       "role": "audit-proof",
       "sha256": "4936a0c0ea12c8bf824374c412cc7c88f51b552fc4b49390b3132e61959400ff"
+    },
+    {
+      "path": "src/accessgudid-stago-instrument.runtime.json",
+      "role": "separately-reviewed-supporting-projection",
+      "sha256": "0897477e564303dd200013fe806b19b290725901094819d6322a8e436db06591"
+    },
+    {
+      "path": "lanes/d-i-accessgudid-ordinal35/receipt.json",
+      "role": "audit-proof",
+      "sha256": "0b506fc2be675a932026588d9a511e5725d3ed1b0d3fdb75d32fb76ee263989b"
+    },
+    {
+      "path": "lanes/d-i-accessgudid-ordinal25/receipt.json",
+      "role": "audit-proof",
+      "sha256": "4e542f2c9b8f711e5b753b1ae3d45e21826f160213d27055d764a19d40f3fc82"
     }
   ],
   "owners": [
@@ -149,15 +164,26 @@
       "discoveryOrdinal": 99,
       "registerHref": "#/products?q=00850003761039&country=US",
       "canonicalHref": null
+    },
+    {
+      "primaryDi": "03607450589788",
+      "publicRecordKey": "791154e7-f8f0-4a55-b811-bdbdeb55dc75",
+      "cohort": "separately-reviewed-stago-instrument",
+      "owner": "supporting-label-record",
+      "owningInput": "src/accessgudid-stago-instrument.runtime.json",
+      "sourceReceipt": "lanes/d-i-accessgudid-ordinal35/receipt.json",
+      "discoveryOrdinal": 35,
+      "registerHref": "#/products?q=03607450589788&country=US",
+      "canonicalHref": null
     }
   ],
   "metrics": {
-    "labelRegisterExactPairs": 17,
-    "ordinaryEquipmentExactLabelPairs": 9,
+    "labelRegisterExactPairs": 18,
+    "ordinaryEquipmentExactLabelPairs": 10,
     "existingCanonicalOwners": 4,
-    "existingSupportingOwners": 5,
+    "existingSupportingOwners": 6,
     "otherRegisterLabelsOutsideThisAudit": 8,
-    "dualSelectorReceiptPairs": 9,
+    "dualSelectorReceiptPairs": 10,
     "newPublisherCaptures": 0,
     "newCanonicalFacts": 0
   },
