@@ -25,28 +25,21 @@
 .sco-card-head .sco-eyebrow{text-transform:uppercase;letter-spacing:.085em;font-weight:720;font-size:.64rem;color:var(--sco-teal);margin-bottom:3px}
 .sco-action{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:5px 9px;border:1px solid #98bdbb;border-radius:6px;color:var(--sco-teal);background:#f5faf9;font-size:.78rem;font-weight:700;line-height:1.23;text-decoration:none;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 .sco-action:hover{background:#e6f3f0;border-color:#679c98}
-.sco-visuals{align-items:stretch}
+.sco-visuals{align-items:start}
 .sco-visuals>.sco-card{display:flex;flex-direction:column;min-width:0}
 .sco-visual-body{min-width:0;padding:0 11px 10px;background:var(--sco-wash);border-radius:0 0 9px 9px;flex:1}
-.sco-network .pn-workspace,.sco-geography .geographic-atlas{background:transparent;border:0;margin:0;padding:10px 1px;min-width:0}
+.sco-network .pn-workspace{background:transparent;border:0;margin:0;padding:10px 1px;min-width:0}
 .sco-network .pn-heading h3{font-size:1.02rem;line-height:1.2}
 .sco-network .pn-heading>div{flex:1 1 14rem}
-.sco-network .pn-heading .pn-kicker,.sco-geography .atlas-heading .atlas-kicker{display:none}
-.sco-network .pn-heading p,.sco-network .pn-note,.sco-geography .atlas-heading p{margin:3px 0 6px}
-.sco-network .pn-layout,.sco-geography .geographic-atlas .atlas-main{grid-template-columns:minmax(0,1fr);gap:9px}
+.sco-network .pn-heading .pn-kicker{display:none}
+.sco-network .pn-heading p,.sco-network .pn-note{margin:3px 0 6px}
+.sco-network .pn-layout{grid-template-columns:minmax(0,1fr);gap:9px}
 .sco-network .pn-clusters,.sco-network .pn-lines{height:250px}
 .sco-network .pn-clusters{row-gap:10px}
 .sco-network .pn-records{max-height:140px;overflow:auto}
 .sco-network .pn-records li:first-child{margin-top:0}
 .sco-network .pn-detail{padding-top:9px}
 .sco-network .pn-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
-.sco-geography .dashboard-atlas-boundary>p{font-size:.75rem;line-height:1.35;margin:9px 0 1px;color:var(--sco-quiet);padding:0;background:transparent;border:0}
-.sco-geography .atlas-heading>div:first-child{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.sco-geography .atlas-side{min-width:0}
-.sco-geography .atlas-controls{margin:.35rem 0 .45rem}
-.sco-geography .atlas-map{min-height:16rem}
-.sco-geography .atlas-heading p,.sco-geography .atlas-scope{font-size:.76rem;line-height:1.35}
-.sco-geography .atlas-table-wrap{max-height:225px}
 .sco-priority-table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:.78rem}
 .sco-priority-table th,.sco-priority-table td{padding:8px 10px;overflow-wrap:anywhere;vertical-align:top;border-bottom:1px solid #e5ecef}
 .sco-priority-table thead th{background:#f0f5f7;font-size:.72rem;color:var(--sco-quiet)}
@@ -72,22 +65,11 @@
 @media(max-width:520px){.sco-visual-body{max-height:33rem;scrollbar-gutter:auto}}
 
 .sco-network .pn-heading{padding:0;border:0;background:transparent;letter-spacing:normal;font-weight:400}
-.sco-geography .atlas-controls .atlas-search{flex:1 1 12rem}
-/* Show the complete default world view before review details, which remain scrollable. */
+/* Keep the network preview controls contained without affecting the summary map. */
 .sco-visual-body{max-height:42rem}
-.sco-geography .geographic-atlas .atlas-map:not(.atlas-map-expanded){height:18rem;min-height:0}
-.sco-geography:has(.atlas-expanded) .sco-visual-body{max-height:none}
 @media(max-width:520px){
   .sco-visual-body{max-height:37rem}
-  .sco-geography .geographic-atlas .atlas-map:not(.atlas-map-expanded){height:15rem}
 }
-@media(max-width:520px){
-  /* Mobile atlas controls wrap; let the page scroll rather than crop the map. */
-  .sco-geography .sco-visual-body{max-height:none;overflow:visible}
-}
-
-/* The card action is already the exact full-map route and keyboard Back opener. */
-.sco-geography .atlas-heading .atlas-view-actions>a.atlas-view-link{display:none}
 .sco-metric-tools{display:flex;gap:5px 9px;align-items:center;flex-wrap:wrap}
 .sco-limit-link{border:0;padding:4px 2px;background:none;color:var(--sco-teal);text-decoration:underline;font:inherit;font-size:.76rem;cursor:pointer}
 .sco-trade-brief{display:none}
@@ -115,31 +97,6 @@
   .sco-network .pn-workspace{padding-top:3px}
   .sco-network .pn-layout{margin-top:6px}
   .sco-network .pn-summary{padding:5px 0}
-  .sco-geography .geographic-atlas{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:6px;padding-top:4px;align-items:end}
-  .sco-geography .atlas-heading,.sco-geography .atlas-body{display:contents}
-  .sco-geography .atlas-view-actions{grid-column:1}
-  .sco-geography .atlas-controls{grid-column:2;margin:0;padding:3px 4px;gap:3px 6px}
-  .sco-geography .atlas-controls label{flex:1 1 8rem}
-  .sco-geography .atlas-controls .atlas-search{flex:1 1 12rem;gap:3px 6px}
-  .sco-geography .geographic-atlas :is(.atlas-controls select,.atlas-controls input,.atlas-controls button,.atlas-view-actions button){min-height:32px}
-  .sco-geography .geographic-atlas>:not(.atlas-heading,.atlas-body),.sco-geography .atlas-main{grid-column:1/-1}
-  .sco-geography .atlas-main{margin-top:4px}
-  .sco-geography .atlas-main .atlas-kicker{margin-bottom:2px}
-}
-
-/* The Overview already names the selected geography and evidence limit above the preview.
-   Keep the longer scope and map heading readable to assistive technology. */
-@media(min-width:1100px){
-  .sco-geography .dashboard-atlas-boundary>p,.sco-geography .atlas-main h3.atlas-kicker{
-    position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap
-  }
-  .sco-geography .atlas-controls label{font-size:0}
-  .sco-geography .atlas-controls :is(select,input){font-size:.8rem;margin-top:0}
-  .sco-geography .atlas-controls label:has(>select){flex:1 1 8rem}
-  .sco-geography .atlas-controls .atlas-search{flex:1 1 13rem}
-  .sco-geography .atlas-controls .atlas-search label{flex:1 1 8rem}
-  .sco-geography .atlas-renderer-switch{margin:0 0 4px;padding:0;gap:3px 5px;font-size:.73rem}
-  .sco-geography .atlas-renderer-switch button{min-height:30px}
 }
 
 /* Overview is a material-centered summary, not a second graph or a different data model. */
@@ -159,7 +116,7 @@
   .sco-metric-caption .sco-asof{padding:3px 5px}
   .sco-metrics ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
   .sco-metrics a{padding:6px 5px;gap:4px}
-  .sco-metrics strong{font-size:1.04rem}
+  .sco-metrics strong{font-size:1.22rem}
   .sco-metrics strong.sco-unmeasured{font-size:.88rem;line-height:1.2}
   .sco-summary-limit,.sco-metrics :is(.sco-full-copy,.sco-metric-note){position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .sco-metrics .sco-short-copy{display:block}
@@ -169,5 +126,31 @@
   .sco-network .pn-workspace{padding-top:3px}
   .sco-network .pn-summary{padding:4px 0}
   .sco-network .sco-visual-body{max-height:24rem}
-  .sco-geography .dashboard-atlas-boundary>p,.sco-geography .atlas-main h3.atlas-kicker{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+
+
+.sco-geography .sco-visual-body{max-height:none;overflow:visible;scrollbar-gutter:auto}
+.sco-atlas-preview{display:grid;min-width:0;gap:6px;padding-top:8px}
+.sco-atlas-context{display:flex;align-items:baseline;justify-content:space-between;gap:3px 12px;flex-wrap:wrap}
+.sco-atlas-context h3{font-size:.83rem;margin:0;line-height:1.25}
+.sco-atlas-context p,.sco-atlas-legend,.sco-atlas-caveat{font-size:.73rem;color:var(--sco-quiet);line-height:1.35;margin:0}
+.sco-atlas-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sco-atlas-preview .atlas-map{height:clamp(15rem,24vw,20rem);min-height:0;border-radius:7px}
+.sco-atlas-preview .atlas-map-actions{gap:4px;margin-top:5px}
+.sco-atlas-preview .atlas-map-actions button{font-size:.72rem;line-height:1.2;padding:4px 7px;min-height:27px;border:1px solid #acc4c4;border-radius:5px;background:#fff;color:var(--sco-ink)}
+.sco-atlas-preview .atlas-map-actions button:hover:not(:disabled){background:#e6f3f0}
+.sco-atlas-preview .atlas-map-actions button:disabled{opacity:.55}
+.sco-atlas-scope-short{display:none}
+.sco-atlas-legend{display:flex;align-items:baseline;justify-content:space-between;gap:2px 10px;flex-wrap:wrap}
+.sco-atlas-country::before,.sco-atlas-point::before{content:'';display:inline-block;width:8px;height:8px;margin-inline-end:4px;border:1px solid #3f6b69;background:#578f8c;border-radius:2px}
+.sco-atlas-point::before{background:#bd674c;border-color:#5b3126;border-radius:50%}
+@media(max-width:520px){
+  .sco-geography .sco-card-head{padding:8px;gap:5px}
+  .sco-geography .sco-card-head .sco-eyebrow,.sco-atlas-scope-wide{display:none}
+  .sco-atlas-scope-short{display:inline}
+  .sco-atlas-preview{padding-top:6px;gap:4px}
+  .sco-atlas-preview .atlas-map{height:11rem}
+  .sco-atlas-legend{gap:2px 7px}
+  .sco-atlas-preview .atlas-map-actions button{min-height:29px}
+  .sco-atlas-preview .atlas-context-label{font-size:.66rem}
 }

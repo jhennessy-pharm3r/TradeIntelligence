@@ -8,6 +8,9 @@ for(const width of [320,1440])test(`offline atlas map, table and drill-back at $
     outside.push(route.request().url());return route.abort();
   });
   await page.goto('/#/overview');
+  const entry=page.getByRole('region',{name:'Global evidence map',exact:true}).getByRole('link',{name:'Open geographic workspace',exact:true});
+  await entry.press('Enter');
+  await expect(page.getByRole('heading',{name:'Global atlas',exact:true})).toBeFocused();
   const atlas=page.getByRole('region',{name:'Global evidence atlas',exact:true});
   const map=atlas.getByRole('region',{name:'FDA filed addresses · map',exact:true});
   const table=atlas.getByRole('table',{name:'Geography, role and source evidence'});
@@ -43,11 +46,17 @@ for(const width of [320,1440])test(`offline atlas map, table and drill-back at $
   await expect(table.locator('tbody tr')).toHaveCount(1);
   await atlas.getByRole('button',{name:'Fit to cohort',exact:true}).press('Enter');
   await expect(map).not.toHaveAttribute('data-atlas-zoom',startZoom!);
-  await atlas.getByRole('button',{name:'Expand map',exact:true}).press('Enter');
-  await expect(atlas.getByRole('button',{name:'Compact view',exact:true})).toBeVisible();
-  await atlas.getByRole('button',{name:'Compact view',exact:true}).press('Enter');
+  // The dedicated map no longer expands an inline dashboard. Its equivalent
+  // viewport change is hiding/showing the register without losing the cohort.
+  await atlas.getByRole('button',{name:'Hide evidence table',exact:true}).press('Enter');
+  await expect(table).toBeHidden();
+  await expect(map).toBeVisible();
+  const show=atlas.getByRole('button',{name:'Show evidence table',exact:true});
+  await expect(show).toBeFocused();
+  await show.press('Enter');
+  await expect(table.locator('tbody tr')).toHaveCount(1);
   const link=table.getByRole('row',{name:/tcoag|lemgo/i}).getByRole('link',{name:/Read atlas evidence/});
-  await expect(link).toHaveAttribute('href',/country=US&record=fda-facility-3003943960&geo=DE&at-atlas-layer=filed-address$/);
+  await expect(link).toHaveAttribute('href',/country=US&record=fda-facility-3003943960&geo=DE&at-atlas-layer=filed-address&at-atlas-view=workspace$/);
   await expect(link).toHaveAccessibleDescription(/tcoag|lemgo/i);
   await atlas.screenshot({path:testInfo.outputPath('atlas-germany.png')});
   await link.press('Enter');
@@ -91,6 +100,9 @@ for(const width of [320,1440])test(`offline atlas map, table and drill-back at $
 
 test('submitted atlas-only search and nondefault layer are native-history and reload owned',async({page,context})=>{
   await page.goto('/#/overview');
+  const entry=page.getByRole('region',{name:'Global evidence map',exact:true}).getByRole('link',{name:'Open geographic workspace',exact:true});
+  await entry.press('Enter');
+  await expect(page.getByRole('heading',{name:'Global atlas',exact:true})).toBeFocused();
   const atlas=page.getByRole('region',{name:'Global evidence atlas',exact:true});
   const layers=atlas.getByLabel('Evidence layer',{exact:true});
   const search=atlas.getByLabel('Search atlas evidence');
