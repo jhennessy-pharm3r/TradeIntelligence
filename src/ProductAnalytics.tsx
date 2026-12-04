@@ -12,6 +12,16 @@ type Props={release:Release;route:Route;renderLink?:(claim:Claim,label?:string)=
 const cohortKey='at-products-cohort', observationKey='at-products-observation';
 const tableId=(kind:ProductObservationKind)=>'product-'+kind;
 const params=(hash:string)=>new URLSearchParams(hash.split('?',2)[1]);
+function exactSupportingLocator(hash:string,inputs:URLSearchParams){
+  const cohort=inputs.get(cohortKey), observation=inputs.get(observationKey);
+  if(!cohort||!observation)return;
+  // The existing view scope picks what to show. Read the full query only as
+  // a guard: it can invalidate a truncated or competing locator, not open one.
+  const full=new URLSearchParams(hash.slice(hash.indexOf('?')));
+  if(full.getAll(cohortKey).length!==1||full.get(cohortKey)!==cohort||
+     full.getAll(observationKey).length!==1||full.get(observationKey)!==observation)return;
+  return {cohort,observation};
+}
 function patchHash(hash:string,values:Record<string,string>){
   const query=params(hash);
   for(const [key,value] of Object.entries(values))value?query.set(key,value):query.delete(key);
@@ -81,11 +91,13 @@ export function ProductAnalytics({release,route}:Props){
   const active=cohorts.find(c=>c.id===selected)??cohorts.find(c=>c.filtered.length>0)??cohorts[0];
   const catalogue=cohorts.find(c=>c.id==='catalogue');
   const exactRefs=new Set(catalogue?.filtered.map(r=>r.cells.identifier)).size;
-  const detail=active?.rows.find(r=>r.cohort==='supporting'&&r.id===inputs.get(observationKey)&&active.ids.has(r.id));
+  const locator=exactSupportingLocator(hash,inputs);
+  const observation=locator?.cohort===active?.id?locator?.observation:undefined;
+  const detail=observation?active?.rows.find(r=>r.cohort==='supporting'&&r.id===observation&&active.ids.has(r.id)):undefined;
   // Old CSV/JSON links from the supporting Canada table land on the exact promoted pair.
   // No redirects for unknown or filtered-out rows or any other register.
-  const legacyCanada=selected==='canada'&&inputs.getAll(cohortKey).length===1&&inputs.getAll(observationKey).length===1
-    ?active?.rows.find(r=>r.kind==='canada'&&r.cohort==='canonical'&&active.ids.has(r.id)&&'mdall:'+r.sourceIdentifier===inputs.get(observationKey))
+  const legacyCanada=observation&&active?.id==='canada'
+    ?active.rows.find(r=>r.kind==='canada'&&r.cohort==='canonical'&&active.ids.has(r.id)&&'mdall:'+r.sourceIdentifier===observation)
     :undefined;
   useEffect(()=>{
     if(legacyCanada&&hash===location.hash&&legacyCanada.detailHref!==hash)location.replace(legacyCanada.detailHref);
