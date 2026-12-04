@@ -22,6 +22,17 @@ const pages=[
   {path:'organization?at-atlas-view=workspace',title:'Geographic workspace',nav:'Organization',sub:true},
 ] as const;
 
+function pickerWidths(select:HTMLSelectElement){
+  const copy=select.cloneNode(true) as HTMLSelectElement;
+  copy.value=select.value;
+  Object.assign(copy.style,{position:'fixed',visibility:'hidden',inlineSize:'max-content',minWidth:'0',maxWidth:'none'});
+  // Measure the browser's native intrinsic control, including arrow and padding.
+  // The widest option must fit, not just the shorter label selected today.
+  select.after(copy);
+  try{return {visible:select.getBoundingClientRect().width,intrinsic:copy.getBoundingClientRect().width};}
+  finally{copy.remove();}
+}
+
 for(const width of [320,390,768,1440,1920])test('shared application shell and all workspace routes at '+width+'px',async({page},info)=>{
   test.setTimeout(180000);
   await page.setViewportSize({width,height:900});
@@ -47,6 +58,8 @@ for(const width of [320,390,768,1440,1920])test('shared application shell and al
     expect(font).toBe(headingFont);expect(padding).toBe(mainPadding);
     if(width<=900){
       await expect(picker).toBeVisible();await expect(picker.locator('option:checked')).toHaveText(item.nav);
+      const {visible,intrinsic}=await picker.evaluate(pickerWidths);
+      expect(visible+1,`native picker width for ${item.nav} at ${width}px`).toBeGreaterThanOrEqual(intrinsic);
       await expect.poll(()=>nav.evaluate(node=>{const a=node.querySelector('a[aria-current]')!;const n=node.getBoundingClientRect(),b=a.getBoundingClientRect();return b.left>=n.left-1&&b.right<=n.right+1;})).toBe(true);
     }
     else await expect(picker).toBeHidden();
@@ -72,6 +85,43 @@ for(const width of [320,390,768,1440,1920])test('shared application shell and al
   }
 });
 
+test('320px native picker reserves enough width for larger system text',async({page},info)=>{
+  await page.setViewportSize({width:320,height:900});
+  await page.goto('/#/market');
+  const rail=page.locator('.app-shell .rail');
+  const picker=rail.getByRole('combobox',{name:'Go to section',exact:true});
+  await expect(picker.locator('option:checked')).toHaveText('Global market intelligence');
+  // Model wider native font metrics without replacing the browser's arrow,
+  // padding, intrinsic sizing or keyboard behavior with a custom control.
+  await page.addStyleTag({content:'.frame.app-shell .rail .section-picker{font-size:11px}.frame.app-shell .rail .section-picker select{font-size:14px}'});
+  const {visible,intrinsic}=await picker.evaluate(pickerWidths);
+  expect(intrinsic).toBeGreaterThanOrEqual(228);
+  expect(visible+1,'native picker width with larger system text').toBeGreaterThanOrEqual(intrinsic);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await rail.screenshot({path:info.outputPath('picker-320-larger-system-text.png')});
+});
+
+test('narrow native picker supports arrow keys and keeps the current rail link revealed through Back',async({page})=>{
+  await page.setViewportSize({width:320,height:900});
+  await page.goto('/#/products');
+  const nav=page.getByRole('navigation',{name:'Main navigation',exact:true});
+  const picker=page.getByRole('combobox',{name:'Go to section',exact:true});
+  await picker.focus();
+  await expect(picker).toBeFocused();
+  await picker.press('ArrowDown');
+  await expect(page).toHaveURL('/#/trade');
+  await expect(picker).toHaveValue('trade');
+  await expect(nav.getByRole('link',{name:'Global trade',exact:true})).toHaveAttribute('aria-current','page');
+  await page.goBack();
+  await expect(page).toHaveURL('/#/products');
+  await expect(picker).toHaveValue('products');
+  await expect.poll(()=>nav.evaluate(node=>{
+    const current=node.querySelector('a[aria-current]')!;
+    const rail=node.getBoundingClientRect(),link=current.getBoundingClientRect();
+    return link.left>=rail.left-1&&link.right<=rail.right+1;
+  })).toBe(true);
+});
+
 test('primary navigation preserves company scope and isolates market and tariff routes',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto('/#/trade?q=Tcoag&country=US');
@@ -90,7 +140,7 @@ test('primary navigation preserves company scope and isolates market and tariff 
   await expect(picker).toHaveValue('tariff-reference');
 });
 
-for(const width of [390,1440])test('direct public research navigation preserves clean URLs and native history at '+width,async({page,context})=>{
+for(const width of [320,390,1440])test('direct public research navigation preserves clean URLs and native history at '+width,async({page,context})=>{
   await page.setViewportSize({width,height:900});
   const requests:string[]=[];page.on('request',r=>requests.push(r.url()));
   await page.goto('/?local=outer-sentinel#/organization?q=working-sentinel');
@@ -103,13 +153,13 @@ for(const width of [390,1440])test('direct public research navigation preserves 
   expect(destination).not.toContain('sentinel');
   const original=page.url(),baseline=[...requests];
   await context.setOffline(true);
-  if(width===390){await picker.focus();await picker.selectOption('material-assessment');}else await link.press('Enter');
+  if(width<=900){await picker.focus();await picker.selectOption('material-assessment');}else await link.press('Enter');
   await expect(page).toHaveURL(destination);
   await expect(page.getByRole('heading',{name:'Material exposure assessment',level:1})).toBeFocused();
   await expect(link).toHaveAttribute('aria-current','page');
   expect(JSON.stringify(await page.evaluate(()=>history.state))).not.toContain('sentinel');
   await page.goBack();await expect(page).toHaveURL(original);
-  await expect(width===390?picker:link).toBeFocused();
+  await expect(width<=900?picker:link).toBeFocused();
   await page.goForward();await expect(page).toHaveURL(destination);
   await expect(page.getByRole('heading',{name:'Material exposure assessment',level:1})).toBeFocused();
   await nav.getByRole('link',{name:'Regulatory sources',exact:true}).press('Enter');

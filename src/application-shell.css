@@ -54,7 +54,7 @@
 .frame.app-shell .workspace .reference-grid>section,.frame.app-shell .workspace .reference-panel{border-radius:var(--app-radius);border-color:var(--app-border);background:var(--app-paper)}
 @media(max-width:900px){
   .frame.app-shell{display:block}
-  .frame.app-shell .rail{height:auto;position:static;display:grid;grid-template-columns:minmax(0,1fr) minmax(134px,43%);align-items:center;gap:8px 10px;padding:12px;border:0;border-bottom:1px solid #45646a;overflow:visible}
+  .frame.app-shell .rail{height:auto;position:static;display:grid;grid-template-columns:minmax(0,1fr) minmax(max-content,43%);align-items:center;gap:8px 10px;padding:12px;border:0;border-bottom:1px solid #45646a;overflow:visible}
   .frame.app-shell .rail .wordmark{margin:0;padding:0;gap:7px;font-size:17px}
   .frame.app-shell .rail .wordmark small{font-size:7px;letter-spacing:.06em}
   .frame.app-shell .rail .brand-icon{width:28px;height:28px;flex:0 0 28px}
@@ -74,6 +74,12 @@
   .frame.app-shell .workspace .app-page-heading h1{font-size:26px}
   .frame.app-shell .rail nav a{padding:7px 8px}
   .frame.app-shell .workspace :is(.filters,.market-filters,.analytical-toolbar,.rex-filters,.ma-controls,.reg-source-controls){padding:8px;gap:7px}
+}
+
+/* On the narrowest phones give the native control the full rail width.
+   Its label sits above it so wider system fonts can still fit every option. */
+@media(max-width:380px){
+  .frame.app-shell .rail{grid-template-columns:minmax(0,1fr);row-gap:4px;padding-block:8px}
 }
 
 /* Shared secondary navigation: one strip, clear selection, local overflow. */
