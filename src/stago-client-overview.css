@@ -130,3 +130,33 @@
  .sco-geography .geographic-atlas{grid-template-columns:minmax(0,1fr)}
  .sco-geography .atlas-view-actions,.sco-geography .atlas-body>.atlas-controls{grid-column:1}
 }
+
+/* First-screen hierarchy: put the two real analytical canvases above fold.
+   Scope to the Overview only. Keep every control, label and route. */
+@media(min-width:1100px){
+ .frame.app-shell:has(.stago-client-overview) .app-brand-strip{min-height:60px;padding-block:8px}
+ .frame.app-shell:has(.stago-client-overview) .app-filter-band{padding-block:5px}
+ .frame.app-shell .workspace>main:has(>.stago-client-overview){padding-top:15px}
+ .stago-client-overview{gap:12px}
+ .sco-metrics ul{gap:7px 10px}
+ .sco-metrics a{padding:7px 12px;gap:3px}
+ .sco-metric-caption{margin-bottom:5px}
+ .sco-visuals .sco-card-head{padding:9px 13px}
+}
+@media(max-width:520px){
+ .frame.app-shell .workspace>main:has(>.stago-client-overview){padding-top:8px}
+ .frame.app-shell .workspace .app-page-heading--compact:has(~.stago-client-overview){margin-bottom:8px}
+ .frame.app-shell .workspace .app-page-heading--compact:has(~.stago-client-overview) .page-actions{margin-top:4px}
+ .frame.app-shell .workspace .app-page-heading--compact:has(~.stago-client-overview) .page-actions a{min-height:30px;padding-block:4px;font-size:.72rem}
+ .stago-client-overview{gap:9px}
+ .sco-metric-caption{margin-bottom:5px;gap:3px 6px}
+ .sco-metric-tools{gap:3px 7px;flex-wrap:nowrap}
+ .sco-metric-caption .sco-asof{font-size:.68rem;padding:3px 5px}
+ .sco-limit-link{font-size:.68rem;white-space:nowrap}
+ .sco-metrics ul{gap:5px}
+ .sco-metrics a{padding:6px 7px;gap:3px}
+ .sco-metric-label{font-size:.74rem;line-height:1.2}
+ .sco-short-note{line-height:1.2}
+ .sco-visuals .sco-card-head{padding:8px 10px;gap:5px}
+ .sco-visual-body{padding:6px 8px 8px}
+}

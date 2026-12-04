@@ -8,6 +8,7 @@ import {globalNetworkPath} from './global-network-route';
 import {RecordRelationshipGraph} from './RecordRelationshipGraph';
 import {SubsequentCodeSource} from './SubsequentCodeSource';
 import {NetworkGraphViewport} from './NetworkGraphViewport';
+import {preserveInvestigationScope} from './stago-investigation-scope';
 import './product-network.css';
 
 const number=(n:number)=>n.toLocaleString('en-US');
@@ -183,7 +184,7 @@ function NetworkBrowser({release,route,heading,hash,fullCanvas,overview,investig
   return <section ref={workspace} className={'pn-workspace'+(fullCanvas?' pn-full':'')+(overview?' pn-overview-preview':'')} aria-label={fullCanvas?'Explore the Stago evidence network':undefined} aria-labelledby={fullCanvas?undefined:heading}>
     <header className="pn-heading"><div><p className="pn-kicker">Connected product intelligence</p><h3 id={heading}>{fullCanvas?'Explore documented connections':'Explore the Stago evidence network'}</h3>
       <p>{fullCanvas?(investigationGraph?'Pick a group to see the evidence behind its links. Exact source readers open in their own scope; Back restores this investigation.':'Pick a group to see the evidence behind its links.'):'Choose a record type, then a record, to see how it connects to other evidence. Follow the links to the full source details.'}</p></div>
-      {!fullCanvas&&<a className="pn-primary" href={routeHref({page:'regulation',q:'',jurisdiction:'',record:''})}>Investigate regulatory exposure</a>}</header>
+      {!fullCanvas&&<a className="pn-primary" href={preserveInvestigationScope(hash,routeHref({page:'regulation',q:'',jurisdiction:'',record:''}))??hash}>Investigate regulatory exposure</a>}</header>
     <div className="pn-summary" aria-live="polite"><strong>{number(scope.nodes.length)} evidence {scope.nodes.length===1?'node':'nodes'}</strong><span>{number(scope.edges.length)} documented {scope.edges.length===1?'link':'links'}</span><span>{route.jurisdiction?'Source jurisdiction: '+route.jurisdiction:'All source jurisdictions'}{route.q?' · search matches and direct neighbors':''}{investigationGraph?' · within the investigation selection':''}</span></div>
     {!fullCanvas&&!overview&&<p className="pn-note">These are source records and reference dossiers, not a count of unique products. Lines show existing documented connections only; a missing line is not proof that no relationship exists.</p>}
     <div className="pn-layout">
@@ -250,7 +251,7 @@ function NetworkBrowser({release,route,heading,hash,fullCanvas,overview,investig
     </div>:!node?<p className="pn-note">No admitted records match the selected scope. Change the filters to explore other evidence.</p>:null}
     {fullCanvas&&<aside className="pn-evidence" aria-label="Evidence and scope"><strong>What this graph includes</strong>
       <p>Counts describe source records and reference dossiers, not unique products. Lines show documented evidence, not ownership, shipment routes or regulatory applicability. No line means no verified link in this view, not that a relationship does not exist. The connection layer changes lines only; it does not hide source records.</p>
-      <a href={routeHref({page:'regulation',q:'',jurisdiction:'',record:''})}>Investigate regulatory exposure</a></aside>}
+      <a href={preserveInvestigationScope(hash,routeHref({page:'regulation',q:'',jurisdiction:'',record:''}))??hash}>Investigate regulatory exposure</a></aside>}
     {(!overview||showRecords)&&<footer className="pn-footer">Product 360 connections are evidence relationships, not a regulatory determination. For historical reagent composition and jurisdiction-specific source research, open Regulatory exposure.</footer>}
   </section>;
 }

@@ -17,7 +17,7 @@ const byKey=new Map<string,InvestigationDimension>(dimensions.map(d=>[investigat
 // Standalone public research and external source readers own their own URL policy.
 const supportedPath=/^#\/(?:overview|organization|products|trade|partners|regulation|evidence|global-network)$/;
 const validId=(id:unknown):id is string=>typeof id==='string'&&id.length>0&&id.length<=500&&
-  /^[\w.!~*'()%:-]+$/.test(id)&&!/%(?![0-9A-Fa-f]{2})/.test(id);
+  /^[\p{L}\p{M}\p{N}_./!~*'()%:-]+$/u.test(id)&&!/%(?![0-9A-Fa-f]{2})/.test(id);
 const decode=(s:string)=>decodeURIComponent(s.replace(/\+/g,' '));
 
 function tokenize(hash:string){
