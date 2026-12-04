@@ -6,15 +6,16 @@ import './procurement.css';
 
 const tableDateLabels={
   'approved-order-line':'Order approved','consultation-publication':'Proposal','decision-announcement':'Decision',
-  'public-award-signature':'Award signed','third-party-award-conclusion':'Award concluded',
+  'public-award-signature':'Award signed','third-party-award-conclusion':'Award concluded','tender-intent-publication':'Tender intent',
 } as const;
-const nameFor:Record<string,string>={US:'United States',NZ:'New Zealand',FR:'France',EE:'Estonia'};
+const nameFor:Record<string,string>={US:'United States',NZ:'New Zealand',FR:'France',EE:'Estonia',NL:'Netherlands'};
 
 export function OrganizationProcurement({route}:{route:Route}){
   const hash=useAnalyticalHash();
   const rows=procurementRows(route);
   const selected=procurementSelection(hash,rows);
-  const direct=rows.filter(r=>r.group!=='excluded-from-stago-link');
+  const direct=rows.filter(r=>r.group!=='excluded-from-stago-link'&&r.group!=='tender-intent-only');
+  const intent=rows.find(r=>r.group==='tender-intent-only');
   const context=rows.filter(r=>r.group==='excluded-from-stago-link');
   const header=useRef<HTMLHeadingElement>(null);
   const evidenceHeading=useRef<HTMLHeadingElement>(null);
@@ -43,13 +44,18 @@ export function OrganizationProcurement({route}:{route:Route}){
       <h4 id="org-procurement-detail" ref={evidenceHeading} tabIndex={-1}>{selected.title}</h4>
       <p><strong>{selected.dateLabel}: </strong>{selected.date}{selected.date.includes('+')?' (source time-zone offset)':''} · {nameFor[selected.jurisdiction]} (evidence jurisdiction)</p>
       <dl>
-        <dt>Roles as reported</dt><dd><ul>{selected.participants.map(x=><li key={x.role}>{x.label} <strong>· {x.role}</strong>{x.nativePartyKey&&<> · notice ID {x.nativePartyKey}</>}</li>)}</ul></dd>
+        <dt>Roles as reported</dt><dd><ul>{selected.participants.map(x=><li key={x.role}>{x.label} <strong>· {x.role}</strong>{x.nativePartyKey&&<> · {selected.intent?'Notice party reference':'notice ID'} {x.nativePartyKey}</>}</li>)}</ul></dd>
+        {selected.intent&&<>
+          <dt>Notice type</dt><dd>{selected.intent.noticeType}</dd>
+          <dt>Organisation identifier as filed</dt><dd>{selected.intent.identifierAsFiled} (BT-501)</dd>
+          <dt>Official source retrieved</dt><dd>{selected.intent.retrievedOnUtc} UTC</dd>
+        </>}
         <dt>Source and locator</dt><dd>{selected.publisher}. {selected.locator}.</dd>
         <dt>Other dates and boundaries</dt><dd>{selected.timing}</dd>
         <dt>Separate organization evidence</dt><dd>{selected.institution}</dd>
         <dt>What remains unverified</dt><dd>{selected.hold}</dd>
       </dl>
-      <a href={selected.witness.url} target="_blank" rel="noreferrer">Audit the publisher’s record (opens a new tab)</a>
+      {!selected.intent&&<a href={selected.witness.url} target="_blank" rel="noreferrer">Audit the publisher’s record (opens a new tab)</a>}
     </article>:<>
       <p role="status">{direct.length} dated {direct.length===1?'observation':'observations'} across {new Set(direct.map(r=>r.caseKey)).size} {new Set(direct.map(r=>r.caseKey)).size===1?'case':'cases'} in this view. Counts are not companies, agreements or completed transactions.</p>
       {direct.length?<table><caption>Dated public records naming a Stago organization</caption>
@@ -57,7 +63,11 @@ export function OrganizationProcurement({route}:{route:Route}){
         <tbody>{direct.map(r=><tr key={r.eventKey}>
           <td><time dateTime={r.date}>{r.date}</time><small>{tableDateLabels[r.eventKey]}<br/>{nameFor[r.jurisdiction]}</small></td>
           <td>{rowLink(r)}<small>{r.participants.map(x=>x.label+' ('+x.role+')').join(' · ')}</small></td></tr>)}
-        </tbody></table>:<p>No reviewed Stago-named procurement observations match this scope. This is not a search of all public procurement.</p>}
+        </tbody></table>:<p>No dated rows match in the main procurement chronology. Intent and third-party evidence are listed separately when available. This is not a search of all public procurement.</p>}
+      {intent&&<aside aria-labelledby="org-procurement-tender-intent">
+        <h4 id="org-procurement-tender-intent">Separate tender intent evidence</h4>
+        <p>{rowLink(intent)}. A {nameFor[intent.jurisdiction]} public notice names {intent.participants[0]?.label} as tenderer. It shows declared intent, not an award, and is not counted in the chronology above.</p>
+      </aside>}
       {!!context.length&&<aside aria-labelledby="org-procurement-third-party">
         <h4 id="org-procurement-third-party">Separate third-party evidence</h4>
         <p>{rowLink(context[0])}. The award names Triolab Oy and a hospital; no Stago legal party is named. It does not contribute to the Stago-named chronology.</p>

@@ -160,6 +160,38 @@
       "dateLabel": "Contract conclusion",
       "publisher": "Publications Office of the European Union / TED 136730-2026 (OJ S 40/2026)",
       "timing": "The notice was dispatched February 25, 2026 and published February 26, 2026. The filing does not supply a separate contract-scoped winner-decision day."
+    },
+    {
+      "caseKey": "nl-ted-516330-2026",
+      "jurisdiction": "NL",
+      "eventKey": "tender-intent-publication",
+      "date": "2026-07-27+02:00",
+      "dateRole": "notice-publication",
+      "participants": [
+        {
+          "label": "Stago BNL B.V.",
+          "role": "tenderer as filed",
+          "nativePartyKey": "ORG-0002"
+        }
+      ],
+      "locator": "TED 516330-2026; tenderer reference and organisation record ORG-0002; BT-501 organisation identifier",
+      "institution": "The notice gives no authority or register scheme for this identifier. No independent trade-register match is verified.",
+      "group": "tender-intent-only",
+      "hold": "Declared intent does not verify an award, a contract, delivery, a shipment, ownership, an operating site or a Trading Partner.",
+      "witness": {
+        "url": "https://ted.europa.eu/en/notice/516330-2026/xml",
+        "sha256": "89ec5213d9f1f0c4064715e5deccd81a07b6d12da32ae593a3a6d1f4550380f9"
+      },
+      "title": "TED tender intent 516330-2026",
+      "dateLabel": "Notice publication",
+      "publisher": "Publications Office of the European Union (TED)",
+      "timing": "The notice was issued on 2026-07-23+02:00 and published on 2026-07-27+02:00. Neither date is an award or delivery date.",
+      "intent": {
+        "noticeType": "Voluntary ex-ante transparency notice (VEAT)",
+        "publicationNumber": "516330-2026",
+        "identifierAsFiled": "28057968",
+        "retrievedOnUtc": "2026-12-04"
+      }
     }
   ]
 }

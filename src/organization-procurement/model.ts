@@ -8,22 +8,33 @@ const caseGrains={
   'decision-announcement':'listing-process-only',
   'public-award-signature':'contract-award-evidence-only',
   'third-party-award-conclusion':'excluded-from-stago-link',
+  'tender-intent-publication':'tender-intent-only',
 } as const;
 export type ProcurementEvent=keyof typeof caseGrains;
 type RawObservation=(typeof data.rows)[number];
-export type ProcurementObservation=Omit<RawObservation,'eventKey'|'group'>&
+export type ProcurementObservation=RawObservation&
   {[K in ProcurementEvent]:{eventKey:K;group:(typeof caseGrains)[K]}}[ProcurementEvent];
 function isReviewedGrain(row:RawObservation):row is ProcurementObservation {
-  return Object.hasOwn(caseGrains,row.eventKey)&&caseGrains[row.eventKey as ProcurementEvent]===row.group;
+  return Object.hasOwn(caseGrains,row.eventKey)&&caseGrains[row.eventKey as ProcurementEvent]===row.group&&
+    (row.eventKey==='tender-intent-publication')===(row.intent!==undefined);
 }
 export const procurementObservations:readonly ProcurementObservation[]=data.rows.filter(isReviewedGrain);
 
+const normalize=(value:string)=>value.trim().normalize('NFKC').toLowerCase();
+
 export function procurementRows(route:Route) {
   if(route.page!=='organization'||route.record) return [];
-  const query=route.q.trim().normalize('NFKC').toLowerCase();
-  return procurementObservations.filter(r=>(!route.jurisdiction||route.jurisdiction===r.jurisdiction)&&
-    (!query||[r.title,r.jurisdiction,r.date,r.locator,r.publisher,...r.participants.flatMap(x=>[x.label,x.role,x.nativePartyKey??''])]
-      .some(x=>x.normalize('NFKC').toLowerCase().includes(query))));
+  const query=normalize(route.q);
+  return procurementObservations.filter(r=>{
+    if(route.jurisdiction&&route.jurisdiction!==r.jurisdiction)return false;
+    if(!query)return true;
+    // Notice data is not a generic identifier lookup. Require explicit source
+    // qualification or the exact filed name, not identifier / name fragments.
+    if(r.group==='tender-intent-only')return r.intent!==undefined&&
+      [r.title,`TED ${r.intent.publicationNumber}`,...r.participants.map(p=>p.label)].some(x=>normalize(x)===query);
+    return [r.title,r.jurisdiction,r.date,r.locator,r.publisher,...r.participants.flatMap(x=>[x.label,x.role,x.nativePartyKey??''])]
+      .some(x=>normalize(x).includes(query));
+  });
 }
 
 export function procurementSelection(hash:string,rows:readonly ProcurementObservation[]) {

@@ -97,5 +97,63 @@ test('the chronology appears only in Organization and adds no partner/canonical 
   const [d]=await Promise.all([page.waitForEvent('download'),exporter.getByRole('button',{name:'Download JSON'}).press('Enter')]);
   const result=JSON.parse(readFileSync((await d.path())!,'utf8'));
   expect(result.row_count).toBeGreaterThanOrEqual(110);
-  expect(JSON.stringify(result)).not.toMatch(/UGAP public award 417384|TED third-party award 136730-2026|UT San Antonio approved order|Pharmac listing decision/);
+  expect(JSON.stringify(result)).not.toMatch(/UGAP public award 417384|TED third-party award 136730-2026|UT San Antonio approved order|Pharmac listing decision|516330-2026|28057968/);
 });
+
+for(const width of [320,1440]){
+  test(`Netherlands tender intent remains scoped, keyboard reachable and separate at ${width}px`,async({page,context},info)=>{
+    const requests:string[]=[],errors:string[]=[];
+    await context.route('**/*',r=>{
+      const url=r.request().url();requests.push(url);
+      return new URL(url).hostname==='127.0.0.1'?r.continue():r.abort();
+    });
+    page.on('pageerror',e=>errors.push(e.message));
+    await page.setViewportSize({width,height:900});
+    await page.goto('/#/organization');
+    const region=page.getByRole('region',{name:'Public procurement chronology',exact:true});
+    const section=region.getByRole('complementary',{name:'Separate tender intent evidence'});
+    const link=section.getByRole('link',{name:'TED tender intent 516330-2026'});
+    await expect(link).toHaveCount(1);
+    await expect(region.getByRole('status')).toContainText('4 dated observations across 3 cases');
+    await expect(region.getByRole('table')).not.toContainText('516330-2026');
+    const baseline=[...requests];
+    await context.setOffline(true);
+    await link.press('Enter');
+    const detail=region.getByRole('article',{name:'TED tender intent 516330-2026'});
+    await expect(detail.getByRole('heading')).toBeFocused();
+    await expect(detail.getByRole('heading')).toHaveText('TED tender intent 516330-2026');
+    await expect(detail).toContainText('Stago BNL B.V. · tenderer as filed · Notice party reference ORG-0002');
+    await expect(detail).not.toContainText(/notice ID ORG-0002/i);
+    await expect(detail).toContainText('28057968 (BT-501)');
+    await expect(detail).toContainText('Voluntary ex-ante transparency notice (VEAT)');
+    await expect(detail).toContainText('Publications Office of the European Union (TED)');
+    await expect(detail).toContainText('2026-07-23+02:00');
+    await expect(detail).toContainText('2026-07-27+02:00');
+    await expect(detail).toContainText('2026-12-04 UTC');
+    await expect(detail).toContainText('No independent trade-register match is verified');
+    await expect(detail).toContainText('Declared intent does not verify an award, a contract, delivery, a shipment, ownership');
+    await expect(detail).not.toContainText(/LUMC|Leids Universitair|review body|KVK/);
+    await expect(detail.locator('a[href^="http"]')).toHaveCount(0);
+    await detail.screenshot({path:info.outputPath(`tender-intent-${width}.png`)});
+    await page.goBack();await expect(link).toBeFocused();
+    await page.goForward();await expect(detail.getByRole('heading')).toBeFocused();
+    await detail.getByRole('link',{name:'Return to procurement chronology'}).press('Enter');
+    await expect(link).toBeFocused();
+    for(const query of ['28057968','516330-2026','LUMC']){
+      await page.evaluate(q=>{location.hash='/organization?q='+q+'&at-org-procurement=tender-intent-publication';},query);
+      await expect(section).toHaveCount(0);
+      await expect(detail).toHaveCount(0);
+    }
+    await page.evaluate(()=>{location.hash='/organization?country=FR&q=TED+516330-2026&at-org-procurement=tender-intent-publication';});
+    await expect(detail).toHaveCount(0);
+    await page.evaluate(()=>{location.hash='/organization?country=NL&q=TED+516330-2026&at-org-procurement=tender-intent-publication';});
+    await expect(detail.getByRole('heading')).toBeFocused();
+    await page.evaluate(()=>{location.hash='/organization?country=NL&q=Stago+BNL+B.V.';});
+    await expect(link).toHaveCount(1);
+    await expect(region.getByRole('status')).toContainText('0 dated observations across 0 cases');
+    await expect(region.getByText(/No dated rows match in the main procurement chronology/)).toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    expect(requests).toEqual(baseline);
+    expect(errors).toEqual([]);
+  });
+}
