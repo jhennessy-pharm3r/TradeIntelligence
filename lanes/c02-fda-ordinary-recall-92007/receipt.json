@@ -1,0 +1,75 @@
+{
+  "schema": "fda-ordinary-device-recall-event-scope-v1",
+  "retrievedOnUtc": "2026-12-04",
+  "sources": [
+    {
+      "kind": "openFDA device recall",
+      "url": "https://api.fda.gov/device/recall.json?search=res_event_number%3A%2292007%22&limit=20",
+      "bytes": 24883,
+      "sha256": "360dbc5f494f1aa6f3e1f5459f8a7343d77f1b33ed85286ea629dbfa19364233",
+      "sourceLastUpdated": "2026-12-03",
+      "identicalBodyCaptures": 2,
+      "observedHttp": 200,
+      "scope": "entire exact API event page",
+      "reuseTerms": "https://open.fda.gov/terms/"
+    },
+    {
+      "kind": "FDA CDRH recall detail",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=199406",
+      "bytes": 41186,
+      "sha256": "006704ce6c75f5c768815edc6a1b149f8ad014fcab280d8f43c478bd0a1576e9",
+      "identicalBodyCaptures": 2,
+      "observedHttp": 200,
+      "scope": "one same-agency table control, not an independent event"
+    }
+  ],
+  "additionalDirectBodyHold": {
+    "cdrhRecordId": "199408",
+    "observedHttp": 400,
+    "retried": false
+  },
+  "projection": {
+    "eventId": "92007",
+    "recallingFirmFei": "2245451",
+    "recallingFirmAsReported": "Diagnostica Stago, Inc.",
+    "firmInitiatedOn": "2023-03-22",
+    "fdaPostedOn": "2023-05-10",
+    "productCode": "JPA",
+    "distinctFdaEvents": 1,
+    "distinctProductRecallRecords": 3,
+    "records": [
+      {
+        "cdrhRecordId": "199406",
+        "recallNumber": "Z-1575-2023",
+        "filed510kReference": "K151867",
+        "apiResultIndex": 0
+      },
+      {
+        "cdrhRecordId": "199408",
+        "recallNumber": "Z-1576-2023",
+        "filed510kReference": "K093167",
+        "apiResultIndex": 1
+      },
+      {
+        "cdrhRecordId": "199409",
+        "recallNumber": "Z-1577-2023",
+        "filed510kReference": "K130090",
+        "apiResultIndex": 2
+      }
+    ],
+    "upstreamDiscovery": {
+      "inventoryRows": 43,
+      "exactScopeMatches": 3
+    },
+    "directTableControl": {
+      "cdrhRecordId": "199406",
+      "comparedOnly": "top-level firm, FEI, recall, event and two dates"
+    }
+  },
+  "limits": [
+    "Three distinct product recall records belong to one FDA event, not three events.",
+    "Top-level reported recalling-firm FEI is not a manufacturing, legal entity, operational site, import or ownership claim.",
+    "510(k) strings are recorded as filed references, not joins to UDI, variants or legal status.",
+    "Selected historical event only, not FDA completeness, company lifetime history, clinical details or current recall status."
+  ]
+}
