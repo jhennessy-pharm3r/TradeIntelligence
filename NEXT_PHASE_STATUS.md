@@ -1,5 +1,9 @@
 # Next phase status — operational resume tracker
 
+## December 4 — P0 Tcoag multilingual catalogue reconciliation (source-only candidate)
+
+- 70 distinct scoped identifiers across 181 indexed page witnesses; 51 witnessed in both editions. 2 with exact literal source candidates, 68 without. Preserve AK Calibrant 5010004 versus T5010004 discrepancy and Qualiris/related-mention scope. [Lane](docs/lanes/p0-tcoag-catalogue-editions.md). Native capture and independent review outstanding. No new runtime claims. Vietnam original source acquisition failure verified as URLError, not source absence. Existing Stago-only publication handled by release train.
+
 ## December 4, 13:53 UTC — Stago-only candidate merged; exact release checks underway
 
 - **Merged [#440](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/440)** at `3c09b900d3fe67b93f2f436f746d45ed154d576d` after [push Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47346846639), [PR Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47346860566), and independent validation of 18 browser and 8 model checks, including 320px and 1440px visual review. Source patch remained byte-identical after a documentation-only base update. Together with merged #439 and #446, it retires unrelated Market/NDC, standalone tariff and national aggregate content, preserves contextual customs metadata and the offline Atlas, and links vetted Product 360 evidence in both directions. Six runtime assets, 4,056,340 bytes in reviewed rehearsal; canonical 122 findings, 50 sources and 37 original-byte records unchanged.
