@@ -11,7 +11,7 @@ export function AdministrativeInstrumentRegister({register,route,coverageNote}:{
     <p className="kicker">SUPPORTING SOURCE EVIDENCE · NOT IN PUBLISHED COUNTS</p>
     <h2 id={id+'-title'}>{register.title}</h2>
     <p>{view.mode==='entry'?'Browse a selected cohort of ordinary equipment records with exact register identity, dates and source evidence.':
-      register.scopeNote+' These records are not included in published totals or downloads.'}</p>
+      register.scopeNote+' These records can be exported from the supporting Products table. They do not count as published findings or appear in Evidence downloads.'}</p>
     <p><a href={routeHref({...route,jurisdiction:view.mode==='entry'?register.jurisdiction:'',record:''})}>
       {view.mode==='entry'?'View '+register.title:'Return to all evidence jurisdictions'}
     </a></p>

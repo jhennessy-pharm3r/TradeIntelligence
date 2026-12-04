@@ -26,7 +26,8 @@ test('Italy register is offline and keeps both ST GENESIA keys, dates and search
     await expect(detail).toContainText('logical record '+row);
   }
   await expect(section).toContainText('not establish current authorization');
-  await expect(section).toContainText('not included in published totals or downloads');
+  await expect(section).toContainText('These records can be exported from the supporting Products table.');
+  await expect(section).toContainText('They do not count as published findings or appear in Evidence downloads.');
   await section.getByText('Audit register source fingerprints',{exact:true}).press('Enter');
   await expect(section).toContainText('fd550af1d0743f3fc1e0d53bd2a13bb53a1393f77088fea124aaf3801ccd1d02');
   await expect(section).toContainText('49831d399548b34900f9d56daa6d376cd2965e43d8d0caaa74fbaf6f2c101a40');
@@ -97,5 +98,37 @@ for(const width of [320,1440])test(`Italy weekly change note is offline and scop
   await page.evaluate(()=>{location.hash='#/products?country=TW'});
   await expect(page.getByRole('region',{name:'Taiwan FDA instrument licence records'})).toBeVisible();
   await expect(allNotes).toHaveCount(0);
+  expect(outbound).toEqual([]);
+});
+
+test('Italy records export from their supporting Products table but not published Evidence',async({page,context})=>{
+  const outbound:string[]=[];
+  await context.route('**/*',r=>{
+    if(new URL(r.request().url()).hostname==='127.0.0.1')return r.continue();
+    outbound.push(r.request().url());return r.abort();
+  });
+  await page.setViewportSize({width:320,height:900});
+  await page.goto('/#/products?country=IT&q=ST+GENESIA');
+  const register=page.getByRole('region',{name:'Italy Ministry of Health instrument register records',exact:true});
+  await expect(register).toContainText('These records can be exported from the supporting Products table.');
+  await expect(register).toContainText('They do not count as published findings or appear in Evidence downloads.');
+  const table=page.getByRole('region',{name:'Italy · Ministry of Health register',exact:true});
+  await expect(table.locator('[data-analytical-row]')).toHaveCount(2);
+  await context.setOffline(true);
+  const [download]=await Promise.all([page.waitForEvent('download'),table.getByRole('button',{name:'Export table JSON'}).press('Enter')]);
+  const supporting=JSON.parse(readFileSync((await download.path())!,'utf8'));
+  expect(supporting).toMatchObject({dataset:'product-italy',cohort:'supporting',row_count:2});
+  expect(supporting.rows.map((row:{row_id:string})=>row.row_id).sort()).toEqual(['italy-rdm:1/2172798','italy-rdm:1/2294393']);
+  for(const row of supporting.rows)expect(row.detail_route).toMatch(/^#\/products\?country=IT&at-products-cohort=italy&at-products-observation=italy-rdm/);
+  expect(JSON.stringify(supporting)).not.toContain('q=');
+
+  await page.evaluate(()=>{location.hash='#/evidence?country=IT';});
+  const evidence=page.getByRole('region',{name:'Download evidence in view',exact:true});
+  await expect(evidence.getByRole('status')).toHaveText('No findings match this view. No files are available to download.');
+  await expect(evidence.getByRole('button',{name:'Download JSON'})).toBeDisabled();
+  await expect(evidence.getByRole('button',{name:'Download CSV'})).toBeDisabled();
+  await page.goBack();
+  await expect(table.locator('[data-analytical-row]')).toHaveCount(2);
+  await expect(register).toContainText('They do not count as published findings or appear in Evidence downloads.');
   expect(outbound).toEqual([]);
 });
