@@ -81,14 +81,16 @@ def parse(raw,encoding):
     candidates={}
     diagnostics={}
     for key,label in LABELS.items():
-        exact=[n for n in visible if n.tag in ("td","th","dt","label","div","span","strong","b","p") and label_text(n.text())==label_text(label)]
+        aliases={label_text(label)}
+        if key=="subsequentCodes":aliases.add(label_text("Subsequent Product Code"))
+        exact=[n for n in visible if n.tag in ("td","th","dt","label","div","span","strong","b","p") and label_text(n.text()) in aliases]
         leaves=[n for n in exact if not any(c in exact for c in n.children)]
         hits={}
         for node in leaves:
             n=node
             # Ascend label-only wrappers, then pair the label with immediate
             # value siblings. This excludes navigation and unlabelled mentions.
-            while n.parent and n.parent.tag not in ("root","html","body","tr","dl") and label_text(n.parent.text())==label_text(label):
+            while n.parent and n.parent.tag not in ("root","html","body","tr","dl") and label_text(n.parent.text()) in aliases:
                 n=n.parent
             parent=n.parent
             if not parent:continue

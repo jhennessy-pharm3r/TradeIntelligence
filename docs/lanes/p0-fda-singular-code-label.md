@@ -1,0 +1,5 @@
+# P0 subsequent-code parser follow-up
+
+Stacked on #480 at 1451edf5549f8e6fe4611628e8605e2593674ed2; no new source admissions. The FDA detail field may be labelled singular or plural. Accept only either exact structured label, reject duplicate/ambiguous and unstructured fields, preserve existing exact key/date/primary-code checks. Added singular, duplicate-alias and missing-value fixtures. The existing original receipt is immutable: 10 source-supported references and 20 held after HTTP 400, not a complete acquisition. A bounded native replay is triggered for this branch; the new result must be inspected independently before admission. No runtime graph change, no original archive reacquisition, no private inputs.
+
+Independent connector-level cross-check of #478 found 34 unique decision keys and row numbers, 96 exact listing references (66 primary, 30 other), 38 UDI references to 24 unique ordinals, matching receipt and pinned upstream index Git blobs, zero row discrepancies. Native tests and original artifact review remain separate gates. Local GitHub/Pages DNS was unavailable; hosted CI is the executable acquisition path.
