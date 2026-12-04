@@ -359,7 +359,8 @@ for(const width of [320,1440])test('source coverage table reconciles listed and 
  const unknown=table.getByText('Unknown — not covered',{exact:true});
  await expect(rows).toHaveCount(131);
  const monthHead=table.getByRole('rowheader',{name:'2016-01',exact:true});
- await expect(monthHead).toHaveCSS('position','static');
+ await expect(monthHead).toHaveCSS('position',width===320?'sticky':'static');
+ await expect(monthHead).toHaveCSS('top','auto');
  await expect(table.getByRole('columnheader',{name:'Archive',exact:true})).toHaveCSS('position','sticky');
  await expect(table.getByText('Reviewed upstream',{exact:true})).toHaveCount(128);
  await expect(unknown).toHaveCount(3);

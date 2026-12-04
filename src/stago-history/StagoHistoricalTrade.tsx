@@ -1,4 +1,4 @@
-import {useMemo,useState} from 'react';
+import {useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {useAnalyticalHash} from '../analytics/AnalyticalTable';
 import {archiveCoverageMetric} from '../archive-coverage-metrics';
 import {historicalFeiProfile} from './fei-profile';
@@ -13,11 +13,44 @@ const receiptsByMonth=new Map(history.months.map(m=>[m.month,m]));
 const reviewedYears=new Set(history.months.map(m=>m.month.slice(0,4)));
 export function StagoHistoricalTrade(){
  const hash=useAnalyticalHash(),f=parseHistory(hash),[page,setPage]=useState(0);
+ const coverageTable=useRef<HTMLDivElement>(null);
+ const coverageTools=useRef<HTMLDivElement>(null);
+ const coverageSummary=useRef<HTMLElement>(null);
+ const [coverageLayout,setCoverageLayout]=useState({tools:false,scrollable:false});
+ const showCoverageEdge=(end:boolean)=>{
+  const table=coverageTable.current;
+  if(table)table.scrollLeft=end?table.scrollWidth-table.clientWidth:0;
+ };
  const rows=useMemo(()=>selectHistory(f),[f.year,f.month,f.fei,f.origin,f.code,f.disposition]),stats=useMemo(()=>summarizeHistory(rows),[rows]);
  const set=(patch:Partial<HistoryFilter>)=>{setPage(0);location.hash=historyHref(location.hash,{...parseHistory(location.hash),...patch});};
  const largestYearWeight=Math.max(1,...stats.by.year.values());
  const profile=f.fei?historicalFeiProfile(f.fei):null;
  const selectedArchiveMonths=historicalArchiveMonths.filter(m=>historicalDateMatches(m.month,f));
+ // A narrow viewport can still fit this table, depending on the selected rows.
+ // Observe both boxes so natural content changes and resizes are measured.
+ useLayoutEffect(()=>{
+  const scroller=coverageTable.current;
+  const narrow=window.matchMedia('(max-width:520px)');
+  const reconcile=()=>{
+   const horizontal=!!scroller&&scroller.clientWidth>0&&scroller.scrollWidth>scroller.clientWidth+1;
+   const vertical=!!scroller&&scroller.clientHeight>0&&scroller.scrollHeight>scroller.clientHeight+1;
+   const tools=narrow.matches&&horizontal;
+   const scrollable=horizontal||vertical;
+   if(!tools&&coverageTools.current?.contains(document.activeElement)){
+    const target=scroller?.clientWidth?scroller:coverageSummary.current;
+    target?.focus({preventScroll:true});
+   }
+   setCoverageLayout(previous=>previous.tools===tools&&previous.scrollable===scrollable?previous:{tools,scrollable});
+  };
+  reconcile();
+  if(!scroller)return;
+  const observer=new ResizeObserver(reconcile);
+  observer.observe(scroller);
+  const nativeTable=scroller.querySelector('table');
+  if(nativeTable)observer.observe(nativeTable);
+  narrow.addEventListener('change',reconcile);
+  return()=>{observer.disconnect();narrow.removeEventListener('change',reconcile);};
+ },[f.year,f.month]);
  const periodCoverage=historicalSelectionCoverage(f,stats.total);
  const unsupported=periodCoverage.status==='unsupported-filter';
  const hasCoverage=!unsupported&&periodCoverage.reviewedMonths>0;
@@ -59,11 +92,15 @@ export function StagoHistoricalTrade(){
  })}<p>Unreviewed months are excluded, not counted as zero. Counts are repeated archive observations, not arrival-date or unique physical shipment counts.</p></div>}
  {!!rows.length&&<><div className="history-rank-grid">{(['origin','fei','code','disposition'] as const).map(k=><section key={k}><h3>{({origin:'Reported origins',fei:'Reported manufacturers',code:'FDA commodity codes',disposition:'FDA dispositions as reported'})[k]}</h3>{stats.rank[k].slice(0,8).map(([id,n])=><button key={id} onClick={()=>set({[k]:f[k]===id?'':id})}><span>{label(k,id)}</span><strong>{fmt(n)}</strong></button>)}</section>)}</div>
  <h3>Contributing grouped FDA observations</h3><div className="history-table"><table><thead><tr>{['Source archive','Reported FEI','Reported origin','FDA code','FDA disposition','Line observations'].map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{sorted.slice(showPage*30,showPage*30+30).map(r=><tr key={r.slice(0,5).join('/')}><td>{r[0]}</td><td>{r[1]}</td><td>{country(r[2])}</td><td>{r[3]}</td><td>{r[4]}</td><td>{fmt(r[5])}</td></tr>)}</tbody></table></div><div className="history-pager"><span>{fmt(rows.length)} grouped records</span><button disabled={!showPage} onClick={()=>setPage(showPage-1)}>Previous</button><button disabled={(showPage+1)*30>=rows.length} onClick={()=>setPage(showPage+1)}>Next</button></div></>}
- <details><summary>Source coverage and duplicate reconciliation</summary><p>{archiveCoverageMetric.current.receiptMonths} of {archiveCoverageMetric.current.listedMonths} publisher-listed months have upstream archive receipts. Unknown: {archiveCoverageMetric.current.unknownMonths.join(', ')}. {fmt(history.audit.sourceRows)} original-source rows reported scanned upstream. Across the full unfiltered upstream set: {fmt(history.audit.archiveRows)} archive observations, {fmt(history.audit.distinctPayloadRows)} distinct member digest + original row keys and {fmt(history.audit.distinctEntryLineIds)} distinct FDA entry/doc/line identifiers. None is a count of unique shipments. {fmt(history.audit.exactDistinctPayloadRows)} distinct member-row keys in the exact-FEI selection, versus {fmt(history.audit.exact)} archive occurrences ({fmt(history.audit.exact-history.audit.exactDistinctPayloadRows)} repeated payload occurrences). These full-cohort counts are not inferred deduplicated counts for any active filter.</p>
+ <details><summary ref={coverageSummary}>Source coverage and duplicate reconciliation</summary><p>{archiveCoverageMetric.current.receiptMonths} of {archiveCoverageMetric.current.listedMonths} publisher-listed months have upstream archive receipts. Unknown: {archiveCoverageMetric.current.unknownMonths.join(', ')}. {fmt(history.audit.sourceRows)} original-source rows reported scanned upstream. Across the full unfiltered upstream set: {fmt(history.audit.archiveRows)} archive observations, {fmt(history.audit.distinctPayloadRows)} distinct member digest + original row keys and {fmt(history.audit.distinctEntryLineIds)} distinct FDA entry/doc/line identifiers. None is a count of unique shipments. {fmt(history.audit.exactDistinctPayloadRows)} distinct member-row keys in the exact-FEI selection, versus {fmt(history.audit.exact)} archive occurrences ({fmt(history.audit.exact-history.audit.exactDistinctPayloadRows)} repeated payload occurrences). These full-cohort counts are not inferred deduplicated counts for any active filter.</p>
  <p>The checked manufacturer FEI, reported origin and FDA code subtotals matched the pinned ImportDemo summary. These are three views of the same archive observations, not totals to add together.</p>
  <p>The October and November 2024 receipts report a file with identical contents in both archives. This aggregate check cannot tell which repeated rows match your filters, so filtered totals and CSVs keep the reported archive counts without subtracting repeats. <a href="https://github.com/jhennessy-pharm3r/TradeIntelligence/blob/263706a6f0290810547e0d3d5d1ae6bdf809e551/lanes/c03-archive-marginal-overlap/README.md">See the aggregate check and its limits</a>.</p>
  <p><a href={'https://github.com/jhennessy-pharm3r/ImportDemo/blob/'+history.upstreamCommit+'/data/stago/historical/coverage.json'}>Pinned source receipt</a> · <a href="https://www.fda.gov/about-fda/performance-data/fda-data-dashboard">FDA data dashboard</a>. Original-byte independent replay remains outstanding; no entry, filer, port, exact product or material data are published here.</p><p>Coverage is by archive month. These FDA source totals and upstream selections respond only to the archive year and month, not to the manufacturer, origin, commodity code or disposition filters.</p>
- {selectedArchiveMonths.length?<div className="history-table"><table aria-label="Coverage by FDA archive month"><thead><tr><th scope="col">Archive</th><th scope="col">Receipt</th><th scope="col">FDA source lines</th><th scope="col">FEI selections</th><th scope="col">Name review</th></tr></thead><tbody>{selectedArchiveMonths.map(({month})=>{
+ <div className="history-coverage-scroll-tools" ref={coverageTools} hidden={!coverageLayout.tools}>
+  <p>More columns: scroll sideways or use the buttons. <span id="archive-coverage-scroll-help">When the table is focused, use arrow keys to scroll.</span></p>
+  <button type="button" aria-label="First columns of archive coverage" aria-controls="archive-coverage-scroll" onClick={()=>showCoverageEdge(false)}>First columns</button>
+  <button type="button" aria-label="Last columns of archive coverage" aria-controls="archive-coverage-scroll" onClick={()=>showCoverageEdge(true)}>Last columns</button>
+ </div>{selectedArchiveMonths.length?<div className="history-table history-coverage-table" id="archive-coverage-scroll" ref={coverageTable} tabIndex={0} role="region" aria-label="Archive coverage table scroll area" aria-describedby={coverageLayout.scrollable?'archive-coverage-scroll-help':undefined}><table aria-label="Coverage by FDA archive month"><thead><tr><th scope="col">Archive</th><th scope="col">Receipt</th><th scope="col">FDA source lines</th><th scope="col">FEI selections</th><th scope="col">Name review</th></tr></thead><tbody>{selectedArchiveMonths.map(({month})=>{
   const receipt=receiptsByMonth.get(month);
   return <tr key={month}><th scope="row">{month}</th><td>{receipt?'Reviewed upstream':'Unknown — not covered'}</td>
   <td>{receipt?fmt(receipt.sourceRows):'Unknown'}</td><td>{receipt?fmt(receipt.exact):'Unknown'}</td><td>{receipt?fmt(receipt.candidates):'Unknown'}</td></tr>;
