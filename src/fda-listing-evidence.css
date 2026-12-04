@@ -1,3 +1,10 @@
 .fda-listing-evidence { overflow-wrap: anywhere; }
 .fda-listing-evidence li { margin-block: .5rem; }
 .fda-listing-evidence summary { cursor: pointer; }
+
+@media (max-width: 480px) {
+  .fda-listing-evidence > details > ul,
+  .fda-listing-evidence > details > ul > li > details > ul {
+    padding-inline-start: 1rem;
+  }
+}

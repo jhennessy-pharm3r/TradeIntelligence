@@ -1,7 +1,7 @@
 import {expect,test} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import data from '../src/stago-listing-directory.runtime.json' with {type:'json'};
-for(const width of [320,1440])test('reviewed upstream registration directory filters, exports and opens exact facility '+width,async({page,context})=>{await page.setViewportSize({width,height:900});await context.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());await page.goto('/#/products?country=US');const panel=page.getByRole('region',{name:'FDA registration and listing directory'}),table=panel.getByRole('region',{name:'Reviewed upstream registration combinations'});await expect(panel).toContainText('288 listing rows');await expect(panel).toContainText('386 distinct reported combinations');await expect(table).toContainText('386 of 386 rows match');const fei='3003943960',n=data.rows.filter(r=>r.fei===fei).length;await table.getByLabel('Reported establishment FEI').selectOption(JSON.stringify(fei));await expect(table).toContainText(n+' of 386 rows match');await expect(table.locator('[data-analytical-row]')).toHaveCount(n);const event=page.waitForEvent('download');await table.getByRole('button',{name:'Export table JSON'}).click();const output=JSON.parse(readFileSync((await(await event).path())!,'utf8'));expect(output.row_count).toBe(n);expect(output.filters.scope.evidenceTier).toBe('reviewed-upstream');expect(output.rows.every((r:{values:{fei:string};detail_route:string})=>r.values.fei===fei&&r.detail_route==='#/organization?country=US&record=fda-facility-'+fei)).toBe(true);const opener=table.getByRole('link',{name:/Open FDA facility evidence for 3003943960/}).first();await opener.press('Enter');await expect(page).toHaveURL(/record=fda-facility-3003943960/);await page.goBack();await expect(opener).toBeVisible();await expect(opener).toBeFocused();expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);await page.goto('/#/products?country=FR');await expect(panel).toHaveCount(0);});
+for(const width of [320,1440])test('reviewed upstream registration directory filters, exports and opens exact facility '+width,async({page,context})=>{await page.setViewportSize({width,height:900});await context.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());await page.goto('/#/products?country=US');const panel=page.getByRole('region',{name:'FDA registration and listing directory'}),table=panel.getByRole('region',{name:'Reviewed upstream registration combinations'});await expect(panel).toContainText('288 listing rows');await expect(panel).toContainText('386 distinct reported combinations');await expect(table).toContainText('386 of 386 rows match');const fei='3003943960',n=data.rows.filter(r=>r.fei===fei).length;await table.getByLabel('Reported establishment FEI').selectOption(JSON.stringify(fei));await expect(table).toContainText(n+' of 386 rows match');await expect(table.locator('[data-analytical-row]')).toHaveCount(n);const event=page.waitForEvent('download');await table.getByRole('button',{name:'Export table JSON'}).click();const output=JSON.parse(readFileSync((await(await event).path())!,'utf8'));expect(output.row_count).toBe(n);expect(output.filters.scope.evidenceTier).toBe('reviewed-upstream');expect(output.rows.every((r:{values:{fei:string};detail_route:string})=>r.values.fei===fei&&r.detail_route==='#/organization?country=US&record=fda-facility-'+fei)).toBe(true);const opener=table.getByRole('link',{name:/Open exact FDA filing evidence for 3003943960/}).first();await opener.press('Enter');await expect(page).toHaveURL(/record=fda-facility-3003943960/);await page.goBack();await expect(opener).toBeVisible();await expect(opener).toBeFocused();expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);await page.goto('/#/products?country=FR');await expect(panel).toHaveCount(0);});
 
 for(const width of [320,1440])test('original-listing parity appears only as fixed-cohort provenance '+width,async({page,context})=>{
  const audit=JSON.parse(readFileSync(new URL('../lanes/d-fda-listing-parity/receipt.json',import.meta.url),'utf8'));
@@ -28,4 +28,166 @@ for(const width of [320,1440])test('original-listing parity appears only as fixe
  await expect(table).toContainText(count+' of '+count+' rows match');
  expect(outbound).toBe(0);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+});
+
+const selectedScopes=[
+ {width:320,tuple:'registration-index-0256',fei:'2245451',listing:'722075',name:'3033506',nearby:'3033505'},
+ {width:1440,tuple:'registration-index-0010',fei:'3001573851',listing:'882060',name:'4706602',nearby:null},
+] as const;
+for(const fixture of selectedScopes)test('exact ordinary filing selection remains a bounded archive drill-through '+fixture.width,async({page,context},info)=>{
+ const {width,tuple,fei,listing,name,nearby}=fixture;
+ const outbound:string[]=[],errors:string[]=[];
+ page.on('pageerror',err=>errors.push(err.message));
+ await context.route('**/*',r=>{
+  const u=new URL(r.request().url());
+  if(u.hostname==='127.0.0.1')return r.continue();
+  outbound.push(u.href);return r.abort();
+ });
+ await page.setViewportSize({width,height:900});
+ await page.goto('/#/products?country=US&q='+fei);
+ const panel=page.getByRole('region',{name:'FDA registration and listing directory'});
+ const table=panel.getByRole('region',{name:'Reviewed upstream registration combinations'});
+ const query=table.getByLabel('Search this table',{exact:true});
+ await query.fill(tuple);await query.press('Enter');
+ await expect(table.locator('[data-analytical-row]')).toHaveCount(1);
+ const opener=table.getByRole('link',{name:new RegExp('Open exact FDA filing evidence for '+fei)});
+ const origin=page.url();
+ const href='#/organization?country=US&record=fda-facility-'+fei+'&at-fda-filing-name='+name;
+ await expect(opener).toHaveAttribute('href',href+'&at-stago-registration-directory-search='+tuple);
+
+ for(const format of ['JSON','CSV']){
+  const [file]=await Promise.all([page.waitForEvent('download'),table.getByRole('button',{name:'Export table '+format,exact:true}).click()]);
+  const path=await file.path();
+  if(!path)throw Error('Missing directory export');
+  const raw=readFileSync(path,'utf8');
+  expect(raw).not.toContain('at-fda-filing-name');
+  expect(raw).toContain('#/organization?country=US&record=fda-facility-'+fei);
+ }
+
+ await context.setOffline(true);
+ await opener.press('Enter');
+ await expect(page).toHaveURL(origin.split('#')[0]+href+'&at-stago-registration-directory-search='+tuple);
+ const facility=page.getByRole('region',{name:'FDA facility address records'});
+ const filing=facility.getByRole('region',{name:'FDA device listings: selected equipment'});
+ const target=filing.locator('[data-selected-fda-name]');
+ await expect(target).toHaveAttribute('data-selected-fda-name',name);
+ await expect(target).toBeFocused();
+ await expect(target).toContainText('not an independently identified commercial product');
+ const detail=target.locator('xpath=ancestor::details[1]');
+ await expect(detail.locator('summary').first()).toContainText('FDA listing '+listing+':');
+ await expect(filing.locator('details[open]')).toHaveCount(2);
+ if(nearby)await expect(detail.getByText(new RegExp('name ID '+nearby+'$'))).toBeVisible();
+ const layout=await target.evaluate(row=>{
+  const names=row.closest('ul')!,listings=names.parentElement!.closest('ul')!;
+  const selected=getComputedStyle(row);
+  const range=document.createRange();
+  range.selectNodeContents(row.querySelector('p')!);
+  return {
+   width:row.getBoundingClientRect().width, lines:range.getClientRects().length,
+   rem:parseFloat(getComputedStyle(document.documentElement).fontSize),
+   indents:[listings,names].map(list=>parseFloat(getComputedStyle(list).paddingInlineStart)),
+   markers:[listings,names].map(list=>getComputedStyle(list).listStyleType),
+   outline:selected.outlineStyle,
+  };
+ });
+ await info.attach('filing-name-layout-'+width,{body:JSON.stringify(layout),contentType:'application/json'});
+ expect(layout.indents).toEqual(width===320?[layout.rem,layout.rem]:[40,40]);
+ expect(layout.markers).not.toContain('none');
+ expect(layout.outline).not.toBe('none');
+ if(width===320)expect(layout.width).toBeGreaterThanOrEqual(180);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ await detail.screenshot({path:info.outputPath('ordinary-filing-drill-'+width+'.png')});
+ await page.goBack();
+ await expect(page).toHaveURL(origin);
+ await expect(query).toHaveValue(tuple);
+ await expect(opener).toBeFocused();
+ await page.goForward();
+ await expect(target).toBeFocused();
+
+ // Copying the public locator is supported; duplicate, forged and cross-FEI
+ // inputs leave the ordinary facility reader intact but select no filing row.
+ for(const bad of [href+'&at-fda-filing-name='+name,href.replace(name,'9999999999'),
+   href.replace('record=fda-facility-'+fei,'record=fda-facility-3003943960')]){
+  await page.evaluate(hash=>{location.hash=hash;},bad);
+  await expect(page).toHaveURL(origin.split('#')[0]+bad);
+  await expect(facility.getByRole('link',{name:'Close facility detail'})).toBeVisible();
+  await expect(target).toHaveCount(0);
+  await expect(filing.locator('details[open]')).toHaveCount(0);
+ }
+ await page.evaluate(hash=>{location.hash=hash;},href);
+ await expect(target).toHaveAttribute('data-selected-fda-name',name);
+ await expect(target).toBeFocused();
+ expect(outbound).toEqual([]);
+ expect(errors).toEqual([]);
+});
+
+test('directory rows outside the bridge continue to open the plain facility reader',async({page})=>{
+ const tuple='registration-index-0001';
+ const row=data.rows.find(x=>x.id===tuple)!;
+ await page.goto('/#/products?country=US&at-stago-registration-directory-search='+tuple);
+ const table=page.getByRole('region',{name:'Reviewed upstream registration combinations'});
+ const opener=table.getByRole('link',{name:new RegExp('Open FDA facility evidence for '+row.fei)});
+ await expect(opener).toHaveAttribute('href','#/organization?country=US&record='+row.facilityRecord+'&at-stago-registration-directory-search='+tuple);
+ await opener.press('Enter');
+ const facility=page.getByRole('region',{name:'FDA facility address records'});
+ await expect(facility.getByRole('link',{name:'Close facility detail'})).toBeVisible();
+ await expect(facility.locator('[data-selected-fda-name]')).toHaveCount(0);
+ await page.goBack();
+ await expect(opener).toBeFocused();
+});
+
+for(const width of [320,1440])test('same filing can focus another exact archived name after manual disclosure close '+width,async({page,context})=>{
+ const outbound:string[]=[];
+ await context.route('**/*',r=>{
+  const u=new URL(r.request().url());
+  if(u.hostname==='127.0.0.1')return r.continue();
+  outbound.push(u.href);return r.abort();
+ });
+ await page.setViewportSize({width,height:900});
+ const href=(name:string)=>'#/organization?country=US&record=fda-facility-2245451&at-fda-filing-name='+name;
+ const go=async(hash:string)=>{
+  await page.evaluate(next=>{location.hash=next;},hash);
+  await expect(page).toHaveURL(url=>url.hash===hash);
+ };
+ const first='3033506', second='3033505'; // Both exact name rows in listing 722075.
+ await page.goto('/'+href(first));
+ const filing=page.getByRole('region',{name:'FDA device listings: selected equipment'});
+ const target=filing.locator('[data-selected-fda-name]');
+ const outerTitle=filing.getByText('Read 12 FDA equipment listing records',{exact:true});
+ const outer=outerTitle.locator('..');
+ const innerTitle=filing.getByText(/^FDA listing 722075:/);
+ const inner=innerTitle.locator('..');
+ const otherTitle=filing.getByText(/^FDA listing 721892:/), other=otherTitle.locator('..');
+ await expect(target).toHaveAttribute('data-selected-fda-name',first);
+ await expect(target).toBeFocused();
+ await context.setOffline(true);
+
+ await innerTitle.press('Space');
+ await expect(inner).toHaveJSProperty('open',false);
+ await expect(target).not.toBeVisible();
+ await go(href(first)+'&at-stago-registration-directory-page=2');
+ await expect(inner).toHaveJSProperty('open',false);
+ await expect(innerTitle).toBeFocused();
+
+ await go(href(second));
+ await expect(target).toHaveAttribute('data-selected-fda-name',second);
+ await expect(inner).toHaveJSProperty('open',true);
+ await expect(target).toBeVisible();
+ await expect(target).toBeFocused();
+ await expect(other).toHaveJSProperty('open',false);
+
+ await otherTitle.press('Space');
+ await expect(other).toHaveJSProperty('open',true);
+ await outerTitle.press('Space');
+ await expect(outer).toHaveJSProperty('open',false);
+ await expect(target).not.toBeVisible();
+ await go(href(first));
+ await expect(target).toHaveAttribute('data-selected-fda-name',first);
+ await expect(outer).toHaveJSProperty('open',true);
+ await expect(inner).toHaveJSProperty('open',true);
+ await expect(target).toBeVisible();
+ await expect(target).toBeFocused();
+ await expect(other).toHaveJSProperty('open',true);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ expect(outbound).toEqual([]);
 });
