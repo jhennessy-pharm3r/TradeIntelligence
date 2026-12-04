@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "scope": {
+    "authority": "U.S. Food and Drug Administration",
+    "fdaEstablishmentFeiAsFiled": "3014240198",
+    "listingArchiveMemberPackagingDateUnzoned": "2026-11-30",
+    "reportedFdaRoleLabel": "Manufacture Medical Device",
+    "portfolioUpstreamCommit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+    "direction": "exact application plus scoped directory ID; reversible to unique portfolio and FDA locator"
+  },
+  "inputs": {
+    "portfolio": {
+      "path": "docs/audits/stago-full-group-portfolio-2026-12-04.json",
+      "sha256": "71034374e2dd152264de07b9ef5add06b4ca8d2865f5a23758ced684d1d24e6d"
+    },
+    "listings": {
+      "path": "lanes/c04-hemosonics-fda-listing-application-role/receipt.json",
+      "sha256": "74ceadfa50c499c5676f58b36ccda78ba678b6dd37a1087b94e8d27126ea30a6"
+    },
+    "denovo": {
+      "path": "lanes/d-i-fda-den180017/receipt.json",
+      "sha256": "55d4e941c6a03da691fbbf4ad4f8c7889e7ecb231df8b445b3681db4bb75c4b4"
+    },
+    "device510k": {
+      "path": "lanes/d-i-fda-other-510k/receipt.json",
+      "sha256": "dfd2a9479e59d85bc81f2f83e17aa98cd9c1cd54329b91a0031b703250b32567"
+    }
+  },
+  "counts": {
+    "examinedScopedDirectoryRows": 3,
+    "resolvedExactExistingPortfolioFilingEdges": 3,
+    "matchedHistorical510kDecisions": 2,
+    "matchedHistoricalDeNovoDecisions": 1,
+    "newStandaloneInstrumentIdentities": 0,
+    "eligibleCatalogueCrosswalkRowsInThisReplay": 0
+  },
+  "catalogueDisposition": {
+    "state": "held-not-assessed",
+    "basis": "The brand catalogue acquisition handoff does not clear rights or establish a typed historical FDA key-to-edition/REF crosswalk.",
+    "sourceHandoff": {
+      "path": "docs/lanes/p0-stago-group-brand-catalogue-capture.md",
+      "sha256": "f180621194f8cba4be3d159965320118e0a395b3b1ba4cda299bd1e5a8f71a8e"
+    }
+  },
+  "limits": [
+    "Packaging is not a filing, role-effective or decision date.",
+    "Historical source-filing edges are not instrument, variant, product or SKU equivalence.",
+    "Reported listing role is not proof of operations, manufacturing at any site, affiliation, ownership, market authorization status or trade.",
+    "No source-access retry, raw source records, candidate catalogue locators or device identifiers from UDI."
+  ],
+  "existingFilingEdges": [
+    {
+      "directoryId": "registration-index-0337",
+      "portfolioListingOrdinal": 337,
+      "portfolioDecisionOrdinal": 24,
+      "fdaListingLogicalRecord": 213730,
+      "fdaProductCodeLogicalRecord": 101418,
+      "fdaFiledRoleLogicalRecord": 284745,
+      "fdaReportedEstablishmentTypeId": "5",
+      "fdaApplicationKey": "DEN180017",
+      "fdaDecision": {
+        "pathway": "De Novo",
+        "code": "QFR",
+        "date": "2019-03-12",
+        "priorEvidenceLogicalRecord": null
+      },
+      "disposition": "existing-historical-filing-evidence-only"
+    },
+    {
+      "directoryId": "registration-index-0336",
+      "portfolioListingOrdinal": 336,
+      "portfolioDecisionOrdinal": 25,
+      "fdaListingLogicalRecord": 213731,
+      "fdaProductCodeLogicalRecord": 63031,
+      "fdaFiledRoleLogicalRecord": 284746,
+      "fdaReportedEstablishmentTypeId": "5",
+      "fdaApplicationKey": "K201513",
+      "fdaDecision": {
+        "pathway": "510(k)",
+        "code": "QFR",
+        "date": "2020-08-21",
+        "priorEvidenceLogicalRecord": 64929
+      },
+      "disposition": "existing-historical-filing-evidence-only"
+    },
+    {
+      "directoryId": "registration-index-0335",
+      "portfolioListingOrdinal": 335,
+      "portfolioDecisionOrdinal": 26,
+      "fdaListingLogicalRecord": 213729,
+      "fdaProductCodeLogicalRecord": 70991,
+      "fdaFiledRoleLogicalRecord": 284744,
+      "fdaReportedEstablishmentTypeId": "5",
+      "fdaApplicationKey": "K213917",
+      "fdaDecision": {
+        "pathway": "510(k)",
+        "code": "QFR",
+        "date": "2022-11-29",
+        "priorEvidenceLogicalRecord": 69790
+      },
+      "disposition": "existing-historical-filing-evidence-only"
+    }
+  ]
+}

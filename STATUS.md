@@ -1,5 +1,11 @@
 # Current status — 2026-12-03 commercial integration
 
+## December 4, 14:05 UTC — Stago-only demo verified on actual Pages
+
+The current public runtime is `3c09b900d3fe67b93f2f436f746d45ed154d576d`, manifest `8ffd26b14ad48c14b03111a5c9e9f2e5e94f38fae35c89e1b539abdaac7717aa`. [Publication 47349741220](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47349741220) and actual hosted map checks passed. Independent HTTPS confirmed all six hashed assets, five 404s for retired data, working Product 360 and contextual customs evidence at 320px and 1440px, no browser errors, and the exact Stage/Pages archive match. All six runtime assets total 4,056,340 bytes versus 15,802,656 previously; this is package size, not page speed. Canonical data remains 122 findings, 50 sources, 37 original-byte records.
+
+General Market/NDC, the standalone broad tariff catalogue, and national aggregate panels are retired. The Atlas and scoped official customs evidence remain. This is the public demo, not final client approval. Do not deploy the superseded broad stage. See [the operational tracker](NEXT_PHASE_STATUS.md#december-4-1405-utc--stago-only-s0-public-demo-independently-verified-live) and [Master Issue #1 verification](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7413815694).
+
 ## December 4 — P0 UDI checkpoint and Product 360 / scope integration (publication held)
 
 - [#446](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/446) merged at `32a4715610c05d3c16d0c48431d4a3a3603fe441` after paired native Quality 47344688311/47344698487 and independent exact review, including actual 320/1440 views. Scoped Product 360 graph exposes only reviewed catalogue cohorts (19 REF groups / 39 editions), 128 decision references and 18 previously admitted UDI identities, with typed source-backed bidirectional links. No new commercial SKU equivalence or trade/material admission. [#447](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/447) records 31 additional historical FDA discovery candidates held, not products.

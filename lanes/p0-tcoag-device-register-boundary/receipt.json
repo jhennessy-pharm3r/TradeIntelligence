@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "scope": "Previously reviewed source receipts only; no new original, catalogue or register retrieval.",
+  "coverage": {
+    "usExactDiPublicKeyPairs": 4,
+    "caExactLicenceDevicePairs": 2,
+    "boundedCrossSourcePairsCompared": 8,
+    "nameOnlyLeadsHeld": 2,
+    "otherPairsWithoutLink": 6,
+    "sharedProductKeysVerified": 0,
+    "verifiedRefCrosswalks": 0,
+    "usExplicitNullCatalogueFields": 4,
+    "unlinkedUsPairs": 4,
+    "unlinkedCaPairs": 2,
+    "newRuntimeRows": 0
+  },
+  "us": {
+    "capturedOnUtc": "2026-12-02",
+    "asFiledRole": "reported labeler",
+    "records": [
+      {
+        "primaryDi": "05391521421005",
+        "publicRecordKey": "0115ba91-3a29-426a-b0be-d4059fb16af3",
+        "devicePublicationDate": "2016-09-12",
+        "catalogueNumberAsFiled": null
+      },
+      {
+        "primaryDi": "05391521421012",
+        "publicRecordKey": "7e1a7306-3a70-4a60-9f41-9f8a4f404c27",
+        "devicePublicationDate": "2016-09-12",
+        "catalogueNumberAsFiled": null
+      },
+      {
+        "primaryDi": "05391521421029",
+        "publicRecordKey": "9ab81f03-ba11-49cd-9896-013c2f2459d4",
+        "devicePublicationDate": "2016-09-12",
+        "catalogueNumberAsFiled": null
+      },
+      {
+        "primaryDi": "05391521421081",
+        "publicRecordKey": "615eaf5a-e567-46db-9cb0-291253395b04",
+        "devicePublicationDate": "2016-09-12",
+        "catalogueNumberAsFiled": null
+      }
+    ]
+  },
+  "ca": {
+    "capturedOnUtc": "2026-12-02",
+    "asFiledRole": "company on parent licence",
+    "mdallCompanyId": 131868,
+    "records": [
+      {
+        "licenceDeviceKey": "63771/240324",
+        "deviceAddedDate": "2007-12-27",
+        "deviceRemovalDateAsRecorded": "2019-09-06",
+        "parentLicenceFirstIssueDate": "2004-02-16"
+      },
+      {
+        "licenceDeviceKey": "82155/531221",
+        "deviceAddedDate": "2010-03-02",
+        "deviceRemovalDateAsRecorded": "2020-09-30",
+        "parentLicenceFirstIssueDate": "2010-03-02"
+      }
+    ]
+  },
+  "ieSeparateContext": {
+    "croNumber": "482053",
+    "observedOnUtc": "2026-12-02",
+    "crossRegisterEntityJoin": "not-verified-by-a-shared-authority-identifier"
+  },
+  "nameOnlyLeads": [
+    {
+      "usPrimaryDi": "05391521421029",
+      "caLicenceDeviceKey": "63771/240324",
+      "basis": "two-word-filed-name-overlap-only",
+      "disposition": "held-no-shared-exact-product-key"
+    },
+    {
+      "usPrimaryDi": "05391521421081",
+      "caLicenceDeviceKey": "82155/531221",
+      "basis": "two-word-filed-name-overlap-only",
+      "disposition": "held-no-shared-exact-product-key"
+    }
+  ],
+  "limits": "No company or group affiliation, site, current status, product or variant identity, regulatory authorization, or trade inferred. Not a full Tcoag portfolio or the held catalogue denominator.",
+  "reviewedSourcePins": [
+    {
+      "role": "us_equipment",
+      "receipt": "lanes/d-i-accessgudid-tcoag-equipment/receipt.json",
+      "sha256": "0332fbcf929e30c49b6556acd40e21559433f0b7b8e3b32e8ebeda29460fccf4"
+    },
+    {
+      "role": "us_destiny",
+      "receipt": "lanes/d-i-accessgudid-destiny/receipt.json",
+      "sha256": "802ebf956f537057fe8421d5a2e95e4172f297275c35a4d7468909197d9aff0e"
+    },
+    {
+      "role": "ca_equipment",
+      "receipt": "lanes/d-j-ca-mdall-other-equipment/receipt.json",
+      "sha256": "9a687e70139eae61b56b082dc9c8fa1926a5c42e247d2a88f76803dc4f740ee8"
+    },
+    {
+      "role": "ie_identity",
+      "receipt": "lanes/b-i-ie-tcoag-cro-history/receipt.json",
+      "sha256": "78c96e0856c408f15edf2c07f9024ddac092e24e6a6f149ec122b21418f16d68"
+    }
+  ]
+}

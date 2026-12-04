@@ -2,15 +2,16 @@ import {useCallback,useLayoutEffect,useRef,useState,type MouseEventHandler,type 
 import {topics,type Route,type Topic} from './model';
 import {isPublicWorkspace,publicWorkspaceUrl,type PublicWorkspace} from './public-workspaces';
 import {navigatePublicWorkspace} from './public-workspace-history';
+import {facilitiesTitle} from './facilities-workspace';
 import './application-shell.css';
 
 export const sections:Record<'overview'|Topic,string>={overview:'Executive brief',organization:'Organization',products:'Products & materials',trade:'Global trade',partners:'Trading partners',regulation:'Regulatory exposure',evidence:'Evidence library'};
-type CompanyPage=Route['page'];
+type CompanyPage=Route['page']|'facilities';
 export type PrimaryPage=CompanyPage|'market'|'tariffs'|'tariff-reference'|PublicWorkspace;
-const companyPages=['overview',...topics] as const;
+const companyPages=['overview','organization','facilities',...topics.filter(topic=>topic!=='organization')] as const;
 const allResearchWorkspaces=['material-assessment','regulatory-sources'] as const;
 const enterprisePages=companyPages.filter(page=>page!=='regulation'&&page!=='evidence');
-const labels:Record<PrimaryPage,string>={...sections,market:'Market view retired',tariffs:'Tariff reference','tariff-reference':'Historical schedules','material-assessment':'Material assessment','regulatory-sources':'Regulatory sources'};
+const labels:Record<PrimaryPage,string>={...sections,facilities:facilitiesTitle,market:'Market view retired',tariffs:'Tariff reference','tariff-reference':'Historical schedules','material-assessment':'Material assessment','regulatory-sources':'Regulatory sources'};
 const scopeFor=(page:PrimaryPage)=>isPublicWorkspace(page)?'Public research':page==='tariffs'||page==='tariff-reference'?'Tariff intelligence':'Diagnostica Stago';
 
 // Align the leading edge to a complete shortcut while keeping the target visible.
@@ -161,7 +162,7 @@ export function ApplicationShell({active,sectionHref,contextTitle,scopeTitle,sub
       if(!navigatePublicWorkspace(page,'picker-'+page))window.location.assign(href(page));
     }else location.hash=href(page);
   };
-  const navLink=(page:PrimaryPage)=><a key={page} href={href(page)} aria-current={page===active?(subPage?'location':'page'):undefined}
+  const navLink=(page:PrimaryPage)=><a key={page} href={href(page)} data-section-kind={isPublicWorkspace(page)?'utility':'primary'} aria-current={page===active?(subPage?'location':'page'):undefined}
     rel={isPublicWorkspace(page)?'noreferrer':undefined}
     data-public-workspace-opener={isPublicWorkspace(page)?'rail-'+page:undefined}
     onClick={isPublicWorkspace(page)?event=>{
