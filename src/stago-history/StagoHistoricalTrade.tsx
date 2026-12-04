@@ -1,4 +1,4 @@
-import {useLayoutEffect,useMemo,useRef,useState} from 'react';
+import {useLayoutEffect,useMemo,useRef,useState,type KeyboardEvent} from 'react';
 import {useAnalyticalHash} from '../analytics/AnalyticalTable';
 import {archiveCoverageMetric} from '../archive-coverage-metrics';
 import {manufacturerFeiMonthCoverage} from './fei-month-coverage';
@@ -21,7 +21,17 @@ export function StagoHistoricalTrade(){
  const [coverageLayout,setCoverageLayout]=useState({tools:false,scrollable:false});
  const showCoverageEdge=(end:boolean)=>{
   const table=coverageTable.current;
-  if(table)table.scrollLeft=end?table.scrollWidth-table.clientWidth:0;
+  if(table)table.scrollTo({left:end?table.scrollWidth-table.clientWidth:0,behavior:'instant'});
+ };
+ const panCoverageHorizontally=(event:KeyboardEvent<HTMLDivElement>)=>{
+  if(event.target!==event.currentTarget||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||
+    (event.key!=='ArrowLeft'&&event.key!=='ArrowRight'))return;
+  const table=event.currentTarget;
+  if(table.scrollWidth-table.clientWidth<=1)return;
+  // Keep focused horizontal arrows and the edge controls in the same
+  // immediate scroll sequence, so an older native animation cannot win.
+  event.preventDefault();
+  table.scrollBy({left:event.key==='ArrowRight'?40:-40,behavior:'instant'});
  };
  const rows=useMemo(()=>selectHistory(f),[f.year,f.month,f.fei,f.origin,f.code,f.disposition]),stats=useMemo(()=>summarizeHistory(rows),[rows]);
  const set=(patch:Partial<HistoryFilter>)=>{setPage(0);location.hash=historyHref(location.hash,{...parseHistory(location.hash),...patch});};
@@ -107,7 +117,7 @@ export function StagoHistoricalTrade(){
   <p>More columns: scroll sideways or use the buttons. <span id="archive-coverage-scroll-help">When the table is focused, use arrow keys to scroll.</span></p>
   <button type="button" aria-label="First columns of archive coverage" aria-controls="archive-coverage-scroll" onClick={()=>showCoverageEdge(false)}>First columns</button>
   <button type="button" aria-label="Last columns of archive coverage" aria-controls="archive-coverage-scroll" onClick={()=>showCoverageEdge(true)}>Last columns</button>
- </div>{selectedArchiveMonths.length?<div className="history-table history-coverage-table" id="archive-coverage-scroll" ref={coverageTable} tabIndex={0} role="region" aria-label="Archive coverage table scroll area" aria-describedby={coverageLayout.scrollable?'archive-coverage-scroll-help':undefined}><table aria-label="Coverage by FDA archive month"><thead><tr><th scope="col">Archive</th><th scope="col">Receipt</th><th scope="col">FDA source lines</th><th scope="col">FEI selections</th><th scope="col">Name review</th></tr></thead><tbody>{selectedArchiveMonths.map(({month})=>{
+ </div>{selectedArchiveMonths.length?<div className="history-table history-coverage-table" id="archive-coverage-scroll" ref={coverageTable} onKeyDown={panCoverageHorizontally} tabIndex={0} role="region" aria-label="Archive coverage table scroll area" aria-describedby={coverageLayout.scrollable?'archive-coverage-scroll-help':undefined}><table aria-label="Coverage by FDA archive month"><thead><tr><th scope="col">Archive</th><th scope="col">Receipt</th><th scope="col">FDA source lines</th><th scope="col">FEI selections</th><th scope="col">Name review</th></tr></thead><tbody>{selectedArchiveMonths.map(({month})=>{
   const receipt=receiptsByMonth.get(month);
   return <tr key={month}><th scope="row">{month}</th><td>{receipt?'Reviewed upstream':'Unknown — not covered'}</td>
   <td>{receipt?fmt(receipt.sourceRows):'Unknown'}</td><td>{receipt?fmt(receipt.exact):'Unknown'}</td><td>{receipt?fmt(receipt.candidates):'Unknown'}</td></tr>;

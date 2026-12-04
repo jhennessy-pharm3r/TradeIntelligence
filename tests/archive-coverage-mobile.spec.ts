@@ -58,6 +58,23 @@ for(const width of [320,390,430,520,1440])test(`archive coverage columns stay di
   await scroller.screenshot({path:info.outputPath('archive-last-'+width+'.png')});
   await goFirst.click();
   await expect.poll(async()=>(await scroller.evaluate(allVisible)).left).toBe(0);
+  // Switch from the table's ArrowRight to the edge control within the
+  // same keyboard event turn. An outstanding native scroll must not
+  // move the table away from the first column after that action.
+  await scroller.focus();
+  await scroller.evaluate(element=>{
+   const controls=document.querySelector<HTMLButtonElement>('button[aria-label="First columns of archive coverage"]')!;
+   window.addEventListener('keydown',event=>{
+    element.setAttribute('data-test-arrow-owned',String(event.defaultPrevented));
+   },{once:true});
+   element.addEventListener('keyup',()=>controls.click(),{once:true});
+  });
+  await scroller.press('ArrowRight');
+  await expect(scroller).toHaveAttribute('data-test-arrow-owned','true');
+  await expect.poll(()=>scroller.evaluate(element=>new Promise<number>(resolve=>{
+   requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(element.scrollLeft)));
+  }))).toBe(0);
+
  }else{
   await expect(goLast).toHaveCount(0);
   await expect(goFirst).toHaveCount(0);
