@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
+import { pathToFileURL } from 'node:url';
 export function aggregate({prior,supplement,index,gap,directory,current,history,admitted}){
   const must=(ok,msg)=>{if(!ok)throw Error(msg)};
   const distinct=a=>new Set(a).size, exact=(v)=>typeof v==="string"&&v.trim()!==""?v.trim():null;
@@ -60,17 +61,20 @@ export function aggregate({prior,supplement,index,gap,directory,current,history,
   must(Object.values(exactDecisionDispositions).reduce((a,b)=>a+b,0)===appPairs.size,"unbalanced dispositions");
   return {identity:{fda,nlmDual:nlm,nlmUnresolved:162-nlm,fieldAgreement,fieldDisagreement,withModel,withExplicitRef:withRef},submission:{udiWithSubmissions:withSubmissions,udiWithoutSubmissions:withoutSubmissions,distinctUdiSubmissionSupplementEdges:appPairs.size,distinctApplicationKeys:applicationKeys.size,decisionDispositions:exactDecisionDispositions,distinctAdmittedCodeMatchedApplicationKeys:supporting.size,reverseDecisionInventory:published.size},listing:{udiWithExactApplicationCodeListing:withMatchingListing,distinctNonHeldListingRows:exactListings.size,distinctUdiListingPairs:diListingPairs.size,reverseNonHeldListingInventory:validDirectory.length},catalogue:Object.fromEntries(Object.entries(catalogue).map(([k,v])=>[k,{distinctUdi:v.udi.size,distinctRefStrings:v.refs.size,sourceObservations:v.observations.size}])),nonprimaryIdentifierObservations:{unitOfUse,package:packageId,other:otherNonprimary},admission:{newRuntimeRows:0,newProductIdentities:0},limitations:["Exact key/code joins are reference relationships only, not commercial variant identity, ownership, current authorization, manufacture, materials or trade.","Model strings and explicit catalogue REF fields are separate candidate joins. Historical catalogue observations are edition-specific, not current products.","NLM unresolved identities and cross-source field differences remain held; absence of a listing, submission or catalogue match is not absence of a product."]};
 }
-const audit=JSON.parse(readFileSync(new URL('../docs/audits/stago-udi-crosswalk-checkpoint-2026-12-04.json',import.meta.url),'utf8'));
-const order=['prior','supplement','index','gap','directory','current','history','admitted'];
-if(process.argv.length!==10) throw Error('Provide eight local JSON files in order: '+order.join(', '));
-const input={};
-for(const [i,name] of order.entries()){
- const bytes=readFileSync(process.argv[i+2]);
- const receipt=audit.receipts[name];
- const hash=receipt?createHash('sha256').update(bytes).digest('hex'):createHash('sha1').update(Buffer.from('blob '+bytes.length+'\\0'.replace('\\0','\u0000'))).update(bytes).digest('hex');
- assert.equal(hash,receipt?receipt.jsonSha256:audit.pins[name].gitBlob,'Input fingerprint mismatch: '+name);
- input[name]=JSON.parse(bytes);
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
+  const audit=JSON.parse(readFileSync(new URL('../docs/audits/stago-udi-crosswalk-checkpoint-2026-12-04.json',import.meta.url),'utf8'));
+  const order=['prior','supplement','index','gap','directory','current','history','admitted'];
+  if(process.argv.length!==10) throw Error('Provide eight local JSON files in order: '+order.join(', '));
+  const input={};
+  for(const [i,name] of order.entries()){
+   const bytes=readFileSync(process.argv[i+2]);
+   const receipt=audit.receipts[name];
+   const hash=receipt?createHash('sha256').update(bytes).digest('hex'):createHash('sha1').update(Buffer.from(`blob ${bytes.length}\0`)).update(bytes).digest('hex');
+   assert.equal(hash,receipt?receipt.jsonSha256:audit.pins[name].gitBlob,'Input fingerprint mismatch: '+name);
+   input[name]=JSON.parse(bytes);
+  }
+  const result=aggregate(input);
+  assert.deepEqual(result,audit.result);
+  console.log(JSON.stringify(result,null,2));
+  
 }
-const result=aggregate(input);
-assert.deepEqual(result,audit.result);
-console.log(JSON.stringify(result,null,2));
