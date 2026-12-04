@@ -346,3 +346,44 @@ for(const width of [320,1440])test('refusal drill-through and Close keep the exa
  await expect(exportCsv).toBeDisabled();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
 });
+
+for(const width of [320,1440])test('source coverage table reconciles listed and covered months without hiding unknowns '+width,async({page,context})=>{
+ await page.setViewportSize({width,height:900});
+ await context.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
+ await page.goto('/#/trade');
+ const h=page.getByRole('region',{name:'Historical FDA activity — reported manufacturer identities'});
+ const summary=h.getByText('Source coverage and duplicate reconciliation',{exact:true});
+ await summary.press('Space');
+ const table=h.getByRole('table',{name:'Coverage by FDA archive month'});
+ const rows=table.locator('tbody tr');
+ const unknown=table.getByText('Unknown — not covered',{exact:true});
+ await expect(rows).toHaveCount(131);
+ const monthHead=table.getByRole('rowheader',{name:'2016-01',exact:true});
+ await expect(monthHead).toHaveCSS('position','static');
+ await expect(table.getByRole('columnheader',{name:'Archive',exact:true})).toHaveCSS('position','sticky');
+ await expect(table.getByText('Reviewed upstream',{exact:true})).toHaveCount(128);
+ await expect(unknown).toHaveCount(3);
+ for(const month of ['2021-07','2025-03','2026-11']){
+  const row=table.getByRole('row').filter({has:page.getByRole('rowheader',{name:month,exact:true})});
+  await expect(row.getByRole('cell')).toHaveText(['Unknown — not covered','Unknown','Unknown','Unknown']);
+ }
+ const y=h.getByRole('combobox',{name:'Source archive year',exact:true});
+ await y.selectOption('2021');
+ await expect(rows).toHaveCount(12);
+ await expect(unknown).toHaveCount(1);
+ await h.getByRole('combobox',{name:'Reported origin',exact:true}).selectOption('FR');
+ await expect(rows).toHaveCount(12);
+ const m=h.getByRole('combobox',{name:'Source archive month',exact:true});
+ await m.selectOption('2021-07');
+ await expect(rows).toHaveCount(1);
+ await expect(unknown).toBeVisible();
+ await expect(h.getByRole('button',{name:'Export filtered aggregate CSV'})).toBeDisabled();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ await page.goBack();
+ await expect(rows).toHaveCount(12);
+ await page.goto('/#/trade?at-stago-history-month=2027-01');
+ await page.reload();
+ await h.getByText('Source coverage and duplicate reconciliation',{exact:true}).press('Space');
+ await expect(table).toHaveCount(0);
+ await expect(h.getByText('No publisher-listed archive months match the selected date.',{exact:true})).toBeVisible();
+});
