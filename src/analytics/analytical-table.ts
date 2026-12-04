@@ -1,3 +1,4 @@
+import {isHistoricalParam} from '../stago-history/params.ts';
 import {isSourceCoverageGapId} from './source-coverage-gaps.ts';
 import {csvCell} from '../evidence-export.ts';
 
@@ -81,13 +82,12 @@ export function analysisViewHref(hash:string,id:string,view:AnalyticalView,colum
 export function carryAnalysisParams(href:string,currentHash:string,id?:string) {
   if(!/^#\/[a-z]+(?:\?|$)/.test(href))return href;
   const p=inputParams(href);
-  const copiedHistoryDates=new Set<string>();
+  const copiedHistoryParams=new Set<string>();
   for(const [name,value] of inputParams(currentHash)){
     if(!(id?name.startsWith(prefix(id)):name.startsWith('at-')))continue;
-    // Keep the history reader's duplicate-date rejection intact when carrying
-    // an exact archive filter (including through an unrelated Atlas change).
-    if(name==='at-stago-history-year'||name==='at-stago-history-month'){
-      if(!copiedHistoryDates.has(name)){p.delete(name);copiedHistoryDates.add(name);}
+    // An unrelated analytical or Atlas change must not resolve a historical filter conflict.
+    if(isHistoricalParam(name)){
+      if(!copiedHistoryParams.has(name)){p.delete(name);copiedHistoryParams.add(name);}
       p.append(name,value);
     }else p.set(name,value);
   }

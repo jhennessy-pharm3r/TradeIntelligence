@@ -137,3 +137,84 @@ test('archive overlap explanation stays separate from the selected counts and CS
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
  expect(outbound).toEqual([]);
 });
+
+for(const width of [320,1440])test('unsupported archive selectors block broad counts and CSV until explicitly corrected '+width,async({page,context},testInfo)=>{
+ await page.setViewportSize({width,height:900});
+ await context.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
+ const date='at-stago-history-month=2024-10';
+ const field='at-stago-history-fei';
+ const invalid='/#/trade?'+date+'&'+field+'=&'+field+'=3003565434';
+ const valid='/#/trade?'+date+'&'+field+'=3003565434';
+ await page.goto(invalid);
+ const h=page.getByRole('region',{name:'Historical FDA activity — reported manufacturer identities'});
+ const status=h.getByRole('status',{name:'Selected archive coverage'});
+ const input=h.getByLabel('Reported manufacturer FEI',{exact:true});
+ const download=h.getByRole('button',{name:'Export filtered aggregate CSV'});
+ const total=h.locator('.history-metrics > div').first().locator('strong');
+ const checkBlocked=async()=>{
+  await expect(input).toHaveValue('unlisted');
+  await expect(input).toHaveAttribute('aria-invalid','true');
+  await expect(status).toContainText('Requested filter is not supported');
+  await expect(status).toContainText('This is not a reviewed zero');
+  await expect(total).toHaveText('Unknown');
+  await expect(download).toBeDisabled();
+  await expect(h.locator('.history-chart,.history-pager')).toHaveCount(0);
+ };
+ await checkBlocked();
+ await expect(h.getByLabel('Source archive month',{exact:true})).toHaveValue('2024-10');
+ await expect(h.getByLabel('Reported origin',{exact:true})).toHaveValue('');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ await status.scrollIntoViewIfNeeded();
+ await page.screenshot({path:testInfo.outputPath('unsupported-archive-filter.png')});
+ await page.getByRole('search').getByLabel('Evidence jurisdiction').selectOption('US');
+ const dashboardUrl=page.url();
+ expect(new URLSearchParams(new URL(dashboardUrl).hash.split('?')[1]).getAll(field)).toEqual(['','3003565434']);
+ await checkBlocked();
+ await page.goBack();
+ await expect(page).toHaveURL(invalid);
+ await checkBlocked();
+ await page.goForward();
+ await expect(page).toHaveURL(dashboardUrl);
+ await checkBlocked();
+ await input.selectOption('3003565434');
+ const corrected=page.url();
+ expect(new URLSearchParams(new URL(corrected).hash.split('?')[1]).getAll(field)).toEqual(['3003565434']);
+ await expect(status).toContainText('Observed in reviewed archives');
+ await expect(input).not.toHaveAttribute('aria-invalid','true');
+ await expect(total).toHaveText('97');
+ const exactExport=page.waitForEvent('download');
+ await download.click();
+ const [, ...csv]=readFileSync((await(await exactExport).path())!,'utf8').trimEnd().split('\r\n');
+ expect(csv).toHaveLength(20);
+ expect(csv.every(row=>row.startsWith('"2024-10","3003565434",'))).toBe(true);
+ expect(csv.reduce((n,row)=>n+Number(row.match(/,"(\d+)","reviewed-upstream","[a-f0-9]{40}"$/)?.[1]),0)).toBe(97);
+ await page.goBack();
+ await checkBlocked();
+ await page.goForward();
+ await expect(total).toHaveText('97');
+ await page.goto(valid+'&'+field+'=3003565434');
+ await expect(total).toHaveText('97');
+ await page.goto('/#/trade?at-stago-history-fei=9999999999&at-stago-history-month=2016-02');
+ await checkBlocked();
+ await input.selectOption('2245451');
+ await expect(status).toContainText('No matching observations in reviewed archives');
+ await expect(total).toHaveText('0');
+ const emptyExport=page.waitForEvent('download');
+ await download.click();
+ expect(readFileSync((await(await emptyExport).path())!,'utf8').trimEnd().split('\r\n')).toHaveLength(1);
+});
+
+test('unsupported origin, code and disposition remain explicit instead of showing an all-dimension export',async({page,context})=>{
+ await context.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
+ const invalidValues=[['origin','Reported origin','ZZ'],['code','FDA commodity code','not-reviewed'],
+                     ['disposition','FDA disposition','not-reviewed']];
+ for(const [field,label,value] of invalidValues){
+  await page.goto('/#/trade?at-stago-history-month=2024-10&at-stago-history-'+field+'='+value);
+  const h=page.getByRole('region',{name:'Historical FDA activity — reported manufacturer identities'});
+  await expect(h.getByLabel(label,{exact:true})).toHaveValue('unlisted');
+  await expect(h.getByRole('status',{name:'Selected archive coverage'})).toContainText('This is not a reviewed zero');
+  await expect(h.getByRole('button',{name:'Export filtered aggregate CSV'})).toBeDisabled();
+  await h.getByRole('button',{name:'Reset historical filters'}).click();
+  await expect(h.locator('.history-metrics > div').first().locator('strong')).toHaveText('13,239');
+ }
+});

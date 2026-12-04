@@ -50,7 +50,7 @@ test('unknown, malformed and conflicting explicit dates fail closed instead of b
  }
 });
 
-test('only historical period duplicates retain multiplicity through independent URL-copy paths',async()=>{
+test('historical period duplicates retain multiplicity without changing unrelated URL-copy behavior',async()=>{
  const {dashboardScopeHref}=await import('../src/dashboard-route.ts');
  const {carryAnalysisParams}=await import('../src/analytics/analytical-table.ts');
  const {parseRoute}=await import('../src/model.ts');
@@ -68,5 +68,51 @@ test('only historical period duplicates retain multiplicity through independent 
    assert.deepEqual(selectHistory(parseHistory(url)),[]);
   }
   assert.equal(carryAnalysisParams('#/trade?geo=US',before,'other'),'#/trade?geo=US');
+ }
+});
+
+test('every explicit non-date historical filter fails closed for unknown or conflicting values',()=>{
+ const base='#/trade?at-stago-history-month=2024-10';
+ for(const [field,index] of [['fei',1],['origin',2],['code',3],['disposition',4]]){
+  const key='at-stago-history-'+field;
+  const [valid,other]=[...new Set(history.rows.map(row=>row[index]))];
+  const get=(...values)=>parseHistory(base+'&'+new URLSearchParams(values.map(v=>[key,v])));
+  for(const values of [['not-in-reviewed-archive'],['',valid],[valid,''],[valid,other],[valid,'not-in-reviewed-archive']]){
+   const selection=get(...values);
+   assert.equal(selection[field],'unlisted');
+   assert.deepEqual(selectHistory(selection),[]);
+   assert.deepEqual(historicalSelectionCoverage(selection,0),{
+    listedMonths:1,reviewedMonths:1,unreviewedMonths:0,status:'unsupported-filter'
+   });
+   assert.equal(parseHistory(historyHref(base,selection))[field],'unlisted');
+  }
+  assert.deepEqual(get(valid,valid),get(valid));
+  assert.deepEqual(get('',''),get(''));
+  assert.ok(selectHistory(get(valid)).every(row=>row[0]==='2024-10'&&row[index]===valid));
+  assert.ok(!historyHref(base,get('not-in-reviewed-archive')).includes('not-in-reviewed-archive'));
+  const direct={...parseHistory(base),[field]:'not-in-reviewed-archive'};
+  assert.deepEqual(selectHistory(direct),[]);
+  assert.equal(historicalSelectionCoverage(direct,0).status,'unsupported-filter');
+ }
+});
+
+test('conflicting historical dimensions survive unrelated route copying without widening',async()=>{
+ const {dashboardScopeHref}=await import('../src/dashboard-route.ts');
+ const {carryAnalysisParams}=await import('../src/analytics/analytical-table.ts');
+ const {parseRoute}=await import('../src/model.ts');
+ const field='at-stago-history-fei';
+ const old='#/trade?'+field+'=&'+field+'=2245451&at-other-sort=a&at-other-sort=b';
+ for(const next of [dashboardScopeHref({...parseRoute(old),jurisdiction:'US'},old),
+                    carryAnalysisParams('#/trade?geo=US&'+field+'=3003943960',old)]){
+  const p=new URLSearchParams(next.split('?')[1]);
+  assert.deepEqual(p.getAll(field),['','2245451']);
+  assert.deepEqual(p.getAll('at-other-sort'),['b']);
+  assert.equal(parseHistory(next).fei,'unlisted');
+  assert.deepEqual(selectHistory(parseHistory(next)),[]);
+  const corrected=parseHistory(historyHref(next,{...parseHistory(next),fei:'2245451'}));
+  assert.equal(corrected.fei,'2245451');
+  const rows=selectHistory(corrected);
+  assert.equal(summarizeHistory(rows).total,57);
+  assert.equal(historyCsv(rows).trimEnd().split('\r\n').length-1,25);
  }
 });

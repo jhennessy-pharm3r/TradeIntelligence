@@ -1,3 +1,4 @@
+import {isHistoricalParam} from './stago-history/params.ts';
 import {parseRoute,routeHref,type Route} from './model.ts';
 
 const atlasPages=new Set<Route['page']>(['overview','organization','trade']);
@@ -31,13 +32,12 @@ export function dashboardScopeHref(route:Route,currentHash:string):string{
   const before=new URLSearchParams(currentHash.split('?',2)[1]);
   const [base,search]=href.split('?',2);
   const after=new URLSearchParams(search);
-  const copiedHistoryDates=new Set<string>();
+  const copiedHistoryParams=new Set<string>();
   for(const [key,value] of before){
     if(!key.startsWith('at-')||key.endsWith('-page'))continue;
-    // The history reader rejects conflicting dates. Keep the duplicates so an
-    // unrelated evidence filter cannot turn an invalid period into all dates.
-    if(key==='at-stago-history-year'||key==='at-stago-history-month'){
-      if(!copiedHistoryDates.has(key)){after.delete(key);copiedHistoryDates.add(key);}
+    // A dashboard scope change must not erase conflicting historical filter values.
+    if(isHistoricalParam(key)){
+      if(!copiedHistoryParams.has(key)){after.delete(key);copiedHistoryParams.add(key);}
       after.append(key,value);
     }else after.set(key,value);
   }
