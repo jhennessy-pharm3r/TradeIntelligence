@@ -1,0 +1,27 @@
+name: P0 DSRV historical FDA applicant replay
+on:
+  push:
+    branches: [pharm3r/p0-dsrv-product-provenance-20261204]
+    paths:
+      - '.github/workflows/dsrv-historical-applicant-replay.yml'
+      - 'scripts/replay_dsrv_historical_applicants.py'
+      - 'scripts/test_dsrv_historical_applicants.py'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 scripts/test_dsrv_historical_applicants.py
+      - run: python3 scripts/replay_dsrv_historical_applicants.py --output original-evidence/dsrv-historical-applicant-receipt.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: dsrv-historical-applicant-receipt
+          path: original-evidence/dsrv-historical-applicant-receipt.json
+          if-no-files-found: error
+          retention-days: 14
