@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Reviewed semantic ownership of bounded Trade-facing data inputs. Hashes pin checked-in/build projection bytes, not new publisher acquisition, proof of legal applicability, row identity certification or exhaustive lineage.",
+  "scope": "Reviewed semantic ownership of bounded Trade-facing data inputs. Hashes pin checked-in/build projection bytes, not new publisher acquisition, proof of legal applicability, row identity certification or exhaustive lineage. Market and NDC retain their historical owner/metric receipts for offline research only; active publication excludes those five projections.",
   "generatedFixture": "Locally built stage candidate 10c1c832752c009295cae682ba253b6c9ae7a2e6; generated data pins verified only when exact files are supplied.",
   "datasets": [
     {
@@ -52,7 +52,8 @@
           "unit": "archive-scoped FEI line occurrences",
           "expected": 13239
         }
-      ]
+      ],
+      "publicationScope": "active-runtime"
     },
     {
       "id": "fda-shipment-receipt-coverage",
@@ -109,7 +110,8 @@
           "unit": "historic inventory months",
           "expected": 130
         }
-      ]
+      ],
+      "publicationScope": "active-runtime"
     },
     {
       "id": "canonical-trade-refusals",
@@ -145,7 +147,8 @@
           "unit": "canonical Trade findings",
           "expected": 2
         }
-      ]
+      ],
+      "publicationScope": "active-runtime"
     },
     {
       "id": "fda-refusal-original-audit",
@@ -203,7 +206,8 @@
           "unit": "replayed refusal archive groups",
           "expected": 4
         }
-      ]
+      ],
+      "publicationScope": "active-runtime"
     },
     {
       "id": "fda-germany-legacy-refusal-audit",
@@ -246,7 +250,8 @@
           "unit": "Germany fallback report windows",
           "expected": 120
         }
-      ]
+      ],
+      "publicationScope": "active-runtime"
     },
     {
       "id": "market-fda-import-shards",
@@ -317,7 +322,8 @@
           "unit": "market archive line occurrences",
           "expected": 291602
         }
-      ]
+      ],
+      "publicationScope": "retired-research"
     },
     {
       "id": "ndc-review-directory",
@@ -350,7 +356,8 @@
           "unit": "selected NDC product records",
           "expected": 30433
         }
-      ]
+      ],
+      "publicationScope": "retired-research"
     },
     {
       "id": "tariff-catalogue",
@@ -383,7 +390,8 @@
           "unit": "catalogue entries",
           "expected": 149
         }
-      ]
+      ],
+      "publicationScope": "active-runtime"
     },
     {
       "id": "usitc-historical-reference",
@@ -416,7 +424,8 @@
           "unit": "edition rows",
           "expected": 470
         }
-      ]
+      ],
+      "publicationScope": "active-runtime"
     },
     {
       "id": "census-ft900-issues",
@@ -471,7 +480,8 @@
           "unit": "as-issued publication rows",
           "expected": 21
         }
-      ]
+      ],
+      "publicationScope": "active-runtime"
     },
     {
       "id": "eurostat-equipment",
@@ -508,7 +518,8 @@
           "unit": "EU statistical rows",
           "expected": 10
         }
-      ]
+      ],
+      "publicationScope": "active-runtime"
     },
     {
       "id": "cimt-equipment",
@@ -548,7 +559,8 @@
           "unit": "observed statistical slots",
           "expected": 95
         }
-      ]
+      ],
+      "publicationScope": "active-runtime"
     }
   ]
 }

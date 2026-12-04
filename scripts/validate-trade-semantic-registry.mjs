@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {readFileSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {gunzipSync} from 'node:zlib';
 import {buildRuntimeInventory} from './runtime-input-inventory.mjs';
+import {assertAssetInventory,MARKET_FREE_PROFILE} from './asset-profiles.mjs';
 
 const root=fileURLToPath(new URL('..',import.meta.url));
 const registryPath='docs/audits/trade-semantic-owner-registry.json';
@@ -64,16 +65,27 @@ export function validateBindings(doc,{directory=root,inventory=buildRuntimeInven
   const fileRead=(p)=>readFileSync(join(directory,p));
   const inputIndex=new Map(inventory.inputs.map(x=>[x.path,x]));
   const projectionIndex=new Map(inventory.publicProjections.map(x=>[x.path,x]));
+  const retiredIndex=new Map(inventory.retiredPublicProjections.map(x=>[x.path,x]));
   const candidates=Object.keys(inventory.routeInputs);
   const generatedManifest=generatedDir?JSON.parse(readFileSync(join(generatedDir,'build-manifest.json'))):null;
-  let checkedBytes=0,generatedAwaitingBuild=0;
+  const marketFreeBuild=generatedManifest?.assetProfile===MARKET_FREE_PROFILE;
+  if(marketFreeBuild)assertAssetInventory(Object.keys(generatedManifest.assets),MARKET_FREE_PROFILE);
+  let checkedBytes=0,generatedAwaitingBuild=0,retiredInputs=0;
   for(const ds of doc.datasets){
     assert(!datasetIds.has(ds.id),'Duplicate semantic dataset '+ds.id); datasetIds.add(ds.id);
     same([ds.ownerDomain,ds.tier,ds.grainKey,ds.unknownPolicy],expectedDatasets[ds.id]);
     assert(text(ds.dateSemantics)&&text(ds.filterSemantics),'Missing date/filter semantics');
     assert(candidates.includes(ds.primaryView),'Unrecognized owning view '+ds.primaryView);
-    assert(inventory.routeInputs[ds.primaryView].reachable.includes(ds.primaryComponent),'Owning component outside route '+ds.primaryComponent);
-    for(const c of ds.selectedSecondaryComponents)assert(inventory.runtimeReachable.includes(c),'Unreachable secondary component '+c);
+    const retired=['market-fda-import-shards','ndc-review-directory'].includes(ds.id);
+    assert.equal(ds.publicationScope,retired?'retired-research':'active-runtime','Wrong publication scope '+ds.id);
+    if(retired){
+      assert(!inventory.runtimeReachable.includes(ds.primaryComponent),'Retired component reachable '+ds.primaryComponent);
+      assert(inventory.routeInputs[ds.primaryView].roots.includes('src/RetiredMarketView.tsx'),'Missing retired route '+ds.primaryView);
+      assert.equal(ds.selectedSecondaryComponents.length,0,'Retired secondary component');
+    }else{
+      assert(inventory.routeInputs[ds.primaryView].reachable.includes(ds.primaryComponent),'Owning component outside route '+ds.primaryComponent);
+      for(const c of ds.selectedSecondaryComponents)assert(inventory.runtimeReachable.includes(c),'Unreachable secondary component '+c);
+    }
     assert(ds.inputs.length>0&&ds.metrics.length>0,'Missing physical/metric ownership');
     const inputs=[];
     for(const input of ds.inputs){
@@ -82,7 +94,12 @@ export function validateBindings(doc,{directory=root,inventory=buildRuntimeInven
       assert(hashPattern.test(projectionSha256),'Invalid projection receipt '+path);
       assert(Array.isArray(directConsumers)&&directConsumers.length>0,'Missing direct consumer '+path);
       if(kind==='generated-public-shard'||kind==='tracked-public-fetch'){
-        const g=projectionIndex.get(path);
+        const g=(retired?retiredIndex:projectionIndex).get(path);
+        if(retired){
+          assert(!projectionIndex.has(path),'Retired public projection still active '+path);
+          assert.equal(kind,'generated-public-shard');
+          retiredInputs++;
+        }
         assert(g&&g.tracked===(kind==='tracked-public-fetch')&&g.producerTracked&&g.consumerFilesTracked,'Unrecognized public projection '+path);
         same([g.producer,g.consumers],[input.producer,directConsumers]);
         assert(directConsumers.includes(ds.primaryComponent)||kind==='tracked-public-fetch','Public data consumed by wrong view');
@@ -93,6 +110,10 @@ export function validateBindings(doc,{directory=root,inventory=buildRuntimeInven
           const [consumer]=directConsumers, readDynamic=path.match(/^public\/data\/market-\d{4}-\d{2}\.json$/);
           const source=fileRead(consumer).toString();
           assert(readDynamic?source.includes('meta.file')&&source.includes('meta.sha256'):source.includes(publicFile.split('/').at(-1)),'Generated lookup missing from declared consumer');
+          if(retired&&marketFreeBuild){
+            assert(!Object.hasOwn(generatedManifest.assets,publicFile)&&!existsSync(join(generatedDir,publicFile)),'Retired public projection still packaged '+path);
+            generatedAwaitingBuild++; continue;
+          }
           if(!generatedDir){ generatedAwaitingBuild++; continue; }
         }
       }else{
@@ -126,7 +147,8 @@ export function validateBindings(doc,{directory=root,inventory=buildRuntimeInven
   assert.equal(paths.size,22,'Reviewed input scope changed');
   same(sorted(datasetIds),sorted(Object.keys(expectedDatasets)));
   same(sorted(metricIds),sorted(Object.keys(expectedMetricOperation)));
-  return {documents,checkedBytes,generatedAwaitingBuild};
+  assert.equal(retiredInputs,5,'Retired projection scope changed');
+  return {documents,checkedBytes,generatedAwaitingBuild,retiredInputs};
 }
 
 export function measure(documents){
@@ -224,7 +246,7 @@ export function measure(documents){
 }
 
 export function validateTradeRegistry(doc=readRegistry(), opts={}){
-  const {documents,checkedBytes,generatedAwaitingBuild}=validateBindings(doc,opts);
+  const {documents,checkedBytes,generatedAwaitingBuild,retiredInputs}=validateBindings(doc,opts);
   const actual=measure(documents);
   const pending=new Set(['market.group_rows','market.line_occurrences','registry.ndc_products']);
   for(const ds of doc.datasets)for(const m of ds.metrics){
@@ -232,7 +254,7 @@ export function validateTradeRegistry(doc=readRegistry(), opts={}){
     assert.equal(actual[m.id],m.expected,'Metric receipt mismatch '+m.id);
   }
   return {datasets:doc.datasets.length,declaredInputs:checkedBytes+generatedAwaitingBuild,checkedProjectionDigests:checkedBytes,
-    generatedPendingLocalBuild:generatedAwaitingBuild,checkedMetricReceipts:Object.keys(actual).length,metrics:actual};
+    generatedPendingLocalBuild:generatedAwaitingBuild,retiredResearchInputs:retiredInputs,checkedMetricReceipts:Object.keys(actual).length,metrics:actual};
 }
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){

@@ -17,6 +17,7 @@ test('Trade semantic registry checks 17 tracked projections and 15 actual metric
   assert.equal(r.metrics['coverage.pinned_whole_zip_months'],128);
   assert.equal(r.metrics['national.cimt_observed_month_slots'],95);
   assert.equal(r.metrics['market.line_occurrences'],undefined);
+  assert.equal(r.retiredResearchInputs,5);
 });
 
 test('one physical path and one metric owner; wrong grains, tiers and primary views rejected',()=>{
@@ -29,6 +30,9 @@ test('one physical path and one metric owner; wrong grains, tiers and primary vi
   const wrongOperation=fresh();
   wrongOperation.datasets[0].metrics[2].operation='count-distinct-group-key';
   assert.throws(()=>validateBindings(wrongOperation,{inventory}),/sum-group-row-weight/);
+  const wrongScope=fresh();
+  dataset(wrongScope,'ndc-review-directory').publicationScope='active-runtime';
+  assert.throws(()=>validateBindings(wrongScope,{inventory}),/Wrong publication scope/);
   const wrongTier=fresh();
   dataset(wrongTier,'ndc-review-directory').tier='canonical-release-evidence';
   assert.throws(()=>validateBindings(wrongTier,{inventory}),/reviewed-upstream-registry/);
@@ -65,7 +69,7 @@ test('historical totals cannot use group counts; coverage and CIMT hold unknowns
   assert.throws(()=>measure(annualZero),/CIMT partial annual value must remain null/);
 });
 
-test('optional no-network built public projection verification binds market and NDC bytes', {
+test('optional no-network historical build fixture verification binds retired market and NDC bytes', {
   skip:!process.env.TRADE_REGISTRY_BUILT_DIR&&'Set TRADE_REGISTRY_BUILT_DIR to an already-built exact dist',
 },()=>{
   const opts={inventory,generatedDir:process.env.TRADE_REGISTRY_BUILT_DIR};

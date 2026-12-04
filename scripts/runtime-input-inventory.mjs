@@ -111,7 +111,7 @@ export function buildRuntimeInventory(directory=root){
   const generated=publicProjections.map(p=>({...p,tracked:known.has(p.path),producerTracked:known.has(p.producer),consumerFilesTracked:p.consumers.every(present)}));
   return {schemaVersion:1,scope:'Tracked source dependency inventory; conservative static route roots, not proof of actual per-route loading, ownership, source-row disposition or rights. Computed/network inputs require manual review.',
     entrypoint:'src/main.tsx',sharedRoots,routeInputs,trackedSourceFiles:tracked.filter(p=>p.startsWith('src/')),
-    runtimeReachable:runtime,modules,inputs,publicProjections:generated,retiredPublicProjections:retiredPublicProjections.map(p=>({...p,disposition:'out-of-scope research; excluded from public staging'})),unresolved,dynamicSites:dynamicSites.sort((a,b)=>a.path.localeCompare(b.path)||a.line-b.line),
+    runtimeReachable:runtime,modules,inputs,publicProjections:generated,retiredPublicProjections:retiredPublicProjections.map(p=>({...p,tracked:known.has(p.path),producerTracked:known.has(p.producer),consumerFilesTracked:p.consumers.every(present),disposition:'out-of-scope research; excluded from public staging'})),unresolved,dynamicSites:dynamicSites.sort((a,b)=>a.path.localeCompare(b.path)||a.line-b.line),
     counts:{routeVariants:Object.keys(routeInputs).length,trackedInputs:inputs.length,staticRuntimeInputs:inputs.filter(x=>x.reachableFromMain).length,
       trackedSourceFiles:tracked.filter(p=>p.startsWith('src/')).length,runtimeReachable:runtime.length,modules:modules.length,
       unresolvedRuntimeImports:unresolved.filter(x=>x.reachableFromMain).length,publicProjections:generated.length}};
