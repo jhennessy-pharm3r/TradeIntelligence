@@ -35,5 +35,18 @@ for(const width of [320,1440])test('retired standalone tariff and aggregate rout
   await expect(page.getByRole('link',{name:'Tariff reference',exact:true})).toHaveCount(0);
   await expect(page.getByRole('link',{name:'Historical schedules',exact:true})).toHaveCount(0);
   await page.screenshot({path:info.outputPath('stago-trade-context-'+width+'.png')});
+  const official=page.getByRole('region',{name:'Stago tariff assessment'})
+    .getByRole('link',{name:'Review official regulatory and customs source coverage'});
+  await official.press('Enter');
+  await expect(page).toHaveURL('/#/regulatory-sources');
+  const sources=page.getByRole('region',{name:'Regulatory source coverage',exact:true});
+  await sources.getByLabel('Search public source metadata').fill('USITC Harmonized Tariff Schedule archive');
+  await sources.getByRole('button',{name:'Read USITC Harmonized Tariff Schedule archive',exact:true}).press('Enter');
+  const context=sources.getByRole('article',{name:'USITC Harmonized Tariff Schedule archive'});
+  await expect(context).toContainText('Bibliographic metadata and official link only');
+  await expect(context).toContainText('No tariff line, chapter 99 analysis, duty, exclusion, preference or product classification assessed.');
+  await expect(context.getByRole('link',{name:'Official source (new tab)'})).toHaveAttribute('href',
+    'https://www.usitc.gov/harmonized_tariff_information/hts/archive/list');
+  await page.goBack();await expect(page).toHaveURL('/#/trade');
   await page.goBack();await expect(page.getByRole('heading',{name:'National trade context retired',level:1})).toBeVisible();
 });

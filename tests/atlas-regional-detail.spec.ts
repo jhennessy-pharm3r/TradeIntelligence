@@ -61,7 +61,9 @@ for(const width of [320,1440])test(`offline regional basemap and exact evidence 
 
   await atlas.getByText('Compare layer eligibility',{exact:true}).press('Enter');
   const guide=atlas.getByRole('table',{name:'What qualifies for each geography role'});
-  await expect(guide.locator('tbody tr')).toHaveCount(15);
+  await expect(guide.locator('tbody tr')).toHaveCount(14);
+  await expect(guide.getByRole('button',{name:'National trade context',exact:true})).toHaveCount(0);
+  await expect(select.locator('option[value="national-context"]')).toHaveCount(0);
   for(const [role,criterion] of [
     ['Verified manufacturing sites',/site-specific manufacturing activity/],
     ['Verified R&D sites',/site-specific research or development activity/],
