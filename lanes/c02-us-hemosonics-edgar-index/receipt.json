@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "capturedOnUtc": "2026-12-04",
+  "publisher": "U.S. SEC EDGAR",
+  "origin": {
+    "url": "https://data.sec.gov/submissions/CIK0001495388.json",
+    "bytes": 2008,
+    "sha256": "7fc5f5767ddf741f92c5b6e8880fa8b9042c51859110cde0e1459170ef5b76fe",
+    "locators": [
+      "/cik",
+      "/name",
+      "/filings/files",
+      "/filings/recent"
+    ]
+  },
+  "docs": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+  "rights": "https://www.sec.gov/about/webmaster-frequently-asked-questions",
+  "fairAccess": "https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data",
+  "identity": {
+    "registryNamespace": "US SEC EDGAR CIK",
+    "cik": "0001495388",
+    "conformedIssuerName": "HemoSonics, LLC"
+  },
+  "coverage": {
+    "distinctAccessions": 5,
+    "distinctFilingDates": 4,
+    "formCounts": {
+      "D": 5
+    },
+    "firstFilingDate": "2010-06-28",
+    "lastFilingDate": "2017-02-14",
+    "additionalHistoryFilesReferenced": 0,
+    "rowsWithNonEmptyReportDate": 0,
+    "rowsWithDifferentFilingAndAcceptanceCalendarDate": 1
+  },
+  "filings": [
+    {
+      "accessionNumber": "0001495388-17-000001",
+      "form": "D",
+      "filingDate": "2017-02-14",
+      "acceptanceDateTimeAsSupplied": "2017-02-14T19:20:54.000Z",
+      "reportDate": null
+    },
+    {
+      "accessionNumber": "0001495388-16-000005",
+      "form": "D",
+      "filingDate": "2016-08-19",
+      "acceptanceDateTimeAsSupplied": "2016-08-19T14:53:51.000Z",
+      "reportDate": null
+    },
+    {
+      "accessionNumber": "0001495388-16-000004",
+      "form": "D",
+      "filingDate": "2016-08-19",
+      "acceptanceDateTimeAsSupplied": "2016-08-19T14:37:50.000Z",
+      "reportDate": null
+    },
+    {
+      "accessionNumber": "0001495388-13-000001",
+      "form": "D",
+      "filingDate": "2013-06-11",
+      "acceptanceDateTimeAsSupplied": "2013-06-10T22:01:46.000Z",
+      "reportDate": null
+    },
+    {
+      "accessionNumber": "0001495388-10-000002",
+      "form": "D",
+      "filingDate": "2010-06-28",
+      "acceptanceDateTimeAsSupplied": "2010-06-28T13:42:12.000Z",
+      "reportDate": null
+    }
+  ]
+}
