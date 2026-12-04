@@ -83,3 +83,40 @@ test('FDA filing targets fail closed on duplicate or out-of-scope selectors, mis
  ])assert.equal(readDirectoryFilingTarget(exact,scoped,record,{...evidence,...wrong}),undefined);
  assert.equal(readDirectoryFilingTarget(exact,scoped,{kind:'unresolved',id:record.id,fei:record.fei},evidence),undefined);
 });
+
+test('counts-only coverage disclosure matches its exact reviewed receipt and is gated to the fixed release and audit',async()=>{
+ const {listingCoverageBoundaryFor}=await import('../src/stago-listing-coverage-boundary.ts');
+ const file=path=>readFileSync(new URL(path,import.meta.url));
+ const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
+ const receiptBytes=file('../lanes/c04-listing-coverage-boundary/receipt.json');
+ const releaseBytes=file('../public/data/release.json');
+ const model=JSON.parse(file('../src/stago-listing-coverage-boundary.runtime.json'));
+ const exact=JSON.parse(receiptBytes), parity=JSON.parse(file('../lanes/d-fda-listing-parity/receipt.json'));
+ const releaseId=JSON.parse(releaseBytes).releaseId, releaseHash=digest(releaseBytes);
+ const c=exact.coverage;
+ assert.equal(digest(receiptBytes),'b6615354d1d9b696bcd7682ac737b39799fd206164a403d8825b56577ab4153c');
+ assert.deepEqual(model,{
+  releaseId,releaseSha256:releaseHash,receiptSha256:digest(receiptBytes),upstreamCommit:exact.upstream_commit,
+  packagedOn:exact.packaged_on,checkedOn:parity.checkedOn,ordinaryProofKeys:c.ordinary_proof.upstream_directory_keys,
+  literalParityOnlyKeys:c.other_exact_parity_only.upstream_directory_keys,upstreamTextHeldKeys:c.upstream_text_held.upstream_directory_keys,
+  originalTextHeldKeys:exact.original_only_keys_separately_held,
+  repeatedParityOnlyOccurrences:c.other_exact_parity_only.original_raw_name_occurrences-c.other_exact_parity_only.original_distinct_listing_occurrences,
+  repeatedParityOnlyKeys:c.other_exact_parity_only.keys_with_repeated_original_occurrences,
+ });
+ const witness={
+  checkedOn:parity.checkedOn,upstreamCommit:parity.upstream,sourceExportDate:data.upstream.sourceDate,
+  reviewedCombinationKeys:parity.counts.upstreamDistinctTuples,exactCombinationKeys:parity.exactTupleMatches,
+  labelDifferences:parity.upstreamOnlyKeysHeld,rawExpandedOccurrences:parity.counts.rawExpandedOccurrences,
+  distinctListingOccurrences:parity.counts.distinctListingTupleOccurrences,
+ };
+ assert.deepEqual(listingCoverageBoundaryFor(releaseId,releaseHash,witness),model);
+ assert.equal(listingCoverageBoundaryFor('other',releaseHash,witness),undefined);
+ assert.equal(listingCoverageBoundaryFor(releaseId,'f'.repeat(64),witness),undefined);
+ for(const bad of [
+  {checkedOn:'2026-12-04'},{upstreamCommit:'f'.repeat(40)},{sourceExportDate:'2026-12-07'},
+  {reviewedCombinationKeys:387},{labelDifferences:0},{exactCombinationKeys:386},{rawExpandedOccurrences:457},
+  {distinctListingOccurrences:465},
+ ])assert.equal(listingCoverageBoundaryFor(releaseId,releaseHash,{...witness,...bad}),undefined);
+ assert.equal(selectListingDirectory(route).filter(row=>row.detail?.href.includes('at-fda-filing-name=')).length,34);
+ assert.equal(selectListingDirectory(route).length,386);
+});
