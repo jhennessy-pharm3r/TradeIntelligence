@@ -1,7 +1,7 @@
 import {useLayoutEffect,useRef} from 'react';
 import "./fda-listing-evidence.css";
 import type {selectFdaListingEvidence} from './fda-listing-evidence';
-import type {readDirectoryFilingTarget} from './stago-listing-directory-bridge';
+import {prepareDirectoryReturnFocus,type readDirectoryFilingTarget} from './stago-listing-directory-bridge';
 
 type Evidence=NonNullable<ReturnType<typeof selectFdaListingEvidence>>;
 export function FdaListingEvidence({evidence,target}:{evidence:Evidence;target?:ReturnType<typeof readDirectoryFilingTarget>}){
@@ -47,7 +47,13 @@ export function FdaListingEvidence({evidence,target}:{evidence:Evidence;target?:
                 return <li key={label.id} ref={selected?exactName:undefined} tabIndex={selected?-1:undefined} data-selected-fda-name={selected?label.id:undefined}>
                   <strong>{label.text}</strong><br/>
                   <small>Listing_Proprietary_Name.txt record {label.archiveRecord}, name ID {label.id}</small>
-                  {selected&&<p>Exact directory combination verified in this FDA archive. This is one name as filed, not an independently identified commercial product, approval, production site, or evidence of trade.</p>}
+                  {selected&&target&&<>
+                    <p>Exact directory combination verified in this FDA archive. This is one name as filed, not an independently identified commercial product, approval, production site, or evidence of trade.</p>
+                    <p><a href={target.directoryHref} onClick={event=>{
+                      if(event.nativeEvent.isTrusted&&!event.defaultPrevented&&event.button===0&&
+                         !event.altKey&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey)prepareDirectoryReturnFocus(target);
+                    }}>View this filed name in the FDA listing directory</a></p>
+                  </>}
                 </li>;
               })}
             </ul>

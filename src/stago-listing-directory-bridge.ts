@@ -27,7 +27,7 @@ function decode(row:readonly unknown[]):FilingProof|undefined {
   return {directoryId,fei,listingId,fileId,nameId,locators:[listing,code,name]};
 }
 
-type LinkedFiling={row:Evidence['rows'][number];label:Evidence['rows'][number]['labels'][number]};
+type LinkedFiling={row:Evidence['rows'][number];label:Evidence['rows'][number]['labels'][number];directoryId:string;directoryHref:string};
 function exactFiling(link:FilingProof,row:DirectoryRow,evidence:Evidence):LinkedFiling|undefined {
   if(link.directoryId!==row.id||link.fei!==row.fei||row.facilityRecord!=='fda-facility-'+link.fei||
      evidence.fei!==link.fei||proof.productCode!==row.code||evidence.productCode!==row.code||
@@ -42,7 +42,7 @@ function exactFiling(link:FilingProof,row:DirectoryRow,evidence:Evidence):Linked
   if(matches.length!==1)return;
   const labels=matches[0].labels.filter(label=>label.id===link.nameId&&label.archiveRecord===nameRecord&&label.text===row.label);
   if(labels.length!==1)return;
-  return {row:matches[0],label:labels[0]};
+  return {row:matches[0],label:labels[0],directoryId:link.directoryId,directoryHref:'#/products?country=US&at-stago-registration-directory-search='+link.directoryId};
 }
 
 const all=proof.links.flatMap(raw=>{const link=decode(raw);return link?[link]:[];});
@@ -78,4 +78,46 @@ export function readDirectoryFilingTarget(hash:string,route:Route,record:Facilit
   const link=byName.get(nameIds[0]), row=link&&directoryRows.get(link.directoryId);
   if(!link||!row||link.fei!==record.fei)return;
   return exactFiling(link,row,evidence);
+}
+
+
+type DirectoryReturnFocus={href:string;directoryId:string;ready:boolean;cancel:()=>void};
+let directoryReturnFocus:DirectoryReturnFocus|undefined;
+let directoryReadyListener:(()=>void)|undefined;
+
+/** Arm only an ordinary click on the verified reverse link, not a copied URL
+ * or a history entry. Observe this one native hash transition without changing it. */
+export function prepareDirectoryReturnFocus(target:LinkedFiling){
+  directoryReturnFocus?.cancel();
+  const from=location.href, href=new URL(target.directoryHref,from).href;
+  const controller=new AbortController();
+  const intent:DirectoryReturnFocus={href,directoryId:target.directoryId,ready:false,cancel:()=>{
+    controller.abort();
+    if(directoryReturnFocus===intent)directoryReturnFocus=undefined;
+  }};
+  directoryReturnFocus=intent;
+  window.addEventListener('hashchange',event=>{
+    if(!event.isTrusted||event.oldURL!==from||event.newURL!==href||location.href!==href){
+      intent.cancel();
+      return;
+    }
+    intent.ready=true;
+    directoryReadyListener?.();
+    // A route that did not mount the directory during this transition
+    // must not leave focus to be consumed by a later visit or Back.
+    requestAnimationFrame(()=>intent.cancel());
+  },{capture:true,signal:controller.signal});
+  requestAnimationFrame(()=>{if(location.href!==href)intent.cancel();});
+}
+
+export function subscribeDirectoryReturnFocus(listener:()=>void):()=>void {
+  directoryReadyListener=listener;
+  return ()=>{if(directoryReadyListener===listener)directoryReadyListener=undefined;};
+}
+
+export function consumeDirectoryReturnFocus():string|undefined {
+  const intent=directoryReturnFocus;
+  if(!intent?.ready||intent.href!==location.href)return;
+  intent.cancel();
+  return intent.directoryId;
 }
