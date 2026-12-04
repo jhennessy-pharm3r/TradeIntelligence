@@ -5,6 +5,7 @@ import biocytex from './fr-sirene-biocytex.runtime.json' with {type:'json'};
 import agrobio from './fr-sirene-agrobio.runtime.json' with {type:'json'};
 import biocare from './fr-sirene-biocare.runtime.json' with {type:'json'};
 import hgd from './fr-sirene-hgd.runtime.json' with {type:'json'};
+import admin from './fr-sirene-administrative.runtime.json' with {type:'json'};
 import type {Route} from './model.ts';
 
 export function frSireneEvidenceMode(route:Route){
@@ -21,7 +22,7 @@ type Snapshot={
   state:'A'|'F';closureDate:string|null;source:FrSireneCapture;
 };
 type Entry={row:Row;source:FrSireneCapture;snapshot:Snapshot};
-const frRegisterTypes={registered_seat:'Registered seat',secondary_establishment:'Secondary establishment'} as const;
+const frRegisterTypes={registered_seat:'Registered seat',secondary_establishment:'Secondary establishment',non_seat:'Non-seat establishment'} as const;
 export const frRegisterTypeLabel=(key:string)=>Object.hasOwn(frRegisterTypes,key)?frRegisterTypes[key as keyof typeof frRegisterTypes]:'';
 const {legalUnit,establishments,sources,naf2025EditionFrom}=local;
 const {scope,capturedOnUtc,legalUnitSourceFields}=denominator;
@@ -108,6 +109,7 @@ type ExactRegistryPacket={
 };
 type RegistryReader = {
   scope: 'full-search'|'exact-keys';
+  independentlyVerifiedRegistryOnly?:true;
   legalUnit:{siren:string;legalName:string;legalFormCode?:string;activityCode?:{naf2008:string;naf2025:string}};
   unitSource:FrSireneCapture;
   rows:Entry[];
@@ -138,7 +140,8 @@ function buildExactCohort(packet:ExactRegistryPacket,identity:{siren:string;name
   for(const record of records){
     const {siret:id,administrativeState:state,registryCreationDate,registryClosureDate:closureDate}=record;
     const registryType=record.registryRole==='seat'?'registered_seat':
-      record.registryRole==='secondary'?'secondary_establishment':'';
+      record.registryRole==='secondary'?'secondary_establishment':
+      record.registryRole==='non-seat'?'non_seat':'';
     const source=pin(id);
     if(!/^\d{14}$/.test(id)||!id.startsWith(unit.siren)||!identity.sirets.includes(id)||keys.has(id)||!registryType||!source||
        (state!=='A'&&state!=='F')||(state==='F')!==Boolean(closureDate)||
@@ -173,11 +176,26 @@ const exactCohorts=[
   buildExactCohort(hgd,{siren:'808514277',name:'HOLDING GROUPE DIAGNOSTIC',seat:'80851427700017',
     sirets:['80851427700017']}),
 ].filter((x):x is RegistryReader=>!!x);
+const independentCohorts=[
+  buildExactCohort(admin[0],{siren:'503645665',name:'DIAGDEV',seat:'50364566500020',
+    sirets:['50364566500012','50364566500020']}),
+  buildExactCohort(admin[1],{siren:'844852087',name:'STAGO HEALTHCARE',seat:'84485208700015',
+    sirets:['84485208700015']}),
+].filter((x):x is RegistryReader=>!!x).map(view=>({...view,independentlyVerifiedRegistryOnly:true as const}));
+export const frSireneIndependentRegistryUnits=independentCohorts.map(({legalUnit})=>legalUnit);
 export const frSireneAdditionalLegalUnits=exactCohorts.map(({legalUnit})=>legalUnit);
 
 export function frSireneReaderEvidence(route:Route):RegistryReader|undefined{
   if(frSireneEvidenceMode(route)!=='support')return;
   const key=route.q.trim().toLowerCase();
+  for(const view of independentCohorts){
+    // Separate registry evidence, not an organization roster or site lookup.
+    if(key===view.legalUnit.siren)return view;
+    if(/^\d{14}$/.test(key)){
+      const rows=view.rows.filter(x=>x.row.siret===key);
+      if(rows.length===1)return {...view,rows};
+    }
+  }
   for(const view of exactCohorts){
     if(key===view.legalUnit.siren||key===view.legalUnit.legalName.toLowerCase())return view;
     if(/^\d{14}$/.test(key)&&key.startsWith(view.legalUnit.siren)){

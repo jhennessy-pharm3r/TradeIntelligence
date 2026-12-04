@@ -6,7 +6,7 @@ import {tavernyAdministrativeVisits} from './administrative-inspection-evidence'
 import {FrLegalHistory} from './FrLegalHistory';
 import {FrStatisticalGeocodes} from './FrStatisticalGeocodes';
 import {routeHref,type Route} from './model';
-import {frSireneAdditionalLegalUnits,frSireneReaderEvidence,frSireneEvidenceMode,frRegisterTypeLabel,type FrSireneCapture} from './fr-sirene-establishments';
+import {frSireneAdditionalLegalUnits,frSireneIndependentRegistryUnits,frSireneReaderEvidence,frSireneEvidenceMode,frRegisterTypeLabel,type FrSireneCapture} from './fr-sirene-establishments';
 
 function Capture({source,label}:{source:FrSireneCapture;label?:string}){
   return <details>
@@ -82,6 +82,17 @@ export function FrSireneEstablishments({route}:{route:Route}){
         else drillLinks.current.delete(unit.siren);
       }}>View {unit.legalName} registry evidence (SIREN {unit.siren})</a></p>;
     })}
+    {mode==='support'&&!route.q&&frSireneIndependentRegistryUnits.length>0&&<section aria-labelledby="fr-sirene-independent">
+      <h3 id="fr-sirene-independent">Independently verified registry records</h3>
+      <p>Administrative records only. Group affiliation and operations are unknown.</p>
+      <ul>{frSireneIndependentRegistryUnits.map(unit=>{
+        const to=routeHref({...route,q:unit.siren});
+        return <li key={unit.siren}><a href={to} onClick={e=>rememberDrill(e,to,unit.siren,'cohort')} ref={el=>{
+          if(el)drillLinks.current.set(unit.siren,el);
+          else drillLinks.current.delete(unit.siren);
+        }}>View {unit.legalName} registry evidence (SIREN {unit.siren})</a></li>;
+      })}</ul>
+    </section>}
     {mode==='support'&&<><FrLegalHistory route={route}/>
       <AdministrativeInspectionEvidence route={route} source={tavernyAdministrativeVisits}/>
       <FrStatisticalGeocodes route={route}/>
@@ -90,6 +101,7 @@ export function FrSireneEstablishments({route}:{route:Route}){
       <h3 id="fr-sirene-snapshot" ref={snapshotHeading} tabIndex={view.scope==='exact-keys'?-1:undefined}>Register snapshot: {view.totals.total} establishment {view.totals.total===1?'record':'records'}</h3>
       <p><strong>{view.totals.open} administratively open · {view.totals.closed} administratively closed</strong> for SIREN {view.legalUnit.siren}{view.scope==='exact-keys'?' ('+view.legalUnit.legalName+')':''}.
         Captured <time dateTime={view.totals.asOf}>{view.totals.asOf}</time> UTC. These are register records for one legal unit, not a count of physical sites or subsidiaries.</p>
+      {view.independentlyVerifiedRegistryOnly&&<p><strong>Independently verified administrative records only.</strong> Group affiliation and operations are unknown. These entries do not establish a physical site, move, regulatory approval, contact, FDA FEI or trade relationship.</p>}
       <p>For administrative evidence only, not commercial prospecting or solicitation. Not included in published findings or exports.</p>
       <details>
         <summary>Register snapshot dates and attribution</summary>
