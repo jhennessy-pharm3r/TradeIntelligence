@@ -24,6 +24,7 @@ for(const width of [320,1440])test('reported-origin map shares archive filters a
  await expect(map.locator('[data-reported-origin]')).toHaveCount(0);
  await panel.getByRole('button',{name:'Clear reported-origin filter',exact:true}).press('Enter');
  await expect(history.getByLabel('Reported origin',{exact:true})).toHaveValue('');
+ await expect(panel.getByRole('button',{name:'Hide reported-origin map',exact:true})).toBeFocused();
  await expect(panel.getByRole('status')).toContainText('13,239');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
  await page.goto('/#/trade?at-stago-history-origin=FR&at-stago-history-origin=US');
