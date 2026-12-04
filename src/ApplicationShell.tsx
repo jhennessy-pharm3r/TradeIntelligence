@@ -46,10 +46,16 @@ function useCurrentNavVisibility(active:string,alignLeading=false){
         else if(link.bottom>bounds.bottom-4)rail.scrollTop+=link.bottom-bounds.bottom+4;
       }
     };
-    reveal();
     let expected=nav.scrollLeft;
+    const realign=()=>{
+      reveal();
+      expected=nav.scrollLeft;
+    };
+    const isCompactPrimary=()=>alignLeading&&getComputedStyle(nav).overflowX==='auto'&&nav.scrollWidth>nav.clientWidth;
     let stopSettling=()=>{};
-    if(alignLeading&&getComputedStyle(nav).overflowX==='auto'&&nav.scrollWidth>nav.clientWidth){
+    const armSettling=()=>{
+      stopSettling();
+      if(!isCompactPrimary())return;
       // Native history can restore focus and saved scroll separately, even
       // after the new section paints. Keep its link aligned until the user
       // takes over this strip, rather than guessing how long Back takes.
@@ -57,9 +63,7 @@ function useCurrentNavVisibility(active:string,alignLeading=false){
       const stop=()=>controller.abort();
       stopSettling=stop;
       nav.addEventListener('scroll',()=>{
-        if(Math.abs(nav.scrollLeft-expected)<=1)return;
-        reveal();
-        expected=nav.scrollLeft;
+        if(Math.abs(nav.scrollLeft-expected)>1)realign();
       },{passive:true,signal:controller.signal});
       const input={capture:true,passive:true,signal:controller.signal};
       for(const event of ['wheel','touchstart','pointerdown','keydown','click']){
@@ -73,16 +77,46 @@ function useCurrentNavVisibility(active:string,alignLeading=false){
       document.addEventListener('keydown',event=>{
         if(event.key==='Tab'&&event.isTrusted&&!event.altKey&&!event.ctrlKey&&!event.metaKey)stop();
       },input);
-    }
+    };
+    const primary=(hash:string)=>hash.replace(/^#\/?/,'').split('?',1)[0]||'overview';
+    const onCrossSection=(event:HashChangeEvent)=>{
+      if(!event.isTrusted||event.newURL!==location.href||!isCompactPrimary())return;
+      // On rapid Back both hash notifications can see the final URL before
+      // the intermediate section renders. That is still a section crossing.
+      const section=primary(location.hash);
+      if(primary(new URL(event.oldURL).hash)===section)return;
+      const current=nav.querySelector<HTMLAnchorElement>('a[aria-current]');
+      if(!current||primary(current.hash)!==section)return;
+      realign();
+      armSettling();
+    };
+    let watching=false;
+    const syncHistoryListener=()=>{
+      const needed=isCompactPrimary();
+      if(needed===watching)return;
+      watching=needed;
+      if(needed)window.addEventListener('hashchange',onCrossSection);
+      else{
+        window.removeEventListener('hashchange',onCrossSection);
+        stopSettling();
+      }
+    };
+    realign();
+    armSettling();
+    syncHistoryListener();
     let width=nav.clientWidth;
     const observer=new ResizeObserver(()=>{
+      syncHistoryListener();
       if(alignLeading&&getComputedStyle(nav).overflowX==='auto'&&nav.clientWidth===width)return;
       width=nav.clientWidth;
-      reveal();
-      expected=nav.scrollLeft;
+      realign();
     });
     observer.observe(nav);
-    return()=>{stopSettling();observer.disconnect();};
+    return()=>{
+      stopSettling();
+      observer.disconnect();
+      if(watching)window.removeEventListener('hashchange',onCrossSection);
+    };
   },[active,alignLeading]);
   return ref;
 }
