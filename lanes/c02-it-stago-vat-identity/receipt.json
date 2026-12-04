@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "scope": "Stago Italia administrative tax-identifier cross-check; no device admissions",
+  "sources": [
+    {
+      "localFilename": "ispra_contractor_invite.pdf",
+      "url": "https://www.isprambiente.gov.it/it/amministrazione-trasparente/bandi-di-gara-e-contratti/bandi/7452209D66/ELENCO%20OPERATORI%20INVITATI%20ALLA%20PROCEDURA.pdf/%40%40download/file/ELENCO%20OPERATORI%20INVITATI%20ALLA%20PROCEDURA.pdf",
+      "bytes": 522574,
+      "sha256": "4d9bf71f11f62dd40934402287378fbb49c61c65f0ebad7cd5fb6cd47aa70148",
+      "capturedUtc": "2026-12-04T15:09:13Z"
+    },
+    {
+      "localFilename": "italy_press_edition_2021.pdf",
+      "url": "https://www.informazioneeditoria.gov.it/media/3719/decreto-investimenti-pubblicitari_-elenco-ammessi-2021_07_04_2022-signed.pdf",
+      "bytes": 2264078,
+      "sha256": "32d7f0fa4510635c3d010b0974987c7c06ec7c595efd43fd2b19fb03e88fb491",
+      "capturedUtc": "2026-12-04T15:09:11Z"
+    },
+    {
+      "localFilename": "italy_press_edition_2022.pdf",
+      "url": "https://www.informazioneeditoria.gov.it/media/4131/provvedimento-investimenti-pubblicitari_-elenco-ammessi-2022-signed.pdf",
+      "bytes": 1409903,
+      "sha256": "c16a6060af4b5356750f9e9a44557d913038ae772bc2aeae77106b5720a73bc6",
+      "capturedUtc": "2026-12-04T15:09:11Z"
+    },
+    {
+      "localFilename": "vies_api.yaml",
+      "url": "https://ec.europa.eu/assets/taxud/vow-information/swagger_publicVAT.yaml",
+      "bytes": 5233,
+      "sha256": "f8e15e184c009da31bcceb01be494aaf79cbb6b8f770c1ec680695eadd8848d5",
+      "capturedUtc": "2026-12-04T15:09:15Z"
+    },
+    {
+      "localFilename": "vies_exact.json",
+      "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number",
+      "bytes": 611,
+      "sha256": "1330f44d7595820dd9e4cafb935baac475cf8da6ef9229934128ccd22886b531",
+      "capturedUtc": "2026-12-04T15:09:21Z"
+    }
+  ],
+  "identity": {
+    "country": "IT",
+    "namespace": "IT-VAT",
+    "number": "11467381007",
+    "legalNameAsReturned": "STAGO ITALIA S.R.L. - UNIPERSONALE",
+    "validAsReturned": true,
+    "requestDateUtc": "2026-12-04T15:09:21.696Z"
+  },
+  "selectedWitnesses": [
+    {
+      "source": "ispra_contractor_invite.pdf",
+      "page": 59,
+      "pdftotextLayoutLine": 26,
+      "displayedName": "STAGO ITALIA S.R.L.",
+      "id": "11467381007",
+      "identifierCellsInSameRow": 2,
+      "exactNameRows": 1,
+      "exactIdRows": 1,
+      "typedIdentifierCells": [
+        {
+          "namespace": "IT-VAT",
+          "number": "11467381007"
+        },
+        {
+          "namespace": "IT-CODICE-FISCALE",
+          "number": "11467381007"
+        }
+      ],
+      "asFiledRole": "ISPRA invited operator",
+      "listedRecordDate": null,
+      "cig": "7452209D66"
+    },
+    {
+      "source": "italy_press_edition_2021.pdf",
+      "page": 439,
+      "pdftotextLayoutLine": 18,
+      "displayedName": "STAGO ITALIA S.R.L. - UNIPERSONALE",
+      "id": "11467381007",
+      "identifierCellsInSameRow": 1,
+      "exactNameRows": 1,
+      "exactIdRows": 1,
+      "typedIdentifierCells": [
+        {
+          "namespace": "IT-CODICE-FISCALE",
+          "number": "11467381007"
+        }
+      ],
+      "asFiledRole": "Presidency administrative admitted-beneficiary list",
+      "programYear": 2021
+    },
+    {
+      "source": "italy_press_edition_2022.pdf",
+      "page": 303,
+      "pdftotextLayoutLine": 48,
+      "displayedName": "STAGO ITALIA S.R.L. - UNIPERSONALE",
+      "id": "11467381007",
+      "identifierCellsInSameRow": 1,
+      "exactNameRows": 1,
+      "exactIdRows": 1,
+      "typedIdentifierCells": [
+        {
+          "namespace": "IT-CODICE-FISCALE",
+          "number": "11467381007"
+        }
+      ],
+      "asFiledRole": "Presidency administrative admitted-beneficiary list",
+      "programYear": 2022
+    }
+  ],
+  "reconciliation": {
+    "exactEntities": 1,
+    "distinctHistoricalPublisherDocuments": 3,
+    "historicalPublisherAuthorities": 2,
+    "sameRowNameToExactTypedIdentifierBothDirections": 3,
+    "invitedOperatorRows": 1,
+    "admittedListRowsAcrossSeparateProgramYears": 2,
+    "runtimeAdmissions": 0
+  },
+  "coverageBoundaries": [
+    {
+      "url": "https://www.isprambiente.gov.it/it/amministrazione-trasparente/bandi-di-gara-e-contratti/bandi/7452209D66",
+      "result": "procedure page timed out once; not retried. No exact date of the invited list asserted"
+    },
+    {
+      "system": "European Commission VIES",
+      "query": {
+        "countryCode": "IT",
+        "vatNumber": "11467381007"
+      },
+      "result": "point-in-time VAT validity and returned legal name only, not official incorporation/current company status"
+    }
+  ],
+  "rights": "Credit ISPRA, Presidency of the Council of Ministers and European Commission/Italian VAT authority. Limited as-published corporate facts and locators only. No licence inferred for whole originals; none redistributed.",
+  "limitations": [
+    "Invitation does not establish bid, contract, award, performance or order. Inclusion on a Presidency list does not prove disbursement.",
+    "Program years, VIES observation timestamp, and the undated invitation list are not interchangeable dates.",
+    "No ownership, physical premises, manufacture, regulatory authorization, products, trade, payment, address or personal details projected."
+  ]
+}
