@@ -1,0 +1,80 @@
+{
+  "schema_version": "c03-archive-role-month-reconciliation.1",
+  "source_commit": "c2fa3bc801cb9d4edc3856bbc81f7011e641ae6b",
+  "input_sha256": {
+    "runtime": "9e96f42d4d4ec66c815babb5d987b8e1b449a9d82887002a421b4a8ac1427945",
+    "inventory": "5acd01ee94bc80b57d2acd64ec0e45b2a0def0f188d01b115df132501a30ed26",
+    "overlap": "93066f9806e042f5cde427b28f314935c532f47e2ad9f3df71535fd275c3e879",
+    "baseline": "95400c1d6c168db1d784d3eaa57981179f8fc7a87aea41cd73d7f870c5c5ee89",
+    "weekly": "11f74f8469c04a87a666350ba8cb9ae11380657aa3454c890eedacb5d78102d3"
+  },
+  "archive_months": {
+    "listed": 131,
+    "reviewed_upstream": 128,
+    "unknown": 3
+  },
+  "weekly_anchor_snapshot": {
+    "packaged_on_unzoned": "2026-11-30",
+    "observed_exact_anchor_keys": 7,
+    "distinct_ordered_role_pair_keys": 49,
+    "date_role": "Current-at-capture package date, not historical role-effective date."
+  },
+  "manufacturer_selected_projection": {
+    "fei_count": 10,
+    "listed_month_slots": 1310,
+    "positive_slots": 594,
+    "reviewed_no_match_slots": 686,
+    "unknown_archive_slots": 30,
+    "weighted_archive_occurrences": 13239
+  },
+  "selected_manufacturer_disjoint_weekly_anchor_split": {
+    "exact_weekly_anchor": {
+      "fei_count": 7,
+      "listed_month_slots": 917,
+      "positive_slots": 412,
+      "reviewed_no_match_slots": 484,
+      "unknown_archive_slots": 21,
+      "weighted_archive_occurrences": 11046
+    },
+    "no_exact_weekly_anchor": {
+      "fei_count": 3,
+      "listed_month_slots": 393,
+      "positive_slots": 182,
+      "reviewed_no_match_slots": 202,
+      "unknown_archive_slots": 9,
+      "weighted_archive_occurrences": 2193
+    }
+  },
+  "outside_projection_strata": {
+    "manufacturer_identity_review_FEIs": {
+      "fei_count": 30,
+      "listed_month_slots": 3930,
+      "positive_slots": null,
+      "reviewed_no_match_slots": null,
+      "outside_historical_projection_slots": 3930,
+      "weighted_archive_occurrences": null
+    },
+    "filer_selected_manufacturer_FEIs": {
+      "fei_count": 10,
+      "listed_month_slots": 1310,
+      "positive_slots": null,
+      "reviewed_no_match_slots": null,
+      "outside_historical_projection_slots": 1310,
+      "weighted_archive_occurrences": null
+    },
+    "filer_identity_review_FEIs": {
+      "fei_count": 30,
+      "listed_month_slots": 3930,
+      "positive_slots": null,
+      "reviewed_no_match_slots": null,
+      "outside_historical_projection_slots": 3930,
+      "weighted_archive_occurrences": null
+    }
+  },
+  "limits": [
+    "Counts-only comparison of retained projections, not independent original replay.",
+    "Filer strata describe scope not observations; FEI cohorts were defined for review, not a company universe.",
+    "Reviewed no match means no row in the retained scoped projection under a reviewed archive month, not no import activity.",
+    "Annual or corporate shipper coverage, submission dates, ownership, operations, and cross-role totals are not inferred."
+  ]
+}
