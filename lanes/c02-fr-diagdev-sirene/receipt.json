@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "capturedOnUtc": "2026-12-04",
+  "publisher": "Insee Sirene, served by DINUM",
+  "dataset": "https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret",
+  "licence": "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0",
+  "apiTerms": "https://www.data.gouv.fr/dataservices/api-recherche-dentreprises",
+  "apiFieldDefinitions": "https://github.com/annuaire-entreprises-data-gouv-fr/search-api/blob/8141d574062152883fa19f008c472f5f39c0596c/app/doc/open-api.yml#L1696-L1775",
+  "apiIndexUpdateCode": "https://github.com/annuaire-entreprises-data-gouv-fr/search-infra/blob/654f1eece7703a730ab42550c507ec3a1d14002c/workflows/data_pipelines/elasticsearch/process_unites_legales.py#L271-L288",
+  "rneProspectingRule": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000005634379/LEGISCTA000046069662/",
+  "legalUnit": {
+    "siren": "503645665",
+    "legalName": "DIAGDEV",
+    "administrativeStatusAtCapture": "A",
+    "registryCreationDate": "2008-04-07",
+    "publicDiffusionCode": "O",
+    "dateAndOppositionFieldsAsSupplied": {
+      "date_mise_a_jour": "2026-12-03T10:10:49",
+      "date_mise_a_jour_insee": "2025-12-06T07:27:07",
+      "date_mise_a_jour_rne": "2026-11-10T13:34:15",
+      "opposition_diffusion_commerciale": true
+    }
+  },
+  "establishmentUpdateTimestampFromMatchingRecords": null,
+  "establishmentCoverage": {
+    "sourceReportedCount": 2,
+    "exactCheckedKeys": 2,
+    "administrativelyOpen": 1,
+    "administrativelyClosed": 1,
+    "unresolved": 0,
+    "priorTrackedEstablishmentKeys": 0,
+    "newExactEstablishmentKeys": 2
+  },
+  "establishments": [
+    {
+      "siret": "50364566500012",
+      "roleAsFiled": "non-seat",
+      "registryCreationDate": "2008-04-07",
+      "administrativeStatusAtCapture": "F",
+      "registryClosureDate": "2013-06-01",
+      "publicDiffusionCode": "O"
+    },
+    {
+      "siret": "50364566500020",
+      "roleAsFiled": "registered-seat",
+      "registryCreationDate": "2013-06-01",
+      "administrativeStatusAtCapture": "A",
+      "registryClosureDate": null,
+      "publicDiffusionCode": "O"
+    }
+  ],
+  "originals": [
+    {
+      "requestKey": "503645665",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=503645665",
+      "bytes": 3600,
+      "sha256": "4247ac59a18066d270d469225187cf8c098926fbe2c28d7d548b17dc7cb6eb56",
+      "locator": "/results/0"
+    },
+    {
+      "requestKey": "50364566500012",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=50364566500012",
+      "bytes": 4396,
+      "sha256": "43502e4319e9386a1627b500bf37b1698e6362cdefd31efcdc7ee27fe5af25fd",
+      "locator": "/results/0/matching_etablissements/0"
+    },
+    {
+      "requestKey": "50364566500020",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=50364566500020",
+      "bytes": 4405,
+      "sha256": "09524d15aac751012020ce966aae39573c04bb7f0e83467ce528e98da4f2dc77",
+      "locator": "/results/0/matching_etablissements/0"
+    }
+  ]
+}
