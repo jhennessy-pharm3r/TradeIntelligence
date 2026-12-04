@@ -1,4 +1,4 @@
-import {isHistoricalParam} from './stago-history/params.ts';
+import {historicalRouteScope,isHistoricalParam} from './stago-history/params.ts';
 import {parseRoute,routeHref,type Route} from './model.ts';
 
 const atlasPages=new Set<Route['page']>(['overview','organization','trade']);
@@ -30,6 +30,12 @@ export function dashboardScopeHref(route:Route,currentHash:string):string{
   const href=dashboardRouteHref(route,dashboardGeography(currentHash));
   if(parseRoute(currentHash).page!==route.page)return href;
   const before=new URLSearchParams(currentHash.split('?',2)[1]);
+  if(route.page==='trade'&&currentHash.indexOf('?')!==currentHash.lastIndexOf('?')){
+    // The archive reader already parses the full query. Restore only its
+    // known keys, so an evidence edit cannot wake other, unparsed controls.
+    for(const key of Array.from(before.keys()))if(isHistoricalParam(key))before.delete(key);
+    for(const [key,value] of historicalRouteScope(currentHash))before.append(key,value);
+  }
   const [base,search]=href.split('?',2);
   const after=new URLSearchParams(search);
   const copiedHistoryParams=new Set<string>();
