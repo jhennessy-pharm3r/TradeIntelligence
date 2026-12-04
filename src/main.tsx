@@ -40,6 +40,7 @@ import {DecisionEvidence} from './DecisionEvidence';
 import {FdaHistoricalDecisionEvidence} from './FdaHistoricalDecisionEvidence';
 import {FdaDeNovoEvidence} from './FdaDeNovoEvidence';
 import {TcoagCroHistory} from './TcoagCroHistory';
+import {LemgoGleifReporting} from './LemgoGleifReporting';
 import {HemoSonicsCompletion} from './HemoSonicsCompletion';
 import {EofInvimaLotNotices} from './EofInvimaLotNotices';
 import {PublicProcurementEvidence} from './PublicProcurementEvidence';
@@ -270,6 +271,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
             {detail.mdallScope&&<MdallCanonicalDetail scope={detail.mdallScope}/>}
             {detail.decisionScope&&<DecisionEvidence claim={detail} source={source} route={route}/>}
             {route.page==='organization'&&detail.id==='org-tcoag-ie'&&<TcoagCroHistory route={route} claim={detail} source={source}/>}
+            {route.page==='organization'&&detail.id==='org-tcoag-de'&&<LemgoGleifReporting route={route} claim={detail} source={source}/>}
             {route.page==='organization'&&detail.id==='org-hemosonics'&&<HemoSonicsCompletion route={route} claim={detail} source={source}/>}
             {detail.udiScope&&<section className="catalogue-reader" aria-labelledby="udi-record-title">
               <h4 id="udi-record-title">AccessGUDID device identity</h4>
