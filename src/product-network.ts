@@ -89,6 +89,10 @@ export const relationshipMeaning:Record<LinkKind,readonly [string,string]>={
     "The listing reports the same application number and primary FDA product code as the reviewed decision.",
     "This is not proof of current application ownership, exact SKU equivalence or current authorization."
   ],
+  "listing-application-subsequent-code": [
+    "The listing reports the same application number and an additional product code explicitly declared on the FDA detail page.",
+    "An additional code is not a primary-code match, current authorization, ownership, exact commercial variant or shipment evidence."
+  ],
   "listing-filed-fei": [
     "The registration and listing source reports this establishment identifier.",
     "It does not prove the current operating location, manufacturing activity or a shipment."

@@ -84,12 +84,13 @@ export function Product360({release,route}:{release:Release;route:Route}){
               ?'This is a reference dossier, not a source document. Open a reviewed catalogue edition below.'
               :'No reviewed catalogue edition is shown in this evidence scope. Use the linked source records below.'}</p>:
               node.href?<a className="portfolio-source" href={node.href}>Open source record or register</a>:<p>{node.kind==='reported-ref'?'A separate catalogue record is not verified for this labeler-reported REF. Open a linked device record below to see the number as filed.':node.kind==='listing-ref'?'This reference token was written in the FDA listing label. Open its listing below; a manufacturer catalogue identity is not established.':'No exact source record is available in this dossier.'}</p>}
-            {related.length?<ul className="portfolio-connections">{related.map(({node:target,relation})=>{
+            {related.length?<ul className="portfolio-connections">{related.map(({node:target,relation,evidence})=>{
               const opener=node.kind==='listing-ref'&&target.kind==='listing'&&relation==='listing-reported-ref'?node.id+':'+target.id:undefined;
               return <li key={relation+':'+target.id}>
                 <strong>{linkLabels[relation]}</strong><span>{target.label} ({target.identifier})</span>
                 {target.href?<a href={target.href} data-product-listing-opener={opener}
                   onClick={opener?(event:MouseEvent<HTMLAnchorElement>)=>follow(event,opener):undefined}>Open {nodeLabels[target.kind]}</a>:<span>No separate source record verified</span>}
+                {evidence&&<small>{evidence.summary} Source: {evidence.locator}.</small>}
                 <small>{target.locator}</small>
               </li>;
             })}</ul>:<p>No verified linked records in this scope. Unresolved does not mean absent or noncompliant.</p>}
