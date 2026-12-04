@@ -49,8 +49,8 @@ test('trade jurisdictions and national aggregate sources never populate shipment
   assert.equal(snapshot['refusal-jurisdiction'].rows.length,2);
   assert.ok(snapshot['refusal-jurisdiction'].rows.every(row=>row.country==='US'&&row.role.includes('jurisdiction')));
   assert.equal(atlas({page:'trade'},'IE')['refusal-jurisdiction'].inCountry.length,0);
-  assert.equal(snapshot['national-context'].rows[0].measure.reviewed,21);
-  assert.equal(atlas({page:'trade',q:'Tcoag'})['national-context'].state,'outside-filter');
+  assert.equal(snapshot['national-context'],undefined);
+  assert.equal(atlas({page:'trade',q:'Tcoag'})['national-context'],undefined);
   for(const key of ['operating-site','company-trade','upstream-reported','hazard']){
     assert.equal(snapshot[key].state,'not-assessed');assert.deepEqual(snapshot[key].inCountry,[]);
   }

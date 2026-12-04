@@ -1,7 +1,7 @@
 import {expect,test} from '@playwright/test';
 
 for(const width of [1440,320]){
-  test(width+'px Trade analytical comparisons preserve publication grain and receipt drill-down offline',async({page,context,baseURL})=>{
+  test(width+'px Trade preserves archive receipt drill-down offline without national figures',async({page,context,baseURL})=>{
     const origin=new URL(baseURL!).origin;
     const requested:string[]=[];
     await context.route('**/*',route=>{
@@ -14,38 +14,12 @@ for(const width of [1440,320]){
     const market=page.getByRole('region',{name:'U.S. national import context',exact:true});
     const archive=page.locator('details.shipment-receipt-calendar');
     const year=archive.getByLabel('Archive year');
-    const selector=market.getByLabel('Earlier published issue');
-    const choice=(mode:string)=>market.getByRole('radio',{name:mode,exact:true});
-    const issue=(name:string)=>market.getByRole('article',{name:name+' FT900 issue',exact:true});
-    const chart=(name:string)=>market.getByRole('figure',{name:new RegExp(name)});
     const canonical=page.getByRole('region',{name:'Findings you can verify',exact:true});
     await expect(canonical).toContainText('2 records in view');
-    await expect(selector).toHaveValue('2026-08');
-    await expect(chart('Two first-published monthly values')).toContainText('5,645');
-    await expect(chart('Two first-published monthly values')).toContainText('5,543');
-    await expect(chart('Two first-published monthly values')).not.toContainText('5,643');
+    await expect(market).toHaveCount(0);
     const initial=[...requested];
     const historyBefore=await page.evaluate(()=>history.length);
     await context.setOffline(true);
-
-    await choice('Compare original issues').focus();
-    await page.keyboard.press('ArrowRight');
-    await expect(choice('Same month across releases')).toBeChecked();
-    await expect(chart('The selected month in two issues')).toContainText('5,645');
-    await expect(chart('The selected month in two issues')).toContainText('5,643');
-    await expect(chart('The selected month in two issues')).toContainText('printed revision marker (R)');
-    await selector.selectOption('2025-03');
-    const revised=chart('The selected month in two issues');
-    await expect(revised).toContainText('5,666');
-    await expect(revised).toContainText('5,722');
-    await expect(revised).toContainText('no revision marker printed');
-    await expect(revised).not.toContainText('5,543');
-    await expect(issue('March 2025')).toBeVisible();
-    await expect(issue('April 2025')).toBeVisible();
-    await expect(issue('September 2026')).toHaveCount(0);
-    await issue('April 2025').locator('summary').press('Enter');
-    await expect(issue('April 2025').getByRole('link',{name:'Open original revision notice (new tab)'}))
-      .toHaveAttribute('href','https://www.bea.gov/sites/default/files/2025-06/trad0425.pdf#page=5');
 
     await archive.locator(':scope > summary').press('Enter');
     await expect(archive).toContainText('128 of 130 listed archive months');
@@ -100,13 +74,11 @@ for(const width of [1440,320]){
     const jurisdiction=page.getByRole('search').getByLabel('Evidence jurisdiction');
     await jurisdiction.selectOption('FR');
     await expect(page).toHaveURL('#/trade?country=FR');
-    await expect(market.getByRole('status')).toContainText('National figures are hidden');
-    await expect(market.getByRole('figure')).toHaveCount(0);
+    await expect(market).toHaveCount(0);
     await expect(archive).toContainText('128 of 130 listed archive months');
     await page.goBack();
     await expect(page).toHaveURL('#/trade?country=US');
-    await expect(choice('Same month across releases')).toBeChecked();
-    await expect(revised).toContainText('5,722');
+    await expect(market).toHaveCount(0);
     await expect(canonical).toContainText('2 records in view');
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     expect(requested).toEqual(initial);

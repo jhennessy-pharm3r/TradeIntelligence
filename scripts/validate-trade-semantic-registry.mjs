@@ -76,11 +76,12 @@ export function validateBindings(doc,{directory=root,inventory=buildRuntimeInven
     same([ds.ownerDomain,ds.tier,ds.grainKey,ds.unknownPolicy],expectedDatasets[ds.id]);
     assert(text(ds.dateSemantics)&&text(ds.filterSemantics),'Missing date/filter semantics');
     assert(candidates.includes(ds.primaryView),'Unrecognized owning view '+ds.primaryView);
-    const retired=['market-fda-import-shards','ndc-review-directory'].includes(ds.id);
+    const retired=['market-fda-import-shards','ndc-review-directory','tariff-catalogue','usitc-historical-reference','census-ft900-issues','eurostat-equipment','cimt-equipment'].includes(ds.id);
     assert.equal(ds.publicationScope,retired?'retired-research':'active-runtime','Wrong publication scope '+ds.id);
     if(retired){
       assert(!inventory.runtimeReachable.includes(ds.primaryComponent),'Retired component reachable '+ds.primaryComponent);
-      assert(inventory.routeInputs[ds.primaryView].roots.includes('src/RetiredMarketView.tsx'),'Missing retired route '+ds.primaryView);
+      if(ds.primaryView!=='#/trade')assert(inventory.routeInputs[ds.primaryView].roots.includes('src/RetiredMarketView.tsx'),'Missing retired route '+ds.primaryView);
+      else assert(!inventory.routeInputs[ds.primaryView].reachable.includes(ds.primaryComponent),'Detached national panel still in trade route');
       assert.equal(ds.selectedSecondaryComponents.length,0,'Retired secondary component');
     }else{
       assert(inventory.routeInputs[ds.primaryView].reachable.includes(ds.primaryComponent),'Owning component outside route '+ds.primaryComponent);
@@ -119,9 +120,10 @@ export function validateBindings(doc,{directory=root,inventory=buildRuntimeInven
       }else{
         assert.equal(kind,'tracked-projection');
         const m=inputIndex.get(path);
-        assert(m?.reachableFromMain,'Input outside the tracked runtime '+path);
+        assert(m&&m.reachableFromMain===!retired,'Wrong input runtime scope '+path);
+        if(retired)retiredInputs++;
         same(directConsumers,m.directConsumers);
-        assert(directConsumers.every(c=>inventory.runtimeReachable.includes(c)),'Unreachable direct consumer '+path);
+        assert(directConsumers.every(c=>inventory.runtimeReachable.includes(c)===!retired),'Wrong direct consumer runtime scope '+path);
         const componentModule=inventory.modules.find(m=>m.path===ds.primaryComponent);
         // The direct importer can be a typed adapter beneath the primary component.
         const reach=new Set(),work=[componentModule.path],moduleIndex=new Map(inventory.modules.map(m=>[m.path,m]));
@@ -147,7 +149,7 @@ export function validateBindings(doc,{directory=root,inventory=buildRuntimeInven
   assert.equal(paths.size,22,'Reviewed input scope changed');
   same(sorted(datasetIds),sorted(Object.keys(expectedDatasets)));
   same(sorted(metricIds),sorted(Object.keys(expectedMetricOperation)));
-  assert.equal(retiredInputs,5,'Retired projection scope changed');
+  assert.equal(retiredInputs,12,'Retired projection scope changed');
   return {documents,checkedBytes,generatedAwaitingBuild,retiredInputs};
 }
 

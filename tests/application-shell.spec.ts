@@ -15,8 +15,8 @@ const pages=[
   {path:'market?view=atlas',title:'Market view retired',nav:'Market view retired',retired:true},
   {path:'market?view=registry',title:'Market view retired',nav:'Market view retired',retired:true},
   {path:'market?view=sources',title:'Market view retired',nav:'Market view retired',retired:true},
-  {path:'tariffs',title:'Tariff reference intelligence',nav:'Tariff reference'},
-  {path:'tariff-reference',title:'Historical USITC reference',nav:'Historical schedules'},
+  {path:'tariffs',title:'Tariff reference retired',nav:'Tariff reference retired',retired:true},
+  {path:'tariff-reference',title:'Tariff reference retired',nav:'Tariff reference retired',retired:true},
   {path:'material-assessment',title:'Material exposure assessment',nav:'Material assessment'},
   {path:'regulatory-sources',title:'Regulatory source coverage',nav:'Regulatory sources'},
   {path:'organization?at-atlas-view=workspace',title:'Geographic workspace',nav:'Organization',sub:true},
@@ -43,9 +43,9 @@ for(const width of [320,390,768,1440,1920])test('shared application shell and al
     const main=page.locator('main#content');
     const heading=main.locator('.app-page-heading h1');
     const picker=page.locator('.app-shell .rail').getByRole('combobox',{name:'Go to section',exact:true,includeHidden:true});
-    await expect(nav.getByRole('link')).toHaveCount(11);
+    await expect(nav.getByRole('link')).toHaveCount(9);
     await expect(page.locator('.app-location strong')).toHaveText(item.title);
-    await expect(nav.locator('.app-nav-group')).toHaveText(['Company intelligence','Global intelligence','Research & assessment']);
+    await expect(nav.locator('.app-nav-group')).toHaveText(['Company intelligence','Research & assessment']);
     await expect(heading).toHaveText(item.title);
     await expect(main.getByRole('heading',{level:1})).toHaveCount(1);
     if('retired' in item){
@@ -73,12 +73,6 @@ for(const width of [320,390,768,1440,1920])test('shared application shell and al
       await expect(main.getByRole('search')).toHaveCount(0);
       await expect(main.getByRole('navigation',{name:'Market workspaces'})).toHaveCount(0);
       await expect(main.locator('a[href="#/products"]')).toBeVisible();
-    }else if(item.path==='tariffs'||item.path==='tariff-reference'){
-      const local=page.getByRole('navigation',{name:'Tariff workspaces',exact:true});
-      await expect(local.getByRole('link')).toHaveCount(2);
-      await expect(local.getByRole('link',{name:item.path==='tariffs'?'Pharmaceutical catalogue':'Historical USITC schedules'})).toHaveAttribute('aria-current','page');
-      if(item.path==='tariffs')await expect(page.getByRole('region',{name:'Tariff catalogue metrics'})).toContainText('149');
-      else await expect(page.getByLabel('Historical edition')).toBeVisible();
     }else if(item.path==='regulatory-sources')await expect(page.getByRole('region',{name:'Regulatory source coverage',exact:true}).getByRole('status')).toContainText('38 of 38');
     else if(item.path!=='material-assessment')await expect(page.getByRole('search')).toBeVisible();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
@@ -136,13 +130,13 @@ test('primary navigation preserves company scope and isolates market and tariff 
   await expect(picker).toHaveValue('market');
   await expect(picker.locator('option:checked')).toBeDisabled();
   await expect(nav.getByRole('link',{name:'Products & materials',exact:true})).toHaveAttribute('href','#/products');
-  await picker.selectOption('tariff-reference');
-  await expect(page.getByRole('heading',{name:'Historical USITC reference',level:1})).toBeFocused();
-  await expect(picker).toHaveValue('tariff-reference');
+  await page.evaluate(()=>{location.hash='#/tariff-reference?code=9018113000';});
+  await expect(page.getByRole('heading',{name:'Tariff reference retired',level:1})).toBeVisible();
+  await expect(picker).toHaveValue('market');
   await nav.getByRole('link',{name:'Products & materials',exact:true}).click();
   await expect(page).toHaveURL(/#\/products$/);
   await page.goBack();
-  await expect(picker).toHaveValue('tariff-reference');
+  await expect(picker.locator('option:checked')).toHaveText('Tariff reference retired');
 });
 
 for(const width of [320,390,1440])test('direct public research navigation preserves clean URLs and native history at '+width,async({page,context})=>{
@@ -186,15 +180,3 @@ test('retired registry links preserve native Back without applying unrelated fil
   await expect(page.getByRole('heading',{name:'Market view retired',level:1})).toBeVisible();
 });
 
-test('dated and historical tariff references share local navigation without implying applicability',async({page})=>{
-  await page.goto('/#/tariffs?code=2918.99.3000');
-  const nav=page.getByRole('navigation',{name:'Tariff workspaces',exact:true});
-  await expect(nav.getByRole('link',{name:'Pharmaceutical catalogue'})).toHaveAttribute('aria-current','page');
-  await nav.getByRole('link',{name:'Historical USITC schedules'}).click();
-  await expect(page).toHaveURL(/#\/tariff-reference$/);
-  await expect(page.getByLabel('Historical edition')).toBeVisible();
-  await expect(nav.getByRole('link',{name:'Historical USITC schedules'})).toHaveAttribute('aria-current','page');
-  await page.goBack();
-  await expect(page).toHaveURL(/#\/tariffs\?code=2918.99.3000$/);
-  await expect(page.getByRole('heading',{name:'2918.99.3000 · Drugs'})).toBeVisible();
-});

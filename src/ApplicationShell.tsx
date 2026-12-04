@@ -8,7 +8,6 @@ export const sections:Record<'overview'|Topic,string>={overview:'Executive brief
 type CompanyPage=Route['page'];
 export type PrimaryPage=CompanyPage|'market'|'tariffs'|'tariff-reference'|PublicWorkspace;
 const companyPages=['overview',...topics] as const;
-const marketPages=['tariffs','tariff-reference'] as const;
 const allResearchWorkspaces=['material-assessment','regulatory-sources'] as const;
 const enterprisePages=companyPages.filter(page=>page!=='regulation'&&page!=='evidence');
 const labels:Record<PrimaryPage,string>={...sections,market:'Market view retired',tariffs:'Tariff reference','tariff-reference':'Historical schedules','material-assessment':'Material assessment','regulatory-sources':'Regulatory sources'};
@@ -174,9 +173,8 @@ export function ApplicationShell({active,sectionHref,contextTitle,scopeTitle,sub
       <aside className="rail" aria-label="Workspace">
         <a href={sectionHref('overview')} className="wordmark"><span className="brand-icon" aria-hidden="true">P</span><span>Pharm3r <small>GLOBAL TRADE INTELLIGENCE</small></span></a>
         <label className="section-picker">Go to section<select aria-label="Go to section" data-public-workspace-picker value={active} onChange={e=>pick(e.currentTarget.value as PrimaryPage)}>
-          {active==='market'&&<option value="market" disabled>Market view retired</option>}
+          {active==='market'&&<option value="market" disabled>{contextTitle??'Market view retired'}</option>}
           <optgroup label="Company intelligence">{enterprisePages.map(page=><option key={page} value={page}>{labels[page]}</option>)}</optgroup>
-          <optgroup label="Global intelligence">{marketPages.map(page=><option key={page} value={page}>{labels[page]}</option>)}</optgroup>
           <optgroup label="Research & assessment">{researchPages.map(page=><option key={page} value={page}>{labels[page]}</option>)}</optgroup>
         </select></label>
         <div className="app-rail-shortcuts">
@@ -184,8 +182,6 @@ export function ApplicationShell({active,sectionHref,contextTitle,scopeTitle,sub
         <nav id="app-main-navigation" ref={navRef} aria-label="Main navigation" onScroll={readEdges}>
           <span className="app-nav-group" aria-hidden="true">Company intelligence</span>
           {enterprisePages.map(navLink)}
-          <span className="app-nav-group" aria-hidden="true">Global intelligence</span>
-          {marketPages.map(navLink)}
           <span className="app-nav-group" aria-hidden="true">Research &amp; assessment</span>
           {researchPages.map(navLink)}
         </nav>

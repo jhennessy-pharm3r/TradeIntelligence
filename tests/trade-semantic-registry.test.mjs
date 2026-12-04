@@ -17,7 +17,7 @@ test('Trade semantic registry checks 17 tracked projections and 15 actual metric
   assert.equal(r.metrics['coverage.pinned_whole_zip_months'],128);
   assert.equal(r.metrics['national.cimt_observed_month_slots'],95);
   assert.equal(r.metrics['market.line_occurrences'],undefined);
-  assert.equal(r.retiredResearchInputs,5);
+  assert.equal(r.retiredResearchInputs,12);
 });
 
 test('one physical path and one metric owner; wrong grains, tiers and primary views rejected',()=>{
@@ -37,10 +37,10 @@ test('one physical path and one metric owner; wrong grains, tiers and primary vi
   dataset(wrongTier,'ndc-review-directory').tier='canonical-release-evidence';
   assert.throws(()=>validateBindings(wrongTier,{inventory}),/reviewed-upstream-registry/);
   const wrongView=fresh();
-  dataset(wrongView,'cimt-equipment').primaryView='#/partners';
+  dataset(wrongView,'stago-fda-archive-history').primaryView='#/partners';
   assert.throws(()=>validateBindings(wrongView,{inventory}),/Owning component outside route/);
   const wrongComponent=fresh();
-  dataset(wrongComponent,'cimt-equipment').primaryComponent='src/ShipmentReceiptCalendar.tsx';
+  dataset(wrongComponent,'stago-fda-archive-history').primaryComponent='src/ShipmentReceiptCalendar.tsx';
   assert.throws(()=>validateBindings(wrongComponent,{inventory}),/does not reach tracked input/);
 });
 
