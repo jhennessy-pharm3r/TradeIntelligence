@@ -1,5 +1,5 @@
 import {useId,useLayoutEffect,useMemo,useRef,useState,type MouseEvent} from 'react';
-import {buildProduct360,linkLabels,nodeLabels,type EvidenceNode,type LinkKind} from './product-360';
+import {buildProduct360,linkLabels,nodeLabels,type EvidenceNode,type LinkKind,type Product360Graph} from './product-360';
 import {networkGroups,nodeGroup,networkScope,networkNeighbors,dossierHref,relationshipMeaning,readNetworkFilters,type NetworkFilters,type NetworkGroup} from './product-network';
 import {routeHref,type Release,type Route} from './model';
 import {useAnalyticalHash} from './analytics/AnalyticalTable';
@@ -84,7 +84,7 @@ function takeNetworkReturn(){
   return opener;
 }
 
-export function ProductNetwork({release,route,overview=false}:{release:Release;route:Route;overview?:boolean}){
+export function ProductNetwork({release,route,overview=false,investigationGraph}:{release:Release;route:Route;overview?:boolean;investigationGraph?:Product360Graph}){
   const hash=useAnalyticalHash();
   const heading=useId();
   const jurisdictions=useMemo(()=>{
@@ -98,11 +98,11 @@ export function ProductNetwork({release,route,overview=false}:{release:Release;r
       <a className="pn-primary" href={routeHref({page:route.page,q:'',jurisdiction:'',record:''})}>Clear network filters</a></header>
   </section>;
   if(route.page==='products'&&filters.q)return null;
-  return <NetworkBrowser release={release} route={filters} heading={heading} hash={hash} overview={overview} fullCanvas={hash.split('?',1)[0]===globalNetworkPath}/>;
+  return <NetworkBrowser release={release} investigationGraph={investigationGraph} route={filters} heading={heading} hash={hash} overview={overview} fullCanvas={hash.split('?',1)[0]===globalNetworkPath}/>;
 }
 
-function NetworkBrowser({release,route,heading,hash,fullCanvas,overview}:{release:Release;route:NetworkFilters;heading:string;hash:string;fullCanvas:boolean;overview:boolean}){
-  const graph=useMemo(()=>buildProduct360(release),[release]);
+function NetworkBrowser({release,route,heading,hash,fullCanvas,overview,investigationGraph}:{release:Release;route:NetworkFilters;heading:string;hash:string;fullCanvas:boolean;overview:boolean;investigationGraph?:Product360Graph}){
+  const graph=useMemo(()=>investigationGraph??buildProduct360(release),[release,investigationGraph]);
   const scope=useMemo(()=>networkScope(graph,route),[graph,route.q,route.jurisdiction]);
   const [group,setGroup]=useState<NetworkGroup>('materials');
   const [search,setSearch]=useState('');
@@ -178,9 +178,9 @@ function NetworkBrowser({release,route,heading,hash,fullCanvas,overview}:{releas
   };
   return <section ref={workspace} className={'pn-workspace'+(fullCanvas?' pn-full':'')} aria-label={fullCanvas?'Explore the Stago evidence network':undefined} aria-labelledby={fullCanvas?undefined:heading}>
     <header className="pn-heading"><div><p className="pn-kicker">Connected product intelligence</p><h3 id={heading}>{fullCanvas?'Explore documented connections':'Explore the Stago evidence network'}</h3>
-      <p>{fullCanvas?'Pick a group to see the evidence behind its links.':'Choose a record type, then a record, to see how it connects to other evidence. Follow the links to the full source details.'}</p></div>
+      <p>{fullCanvas?(investigationGraph?'Pick a group to see the evidence behind its links. Exact source readers open in their own scope; Back restores this investigation.':'Pick a group to see the evidence behind its links.'):'Choose a record type, then a record, to see how it connects to other evidence. Follow the links to the full source details.'}</p></div>
       {!fullCanvas&&<a className="pn-primary" href={routeHref({page:'regulation',q:'',jurisdiction:'',record:''})}>Investigate regulatory exposure</a>}</header>
-    <div className="pn-summary" aria-live="polite"><strong>{number(scope.nodes.length)} evidence nodes</strong><span>{number(scope.edges.length)} documented links</span><span>{route.jurisdiction?'Source jurisdiction: '+route.jurisdiction:'All source jurisdictions'}{route.q?' · search matches and direct neighbors':''}</span></div>
+    <div className="pn-summary" aria-live="polite"><strong>{number(scope.nodes.length)} evidence {scope.nodes.length===1?'node':'nodes'}</strong><span>{number(scope.edges.length)} documented {scope.edges.length===1?'link':'links'}</span><span>{route.jurisdiction?'Source jurisdiction: '+route.jurisdiction:'All source jurisdictions'}{route.q?' · search matches and direct neighbors':''}{investigationGraph?' · within the investigation selection':''}</span></div>
     {!fullCanvas&&!overview&&<p className="pn-note">These are source records and reference dossiers, not a count of unique products. Lines show existing documented connections only; a missing line is not proof that no relationship exists.</p>}
     <div className="pn-layout">
       <div className={'pn-map'+(overview?' pn-overview-map':'')}>
