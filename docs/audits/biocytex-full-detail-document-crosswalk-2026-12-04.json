@@ -1,0 +1,1776 @@
+{
+  "scope": "Publisher catalogue detail and pointer inventory, not unique products, legal status, material composition or current commercial variant. All new relationships held.",
+  "summary": {
+    "catalogueRefs": 91,
+    "originalResponses": 91,
+    "exactReferenceFields": 90,
+    "publisherStatusFields": 88,
+    "ruoStatements": 84,
+    "ceStatements": 4,
+    "distinctPdfPointers": 119,
+    "pointerOccurrences": 138,
+    "refsWithoutPdf": 15,
+    "stagoRefCandidates": 49,
+    "admitted": 0
+  },
+  "forward": [
+    {
+      "brandRef": "7008",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 2,
+      "stagoRefCandidate": "00418",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "7014",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "CE"
+      ],
+      "pointerCount": 7,
+      "stagoRefCandidate": "00449",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "7502",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "CE"
+      ],
+      "pointerCount": 7,
+      "stagoRefCandidate": "01076",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "CP068",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "7004",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "CE"
+      ],
+      "pointerCount": 7,
+      "stagoRefCandidate": "00111",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "7005",
+      "exactDetailField": false,
+      "publisherStatusFields": [],
+      "pointerCount": 0,
+      "stagoRefCandidate": "00452",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "7804",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 2,
+      "stagoRefCandidate": "01169",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "7803",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 2,
+      "stagoRefCandidate": "01078",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "7501",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 2,
+      "stagoRefCandidate": "01004",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "7503",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": "01514",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "7802",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 2,
+      "stagoRefCandidate": "01077",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "7801",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 5,
+      "stagoRefCandidate": "00420",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "CP010",
+      "exactDetailField": true,
+      "publisherStatusFields": [],
+      "pointerCount": 5,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "7011",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 6,
+      "stagoRefCandidate": "00457",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "CP011",
+      "exactDetailField": true,
+      "publisherStatusFields": [],
+      "pointerCount": 1,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "CP051",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "7301",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "CE"
+      ],
+      "pointerCount": 7,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5112-F100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": "01024",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5112-PE100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": "01026",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5112-P",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 2,
+      "stagoRefCandidate": "01025",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5125-F100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5125-P",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 2,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5125-PE100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5127-PE100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": "01039",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5108-PE100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": "01020",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5127-P",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 2,
+      "stagoRefCandidate": "01038",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5108-P",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 2,
+      "stagoRefCandidate": "01019",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5127-F100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": "01037",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5108-F100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": "01018",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5117-PE100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 0,
+      "stagoRefCandidate": "01036",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5117-P",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": "01035",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5117-F100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": "01034",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5040-P",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": "01148",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5040-F100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": "01010",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5040-B100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": "01009",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5129",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 0,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5030-P100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": "01008",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5050-P",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 2,
+      "stagoRefCandidate": "01149",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5020-P100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": "01007",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5050-F100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": "01013",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5010-P100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": "01006",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5050-B100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": "01012",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5050-PE100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": "01015",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5101-P",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": "01017",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5101-F100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 0,
+      "stagoRefCandidate": "01016",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5110-P",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5220-P",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 0,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5100-PE100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5100-P",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 2,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5100-F100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5114-P",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 3,
+      "stagoRefCandidate": "01031",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5114-F100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": "01030",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5114-PE100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 2,
+      "stagoRefCandidate": "01032",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5540-P",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 0,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5540-F100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 0,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5540-PE100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 0,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5106-PE100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5106-P",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 2,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5113-PE100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": "01029",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5113-P",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 2,
+      "stagoRefCandidate": "01028",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5113-F100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": "01027",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5590-PE100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5590-P",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5590-F100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 0,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "6040-P50T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5104-PE100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5104-P",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 2,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5104-F100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5451-P",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 0,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5105-PE100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5105-F100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 0,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5105-P",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5116-PE100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5116-P",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 2,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5126-P",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 0,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5550-F100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 0,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5550-P",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 0,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5550-PE100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 0,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5111-F100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": "01021",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5111-P",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 2,
+      "stagoRefCandidate": "01022",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5111-PE100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": "01023",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5450-PE100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5450-P",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 2,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5450-F100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5131-P",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 4,
+      "stagoRefCandidate": "01083",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5131-PE100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 2,
+      "stagoRefCandidate": "01084",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5130-PE100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5130-P",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 2,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5115-P",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": "01033",
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5102-P",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": null,
+      "disposition": "held"
+    },
+    {
+      "brandRef": "5009-F100T",
+      "exactDetailField": true,
+      "publisherStatusFields": [
+        "RUO"
+      ],
+      "pointerCount": 1,
+      "stagoRefCandidate": "01005",
+      "disposition": "held"
+    }
+  ],
+  "documentReverse": [
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/T%C3%A9l%C3%A9chargements/CPB0158%20-%20Notice%20CP010%20%28ENG%29%20-%202025-05.pdf",
+      "sourceDetailRefs": [
+        "CP010"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/T%C3%A9l%C3%A9chargements/Datasheet_CP068-CRP-A-Datasheet-v2026-05_0.pdf",
+      "sourceDetailRefs": [
+        "CP068"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/T%C3%A9l%C3%A9chargements/EN_Package%20Insert_CP051-2023-05.pdf",
+      "sourceDetailRefs": [
+        "CP051"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/T%C3%A9l%C3%A9chargements/NoticeEN-MV-TF%20Activity-7503-2023-11.pdf",
+      "sourceDetailRefs": [
+        "7503"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Flyer%23GpVI-PE_5131-PE100T_20130701.pdf",
+      "sourceDetailRefs": [
+        "5131-P",
+        "5131-PE100T"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Flyer%23GpVI_5131-P_20130701.pdf",
+      "sourceDetailRefs": [
+        "5131-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD105-FITC_5100-F100T_20060601.pdf",
+      "sourceDetailRefs": [
+        "5100-F100T"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD105-PE_5100-PE100T_20050901.pdf",
+      "sourceDetailRefs": [
+        "5100-PE100T",
+        "5100-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD105_5100-P_20050901.pdf",
+      "sourceDetailRefs": [
+        "5100-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD10_5110-P_20050901.pdf",
+      "sourceDetailRefs": [
+        "5110-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD146%23Clone%23COM2F6_5020-P100T_20050501.pdf",
+      "sourceDetailRefs": [
+        "5020-P100T"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD146%23Clone%23COM3D9_5010-P100T_20050701.pdf",
+      "sourceDetailRefs": [
+        "5010-P100T"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD146%23Clone%23COM5G6_5030-P100T_20050701.pdf",
+      "sourceDetailRefs": [
+        "5030-P100T"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD146%23Clone%23COM7A4_5040-P_20141101.pdf",
+      "sourceDetailRefs": [
+        "5040-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD146%23Clone%23S-Endo1_5050-P_20141101.pdf",
+      "sourceDetailRefs": [
+        "5050-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD146-Biotin%23Clone%23COM7A4_5040-B100T_20050701.pdf",
+      "sourceDetailRefs": [
+        "5040-B100T"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD146-Biotin%23Clone%23S-Endo1_5050-B100T_20050701.pdf",
+      "sourceDetailRefs": [
+        "5050-B100T"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD146-FITC%23Clone%23COM7A4_5040-F100T_20050701.pdf",
+      "sourceDetailRefs": [
+        "5040-F100T"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD146-FITC%23Clone%23S-Endo1_5050-F100T_20050601.pdf",
+      "sourceDetailRefs": [
+        "5050-F100T"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD146-PE%23Clone%23S-Endo1_5050-PE100T_20030801.pdf",
+      "sourceDetailRefs": [
+        "5050-P",
+        "5050-PE100T"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD16-PE_5130-PE100T_20051001.pdf",
+      "sourceDetailRefs": [
+        "5130-PE100T",
+        "5130-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD16_5130-P_20051001.pdf",
+      "sourceDetailRefs": [
+        "5130-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD2_5102-P_20050901.pdf",
+      "sourceDetailRefs": [
+        "5102-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD31-PE_5116-PE100T_20050801.pdf",
+      "sourceDetailRefs": [
+        "5116-PE100T",
+        "5116-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD31_5116-P_20050801.pdf",
+      "sourceDetailRefs": [
+        "5116-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD32_5115-P_20050901.pdf",
+      "sourceDetailRefs": [
+        "5115-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD36-FITC_5114-F100T_20050801.pdf",
+      "sourceDetailRefs": [
+        "5114-F100T"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD36-PE_5114-PE100T_20050801.pdf",
+      "sourceDetailRefs": [
+        "5114-P",
+        "5114-PE100T"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD36_5114-P_20050501.pdf",
+      "sourceDetailRefs": [
+        "5114-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD4-FITC_5104-F100T_20060901.pdf",
+      "sourceDetailRefs": [
+        "5104-F100T"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD4-PE_5104-PE100T_20020801.pdf",
+      "sourceDetailRefs": [
+        "5104-PE100T",
+        "5104-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD41-FITC_5112-F100T_20040201.pdf",
+      "sourceDetailRefs": [
+        "5112-F100T"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD41-PE_5112-PE100T_20050801.pdf",
+      "sourceDetailRefs": [
+        "5112-PE100T",
+        "5112-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD41_5112-P_20040201.pdf",
+      "sourceDetailRefs": [
+        "5112-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD42b-FITC_5113-F100T_20050301.pdf",
+      "sourceDetailRefs": [
+        "5113-F100T"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD42b-PE_5113-PE100T_20050301.pdf",
+      "sourceDetailRefs": [
+        "5113-PE100T",
+        "5113-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD42b_5113-P_20050301.pdf",
+      "sourceDetailRefs": [
+        "5113-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD45-FITC_5450-F100T_20060601.pdf",
+      "sourceDetailRefs": [
+        "5450-F100T"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD45-PE_5450-PE100T_20020801.pdf",
+      "sourceDetailRefs": [
+        "5450-PE100T",
+        "5450-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD45_5450-P_20060401.pdf",
+      "sourceDetailRefs": [
+        "5450-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD4_5104-P_20060401.pdf",
+      "sourceDetailRefs": [
+        "5104-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD5-PE_5106-PE100T_20050901.pdf",
+      "sourceDetailRefs": [
+        "5106-PE100T",
+        "5106-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD50-FITC_5125-F100T_20050801.pdf",
+      "sourceDetailRefs": [
+        "5125-F100T"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD50-PE_5125-PE100T_20050801.pdf",
+      "sourceDetailRefs": [
+        "5125-P",
+        "5125-PE100T"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD50_5125-P_20050801.pdf",
+      "sourceDetailRefs": [
+        "5125-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD59-PE_5590-PE100T_20051001.pdf",
+      "sourceDetailRefs": [
+        "5590-PE100T",
+        "5590-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD5_5106-P_20050901.pdf",
+      "sourceDetailRefs": [
+        "5106-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD61%23Clone%234F8_5101-P_20071001.pdf",
+      "sourceDetailRefs": [
+        "5101-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD62P-FITC_5111-F100T_20050301.pdf",
+      "sourceDetailRefs": [
+        "5111-F100T"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD62P-PE_5111-PE100T_20050301.pdf",
+      "sourceDetailRefs": [
+        "5111-P",
+        "5111-PE100T"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD62P_5111-P_20050301.pdf",
+      "sourceDetailRefs": [
+        "5111-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD8-PE_5105-PE100T_20021101.pdf",
+      "sourceDetailRefs": [
+        "5105-PE100T",
+        "5105-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Ceramide_6040-P50T_20040301.pdf",
+      "sourceDetailRefs": [
+        "6040-P50T"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Fibrinogen-FITC_5009-F100T_20061201.pdf",
+      "sourceDetailRefs": [
+        "5009-F100T"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23GpVI-PE_5131-PE100T_20130701.pdf",
+      "sourceDetailRefs": [
+        "5131-P",
+        "5131-PE100T"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23GpVI_5131-P_20130701.pdf",
+      "sourceDetailRefs": [
+        "5131-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Isotypic%23Control%23IgG1-FITC_5108-F100T_20050301.pdf",
+      "sourceDetailRefs": [
+        "5108-F100T"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Isotypic%23Control%23IgG1-PE_5108-PE100T_20030801.pdf",
+      "sourceDetailRefs": [
+        "5108-PE100T",
+        "5108-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Isotypic%23Control%23IgG1_5108-P_20050301.pdf",
+      "sourceDetailRefs": [
+        "5108-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Isotypic%23Control%23IgG2a-FITC_5127-F100T_20051101.pdf",
+      "sourceDetailRefs": [
+        "5127-F100T"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Isotypic%23Control%23IgG2a-PE_5127-PE100T_20051101.pdf",
+      "sourceDetailRefs": [
+        "5127-PE100T",
+        "5127-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Isotypic%23Control%23IgG2a_5127-P_20050501.pdf",
+      "sourceDetailRefs": [
+        "5127-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Isotypic%23Control%23IgG2b-FITC_5117-F100T_20051101.pdf",
+      "sourceDetailRefs": [
+        "5117-F100T"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Isotypic%23Control%23IgG2b-PE_5114-PE100T_20051101.pdf",
+      "sourceDetailRefs": [
+        "5114-P",
+        "5114-PE100T"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Isotypic%23Control%23IgG2b_5117-P_20051101.pdf",
+      "sourceDetailRefs": [
+        "5117-P"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/DE_Package%23insert%23PLT%23Gp%23Receptors_7004_20100501.pdf",
+      "sourceDetailRefs": [
+        "7004"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/DE_package%23insert%23CY-QUANT%23VASP%23P2Y12_7502_20171201.pdf",
+      "sourceDetailRefs": [
+        "7502"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/DE_package%23insert%23PLT%23Gp%23Receptors_7004_20181201.pdf",
+      "sourceDetailRefs": [
+        "7004"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/DE_package%23insert%23PLT%23VASP%23P2Y12_7014_20180301.pdf",
+      "sourceDetailRefs": [
+        "7014"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/DE_package%23insert%23REDQUANT%23PNH_7301_20181201.pdf",
+      "sourceDetailRefs": [
+        "7301"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_APPENDIX%23PLATELET%23Calibrator_7011_20100901.pdf",
+      "sourceDetailRefs": [
+        "7011"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Flyer%23CY-QUANT%23VASP%23P2Y12_7502_20130901.pdf",
+      "sourceDetailRefs": [
+        "7502"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Flyer%23Megamix_7801_20100608.pdf",
+      "sourceDetailRefs": [
+        "7801"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Flyer%23PLT%23Gp%23Receptors_7004_20100608.pdf",
+      "sourceDetailRefs": [
+        "7004"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Flyer%23PLT%23VASP%23P2Y12_7014_20100608.pdf",
+      "sourceDetailRefs": [
+        "7014"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Flyer%23REDQUANT%23PNH_7301_20100608.pdf",
+      "sourceDetailRefs": [
+        "7301"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Package%23insert%23PLATELET%23Calibrator_7011_20100901.pdf",
+      "sourceDetailRefs": [
+        "7011"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Package%23insert%23PLT%23Gp%23Receptors_7004_20100501.pdf",
+      "sourceDetailRefs": [
+        "7004"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Package%23insert%23RAT%23IgG%23Calibrator_CP011_20100701.pdf",
+      "sourceDetailRefs": [
+        "CP011"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Poster%23HUMAN%23IgG%23Calibrator%23CD33_CP010_20100101.pdf",
+      "sourceDetailRefs": [
+        "CP010"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Poster%23Human%23IgG%23Calibrator%23ASH2011_CP010_20111201.pdf",
+      "sourceDetailRefs": [
+        "CP010"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Poster%23Megamix%23CYTO2011%23329_7801_20100608.pdf",
+      "sourceDetailRefs": [
+        "7801"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Poster%23Megamix%23CYTO2011%23330_7801_20100608.pdf",
+      "sourceDetailRefs": [
+        "7801"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23CY-QUANT%23ELISA%23sCD146_7501_20150401.pdf",
+      "sourceDetailRefs": [
+        "7501"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23CY-QUANT%23VASP%23P2Y12_7502_20171201.pdf",
+      "sourceDetailRefs": [
+        "7502"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23HUMAN%23IgG%23Calibrator_CP010_20160301.pdf",
+      "sourceDetailRefs": [
+        "CP010"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23MP-Count%23Beads%20_7804_20160401.pdf",
+      "sourceDetailRefs": [
+        "7804"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23Megamix-Plus%23FSC_7802_20170401.pdf",
+      "sourceDetailRefs": [
+        "7802"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23Megamix-Plus%23SSC_7803_20170401.pdf",
+      "sourceDetailRefs": [
+        "7803"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23Megamix_7801_20161001.pdf",
+      "sourceDetailRefs": [
+        "7801"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23PLATELET%23Calibrator_7011_20180201.pdf",
+      "sourceDetailRefs": [
+        "7011"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23PLATELET%23Gp%23Screen_7008_20170401.pdf",
+      "sourceDetailRefs": [
+        "7008"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23PLT%23Gp%23Receptors_7004_20181201.pdf",
+      "sourceDetailRefs": [
+        "7004"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23PLT%23VASP%23P2Y12_7014_20150301.pdf",
+      "sourceDetailRefs": [
+        "7014"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23REDQUANT%23PNH_7301_20181201.pdf",
+      "sourceDetailRefs": [
+        "7301"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package_insert_HUMAN_IgG_Calibrator_CP010_20160301.pdf",
+      "sourceDetailRefs": [
+        "CP010"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/ES_package%23insert%23CY-QUANT%23VASP%23P2Y12_7502_20171201.pdf",
+      "sourceDetailRefs": [
+        "7502"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/ES_package%23insert%23PLT%23VASP%23P2Y12_7014_20180301.pdf",
+      "sourceDetailRefs": [
+        "7014"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/ES_package%23insert%23REDQUANT%23PNH_7301_20181201.pdf",
+      "sourceDetailRefs": [
+        "7301"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_APPENDIX%23PLATELET%23Calibrator_7011_20100901.pdf",
+      "sourceDetailRefs": [
+        "7011"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_Npackage%23insert%23PLT%23Gp%23Receptors_7004_20181201.pdf",
+      "sourceDetailRefs": [
+        "7004"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_Package%23insert%23PLATELET%23Calibrator_7011_20100901.pdf",
+      "sourceDetailRefs": [
+        "7011"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_Package%23insert%23PLT%23Gp%23Receptors_7004_20100501.pdf",
+      "sourceDetailRefs": [
+        "7004"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_package%23insert%23CY-QUANT%23ELISA%23sCD146_7501_20150401.pdf",
+      "sourceDetailRefs": [
+        "7501"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_package%23insert%23CY-QUANT%23VASP%23P2Y12_7502_20171201.pdf",
+      "sourceDetailRefs": [
+        "7502"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_package%23insert%23MP-Count%23Beads%20_7804_20160401.pdf",
+      "sourceDetailRefs": [
+        "7804"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_package%23insert%23Megamix-Plus%23FSC_7802_20170401.pdf",
+      "sourceDetailRefs": [
+        "7802"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_package%23insert%23Megamix-Plus%23SSC_7803_20170401.pdf",
+      "sourceDetailRefs": [
+        "7803"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_package%23insert%23Megamix_7801_20161001.pdf",
+      "sourceDetailRefs": [
+        "7801"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_package%23insert%23PLATELET%23Calibrator_7011_20180201.pdf",
+      "sourceDetailRefs": [
+        "7011"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_package%23insert%23PLATELET%23Gp%23Screen_7008_20170401.pdf",
+      "sourceDetailRefs": [
+        "7008"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_package%23insert%23PLT%23VASP%23P2Y12_7014_20180301.pdf",
+      "sourceDetailRefs": [
+        "7014"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_package%23insert%23REDQUANT%23PNH_7301_20181201.pdf",
+      "sourceDetailRefs": [
+        "7301"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/IT_package%23insert%23CY-QUANT%23VASP%23P2Y12_7502_20171201.pdf",
+      "sourceDetailRefs": [
+        "7502"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/IT_package%23insert%23PLT%23VASP%23P2Y12_7014_20180301.pdf",
+      "sourceDetailRefs": [
+        "7014"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/IT_package%23insert%23REDQUANT%23PNH_7301_20181201.pdf",
+      "sourceDetailRefs": [
+        "7301"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/PT_package%23insert%23CY-QUANT%23VASP%23P2Y12_7502_20171201.pdf",
+      "sourceDetailRefs": [
+        "7502"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/PT_package%23insert%23PLT%23VASP%23P2Y12_7014_20180301.pdf",
+      "sourceDetailRefs": [
+        "7014"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/PT_package%23insert%23REDQUANT%23PNH_7301_20181201.pdf",
+      "sourceDetailRefs": [
+        "7301"
+      ],
+      "disposition": "held_original_document_not_acquired"
+    }
+  ]
+}
