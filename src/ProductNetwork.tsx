@@ -27,10 +27,10 @@ export function ProductNetwork({release,route}:{release:Release;route:Route}){
   const page=records.slice(start,start+pageSize);
   const node=records.find(n=>n.id===selected)??page[0];
   const related=node?networkNeighbors(scope,node.id):[];
-  const choose=(next:NetworkGroup,id='')=>{setGroup(next);setSelected(id);setSearch('');setOffset(0);};
+  const choose=(next:NetworkGroup,id='')=>{setGroup(next);setSelected(id);setSearch('');const index=scope.buckets.get(next)!.findIndex(n=>n.id===id);setOffset(Math.max(0,Math.floor(index/pageSize)*pageSize));};
   const recordLinks=(n:EvidenceNode)=>{
     const dossier=dossierHref(n,route);
-    return <div className="pn-actions">{n.href&&<a href={n.href} aria-label={'Open original source reader for '+n.label+' '+n.identifier}>Open source record</a>}
+    return <div className="pn-actions">{n.href&&<a href={n.href} aria-label={'Open source reader for '+n.label+' '+n.identifier}>Open source record</a>}
       {dossier&&<a href={dossier} aria-label={'Open matching Product 360 dossiers for '+n.identifier}>Open Product 360</a>}
       {!n.href&&!dossier&&<span>No separate source record verified.</span>}</div>;
   };
