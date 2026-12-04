@@ -22,7 +22,9 @@ for(const fixture of [
     for(const grain of ['12 reviewed licence–device records','3 reviewed registration rows','10 reviewed type-and-identifier records','6 reviewed licence IDs']){
       await expect(cards.getByText(new RegExp(grain))).toBeVisible();
     }
-    await expect(nav).toContainText('Other registers here contain supporting records outside published counts and exports');
+    await expect(nav).toContainText('Canada shows source records for the same published licence–device pairs, not additional findings.');
+    await expect(nav).toContainText('Brazil, Italy and Taiwan have separate supporting Products table exports.');
+    await expect(nav).toContainText('Those records do not count as published findings or appear in Evidence downloads.');
     await expect(nav).toContainText('Do not add unlike register units');
     await expect(page.getByRole('region',{name:fixture.reader,exact:true})).toHaveCount(0);
     const search=page.getByRole('search').getByLabel('Search published evidence');
@@ -108,3 +110,48 @@ for(const width of [1200,320]){
     await expect(entry).toBeFocused();
   });
 }
+
+for(const [country,id,title,cohort,count] of [
+  ['BR','brazil','Brazil · ANVISA','supporting',3],
+  ['IT','italy','Italy · Ministry of Health','supporting',10],
+  ['TW','taiwan','Taiwan · FDA','supporting',6],
+  ['CA','canada','Canada · MDALL','canonical',12],
+] as const)test(`shared register summary reflects the existing separate Products and Evidence exports for ${country}`,async({page,context})=>{
+  const outside:string[]=[];
+  await context.route('**/*',route=>{
+    if(new URL(route.request().url()).hostname==='127.0.0.1')return route.continue();
+    outside.push(route.request().url());
+    return route.abort();
+  });
+  await page.setViewportSize({width:320,height:900});
+  await page.goto('/#/products?country='+country);
+  const summary=page.getByRole('region',{name:'Equipment records by regulator',exact:true});
+  const table=page.getByRole('region',{name:title+' register',exact:true});
+  await expect(summary.getByRole('list',{name:'Reviewed source registers'}).locator(':scope > li')).toHaveCount(1);
+  await expect(table.locator('[data-analytical-row]')).toHaveCount(count);
+  await context.setOffline(true);
+  const [productFile]=await Promise.all([page.waitForEvent('download'),table.getByRole('button',{name:'Export table JSON'}).press('Enter')]);
+  const product=JSON.parse(readFileSync((await productFile.path())!,'utf8'));
+  expect(product).toMatchObject({dataset:'product-'+id,cohort,row_count:count});
+  const products=product.rows.map((row:{row_id:string})=>row.row_id).sort();
+  expect(new Set(products).size).toBe(count);
+
+  await page.evaluate(country=>{location.hash='#/evidence?country='+country;},country);
+  const evidence=page.getByRole('region',{name:'Download evidence in view',exact:true});
+  const download=evidence.getByRole('button',{name:'Download JSON'});
+  if(cohort==='canonical'){
+    await expect(evidence.getByRole('status')).toHaveText(count+' findings available to download.');
+    const [file]=await Promise.all([page.waitForEvent('download'),download.press('Enter')]);
+    const canonical=JSON.parse(readFileSync((await file.path())!,'utf8'));
+    expect(canonical.row_count).toBe(count);
+    expect(canonical.rows.map((row:{claim_id:string})=>row.claim_id).sort()).toEqual(products);
+  }else{
+    await expect(evidence.getByRole('status')).toHaveText('No findings match this view. No files are available to download.');
+    await expect(download).toBeDisabled();
+    await expect(evidence.getByRole('button',{name:'Download CSV'})).toBeDisabled();
+  }
+  await page.goBack();
+  await expect(table.locator('[data-analytical-row]')).toHaveCount(count);
+  expect(outside).toEqual([]);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
