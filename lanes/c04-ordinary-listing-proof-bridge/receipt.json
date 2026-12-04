@@ -1,0 +1,702 @@
+{
+  "schemaVersion": 1,
+  "scope": "previously reviewed ordinary JPA listing and proprietary-name observations only",
+  "sourceInputs": [
+    {
+      "path": "lanes/d-fda-listings/receipt.json",
+      "sha256": "eb6f76ba0ed7ab378834c98a58b4c2bd052710bb8ca0b2ae22b0887b139a7f5b"
+    },
+    {
+      "path": "lanes/d-ordinary-equipment-cohort/receipt.json",
+      "sha256": "d2fe0b0d3e6f3f6fcd1a95b6eeb8a86340496e1c6c5c653d1b0884fbb929993a"
+    },
+    {
+      "path": "lanes/d-fda-listing-parity/receipt.json",
+      "sha256": "6b4793884c36f6f4f6aa6275dd51c06cc562d18831d1c46bf8da0c6548fa5ddc"
+    },
+    {
+      "path": "src/stago-listing-directory.runtime.json",
+      "sha256": "0e0deb26857099bcd4e7e497749d3aa6cc9ffc16becc352ef31295f811def811"
+    }
+  ],
+  "archiveSources": [
+    {
+      "table": "Registration",
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Registration.zip",
+      "sha256": "6b6f3f62e4cbb101bf6d52a90087dbeb6314138e4de4dd7a58c75dbde5976cfd",
+      "member": "Registration.txt",
+      "packagingDate": [
+        2026,
+        11,
+        30
+      ]
+    },
+    {
+      "table": "registration_listing",
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/registration_listing.zip",
+      "sha256": "a1f858ff7b5d155c2cf1d5182f83a6d23b906a616f933aa1142e9688c2c12a2d",
+      "member": "registration_listing.txt",
+      "packagingDate": [
+        2026,
+        11,
+        30
+      ]
+    },
+    {
+      "table": "Listing_PCD",
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Listing_PCD.zip",
+      "sha256": "ddce2cca4931cd576a113b1c99f5a0b730dba89c7d62879d369ec2c2479fdbff",
+      "member": "Listing_PCD.txt",
+      "packagingDate": [
+        2026,
+        11,
+        30
+      ]
+    },
+    {
+      "table": "Listing_Proprietary_Name",
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Listing_Proprietary_Name.zip",
+      "sha256": "c0d406095edf807d4891f2e635ed1fad4b71ec31d65a9bf1a5930def65536d0e",
+      "member": "Listing_Proprietary_Name.txt",
+      "packagingDate": [
+        2026,
+        11,
+        30
+      ]
+    }
+  ],
+  "upstreamDirectoryCommit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+  "grains": {
+    "reviewedFeis": 3,
+    "reviewedListingRelationships": 23,
+    "reviewedNameOccurrences": 34,
+    "existingDirectoryTuples": 386,
+    "exactNameOccurrenceMatches": 34,
+    "heldNameOccurrences": 0,
+    "existingDirectoryRowsWithOrdinaryProof": 34,
+    "directoryRowsWithMultipleOrdinaryListings": 0,
+    "directoryRowsOutsideThisProof": 352,
+    "newProductOrRuntimeRecords": 0
+  },
+  "locatorColumnOrder": [
+    "registration_listing",
+    "Listing_PCD",
+    "Listing_Proprietary_Name"
+  ],
+  "ordinaryAuditLinks": [
+    {
+      "fei": "2245451",
+      "registrationListingId": "721892",
+      "fileId": "1292817362",
+      "proprietaryNameId": "3032807",
+      "archiveLocators": [
+        155535,
+        311886,
+        272395
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0262"
+    },
+    {
+      "fei": "2245451",
+      "registrationListingId": "722075",
+      "fileId": "1945733023",
+      "proprietaryNameId": "3033505",
+      "archiveLocators": [
+        155637,
+        63776,
+        272487
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0271"
+    },
+    {
+      "fei": "2245451",
+      "registrationListingId": "722075",
+      "fileId": "1945733023",
+      "proprietaryNameId": "3033506",
+      "archiveLocators": [
+        155637,
+        63776,
+        272488
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0256"
+    },
+    {
+      "fei": "2245451",
+      "registrationListingId": "722082",
+      "fileId": "1847527271",
+      "proprietaryNameId": "3033528",
+      "archiveLocators": [
+        155640,
+        229434,
+        272490
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0254"
+    },
+    {
+      "fei": "2245451",
+      "registrationListingId": "722091",
+      "fileId": "1305651916",
+      "proprietaryNameId": "3033538",
+      "archiveLocators": [
+        155642,
+        229435,
+        272492
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0255"
+    },
+    {
+      "fei": "2245451",
+      "registrationListingId": "722091",
+      "fileId": "1305651916",
+      "proprietaryNameId": "3033539",
+      "archiveLocators": [
+        155642,
+        229435,
+        272493
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0275"
+    },
+    {
+      "fei": "2245451",
+      "registrationListingId": "722091",
+      "fileId": "1305651916",
+      "proprietaryNameId": "3033540",
+      "archiveLocators": [
+        155642,
+        229435,
+        272494
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0273"
+    },
+    {
+      "fei": "2245451",
+      "registrationListingId": "722091",
+      "fileId": "1305651916",
+      "proprietaryNameId": "3033541",
+      "archiveLocators": [
+        155642,
+        229435,
+        272495
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0258"
+    },
+    {
+      "fei": "2245451",
+      "registrationListingId": "722093",
+      "fileId": "1756846294",
+      "proprietaryNameId": "3033547",
+      "archiveLocators": [
+        155644,
+        22407,
+        272497
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0272"
+    },
+    {
+      "fei": "2245451",
+      "registrationListingId": "722093",
+      "fileId": "1756846294",
+      "proprietaryNameId": "3033548",
+      "archiveLocators": [
+        155644,
+        22407,
+        272498
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0274"
+    },
+    {
+      "fei": "2245451",
+      "registrationListingId": "722093",
+      "fileId": "1756846294",
+      "proprietaryNameId": "3033549",
+      "archiveLocators": [
+        155644,
+        22407,
+        272499
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0257"
+    },
+    {
+      "fei": "2245451",
+      "registrationListingId": "722093",
+      "fileId": "1756846294",
+      "proprietaryNameId": "3033550",
+      "archiveLocators": [
+        155644,
+        22407,
+        272500
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0253"
+    },
+    {
+      "fei": "2245451",
+      "registrationListingId": "722097",
+      "fileId": "1299103529",
+      "proprietaryNameId": "3033574",
+      "archiveLocators": [
+        155646,
+        63780,
+        272502
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0249"
+    },
+    {
+      "fei": "2245451",
+      "registrationListingId": "722097",
+      "fileId": "1299103529",
+      "proprietaryNameId": "3033575",
+      "archiveLocators": [
+        155646,
+        63780,
+        272503
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0250"
+    },
+    {
+      "fei": "2245451",
+      "registrationListingId": "722142",
+      "fileId": "1689674266",
+      "proprietaryNameId": "3033642",
+      "archiveLocators": [
+        155654,
+        22409,
+        272513
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0142"
+    },
+    {
+      "fei": "2245451",
+      "registrationListingId": "722148",
+      "fileId": "1976151758",
+      "proprietaryNameId": "3033666",
+      "archiveLocators": [
+        155658,
+        22410,
+        272516
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0154"
+    },
+    {
+      "fei": "2245451",
+      "registrationListingId": "722149",
+      "fileId": "1665585574",
+      "proprietaryNameId": "3033670",
+      "archiveLocators": [
+        155659,
+        22411,
+        272517
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0155"
+    },
+    {
+      "fei": "2245451",
+      "registrationListingId": "722151",
+      "fileId": "1350392470",
+      "proprietaryNameId": "3033673",
+      "archiveLocators": [
+        155660,
+        146478,
+        272518
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0143"
+    },
+    {
+      "fei": "2245451",
+      "registrationListingId": "847001",
+      "fileId": "1755983944",
+      "proprietaryNameId": "4428686",
+      "archiveLocators": [
+        206954,
+        318807,
+        420469
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0260"
+    },
+    {
+      "fei": "2245451",
+      "registrationListingId": "847001",
+      "fileId": "1755983944",
+      "proprietaryNameId": "4428687",
+      "archiveLocators": [
+        206954,
+        318807,
+        420470
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0251"
+    },
+    {
+      "fei": "2245451",
+      "registrationListingId": "1023619",
+      "fileId": "1072051842",
+      "proprietaryNameId": "5757903",
+      "archiveLocators": [
+        327330,
+        100445,
+        694708
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0259"
+    },
+    {
+      "fei": "2245451",
+      "registrationListingId": "1023619",
+      "fileId": "1072051842",
+      "proprietaryNameId": "5757904",
+      "archiveLocators": [
+        327330,
+        100445,
+        694709
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0263"
+    },
+    {
+      "fei": "2245451",
+      "registrationListingId": "1023619",
+      "fileId": "1072051842",
+      "proprietaryNameId": "5757905",
+      "archiveLocators": [
+        327330,
+        100445,
+        694710
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0261"
+    },
+    {
+      "fei": "3003943960",
+      "registrationListingId": "254064",
+      "fileId": "1773037061",
+      "proprietaryNameId": "400912",
+      "archiveLocators": [
+        28751,
+        87464,
+        21441
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0340"
+    },
+    {
+      "fei": "3003943960",
+      "registrationListingId": "254065",
+      "fileId": "1653080037",
+      "proprietaryNameId": "400913",
+      "archiveLocators": [
+        28752,
+        87465,
+        21442
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0339"
+    },
+    {
+      "fei": "3003943960",
+      "registrationListingId": "254066",
+      "fileId": "1443549524",
+      "proprietaryNameId": "400914",
+      "archiveLocators": [
+        28753,
+        252869,
+        21443
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0338"
+    },
+    {
+      "fei": "3003943960",
+      "registrationListingId": "254070",
+      "fileId": "1001867870",
+      "proprietaryNameId": "400921",
+      "archiveLocators": [
+        28754,
+        45886,
+        21444
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0341"
+    },
+    {
+      "fei": "3001573851",
+      "registrationListingId": "882053",
+      "fileId": "1626399463",
+      "proprietaryNameId": "4706588",
+      "archiveLocators": [
+        225451,
+        95063,
+        461409
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0015"
+    },
+    {
+      "fei": "3001573851",
+      "registrationListingId": "882055",
+      "fileId": "1030805939",
+      "proprietaryNameId": "4706591",
+      "archiveLocators": [
+        225453,
+        85055,
+        461412
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0021"
+    },
+    {
+      "fei": "3001573851",
+      "registrationListingId": "882056",
+      "fileId": "2072652490",
+      "proprietaryNameId": "4706594",
+      "archiveLocators": [
+        225454,
+        44729,
+        461415
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0023"
+    },
+    {
+      "fei": "3001573851",
+      "registrationListingId": "882057",
+      "fileId": "1339043652",
+      "proprietaryNameId": "4706595",
+      "archiveLocators": [
+        225455,
+        211233,
+        461416
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0020"
+    },
+    {
+      "fei": "3001573851",
+      "registrationListingId": "882058",
+      "fileId": "1530208348",
+      "proprietaryNameId": "4706596",
+      "archiveLocators": [
+        225456,
+        45797,
+        461417
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0022"
+    },
+    {
+      "fei": "3001573851",
+      "registrationListingId": "882059",
+      "fileId": "1905576860",
+      "proprietaryNameId": "4706601",
+      "archiveLocators": [
+        225457,
+        128499,
+        461422
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0011"
+    },
+    {
+      "fei": "3001573851",
+      "registrationListingId": "882060",
+      "fileId": "1475389071",
+      "proprietaryNameId": "4706602",
+      "archiveLocators": [
+        225458,
+        174275,
+        461423
+      ],
+      "state": "exact-filing-tuple-present",
+      "existingDirectoryId": "registration-index-0010"
+    }
+  ],
+  "existingDirectoryLinkCounts": [
+    {
+      "existingDirectoryId": "registration-index-0010",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0011",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0015",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0020",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0021",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0022",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0023",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0142",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0143",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0154",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0155",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0249",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0250",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0251",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0253",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0254",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0255",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0256",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0257",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0258",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0259",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0260",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0261",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0262",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0263",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0271",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0272",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0273",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0274",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0275",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0338",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0339",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0340",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    },
+    {
+      "existingDirectoryId": "registration-index-0341",
+      "ordinaryListingRelationships": 1,
+      "alreadyReviewedOriginalListingOccurrences": 1
+    }
+  ]
+}
