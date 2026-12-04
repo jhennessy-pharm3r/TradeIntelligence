@@ -16,3 +16,5 @@
  .history-coverage-table thead th{z-index:2}
  .history-coverage-table thead th:first-child{left:0;z-index:3;box-shadow:1px 0 #dce7e1}
 }
+
+.history-origin-map{border:1px solid #cdded6;border-radius:8px;padding:12px;margin:12px 0;min-width:0;max-width:100%}.history-origin-map h4{margin:10px 0 8px;font-size:13px}.history-origin-map .atlas-canvas{min-width:0;max-width:100%}.history-origin-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:6px;margin:10px 0}.history-origin-rows button{display:flex;justify-content:space-between;text-align:left;gap:8px;align-items:center}.history-origin-rows button[aria-pressed=true]{border-color:#286260;background:#edf4f0}.history-origin-rows strong{font-variant-numeric:tabular-nums}

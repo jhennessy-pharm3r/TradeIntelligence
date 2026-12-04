@@ -1,0 +1,23 @@
+name: P0 Stago FDA subsequent-code original replay
+on:
+  push:
+    branches: ['pharm3r/p0-direct-subsequent-code-replay-20261204', 'pharm3r/p0-fda-singular-code-label-20261204']
+    paths: ['.github/workflows/stago-subsequent-code-replay.yml','scripts/replay-stago-subsequent-codes.py','scripts/test-stago-subsequent-codes.py']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 scripts/test-stago-subsequent-codes.py
+      - run: python3 scripts/replay-stago-subsequent-codes.py --output original-evidence/subsequent-code-receipt.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stago-fda-subsequent-code-receipt
+          path: original-evidence/subsequent-code-receipt.json
+          if-no-files-found: error
+          retention-days: 14

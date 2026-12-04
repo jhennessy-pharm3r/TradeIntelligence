@@ -9,3 +9,7 @@ The correction limits editable company/product/material choices to primary landi
 ## Integration with merged #477 historical evidence
 
 Merge main `b5ea04437d69b2ca74ed06a6dcb2c87b82c3fa07` into #479. Historical family and material selectors reuse the admitted review and observation nodes and any exact decision bridge; selection intersects the exact observation with its review rather than broadening to siblings. Product and Regulatory material list open the existing internal source reader; native Back restores selection. No new material or product records. Fresh model and browser tests plus independent integration review required. #483 remains a separate source-backed relationship gate.
+
+## Combined subsequent-code evidence and investigation scope
+
+Stacked on exact #483 candidate 5df2a3f8bffef46aac3d2688bc37dc541bb6c99c (includes latest filed/civic address changes and in-app original FDA source disclosure). Preserve both scope-aware Product/Network projections and source disclosures; the distinct subsequent-code edge participates in the exact direct product selection in both directions. No FEI expansion, transitive material attribution, new product or ownership assertion. Model tests cover all 30 edges and jurisdiction/mismatch checks. Desktop/mobile browser test verifies exact source details, listing reader, native Back, and retained application selection with two links on the network. Do not integrate scope ahead of independently accepted #483; fresh combined Quality and independent review required.

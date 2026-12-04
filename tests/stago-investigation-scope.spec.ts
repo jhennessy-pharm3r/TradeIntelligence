@@ -197,3 +197,30 @@ test('secondary registers and exact source readers retain scope without listing 
   await expect(opener).toBeFocused();
   await expect(page.getByRole('combobox',{name:'Company',exact:true})).toHaveValue(company);
 });
+
+
+for(const width of [320,1440])test('shared application selection preserves additional-code evidence, exact listing reader and Back at '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ await page.goto('/#/products?q=K061803&country=US&stago-product=application%3AK061803');
+ const selection=page.getByRole('combobox',{name:'Product',exact:true});
+ await expect(selection).toHaveValue('application:K061803');
+ const dossier=page.getByRole('article',{name:'FDA application dossier K061803',exact:true});
+ const links=dossier.locator('.portfolio-connections li').filter({has:page.getByText('FDA-declared subsequent product code',{exact:true})});
+ await expect(links).toHaveCount(2);
+ const listing=links.filter({hasText:'registration-index-0057'});
+ await listing.getByText('Original FDA source details',{exact:true}).press('Enter');
+ await expect(listing.getByRole('link',{name:'Open original FDA detail for K061803 (new tab)',exact:true})).toBeVisible();
+ const original=new URL(page.url()).hash;
+ await listing.getByRole('link',{name:'Open FDA listing combination',exact:true}).press('Enter');
+ const register=page.getByRole('region',{name:'FDA registration and listing directory'});
+ await expect(register.locator('[data-analytical-row]')).toHaveCount(1);
+ await expect(register.locator('[data-analytical-row="registration-index-0057"]')).toBeVisible();
+ await page.goBack();await expect(page).toHaveURL(url=>url.hash===original);
+ await expect(selection).toHaveValue('application:K061803');await expect(links).toHaveCount(2);
+ await page.getByRole('navigation',{name:'Main navigation',exact:true}).getByRole('link',{name:'Global network',exact:true}).press('Enter');
+ await expect(selection).toHaveValue('application:K061803');
+ const network=page.getByRole('region',{name:'Explore the Stago evidence network',exact:true});
+ await network.getByRole('combobox',{name:'Connection layer',exact:true}).selectOption('listing-application-subsequent-code');
+ await expect(network).toContainText('2 documented links in this layer');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+});

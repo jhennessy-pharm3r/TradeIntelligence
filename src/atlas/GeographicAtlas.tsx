@@ -40,6 +40,8 @@ function subscribeHash(change:()=>void){
   return ()=>{window.removeEventListener('hashchange',change);window.removeEventListener('popstate',change);};
 }
 const getHash=()=>window.location.hash;
+const civicVisitKey='tradeAtlasCivicAddressVisit';
+type CivicVisit={id:string;filed:string;mapped:string};
 const activatePublicFrenchSource=(e:MouseEvent<HTMLAnchorElement>)=>{
   if(e.defaultPrevented||e.button!==0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
   if(openAtlasFrenchSource(e.currentTarget.href))e.preventDefault();
@@ -77,6 +79,13 @@ export function GeographicAtlas({release,route,country,onCountryChange,scopeEvid
   const layer=layers.find(l=>l.id===activeLayer);
   const query=search.trim().toLowerCase();
   const displayed=useMemo(()=>layer?.inCountry.filter(row=>matches(row,query))??[],[layer,query]);
+  const civicById=useMemo(()=>{
+    const exact=new Map<string,AtlasRow|null>();
+    if(!workspace||activeLayer!=='filed-address')return exact;
+    for(const row of layers.find(item=>item.id==='mapped-business-address')?.inCountry??[])
+      exact.set(row.id,exact.has(row.id)?null:row);
+    return exact;
+  },[workspace,activeLayer,layers]);
   // Opening the evidence table or drafting a search does not change country options.
   const {keys,mapped}=useMemo(()=>{
     const searched=layer?.rows.filter(row=>matches(row,query))??[];
@@ -85,6 +94,33 @@ export function GeographicAtlas({release,route,country,onCountryChange,scopeEvid
   },[layer,query]);
   const points=useMemo(()=>displayed.flatMap(row=>row.point?[row.point]:[]),[displayed]);
   const selectedPoint=points.find(point=>point.id===address);
+  const civicOpeners=useRef(new Map<string,HTMLAnchorElement>());
+  const lastCivicHash=useRef<string|undefined>(undefined);
+  useLayoutEffect(()=>{
+    const previous=lastCivicHash.current;
+    lastCivicHash.current=hash;
+    const visit=history.state?.[civicVisitKey] as CivicVisit|undefined;
+    if(!workspace||!visit||previous===hash)return;
+    // Restore only a transition between the two exact tagged entries, not
+    // a direct permalink or a return from an independent source drill.
+    if(hash===visit.mapped&&previous===visit.filed&&selectedPoint?.id===visit.id)selectedLocateButton.current?.focus();
+    if(hash===visit.filed&&previous===visit.mapped){
+      const opener=civicOpeners.current.get(visit.id);
+      if(opener?.hash===visit.mapped&&opener.getClientRects().length)opener.focus();
+    }
+  },[hash,workspace,selectedPoint?.id]);
+  const openCivicMatch=(event:MouseEvent<HTMLAnchorElement>,id:string)=>{
+    if(event.defaultPrevented||event.button!==0||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+    if(getHash()!==hash){event.preventDefault();return;}
+    const before=location.href,after=event.currentTarget.href;
+    const visit:CivicVisit={id,filed:hash,mapped:event.currentTarget.hash};
+    try{
+      history.replaceState({...history.state,[civicVisitKey]:visit},'');
+      history.pushState({[civicVisitKey]:visit},'',after);
+    }catch{return;}
+    event.preventDefault();
+    window.dispatchEvent(new HashChangeEvent('hashchange',{oldURL:before,newURL:after}));
+  };
   const franceOpeners=useRef(new Map<string,HTMLAnchorElement>());
   useLayoutEffect(()=>{
     const track=trackAtlasFrenchOrigin();
@@ -222,6 +258,9 @@ export function GeographicAtlas({release,route,country,onCountryChange,scopeEvid
               <tbody>{displayed.map(row=>{
                 const href=atlasEvidenceHref(row.href,country,hash,layer.id);
                 const publicFrench=layer.id==='mapped-business-address'?atlasFrenchSourceUrl(window.location.href,href):'';
+                const civic=civicById.get(row.id);
+                const civicHref=row.country&&civic?.country===row.country&&civic.point?.id===row.id&&matches(civic,query)
+                  ?writeAtlasWorkspace(writeAtlasLocation(hash,route.page,{layer:'mapped-business-address'}),{address:row.id}):'';
                 return <tr key={row.id} tabIndex={row.id===selectedPoint?.id?-1:undefined}
                 ref={row.id===selectedPoint?.id?focusedRow:undefined} className={row.id===selectedPoint?.id?'atlas-selected-row':undefined}>
                 <th scope="row">{row.country?
@@ -236,6 +275,11 @@ export function GeographicAtlas({release,route,country,onCountryChange,scopeEvid
                     onClick={publicFrench?activatePublicFrenchSource:undefined}
                     data-finding-opener={publicFrench?undefined:'atlas:'+(reviewOrigin?'filing-context':layer.id)+':'+row.id}
                     aria-label={'Read atlas evidence for '+row.id} aria-describedby={id+'atlas-record-'+row.id}>Read atlas evidence <span aria-hidden="true">↗</span></a>
+                  {civicHref&&<p className="atlas-locate">
+                    <a href={civicHref} aria-describedby={id+'atlas-record-'+row.id}
+                      ref={node=>{if(node)civicOpeners.current.set(row.id,node);else civicOpeners.current.delete(row.id);}}
+                      onClick={event=>openCivicMatch(event,row.id)}>Civic address also mapped <span aria-hidden="true">↗</span></a>
+                  </p>}
                   {row.measure&&<small>{row.measure.matching} of {row.measure.reviewed} reviewed {row.measure.unit}</small>}
                   <details>
                     <summary>Source and scope</summary>

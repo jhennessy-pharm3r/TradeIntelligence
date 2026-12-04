@@ -3,6 +3,7 @@ import {CRS,circleMarker,geoJSON,latLngBounds,layerGroup,map as makeMap,polygon,
 import type {Feature,FeatureCollection,MultiPolygon,Polygon} from 'geojson';
 import {visibleContextLabels} from './context-labels';
 import {regionalContextInView,regionalContextZoom,type RegionalContextKind} from './regional-context';
+import type {ReportedOriginContext} from '../stago-history/origin-map-model';
 import type {PlaceContext} from './local-place-context';
 import type {AtlasPoint} from './mapped-address-atlas';
 import world from './world-boundaries.json' with {type:'json'};
@@ -16,11 +17,11 @@ export function atlasCountryColor(key:string,fallback:string,values?:ReadonlyMap
 const noFill='#e5ecec';
 const standardLine='#879f9f';
 
-export type AtlasMapProps={countries:ReadonlySet<string>;country:string;color:string;countryValues?:ReadonlyMap<string,number>;countryGeometry?:AtlasCountryGeometry;onSelect:(country:string)=>void;
+export type AtlasMapProps={countries:ReadonlySet<string>;country:string;color:string;countryValues?:ReadonlyMap<string,number>;countryGeometry?:AtlasCountryGeometry;reportedOriginContext?:ReportedOriginContext;onSelect:(country:string)=>void;
   expanded:boolean;workspace:boolean;regional:boolean;localPlaces:PlaceContext[];points:AtlasPoint[];address:string;onAddressSelect:(id:string)=>void;
   labelledBy:string;describedBy:string};
 
-type Engine={map:LeafletMap;features:Map<string,LeafletPolygon>;points:LayerGroup;labels:LayerGroup};
+type Engine={map:LeafletMap;features:Map<string,LeafletPolygon>;points:LayerGroup;labels:LayerGroup;originLinks:LayerGroup};
 const maxZoom=11,pointContextZoom=5.25;
 const contextStyle:Record<RegionalContextKind,{color:string;weight:number;dashArray?:string}>={
   region:{color:'#83908c',weight:1.15,dashArray:'3 5'},
@@ -34,7 +35,7 @@ function fitLocal(map:LeafletMap,rows:PlaceContext[],point:AtlasPoint){
   for(const row of rows)for(const p of row.polygons)for(const ring of p)for(const [lon,lat] of ring)bounds.extend([lat,lon]);
   map.fitBounds(bounds,{padding:[16,16],maxZoom,animate:false});
 }
-export function AtlasMap({countries,country,color,countryValues,countryGeometry=worldGeometry,onSelect,expanded,workspace,regional,localPlaces,points,address,onAddressSelect,labelledBy,describedBy}:AtlasMapProps){
+export function AtlasMap({countries,country,color,countryValues,countryGeometry=worldGeometry,reportedOriginContext,onSelect,expanded,workspace,regional,localPlaces,points,address,onAddressSelect,labelledBy,describedBy}:AtlasMapProps){
   const host=useRef<HTMLDivElement>(null);
   const state=useRef<Engine>(null);
   const live=useRef({onSelect,countries,onAddressSelect,points});
@@ -93,9 +94,12 @@ export function AtlasMap({countries,country,color,countryValues,countryGeometry=
       baseDetail.style.pointerEvents='none';
       const pointPane=engine.createPane('atlasEvidencePoint');
       pointPane.style.zIndex='420';
+      const originPane=engine.createPane('atlasReportedOrigin');
+      originPane.style.zIndex='415';originPane.style.pointerEvents='none';
+      const originLinks=layerGroup().addTo(engine);
       const regionalLayers=layerGroup().addTo(engine);
       const labels=layerGroup().addTo(engine), addressLayers=layerGroup().addTo(engine);
-      state.current={map:engine,features,points:addressLayers,labels};
+      state.current={map:engine,features,points:addressLayers,labels,originLinks};
       const drawContext=()=>{
         labels.clearLayers();
         if(local.current.length&&engine.getZoom()>=8){
@@ -189,6 +193,21 @@ export function AtlasMap({countries,country,color,countryValues,countryGeometry=
   },[countries,country,color,countryValues,points.length]);
 
   useEffect(()=>{
+    const engine=state.current;if(!engine)return;
+    engine.originLinks.clearLayers();
+    if(!reportedOriginContext)return;
+    for(const link of reportedOriginContext.links)for(const segment of link.segments){
+      const path=polyline(segment.map(([lon,lat]):[number,number]=>[lat,lon]),{pane:'atlasReportedOrigin',interactive:false,color:'#9a4a2e',weight:2,dashArray:'5 4',opacity:.85}).addTo(engine.originLinks);
+      path.getElement()?.setAttribute('data-reported-origin',link.origin);
+      path.getElement()?.setAttribute('aria-hidden','true');
+    }
+    const [lon,lat]=reportedOriginContext.reportingAnchor;
+    const jurisdiction=circleMarker([lat,lon],{pane:'atlasReportedOrigin',interactive:false,color:'#244349',fillColor:'#fff',fillOpacity:1,radius:6,weight:3}).addTo(engine.originLinks);
+    jurisdiction.getElement()?.setAttribute('data-reporting-jurisdiction','US');
+    jurisdiction.getElement()?.setAttribute('aria-hidden','true');
+  },[reportedOriginContext]);
+
+  useEffect(()=>{
     const engine=state.current;
     if(!engine)return;
     const focusedPoint=document.activeElement?.getAttribute('data-atlas-address');
@@ -239,6 +258,7 @@ export function AtlasMap({countries,country,color,countryValues,countryGeometry=
   const fit=()=>{
     const engine=state.current;
     if(!engine)return;
+    if(reportedOriginContext){engine.map.fitBounds(worldFrame,{padding:[10,10],animate:false});return;}
     if(points.length===1){
       const p=points[0];
       if(localPlaces.length)fitLocal(engine.map,localPlaces,p);

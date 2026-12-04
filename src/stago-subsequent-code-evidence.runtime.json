@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "scope": "Exact FDA subsequent-product-code evidence for reviewed registration combinations. Not product identity or current authorization.",
+  "receiptGitBlob": "d827c440abf5b13eb96ed96330ae7d213978b86f",
+  "rows": [
+    {
+      "application": "K061803",
+      "primaryCode": "GGC",
+      "decisionDate": "2006-07-28",
+      "subsequentCodes": [
+        "GGN"
+      ],
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K061803",
+      "sourceSha256": "2a1a760d03eeecc934cf13963426c124252002e3968b1e56dcd31bd85dbdb829",
+      "observedOn": "2026-12-04",
+      "sourceLine": 857,
+      "references": [
+        {
+          "id": "registration-index-0057",
+          "fei": "3003565434",
+          "code": "GGN"
+        },
+        {
+          "id": "registration-index-0168",
+          "fei": "2245451",
+          "code": "GGN"
+        }
+      ]
+    },
+    {
+      "application": "K111822",
+      "primaryCode": "KFF",
+      "decisionDate": "2011-10-26",
+      "subsequentCodes": [
+        "GGN",
+        "JIS"
+      ],
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K111822",
+      "sourceSha256": "d15ad108f3b88c5a1325458195168bcee648ecf51d7b40e9ea558d3f1dec2f7d",
+      "observedOn": "2026-12-04",
+      "sourceLine": 865,
+      "references": [
+        {
+          "id": "registration-index-0084",
+          "fei": "3003565434",
+          "code": "GGN"
+        },
+        {
+          "id": "registration-index-0085",
+          "fei": "3003565434",
+          "code": "JIS"
+        },
+        {
+          "id": "registration-index-0087",
+          "fei": "3003565434",
+          "code": "GGN"
+        },
+        {
+          "id": "registration-index-0088",
+          "fei": "3003565434",
+          "code": "JIS"
+        },
+        {
+          "id": "registration-index-0094",
+          "fei": "3003565434",
+          "code": "GGN"
+        },
+        {
+          "id": "registration-index-0095",
+          "fei": "3003565434",
+          "code": "JIS"
+        },
+        {
+          "id": "registration-index-0098",
+          "fei": "3003565434",
+          "code": "GGN"
+        },
+        {
+          "id": "registration-index-0099",
+          "fei": "3003565434",
+          "code": "JIS"
+        },
+        {
+          "id": "registration-index-0203",
+          "fei": "2245451",
+          "code": "JIS"
+        },
+        {
+          "id": "registration-index-0204",
+          "fei": "2245451",
+          "code": "GGN"
+        },
+        {
+          "id": "registration-index-0206",
+          "fei": "2245451",
+          "code": "JIS"
+        },
+        {
+          "id": "registration-index-0207",
+          "fei": "2245451",
+          "code": "GGN"
+        },
+        {
+          "id": "registration-index-0209",
+          "fei": "2245451",
+          "code": "JIS"
+        },
+        {
+          "id": "registration-index-0210",
+          "fei": "2245451",
+          "code": "GGN"
+        },
+        {
+          "id": "registration-index-0221",
+          "fei": "2245451",
+          "code": "JIS"
+        },
+        {
+          "id": "registration-index-0222",
+          "fei": "2245451",
+          "code": "GGN"
+        },
+        {
+          "id": "registration-index-0224",
+          "fei": "2245451",
+          "code": "JIS"
+        },
+        {
+          "id": "registration-index-0225",
+          "fei": "2245451",
+          "code": "GGN"
+        }
+      ]
+    },
+    {
+      "application": "K253658",
+      "primaryCode": "JPA",
+      "decisionDate": "2026-04-27",
+      "subsequentCodes": [
+        "DAP",
+        "GGW",
+        "GJS",
+        "KFF",
+        "KQJ"
+      ],
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K253658",
+      "sourceSha256": "6bd07f8c53ebc46059442221d111d296106232c050bc1c85774cdfc1dfbb1608",
+      "observedOn": "2026-12-04",
+      "sourceLine": 857,
+      "references": [
+        {
+          "id": "registration-index-0003",
+          "fei": "3001573851",
+          "code": "KFF"
+        },
+        {
+          "id": "registration-index-0005",
+          "fei": "3001573851",
+          "code": "DAP"
+        },
+        {
+          "id": "registration-index-0006",
+          "fei": "3001573851",
+          "code": "GGW"
+        },
+        {
+          "id": "registration-index-0007",
+          "fei": "3001573851",
+          "code": "GJS"
+        },
+        {
+          "id": "registration-index-0008",
+          "fei": "3001573851",
+          "code": "KQJ"
+        },
+        {
+          "id": "registration-index-0264",
+          "fei": "2245451",
+          "code": "GGW"
+        },
+        {
+          "id": "registration-index-0265",
+          "fei": "2245451",
+          "code": "KQJ"
+        },
+        {
+          "id": "registration-index-0266",
+          "fei": "2245451",
+          "code": "KFF"
+        },
+        {
+          "id": "registration-index-0268",
+          "fei": "2245451",
+          "code": "GJS"
+        },
+        {
+          "id": "registration-index-0269",
+          "fei": "2245451",
+          "code": "DAP"
+        }
+      ]
+    }
+  ]
+}

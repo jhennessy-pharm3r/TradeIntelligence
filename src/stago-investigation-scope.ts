@@ -93,7 +93,7 @@ export type InvestigationIndex={
 };
 const productNodes:ReadonlySet<NodeKind>=new Set(['catalogue-ref','reported-ref','listing-ref','application','device-id','international-register','listing','historical-review']);
 // Never include a refusal at the next FEI hop, or an unrelated product at that FEI.
-const productEdges:ReadonlySet<LinkKind>=new Set(['ref-edition','ref-document','ref-role','ref-indexed-material','di-reported-ref','listing-application-primary-code','listing-reported-ref']);
+const productEdges:ReadonlySet<LinkKind>=new Set(['ref-edition','ref-document','ref-role','ref-indexed-material','di-reported-ref','listing-application-primary-code','listing-application-subsequent-code','listing-reported-ref']);
 const enc=encodeURIComponent;
 const contextNote='Records are selected by their exact source identifiers, not inferred commercial SKU equivalence or legal applicability.';
 

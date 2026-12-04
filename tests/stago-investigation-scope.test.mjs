@@ -143,3 +143,28 @@ test('dedicated Network route allows only the exact shared selector namespace',a
     assert.deepEqual(readGlobalNetwork('#/global-network?'+query),{status:'blocked'});
   }
 });
+
+
+test('shared product scope retains all and only exact reviewed subsequent-code endpoints in both directions',()=>{
+ const kind='listing-application-subsequent-code';
+ const edges=graph.edges.filter(e=>e.kind===kind);
+ assert.equal(edges.length,30);
+ for(const e of edges){
+  const listing=graph.nodes.get(e.from),application=graph.nodes.get(e.to);
+  assert(listing&&application&&e.evidence);
+  assert.equal(listing.kind,'listing');assert.equal(application.kind,'application');
+  for(const node of [listing,application]){
+   const selection=resolve({product:node.id});assert.equal(selection.status,'selected');
+   const projected=projectInvestigationGraph(graph,selection);
+   assert(projected.edges.includes(e));assert(projected.nodes.has(e.from));assert(projected.nodes.has(e.to));
+   assert(!projected.edges.some(other=>other.kind===kind&&other.from!==node.id&&other.to!==node.id));
+   assert(!projected.nodes.has('filed-fei:3003943960'));
+   assert.equal(networkScope(projected,{q:node.identifier,jurisdiction:'CA'}).edges.length,0);
+  }
+ }
+ const application=resolve({product:'application:K061803'});
+ assert.equal(projectInvestigationGraph(graph,application).edges.filter(e=>e.kind===kind).length,2);
+ const listing=resolve({product:'listing:registration-index-0057'});
+ assert.equal(projectInvestigationGraph(graph,listing).edges.filter(e=>e.kind===kind).length,1);
+ assert.equal(resolve({product:'listing:registration-index-0057',material:'historical-observation:anti-xa-factor'}).noMatches,true);
+});

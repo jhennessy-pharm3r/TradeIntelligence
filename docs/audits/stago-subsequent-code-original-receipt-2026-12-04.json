@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "scope": "Exact other-code directory references in three original FDA detail pages; no runtime admission or product equivalence",
+  "priorReceiptSha256": "74fb3cc88cfe5b73bd26d0ee1580e094e43be3d763bf61f0b4b3d72bf00d3766",
+  "startedAtUtc": "2026-12-04T16:11:24.752088+00:00",
+  "rows": [
+    {
+      "application": "K061803",
+      "requestedUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K061803",
+      "status": "held-source-unavailable",
+      "references": [
+        {
+          "listingId": "registration-index-0057",
+          "reportedFEI": "3003565434",
+          "reportedCode": "GGN",
+          "status": "unresolved-source-not-verified"
+        },
+        {
+          "listingId": "registration-index-0168",
+          "reportedFEI": "2245451",
+          "reportedCode": "GGN",
+          "status": "unresolved-source-not-verified"
+        }
+      ],
+      "errorType": "HTTPError",
+      "httpStatus": 400
+    },
+    {
+      "application": "K111822",
+      "requestedUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K111822",
+      "status": "held-source-unavailable",
+      "references": [
+        {
+          "listingId": "registration-index-0084",
+          "reportedFEI": "3003565434",
+          "reportedCode": "GGN",
+          "status": "unresolved-source-not-verified"
+        },
+        {
+          "listingId": "registration-index-0085",
+          "reportedFEI": "3003565434",
+          "reportedCode": "JIS",
+          "status": "unresolved-source-not-verified"
+        },
+        {
+          "listingId": "registration-index-0087",
+          "reportedFEI": "3003565434",
+          "reportedCode": "GGN",
+          "status": "unresolved-source-not-verified"
+        },
+        {
+          "listingId": "registration-index-0088",
+          "reportedFEI": "3003565434",
+          "reportedCode": "JIS",
+          "status": "unresolved-source-not-verified"
+        },
+        {
+          "listingId": "registration-index-0094",
+          "reportedFEI": "3003565434",
+          "reportedCode": "GGN",
+          "status": "unresolved-source-not-verified"
+        },
+        {
+          "listingId": "registration-index-0095",
+          "reportedFEI": "3003565434",
+          "reportedCode": "JIS",
+          "status": "unresolved-source-not-verified"
+        },
+        {
+          "listingId": "registration-index-0098",
+          "reportedFEI": "3003565434",
+          "reportedCode": "GGN",
+          "status": "unresolved-source-not-verified"
+        },
+        {
+          "listingId": "registration-index-0099",
+          "reportedFEI": "3003565434",
+          "reportedCode": "JIS",
+          "status": "unresolved-source-not-verified"
+        },
+        {
+          "listingId": "registration-index-0203",
+          "reportedFEI": "2245451",
+          "reportedCode": "JIS",
+          "status": "unresolved-source-not-verified"
+        },
+        {
+          "listingId": "registration-index-0204",
+          "reportedFEI": "2245451",
+          "reportedCode": "GGN",
+          "status": "unresolved-source-not-verified"
+        },
+        {
+          "listingId": "registration-index-0206",
+          "reportedFEI": "2245451",
+          "reportedCode": "JIS",
+          "status": "unresolved-source-not-verified"
+        },
+        {
+          "listingId": "registration-index-0207",
+          "reportedFEI": "2245451",
+          "reportedCode": "GGN",
+          "status": "unresolved-source-not-verified"
+        },
+        {
+          "listingId": "registration-index-0209",
+          "reportedFEI": "2245451",
+          "reportedCode": "JIS",
+          "status": "unresolved-source-not-verified"
+        },
+        {
+          "listingId": "registration-index-0210",
+          "reportedFEI": "2245451",
+          "reportedCode": "GGN",
+          "status": "unresolved-source-not-verified"
+        },
+        {
+          "listingId": "registration-index-0221",
+          "reportedFEI": "2245451",
+          "reportedCode": "JIS",
+          "status": "unresolved-source-not-verified"
+        },
+        {
+          "listingId": "registration-index-0222",
+          "reportedFEI": "2245451",
+          "reportedCode": "GGN",
+          "status": "unresolved-source-not-verified"
+        },
+        {
+          "listingId": "registration-index-0224",
+          "reportedFEI": "2245451",
+          "reportedCode": "JIS",
+          "status": "unresolved-source-not-verified"
+        },
+        {
+          "listingId": "registration-index-0225",
+          "reportedFEI": "2245451",
+          "reportedCode": "GGN",
+          "status": "unresolved-source-not-verified"
+        }
+      ],
+      "errorType": "HTTPError",
+      "httpStatus": 400
+    },
+    {
+      "application": "K253658",
+      "requestedUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K253658",
+      "status": "original-fields-matched",
+      "references": [
+        {
+          "listingId": "registration-index-0003",
+          "reportedFEI": "3001573851",
+          "reportedCode": "KFF",
+          "status": "source-declared-subsequent-code"
+        },
+        {
+          "listingId": "registration-index-0005",
+          "reportedFEI": "3001573851",
+          "reportedCode": "DAP",
+          "status": "source-declared-subsequent-code"
+        },
+        {
+          "listingId": "registration-index-0006",
+          "reportedFEI": "3001573851",
+          "reportedCode": "GGW",
+          "status": "source-declared-subsequent-code"
+        },
+        {
+          "listingId": "registration-index-0007",
+          "reportedFEI": "3001573851",
+          "reportedCode": "GJS",
+          "status": "source-declared-subsequent-code"
+        },
+        {
+          "listingId": "registration-index-0008",
+          "reportedFEI": "3001573851",
+          "reportedCode": "KQJ",
+          "status": "source-declared-subsequent-code"
+        },
+        {
+          "listingId": "registration-index-0264",
+          "reportedFEI": "2245451",
+          "reportedCode": "GGW",
+          "status": "source-declared-subsequent-code"
+        },
+        {
+          "listingId": "registration-index-0265",
+          "reportedFEI": "2245451",
+          "reportedCode": "KQJ",
+          "status": "source-declared-subsequent-code"
+        },
+        {
+          "listingId": "registration-index-0266",
+          "reportedFEI": "2245451",
+          "reportedCode": "KFF",
+          "status": "source-declared-subsequent-code"
+        },
+        {
+          "listingId": "registration-index-0268",
+          "reportedFEI": "2245451",
+          "reportedCode": "GJS",
+          "status": "source-declared-subsequent-code"
+        },
+        {
+          "listingId": "registration-index-0269",
+          "reportedFEI": "2245451",
+          "reportedCode": "DAP",
+          "status": "source-declared-subsequent-code"
+        }
+      ],
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K253658",
+      "sourceSha256": "6bd07f8c53ebc46059442221d111d296106232c050bc1c85774cdfc1dfbb1608",
+      "sourceBytes": 40327,
+      "retrievedAtUtc": "2026-12-04T16:11:24.917145+00:00",
+      "fields": {
+        "application": "K253658",
+        "primaryCode": "JPA",
+        "decisionDate": "2026-04-27",
+        "subsequentCodes": [
+          "DAP",
+          "GGW",
+          "GJS",
+          "KFF",
+          "KQJ"
+        ],
+        "subsequentFieldPresent": true,
+        "locators": {
+          "applicationLine": 755,
+          "primaryCodeLine": 842,
+          "decisionDateLine": 901,
+          "subsequentCodesLine": 857
+        }
+      }
+    }
+  ],
+  "finishedAtUtc": "2026-12-04T16:11:24.929790+00:00",
+  "summary": {
+    "detailTargets": 3,
+    "originalFieldsMatched": 1,
+    "otherCodeReferences": 30,
+    "subsequentCodeReferences": 10,
+    "unresolvedReferences": 20,
+    "runtimeAdmissions": 0
+  }
+}
