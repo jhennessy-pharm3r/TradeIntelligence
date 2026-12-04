@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "capturedOnUtc": "2026-12-04",
+  "publisher": "Instituto Nacional de Vigilancia de Medicamentos y Alimentos - INVIMA, Bogotá D.C.",
+  "mandatoryAttribution": "Fuente: Portal de Datos Abiertos www.datos.gov.co",
+  "accessAndReuseTerms": "https://herramientas.datos.gov.co/terminos",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sourceVintage": [
+    {
+      "dataset": "y4qt-w6tk",
+      "rowsUpdatedAtEpochAsSupplied": 1794832189,
+      "lastDataUpdateUtc": "2026-11-16T12:29:49Z",
+      "licenceIdentifierAsSupplied": "CC_40_BY_SA"
+    },
+    {
+      "dataset": "ymcw-dsmk",
+      "rowsUpdatedAtEpochAsSupplied": 1795711734,
+      "lastDataUpdateUtc": "2026-11-26T16:48:54Z",
+      "licenceIdentifierAsSupplied": "CC_40_BY_SA"
+    }
+  ],
+  "fixedManufacturerSelectorCoverage": {
+    "literalCompanyRoleStrings": 5,
+    "manufacturerSourceRows": 36
+  },
+  "counts": {
+    "any-keyword": 0,
+    "analyser": 0,
+    "safe-exact-device-stems": 0,
+    "instrument": 0,
+    "positive-control": 49,
+    "aux-count": 0
+  },
+  "publishedDeviceOrRuntimeRecords": 0,
+  "originals": [
+    {
+      "object": "metadata",
+      "url": "https://www.datos.gov.co/api/views/y4qt-w6tk",
+      "bytes": 43993,
+      "sha256": "86c03f7747fde1a06c3550bb52c335da41df795350f325c45d17758f7b392325"
+    },
+    {
+      "object": "aux-schema",
+      "url": "https://www.datos.gov.co/api/views/ymcw-dsmk",
+      "bytes": 52342,
+      "sha256": "1c804bc7f9616a94438e5abc2ce770884d35e969011aa442508967c4de28404d"
+    },
+    {
+      "object": "aggregate",
+      "url": "https://www.datos.gov.co/resource/y4qt-w6tk.json?%24select=nombre_rol%2Crol%2Ccount%28%2A%29%20as%20row_count&%24where=%28upper%28nombre_rol%29%20like%20%27DIAGNOSTICA%20STAGO%25%27%20OR%20upper%28nombre_rol%29%20like%20%27TCOAG%25%27%20OR%20upper%28nombre_rol%29%20like%20%27HEMOSONICS%25%27%20OR%20upper%28nombre_rol%29%20like%20%27STAGO%20SAS%25%27%29&%24group=nombre_rol%2Crol&%24order=nombre_rol%2Crol&%24limit=50",
+      "bytes": 377,
+      "sha256": "e348ef2cd1b615788e3a5c99ce46d18b6113cf0b6595c9ea72e99a4f2b53d98a"
+    },
+    {
+      "object": "any-keyword",
+      "url": "https://www.datos.gov.co/resource/y4qt-w6tk.json?%24select=count%28%2A%29%20as%20matching_rows&%24where=%28upper%28nombre_rol%29%20like%20%27DIAGNOSTICA%20STAGO%25%27%20OR%20upper%28nombre_rol%29%20like%20%27TCOAG%25%27%20OR%20upper%28nombre_rol%29%20like%20%27HEMOSONICS%25%27%20OR%20upper%28nombre_rol%29%20like%20%27STAGO%20SAS%25%27%29%20AND%20upper%28rol%29%3D%27FABRICANTE%27%20AND%20upper%28prodcuto%29%20like%20%27%25COAGULOM%25%27",
+      "bytes": 24,
+      "sha256": "bec4a1e5d8dbb8fd521f0689810d30dc3b35db56449a345127a7c227632980d4"
+    },
+    {
+      "object": "analyser",
+      "url": "https://www.datos.gov.co/resource/y4qt-w6tk.json?%24select=count%28%2A%29%20as%20matching_rows&%24where=%28upper%28nombre_rol%29%20like%20%27DIAGNOSTICA%20STAGO%25%27%20OR%20upper%28nombre_rol%29%20like%20%27TCOAG%25%27%20OR%20upper%28nombre_rol%29%20like%20%27HEMOSONICS%25%27%20OR%20upper%28nombre_rol%29%20like%20%27STAGO%20SAS%25%27%29%20AND%20upper%28rol%29%3D%27FABRICANTE%27%20AND%20upper%28prodcuto%29%20like%20%27%25ANALIZADOR%25%27",
+      "bytes": 24,
+      "sha256": "bec4a1e5d8dbb8fd521f0689810d30dc3b35db56449a345127a7c227632980d4"
+    },
+    {
+      "object": "safe-exact-device-stems",
+      "url": "https://www.datos.gov.co/resource/y4qt-w6tk.json?%24select=count%28%2A%29%20as%20matching_rows&%24where=%28upper%28nombre_rol%29%20like%20%27DIAGNOSTICA%20STAGO%25%27%20OR%20upper%28nombre_rol%29%20like%20%27TCOAG%25%27%20OR%20upper%28nombre_rol%29%20like%20%27HEMOSONICS%25%27%20OR%20upper%28nombre_rol%29%20like%20%27STAGO%20SAS%25%27%29%20AND%20upper%28rol%29%3D%27FABRICANTE%27%20AND%20upper%28prodcuto%29%20like%20%27%25STA%25MAX%25%27",
+      "bytes": 24,
+      "sha256": "bec4a1e5d8dbb8fd521f0689810d30dc3b35db56449a345127a7c227632980d4"
+    },
+    {
+      "object": "instrument",
+      "url": "https://www.datos.gov.co/resource/y4qt-w6tk.json?%24select=count%28%2A%29%20as%20matching_rows&%24where=%28upper%28nombre_rol%29%20like%20%27DIAGNOSTICA%20STAGO%25%27%20OR%20upper%28nombre_rol%29%20like%20%27TCOAG%25%27%20OR%20upper%28nombre_rol%29%20like%20%27HEMOSONICS%25%27%20OR%20upper%28nombre_rol%29%20like%20%27STAGO%20SAS%25%27%29%20AND%20upper%28rol%29%3D%27FABRICANTE%27%20AND%20upper%28prodcuto%29%20like%20%27%25INSTRUMENT%25%27",
+      "bytes": 24,
+      "sha256": "bec4a1e5d8dbb8fd521f0689810d30dc3b35db56449a345127a7c227632980d4"
+    },
+    {
+      "object": "positive-control",
+      "url": "https://www.datos.gov.co/resource/y4qt-w6tk.json?%24select=count%28%2A%29%20as%20matching_rows&%24where=upper%28prodcuto%29%20like%20%27COAGUL%25%27",
+      "bytes": 25,
+      "sha256": "c17fd869ef946fcf7f85ccee8f293cc4b25606fb3574990fd3bd71061ff0b729"
+    },
+    {
+      "object": "aux-count",
+      "url": "https://www.datos.gov.co/resource/ymcw-dsmk.json?%24select=count%28%2A%29%20as%20matching_rows&%24where=%28upper%28marca%29%20%3D%20%27STAGO%27%20OR%20upper%28marca%29%20%3D%20%27DIAGNOSTICA%20STAGO%27%20OR%20upper%28marca%29%20%3D%20%27TCOAG%27%20OR%20upper%28marca%29%20%3D%20%27HEMOSONICS%27%29%20AND%20%28upper%28producto%29%20like%20%27COAGULOMETRO%25%27%20OR%20upper%28producto%29%20like%20%27COAGUL%C3%93METRO%25%27%20OR%20upper%28producto%29%20like%20%27ANALIZADOR%25COAGULAC%25%27%29",
+      "bytes": 24,
+      "sha256": "bec4a1e5d8dbb8fd521f0689810d30dc3b35db56449a345127a7c227632980d4"
+    }
+  ]
+}
