@@ -1,4 +1,4 @@
-import {useEffect,useRef,type ReactNode} from 'react';
+import {useEffect,useMemo,useRef,type ReactNode} from 'react';
 import {routeHref,type Claim,type Release,type Route} from './model';
 import {analyticalFacets,analyticalSelection,parseAnalysisView,type AnalyticalColumn,
   type AnalyticalFacet,type AnalyticalRow} from './analytics/analytical-table';
@@ -59,12 +59,23 @@ function facetsForTable(kind:ProductObservationKind):AnalyticalFacet[]{
 export function ProductAnalytics({release,route}:Props){
   const hash=useAnalyticalHash(), routeHash=routeHref(route);
   const inputs=params(hash);
-  const view=productAnalytics(release,route);
-  const cohorts=(view?.cohorts??[]).map(c=>{
-    const rows=recordsForTable(c.rows,route,c.id), columns=columnsForTable(c.id),facets=facetsForTable(c.id);
-    const tableView=parseAnalysisView(hash,tableId(c.id),columns,analyticalFacets(rows,facets));
+  const {page,q,jurisdiction,record}=route;
+  // Table hashes may change without changing the addressable evidence scope.
+  const {view,prepared}=useMemo(()=>{
+    const evidenceRoute={page,q,jurisdiction,record};
+    const view=productAnalytics(release,evidenceRoute);
+    const prepared=(view?.cohorts??[]).map(cohort=>{
+      const rows=recordsForTable(cohort.rows,evidenceRoute,cohort.id);
+      const columns=columnsForTable(cohort.id),facets=facetsForTable(cohort.id);
+      return {cohort,table:{rows,columns,facets},options:analyticalFacets(rows,facets)};
+    });
+    return {view,prepared};
+  },[release,page,q,jurisdiction,record]);
+  const cohorts=prepared.map(({cohort,table,options})=>{
+    const {rows,columns}=table;
+    const tableView=parseAnalysisView(hash,tableId(cohort.id),columns,options);
     const filtered=analyticalSelection(rows,columns,tableView).filtered;
-    return {...c,table:{rows,columns,facets},filtered,ids:new Set(filtered.map(r=>r.id))};
+    return {...cohort,table,filtered,ids:new Set(filtered.map(r=>r.id))};
   });
   const selected=inputs.get(cohortKey);
   const active=cohorts.find(c=>c.id===selected)??cohorts.find(c=>c.filtered.length>0)??cohorts[0];

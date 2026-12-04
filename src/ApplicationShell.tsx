@@ -46,34 +46,77 @@ function useCurrentNavVisibility(active:string,alignLeading=false){
         else if(link.bottom>bounds.bottom-4)rail.scrollTop+=link.bottom-bounds.bottom+4;
       }
     };
-    reveal();
+    let expected=nav.scrollLeft;
+    const realign=()=>{
+      reveal();
+      expected=nav.scrollLeft;
+    };
+    const isCompactPrimary=()=>alignLeading&&getComputedStyle(nav).overflowX==='auto'&&nav.scrollWidth>nav.clientWidth;
     let stopSettling=()=>{};
-    if(alignLeading&&getComputedStyle(nav).overflowX==='auto'&&nav.scrollWidth>nav.clientWidth){
-      // A browser can restore the focused link's saved horizontal scroll
-      // after Back has already painted. Correct one late change only.
-      const expected=nav.scrollLeft;
+    const armSettling=()=>{
+      stopSettling();
+      if(!isCompactPrimary())return;
+      // Native history can restore focus and saved scroll separately, even
+      // after the new section paints. Keep its link aligned until the user
+      // takes over this strip, rather than guessing how long Back takes.
       const controller=new AbortController();
-      const stop=()=>{controller.abort();window.clearTimeout(deadline);};
-      const deadline=window.setTimeout(stop,250);
+      const stop=()=>controller.abort();
       stopSettling=stop;
       nav.addEventListener('scroll',()=>{
-        if(Math.abs(nav.scrollLeft-expected)<=1)return;
-        stop();
-        reveal();
+        if(Math.abs(nav.scrollLeft-expected)>1)realign();
       },{passive:true,signal:controller.signal});
+      const input={capture:true,passive:true,signal:controller.signal};
       for(const event of ['wheel','touchstart','pointerdown','keydown','click']){
-        nav.parentElement?.addEventListener(event,stop,{capture:true,passive:true,signal:controller.signal});
+        nav.parentElement?.addEventListener(event,stop,input);
       }
-    }
+      nav.parentElement?.addEventListener('pointermove',event=>{
+        if(event.buttons)stop();
+      },input);
+      // Tab can start at the picker or outside this rail and make the
+      // browser scroll the newly focused shortcut without a rail keydown.
+      document.addEventListener('keydown',event=>{
+        if(event.key==='Tab'&&event.isTrusted&&!event.altKey&&!event.ctrlKey&&!event.metaKey)stop();
+      },input);
+    };
+    const primary=(hash:string)=>hash.replace(/^#\/?/,'').split('?',1)[0]||'overview';
+    const onCrossSection=(event:HashChangeEvent)=>{
+      if(!event.isTrusted||event.newURL!==location.href||!isCompactPrimary())return;
+      // On rapid Back both hash notifications can see the final URL before
+      // the intermediate section renders. That is still a section crossing.
+      const section=primary(location.hash);
+      if(primary(new URL(event.oldURL).hash)===section)return;
+      const current=nav.querySelector<HTMLAnchorElement>('a[aria-current]');
+      if(!current||primary(current.hash)!==section)return;
+      realign();
+      armSettling();
+    };
+    let watching=false;
+    const syncHistoryListener=()=>{
+      const needed=isCompactPrimary();
+      if(needed===watching)return;
+      watching=needed;
+      if(needed)window.addEventListener('hashchange',onCrossSection);
+      else{
+        window.removeEventListener('hashchange',onCrossSection);
+        stopSettling();
+      }
+    };
+    realign();
+    armSettling();
+    syncHistoryListener();
     let width=nav.clientWidth;
     const observer=new ResizeObserver(()=>{
+      syncHistoryListener();
       if(alignLeading&&getComputedStyle(nav).overflowX==='auto'&&nav.clientWidth===width)return;
       width=nav.clientWidth;
-      stopSettling();
-      reveal();
+      realign();
     });
     observer.observe(nav);
-    return()=>{stopSettling();observer.disconnect();};
+    return()=>{
+      stopSettling();
+      observer.disconnect();
+      if(watching)window.removeEventListener('hashchange',onCrossSection);
+    };
   },[active,alignLeading]);
   return ref;
 }
