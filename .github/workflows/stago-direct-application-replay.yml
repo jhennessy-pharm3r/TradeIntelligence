@@ -1,0 +1,23 @@
+name: P0 direct public Stago application original replay
+on:
+  push:
+    branches: ['pharm3r/p0-direct-application-original-replay-20261204']
+    paths: ['.github/workflows/stago-direct-application-replay.yml','scripts/replay-stago-direct-applications.py','scripts/test-stago-direct-applications.py','docs/audits/stago-direct-application-reagent-crosswalk-2026-12-04.json']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 scripts/test-stago-direct-applications.py
+      - run: python3 scripts/replay-stago-direct-applications.py --output original-evidence/direct-application-receipt.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stago-direct-application-original-receipt
+          path: original-evidence/direct-application-receipt.json
+          if-no-files-found: error
+          retention-days: 14

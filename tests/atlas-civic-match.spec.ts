@@ -1,0 +1,60 @@
+import {expect,test} from '@playwright/test';
+
+for(const [width,geography] of [[320,'Germany'],[1440,'France']] as const)test(`filed register opens only an exact admitted civic match and preserves scope at ${width}px`,async({page,context,baseURL})=>{
+  await page.setViewportSize({width,height:900});
+  const outside:string[]=[],origin=new URL(baseURL!).origin;
+  await context.route('**/*',request=>{
+    const url=new URL(request.request().url());
+    if(url.origin===origin)return request.continue();
+    outside.push(url.origin);return request.abort();
+  });
+  await page.goto('/#/organization?org-view=facilities&country=US&at-atlas-view=workspace');
+  const atlas=page.getByRole('region',{name:'Global evidence atlas',exact:true});
+  const register=atlas.getByRole('region',{name:'Location register',exact:true});
+  const matches=register.getByRole('link',{name:'Civic address also mapped',exact:true});
+  const layer=atlas.getByLabel('Evidence layer',{exact:true});
+  await expect(register.locator('tbody tr')).toHaveCount(9);
+  await expect(matches).toHaveCount(2);
+  await expect(atlas.locator('[data-atlas-address]')).toHaveCount(0);
+
+  await atlas.getByRole('group',{name:'Atlas country selection'}).getByRole('button',{name:geography,exact:true}).press('Enter');
+  await expect(matches).toHaveCount(1);
+  const exactId=new URL((await matches.first().getAttribute('href'))!,page.url()).hash;
+  const address=new URLSearchParams(exactId.split('?')[1]).get('at-atlas-address');
+  expect(address).toMatch(/^fda-facility-/);
+  const filed=new URL(page.url());
+  const [path,params]=filed.hash.split('?');
+  const scope=new URLSearchParams(params);
+  scope.set('q',address!);
+  scope.set('at-atlas-search',address!);
+  filed.hash=path+'?'+scope;
+  await page.goto(filed.href);
+  await expect(matches).toHaveCount(1);
+  await matches.press('Enter');
+
+  const mapped=new URL(page.url());
+  const target=new URLSearchParams(mapped.hash.split('?')[1]);
+  for(const [key,value] of scope)expect(target.get(key)).toBe(value);
+  expect(target.get('at-atlas-layer')).toBe('mapped-business-address');
+  expect(target.get('at-atlas-address')).toBe(address);
+  await expect(layer).toHaveValue('mapped-business-address');
+  await expect(register.getByText(/not an operating site/)).toBeVisible();
+  await expect(atlas.locator('[data-atlas-address]')).toHaveCount(1);
+  await expect(atlas.locator('[data-atlas-address]')).toHaveAttribute('data-atlas-address',address!);
+  const locate=register.getByRole('button',{name:'Locate mapped business address',exact:true});
+  await expect(locate).toBeFocused();
+  await expect(locate).toHaveAttribute('aria-pressed','true');
+  await expect(matches).toHaveCount(0);
+  const source=register.getByRole('link',{name:'Read atlas evidence for '+address,exact:true});
+  await source.press('Enter');
+  await expect(page).toHaveURL(url=>new URLSearchParams(url.hash.split('?')[1]).get('record')===address);
+  await page.goBack();
+  await expect(page).toHaveURL(mapped.href);
+  await expect(source).toBeFocused();
+  await page.goBack();
+  await expect(page).toHaveURL(filed.href);
+  await expect(matches).toBeFocused();
+  await expect(layer).toHaveValue('filed-address');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
+  expect(outside).toEqual([]);
+});

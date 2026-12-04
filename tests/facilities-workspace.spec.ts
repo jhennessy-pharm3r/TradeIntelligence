@@ -11,8 +11,11 @@ for(const width of [320,1440])test('Facilities is discoverable and retains nativ
   });
   await page.setViewportSize({width,height:900});
   await page.goto('/#/organization?q=2245451&country=US&geo=DE');
-  const nav=page.getByRole('navigation',{name:'Main navigation'});
-  const item=nav.getByRole('link',{name:title,exact:true});
+  const more=page.locator('.app-more summary');
+  await more.press('Enter');
+  const secondary=page.getByRole('navigation',{name:'More workspaces',exact:true});
+  const item=secondary.getByRole('link',{name:title,exact:true});
+  const atlasEntry=page.getByRole('navigation',{name:'Main navigation',exact:true}).getByRole('link',{name:'Global atlas',exact:true});
   const picker=page.locator('[data-public-workspace-picker]');
   const registry=page.getByRole('region',{name:'FDA facility address records',exact:true});
   await expect(page.getByRole('heading',{name:'Organization',level:1})).toBeVisible();
@@ -27,6 +30,7 @@ for(const width of [320,1440])test('Facilities is discoverable and retains nativ
   const heading=page.getByRole('heading',{name:title,level:1});
   await expect(heading).toBeFocused();
   await expect(item).toHaveAttribute('aria-current','page');
+  await more.press('Enter');
   await expect(registry).toHaveCount(1);
   const readerTop=await registry.evaluate(el=>Math.round(el.getBoundingClientRect().top+window.scrollY));
   expect(readerTop).toBeLessThan(width===320?720:520);
@@ -47,7 +51,7 @@ for(const width of [320,1440])test('Facilities is discoverable and retains nativ
   await expect(page).toHaveURL('/'+listHash);
   await expect(row).toBeFocused();
   await page.getByRole('link',{name:'Open geographic workspace',exact:true}).press('Enter');
-  await expect(item).toHaveAttribute('aria-current','location');
+  await expect(atlasEntry).toHaveAttribute('aria-current','page');
   await expect(page).toHaveURL(/geo=DE&org-view=facilities&at-atlas-view=workspace$/);
   const map=page.getByRole('region',{name:'Global evidence atlas',exact:true});
   await expect(map).toBeVisible();

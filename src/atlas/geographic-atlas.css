@@ -258,3 +258,148 @@
   padding:.1rem 0;
   max-width:28rem;
 }
+
+/* Dedicated Global atlas: one location register beside the existing map. */
+.geographic-atlas-workspace :is(.atlas-compact-label,.atlas-register-jump){display:none}
+.atlas-workspace-register > h3:focus {outline: 2px solid #ac542f;outline-offset:2px}
+.geographic-atlas-workspace .atlas-main {
+  align-items:start;
+  grid-template-columns:minmax(0,2.15fr) minmax(17rem,1fr);
+}
+.geographic-atlas-workspace .atlas-panel-closed .atlas-main {grid-template-columns:minmax(0,1fr)}
+.atlas-workspace-map {min-width:0}
+.atlas-workspace-register,.atlas-context-card {
+  min-width:0;
+  padding:.7rem .75rem;
+  border:1px solid #cedbd8;
+  border-radius:.7rem;
+  background:#fff;
+}
+.atlas-workspace-register > h3,.atlas-context-card > h3 {
+  color:#173c3f;
+  font-size:1.04rem;
+  margin:0 0 .3rem;
+}
+.atlas-workspace-register .atlas-scope {margin:.15rem 0 .55rem}
+.atlas-workspace-register .atlas-results {padding:.4rem 0 .2rem}
+.atlas-workspace-register .atlas-workspace-search {
+  background:#edf4f2;
+  margin:.2rem 0 .55rem;
+  padding:.35rem .45rem;
+}
+.atlas-workspace-register .atlas-search {gap:.3rem .4rem}
+.atlas-workspace-register .atlas-search label {flex-basis:8rem}
+.geographic-atlas-workspace .atlas-workspace-references {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  gap:.65rem;
+  padding-top:.75rem;
+}
+.atlas-context-card p {margin:.2rem 0 .45rem;color:#365c61;font-size:.84rem}
+.atlas-workspace-references > .atlas-permalink {grid-column:1/-1}
+@media(max-width:760px) {
+  .geographic-atlas-workspace .atlas-view-actions {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:.3rem;
+  }
+  .geographic-atlas-workspace .atlas-view-actions > *{
+    min-height:2.35rem;
+    font-size:.73rem;
+    line-height:1.15;
+    padding-inline:.24rem;
+  }
+  .geographic-atlas-workspace .atlas-wide-label{display:none}
+  .geographic-atlas-workspace :is(.atlas-compact-label,.atlas-register-jump){display:inline}
+  .geographic-atlas-workspace .atlas-map-actions{gap:.25rem}
+  .geographic-atlas-workspace .atlas-map-actions button{font-size:.75rem;padding-inline:.38rem}
+  .geographic-atlas-workspace .atlas-main,
+  .geographic-atlas-workspace .atlas-workspace-references {grid-template-columns:minmax(0,1fr)}
+  .geographic-atlas-workspace .atlas-map {height:clamp(20rem,42vh,27rem)}
+  .geographic-atlas-workspace .atlas-map-vector {height:clamp(20rem,46vh,29rem)}
+  .geographic-atlas-workspace .atlas-map.atlas-map-local {height:clamp(15rem,35vh,23rem)}
+  .geographic-atlas-workspace .atlas-workspace-register {padding:.55rem}
+}
+.geographic-atlas-workspace .atlas-vector-canvas:fullscreen .atlas-map-vector {height:auto;flex:1;min-height:0}
+
+/* The dedicated atlas begins with a compact title and one map-control toolbar. */
+.frame.app-shell .workspace .atlas-workspace-intro .app-page-heading {
+  display:flex;
+  align-items:center;
+  gap:.75rem;
+  margin-bottom:.5rem;
+  padding:.48rem .75rem;
+}
+.frame.app-shell .workspace .atlas-workspace-intro .app-page-heading .kicker {display:none}
+.frame.app-shell .workspace .atlas-workspace-intro .app-page-heading h1 {
+  flex:none;
+  margin:0;
+  font-size:clamp(1.35rem,2.3vw,2rem);
+}
+.frame.app-shell .workspace .atlas-workspace-intro .app-page-heading .page-description {
+  font-size:.87rem;
+  line-height:1.25;
+}
+.geographic-atlas-workspace {padding:clamp(.54rem,1vw,.85rem)}
+.geographic-atlas-workspace .atlas-workspace-toolbar {
+  display:grid;
+  grid-template-columns:auto minmax(11rem,1fr) auto;
+  align-items:center;
+  gap:.45rem .8rem;
+  margin:0 0 .55rem;
+}
+.geographic-atlas-workspace .atlas-workspace-toolbar .atlas-workspace-layer {
+  display:flex;
+  align-items:center;
+  min-width:0;
+  margin:0;
+  padding:0;
+  max-width:30rem;
+}
+.atlas-workspace-layer > label {
+  display:flex;
+  align-items:center;
+  gap:.42rem;
+}
+.atlas-workspace-layer > label span {flex:none}
+.atlas-workspace-layer > label select {margin:0}
+@media(max-width:950px){
+  .geographic-atlas-workspace .atlas-workspace-toolbar {
+    grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);
+    gap:.32rem .55rem;
+    margin-bottom:.45rem;
+  }
+  .geographic-atlas-workspace .atlas-workspace-toolbar .atlas-view-actions {grid-column:1/-1}
+  .geographic-atlas-workspace .atlas-workspace-toolbar .atlas-workspace-layer {max-width:none}
+  .geographic-atlas-workspace .atlas-workspace-toolbar .atlas-workspace-geography {
+    font-size:.73rem;
+    line-height:1.12;
+  }
+  .atlas-workspace-layer > label span {
+    position:absolute;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+    clip-path:inset(50%);
+    white-space:nowrap;
+  }
+  .atlas-workspace-layer > label select {min-height:2.08rem}
+}
+@media(max-width:450px){
+  /* Spend the narrow first fold on geography, not on gaps between compact
+     sections. Leave the toolbar's button and select hit areas unchanged. */
+  .frame.app-shell .workspace .atlas-workspace-intro .app-page-heading {
+    gap:.5rem;
+    margin-bottom:.25rem;
+    padding:.08rem .55rem;
+  }
+  .frame.app-shell .workspace .atlas-workspace-intro .app-page-heading .page-description {
+    font-size:.74rem;
+    line-height:1.2;
+  }
+  .geographic-atlas-workspace {padding-top:.28rem}
+  .geographic-atlas-workspace .atlas-workspace-toolbar {
+    row-gap:.2rem;
+    margin-bottom:.25rem;
+  }
+}

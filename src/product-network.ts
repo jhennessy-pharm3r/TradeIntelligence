@@ -20,7 +20,7 @@ export const networkGroups=[
   [
     "materials",
     "Material evidence",
-    "Material observations explicitly linked to a reviewed reference. Historical reagent evidence remains in Material assessment."
+    "Material observations linked to a reviewed reference or historical FDA review. Components, measured analytes and test samples have distinct roles."
   ],
   [
     "documents",
@@ -57,6 +57,8 @@ export const nodeGroup:Record<NodeKind,NetworkGroup>={
   "device-id": "udi",
   "international-register": "international",
   "material": "materials",
+  "historical-material": "materials",
+  "historical-review": "documents",
   "document": "documents",
   "role": "documents",
   "application": "applications",
@@ -100,6 +102,14 @@ export const relationshipMeaning:Record<LinkKind,readonly [string,string]>={
   "fei-reported-refusal": [
     "The refusal record and establishment dossier share the reported FEI.",
     "This is facility-level evidence, not proof that a selected product was refused or shipped."
+  ],
+  "review-historical-material": [
+    "The independently reviewed FDA document describes this named reagent family and material in the stated role on the cited page.",
+    "A measured analyte or test sample is not an ingredient. Historical evidence does not establish the current formulation, exact catalogue REF or UDI, sourcing, shipments or regulatory applicability."
+  ],
+  "application-reviewed-document": [
+    "The admitted FDA decision and independently reviewed document have the same decision identifier and date.",
+    "This does not establish a current application holder, exact product variant or the current composition."
   ]
 };
 

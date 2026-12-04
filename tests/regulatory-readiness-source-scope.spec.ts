@@ -1,0 +1,45 @@
+import {expect,test} from '@playwright/test';
+
+for(const width of [320,1440])test(`readiness opens an exact administrative source without changing source scope at ${width}px`,async({page,context,baseURL})=>{
+  const origin=new URL(baseURL!).origin;
+  const outside:string[]=[];
+  await context.route('**/*',request=>{
+    if(new URL(request.request().url()).origin===origin)return request.continue();
+    outside.push(request.request().url());return request.abort();
+  });
+  const errors:string[]=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  await page.setViewportSize({width,height:900});
+  const hash='/#/regulation?country=US&geo=FR';
+  await page.goto(hash);
+  const work=page.getByRole('region',{name:'Regulatory exposure overview',exact:true});
+  const country=work.getByLabel('Source jurisdiction',{exact:true});
+  await expect(country).toHaveValue('');
+  await country.selectOption('CA');
+  await context.setOffline(true);
+  await work.getByRole('button',{name:'Assessment readiness',exact:true}).press('Enter');
+  await expect(work.getByRole('heading',{name:'Assessment readiness',exact:true})).toBeFocused();
+  const review=work.getByRole('button',{name:'Review source records in this scope',exact:true});
+  await expect(review).toBeVisible();
+  await expect(work.getByText(/No Stago product has been assessed against a rule in this release/)).toBeVisible();
+  await expect(work.getByText(/not the shipment destination or the jurisdiction for an assessment/)).toBeVisible();
+  await expect(work.getByText('Canada',{exact:true}).last()).toBeVisible();
+  await expect(work.locator('.rex-source-record')).toHaveCount(0);
+  await review.press('Enter');
+  await expect(work.getByRole('heading',{name:'Regulatory source slices',exact:true})).toBeFocused();
+  await expect(country).toHaveValue('CA');
+  await expect(work.locator('.rex-source-record')).toHaveCount(4);
+  await expect(work.locator('.rex-source-record summary small').filter({hasNotText:/^Canada · /})).toHaveCount(0);
+  const row=work.locator('.rex-source-record').filter({has:page.getByText('Canada device and establishment licence reference',{exact:true})});
+  await expect(row).toHaveCount(1);
+  await row.locator('summary').press('Enter');
+  await expect(row.getByText('Source identifier / locator',{exact:true})).toBeVisible();
+  await expect(row.getByText('Effective interval',{exact:true})).toBeVisible();
+  await expect(page).toHaveURL(hash);
+  await work.getByRole('button',{name:'Assessment readiness',exact:true}).press('Enter');
+  await expect(country).toHaveValue('CA');
+  await expect(work.getByText(/No Stago product has been assessed against a rule in this release/)).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  expect(outside).toEqual([]);
+  expect(errors).toEqual([]);
+});

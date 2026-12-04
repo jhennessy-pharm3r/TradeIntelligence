@@ -1,12 +1,13 @@
 import {routeHref,type Claim,type Release,type Route} from './model.ts';
 import {productAnalytics,type ProductObservation} from './product-analytics.ts';
 import {materialEvidence} from './material-evidence.ts';
+import {historicalReviewGroups,historicalReviewHref,historicalObservationLabel} from './historical-reagent-links.ts';
 import {selectListingDirectory} from './stago-listing-directory.ts';
 import {selectFacilityEvidence} from './fda-facility-evidence.ts';
 import directory from './stago-listing-directory.runtime.json' with {type:'json'};
 
-export type NodeKind='catalogue-ref'|'catalogue-edition'|'reported-ref'|'listing-ref'|'application'|'device-id'|'international-register'|'listing'|'filed-fei'|'document'|'role'|'material'|'facility-context';
-export type LinkKind='ref-edition'|'ref-document'|'ref-role'|'ref-indexed-material'|'di-reported-ref'|'listing-application-primary-code'|'listing-filed-fei'|'listing-reported-ref'|'fei-reported-refusal';
+export type NodeKind='catalogue-ref'|'catalogue-edition'|'reported-ref'|'listing-ref'|'application'|'device-id'|'international-register'|'listing'|'filed-fei'|'document'|'role'|'material'|'facility-context'|'historical-review'|'historical-material';
+export type LinkKind='ref-edition'|'ref-document'|'ref-role'|'ref-indexed-material'|'di-reported-ref'|'listing-application-primary-code'|'listing-filed-fei'|'listing-reported-ref'|'fei-reported-refusal'|'review-historical-material'|'application-reviewed-document';
 export type EvidenceNode={id:string;kind:NodeKind;identifier:string;label:string;jurisdiction:string|null;href:string|null;locator:string;asFiledParty?:string|null;date?:string|null;anchor:boolean};
 export type EvidenceEdge={from:string;to:string;kind:LinkKind};
 export type Product360Graph={nodes:Map<string,EvidenceNode>;edges:EvidenceEdge[];adjacency:Map<string,EvidenceEdge[]>};
@@ -92,6 +93,25 @@ export function buildProduct360(release:Release):Product360Graph{
       link(id,ref,'di-reported-ref');
     }
   }
+  // A separately reviewed FDA document is not an admitted application archive
+  // decision or current product identity. Only its pinned source observations
+  // are attached here, with distinct component/analyte/test-sample roles.
+  for(const group of historicalReviewGroups()){
+    const source=group.source,id='historical-review:'+group.decision;
+    put({id,kind:'historical-review',identifier:group.decision,label:'FDA historical reagent review · '+group.decision,
+      jurisdiction:'US',href:historicalReviewHref(group.decision),locator:source.source_publisher+' · independently replayed PDF and page anchors',
+      date:source.decision_date,anchor:true});
+    const application=nodes.get(applicationId(group.decision));
+    if(application?.jurisdiction==='US'&&application.date===source.decision_date)
+      link(application.id,id,'application-reviewed-document');
+    for(const row of group.observations){
+      const target='historical-material:'+row.id;
+      put({id:target,kind:'historical-material',identifier:row.id,label:historicalObservationLabel(row),
+        jurisdiction:'US',href:historicalReviewHref(group.decision,row.id),locator:row.source_publisher+' · '+row.source_locator,
+        date:row.decision_date,anchor:false});
+      link(id,target,'review-historical-material');
+    }
+  }
   if(originalDirectory){
     const reviewed=new Set((selectListingDirectory({...route,jurisdiction:'US'})??[]).map(row=>row.id));
     const facilityRoute:Route={page:'organization',q:'',jurisdiction:'US',record:''};
@@ -132,12 +152,14 @@ export const linkLabels:Record<LinkKind,string>={
   'listing-filed-fei':'Reported registration establishment',
   'listing-reported-ref':'Reference token as written in FDA listing label',
   'fei-reported-refusal':'Refusal evidence at reported FEI (not a product link)',
+  'review-historical-material':'Historical FDA review material observation',
+  'application-reviewed-document':'Same FDA decision identifier and decision date',
 };
 export const nodeLabels:Record<NodeKind,string>={
   'catalogue-ref':'Catalogue reference dossier','catalogue-edition':'Catalogue edition','reported-ref':'Labeler-reported REF','listing-ref':'FDA listing reference token',
   'application':'FDA application dossier','device-id':'Device identifier dossier','international-register':'International register record',
   'listing':'FDA listing combination','filed-fei':'Reported establishment dossier','document':'Source document','role':'Documented role',
-  'material':'Indexed material','facility-context':'Facility-level context'
+  'material':'Indexed material','facility-context':'Facility-level context','historical-review':'Historical FDA review dossier','historical-material':'Historical reagent material observation'
 };
 export function selectProduct360(graph:Product360Graph,route:Route){
   const q=route.q.trim().toLowerCase();

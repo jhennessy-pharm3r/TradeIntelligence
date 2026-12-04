@@ -1,0 +1,38 @@
+/* Product workspace only; colors and typography inherit the shared client shell. */
+.product-portfolio { min-width:0; margin:0 0 .85rem; padding:clamp(.8rem,2vw,1.45rem); color:var(--dash-ink,#1e3743); background:#fff; border:1px solid var(--dash-border,#d4e1e5); border-radius:.85rem; overflow-wrap:anywhere; }
+.product-portfolio .portfolio-heading,.product-portfolio .portfolio-records-heading { position:static; display:block; color:inherit; background:none; padding:0; border:0; letter-spacing:normal; }
+.product-portfolio h2 { font-size:clamp(1.2rem,2vw,1.68rem); margin:.2rem 0 .35rem; line-height:1.2; }
+.product-portfolio h3 { font-size:1.05rem; margin:0 0 .38rem; line-height:1.32; }
+.product-portfolio p { margin:.25rem 0 .65rem; }
+.portfolio-heading { margin-bottom:.8rem; }
+.portfolio-layout { display:grid; grid-template-columns:minmax(13rem,18rem) minmax(0,1fr); align-items:start; gap:.85rem; }
+.portfolio-tree,.portfolio-dossier { min-width:0; padding:.8rem; border:1px solid var(--dash-border,#d6e5e1); border-radius:.63rem; }
+.portfolio-tree { display:block; position:static; margin:0; color:inherit; background:#f8fbfa; }
+.portfolio-tree p,.portfolio-empty p { color:var(--dash-muted,#526b70); font-size:.89rem; }
+.portfolio-search { display:grid; gap:.32rem; margin:.58rem 0 .7rem; font-weight:620; font-size:.91rem; }
+.portfolio-search input { width:100%; min-width:0; max-width:100%; padding:.55rem; min-height:2.4rem; color:inherit; background:#fff; border:1px solid #aebfbd; border-radius:.38rem; font:inherit; }
+.portfolio-branch { margin:.35rem 0 0; border-bottom:1px solid #dfebe9; }
+.portfolio-branch summary { padding:.44rem .15rem; cursor:pointer; color:var(--dash-teal,#11645b); font-weight:630; line-height:1.32; }
+.portfolio-branch ul,.portfolio-connections { list-style:none; padding:0; margin:.25rem 0 .56rem; }
+.portfolio-leaf { display:grid; gap:.12rem; align-items:start; margin:.16rem 0; padding:.45rem .5rem; font-size:.86rem; text-decoration:none; border-radius:.42rem; }
+.portfolio-leaf:hover,.portfolio-leaf[aria-current=location] { background:#e3f2ef; }
+.portfolio-leaf strong { color:var(--dash-teal,#11645b); }
+.portfolio-leaf span,.portfolio-leaf small { color:var(--dash-ink,#1e3743); }
+.portfolio-leaf small { font-size:.78rem; }
+.portfolio-more { min-height:2.15rem; padding:.2rem .48rem; color:var(--dash-teal,#11645b); font:inherit; font-size:.85rem; background:#fff; border:1px solid #aebfbd; border-radius:.36rem; cursor:pointer; margin-bottom:.45rem; }
+.portfolio-dossier { background:#f8fbfa; }
+.portfolio-records-heading p:last-child { color:var(--dash-muted,#526b70); }
+.portfolio-record { min-width:0; padding:.85rem; margin:.65rem 0 0; background:#fff; border:1px solid var(--dash-border,#d6e5e1); border-radius:.52rem; }
+.portfolio-record h4 { margin:0; line-height:1.23; font-size:clamp(1.15rem,2.3vw,1.55rem); }
+.portfolio-record p.portfolio-record-kind { margin:0 0 .2rem; color:var(--dash-teal,#11645b); font-weight:650; font-size:.83rem; }
+.portfolio-record p.portfolio-record-title { font-weight:590; }
+.portfolio-record-facts { display:grid; grid-template-columns:max-content minmax(0,1fr); gap:.28rem .65rem; font-size:.9rem; margin:.65rem 0; }
+.portfolio-record-facts dt { font-weight:630; }.portfolio-record-facts dd { margin:0; }
+.portfolio-source,.portfolio-connections a { font-weight:650; }
+.portfolio-connections { display:grid; gap:.45rem; }
+.portfolio-connections li { display:grid; gap:.18rem; padding:.58rem .64rem; background:#f1f7f6; border-left:2px solid #77a9a2; border-radius:.28rem; font-size:.91rem; }
+.portfolio-connections small { color:var(--dash-muted,#526b70); }
+.portfolio-record p.portfolio-limit { padding-top:.5rem; border-top:1px solid #e1eae8; color:var(--dash-muted,#526b70); font-size:.88rem; margin-bottom:0; }
+.product-portfolio :is(a,button,input,summary):focus-visible { outline:2px solid var(--dash-teal,#11645b); outline-offset:2px; }
+@media(max-width:770px){.portfolio-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:445px){.portfolio-tree,.portfolio-dossier,.portfolio-record{padding:.65rem}.portfolio-record-facts{grid-template-columns:minmax(0,1fr);gap:.16rem}.portfolio-record-facts dd{margin-bottom:.35rem}}
