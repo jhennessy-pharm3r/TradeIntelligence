@@ -17,4 +17,12 @@ class Tests(unittest.TestCase):
  def test_nlm_dual_projection_and_package_distinction(self):
     d={"gudid":{"device":{"publicDeviceRecordKey":KEY,"companyName":"A","identifiers":{"identifier":[{"deviceId":"0001","deviceIdType":"Primary"},{"deviceId":"0002","deviceIdType":"Package","containsDINumber":"0001"}]},"premarketSubmissions":{"premarketSubmission":[{"submissionNumber":"K000001","supplementNumber":"000"}]}}}}
     r=m.nlm_projection(d);self.assertEqual(r["di"],"0001");self.assertEqual(r["packageIdentifiers"][0]["di"],"0002");self.assertEqual(r["submissions"][0]["number"],"K000001")
+ def test_disagreement_retains_both_minimized_projections_and_all_changed_fields(self):
+    a={"di":"0001","key":KEY,"recordStatus":"Published","devicePublishDate":"2020-01-01","packageIdentifiers":[{"di":"0002"}]}
+    b={**a,"recordStatus":"Changed","devicePublishDate":"2020-02-01","packageIdentifiers":[{"di":"0003"}]}
+    r=m.reconcile_nlm_selectors(a,b,("0001",KEY))
+    self.assertEqual(r["nlmDifferences"],["devicePublishDate","packageIdentifiers","recordStatus"])
+    self.assertEqual(r["nlmSelectorProjections"],{"di":a,"record_key":b})
+    self.assertEqual(r["nlmExpectedPairMatched"],{"di":True,"record_key":True})
+    self.assertEqual(m.reconcile_nlm_selectors(a,a,("0001",KEY))["nlmStatus"],"dual-selector-exact-pair-matched")
 if __name__=="__main__":unittest.main()

@@ -3,14 +3,14 @@ on:
   push:
     branches: ['dot/p0-udi-full-cohort-original-replay-20261204']
     paths:
-      - 'scripts/replay-stago-udi-full-cohort.py'
-      - 'scripts/test-stago-udi-full-cohort.py'
       - 'docs/audits/stago-udi-full-cohort-seed-2026-12-04.json'
-      - '.github/workflows/stago-udi-full-cohort.yml'
+      - 'docs/audits/stago-udi-capture-request.json'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   capture:
+    if: github.ref == 'refs/heads/dot/p0-udi-full-cohort-original-replay-20261204'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:

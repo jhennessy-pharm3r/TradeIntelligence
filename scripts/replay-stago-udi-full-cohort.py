@@ -95,6 +95,14 @@ def compare(a,b):
     fields=("di","key","labeler","brand","model","ref","codes","submissions")
     return [k for k in fields if a.get(k)!=b.get(k)]
 
+def reconcile_nlm_selectors(a,b,expected):
+    if (a["di"],a["key"])==expected and a==b:
+        return {"nlmStatus":"dual-selector-exact-pair-matched","nlm":a}
+    return {"nlmStatus":"selector-disagreement-review",
+            "nlmSelectorProjections":{"di":a,"record_key":b},
+            "nlmDifferences":[k for k in sorted(set(a)|set(b)) if a.get(k)!=b.get(k)],
+            "nlmExpectedPairMatched":{"di":(a["di"],a["key"])==expected,"record_key":(b["di"],b["key"])==expected}}
+
 def reconcile(seed,pages,observations):
     rows=[]
     pairs={(r["di"],r["key"]):r for r in seed}
@@ -155,9 +163,7 @@ def main():
             data,receipt=fetch(NLM,{"di":r["di"]});result["nlmSources"].append(receipt);a=nlm_projection(data)
             time.sleep(.5)
             data,receipt=fetch(NLM,{"record_key":r["key"]});result["nlmSources"].append(receipt);b=nlm_projection(data)
-            if (a["di"],a["key"])==k and a==b:
-                result.update(nlmStatus="dual-selector-exact-pair-matched",nlm=a)
-            else:result.update(nlmStatus="selector-disagreement-review",nlmDifferences=compare(a,b))
+            result.update(reconcile_nlm_selectors(a,b,k))
         except (OSError,ValueError,KeyError,TypeError) as e:
             result.update(nlmError=safe_error(e))
             if isinstance(e,urllib.error.HTTPError) and e.code==429:
