@@ -54,3 +54,48 @@ test('Italian runtime omits broad proof counts, manufacturer taxes and unselecte
                         '2456008','529533140','1/2506284','PARTITAIVA_VATNUMBER_MAND','data_fine_commercio'])
     expect(js).not.toContain(marker);
 });
+
+for(const width of [320,1440])test(`Italy weekly change note is offline and scoped to the exact register, not search results at ${width}px`,async({page,context},testInfo)=>{
+  const outbound:string[]=[];
+  await context.route('**/*',r=>{
+    if(new URL(r.request().url()).hostname==='127.0.0.1')return r.continue();
+    outbound.push(r.request().url());return r.abort();
+  });
+  await page.setViewportSize({width,height:900});
+  await page.goto('/#/products');
+  const entry=page.getByRole('link',{name:'View Italy Ministry of Health instrument register records',exact:true});
+  const section=page.getByRole('region',{name:'Italy Ministry of Health instrument register records',exact:true});
+  const note=section.getByRole('note').filter({hasText:'Weekly archive check'});
+  const allNotes=page.getByRole('note').filter({hasText:'Weekly archive check'});
+  const search=page.getByRole('search').getByLabel('Search published evidence');
+  await expect(allNotes).toHaveCount(0);
+  await context.setOffline(true);
+  await entry.press('Enter');
+  await expect(note).toBeVisible();
+  await expect(note).toContainText('November 16, 23 and 30, 2026');
+  await expect(note).toContainText('change files matched none of the 10 reviewed type × RDM identifiers');
+  await expect(note).toContainText('does not establish absence from the full register, current authorization or availability');
+  await expect(note).toContainText('VAT coverage was incomplete');
+  const auditLink=note.getByRole('link',{name:'Ministry archive index (new tab)'});
+  await expect(auditLink).toHaveAttribute('rel','noreferrer');
+  await expect(auditLink).toHaveAttribute('href','https://www.dati.salute.gov.it/it/dataset/dispositivi-medici-variazioni-settimanali/');
+  const list=section.getByRole('region',{name:'Reviewed ordinary instrument records'});
+  await expect(list.locator('summary')).toHaveCount(10);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  await note.screenshot({path:testInfo.outputPath(`italy-weekly-note-${width}.png`)});
+  await page.goBack();
+  await expect(entry).toBeFocused();
+  await expect(allNotes).toHaveCount(0);
+  await page.goForward();
+  await expect(note).toBeVisible();
+  await search.fill('1/2294393');await search.press('Enter');
+  await expect(list.locator('summary')).toHaveCount(1);
+  await expect(note).toContainText('none of the 10 reviewed');
+  await search.fill('nonexistent-test-key');await search.press('Enter');
+  await expect(list).toContainText('No reviewed instrument records match this search');
+  await expect(note).toContainText('none of the 10 reviewed');
+  await page.evaluate(()=>{location.hash='#/products?country=TW'});
+  await expect(page.getByRole('region',{name:'Taiwan FDA instrument licence records'})).toBeVisible();
+  await expect(allNotes).toHaveCount(0);
+  expect(outbound).toEqual([]);
+});

@@ -1,8 +1,9 @@
+import type {ReactNode} from 'react';
 import {routeHref,type Route} from './model';
 import {administrativeRegisterView,type AdministrativeInstrumentRegister as Register} from './administrative-instrument-register';
 import './administrative-instrument-register.css';
 
-export function AdministrativeInstrumentRegister({register,route}:{register:Register;route:Route}){
+export function AdministrativeInstrumentRegister({register,route,coverageNote}:{register:Register;route:Route;coverageNote?:ReactNode}){
   const view=administrativeRegisterView(register,route);
   if(view.mode==='none')return null;
   const id='instrument-register-'+register.jurisdiction.toLowerCase();
@@ -21,6 +22,7 @@ export function AdministrativeInstrumentRegister({register,route}:{register:Regi
         <dt>Original retrieved</dt><dd><time dateTime={register.retrievedOn}>{register.retrievedOn}</time> UTC</dd>
       </dl>
       <p>{register.limit}</p>
+      {coverageNote}
       <section aria-labelledby={id+'-rows'}>
         <h3 id={id+'-rows'}>Reviewed ordinary instrument records</h3>
         {view.rows.length?view.rows.map(row=><details className="catalogue-reader" key={row.registerKey}>
