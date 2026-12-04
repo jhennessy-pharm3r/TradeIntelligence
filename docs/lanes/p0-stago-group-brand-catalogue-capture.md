@@ -11,3 +11,7 @@ Source discovery:
 - https://agrobio.stago.com/products/laboratory-disposables/ — explicitly marketed third-party G-Biosciences range; do not attribute as Stago manufactured products or admit unrelated third-party inventory.
 
 Existing Stago regional catalogue, Synapse, Thrombinoscope, acquired lines, exact local variations, original IFU and SDS, registration, and trade evidence remain separate investigations. A REF observation is not a DI, FDA decision, or product equivalence. Source-only lane pending original capture, independent review and paired Quality.
+
+## Original acquisition result
+
+[Native source replay 47339957408](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47339957408) succeeded. All 158 of 158 rendered seed references matched original HTML structure (91 BioCytex, 27 Agro-Bio antibodies, 24 Agro-Bio blood products, 16 HemoSonics international). BioCytex contains 95 list-row occurrences of 91 references. [Artifact 15843741377](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47339957408/artifacts/15843741377) downloaded; ZIP SHA-256 ba0747dd0fe6b33fe079630d7edbe10e1c811f6698dcb537d97efb4c30be18f3 and CRC verified; original JSON member SHA-256 d7aacb50f63fc5f6f42cdccbaffd53e9fb6f8317f0b94f0353668ce91b280f94; normalized compact receipt Git blob 7eaecd3f73a3634c0ea31a74827883148d82bf19 exactly agrees with independently downloaded artifact. Source page fingerprints and locators retained. No runtime admission or rights clearance, no assertion of complete brand coverage.
