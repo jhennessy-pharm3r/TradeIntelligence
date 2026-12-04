@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
-import {evidenceExportRows} from '../src/evidence-export.ts';
+import {evidenceExportCsv,evidenceExportJson,evidenceExportRows} from '../src/evidence-export.ts';
 import {parseRoute,selectClaims,validateRelease} from '../src/model.ts';
-import {ukStagoEvidence,ukStagoEvidenceMode} from '../src/uk-stago-company-register.ts';
+import {ukStagoAdministrativeIndex,ukStagoEvidence,ukStagoEvidenceMode} from '../src/uk-stago-company-register.ts';
 
 const load=path=>readFileSync(new URL(path,import.meta.url));
 const bytes=load('../lanes/b-c-i-uk-stago-register/receipt.json');
@@ -71,4 +71,35 @@ test('historical TCOAG exact keys stay separate from the 05335357 control and al
     assert.equal(ukHistoricalStagoEvidence({...route,q}),undefined,q);
   for(const x of [{jurisdiction:'US'},{jurisdiction:''},{record:'04524238'},{page:'evidence'},{page:'partners'}])
     assert.equal(ukHistoricalStagoEvidence({...route,q:'04524238',...x}),undefined);
+});
+
+test('UK filing reader projects only bounded, separate Companies House date facts, never a company relation or canonical row',()=>{
+  const receipt=JSON.parse(load('../lanes/c02-uk-stago-index-events/receipt.json'));
+  const filing=JSON.parse(load('../src/uk-stago-administrative-index.runtime.json'));
+  const {capturedOnUtc,publisher,companyNumber,companyNameAsIndexed,selectedAdministrativeFilingRows,original,coverage}=receipt;
+  assert.equal(companyNumber,'05335357');
+  assert.equal(companyNameAsIndexed,'DIAGNOSTICA STAGO UK LTD');
+  assert.equal(coverage.filingBodiesVerified,0);
+  assert.equal(coverage.selectedRows,3);
+  assert.deepEqual(filing,{
+    capturedOnUtc,publisher,companyNumber,companyNameAsIndexed,rows:selectedAdministrativeFilingRows,
+    evidence:{sha256:original.sha256,locator:original.locator},
+  });
+  assert.deepEqual(filing.rows.map(r=>[r.indexDataRow,r.formCode,r.filingDateAsIndexed,r.distinctDateAsDescribed]),[
+    [1,'CS01','2026-08-28','2026-01-17'],
+    [7,'CS01','2026-01-23','2026-01-18'],
+    [18,'SH01','2022-01-25','2021-12-20'],
+  ]);
+  for(const q of ['', '05335357', 'DIAGNOSTICA STAGO UK LTD'])assert.deepEqual(ukStagoAdministrativeIndex({...route,q}),filing);
+  for(const q of ['04524238','TCOAG UK LIMITED','05335358','CS01','SH01','2026-01-17','2026-01-18'])
+    assert.equal(ukStagoAdministrativeIndex({...route,q}),undefined);
+  for(const patch of [
+    {jurisdiction:''},{jurisdiction:'FR'},{page:'evidence'},{page:'partners'},{record:'05335357'},{record:'org-tcoag-ie'},
+  ])assert.equal(ukStagoAdministrativeIndex({...route,q:'05335357',...patch}),undefined);
+  const canonical=evidenceExportRows(release,{page:'evidence',q:'',jurisdiction:'',record:''});
+  for(const payload of [JSON.stringify(release),evidenceExportCsv(canonical),evidenceExportJson(release.releaseId,canonical)]){
+    assert.ok(!payload.includes(original.sha256));
+    assert.ok(!payload.includes(original.url));
+    assert.ok(!payload.includes('confirmation-statement date reported by the index'));
+  }
 });

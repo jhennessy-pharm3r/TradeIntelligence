@@ -1,0 +1,33 @@
+{
+  "capturedOnUtc": "2026-12-04",
+  "publisher": "Companies House",
+  "companyNumber": "05335357",
+  "companyNameAsIndexed": "DIAGNOSTICA STAGO UK LTD",
+  "rows": [
+    {
+      "indexDataRow": 1,
+      "formCode": "CS01",
+      "filingDateAsIndexed": "2026-08-28",
+      "distinctDateAsDescribed": "2026-01-17",
+      "distinctDateRole": "confirmation-statement date reported by the index"
+    },
+    {
+      "indexDataRow": 7,
+      "formCode": "CS01",
+      "filingDateAsIndexed": "2026-01-23",
+      "distinctDateAsDescribed": "2026-01-18",
+      "distinctDateRole": "confirmation-statement date reported by the index"
+    },
+    {
+      "indexDataRow": 18,
+      "formCode": "SH01",
+      "filingDateAsIndexed": "2022-01-25",
+      "distinctDateAsDescribed": "2021-12-20",
+      "distinctDateRole": "share-allotment date reported by the index"
+    }
+  ],
+  "evidence": {
+    "sha256": "733db1852cc85c83da31438026cbdf77558a636df9af6d76c648d070f81f89c2",
+    "locator": "table#fhTable; 1-based data rows excluding headings"
+  }
+}
