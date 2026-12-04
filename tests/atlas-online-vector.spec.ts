@@ -67,3 +67,38 @@ test('unavailable WebGL keeps evidence table and switches to offline renderer',a
   await expect(atlas.getByText(/Detailed basemap unavailable|Network offline/)).toBeVisible({timeout:25000});
   await expect(atlas.locator('path[data-atlas-address]')).toHaveCount(2);
 });
+
+for(const width of [320,1440])test('online historical reporting overlays use exact shared archive filters '+width,async({page,context},info)=>{
+  await page.setViewportSize({width,height:900});
+  await context.route('**/*',async r=>{
+    const url=new URL(r.request().url());
+    if(url.hostname==='127.0.0.1')return r.continue();
+    expect(url.origin).toBe(provider);expect(url.search).toBe('');expect(r.request().headers().referer).toBeUndefined();
+    if(url.pathname==='/styles/positron')return r.fulfill({json:style,headers:{'access-control-allow-origin':'*'}});
+    if(url.pathname.startsWith('/test/'))return r.fulfill({body:tile,contentType:'application/x-protobuf',headers:{'access-control-allow-origin':'*'}});
+    return r.abort();
+  });
+  await page.goto('/#/trade');
+  const history=page.getByRole('region',{name:'Historical FDA activity — reported manufacturer identities'});
+  const panel=history.getByRole('region',{name:'Reported origins and FDA jurisdiction'});
+  await panel.getByRole('button',{name:'Explore reported-origin map',exact:true}).press('Enter');
+  const map=panel.locator('[data-atlas-renderer="maplibre"]');
+  await expect(map).toHaveAttribute('data-atlas-ready','true',{timeout:35000});
+  await expect(map).toHaveAttribute('data-atlas-tiles-ready','true');
+  await expect(map).toHaveAttribute('data-atlas-rendered-reporting-origins','CN,DE,FR,IE,IT,NL,SK,TW');
+  await expect(map).toHaveAttribute('data-atlas-rendered-reporting-jurisdiction','US');
+  await expect(panel.getByRole('status')).toContainText('13,239 selected archive occurrences across 9 reported origins · 8 international reporting connections');
+  await map.screenshot({path:info.outputPath('historical-reporting-online-'+width+'.png')});
+  await panel.getByRole('button',{name:/France · Reported origin/}).press('Enter');
+  await expect(history.getByLabel('Reported origin',{exact:true})).toHaveValue('FR');
+  await expect(map).toHaveAttribute('data-atlas-rendered-reporting-origins','FR');
+  await expect(map).toHaveAttribute('data-atlas-rendered-reporting-jurisdiction','US');
+  await history.getByLabel('Reported origin',{exact:true}).selectOption('US');
+  await expect(panel.getByRole('status')).toContainText('0 international reporting connections');
+  await expect(map).toHaveAttribute('data-atlas-rendered-reporting-origins','');
+  await expect(map).toHaveAttribute('data-atlas-rendered-reporting-jurisdiction','US');
+  await map.screenshot({path:info.outputPath('historical-reporting-online-domestic-'+width+'.png')});
+  await panel.getByRole('button',{name:'Clear reported-origin filter',exact:true}).press('Enter');
+  await expect(map).toHaveAttribute('data-atlas-rendered-reporting-origins','CN,DE,FR,IE,IT,NL,SK,TW');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+});
