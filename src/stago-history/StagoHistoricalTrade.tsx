@@ -9,6 +9,7 @@ const dimensionLabels={fei:'Reported manufacturer FEI',origin:'Reported origin',
 const fmt=(n:number)=>n.toLocaleString('en-US'),names=new Intl.DisplayNames(['en'],{type:'region'}),country=(s:string)=>names.of(s)||s;
 const label=(kind:string,id:string)=>kind==='fei'?(history.labels.fei as Record<string,string>)[id]+' · '+id:kind==='origin'?country(id):kind==='code'?id+' · '+(history.labels.code as Record<string,string>)[id]:id;
 const all=summarizeHistory(history.rows);
+const receiptsByMonth=new Map(history.months.map(m=>[m.month,m]));
 const reviewedYears=new Set(history.months.map(m=>m.month.slice(0,4)));
 export function StagoHistoricalTrade(){
  const hash=useAnalyticalHash(),f=parseHistory(hash),[page,setPage]=useState(0);
@@ -16,14 +17,14 @@ export function StagoHistoricalTrade(){
  const set=(patch:Partial<HistoryFilter>)=>{setPage(0);location.hash=historyHref(location.hash,{...parseHistory(location.hash),...patch});};
  const largestYearWeight=Math.max(1,...stats.by.year.values());
  const profile=f.fei?historicalFeiProfile(f.fei):null;
- const months=history.months.filter(m=>historicalDateMatches(m.month,f));
+ const selectedArchiveMonths=historicalArchiveMonths.filter(m=>historicalDateMatches(m.month,f));
  const periodCoverage=historicalSelectionCoverage(f,stats.total);
  const unsupported=periodCoverage.status==='unsupported-filter';
  const hasCoverage=!unsupported&&periodCoverage.reviewedMonths>0;
  const monthOptions=historicalArchiveMonths.filter(m=>!f.year||m.month.slice(0,4)===f.year);
  const yearUnavailable=!!f.year&&!historicalArchiveYears.includes(f.year);
  const monthUnavailable=!!f.month&&!monthOptions.some(m=>m.month===f.month);
- const candidates=months.reduce((n,m)=>n+m.candidates,0);
+ const candidates=selectedArchiveMonths.reduce((n,m)=>n+(receiptsByMonth.get(m.month)?.candidates??0),0);
  const count=(n:number)=>hasCoverage?fmt(n):'Unknown';
  const coverageLabel=unsupported?'Requested filter is not supported by this archive selection':periodCoverage.status==='period-not-listed'?'No matching publisher-listed period':
   periodCoverage.status==='archive-not-covered'?'Archive not covered':
@@ -61,6 +62,11 @@ export function StagoHistoricalTrade(){
  <details><summary>Source coverage and duplicate reconciliation</summary><p>{archiveCoverageMetric.current.receiptMonths} of {archiveCoverageMetric.current.listedMonths} publisher-listed months have upstream archive receipts. Unknown: {archiveCoverageMetric.current.unknownMonths.join(', ')}. {fmt(history.audit.sourceRows)} original-source rows reported scanned upstream. Across the full unfiltered upstream set: {fmt(history.audit.archiveRows)} archive observations, {fmt(history.audit.distinctPayloadRows)} distinct member digest + original row keys and {fmt(history.audit.distinctEntryLineIds)} distinct FDA entry/doc/line identifiers. None is a count of unique shipments. {fmt(history.audit.exactDistinctPayloadRows)} distinct member-row keys in the exact-FEI selection, versus {fmt(history.audit.exact)} archive occurrences ({fmt(history.audit.exact-history.audit.exactDistinctPayloadRows)} repeated payload occurrences). These full-cohort counts are not inferred deduplicated counts for any active filter.</p>
  <p>The checked manufacturer FEI, reported origin and FDA code subtotals matched the pinned ImportDemo summary. These are three views of the same archive observations, not totals to add together.</p>
  <p>The October and November 2024 receipts report a file with identical contents in both archives. This aggregate check cannot tell which repeated rows match your filters, so filtered totals and CSVs keep the reported archive counts without subtracting repeats. <a href="https://github.com/jhennessy-pharm3r/TradeIntelligence/blob/263706a6f0290810547e0d3d5d1ae6bdf809e551/lanes/c03-archive-marginal-overlap/README.md">See the aggregate check and its limits</a>.</p>
- <p><a href={'https://github.com/jhennessy-pharm3r/ImportDemo/blob/'+history.upstreamCommit+'/data/stago/historical/coverage.json'}>Pinned source receipt</a> · <a href="https://www.fda.gov/about-fda/performance-data/fda-data-dashboard">FDA data dashboard</a>. Original-byte independent replay remains outstanding; no entry, filer, port, exact product or material data are published here.</p><div className="history-table"><table><thead><tr><th>Archive</th><th>FDA source lines</th><th>FEI selections</th><th>Name review</th></tr></thead><tbody>{months.map(m=><tr key={m.month}><td>{m.month}</td><td>{fmt(m.sourceRows)}</td><td>{fmt(m.exact)}</td><td>{fmt(m.candidates)}</td></tr>)}</tbody></table></div></details>
+ <p><a href={'https://github.com/jhennessy-pharm3r/ImportDemo/blob/'+history.upstreamCommit+'/data/stago/historical/coverage.json'}>Pinned source receipt</a> · <a href="https://www.fda.gov/about-fda/performance-data/fda-data-dashboard">FDA data dashboard</a>. Original-byte independent replay remains outstanding; no entry, filer, port, exact product or material data are published here.</p><p>Coverage is by archive month. These FDA source totals and upstream selections respond only to the archive year and month, not to the manufacturer, origin, commodity code or disposition filters.</p>
+ {selectedArchiveMonths.length?<div className="history-table"><table aria-label="Coverage by FDA archive month"><thead><tr><th scope="col">Archive</th><th scope="col">Receipt</th><th scope="col">FDA source lines</th><th scope="col">FEI selections</th><th scope="col">Name review</th></tr></thead><tbody>{selectedArchiveMonths.map(({month})=>{
+  const receipt=receiptsByMonth.get(month);
+  return <tr key={month}><th scope="row">{month}</th><td>{receipt?'Reviewed upstream':'Unknown — not covered'}</td>
+  <td>{receipt?fmt(receipt.sourceRows):'Unknown'}</td><td>{receipt?fmt(receipt.exact):'Unknown'}</td><td>{receipt?fmt(receipt.candidates):'Unknown'}</td></tr>;
+ })}</tbody></table></div>:<p>No publisher-listed archive months match the selected date.</p>}</details>
  </section>;
 }
