@@ -4,6 +4,7 @@ import type {Release,Route} from './model';
 import {useProductListingFocus} from './product-listing-focus';
 import {useAnalyticalHash} from './analytics/AnalyticalTable';
 import {portfolioIndex,productPortfolioHref,searchPortfolio,type PortfolioGroup} from './product-portfolio';
+import {SubsequentCodeSource} from './SubsequentCodeSource';
 import './product-portfolio.css';
 
 const pageSize=8;
@@ -90,7 +91,7 @@ export function Product360({release,route}:{release:Release;route:Route}){
                 <strong>{linkLabels[relation]}</strong><span>{target.label} ({target.identifier})</span>
                 {target.href?<a href={target.href} data-product-listing-opener={opener}
                   onClick={opener?(event:MouseEvent<HTMLAnchorElement>)=>follow(event,opener):undefined}>Open {nodeLabels[target.kind]}</a>:<span>No separate source record verified</span>}
-                {evidence&&<small>{evidence.summary} Source: {evidence.locator}.</small>}
+                {evidence&&<><small>{evidence.summary} Source: {evidence.locator}.</small><SubsequentCodeSource evidence={evidence}/></>}
                 <small>{target.locator}</small>
               </li>;
             })}</ul>:<p>No verified linked records in this scope. Unresolved does not mean absent or noncompliant.</p>}

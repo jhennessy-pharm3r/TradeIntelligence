@@ -6,6 +6,7 @@ import {useAnalyticalHash} from './analytics/AnalyticalTable';
 import {evidenceJurisdictionOptions} from './evidence-jurisdiction-options';
 import {globalNetworkPath} from './global-network-route';
 import {RecordRelationshipGraph} from './RecordRelationshipGraph';
+import {SubsequentCodeSource} from './SubsequentCodeSource';
 import './product-network.css';
 
 const number=(n:number)=>n.toLocaleString('en-US');
@@ -238,7 +239,7 @@ function NetworkBrowser({release,route,heading,hash,fullCanvas,overview}:{releas
       <h5>Why these records are connected ({number(related.length)})</h5>
       {related.length?<ul className="pn-connections">{related.map(({edge,node:other})=>{
         const [meaning,limit]=relationshipMeaning[edge.kind];
-        return <li key={edge.kind+':'+other.id}><button className="pn-textbutton" type="button" onClick={e=>{if(e.detail===0)focusOnSelection.current=other.id;choose(nodeGroup[other.kind],other.id);}}>{other.label} · {other.identifier}</button><p><b>{linkLabels[edge.kind]}:</b> {meaning}</p>{edge.evidence&&<p className="pn-locator">{edge.evidence.summary} Source: {edge.evidence.locator}.</p>}<p className="pn-limit">Limit: {limit}</p>{recordLinks(other)}</li>;
+        return <li key={edge.kind+':'+other.id}><button className="pn-textbutton" type="button" onClick={e=>{if(e.detail===0)focusOnSelection.current=other.id;choose(nodeGroup[other.kind],other.id);}}>{other.label} · {other.identifier}</button><p><b>{linkLabels[edge.kind]}:</b> {meaning}</p>{edge.evidence&&<><p className="pn-locator">{edge.evidence.summary} Source: {edge.evidence.locator}.</p><SubsequentCodeSource evidence={edge.evidence}/></>}<p className="pn-limit">Limit: {limit}</p>{recordLinks(other)}</li>;
       })}</ul>:<p>No directly connected records in this selection. This is not evidence of absence or noncompliance.</p>}
     </div>:<p className="pn-note">No admitted records match the selected scope. Change the filters to explore other evidence.</p>}
     {fullCanvas&&<aside className="pn-evidence" aria-label="Evidence and scope"><strong>What this graph includes</strong>

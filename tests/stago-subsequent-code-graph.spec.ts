@@ -1,6 +1,7 @@
 import {test,expect} from '@playwright/test';
 for(const width of [320,1440])test('exact FDA additional-code evidence and reader navigation at '+width+'px',async({page,context,baseURL})=>{
  const origin=new URL(baseURL!).origin;
+ const original='https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K061803';
  const unexpected:string[]=[],errors:string[]=[];
  page.on('pageerror',e=>errors.push(e.message));
  await context.route('**/*',r=>{const u=new URL(r.request().url());if(u.origin===origin)return r.continue();unexpected.push(u.origin);return r.abort();});
@@ -12,6 +13,12 @@ for(const width of [320,1440])test('exact FDA additional-code evidence and reade
  const listing=linked.filter({hasText:'registration-index-0057'});
  await expect(listing).toContainText('FDA lists GGN as an additional product code for K061803 (primary code GGC');
  await expect(listing).toContainText('Subsequent Product Code field');
+ const productProof=listing.locator('details');
+ await productProof.getByText('Original FDA source details',{exact:true}).press('Enter');
+ await expect(productProof).toContainText('FDA decision: 2006-07-28');
+ await expect(productProof).toContainText('Source checked: 2026-12-04');
+ await expect(productProof).toContainText('document line 857');
+ await expect(productProof.getByRole('link',{name:'Open original FDA detail for K061803 (new tab)',exact:true})).toHaveAttribute('href',original);
  await listing.getByRole('link',{name:'Open FDA listing combination',exact:true}).press('Enter');
  const register=page.getByRole('region',{name:'FDA registration and listing directory'});
  await expect(register.locator('[data-analytical-row]')).toHaveCount(1);
@@ -23,6 +30,13 @@ for(const width of [320,1440])test('exact FDA additional-code evidence and reade
  await graph.getByRole('table',{name:'Records in this group'}).getByRole('button',{name:/K061803/}).press('Enter');
  await expect(graph.locator('.pn-detail')).toContainText('FDA lists GGN as an additional product code for K061803 (primary code GGC');
  await expect(graph.locator('.pn-detail')).toContainText('An additional code is not a primary-code match');
+ const proofs=graph.locator('.pn-connections details');
+ await expect(proofs).toHaveCount(2);
+ const graphProof=proofs.first();
+ await graphProof.getByText('Original FDA source details',{exact:true}).press('Enter');
+ await expect(graphProof).toContainText('FDA decision: 2006-07-28');
+ await expect(graphProof).toContainText('Source checked: 2026-12-04');
+ await expect(graphProof.getByRole('link',{name:'Open original FDA detail for K061803 (new tab)',exact:true})).toHaveAttribute('href',original);
  await graph.getByRole('combobox',{name:'Connection layer',exact:true}).selectOption('listing-application-subsequent-code');
  await expect(graph).toContainText('2 documented links in this layer');
  await page.goto('/#/products?q=K061803&country=CA');
