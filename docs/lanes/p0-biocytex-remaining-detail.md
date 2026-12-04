@@ -9,3 +9,7 @@ After #461, 17/91 original kit responses have been acquired and hash-pinned. Thi
 ## Deadline review correction
 
 The original receipt remains byte-identical. For subsequent explicit capture runs, the POSIX acquisition CLI now imposes a hard monotonic-budget-derived SIGALRM around each complete publisher request, including redirect and streaming reads. It records budget interruption and preserves the atomic checkpoint. Push-triggered checks run the offline tests only; no unnecessary repeat of the completed 74 requests. Fresh exact review and native Quality are required for the corrected head.
+
+## Final admission and receipt review correction
+
+The complete response projection is now staged off-row and the same absolute budget is rechecked immediately before admission. A late projection remains a held attempted row, later references remain unattempted, and the bounded terminal receipt is finalized. A strict terminal-receipt validator checks the pinned ordered cohort, dispositions, evidence fields, rate-limit stop and summary; only a successful validated explicit capture uploads a final artifact. A failed workflow may upload a distinctly named NONFINAL checkpoint. Tests include the original pinned 74-row receipt and an end-to-end synthetic clock crossing the deadline during projection. No new requests and no changes to the original acquired evidence or public runtime. Exact CI and fresh independent review pending.

@@ -17,10 +17,19 @@ jobs:
       - run: python3 scripts/test-biocytex-remaining-details.py
       - if: github.event_name == 'workflow_dispatch'
         run: python3 scripts/capture-biocytex-remaining-details.py --output original-evidence/biocytex-remaining-detail-receipt.json
+      - if: github.event_name == 'workflow_dispatch'
+        run: python3 scripts/capture-biocytex-remaining-details.py --validate-receipt original-evidence/biocytex-remaining-detail-receipt.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always() && github.event_name == 'workflow_dispatch'
+        if: success() && github.event_name == 'workflow_dispatch'
         with:
           name: biocytex-remaining-detail-minimized-receipt
           path: original-evidence/biocytex-remaining-detail-receipt.json
           if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure() && github.event_name == 'workflow_dispatch'
+        with:
+          name: biocytex-remaining-detail-NONFINAL-checkpoint
+          path: original-evidence/biocytex-remaining-detail-receipt.json
+          if-no-files-found: warn
           retention-days: 14

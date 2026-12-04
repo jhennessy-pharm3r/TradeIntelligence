@@ -1,4 +1,4 @@
-import importlib.util,json,pathlib,signal,time,unittest
+import importlib.util,json,pathlib,signal,time,unittest,tempfile,copy
 from unittest.mock import patch
 p=pathlib.Path(__file__).with_name("capture-biocytex-remaining-details.py")
 s=importlib.util.spec_from_file_location("remaining",p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
@@ -26,4 +26,34 @@ class CohortTest(unittest.TestCase):
                 m.fetch_before("u",time.monotonic()-1)
             fetch.assert_not_called()
             self.assertEqual(m.fetch_before("u",time.monotonic()+1),("u",b"data","utf-8","stamp"))
+    def test_projection_crosses_absolute_deadline_and_finalizes_held_row(self):
+        clock=[0.0]
+        def project(page,ref):
+            clock[0]=30.01
+            return {"exactReferenceField":True,"statusFields":["RUO"],"publisherPdfPointers":[],"disposition":"held_reference_field_verified"}
+        with tempfile.TemporaryDirectory() as tmp:
+            output=pathlib.Path(tmp)/"receipt.json"
+            with patch.object(m.time,"monotonic",side_effect=lambda:clock[0]),patch.object(m.time,"sleep"),patch.object(m,"fetch_before",return_value=("https://www.biocytex.com/",b"data","utf-8","stamp")) as fetch,patch.object(m.detail,"parse",return_value=None),patch.object(m.detail,"detail",side_effect=project):
+                report=m.run_capture(output,30)
+            self.assertEqual(fetch.call_count,1)
+            self.assertEqual(report,json.loads(output.read_text()))
+            self.assertEqual(report["status"],"bounded_capture_complete")
+            self.assertEqual(report["stopReason"],"budget")
+            self.assertEqual(report["rows"][0]["status"],"held_detail_unavailable")
+            self.assertEqual(report["rows"][0]["errorType"],"AcquisitionDeadline")
+            self.assertNotIn("sha256",report["rows"][0])
+            self.assertNotIn("exactReferenceField",report["rows"][0])
+            self.assertEqual(report["summary"]["attempted"],1)
+            self.assertEqual(report["summary"]["originalResponses"],0)
+            self.assertEqual(report["summary"]["unattempted"],73)
+            self.assertEqual(m.validate_final_receipt(report,m.pinned_cohort()),report["summary"])
+            pending=copy.deepcopy(report);pending["status"]="capture_in_progress"
+            with self.assertRaises(ValueError):m.validate_final_receipt(pending,m.pinned_cohort())
+            incorrect=copy.deepcopy(report);incorrect["summary"]["originalResponses"]=1
+            with self.assertRaises(ValueError):m.validate_final_receipt(incorrect,m.pinned_cohort())
+            partial=copy.deepcopy(report);partial["rows"][0]["sha256"]="a"*64
+            with self.assertRaises(ValueError):m.validate_final_receipt(partial,m.pinned_cohort())
+    def test_validate_original_pinned_capture(self):
+        report=json.loads((m.ROOT/"docs/audits/biocytex-remaining-detail-original-receipt-2026-12-04.json").read_text())
+        self.assertEqual(m.validate_final_receipt(report,m.pinned_cohort())["originalResponses"],74)
 if __name__=="__main__":unittest.main()
