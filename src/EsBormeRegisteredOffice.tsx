@@ -1,23 +1,53 @@
+import {useEffect,useLayoutEffect,useRef,type MouseEvent,type RefObject} from 'react';
 import {routeHref,type Route} from './model';
-import {esBormeEvidence,esBormeMode} from './es-borme-registered-office';
+import {esBormeAppointmentEvidence,esBormeEvidence,esBormeMode,esBormeNoticeQuery} from './es-borme-registered-office';
 
+type NoticeDrill={sheetRoute:string;noticeRoute:string;noticeNumber:string;visitedNotice:boolean};
+type RememberNotice=(event:MouseEvent<HTMLAnchorElement>,href:string,noticeNumber:string,direction:'drill'|'return')=>void;
+const inSearch=()=>Boolean(document.activeElement?.closest('[role="search"]'));
 const DateText=({date}:{date:string})=><time dateTime={date}>{date}</time>;
 
 export function EsBormeRegisteredOffice({route}:{route:Route}){
   const mode=esBormeMode(route);
-  if(mode==='none')return null;
   const entry=mode==='entry';
   const view=esBormeEvidence(route);
+  const appointments=esBormeAppointmentEvidence(route);
+  const currentRoute=routeHref(route);
+  const exactNumber=appointments?.exactNotice?appointments.notices[0].noticeNumber:undefined;
+  const sheetView=appointments?.key==='full-sheet';
+  const drill=useRef<NoticeDrill|null>(null);
+  const disclosure=useRef<HTMLDetailsElement>(null);
+  const noticeLinks=useRef(new Map<string,HTMLAnchorElement>());
+  const remember:RememberNotice=(event,href,noticeNumber,direction)=>{
+    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    drill.current=direction==='drill'
+      ?{sheetRoute:currentRoute,noticeRoute:href,noticeNumber,visitedNotice:false}
+      :{sheetRoute:href,noticeRoute:currentRoute,noticeNumber,visitedNotice:true};
+  };
+  useLayoutEffect(()=>{
+    const remembered=drill.current;
+    if(!remembered)return;
+    if(currentRoute===remembered.noticeRoute&&exactNumber===remembered.noticeNumber){
+      remembered.visitedNotice=true;
+    }else if(currentRoute===remembered.sheetRoute&&sheetView&&remembered.visitedNotice&&!inSearch()){
+      if(disclosure.current)disclosure.current.open=true;
+      noticeLinks.current.get(remembered.noticeNumber)?.focus();
+      remembered.visitedNotice=false;
+    }else{
+      drill.current=null;
+    }
+  },[currentRoute,exactNumber,sheetView]);
+  if(mode==='none')return null;
   return <section className="ledger" aria-labelledby="es-borme-title">
     <p className="kicker">SUPPORTING SOURCE EVIDENCE · NOT IN PUBLISHED COUNTS</p>
     <h2 id="es-borme-title">Spain historical registered-office evidence</h2>
-    {entry?<p>Read one historical Barcelona registry correction, as recorded and published.</p>:
+    {entry?<p>Read the historical Barcelona registry correction and, separately, selected corporate notices.</p>:
       <p>Search matches selected displayed registry fields literally. This source is separate from published findings, totals, maps and exports.</p>}
     <p><a href={routeHref({...route,jurisdiction:entry?'ES':'',record:''})}>
       {entry?'View Spain registered-office evidence':'Return to all evidence jurisdictions'}
     </a></p>
-    {!entry&&(!view?<p className="empty">No selected Spanish registry evidence matches this search. This does not establish that other records are absent.</p>:
-      <article className="catalogue-reader" aria-labelledby="es-borme-company">
+    {!entry&&!view&&!appointments&&<p className="empty">No selected Spanish registry evidence matches this search. This does not establish that other records are absent.</p>}
+    {!entry&&view&&<article className="catalogue-reader" aria-labelledby="es-borme-company">
         <h3 id="es-borme-company">{view.historicalObservation.legalNameAsFiled}</h3>
         <dl>
           <dt>Registry</dt><dd>{view.historicalObservation.registry}, Spain</dd>
@@ -47,6 +77,51 @@ export function EsBormeRegisteredOffice({route}:{route:Route}){
         })}
         <p>The recorded and publication dates are not dates of legal effect. This does not establish a current address, a physical or operating site, current legal status, ownership, a trading partner or trade activity.</p>
         <p>Adapted facts, not an official gazette reproduction. <a href={view.publisherHomepage} target="_blank" rel="noreferrer">{view.attribution}</a>.</p>
-      </article>)}
+      </article>}
+    {appointments&&<EsBormeAppointments key={appointments.key} view={appointments} route={route}
+      disclosure={disclosure} noticeLinks={noticeLinks} remember={remember}/>}
   </section>;
+}
+
+function EsBormeAppointments({view,route,disclosure,noticeLinks,remember}:{
+  view:NonNullable<ReturnType<typeof esBormeAppointmentEvidence>>;
+  route:Route;
+  disclosure:RefObject<HTMLDetailsElement|null>;
+  noticeLinks:RefObject<Map<string,HTMLAnchorElement>>;
+  remember:RememberNotice;
+}){
+  const heading=useRef<HTMLHeadingElement>(null);
+  useEffect(()=>{
+    if(view.exactNotice&&!inSearch())heading.current?.focus();
+  },[view.exactNotice]);
+  const byQuery=(q:string)=>routeHref({...route,q,record:''});
+  const returnHref=byQuery(view.sheet);
+  return <details className="catalogue-reader" open={view.exactNotice} ref={disclosure}>
+    <summary>Review separate corporate appointment notices</summary>
+    <section aria-labelledby="es-borme-appointment-heading">
+      <h3 id="es-borme-appointment-heading" ref={heading} tabIndex={-1}>Spanish corporate notices, not office records</h3>
+      <p>{view.company} · {view.registry} · sheet {view.sheet}. These selected notices are separate from the historical office correction and do not cover the full register history.</p>
+      {view.exactNotice&&<p><a href={returnHref} onClick={event=>remember(event,returnHref,view.notices[0].noticeNumber,'return')}>
+        Return to the selected notices for sheet {view.sheet}</a></p>}
+      {view.notices.map(n=>{
+        const href=byQuery(esBormeNoticeQuery(n.noticeNumber));
+        return <section key={n.noticeNumber} aria-labelledby={`es-borme-appointment-${n.noticeNumber}`}>
+        <h4 id={`es-borme-appointment-${n.noticeNumber}`}>Gazette notice {n.noticeNumber}</h4>
+        <dl>
+          <dt>Notice class as filed</dt><dd>{n.eventClassAsFiled} (appointments)</dd>
+          <dt>Recorded date as filed</dt><dd><DateText date={n.recordedOn}/></dd>
+          <dt>Gazette publication</dt><dd><DateText date={n.publishedOn}/></dd>
+          <dt>Gazette locator</dt><dd>{n.cve}, issue {n.issue}, printed page {n.printedPage}, PDF page {n.pdfPage}, I/A {n.registerEntryNumber}.</dd>
+        </dl>
+        {!view.exactNotice&&<p><a href={href} onClick={event=>remember(event,href,n.noticeNumber,'drill')} ref={link=>{
+          if(link)noticeLinks.current.set(n.noticeNumber,link);
+          else noticeLinks.current.delete(n.noticeNumber);
+        }}>View only notice {n.noticeNumber}</a></p>}
+      </section>;})}
+      <p>These notices document the published notice class and dates, not an officer’s identity or tenure. They do not show legal-effect dates, office moves, locations, operations, ownership, group links, or trade.</p>
+      <p>Source: {view.publisher}. Originals checked on <DateText date={view.capturedOnUtc}/> (UTC). A separate last-update date was not verified. Adapted facts only; no original documents reproduced.</p>
+      <p><a href={view.publisherHomepage} target="_blank" rel="noreferrer">{view.attribution}</a>{' · '}
+        <a href={view.reuseTermsUrl} target="_blank" rel="noreferrer">Read AEBOE reuse terms (new tab)</a>.</p>
+    </section>
+  </details>;
 }
