@@ -39,11 +39,21 @@ export function AtlasRenderer({mapFirst=false,...props}:AtlasMapProps&{mapFirst?
     });
     return ()=>{active=false;};
   },[useOffline,Detailed]);
+  const reloadRequired=bundleFailed&&!localOnly;
+  const switchMode=()=>{
+    if(useOffline){
+      store(false);
+      if(reloadRequired){window.location.reload();return;}
+      setOffline(false);setFailure('');setBundleFailed(onlineBundleUnavailable);
+    }else{store(true);setOffline(true);}
+  };
+  // Keep one native control across mode and failure states so the user's
+  // keyboard focus stays on their map choice when the renderer changes.
   const modeControl=<div className="atlas-renderer-switch">
-      {useOffline?<><span aria-live="polite">{localOnly?'Bundled settlement-context view':bundleFailed?'Detailed basemap could not load; showing bundled geography.':failure||'Offline basemap · bundled geography'}</span>
-        {bundleFailed&&!localOnly?<button type="button" onClick={()=>{store(false);window.location.reload();}}>Reload to try detailed online map</button>:
-          <button type="button" disabled={localOnly} onClick={()=>{store(false);setOffline(false);setFailure('');setBundleFailed(onlineBundleUnavailable);}}>Use detailed online map</button>}</>:
-        <button type="button" onClick={()=>{store(true);setOffline(true);}}>Use offline map</button>}
+      {useOffline&&<span aria-live="polite">{localOnly?'Bundled settlement-context view':bundleFailed?'Detailed basemap could not load; showing bundled geography.':failure||'Offline basemap · bundled geography'}</span>}
+      <button type="button" disabled={localOnly} onClick={switchMode}>
+        {!useOffline?'Use offline map':reloadRequired?'Reload to try detailed online map':'Use detailed online map'}
+      </button>
     </div>;
   return <>
     {!mapFirst&&modeControl}
