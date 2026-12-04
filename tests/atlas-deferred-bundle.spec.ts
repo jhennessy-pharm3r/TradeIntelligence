@@ -187,3 +187,50 @@ test('choosing offline during a pending chunk keeps exact dated France evidence 
     unblock();
   }
 });
+
+for(const width of [320,1440])test(`Atlas mode keeps keyboard focus and scoped evidence at ${width}px`,async({page,context,baseURL})=>{
+  test.setTimeout(60000);
+  await page.setViewportSize({width,height:900});
+  const network=await observe(context,baseURL!,undefined,true);
+  const atlas=atlasAt(page);
+  const offline=atlas.getByRole('button',{name:'Use offline map',exact:true});
+  const online=atlas.getByRole('button',{name:'Use detailed online map',exact:true});
+  const key=width===320?'Enter':'Space';
+  const loaded=async()=>{
+    const map=detailedAt(page);
+    await expect(map).toHaveAttribute('data-atlas-ready','true',{timeout:35000});
+    await expect(map).toHaveAttribute('data-atlas-tiles-ready','true');
+    await expect.poll(async()=>Number(await map.getAttribute('data-atlas-visible-vector-features'))).toBeGreaterThan(0);
+  };
+  await page.goto(atlasRoute);
+  await loaded();
+  const goOffline=async()=>{
+    await offline.focus();
+    await page.keyboard.press(key);
+    await expect(online).toBeFocused({timeout:1500});
+    await expectBundled(page);
+    await expect(page).toHaveURL(atlasRoute);
+  };
+  await goOffline();
+  await page.keyboard.press('Tab');
+  await expect(atlas.getByRole('searchbox',{name:'Search atlas evidence'})).toBeFocused();
+  await online.focus();
+  await page.keyboard.press(key);
+  await expect(offline).toBeFocused({timeout:1500});
+  await loaded();
+  await goOffline();
+  const offlineTraffic=network.outside.length;
+  await expectFrenchEvidence(page);
+  const source=atlas.getByRole('link',{name:'Read atlas evidence for fda-facility-3001573851',exact:true});
+  await source.press('Enter');
+  await expect(page).toHaveURL(/record=fda-facility-3001573851/);
+  await expect(page.getByRole('heading',{name:'Diagnostica Stago - Gennevilliers',exact:true})).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL(atlasRoute);
+  await expect(source).toBeFocused();
+  await expectBundled(page);
+  await expect(online).toBeVisible();
+  expect(await page.evaluate(()=>localStorage.getItem('pharm3r-atlas-mode'))).toBe('offline');
+  expect(network.outside.length).toBe(offlineTraffic);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+});
