@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "primaryRoute": "#/products",
+  "primaryEntry": "src/ProductRegisterCoverage.tsx",
+  "interpretation": "Semantic primary readers, not every static consumer. Analytics and Atlas context use existing projections without owning new records.",
+  "inputs": [
+    {
+      "path": "lanes/d-j-it-rdm-instruments/runtime.json",
+      "role": "supporting projection",
+      "sha256": "b31d34563b2a406cd03456bc9af4582e833996759f98c03b87579ed5d403227e",
+      "directRuntimeConsumer": "src/product-register-coverage.ts"
+    },
+    {
+      "path": "lanes/d-j-it-rdm-instruments/receipt.json",
+      "role": "source-only replay receipt",
+      "sha256": "6991678cd75eda966bef8f240fac891a5c2cc5f89bdf30f1797de7f72848f386",
+      "directRuntimeConsumer": null
+    },
+    {
+      "path": "lanes/d-j-i-canada-reader/runtime.json",
+      "role": "runtime detail companion",
+      "sha256": "2a4c7700fb03dd239a02f8435eb279f1dc47f83d1cdd7cbd12e7b9136f52148a",
+      "directRuntimeConsumer": "src/canada-mdall-equipment.ts"
+    },
+    {
+      "path": "lanes/d-j-i-canada-instruments-reader/runtime.json",
+      "role": "runtime detail companion",
+      "sha256": "2d3f5c9d452b4486ae21a301f17442b778ee152e353cc398b61d7c1022a70e93",
+      "directRuntimeConsumer": "src/canada-mdall-equipment.ts"
+    },
+    {
+      "path": "lanes/d-j-ca-mdall/receipt.json",
+      "role": "source-only replay receipt",
+      "sha256": "33ce9582bd88929c5b970c7aecd752bc3c1b37142939e888f2789bf31a21000e",
+      "directRuntimeConsumer": null
+    },
+    {
+      "path": "lanes/d-j-ca-mdall-other-equipment/receipt.json",
+      "role": "source-only replay receipt",
+      "sha256": "9a687e70139eae61b56b082dc9c8fa1926a5c42e247d2a88f76803dc4f740ee8",
+      "directRuntimeConsumer": null
+    },
+    {
+      "path": "lanes/d-j-ca-mdall-canonical/admission.json",
+      "role": "canonical admission projection",
+      "sha256": "0e7b51e88536e67a07c5560ea2205230e1ce2a89043158a1450434268e8bcc56",
+      "directRuntimeConsumer": "src/mdall-policy.ts"
+    },
+    {
+      "path": "lanes/d-j-tfda-instruments/runtime.json",
+      "role": "supporting projection",
+      "sha256": "c557036857feb3690fa5f70fc4651db162c45e4f96a078343f404a39ea0ac306",
+      "directRuntimeConsumer": "src/tfda-instrument-evidence.ts"
+    },
+    {
+      "path": "lanes/d-j-tfda-instruments/receipt.json",
+      "role": "source-only replay receipt",
+      "sha256": "c417194c2526c432f62fca657f53f2dc915e5e586175e082515b98eabac241a3",
+      "directRuntimeConsumer": null
+    }
+  ],
+  "canonicalMdallSlice": {
+    "path": "public/data/release.json",
+    "sha256OfOrderedIdentityAndProof": "ca5b6d2027716da72950e02f37ccdde9b70f1bb97b9bf3392dbdf2323a02a116"
+  },
+  "cohorts": [
+    {
+      "jurisdiction": "IT",
+      "reader": "src/AdministrativeInstrumentRegister.tsx",
+      "ownership": "Supporting Products analytics export only; excluded from canonical Evidence export.",
+      "exportScopes": {
+        "productAnalytics": "supporting",
+        "canonicalEvidence": "excluded"
+      },
+      "roles": "Manufacturer as filed, type 1; initial notification completed is not licence issue or effective date.",
+      "provenance": {
+        "licenceUrl": "https://www.dati.gov.it/iodl/2.0/",
+        "reportDate": "2026-11-30",
+        "capturedOn": "2026-12-02"
+      },
+      "key": "Register type × RDM number",
+      "rows": [
+        {
+          "id": "1/1836853"
+        },
+        {
+          "id": "1/1836909"
+        },
+        {
+          "id": "1/2172798"
+        },
+        {
+          "id": "1/2175008"
+        },
+        {
+          "id": "1/2175010"
+        },
+        {
+          "id": "1/2294393"
+        },
+        {
+          "id": "1/2506197"
+        },
+        {
+          "id": "1/2506205"
+        },
+        {
+          "id": "1/2829263"
+        },
+        {
+          "id": "1/2829266"
+        }
+      ],
+      "coverage": {
+        "instrumentKeys": 10
+      }
+    },
+    {
+      "jurisdiction": "CA",
+      "reader": "src/CanadaEquipmentEvidence.tsx",
+      "ownership": "Source detail companions to existing canonical claims; no additional export rows.",
+      "exportScopes": {
+        "productAnalytics": "canonical",
+        "canonicalEvidence": "same admitted pairs once"
+      },
+      "roles": "Company ID as filed on parent licence; device and parent dates are separate.",
+      "provenance": {
+        "licenceUrl": "https://open.canada.ca/open-government-licence-canada",
+        "firstReceiptCapturedOn": "2026-12-02",
+        "secondReceiptCapturedOn": "2026-12-02"
+      },
+      "key": "Parent licence × internal device ID",
+      "rows": [
+        {
+          "id": "14320/1007616",
+          "existingCanonicalClaimId": "product-ca-mdall-14320-1007616"
+        },
+        {
+          "id": "14320/546856",
+          "existingCanonicalClaimId": "product-ca-mdall-14320-546856"
+        },
+        {
+          "id": "14329/550269",
+          "existingCanonicalClaimId": "product-ca-mdall-14329-550269"
+        },
+        {
+          "id": "14329/591477",
+          "existingCanonicalClaimId": "product-ca-mdall-14329-591477"
+        },
+        {
+          "id": "63771/240324",
+          "existingCanonicalClaimId": "product-ca-mdall-63771-240324"
+        },
+        {
+          "id": "69138/217551",
+          "existingCanonicalClaimId": "product-ca-mdall-69138-217551"
+        },
+        {
+          "id": "69138/812253",
+          "existingCanonicalClaimId": "product-ca-mdall-69138-812253"
+        },
+        {
+          "id": "72389/225745",
+          "existingCanonicalClaimId": "product-ca-mdall-72389-225745"
+        },
+        {
+          "id": "81122/540434",
+          "existingCanonicalClaimId": "product-ca-mdall-81122-540434"
+        },
+        {
+          "id": "82155/531221",
+          "existingCanonicalClaimId": "product-ca-mdall-82155-531221"
+        },
+        {
+          "id": "83441/543568",
+          "existingCanonicalClaimId": "product-ca-mdall-83441-543568"
+        },
+        {
+          "id": "97027/812253",
+          "existingCanonicalClaimId": "product-ca-mdall-97027-812253"
+        }
+      ],
+      "coverage": {
+        "pairs": 12,
+        "parentLicences": 9,
+        "distinctDeviceIds": 11,
+        "firstReceiptCompanions": 4,
+        "secondReceiptCompanions": 8
+      }
+    },
+    {
+      "jurisdiction": "TW",
+      "reader": "src/TfdaInstrumentEvidence.tsx",
+      "ownership": "Supporting Products analytics export only; excluded from canonical Evidence export.",
+      "exportScopes": {
+        "productAnalytics": "supporting",
+        "canonicalEvidence": "excluded"
+      },
+      "roles": "Manufacturer as filed; reported issue date and archive/capture dates are separate.",
+      "provenance": {
+        "licenceUrl": "https://data.gov.tw/license",
+        "archivePackagingDate": "2026-11-30",
+        "capturedOn": "2026-12-02"
+      },
+      "key": "Complete printed licence ID (prefix and suffix)",
+      "rows": [
+        {
+          "id": "衛署醫器輸字第020967號"
+        },
+        {
+          "id": "衛署醫器輸字第020970號"
+        },
+        {
+          "id": "衛署醫器輸字第024009號"
+        },
+        {
+          "id": "衛部醫器輸字第025849號"
+        },
+        {
+          "id": "衛部醫器輸字第028469號"
+        },
+        {
+          "id": "衛部醫器輸字第033286號"
+        }
+      ],
+      "coverage": {
+        "licenceIds": 6,
+        "sourceRowLocators": 12
+      }
+    }
+  ],
+  "limits": [
+    "Do not sum unlike grains or count source companion and canonical views twice.",
+    "Tracked reviewed inputs only; no new publisher capture, disclosure, rule or equipment/source changes.",
+    "No cross-jurisdiction identity, material detail, authorization, commercial or site/partner inference."
+  ]
+}
