@@ -29,24 +29,32 @@ jobs:
           path: prior-evidence
       - name: Capture all four corrected FDA cohorts and only 29 unresolved NLM pairs
         run: python3 scripts/replay-stago-udi-full-cohort.py --prior prior-evidence/udi-receipt.json --max-seconds 720 --output original-evidence/udi-receipt.json
-      - name: Log counts only for the held audit receipt
-        if: always()
+      - name: Summarize the held audit without exposing row projections
+        if: ${{ always() && !cancelled() }}
         run: |
           python3 - <<'PY'
-          import json,pathlib
+          import hashlib,json,pathlib
           p=pathlib.Path("original-evidence/udi-receipt.json")
           if not p.is_file():
-              print("No reviewed capture receipt was produced")
+              print("No held capture receipt was produced")
               raise SystemExit(0)
-          obj=json.loads(p.read_bytes())
+          raw=p.read_bytes()
+          obj=json.loads(raw)
           coverage=obj["coverage"]
-          assert coverage["admitted"]==0 and len(obj["rows"])==162
-          print("Rows held:",len(obj["rows"]),"Admitted:",coverage["admitted"])
+          count_keys=("seedPairs","priorNlmExactPairsPreserved","additionalNlmExactPairs","combinedNlmExactPairs","admitted")
+          counts={k:coverage[k] for k in count_keys}
+          assert all(type(n) is int and 0<=n<=162 for n in counts.values())
+          assert counts["admitted"]==0 and counts["seedPairs"]==162 and len(obj["rows"])==162
+          assert counts["combinedNlmExactPairs"]==counts["priorNlmExactPairsPreserved"]+counts["additionalNlmExactPairs"]
+          summary={"schemaVersion":obj["schemaVersion"],"heldReceiptSha256":hashlib.sha256(raw).hexdigest(),
+                   "plannedSelectorsAttempted":obj["plannedSelectorsAttempted"],"coverage":counts}
+          pathlib.Path("original-evidence/udi-counts-only.json").write_text(json.dumps(summary,indent=2)+"\n",encoding="utf-8")
+          print("Held scope:",counts["seedPairs"],"Admitted:",counts["admitted"])
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
+        if: ${{ always() && !cancelled() }}
         with:
-          name: stago-full-udi-source-receipt
-          path: original-evidence/udi-receipt.json
-          if-no-files-found: error
+          name: stago-full-udi-counts-only
+          path: original-evidence/udi-counts-only.json
+          if-no-files-found: ignore
           retention-days: 14

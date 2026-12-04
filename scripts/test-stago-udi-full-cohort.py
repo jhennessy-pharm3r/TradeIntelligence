@@ -4,7 +4,7 @@ m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 KEY="39140ace-225f-4e9b-8de2-d3862f13b489"
 class Tests(unittest.TestCase):
  def test_primary_not_package_and_omits_protected_fields(self):
-    r={"record_key":KEY,"identifiers":[{"type":"Package","id":"0002"},{"type":"Primary","id":"0001"}],"company_name":"A","brand_name":"B","product_codes":[{"code":"DAP"}],"premarket_submissions":[{"submission_number":"K000001","supplement_number":"000"}],"gmdn_terms":[{"definition":"PROTECTED"}],"customer_contacts":["PRIVATE"]}
+    r={"public_device_record_key":KEY,"identifiers":[{"type":"Package","id":"0002"},{"type":"Primary","id":"0001"}],"company_name":"A","brand_name":"B","product_codes":[{"code":"DAP"}],"premarket_submissions":[{"submission_number":"K000001","supplement_number":"000"}],"gmdn_terms":[{"definition":"PROTECTED"}],"customer_contacts":["PRIVATE"]}
     p=m.openfda_projection(r)
     self.assertEqual(p["di"],"0001");self.assertEqual(p["submissions"],[{"number":"K000001","supplement":"000"}]);self.assertNotIn("PROTECTED",str(p));self.assertNotIn("PRIVATE",str(p))
     r["identifiers"]=r["identifiers"][:1]
@@ -51,8 +51,11 @@ class Tests(unittest.TestCase):
     p=m.openfda_projection(r)
     self.assertEqual(p["key"],KEY);self.assertEqual(p["keySourceField"],"public_device_record_key");self.assertIs(p["premarketExempt"],False)
     r["record_key"]="b9140ace-225f-4e9b-8de2-d3862f13b489"
-    p=m.openfda_projection(r)
-    self.assertEqual(p["key"],KEY);self.assertEqual(p["alternateRecordKey"],r["record_key"])
+    with self.assertRaisesRegex(ValueError,"conflicting undocumented UUID"):m.openfda_projection(r)
+    with self.assertRaisesRegex(ValueError,"invalid documented primary pair"):m.openfda_projection({**r,"public_device_record_key":None,"record_key":KEY})
+    r["record_key"]="162"
+    self.assertEqual(m.openfda_projection(r)["key"],KEY)
+    self.assertNotIn("alternateRecordKey",m.openfda_projection(r))
     self.assertIsNone(m.bool_field("unknown"))
  def test_checkpoint_retains_first_selector_and_budget_stops_before_second(self):
     import copy
@@ -65,6 +68,32 @@ class Tests(unittest.TestCase):
     self.assertEqual(saved[0]["nlmSelectorProjections"]["di"]["di"],"0001")
     self.assertEqual(row["nlmStatus"],"partial-selector-review")
     self.assertEqual(row["nlmSelectorErrors"]["record_key"]["kind"],"capture-budget-exhausted")
+ def test_malformed_nlm_shape_is_held_after_preserving_valid_selector(self):
+    good={"gudid":{"device":{"publicDeviceRecordKey":KEY,"identifiers":{"identifier":{"deviceId":"0001","deviceIdType":"Primary"}}}}}
+    for bad in [{"gudid":{"device":["NOT-FOR-OUTPUT"]}},{"gudid":{"device":{"identifiers":{"identifier":["NOT-FOR-OUTPUT"]}}}}]:
+        get=lambda url,q: (bad if "record_key" in q else good,{"sha256":"fixture"})
+        result,stop=m.capture_nlm_pair({"di":"0001","key":KEY},get,lambda _:None)
+        self.assertFalse(stop);self.assertEqual(result["nlmStatus"],"partial-selector-review")
+        self.assertEqual(result["nlmSelectorErrors"],{"record_key":{"kind":"ValueError"}})
+        self.assertEqual(result["nlmSelectorProjections"]["di"]["di"],"0001")
+        self.assertNotIn("NOT-FOR-OUTPUT",str(result))
+ def test_nlm_packages_unit_of_use_and_other_are_distinct(self):
+    payload={"gudid":{"device":{"publicDeviceRecordKey":KEY,"identifiers":{"identifier":[
+      {"deviceId":"0001","deviceIdType":"Primary"},
+      {"deviceId":"0002","deviceIdType":"Unit of Use","pkgQuantity":15},
+      {"deviceId":"0003","deviceIdType":"Package","pkgQuantity":2,"containsDINumber":"0001"},
+      {"deviceId":"0004","deviceIdType":"UNKNOWN"}]}}}}
+    r=m.nlm_projection(payload)
+    self.assertEqual(r["unitOfUseIdentifiers"],[{"di":"0002","type":"Unit of Use"}])
+    self.assertEqual(r["packageIdentifiers"],[{"di":"0003","type":"Package","containsDI":"0001","status":None,"quantity":2}])
+    self.assertEqual(r["unclassifiedNonprimaryCount"],1);self.assertNotIn("0004",str(r))
+ def test_attempts_finished_is_not_a_coverage_result(self):
+    seed=[{"ordinal":1,"di":"0001","key":KEY,"labeler":"A"}]
+    v=m.make_payload(seed,[],[],{},None,[1],True,None)
+    self.assertEqual(v["schemaVersion"],3)
+    self.assertTrue(v["plannedSelectorsAttempted"])
+    self.assertEqual(v["coverage"]["combinedNlmExactPairs"],0)
+    self.assertEqual(v["coverage"]["admitted"],0)
  def test_checkpoint_is_atomic_and_prior_receipt_is_hash_bound(self):
     import tempfile,json
     with tempfile.TemporaryDirectory() as folder:
