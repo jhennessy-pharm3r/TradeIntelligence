@@ -4,7 +4,7 @@ import {administrativeRegisterView,type AdministrativeInstrumentRegister as Regi
 import './administrative-instrument-register.css';
 
 export function AdministrativeInstrumentRegister({register,route,coverageNote}:{register:Register;route:Route;coverageNote?:ReactNode}){
-  const view=administrativeRegisterView(register,route);
+  const view=administrativeRegisterView(register,route,route.jurisdiction);
   if(view.mode==='none')return null;
   const id='instrument-register-'+register.jurisdiction.toLowerCase();
   return <section className="ledger administrative-instrument-register" aria-labelledby={id+'-title'}>

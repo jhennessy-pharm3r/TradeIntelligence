@@ -31,11 +31,29 @@ test('Italian reader keeps exact type and number, original reported dates and so
   }
 });
 
-test('generic view does not join same labels or accept numeric-only, accessory, or other country records',()=>{
+test('generic view does not join same labels or accept wrong type, accessory, or other country records',()=>{
   assert.deepEqual(rows('ST GENESIA').map(r=>r.registerKey),['1/2172798','1/2294393']);
   assert.equal(rows('1/2294393')[0].reportedDate,'2022-09-02');
-  for(const q of ['2294393','2/2294393','1/2506284','CAP PIERCING','compact max 3'])assert.deepEqual(rows(q),[]);
+  for(const q of ['2/2294393','1/2506284','CAP PIERCING','compact max 3'])assert.deepEqual(rows(q),[]);
   for(const patch of [{jurisdiction:'TW'},{page:'evidence'},{record:'other'}])
     assert.deepEqual(administrativeRegisterView(cohort,{...route,...patch}),{mode:'none'});
   assert.deepEqual(administrativeRegisterView(cohort,{...route,jurisdiction:''}),{mode:'entry'});
+});
+
+
+test('Italy UI search opts in to the printed RDM without changing exact-key defaults',()=>{
+  const search=q=>administrativeRegisterView(cohort,{...route,q},route.jurisdiction).rows;
+  assert.equal(new Set(rows('').map(row=>row.identifierAsFiled)).size,10);
+  for(const row of rows('')){
+    assert.deepEqual(search(row.identifierAsFiled),rows(row.registerKey));
+    assert.deepEqual(rows(row.identifierAsFiled),[],'Bare RDM is not an ownership or detail key');
+  }
+  for(const q of ['217279','72172798','21727980','2172798x','x2172798','02172798','2/2172798'])
+    assert.deepEqual(search(q),[]);
+  // Across RDM types, both reviewed rows (if ever present) remain distinct.
+  const row=rows('1/2172798')[0], otherType={...row,typeAsFiled:'2',registerKey:'2/2172798'};
+  const multiType={...cohort,records:[row,otherType]};
+  assert.deepEqual(administrativeRegisterView(multiType,{...route,q:'2172798'},'IT').rows,[row,otherType]);
+  assert.deepEqual(administrativeRegisterView(multiType,{...route,q:'2/2172798'}).rows,[otherType]);
+  assert.deepEqual(administrativeRegisterView({...multiType,jurisdiction:'BR'},{...route,jurisdiction:'BR',q:'2172798'},'BR').rows,[]);
 });

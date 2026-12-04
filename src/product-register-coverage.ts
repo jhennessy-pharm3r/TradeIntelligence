@@ -12,7 +12,7 @@ type Stamp={label:string;value:string};
 type Definition={
   jurisdiction:RegisterJurisdiction;country:string;entry:string;dataset:string;grain:string;
   singular:string;plural:string;limit:string;
-  project:(route:Route)=>{count:number;publisher:string;stamps:Stamp[]}|undefined;
+  project:(route:Route,explicitJurisdiction:string)=>{count:number;publisher:string;stamps:Stamp[]}|undefined;
 };
 
 const registers:Definition[]=[
@@ -41,8 +41,8 @@ const registers:Definition[]=[
     dataset:italy.datasetTitle,grain:'One device identifier and reported type pair',
     singular:'type-and-identifier record',plural:'type-and-identifier records',
     limit:'Initial notification is not licence issue, approval or current availability.',
-    project:route=>{
-      const v=administrativeRegisterView(italy,route);
+    project:(route,explicitJurisdiction)=>{
+      const v=administrativeRegisterView(italy,route,explicitJurisdiction);
       return v.mode==='supporting'?{count:v.rows.length,publisher:italy.publisher,
         stamps:[{label:'Source report date',value:italy.sourceReportDate},{label:'Original captured (UTC)',value:italy.retrievedOn}]}:undefined;
     }
@@ -64,7 +64,7 @@ export function productRegisterCoverage(route:Route){
   return registers.flatMap(({project,...record})=>{
     if(route.jurisdiction&&route.jurisdiction!==record.jurisdiction)return [];
     const target={...route,jurisdiction:record.jurisdiction};
-    const baseline=project({...target,q:''}),matching=project(target);
+    const baseline=project({...target,q:''},route.jurisdiction),matching=project(target,route.jurisdiction);
     if(!baseline||!matching)return [];
     return [{...record,source:baseline.publisher,stamps:baseline.stamps,
       reviewed:baseline.count,inView:matching.count,target}];
