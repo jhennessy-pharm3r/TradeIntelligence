@@ -123,7 +123,10 @@ test('the BIOCYTEX reader uses only the allowlisted registry projection and neve
       ({siret,registryRole,registryCreationDate,administrativeState,registryClosureDate})),
     originals:packet.originals.map(({requestKey,locator,sha256,bytes})=>({requestKey,locator,sha256,bytes})),
   });
-  assert.deepEqual(frSireneAdditionalLegalUnits,[{siren:'347897985',legalName:'BIOCYTEX'},{siren:'304578438',legalName:'AGRO BIO'}]);
+  assert.deepEqual(frSireneAdditionalLegalUnits,[
+    {siren:'347897985',legalName:'BIOCYTEX'},{siren:'304578438',legalName:'AGRO BIO'},
+    {siren:'841025711',legalName:'STAGO BIOCARE'},
+  ]);
   assert.doesNotMatch(JSON.stringify(projection),/registeredMunicipality|ALLAUCH|MARSEILLE|search\?q=/);
   const all=frSireneReaderEvidence({...route,q:legalUnit.siren});
   assert.deepEqual([all.totals.total,all.totals.open,all.totals.closed],[3,1,2]);
@@ -194,4 +197,52 @@ test('AGRO BIO adds only the two exact administrative identities and no publishe
     assert.equal(frSireneReaderEvidence({...route,q:'30457843800018',...x}),undefined);
   assert.equal(frSireneReaderEvidence(route).legalUnit.siren,'305151409');
   assert.equal(frSireneReaderEvidence({...route,q:'347897985'}).rows.length,3);
+});
+
+
+test('STAGO BIOCARE is one exact France-scoped administrative seat, not a canonical, procurement or map join',async()=>{
+  const checked=load('../lanes/c02-biocare-sirene-denominator/receipt.json');
+  assert.equal(createHash('sha256').update(checked).digest('hex'),'0179acf7d78915f518db354372ff6e0ee1acc6a55432589ca2923efa2d723ac9');
+  const packet=JSON.parse(checked);
+  const projection=JSON.parse(load('../src/fr-sirene-biocare.runtime.json'));
+  const {frSireneReaderEvidence}=await import('../src/fr-sirene-establishments.ts');
+  const {frBanAtlasRows}=await import('../src/atlas/fr-ban-address-atlas.ts');
+  const {mdallReleaseWithSameCompanyWitness}=await import('../src/mapped-business-address.ts');
+  const {schemaVersion,capturedOnUtc,dataset,apiAccessTerms,legalUnit:u,establishmentUpdateTimestampFromMatchingRecord}=packet;
+  const legalUnit={siren:u.siren,name:u.legalName,registryEstablishments:u.registryEstablishments,
+    administrativelyOpen:u.administrativelyOpen,administrativelyClosed:u.administrativelyClosed,
+    opposition_diffusion_commerciale:u.opposition_diffusion_commerciale,updateFieldsAsSupplied:u.updateFieldsAsSupplied};
+  assert.deepEqual(projection,{schemaVersion,capturedOnUtc,dataset,apiAccessTerms,legalUnit,
+    establishmentUpdateTimestampFromMatchingRecords:establishmentUpdateTimestampFromMatchingRecord,
+    establishments:packet.establishments.map(({siret,registryRole,registryCreationDate,administrativeState,registryClosureDate})=>
+      ({siret,registryRole,registryCreationDate,administrativeState,registryClosureDate})),
+    originals:packet.originals.map(({requestKey,locator,sha256,bytes})=>({requestKey,locator,sha256,bytes})),
+  });
+  assert.doesNotMatch(JSON.stringify(projection),/municipality|naf|address|BOAMP|search\?q=|latitude|longitude/i);
+  for(const q of ['841025711','84102571100018',' STAGO BIOCARE ']){
+    const v=frSireneReaderEvidence({...route,q});
+    assert.equal(v.legalUnit.siren,'841025711');
+    assert.deepEqual([v.totals.total,v.totals.open,v.totals.closed,v.totals.asOf],[1,1,0,'2026-12-04']);
+    assert.deepEqual(v.totals.legalUnitSourceFields,{...u.updateFieldsAsSupplied,opposition_diffusion_commerciale:true});
+    assert.equal(v.rows.length,1);
+    const [{row,source,snapshot}]=v.rows;
+    assert.deepEqual([row.siret,row.registryType,row.registryCreationDate,snapshot.state,snapshot.closureDate],
+      ['84102571100018','registered_seat','2018-06-29','A',null]);
+    assert.equal(row.registryMunicipalityLabel,'');
+    assert.equal(row.activityCode,undefined);
+    assert.equal(source.url,undefined);
+    assert.equal(source.indexedAuditPage,undefined);
+  }
+  const own={...route,q:'84102571100018'};
+  assert.deepEqual(selectClaims(release,own),[]);
+  assert.deepEqual(evidenceExportRows(release,{...own,page:'evidence'}),[]);
+  assert.deepEqual(frBanAtlasRows(own,mdallReleaseWithSameCompanyWitness),[]);
+  assert.equal(frSireneEvidence(own).rows.length,0);
+  for(const q of ['84102571100019','8410257110001','84102571','00018','BIOCARE','2018-06-29'])
+    assert.ok(frSireneReaderEvidence({...route,q}).rows.every(x=>x.row.siret!=='84102571100018'),q);
+  for(const x of [{jurisdiction:'GB'},{jurisdiction:''},{record:'84102571100018'},{page:'evidence'},{page:'partners'}])
+    assert.equal(frSireneReaderEvidence({...own,...x}),undefined);
+  assert.equal(frSireneReaderEvidence(route).rows.length,13);
+  assert.equal(frSireneReaderEvidence({...route,q:'347897985'}).rows.length,3);
+  assert.equal(frSireneReaderEvidence({...route,q:'304578438'}).rows.length,2);
 });

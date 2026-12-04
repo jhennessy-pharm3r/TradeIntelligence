@@ -3,6 +3,7 @@ import extra from './fr-sirene-seat-secondary.runtime.json' with {type:'json'};
 import denominator from '../lanes/c02-fr-sirene-denominator/receipt.json' with {type:'json'};
 import biocytex from './fr-sirene-biocytex.runtime.json' with {type:'json'};
 import agrobio from './fr-sirene-agrobio.runtime.json' with {type:'json'};
+import biocare from './fr-sirene-biocare.runtime.json' with {type:'json'};
 import type {Route} from './model.ts';
 
 export function frSireneEvidenceMode(route:Route){
@@ -164,6 +165,8 @@ const exactCohorts=[
     sirets:['34789798500029','34789798500037','34789798500045']}),
   buildExactCohort(agrobio,{siren:'304578438',name:'AGRO BIO',seat:'30457843800026',
     sirets:['30457843800018','30457843800026']}),
+  buildExactCohort(biocare,{siren:'841025711',name:'STAGO BIOCARE',seat:'84102571100018',
+    sirets:['84102571100018']}),
 ].filter((x):x is RegistryReader=>!!x);
 export const frSireneAdditionalLegalUnits=exactCohorts.map(({legalUnit})=>legalUnit);
 

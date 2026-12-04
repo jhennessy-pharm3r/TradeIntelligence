@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "capturedOnUtc": "2026-12-04",
+  "dataset": "https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret",
+  "apiAccessTerms": "https://www.data.gouv.fr/dataservices/api-recherche-dentreprises",
+  "establishmentUpdateTimestampFromMatchingRecords": null,
+  "legalUnit": {
+    "siren": "841025711",
+    "registryEstablishments": 1,
+    "administrativelyOpen": 1,
+    "administrativelyClosed": 0,
+    "opposition_diffusion_commerciale": true,
+    "updateFieldsAsSupplied": {
+      "date_mise_a_jour": "2026-12-03T10:19:20",
+      "date_mise_a_jour_insee": "2025-12-06T06:11:53",
+      "date_mise_a_jour_rne": "2026-09-25T20:53:50"
+    },
+    "name": "STAGO BIOCARE"
+  },
+  "establishments": [
+    {
+      "siret": "84102571100018",
+      "registryRole": "seat",
+      "registryCreationDate": "2018-06-29",
+      "administrativeState": "A",
+      "registryClosureDate": null
+    }
+  ],
+  "originals": [
+    {
+      "requestKey": "841025711",
+      "locator": "/results/0",
+      "sha256": "676a7cc8a9be44afb6a26e4cfcad85133789b4479879e5f57a58e87c691cb184",
+      "bytes": 3506
+    },
+    {
+      "requestKey": "84102571100018",
+      "locator": "/results/0/matching_etablissements/0",
+      "sha256": "89403a55115cc6ae3ebf8e9d4d49373e9c106104b78fc4347ae99546e443f402",
+      "bytes": 4307
+    }
+  ]
+}
