@@ -1,0 +1,10 @@
+{
+  "run": 47354555133,
+  "artifact": 15852320817,
+  "head": "f25b2ebdde0cd93b9ca62f98d1a9ad6f1a8bfa86",
+  "zipSha256": "e0067bf9937214eb4ba470cc4e64d6595def428e8da8e236ab01eed90b02923a",
+  "memberSha256": "d13ba2be828dbfd88e74968d270721160c0e942f62233d9df220118744cd8b7c",
+  "zipCrc": "passed",
+  "sourceSha256": "e498639526bd79ea5fd3285b030ea8353657f8764cccc21af951102f96756953",
+  "sourceBytes": 5473321
+}
