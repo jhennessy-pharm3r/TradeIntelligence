@@ -74,6 +74,12 @@ export function GeographicAtlas({release,route,country,onCountryChange,workspace
   const layer=layers.find(l=>l.id===activeLayer);
   const query=search.trim().toLowerCase();
   const displayed=useMemo(()=>layer?.inCountry.filter(row=>matches(row,query))??[],[layer,query]);
+  // Opening the evidence table or drafting a search does not change country options.
+  const {keys,mapped}=useMemo(()=>{
+    const searched=layer?.rows.filter(row=>matches(row,query))??[];
+    const keys=[...new Set(searched.flatMap(row=>row.country?[row.country]:[]))].sort((a,b)=>geographyName(a).localeCompare(geographyName(b)));
+    return {keys,mapped:new Set(keys)};
+  },[layer,query]);
   const points=useMemo(()=>displayed.flatMap(row=>row.point?[row.point]:[]),[displayed]);
   const selectedPoint=points.find(point=>point.id===address);
   const franceOpeners=useRef(new Map<string,HTMLAnchorElement>());
@@ -97,9 +103,6 @@ export function GeographicAtlas({release,route,country,onCountryChange,workspace
   };
   const publicPermalink=workspace?atlasWorkspacePermalink(window.location.href,selectedPoint?.id??''):'';
   if(!atlasPages.some(page=>page===route.page)||route.record||!layer)return null;
-  const searched=layer.rows.filter(row=>matches(row,query));
-  const keys=[...new Set(searched.flatMap(row=>row.country?[row.country]:[]))].sort((a,b)=>geographyName(a).localeCompare(geographyName(b)));
-  const mapped=new Set(keys);
   const apply=(value:string)=>onCountryChange(country===value?'':value);
 
   const selectPoint=(next:string)=>{
