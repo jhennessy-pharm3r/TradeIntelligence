@@ -11,10 +11,15 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - name: Install PDF text extraction dependency
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          pdftotext -v
       - name: Acquire bounded original and verify literal reference locators
         run: |
           python - <<'PY'
-          import hashlib,json,pathlib,re,subprocess,urllib.request
+          import hashlib,json,pathlib,re,subprocess,urllib.request,urllib.error
           seed=json.loads(pathlib.Path('docs/audits/stago-vietnam-authorization-seed-2026-12-04.json').read_text())
           report={'source':seed['source']['url'],'status':'unavailable','rows':len(seed['rows'])}
           try:
@@ -30,14 +35,18 @@ jobs:
               for row in seed['rows']:
                   ref=row['stagoRef']
                   if ref is None: continue
-                  hits=[i+1 for i,p in enumerate(pages) if re.search(r'(?<![0-9])'+re.escape(ref)+r'(?![0-9])',p)]
+                  hits=[i+1 for i,p in enumerate(pages) if re.search(r'(?<![A-Za-z0-9])'+re.escape(ref)+r'(?![A-Za-z0-9])',p)]
                   rows.append({'printedPage':row['page'],'row':row['row'],'physicalPages':hits,'expectedPhysicalPage':row['page']+2})
               report.update(referenceRows=len(rows),exactExpectedPage=sum(x['expectedPhysicalPage'] in x['physicalPages'] for x in rows),missing=sum(not x['physicalPages'] for x in rows),locators=rows)
           except Exception as exc:
               report['errorType']=type(exc).__name__
+              if isinstance(exc,urllib.error.HTTPError): report['httpStatus']=exc.code
+              elif isinstance(exc,urllib.error.URLError): report['reasonType']=type(exc.reason).__name__
           finally:
               pathlib.Path('/tmp/stago-vn-receipt.json').write_text(json.dumps(report,indent=2)+'\n')
-          if report['status']!='original_acquired' or report.get('missing',1): raise SystemExit('Original source or literal witnesses unavailable; retain hold')
+          print(json.dumps({k:v for k,v in report.items() if k in {'status','rows','sha256','bytes','referenceRows','exactExpectedPage','missing','errorType','httpStatus','reasonType'}}))
+          if (report['status']!='original_acquired' or report.get('missing',1) or report.get('referenceRows',0)!=sum(r['stagoRef'] is not None for r in seed['rows']) or report.get('exactExpectedPage',-1)!=report.get('referenceRows',0)):
+              raise SystemExit('Original source or expected physical-page witnesses incomplete; retain hold')
           PY
       - uses: actions/upload-artifact@v4
         if: always()
