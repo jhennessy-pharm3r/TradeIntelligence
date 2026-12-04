@@ -15,8 +15,14 @@ export const historicalArchiveMonths=[...new Set([
 export const historicalArchiveYears=[...new Set(historicalArchiveMonths.map(m=>m.month.slice(0,4)))];
 const filterValues={fei:new Set(history.rows.map(r=>r[1])),origin:new Set(history.rows.map(r=>r[2])),code:new Set(history.rows.map(r=>r[3])),disposition:new Set(history.rows.map(r=>r[4]))};
 
+/** Only the first delimiter starts the query; URLSearchParams consumes that one. */
+function splitHistoryHash(hash:string):[path:string,query:string]{
+ const delimiter=hash.indexOf('?');
+ return delimiter<0?[hash,'']:[hash.slice(0,delimiter),hash.slice(delimiter)];
+}
+
 export function parseHistory(hash:string):HistoryFilter{
- const p=new URLSearchParams(hash.split('?',2)[1]);const result={...emptyFilter};
+ const [,query]=splitHistoryHash(hash),p=new URLSearchParams(query),result={...emptyFilter};
  // Keep unsupported explicit values distinct from “All”, without echoing arbitrary input.
  result.year=readHistoricalParam(p,'year',v=>/^\d{4}$/.test(v));
  result.month=readHistoricalParam(p,'month',v=>/^\d{4}-(?:0[1-9]|1[0-2])$/.test(v));
@@ -41,7 +47,7 @@ export function historicalSelectionCoverage(f:Pick<HistoryFilter,'year'|'month'>
  return {listedMonths:listed.length,reviewedMonths:reviewed,unreviewedMonths:listed.length-reviewed,
    status:hasUnsupportedHistoricalDimension(f)?'unsupported-filter':!listed.length?'period-not-listed':!reviewed?'archive-not-covered':matchingObservations>0?'observed':'zero-in-reviewed-selection'} as const;
 }
-export function historyHref(hash:string,filter:HistoryFilter){const [path,q]=hash.split('?',2),p=new URLSearchParams(q);for(const k of historicalFields){p.delete(historicalParam(k));if(filter[k])p.set(historicalParam(k),filter[k]);}return path+(p.size?'?'+p:'');}
+export function historyHref(hash:string,filter:HistoryFilter){const [path,q]=splitHistoryHash(hash),p=new URLSearchParams(q);for(const k of historicalFields){p.delete(historicalParam(k));if(filter[k])p.set(historicalParam(k),filter[k]);}return path+(p.size?'?'+p:'');}
 export function selectHistory(f:HistoryFilter){if(hasUnsupportedHistoricalDimension(f))return [];return history.rows.filter(([m,fei,o,c,d])=>historicalDateMatches(m,f)&&(!f.fei||fei===f.fei)&&(!f.origin||o===f.origin)&&(!f.code||c===f.code)&&(!f.disposition||d===f.disposition));}
 /** The source projection has one row per archive/FEI/origin/code/disposition.
  * Never sum duplicated group keys (even identical values) or an invalid weight.

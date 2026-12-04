@@ -3,7 +3,7 @@ import {AnalyticalTable,useAnalyticalHash,type AnalyticalColumn} from './analyti
 import {dashboardRouteHref} from './dashboard-route';
 import {parseRoute,type Release,type Route} from './model';
 import {tradeRefusalRows} from './trade-analytics';
-import {isHistoricalParam} from './stago-history/params';
+import {historicalRouteScope} from './stago-history/params';
 
 const columns:AnalyticalColumn[]=[
   {key:'record',label:'FDA reported manufacturer',primary:true},
@@ -19,9 +19,7 @@ export function DashboardTradeRegister({release,route,geography}:{release:Releas
   // Refusal details do not use archive filters. Keep the sibling reader's
   // allowlisted fields on this same-page drill-through so closing cannot
   // broaden its export. Preserve conflicting duplicates for fail-closed parsing.
-  const archiveScope=new URLSearchParams(
-    [...new URLSearchParams(hash.split('?',2)[1])].filter(([name])=>isHistoricalParam(name)),
-  ).toString();
+  const archiveScope=historicalRouteScope(hash).toString();
   const rows=tradeRefusalRows(release,route).map(row=>{
     const detail=dashboardRouteHref(parseRoute(row.detail.href),geography);
     return {...row,detail:{...row.detail,href:detail+(archiveScope?(detail.includes('?')?'&':'?')+archiveScope:'')}};
