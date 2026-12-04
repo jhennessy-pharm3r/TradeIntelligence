@@ -6,7 +6,7 @@ import {evidenceViewHref,readEvidenceView} from '../src/analytics/evidence-regis
 import {analyticalExport,analyticalCsv} from '../src/analytics/analytical-table.ts';
 
 const route={page:'evidence',q:'private global phrase',jurisdiction:'US',record:''};
-const local='#/evidence?at-evidence-coverage-gaps-search=Singapore';
+const local='#/evidence?at-view=coverage&at-evidence-coverage-gaps-search=Singapore';
 const scope={cohort:'supporting',grain:'Reviewed administrative register cohort',releaseId:release.releaseId,context:{pageFiltersApplied:false},limit:'Not market coverage'};
 const cols=[{key:'jurisdiction',label:'Jurisdiction'},{key:'records_assessed',label:'Source rows assessed'},{key:'admitted',label:'Admitted in this review'}];
 const view={search:'private local phrase',filters:{},visible:cols.map(c=>c.key),page:1,pageSize:25,sort:null};
@@ -31,7 +31,7 @@ test('preserves separate grain, fixed receipt date, null vs known zero, and cano
   assert.equal(readSelectedCoverageGap(rows[0].detail.href+'&at-coverage-gap='+rows[0].id),'');
   assert.equal(readSelectedCoverageGap('#/evidence?at-coverage-gap=nonexistent'),'');
   assert.match(evidenceViewHref(route,rows[0].detail.href,'coverage'),/at-evidence-coverage-gaps-search=Singapore/);
-  assert.doesNotMatch(evidenceViewHref(route,rows[0].detail.href,'held'),/at-coverage-gap=/);
+  assert.doesNotMatch(evidenceViewHref(route,rows[0].detail.href,'held'),/at-coverage-gap=|at-evidence-coverage-gaps-search=/);
 });
 
 test('optional CSV/JSON contains no analyst searches and only edition-bound detail routes',()=>{

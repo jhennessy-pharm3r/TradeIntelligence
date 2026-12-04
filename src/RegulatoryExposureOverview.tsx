@@ -1,13 +1,38 @@
-import {useId,useMemo,useRef,useState} from 'react';
+import {useId,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import type {Release} from './model';
 import {regulatorySourceRows} from './regulatory-source-register-data';
 import {coverage,jurisdictions,sourceReceiptUrl,type SourceRow} from './regulatory-source-register';
 import {coverageFamilyMatrix,exposureSummary,filterExposureSources,regulatoryFamilies,sourceFamilies,exposureInvestigationExport,exposureInvestigationCsv,latestReviewedSources} from './regulatory-exposure-overview';
 import {materialRegisterHrefForRef} from './material-evidence';
+import {useAnalyticalHash} from './analytics/AnalyticalTable';
 import {publicWorkspaceUrl} from './public-workspaces';
+import {reagentRoles,reagentRows,type ReagentEvidenceRow} from './material-assessment/fda-reagent-evidence';
 import './regulatory-exposure-overview.css';
 
 type Panel='materials'|'sources'|'gaps'|'assessments'|'updates';
+const materialSelectionKey='at-rex-material';
+const materialViewKey='at-rex-view';
+// Keep the exact FDA family grain. Similar names, later modifications, and
+// catalogue identifiers do not establish the same product or material.
+const historicalFamily=reagentRows.filter(row=>row.decision_id==='K111822'&&row.product_family==='STA Liquid Anti-Xa');
+const historicalKey=(row:ReagentEvidenceRow)=>'historical-'+row.id;
+const parseMaterialQuery=(hash:string)=>{
+  const parts=hash.split('?');
+  return parts[0]==='#/regulation'&&parts.length<=2 ? new URLSearchParams(parts[1]) : null;
+};
+const materialHref=(hash:string,key:string,source=false)=>{
+  const query=parseMaterialQuery(hash);
+  if(!query)return undefined;
+  query.set(materialSelectionKey,key);
+  if(source)query.set(materialViewKey,'source');else query.delete(materialViewKey);
+  return '#/regulation?'+query;
+};
+const readMaterialSelection=(hash:string)=>{
+  const query=parseMaterialQuery(hash),ids=query?.getAll(materialSelectionKey)??[],views=query?.getAll(materialViewKey)??[];
+  if(ids.length!==1||views.length>1||views.length===1&&views[0]!=='source')return {id:'',source:false};
+  if(historicalFamily.some(row=>historicalKey(row)===ids[0]))return {id:ids[0],source:views.length===1};
+  return {id:!views.length&&/^\d{5}-(plastic|steel)$/.test(ids[0])?ids[0]:'',source:false};
+};
 const familyLabel=(id:string)=>regulatoryFamilies.find(f=>f[0]===id)?.[1]??'Other source context';
 const desc=(row:SourceRow)=>sourceFamilies(row).map(familyLabel).join(' · ')||'Other source context';
 function SourceList({rows}:{rows:readonly SourceRow[]}){
@@ -23,8 +48,31 @@ function SourceList({rows}:{rows:readonly SourceRow[]}){
 }
 export function RegulatoryExposureOverview({release}:{release:Release}){
   const id=useId(),panelHeading=useRef<HTMLHeadingElement>(null);
+  const materialHeading=useRef<HTMLHeadingElement>(null),sourceOpener=useRef<HTMLAnchorElement>(null);
+  const currentHash=useAnalyticalHash(),{id:materialId,source:sourceView}=readMaterialSelection(currentHash);
+  const previousSource=useRef<{materialId:string;sourceView:boolean}|null>(null);
+  useLayoutEffect(()=>{
+    const previous=previousSource.current;
+    previousSource.current={materialId,sourceView};
+    if(sourceView&&!previous?.sourceView)materialHeading.current?.focus();
+    else if(previous?.sourceView&&previous.materialId===materialId&&!sourceView)sourceOpener.current?.focus();
+  },[materialId,sourceView]);
   const [panel,setPanel]=useState<Panel>('gaps'),[jurisdiction,setJurisdiction]=useState(''),[family,setFamily]=useState(''),[status,setStatus]=useState('gap'),[priority,setPriority]=useState(false);
   const summary=useMemo(()=>exposureSummary(release,regulatorySourceRows),[release]);
+  const selectedMaterial=summary.hardware.find(row=>row.id===materialId);
+  const selectedHistorical=historicalFamily.find(row=>historicalKey(row)===materialId);
+  const analyteComparisons=selectedHistorical?historicalFamily.filter(row=>row.association_role==='analyte'&&row.id!==selectedHistorical.id):[];
+  const selectMaterial=(key:string)=>{
+    if(!summary.hardware.some(row=>row.id===key)&&!historicalFamily.some(row=>historicalKey(row)===key))return;
+    const hash=materialHref(window.location.hash,key);
+    if(!hash)return;
+    const url=new URL(window.location.href);
+    url.hash=hash;
+    const oldURL=window.location.href;
+    window.history.replaceState(window.history.state,'',url);
+    window.dispatchEvent(new HashChangeEvent('hashchange',{oldURL,newURL:url.href}));
+    requestAnimationFrame(()=>materialHeading.current?.focus());
+  };
   const scoped=useMemo(()=>filterExposureSources(regulatorySourceRows,jurisdiction,family,status,priority),[jurisdiction,family,status,priority]);
   const downloadQueue=(format:'json'|'csv')=>{
     const filter={jurisdiction,family,status,priorityOnly:priority};
@@ -52,8 +100,73 @@ export function RegulatoryExposureOverview({release}:{release:Release}){
   ];
   const title=panel==='materials'?'Documented material evidence':panel==='assessments'?'Assessment readiness':panel==='updates'?'Latest recorded source reviews':panel==='gaps'?'Priority investigations and source gaps':'Regulatory source slices';
   return <section className="rex" aria-labelledby={id+'title'}>
-    <div className="rex-heading"><div><p className="kicker">REGULATORY INTELLIGENCE · PUBLIC EVIDENCE</p><h2 id={id+'title'}>Regulatory exposure overview</h2>
-      <p>Identify documented material evidence, relevant source context and the missing inputs for a qualified assessment.</p></div>
+    <h2 className="rex-sr-only" id={id+'title'}>Regulatory exposure overview</h2>
+    <div className="rex-material-first">
+      <section className="rex-work-card" aria-labelledby={id+'materials-register'}>
+        <header><h3 id={id+'materials-register'}>Material investigation register</h3>
+          <p>Compare historical reagent observations with indexed evidence for {summary.refs} exact accessory references. Neither shows a current formulation.</p>
+        </header>
+        {!!historicalFamily.length&&<section className="rex-historical-family" aria-label="Historical reagent observations">
+          <h4>{historicalFamily[0].product_family}</h4>
+          <p>FDA review {historicalFamily[0].decision_id} · Historical product family, not an exact current variant.</p>
+          <ul>{historicalFamily.map(row=><li key={row.id}><button type="button" aria-pressed={historicalKey(row)===materialId}
+            onClick={()=>selectMaterial(historicalKey(row))}><strong>{row.material_name}{row.alias&&' ('+row.alias+')'}</strong><small>{reagentRoles[row.association_role]}</small></button></li>)}</ul>
+        </section>}
+        <div className="rex-work-table"><table>
+          <caption>Stago accessory material evidence · indexed, not original bytes</caption>
+          <thead><tr><th scope="col">Material / part</th><th scope="col">Product reference</th><th scope="col">Supporting evidence</th></tr></thead>
+          <tbody>{summary.hardware.map(row=><tr key={row.id} data-selected={row.id===materialId}>
+            <td><button type="button" aria-label={`Select ${row.cells.material} · ${row.cells.component} · REF ${row.cells.ref}`} aria-pressed={row.id===materialId} onClick={()=>selectMaterial(row.id)}><strong>{row.cells.material}</strong><span>{row.cells.component}</span><span className="rex-sr-only"> · REF {row.cells.ref}</span></button></td>
+            <td><strong>REF {row.cells.ref}</strong><small>{row.cells.product}</small></td>
+            <td>{row.detail&&<a href={row.detail.href}>Open exact product evidence</a>}<small>{row.cells.locator}</small>{summary.hardware.find(item=>item.cells.ref===row.cells.ref)===row&&typeof row.cells.ref==='string'&&materialRegisterHrefForRef(row.cells.ref)&&
+            <a className="rex-evidence-path" href={materialRegisterHrefForRef(row.cells.ref)}>Investigate REF {row.cells.ref} readiness</a>}</td>
+          </tr>)}</tbody>
+        </table></div>
+        {!summary.hardware.length&&<p className="rex-work-copy">No eligible indexed accessory observations in this release.</p>}
+        <p className="rex-work-copy">More historical product families are reviewed separately. <button className="rex-textbutton" type="button" onClick={()=>open('materials')}>Review historical evidence coverage</button></p>
+      </section>
+      <section className="rex-work-card rex-investigation-detail" aria-labelledby={id+'materials-detail'}>
+        <header><h3 id={id+'materials-detail'} ref={materialHeading} tabIndex={-1}>
+          {selectedHistorical?sourceView?'FDA review '+selectedHistorical.decision_id+' · '+selectedHistorical.source_locator.split(' · ')[0]:
+            selectedHistorical.material_name+' · '+selectedHistorical.product_family:
+            selectedMaterial?selectedMaterial.cells.material+' · REF '+selectedMaterial.cells.ref:'Select a material observation'}
+        </h3>
+          <p>{sourceView?'Read the exact source and what it supports.':'Start from the documented observation, then check which facts are missing before assessing a requirement.'}</p>
+        </header>
+        <div className="rex-work-copy">
+          <span className="rex-state rex-assessment-state">Applicability not assessed</span>
+          {selectedHistorical?<>
+            <dl><dt>Historical product family</dt><dd>{selectedHistorical.product_family}</dd>
+              <dt>Material as named</dt><dd>{selectedHistorical.material_name}{selectedHistorical.alias&&' ('+selectedHistorical.alias+')'}</dd>
+              <dt>Documented role</dt><dd>{reagentRoles[selectedHistorical.association_role]}</dd>
+              <dt>Source locator</dt><dd>{selectedHistorical.decision_id} · {selectedHistorical.source_locator}</dd>
+              {sourceView?<><dt>Publisher</dt><dd>{selectedHistorical.source_publisher}</dd>
+                <dt>FDA decision date</dt><dd><time dateTime={selectedHistorical.decision_date}>{selectedHistorical.decision_date}</time> (not an effective date)</dd>
+                <dt>Source verification</dt><dd>Original FDA PDF and page locator independently checked.</dd></>:null}
+              <dt>Still unknown</dt><dd>{selectedHistorical.limit}</dd></dl>
+            {sourceView?<div className="rex-historical-actions">
+              <a className="rex-primary" href={selectedHistorical.source_url} target="_blank" rel="noreferrer">Open FDA review page (new tab)</a>
+              <a href={selectedHistorical.register_url} target="_blank" rel="noreferrer">Open FDA decision record (new tab)</a>
+              <a href={materialHref(currentHash,materialId)}>Return to material observation</a>
+            </div>:<><a ref={sourceOpener} className="rex-primary" href={materialHref(currentHash,materialId,true)}>
+              Read FDA review {selectedHistorical.decision_id} · {selectedHistorical.source_locator.split(' · ')[0]}
+            </a>
+              {!!analyteComparisons.length&&<p className="rex-source-control-note"><strong>Measured, not ingredients:</strong>{' '}
+                {analyteComparisons.map(row=>row.alias??row.material_name).join(' and ')} {analyteComparisons.length===1?'is an analyte':'are analytes'} in this historical assay.</p>}
+            </>}
+          </>:selectedMaterial?<dl><dt>Product as named</dt><dd>{selectedMaterial.cells.product}</dd>
+            <dt>Part described</dt><dd>{selectedMaterial.cells.component}</dd>
+            <dt>Source locator</dt><dd>{selectedMaterial.cells.locator}</dd>
+            <dt>Still unknown</dt><dd>Material grade, document revision and applicability to a proposed activity.</dd></dl>
+            :<p>Source evidence can identify a historical material or part, but does not establish a current formulation, shipment or legal obligation.</p>}
+          {selectedMaterial&&typeof selectedMaterial.cells.ref==='string'&&materialRegisterHrefForRef(selectedMaterial.cells.ref)&&<a className="rex-primary" rel="noreferrer" href={materialRegisterHrefForRef(selectedMaterial.cells.ref)}>Browse readiness options for REF {selectedMaterial.cells.ref}</a>}
+          {!sourceView&&<button className="rex-textbutton" type="button" onClick={()=>open('assessments')}>See what’s needed for an assessment</button>}
+          <p className="rex-scope-note">Source jurisdiction below filters official records, not the material observations above or the jurisdiction of an assessment.</p>
+        </div>
+      </section>
+    </div>
+    <div className="rex-heading rex-work-intro">
+      <p>Trace documented material roles to supporting evidence and the next information needed.</p>
       <a className="rex-primary" rel="noreferrer" href={publicWorkspaceUrl(window.location.href,'material-assessment')}>Open assessment workspace</a></div>
     <div className="rex-metrics">{metrics.map(m=><button type="button" key={m.label} onClick={m.action}><strong>{m.value}</strong><span>{m.label}</span><small>{m.note}</small></button>)}</div>
     <div className="rex-grid"><div className="rex-card"><div className="rex-heading"><div><h3>Coverage across regulatory families</h3><p>Source slices only · families can overlap. The matrix follows source jurisdiction; family, coverage and P0 filters narrow the investigation list below. Dashboard KPIs describe all reviewed jurisdictions.</p></div>
@@ -81,8 +194,7 @@ export function RegulatoryExposureOverview({release}:{release:Release}){
           <div><strong>{summary.historical.observations} historical source observations</strong><span>{summary.historical.families} named reagent families · {summary.historical.decisions} FDA decisions</span><small>Historical product-family evidence; exact current REF, UDI and composition not established.</small><a href={publicWorkspaceUrl(window.location.href,'material-assessment')}>Investigate historical reagent evidence</a></div>
           <div><strong>Association roles</strong>{summary.historical.roles.map(role=><span key={role.id}>{role.count} · {role.label}</span>)}<small>Analytes and test samples are not ingredient evidence. No regulatory applicability established.</small></div>
         </section>
-        <h4>Stago accessory material evidence · indexed, not original bytes</h4>
-        {summary.hardware.length?<div className="rex-material-list">{summary.hardware.map(r=><div key={r.id}><strong>{r.cells.material} · REF {r.cells.ref}</strong><span>{r.cells.product} · {r.cells.component}</span><small>{r.cells.locator} · grade and revision date not established</small>{r.detail&&<a href={r.detail.href}>Open exact product evidence</a>}{typeof r.cells.ref==='string'&&materialRegisterHrefForRef(r.cells.ref)&&<a href={materialRegisterHrefForRef(r.cells.ref)}>Investigate REF {r.cells.ref} readiness</a>}</div>)}</div>:<p>No eligible indexed accessory evidence in this release.</p>}
+        <p>Individual indexed accessory observations are available in the material investigation register above.</p>
       </>}
       {panel==='assessments'&&<><p className="rex-empty"><strong>Not assessed.</strong> No Stago product has been assessed against a rule in this release. A source record alone does not establish a requirement, authorization or noncompliance.</p>
         <p><strong>Source records are available to review.</strong> Source jurisdiction describes the records you’re browsing, not the shipment destination or the jurisdiction for an assessment. In view: <strong>{jurisdiction?jurisdictions[jurisdiction as keyof typeof jurisdictions]:'All reviewed jurisdictions'}</strong>.</p>

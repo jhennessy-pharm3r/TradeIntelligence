@@ -78,18 +78,18 @@ test('global filters preserve the independently applied atlas and register state
   await expect(page).toHaveURL(/geo=US&at-atlas-layer=refusal-jurisdiction&at-atlas-search=Tcoag&at-trade-fda-refusals-search=Tcoag/);
   await expect(atlas.getByRole('status')).toContainText('1 FDA refusal line');
   await expect(rows.locator('[data-analytical-row]')).toHaveCount(1);
-  await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:/Evidence library/}).press('Enter');
+  await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:/Evidence & coverage/}).press('Enter');
   await expect(page).toHaveURL(/#\/evidence$/);
 });
 
 test('clearing global filters refreshes cross-section links before the next activation',async({page})=>{
   await page.goto('/#/trade?q=3009022753&country=US&geo=US&at-atlas-layer=refusal-jurisdiction');
   const clear=page.getByRole('search').getByRole('link',{name:'Clear filters'});
-  const library=page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:/Evidence library/});
+  const library=page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:/Evidence & coverage/});
   await expect(library).toHaveAttribute('href','#/evidence?q=3009022753&country=US');
   const scopesAfterActivation=await clear.evaluate((link)=>{
     const sections=document.querySelector('[aria-label="Main navigation"]')!;
-    const library=[...sections.querySelectorAll('a')].find((item)=>item.textContent?.includes('Evidence library'))!;
+    const library=[...sections.querySelectorAll('a')].find((item)=>item.textContent?.includes('Evidence & coverage'))!;
     (link as HTMLAnchorElement).click();
     return {destination:library.getAttribute('href'),current:location.hash};
   });
