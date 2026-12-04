@@ -1,5 +1,9 @@
 # Next phase status — operational resume tracker
 
+## December 4 — Owner correction: reproduce the approved mockup
+
+Owner explicitly rejected the current live appearance. Implementing actual full-width client shell, six-workspace primary navigation, compact investigation filter strip, measured six-card overview, paired existing evidence network and detailed Atlas, and lower material/coverage panels on `pharm3r/d6-mockup-first-client-shell-20261204`. See [lane handoff](docs/lanes/d6-mockup-first-client-shell-20261204.md). Native Quality, independent exact visual review, all-six workspace screenshots and publication remain required. Existing source scope and maps retained; no new evidence admission. Coordinate active historical-origin flow, civic-address, graph pagination and P0 catalogue work rather than duplicate. Do not describe this increment or the prior live D1 as a full approved-mockup implementation.
+
 ## December 4, 15:20 UTC — Implement the approved mockup visually before calling it delivered
 
 Owner confirmed the live incremental evidence insert does not match the integrated mockup. The visual acceptance criteria are now explicit in [STAGO_CLIENT_DESIGN.md](STAGO_CLIENT_DESIGN.md). Keep the verified public demo in place while the mockup-aligned release is assembled. Do not present the expanded graph in the old shell as delivery of the approved design. Coordinate the common horizontal shell and all six workspace renderings in private parallel changes, preserving legacy links, the exact data corpus, source disclosures, browser history and accessibility. Review screenshots at 320px and 1440px for every workspace, as well as real drill-through, maps and release hashes.

@@ -47,21 +47,22 @@ for(const width of [320,390,768,1440,1920])test('shared application shell and al
     const heading=main.locator('.app-page-heading h1');
     const picker=page.locator('.app-shell .rail').getByRole('combobox',{name:'Go to section',exact:true,includeHidden:true});
     // The Network pilot adds one primary shortcut without retiring legacy readers.
-    await expect(nav.locator('[data-section-kind="primary"]')).toHaveText(['Executive brief','Organization','Facilities & Operations','Products & materials','Global network','Global trade','Trading partners','Regulatory exposure','Evidence library']);
+    await expect(nav.locator('[data-section-kind="primary"]')).toHaveText(['Overview','Product 360','Global network','Global atlas','Regulatory exposure','Evidence & coverage']);
     await expect(nav.locator('[data-section-kind="utility"]')).toHaveText(['Material assessment','Regulatory sources']);
     await expect(page.locator('.app-location strong')).toHaveText(item.title);
-    await expect(nav.locator('.app-nav-group')).toHaveText(['Company intelligence','Research & assessment']);
+    await expect(nav.locator('.app-nav-group')).toHaveText(['Detailed views']);
     await expect(heading).toHaveText(item.title);
     await expect(main.getByRole('heading',{level:1})).toHaveCount(1);
     if('retired' in item){
       await expect(nav.locator('a[aria-current]')).toHaveCount(0);
       await expect(nav.getByRole('link',{name:'Global market intelligence',exact:true})).toHaveCount(0);
     }else{
-      await expect(nav.getByRole('link',{name:item.nav,exact:true})).toHaveAttribute('aria-current','sub' in item&&item.sub?'location':'page');
+      const primaryLabels:Record<string,string>={'Executive brief':'Overview','Products & materials':'Product 360','Evidence library':'Evidence & coverage'};
+      await expect(nav.getByRole('link',{name:primaryLabels[item.nav]??item.nav,exact:true})).toHaveAttribute('aria-current','sub' in item&&item.sub?'location':'page');
       await expect(nav.locator('a[aria-current]')).toHaveCount(1);
     }
     if(item.path==='material-assessment'||item.path==='regulatory-sources')await expect(page.locator('.app-location')).toContainText('Public research');
-    await expect(page.locator('.app-shell .rail')).toHaveCSS('background-color','rgb(36, 67, 73)');
+    await expect(page.locator('.app-shell .rail')).toHaveCSS('background-color','rgb(18, 57, 63)');
     const font=await heading.evaluate(e=>getComputedStyle(e).fontSize);
     const padding=await main.evaluate(e=>getComputedStyle(e).paddingInlineStart);
     if(headingFont===undefined){headingFont=font;mainPadding=padding;}
@@ -145,11 +146,11 @@ test('primary navigation preserves company scope and isolates market and tariff 
   await expect(picker).toHaveValue('market');
   // Chromium exposes the native disabled option; assert the actual HTML property.
   await expect(picker.locator('option:checked')).toHaveJSProperty('disabled',true);
-  await expect(nav.getByRole('link',{name:'Products & materials',exact:true})).toHaveAttribute('href','#/products');
+  await expect(nav.getByRole('link',{name:'Product 360',exact:true})).toHaveAttribute('href','#/products');
   await page.evaluate(()=>{location.hash='#/tariff-reference?code=9018113000';});
   await expect(page.getByRole('heading',{name:'Tariff reference retired',level:1})).toBeVisible();
   await expect(picker).toHaveValue('market');
-  await nav.getByRole('link',{name:'Products & materials',exact:true}).click();
+  await nav.getByRole('link',{name:'Product 360',exact:true}).click();
   await expect(page).toHaveURL(/#\/products$/);
   await page.goBack();
   await expect(picker.locator('option:checked')).toHaveText('Tariff reference retired');
