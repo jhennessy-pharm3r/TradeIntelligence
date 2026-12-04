@@ -17,3 +17,11 @@ Stacked on exact #483 candidate 5df2a3f8bffef46aac3d2688bc37dc541bb6c99c (includ
 ## Independent review corrections
 
 Addressed all three P2 findings on c11d24b: slash and Unicode letter/mark/number support for actual international register IDs while retaining encoded percent validation, exact membership, duplicate and malformed fragment rejection; both Network regulatory investigation links retain scope; exact historical material reader history ticket restores keyboard focus on native Back from Products and Regulatory. Exhaustive admitted-option round-trip test and targeted Canada/Taiwan and source-focus browser assertions added. Fresh exact CI and review required.
+
+## Hosted follow-up to the independent review corrections
+
+Both exact Quality runs on 69f3368 passed model/build and 644 of 646 browser cases. Canada/Taiwan selected successfully. The Overview inline regulatory link was visually hidden; make it a real, accessible scoped action after the preview, retaining the main Network action. Product 360 Back focus succeeded but cross-workspace Regulatory Back lost focus after mount; defer only the exact matching history-ticket restoration until the next rendered frame and consume the ticket only when the anchor receives focus. Existing strict regression assertions remain unchanged. Fresh full Quality and independent review required.
+
+## Exact material intersection follow-up
+
+Independent review of 69f3368 found that a common K111822 review/application context could leave nonmatching historical family/material combinations apparently successful. Require the exact selected material observation grain when product and material are both selected. Empty intersections clear supporting context, not just observations. Applies also to indexed material selections; no shared-document inference. Exhaustive historical family × observation model matrix and targeted same-review network browser regression added. Fresh exact Quality and review required; retain source and relationship populations unchanged.
