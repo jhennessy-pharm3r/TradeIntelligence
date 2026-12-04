@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "scope": "One corroborated Stago administrative supplier identity; one conflicting number held.",
+  "sources": [
+    {
+      "file": "metadata.json",
+      "url": "https://dados.gov.pt/api/1/datasets/contratos-publicos-portal-base-impic-entidades/",
+      "bytes": 6294,
+      "sha256": "ffb96a7e331a06c8d3d6c685699e2a698f4348e8b386f37a8351ce95020047ce",
+      "capturedUtc": "2026-12-04T14:56:14Z"
+    },
+    {
+      "file": "entities.xlsx",
+      "url": "https://dados.gov.pt/s/resources/contratos-publicos-portal-base-impic-entidades/20261129-145506-54c080e9/entidades.xlsx",
+      "bytes": 14355376,
+      "sha256": "6f8b00d989336eff6b5b5bca6fd34c08b8d53d0674c2a3ba3eb98f00793ad663",
+      "capturedUtc": "2026-12-04T14:56:24Z"
+    },
+    {
+      "file": "notice_2311812.pdf",
+      "url": "https://www.base.gov.pt/Base4/pt/resultados/?ext=.pdf&id=2311812&type=doc_documentos",
+      "bytes": 325223,
+      "sha256": "88b67a80c6321b7dd4f8fba69518f0e7ae5f75a706c801f1c3e4467e790c2335",
+      "capturedUtc": "2026-12-04T14:56:59Z"
+    },
+    {
+      "file": "registry_form.html",
+      "url": "https://publicacoes.mj.pt/Pesquisa.aspx",
+      "bytes": 32646,
+      "sha256": "b776520eddc6780c19e04f38f1e7396d6f6f8c4d7e901170281633b19b040e96",
+      "capturedUtc": "2026-12-04T14:57:53Z"
+    },
+    {
+      "file": "gazette_2006.pdf",
+      "url": "https://files.diariodarepublica.pt/2s/2006/11/220000000/2561325686.pdf",
+      "bytes": 1061039,
+      "sha256": "8e3532eaf2c6a961c0cf6b30270f99dcc126e3664e5365c37e75cc0a737d8dfc",
+      "capturedUtc": "2026-12-04T14:58:07Z"
+    }
+  ],
+  "entityInventory": {
+    "dataset": "Contratos Públicos - Portal Base - IMPIC - Entidades",
+    "organization": "IMPIC - Instituto Dos Mercados Públicos, do Imobiliário e da Construção",
+    "catalogueLicence": "other-pd",
+    "resourceId": "fff99122-a6f7-40b1-8787-21a1b4e324eb",
+    "resourceModifiedAsShown": "2026-11-29T14:55:06.621000+00:00",
+    "workbook": "Sheet1"
+  },
+  "coverage": {
+    "worksheetRowsScreened": 218401,
+    "sameNameRows": 2,
+    "exactKeyRows": 2,
+    "concordantStagoIdentities": 1,
+    "historicalConflictingKeyRowsHeld": 1,
+    "runtimeAdmissions": 0
+  },
+  "corroborated": {
+    "worksheetRow": 160610,
+    "nif": "509952976",
+    "nameAsPrinted": "STAGO PORTUGAL,UNIPESSOAL,LDA",
+    "sourceContractCount": 331,
+    "sourceAwardeeCount": 331,
+    "sourceContractingAuthorityCount": 0,
+    "partyRoleWitness": {
+      "baseDocumentId": "2311812",
+      "page": 1,
+      "procedure": "AD 1158-2025",
+      "nif": "509952976",
+      "roleAsPrinted": "Segundo Outorgante",
+      "firstPartyBoardMeetingDate": "2025-04-03"
+    }
+  },
+  "held": {
+    "worksheetRow": 137023,
+    "nif": "506927288",
+    "nameAsPrinted": "STAGO PORTUGAL,UNIPESSOAL,LDA",
+    "sourceContractCount": 7,
+    "sourceAwardeeCount": 7,
+    "sourceContractingAuthorityCount": 0,
+    "historicalNameControl": {
+      "nif": "506927288",
+      "gazetteIssue": "Diário da República II 220/2006",
+      "publicationDate": "2006-11-15",
+      "listingNumber": "208/2006",
+      "pdfPage": 26,
+      "interpretation": "same number printed against a different historical name, not continuity or its absence"
+    },
+    "reason": "distinct NIF with different historic legal label, no identifier-history bridge; do not attribute its seven awardee rows to Stago"
+  },
+  "accessBoundaries": [
+    {
+      "url": "https://publicacoes.mj.pt/Pesquisa.aspx",
+      "status": "public form exposes anti-automation control; no submissions or bypass attempted"
+    },
+    {
+      "url": "https://www.base.gov.pt/Base4/pt/resultados/?ext=.pdf&id=2464946&type=doc_documentos",
+      "status": "original transfer timed out once; not retried"
+    }
+  ],
+  "sourceBoundaries": [
+    "Workbook is an administrative aggregation attributed to Portugal IMPIC / Portal BASE; other-pd catalogue licence applies to this resource, not the tender PDF or register source.",
+    "Workbook counts are source-reported aggregates under the two keys, not unique completed contracts, deliveries or shipments. Counts are not added.",
+    "PDF used at its exact first-page administrative party locator only; 2025 date is a board meeting date, not signature, implementation or delivery.",
+    "No party officials, addresses, filing texts, monetary values, technical product, manufacturer, operating site, legal ownership or transaction proof."
+  ]
+}
