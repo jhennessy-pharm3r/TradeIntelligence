@@ -1,0 +1,103 @@
+[
+  {
+    "schemaVersion": 1,
+    "capturedOnUtc": "2026-12-04",
+    "dataset": "https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret",
+    "apiAccessTerms": "https://www.data.gouv.fr/dataservices/api-recherche-dentreprises",
+    "licenceUrl": "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0",
+    "establishmentUpdateTimestampFromMatchingRecords": null,
+    "legalUnit": {
+      "siren": "503645665",
+      "name": "DIAGDEV",
+      "opposition_diffusion_commerciale": true,
+      "registryEstablishments": 2,
+      "administrativelyOpen": 1,
+      "administrativelyClosed": 1,
+      "updateFieldsAsSupplied": {
+        "date_mise_a_jour": "2026-12-03T10:10:49",
+        "date_mise_a_jour_insee": "2025-12-06T07:27:07",
+        "date_mise_a_jour_rne": "2026-11-10T13:34:15"
+      }
+    },
+    "establishments": [
+      {
+        "siret": "50364566500012",
+        "registryRole": "non-seat",
+        "registryCreationDate": "2008-04-07",
+        "administrativeState": "F",
+        "registryClosureDate": "2013-06-01"
+      },
+      {
+        "siret": "50364566500020",
+        "registryRole": "seat",
+        "registryCreationDate": "2013-06-01",
+        "administrativeState": "A",
+        "registryClosureDate": null
+      }
+    ],
+    "originals": [
+      {
+        "requestKey": "503645665",
+        "locator": "/results/0",
+        "sha256": "4247ac59a18066d270d469225187cf8c098926fbe2c28d7d548b17dc7cb6eb56",
+        "bytes": 3600
+      },
+      {
+        "requestKey": "50364566500012",
+        "locator": "/results/0/matching_etablissements/0",
+        "sha256": "43502e4319e9386a1627b500bf37b1698e6362cdefd31efcdc7ee27fe5af25fd",
+        "bytes": 4396
+      },
+      {
+        "requestKey": "50364566500020",
+        "locator": "/results/0/matching_etablissements/0",
+        "sha256": "09524d15aac751012020ce966aae39573c04bb7f0e83467ce528e98da4f2dc77",
+        "bytes": 4405
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "capturedOnUtc": "2026-12-04",
+    "dataset": "https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret",
+    "apiAccessTerms": "https://www.data.gouv.fr/dataservices/api-recherche-dentreprises",
+    "licenceUrl": "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0",
+    "establishmentUpdateTimestampFromMatchingRecords": null,
+    "legalUnit": {
+      "siren": "844852087",
+      "name": "STAGO HEALTHCARE",
+      "opposition_diffusion_commerciale": false,
+      "registryEstablishments": 1,
+      "administrativelyOpen": 1,
+      "administrativelyClosed": 0,
+      "updateFieldsAsSupplied": {
+        "date_mise_a_jour": "2026-12-03T10:25:03",
+        "date_mise_a_jour_insee": "2025-12-06T10:42:35",
+        "date_mise_a_jour_rne": "2026-09-25T23:04:20"
+      }
+    },
+    "establishments": [
+      {
+        "siret": "84485208700015",
+        "registryRole": "seat",
+        "registryCreationDate": "2018-12-19",
+        "administrativeState": "A",
+        "registryClosureDate": null
+      }
+    ],
+    "originals": [
+      {
+        "requestKey": "844852087",
+        "locator": "/results/0",
+        "sha256": "01065a9d3d7ac84aef07b1d898c5d69699a5fb1ec035ccd85812eaeb9e73baeb",
+        "bytes": 3315
+      },
+      {
+        "requestKey": "84485208700015",
+        "locator": "/results/0/matching_etablissements/0",
+        "sha256": "55242980a4d45a0975567e446fd13d495ec2f9fe65262940b8b53c799aedc62a",
+        "bytes": 4112
+      }
+    ]
+  }
+]
