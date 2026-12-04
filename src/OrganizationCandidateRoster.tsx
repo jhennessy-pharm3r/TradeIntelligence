@@ -1,6 +1,8 @@
 import {useEffect,useRef,useState} from 'react';
 import {routeHref,type Route} from './model';
 import {OrganizationRegistryDossier} from './OrganizationRegistryDossier';
+import {HistoricalFdaFirmEvidence} from './HistoricalFdaFirmEvidence';
+import {historicalFdaFirmEvidenceFor} from './historical-fda-firm-evidence';
 import {registryDossiersFor,registryEvidenceNote} from './organization-registry-dossiers';
 import {dispositions,rosterCandidatesFor,rosterMode,rosterObservation,rosterProvenance,rosterQuery,rosterScope,
   unlinkedRosterObservations,type Candidate,type Disposition,type Observation,type ProvenanceKey} from './organization-candidate-roster';
@@ -88,6 +90,7 @@ function ObservationFacts({entry}:{entry:Observation}){
 export function OrganizationCandidateRoster({route}:{route:Route}){
   const mode=rosterMode(route);
   const {selected,observation,keyMatches,candidates,dossier}=rosterQuery(route);
+  const historicalFirm=historicalFdaFirmEvidenceFor(selected);
   const routeKey=routeHref(route);
   const [listOpen,setListOpen]=useState(false);
   const [manual,setManual]=useState<{routeKey:string;open:boolean}|null>(null);
@@ -134,9 +137,9 @@ export function OrganizationCandidateRoster({route}:{route:Route}){
             <h3 id="org-roster-detail" ref={heading} tabIndex={-1}>{selected?selected.candidateId+' · '+dispositions[selected.disposition as Disposition]:dossier?'Reviewed registry dossier':'Reviewed administrative observation'}</h3>
             <a href={link('')} onClick={()=>setListOpen(true)}>Return to the discovery roster</a>
             {selected&&<>
-              <p>Inventory country: {countries.of(selected.inventoryCountry)}. {registryDossiersFor(selected.candidateId).length?'The disposition above is from the frozen roster review.':reason[selected.basis]}</p>
+              <p>Inventory country: {countries.of(selected.inventoryCountry)}. {(registryDossiersFor(selected.candidateId).length||historicalFirm)?'The disposition above is from the frozen roster review.':reason[selected.basis]}</p>
               {registryEvidenceNote(selected.candidateId)&&<p>{registryEvidenceNote(selected.candidateId)}</p>}
-              {selected.nextCriterion&&!registryDossiersFor(selected.candidateId).length&&<p><strong>Evidence still needed:</strong> {selected.nextCriterion}</p>}
+              {selected.nextCriterion&&!historicalFirm&&!registryDossiersFor(selected.candidateId).length&&<p><strong>Evidence still needed:</strong> {selected.nextCriterion}</p>}
               {selected.priorScopeRef&&<p><a href={selected.priorScopeRef} target="_blank" rel="noreferrer">Open previous scope or access receipt (new tab)</a></p>}
               {selected.issuerContextRef&&<p><a href={handoff+selected.issuerContextRef} target="_blank" rel="noreferrer">Open separate issuer context (new tab)</a></p>}
               {selected.separateIssuerContextProvenance&&<p><a href="#/organization?country=CA">Read separate Canada issuer statements</a> (not register evidence).</p>}
@@ -144,6 +147,7 @@ export function OrganizationCandidateRoster({route}:{route:Route}){
                 <p><a href={link(entry.id)}>{entry.openLabel}</a></p>
                 <OrganizationRegistryDossier entry={entry} link={link}/>
               </div>)}
+              {historicalFirm&&<HistoricalFdaFirmEvidence entry={historicalFirm}/>}
               {selected.observationRefs?.map(id=>{const entry=rosterObservation(id);return entry&&<ObservationFacts key={id} entry={entry}/>;})}
               {selected.administrativeContextRefs?.map(id=>{const entry=rosterObservation(id);return entry&&<div key={id}>
                 <p><strong>Separate legal context only. No FEI-to-company join.</strong></p><ObservationFacts entry={entry}/>
