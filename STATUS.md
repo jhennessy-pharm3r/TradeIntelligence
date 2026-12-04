@@ -1,5 +1,29 @@
 # Current status — 2026-12-03 commercial integration
 
+## December 4, 17:56 UTC — Full-screen Network and compact reporting map verified live
+
+[Global Network](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/global-network) now offers a full-screen view of the same canvas. It retains the selected layer, zoom and pan; Escape returns keyboard focus and the table shortcut focuses existing records. The [historical FDA reporting map](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/trade) keeps its shared filter and controls in a shallower phone panel, with unchanged desktop frame. Independent actual Chromium at 320/1440 verified both behaviors and domestic no-arc classification. Reported origins are not shipments or operating sites; no data admissions or new product identities.
+
+Runtime `de171b6fea4b4f9c806a71cc02f3bd44f05ddd18`, manifest `a6d62c2016e1b88ea1e1e45e0b22a424cfd2dc4a3800ed00fcc5fdda48147ca8`. [Exact main Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47390401908), [reviewed stage](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47391713780), and [Pages, actual HTTPS, and hosted online Atlas](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47392037993) all succeeded. Nine deployment files were independently matched to stage. Six actual served assets and the affected browsers matched the release. [Issue #1 verification](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7419709679). Public demo only; no physical-device, manual assistive-tech, or final client acceptance claim.
+
+[Active development checkpoints](NEXT_PHASE_STATUS.md).
+
+## December 4, 17:43 UTC — Original FDA links and archive keyboard navigation verified live
+
+[Product 360](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/products?q=K061803&country=US) and [Global Network](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/global-network?q=K061803&country=US) now show 30 distinct FDA subsequent-code relationships between existing records with dated original-source disclosures. A subsequent code is not the same as a primary classification or a new commercial product identity. [Archive Coverage](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/trade) now keeps horizontal arrow and first/last column controls in sync. Independent 320/1440 checks verified actual source details, exact listing drill-through, Back focus, and existing map behavior. Unknown periods still read as unknown, not zero. Canonical public source data remains 122 findings, 50 sources and 37 originals.
+
+Exact source `b18a3b2c25bd963c36088ed2b5acc6db20c6bd87`, manifest `d55c7c24f9f8d6b68e6c17af4f02a18b04b146261f450fcf9dd5ed5bec515bc9`. [Main Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47387896613), [reviewed stage](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47389264464) and [Pages and hosted clean Atlas](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47389629883) passed. Independently matched all nine Pages files to stage and checked actual served root and six hashed files. [Issue #1 verification](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7419367294). Public demo only; actual client and physical-device/manual assistive-tech acceptance remains open.
+
+[Active development checkpoints](NEXT_PHASE_STATUS.md).
+
+## December 4, 17:29 UTC — Exact Atlas civic address links verified live
+
+The [public Atlas](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/organization?org-view=facilities&country=US&at-atlas-view=workspace) now links a filed register row to its existing civic point only when the reviewed row identity and country match. This does not create an operating-site claim, add a facility, or put a marker on the filed-address layer. Germany at 320px and France at 1440px passed independent filed row → civic point → source → Back → Back navigation with unchanged geography, evidence jurisdiction and keyboard focus. All six workspaces passed live regression smoke. The public corpus is unchanged.
+
+Source `0d9b706cd6d2d431bbb69012b68126e218b14768`, manifest `e71c67d9f347775d72327337a1f89f5dc89b84277fe4b5bacfb7963e2922681a`. [Main Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47385483657), [reviewed stage](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47386845673), and [Pages and hosted live Atlas](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47387105106) all passed. All nine Pages files matched the reviewed stage; checked exact served root and all six HTTPS asset digests. [Issue #1 verification](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7419042652). Public demo, not final client or physical-device acceptance.
+
+[Active development checkpoints](NEXT_PHASE_STATUS.md).
+
 ## December 4, 17:14 UTC — Historical FDA reporting map independently verified live
 
 The updated [historical FDA activity view](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/trade) is live from [#472](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/472). Selecting a reported country changes the existing archive table and downloads; keyboard Clear returns focus to the map control. Domestic U.S. records have no international line. Default coverage is 13,239 reviewed archive occurrences, nine reported origins and eight international reporting connections. These are not shipments, routes, volumes, operating sites, or complete Stago shipment coverage. The canonical public evidence corpus stays at 122 findings, 50 sources and 37 originals.

@@ -6,6 +6,8 @@ import {useAnalyticalHash} from './analytics/AnalyticalTable';
 import {evidenceJurisdictionOptions} from './evidence-jurisdiction-options';
 import {globalNetworkPath} from './global-network-route';
 import {RecordRelationshipGraph} from './RecordRelationshipGraph';
+import {SubsequentCodeSource} from './SubsequentCodeSource';
+import {NetworkGraphViewport} from './NetworkGraphViewport';
 import './product-network.css';
 
 const number=(n:number)=>n.toLocaleString('en-US');
@@ -183,7 +185,8 @@ function NetworkBrowser({release,route,heading,hash,fullCanvas,overview}:{releas
     <div className="pn-summary" aria-live="polite"><strong>{number(scope.nodes.length)} evidence nodes</strong><span>{number(scope.edges.length)} documented links</span><span>{route.jurisdiction?'Source jurisdiction: '+route.jurisdiction:'All source jurisdictions'}{route.q?' · search matches and direct neighbors':''}</span></div>
     {!fullCanvas&&!overview&&<p className="pn-note">These are source records and reference dossiers, not a count of unique products. Lines show existing documented connections only; a missing line is not proof that no relationship exists.</p>}
     <div className="pn-layout">
-      <div className={'pn-map'+(overview?' pn-overview-map':'')}>
+      <NetworkGraphViewport enabled={fullCanvas} hash={hash} canvas={canvas} onBrowse={()=>browserTitle.current?.focus()}>
+      {browse=><div className={'pn-map'+(overview?' pn-overview-map':'')}>
         <div ref={canvas} className={fullCanvas?'pn-canvas-frame':undefined}
           role={fullCanvas?'region':undefined} aria-label={fullCanvas?'Evidence group diagram':undefined} tabIndex={fullCanvas?0:undefined}>
         <div className={fullCanvas?'pn-canvas-board'+(expanded?' pn-canvas-expanded':''):undefined} style={fullCanvas?{width:zoom+'%'}:undefined}>
@@ -215,9 +218,10 @@ function NetworkBrowser({release,route,heading,hash,fullCanvas,overview}:{releas
         </div>}
         {fullCanvas?<div className="pn-canvas-legend">
           <div><strong aria-live="polite">{number(renderedGraph.count)} documented links in this layer</strong><p>Thicker lines mean more links between groups. Links within a group appear in its record details. Zoom and use the scroll area or arrow keys to pan.</p></div>
-          <button type="button" onClick={()=>browserTitle.current?.focus()}>Browse records in a table</button>
+          <button type="button" onClick={browse}>Browse records in a table</button>
         </div>:<p className="pn-note">{overview&&'These are source records and reference dossiers, not unique products. '}Lines join record categories only when a source-backed link exists. Thicker lines represent more links; internal links within a category remain in the record details.</p>}
-      </div>
+      </div>}
+      </NetworkGraphViewport>
       <div className="pn-browser">
         <h4 ref={browserTitle} tabIndex={fullCanvas?-1:undefined}>{groupName(active)}</h4><p>{groupDescription(active)}</p>
         <label>Find within this record type<input type="search" value={search} onChange={e=>{setSearch(e.currentTarget.value);setOffset(0);setSelected('');}} placeholder="Name or identifier"/></label>
@@ -238,7 +242,7 @@ function NetworkBrowser({release,route,heading,hash,fullCanvas,overview}:{releas
       <h5>Why these records are connected ({number(related.length)})</h5>
       {related.length?<ul className="pn-connections">{related.map(({edge,node:other})=>{
         const [meaning,limit]=relationshipMeaning[edge.kind];
-        return <li key={edge.kind+':'+other.id}><button className="pn-textbutton" type="button" onClick={e=>{if(e.detail===0)focusOnSelection.current=other.id;choose(nodeGroup[other.kind],other.id);}}>{other.label} · {other.identifier}</button><p><b>{linkLabels[edge.kind]}:</b> {meaning}</p><p className="pn-limit">Limit: {limit}</p>{recordLinks(other)}</li>;
+        return <li key={edge.kind+':'+other.id}><button className="pn-textbutton" type="button" onClick={e=>{if(e.detail===0)focusOnSelection.current=other.id;choose(nodeGroup[other.kind],other.id);}}>{other.label} · {other.identifier}</button><p><b>{linkLabels[edge.kind]}:</b> {meaning}</p>{edge.evidence&&<><p className="pn-locator">{edge.evidence.summary} Source: {edge.evidence.locator}.</p><SubsequentCodeSource evidence={edge.evidence}/></>}<p className="pn-limit">Limit: {limit}</p>{recordLinks(other)}</li>;
       })}</ul>:<p>No directly connected records in this selection. This is not evidence of absence or noncompliance.</p>}
     </div>:<p className="pn-note">No admitted records match the selected scope. Change the filters to explore other evidence.</p>}
     {fullCanvas&&<aside className="pn-evidence" aria-label="Evidence and scope"><strong>What this graph includes</strong>
