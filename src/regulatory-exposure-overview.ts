@@ -1,6 +1,5 @@
 import {csvCell} from './evidence-export.ts';
 import {materialEvidence} from './material-evidence.ts';
-import {preparePublicMaterials,type PublicMaterialExample,type PublicMaterialSource} from './material-assessment/material-assessment.ts';
 import {coverage,fields,jurisdictions,registerAsOf,registerLimit,registerVersion,sourceReceiptUrl,type SourceRow} from './regulatory-source-register.ts';
 import type {Release} from './model.ts';
 import {reagentRows,reagentRoles,type ReagentEvidenceRow,type ReagentRole} from './material-assessment/fda-reagent-evidence.ts';
@@ -34,11 +33,9 @@ export function historicalMaterialSummary(rows:readonly ReagentEvidenceRow[]=rea
   const roles=(Object.keys(reagentRoles) as ReagentRole[]).map(id=>({id,label:reagentRoles[id],count:rows.filter(r=>r.association_role===id).length}));
   return {observations:rows.length,families:new Set(rows.map(r=>r.product_family)).size,decisions:new Set(rows.map(r=>r.decision_id)).size,roles};
 }
-export function exposureSummary(release:Release,sources:readonly SourceRow[],examples:readonly PublicMaterialExample[],source?:PublicMaterialSource){
+export function exposureSummary(release:Release,sources:readonly SourceRow[]){
   const hardware=materialEvidence(release,{page:'products',record:'',q:'',jurisdiction:''});
-  const materials=preparePublicMaterials(examples,source);
-  const knownMaterials=materials.filter(m=>m.evidence==='known'&&m.witness);
-  return {hardware,materials,knownMaterials,historical:historicalMaterialSummary(),refs:new Set(hardware.map(r=>r.cells.ref)).size,
+  return {hardware,historical:historicalMaterialSummary(),refs:new Set(hardware.map(r=>r.cells.ref)).size,
     jurisdictions:new Set(sources.map(r=>r.jurisdiction)).size,
     families:regulatoryFamilies.filter(([key])=>sources.some(r=>sourceFamilies(r).includes(key))).length,
     originalChecked:sources.filter(r=>r.coverage==='replayed'),gaps:sources.filter(r=>r.coverage!=='replayed'),

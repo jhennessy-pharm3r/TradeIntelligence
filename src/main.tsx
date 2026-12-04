@@ -68,8 +68,6 @@ import {MaterialEvidence} from './MaterialEvidence';
 import {RegulatorySourceRegister} from './RegulatorySourceRegister';
 import {RegulatoryExposureOverview} from './RegulatoryExposureOverview';
 import {MaterialAssessmentWorkspace} from './material-assessment/MaterialAssessmentWorkspace';
-import packagingReceipt from '../lanes/b-material-ordinary-packaging/receipt.json' with {type:'json'};
-import {publicMaterialInputs} from './public-material-receipt';
 import {PublicWorkspaceLinks,PublicWorkspacePanel,usePublicWorkspaceFocus} from './PublicWorkspaceNavigation';
 import {isPublicWorkspace,parsePublicWorkspace,publicWorkspaces,type PublicWorkspace} from './public-workspaces';
 import {useHardwareMaterialNavigation} from './material-navigation';
@@ -211,7 +209,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
               </section>
             </>:<>{publishedFilters}
 
-            {route.page==='regulation'&&!route.record&&<RegulatoryExposureOverview release={release} {...publicMaterialInputs(packagingReceipt)}/>}
+            {route.page==='regulation'&&!route.record&&<RegulatoryExposureOverview release={release}/>}
             {route.page==='overview'&&<section className="brief" aria-label="Evidence at a glance">
               <div><p className="kicker">EVIDENCE AT A GLANCE</p><h2>What’s supported by public records?</h2><p>These counts describe the evidence in view, not Stago’s full footprint, portfolio, or trade activity.</p></div>
               <div className="metrics" role="group" aria-label="Published release counts">
@@ -314,4 +312,4 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
   </ApplicationShell>;
 }
 createRoot(document.getElementById('root')!).render(<TradeReferenceSwitch><App workspacePanels={{'regulatory-sources':<RegulatorySourceRegister/>,
-  'material-assessment':<MaterialAssessmentWorkspace {...publicMaterialInputs(packagingReceipt)}/>}}/></TradeReferenceSwitch>);
+  'material-assessment':<MaterialAssessmentWorkspace/>}}/></TradeReferenceSwitch>);

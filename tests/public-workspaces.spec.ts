@@ -22,7 +22,7 @@ for(const width of [320,1440])test('public research entry, private working route
   expect(JSON.stringify(await page.evaluate(()=>history.state))).not.toContain('sentinel');
   await page.goBack();await expect(entry).toBeFocused();expect(page.url()).toBe(before);
   await page.goForward();await expect(heading).toBeFocused();
-  const link=page.getByRole('link',{name:'Open public material examples'});
+  const link=page.getByRole('link',{name:'Investigate Stago material evidence'});
   await link.press('Enter');
   await expect(page.getByRole('heading',{name:'Material exposure assessment',level:1})).toBeFocused();
   await expect(page.getByRole('link',{name:'Browse regulatory source coverage'})).toBeVisible();

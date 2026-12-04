@@ -70,7 +70,7 @@ export function PublicWorkspacePanel({workspace,title,peerEnabled,children}:{wor
       <a className="atlas-view-link" href={cleanReturn(workspace)} rel="noreferrer">
         {workspace==='material-assessment'?'Return to Products & materials':'Return to Regulatory exposure'}
       </a> {peerEnabled&&<a className="atlas-view-link" rel="noreferrer" href={publicWorkspaceUrl(window.location.href,workspace==='material-assessment'?'regulatory-sources':'material-assessment')}>
-        {workspace==='material-assessment'?'Browse regulatory source coverage':'Open public material examples'}
+        {workspace==='material-assessment'?'Browse regulatory source coverage':'Investigate Stago material evidence'}
       </a>}
     </PageHeading>
     {children}

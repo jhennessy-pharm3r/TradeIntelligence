@@ -1,65 +1,40 @@
 import {test,expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 
-const url='/#/material-assessment';
-for(const width of [320,1440])test('material evidence workspace stays scoped and verifiable offline at '+width,async({page,context},info)=>{
+// Retired generic packaging examples remain tested as offline research in
+// material-assessment.test.mjs. These browser checks assert the opposite scope
+// at the public boundary and preserve offline Stago-only evidence/export access.
+for(const width of [320,1440])test('material workspace excludes generic examples and preserves Stago evidence offline '+width,async({page,context},info)=>{
   await page.setViewportSize({width,height:900});
   const requests:string[]=[],errors:string[]=[];
-  page.on('request',req=>requests.push(req.url()));
-  page.on('pageerror',err=>errors.push(err.message));
-  await page.goto(url);
-  const work=page.getByRole('region',{name:'Material Exposure Assessment',exact:true});
-  const table=work.getByRole('table',{name:'Public material evidence'});
-  await expect(work).toBeVisible();
-  await expect(work.getByRole('status')).toContainText('5 of 5');
-  await expect(table.getByRole('row')).toHaveCount(6);
-  await expect(work.getByRole('textbox')).toHaveCount(0);
-  await expect(work.locator('input[type="file"]')).toHaveCount(0);
-  const startingRequests=requests.length;
-  const startingState=await page.evaluate(()=>JSON.stringify(history.state));
+  page.on('request',req=>requests.push(req.url()));page.on('pageerror',err=>errors.push(err.message));
+  await page.goto('/#/material-assessment');
+  await expect(page.getByRole('heading',{name:'Investigate Stago material evidence',exact:true})).toBeVisible();
+  const reader=page.getByRole('region',{name:'Reagent material identity and association'});
+  await expect(reader.getByRole('status').first()).toContainText('17 of 17');
+  await expect(page.getByRole('table',{name:'Public material evidence',exact:true})).toHaveCount(0);
+  await expect(page.getByRole('table',{name:'Material by evidence jurisdiction'})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Download material JSON',exact:true})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Download material CSV',exact:true})).toHaveCount(0);
+  await expect(page.getByText('Corrugated cardboard',{exact:true})).toHaveCount(0);
+  await expect(page.getByText('Polyethylene terephthalate',{exact:true})).toHaveCount(0);
+  await expect(page.locator('input[type="file"]')).toHaveCount(0);
+  const baseline=[...requests];
   await context.setOffline(true);
-  await work.getByText('Compare evidence by jurisdiction',{exact:true}).press('Enter');
-  const matrix=work.getByRole('table',{name:'Material by evidence jurisdiction'});
-  await expect(matrix.getByRole('row')).toHaveCount(6);
-  await matrix.screenshot({path:info.outputPath('material-matrix-'+width+'.png')});
-  const matrixCell=matrix.getByRole('button',{name:'Polyethylene terephthalate · United States · Outside source scope'});
-  await matrixCell.press('Enter');
-  await expect(matrixCell).toBeFocused();
-  await expect(matrixCell).toHaveAttribute('aria-pressed','true');
-  await expect(work.getByRole('status')).toContainText('1 of 5');
-  await expect(table).toContainText('Outside source scope');
-  await work.getByRole('combobox',{name:'Evidence topic'}).selectOption('device-record');
-  await expect(table).toContainText('Not assessed');
-  await work.getByRole('combobox',{name:'Source sample date'}).selectOption('2026-11-27');
-  await expect(table).toContainText('Source context only');
-  await table.getByText('Evidence and limits for PET',{exact:true}).press('Enter');
-  await expect(table).toContainText('Exact matched product and record evidence');
-  await expect(table.getByRole('link',{name:/Audit .*807.39/})).toHaveAttribute('href',/\/on\/2026-11-27\//);
-  await expect(table.getByRole('link',{name:/Audit .*807.39/})).toHaveAttribute('rel','noreferrer');
-  await table.screenshot({path:info.outputPath('material-detail-'+width+'.png')});
-  const [jsonFile]=await Promise.all([page.waitForEvent('download'),work.getByRole('button',{name:'Download material JSON'}).press('Enter')]);
-  const receipt=JSON.parse(readFileSync((await jsonFile.path())!,'utf8'));
-  expect(receipt.included_count).toBe(1);
-  expect(receipt.rows[0]).toMatchObject({material_id:'pet',scenario_jurisdiction:'US',scenario_day:'2026-11-27',
-    outcome:'source-context-only',product_association:null,regulatory_assessment:'not-assessed',effective_from:null,effective_through:null});
-  const [csvFile]=await Promise.all([page.waitForEvent('download'),work.getByRole('button',{name:'Download material CSV'}).press('Enter')]);
-  expect(readFileSync((await csvFile.path())!,'utf8')).toContain('"source-context-only","not-assessed"');
-  await work.getByRole('combobox',{name:'Evidence jurisdiction'}).selectOption('CA');
-  await work.getByRole('combobox',{name:'Source sample date'}).selectOption('2026-12-02');
-  await expect(table.getByRole('link',{name:/Audit .*section 26/})).toHaveAttribute('href',/#s-26$/);
-  await work.getByRole('combobox',{name:'Evidence topic'}).selectOption('product-link');
-  await expect(table).toContainText('Exact public product or variant identifier');
-  await work.getByRole('combobox',{name:'Evidence topic'}).selectOption('specialist-only');
-  await expect(table).toContainText('Not assessed');
-  await work.getByRole('combobox',{name:'Evidence result'}).selectOption('outside-scope');
-  await expect(work.getByRole('status')).toContainText('0 of 5');
-  await expect(work.getByRole('button',{name:'Download material CSV'})).toBeDisabled();
-  await work.getByRole('button',{name:'Reset',exact:true}).press('Enter');
-  await expect(work.getByRole('status')).toContainText('5 of 5');
-  expect(await page.evaluate(()=>JSON.stringify(history.state))).toBe(startingState);
+  await reader.getByLabel('Reagent association role').selectOption('analyte');
+  await expect(reader.getByRole('status').first()).toContainText('2 of 17');
+  const [file]=await Promise.all([page.waitForEvent('download'),reader.getByRole('button',{name:'Download reagent JSON'}).click()]);
+  const data=JSON.parse(readFileSync((await file.path())!,'utf8'));
+  expect(data.row_count).toBe(2);
+  expect(data.rows.every((r:{association_role:string;regulatory_assessment:string})=>r.association_role==='analyte'&&r.regulatory_assessment==='not-assessed')).toBe(true);
+  await page.screenshot({path:info.outputPath('stago-material-workspace-'+width+'.png'),fullPage:true});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-  expect(new URL(page.url()).hash).toBe('#/material-assessment');
-  expect(requests).toHaveLength(startingRequests);
-  expect(requests.every(address=>new URL(address).origin===new URL(page.url()).origin)).toBe(true);
-  expect(errors).toEqual([]);
+  expect(requests).toEqual(baseline);expect(errors).toEqual([]);
+});
+test('public build contains no generic material fixture or scenario schema',()=>{
+  const manifest=JSON.parse(readFileSync('dist/build-manifest.json','utf8'));
+  for(const path of Object.keys(manifest.assets)){
+    const content=readFileSync('dist/'+path,'utf8');
+    for(const marker of ['uk-defra-ordinary-packaging-examples','ordinary-packaging-material-examples.v1','public-material-evidence.v1'])expect(content, path+' must exclude '+marker).not.toContain(marker);
+  }
 });
