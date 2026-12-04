@@ -43,3 +43,10 @@ export function selectRecoveredApplications(route:Route){
 export function recoveredApplicationForListing(id:string){
   return available.find(r=>r.listingIds.includes(id));
 }
+
+// The exact stable listing row is selected by the existing directory table search,
+// with the application retained as the page scope. Facility evidence is separate.
+export function recoveredListingHref(id:string){
+  const row=recoveredApplicationForListing(id);
+  return row?recoveredApplicationHref(row.application)+'&at-stago-registration-directory-search='+encodeURIComponent(id):undefined;
+}

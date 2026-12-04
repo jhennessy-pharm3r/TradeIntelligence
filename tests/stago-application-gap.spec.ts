@@ -14,6 +14,10 @@ test('recovered application connects to exact listing and exposes distinct histo
  await expect(reader).toContainText('Unresolved');
  await reader.getByText('Audit original FDA decision').click();
  await expect(reader.getByRole('link',{name:'Open original FDA archive (new tab)'})).toHaveAttribute('href','https://www.accessdata.fda.gov/premarket/ftparea/pmn96cur.zip');
+ await reader.getByRole('link',{name:'Select exact listing registration-index-0313'}).click();
+ await expect(page).toHaveURL(/q=K000528&country=US&at-stago-registration-directory-search=registration-index-0313/);
+ await expect(directory.locator('[data-analytical-row]')).toHaveCount(1);
+ await expect(directory.locator('[data-analytical-row="registration-index-0313"]')).toContainText('TriniCLOT Lupus Confirm');
  await page.goto('/#/products?q=K895255&country=US');
  await expect(page.getByRole('article',{name:'Recovered decision K895255'})).toHaveCount(0);
  await page.goto('/#/products?q=K000528&country=CA');

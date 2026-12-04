@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import audit from '../docs/audits/stago-fda-all-partition-gap-replay-2026-12-04.json' with {type:'json'};
 import data from '../src/stago-application-gap.runtime.json' with {type:'json'};
 import release from '../public/data/release.json' with {type:'json'};
-import {recoveredApplicationCount,recoveredApplicationLinkCount,selectRecoveredApplications,recoveredApplicationForListing,recoveredApplicationHref} from '../src/stago-application-gap.ts';
+import {recoveredApplicationCount,recoveredApplicationLinkCount,selectRecoveredApplications,recoveredApplicationForListing,recoveredApplicationHref,recoveredListingHref} from '../src/stago-application-gap.ts';
 import {productAnalytics} from '../src/product-analytics.ts';
 const scope={page:'products',q:'',jurisdiction:'US',record:''};
 test('only exact non-held primary-code references enter the supporting reader',()=>{
@@ -15,8 +15,8 @@ test('only exact non-held primary-code references enter the supporting reader',(
  assert.deepEqual(data.rows,expected);
  assert.equal(recoveredApplicationCount,93);assert.equal(recoveredApplicationLinkCount,211);
  assert.deepEqual(selectRecoveredApplications(scope).map(x=>x.row),expected);
- for(const r of expected)for(const id of r.listingIds)assert.equal(recoveredApplicationForListing(id).application,r.application);
- for(const id of held)assert.equal(recoveredApplicationForListing(id),undefined);
+ for(const r of expected)for(const id of r.listingIds){assert.equal(recoveredApplicationForListing(id).application,r.application);assert.equal(recoveredListingHref(id),'#/products?q='+r.application+'&country=US&at-stago-registration-directory-search='+id);}
+ for(const id of held){assert.equal(recoveredApplicationForListing(id),undefined);assert.equal(recoveredListingHref(id),undefined);}
  for(const key of ['K895255','K910286','K920981'])assert.deepEqual(selectRecoveredApplications({...scope,q:key}),[]);
  for(const [k,a] of Object.entries(data.archives)){
   const p=audit.archives[k];assert.deepEqual(a,{url:p.url,sha256:p.sha256,member:p.member.name,memberDate:p.member.packagedOn,capturedOn:p.capturedUtc.slice(0,10),scannedLogicalRows:p.scannedLogicalRows});

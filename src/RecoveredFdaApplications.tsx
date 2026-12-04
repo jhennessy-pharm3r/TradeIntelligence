@@ -1,5 +1,5 @@
 import type {Route} from './model';
-import {recoveredApplicationCount,recoveredApplicationLinkCount,selectRecoveredApplications} from './stago-application-gap';
+import {recoveredApplicationCount,recoveredApplicationLinkCount,selectRecoveredApplications,recoveredListingHref} from './stago-application-gap';
 import {selectListingDirectory} from './stago-listing-directory';
 
 export function RecoveredFdaApplications({route}:{route:Route}){
@@ -28,7 +28,7 @@ export function RecoveredFdaApplications({route}:{route:Route}){
       <h4>Referenced listing combinations</h4>
       <ul>{exact.listings.map(l=>{
         const linked=directory?.find(d=>d.id===l.id)?.detail;
-        return <li key={l.id}>{l.label} — {l.establishment}, FEI {l.fei}, {l.code}. Reported registration roles: {l.reportedRoles.join('; ')}. {linked&&<a href={linked.href}>{linked.label}</a>}</li>;
+        return <li key={l.id}>{l.label} — {l.establishment}, FEI {l.fei}, {l.code}. Reported registration roles: {l.reportedRoles.join('; ')} . <a href={recoveredListingHref(l.id)}>Select exact listing {l.id}</a>{linked&&<> · <a href={linked.href}>{linked.label}</a></>}</li>;
       })}</ul>
       <p>The registration and listing directory on this page includes all matching reported combinations, including different codes. Only the exact primary-code matches are linked above.</p>
       <details><summary>Audit original FDA decision</summary>
