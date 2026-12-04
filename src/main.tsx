@@ -68,13 +68,41 @@ import {GeographicAtlas} from './atlas/GeographicAtlas';
 import {readAtlasWorkspace,writeAtlasWorkspace} from './atlas/atlas-location';
 import {atlasIsAvailable,dashboardGeography,dashboardRouteHref,dashboardScopeHref} from './dashboard-route';
 import {facilitiesAtlasEvidenceHref,facilitiesTitle,facilitiesWorkspaceHref,keepFacilitiesWorkspace,readsFacilitiesWorkspace} from './facilities-workspace';
+import {ProductNetwork} from './ProductNetwork';
+import {readNetworkFilters} from './product-network';
+import {globalNetworkEntryHref,globalNetworkHref,globalNetworkPath,globalNetworkTitle,readGlobalNetwork} from './global-network-route';
 
 const questions: Record<Topic,string>={organization:'Who is in the group, and where do they operate?',products:'What does the group make and sell?',trade:'Where is trade publicly observable?',partners:'Which external partners are verified?',regulation:'Which obligations may apply?',evidence:'How much of the picture can we verify?'};
 const countryName=(id:string)=>new Intl.DisplayNames(['en'],{type:'region'}).of(id)||id;
 declare const __RELEASE_CONTENT_SHA256__: string;
+const emptyNetworkRoute:Route={page:'overview',q:'',jurisdiction:'',record:''};
+function parseAppRoute(hash:string):Route{
+  const scope=readGlobalNetwork(hash);
+  return scope?scope.status==='valid'?scope.route:emptyNetworkRoute:parseRoute(hash);
+}
+function appGeography(hash:string){
+  const scope=readGlobalNetwork(hash);
+  return scope?scope.status==='valid'?scope.geography:'':dashboardGeography(hash);
+}
 function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,React.ReactNode>>}){
-  const {route,setRoute,searchText,setDraft,searchInput}=useEvidenceSearchRoute(()=>parseRoute(location.hash));
+  const {route,setRoute,searchText,setDraft,searchInput}=useEvidenceSearchRoute(()=>parseAppRoute(location.hash));
   const dashboardHash=useAnalyticalHash();
+  const networkScope=readGlobalNetwork(dashboardHash);
+  const networkWorkspace=networkScope!==null;
+  const networkTitle=useRef<HTMLHeadingElement>(null);
+  const pendingNetworkFocus=useRef<string|null>(networkWorkspace?dashboardHash:null);
+  const planNetworkFocus=(target:string)=>{if(target!==location.hash)pendingNetworkFocus.current=target;};
+  const planNetworkLinkFocus=(event:React.MouseEvent<HTMLAnchorElement>)=>{
+    if(!event.defaultPrevented&&event.button===0&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey)
+      planNetworkFocus(event.currentTarget.hash);
+  };
+  useLayoutEffect(()=>{
+    const target=pendingNetworkFocus.current;
+    pendingNetworkFocus.current=null;
+    // Deep links and explicit entries get the heading. Native history returns
+    // are left to the Network's exact record/opener focus handling.
+    if(networkWorkspace&&target===dashboardHash)networkTitle.current?.focus();
+  },[dashboardHash,networkWorkspace]);
   const retired=retiredScope(dashboardHash);
   const marketMode=retired!==null;
   const facilitiesWorkspace=readsFacilitiesWorkspace(dashboardHash);
@@ -83,14 +111,15 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
   const enabledWorkspaces=Object.keys(workspacePanels).filter(isPublicWorkspace);
   const publicWorkspaceTitle=useRef<HTMLHeadingElement>(null);
   usePublicWorkspaceFocus(publicWorkspace,publicWorkspaceTitle);
-  const [geography,setGeography]=useState(()=>dashboardGeography(location.hash));
+  const [geography,setGeography]=useState(()=>appGeography(location.hash));
   const [release,setRelease]=useState<Release>();
   const [problem,setProblem]=useState(false);
   const [attempt,retry]=useState(0);
-  // A retired Market link does not load any dataset or broaden its filters.
-  // Once the document enters a retained section, keep the validated release across tabs.
-  const [releaseRequested,requestRelease]=useState(!marketMode);
-  useEffect(()=>{if(!marketMode)requestRelease(true);},[marketMode]);
+  // Retired or blocked entry points do not load a dataset or broaden filters.
+  // Once an eligible section opens, keep the validated release across tabs.
+  const evidenceEntry=!marketMode&&networkScope?.status!=='blocked';
+  const [releaseRequested,requestRelease]=useState(evidenceEntry);
+  useEffect(()=>{if(evidenceEntry)requestRelease(true);},[evidenceEntry]);
   useEffect(()=>{if(!releaseRequested)return;const controller=new AbortController();setProblem(false);fetch(import.meta.env.BASE_URL+'data/release.json?v='+__RELEASE_CONTENT_SHA256__,{signal:controller.signal})
     .then(res=>{if(!res.ok)throw Error('Public release unavailable');return res.json();})
     .then(raw=>setRelease(validateRelease(raw)))
@@ -105,8 +134,12 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
   },[route,release,setRoute]);
   const go=(next:Partial<Route>,submitted=false)=>{
     // The visible URL may already have moved before its hashchange is delivered.
-    const target={...parseRoute(location.hash),record:'',...next};
-    const hash=keepFacilitiesWorkspace(dashboardScopeHref(target,location.hash),readsFacilitiesWorkspace(location.hash));
+    const current=location.hash;
+    const scope=readGlobalNetwork(current);
+    if(scope?.status==='blocked')return;
+    const target={...parseAppRoute(current),record:'',...next};
+    const hash=scope?globalNetworkHref(target,scope.geography):
+      keepFacilitiesWorkspace(dashboardScopeHref(target,current),readsFacilitiesWorkspace(current));
     if(location.hash!==hash)location.hash=hash;
     // Commit now so a following edit cannot land on the previous route.
     flushSync(()=>{if(submitted)setDraft(null);setRoute(target);});
@@ -125,17 +158,17 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
   const facilityRecord=selectedFacilityEvidence(route);
   const {mainNode,detailNode,findingsHeading,onFindingLink,rememberFindingOpener}=useFindingFocus(route,detail?.id,!!release,!!facilityRecord);
   useEffect(()=>{
-    const sync=(event:HashChangeEvent)=>{rememberFindingOpener(event);flushSync(()=>{setRoute(parseRoute(location.hash));setGeography(dashboardGeography(location.hash));});};
+    const sync=(event:HashChangeEvent)=>{rememberFindingOpener(event);flushSync(()=>{setRoute(parseAppRoute(location.hash));setGeography(appGeography(location.hash));});};
     window.addEventListener('hashchange',sync);
     return()=>window.removeEventListener('hashchange',sync);
   },[rememberFindingOpener,setRoute]);
   useHardwareMaterialNavigation();
   const source=detail&&release?.sources.find(s=>s.id===detail.sourceId);
   const filtering=!!(route.q||route.jurisdiction);
-  const workspaceRequested=atlasIsAvailable(route.page)&&readAtlasWorkspace(dashboardHash).workspace;
+  const workspaceRequested=!networkWorkspace&&atlasIsAvailable(route.page)&&readAtlasWorkspace(dashboardHash).workspace;
   const atlasWorkspace=workspaceRequested&&!route.record;
   const routeTitle=facilitiesWorkspace?facilitiesTitle:sections[route.page];
-  useEffect(()=>{document.title=(retired?retiredTitle(retired):publicWorkspace?publicWorkspaces[publicWorkspace].title:atlasWorkspace?'Geographic workspace':routeTitle)+' · Pharm3r Trade Intelligence';},[publicWorkspace,atlasWorkspace,routeTitle,retired]);
+  useEffect(()=>{document.title=(retired?retiredTitle(retired):publicWorkspace?publicWorkspaces[publicWorkspace].title:networkWorkspace?globalNetworkTitle:atlasWorkspace?'Geographic workspace':routeTitle)+' · Pharm3r Trade Intelligence';},[publicWorkspace,networkWorkspace,atlasWorkspace,routeTitle,retired]);
   const previousWorkspace=useRef({page:route.page,record:route.record,active:atlasWorkspace});
   const workspaceTitle=useRef<HTMLHeadingElement>(null);
   const priorFacilities=useRef(facilitiesWorkspace);
@@ -159,7 +192,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
     if(href!==location.hash)location.hash=href;
   };
   const atlasScope=<p className={atlasWorkspace?'atlas-workspace-geography':undefined}><strong>Atlas geography {geography?'· '+countryName(geography):atlasWorkspace?'· all countries in scope':'· all selected layers'}</strong>. {!atlasWorkspace&&'This selection narrows eligible map roles and their table. Canonical charts and registers use the separate evidence jurisdiction and search controls.'}</p>;
-  const atlas=release&&atlasIsAvailable(route.page)&&!route.record?<div className="dashboard-atlas-boundary">
+  const atlas=!networkWorkspace&&release&&atlasIsAvailable(route.page)&&!route.record?<div className="dashboard-atlas-boundary">
     {!atlasWorkspace&&atlasScope}
     <GeographicAtlas release={release} route={route} country={geography} onCountryChange={selectGeography} scopeEvidenceHref={facilitiesWorkspace?facilitiesAtlasEvidenceHref:undefined} workspaceScope={atlasWorkspace?atlasScope:undefined}/>
   </div>:undefined;
@@ -171,40 +204,51 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
   const affiliation=detail?.roleProfile?.affiliationClaimId?release?.claims.find(c=>c.id===detail.roleProfile?.affiliationClaimId):undefined;
   const site=detail?.facilityClaimId?release?.claims.find(c=>c.id===detail.facilityClaimId):undefined;
   const jurisdictions=evidenceJurisdictionOptions(release?.claims.map(c=>c.jurisdiction)??[],route.page,route.jurisdiction);
-  const shellPage=marketMode?'market':publicWorkspace??(facilitiesWorkspace?'facilities':route.page);
-  const shellTitle=retired?retiredTitle(retired):publicWorkspace?publicWorkspaces[publicWorkspace].title:atlasWorkspace?'Geographic workspace':routeTitle;
+  const blockedNetwork=networkScope?.status==='blocked'||(networkScope?.status==='valid'&&!!release&&
+    !readNetworkFilters(dashboardHash,jurisdictions.published));
+  const shellPage=marketMode?'market':publicWorkspace??(networkWorkspace?'global-network':facilitiesWorkspace?'facilities':route.page);
+  const shellTitle=retired?retiredTitle(retired):publicWorkspace?publicWorkspaces[publicWorkspace].title:networkWorkspace?globalNetworkTitle:atlasWorkspace?'Geographic workspace':routeTitle;
   const facilityEntryHref=facilitiesWorkspaceHref(marketMode||publicWorkspace?{page:'organization',q:'',jurisdiction:'',record:''}:route,marketMode||publicWorkspace?'':geography);
-  const sectionHref=(page:Route['page']|'facilities')=>page==='facilities'?facilityEntryHref:marketMode||publicWorkspace?'#/'+page:layoutLink(page);
+  const networkEntryHref=marketMode||publicWorkspace?globalNetworkPath:globalNetworkEntryHref(dashboardHash);
+  const sectionHref=(page:Route['page']|'facilities'|'global-network')=>page==='global-network'?networkEntryHref:
+    page==='facilities'?facilityEntryHref:marketMode||publicWorkspace?'#/'+page:layoutLink(page);
   const facilityHrefFor=(target:Route)=>keepFacilitiesWorkspace(dashboardScopeHref(target,dashboardHash),true);
   const publishedFilters=<form className="filters" role="search" autoComplete="off" onSubmit={e=>{e.preventDefault();const input=searchInput.current;if(input)go({q:input.value.trim().slice(0,160)},true);}}>
               <label>Search published evidence<input ref={searchInput} value={searchText} autoComplete="off" maxLength={160} onChange={e=>setDraft(e.currentTarget.value)} placeholder="Product, applicant or record ID"/></label><button type="submit">Search</button>
-              <label>Evidence jurisdiction<select value={route.jurisdiction} onChange={e=>go({jurisdiction:e.target.value})}><option value="">{route.page==='products'?'All evidence jurisdictions':'All in this release'}</option>
+              <label>Evidence jurisdiction<select value={route.jurisdiction} onChange={e=>go({jurisdiction:e.target.value})}><option value="">{route.page==='products'||networkWorkspace?'All evidence jurisdictions':'All in this release'}</option>
                 {jurisdictions.published.map(c=><option key={c} value={c}>{countryName(c)}</option>)}
                 {!!jurisdictions.supporting.length&&<optgroup label="Supporting product records">{jurisdictions.supporting.map(c=><option key={c} value={c}>{countryName(c)}</option>)}</optgroup>}
                 {jurisdictions.retained&&<option value={jurisdictions.retained}>{countryName(jurisdictions.retained)}</option>}</select></label>
-              {filtering&&<a href={keepFacilitiesWorkspace(dashboardScopeHref({...route,q:'',jurisdiction:'',record:''},dashboardHash),facilitiesWorkspace)} onClick={e=>{
+              {filtering&&<a href={networkWorkspace?globalNetworkHref({q:'',jurisdiction:''},geography):keepFacilitiesWorkspace(dashboardScopeHref({...route,q:'',jurisdiction:'',record:''},dashboardHash),facilitiesWorkspace)} onClick={e=>{
                 if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
                 e.preventDefault();
                 // Commit the cleared state before a following action can follow a stale scoped link.
                 go({q:'',jurisdiction:''},true);
                 // Keyboard/assistive activation removes the focused link. Return
                 // to its form without summoning the mobile keyboard on pointer taps.
-                if(e.detail===0&&(route.page==='organization'||route.page==='evidence'))searchInput.current?.focus();
+                if(e.detail===0&&(networkWorkspace||route.page==='organization'||route.page==='evidence'))searchInput.current?.focus();
               }}>Clear filters</a>}
             </form>;
   const heading=<PageHeading kicker="STAGO PUBLIC INTELLIGENCE" title={atlasWorkspace?'Geographic workspace':routeTitle} titleRef={workspaceTitle} focusable={atlasWorkspace||facilitiesWorkspace}
     description={atlasWorkspace?'Map public evidence, not operations or shipments.':facilitiesWorkspace?'Find documented addresses and FDA establishment records. A filed or mapped address does not prove an operating site or an activity.':route.page==='overview'?'What public records show about Stago’s products, operations and trade. Follow each finding to its source, and see what is still unknown.':questions[route.page]}>
     {!route.record&&!atlasWorkspace&&(route.page==='products'||route.page==='regulation'||route.page==='evidence')&&<PublicWorkspaceLinks page={route.page} enabled={enabledWorkspaces}/>}
+    {!networkWorkspace&&!route.record&&!atlasWorkspace&&(route.page==='overview'||route.page==='products')&&<a className="atlas-view-link" href={networkEntryHref} onClick={planNetworkLinkFocus}>Open Global network</a>}
     {!facilitiesWorkspace&&!route.record&&!atlasWorkspace&&(route.page==='overview'||route.page==='organization')&&<a className="atlas-view-link" href={facilityEntryHref}>Browse facilities &amp; operations</a>}
     {release&&atlasIsAvailable(route.page)&&!route.record&&!atlasWorkspace&&<a ref={workspaceEntry} className="atlas-view-link" href={writeAtlasWorkspace(dashboardHash,{workspace:true})}>Open geographic workspace</a>}
   </PageHeading>;
-  return <ApplicationShell active={shellPage} sectionHref={sectionHref} contextTitle={shellTitle} scopeTitle={publicWorkspace?'Public research':undefined} subPage={!publicWorkspace&&!marketMode&&atlasWorkspace} researchWorkspaces={enabledWorkspaces} mainRef={mainNode} onMainClickCapture={onFindingLink}>
+  return <ApplicationShell active={shellPage} sectionHref={sectionHref} contextTitle={shellTitle} scopeTitle={publicWorkspace?'Public research':undefined} subPage={!publicWorkspace&&!marketMode&&atlasWorkspace} researchWorkspaces={enabledWorkspaces} mainRef={mainNode} onMainClickCapture={onFindingLink} onNetworkEntry={planNetworkFocus}>
           {retired?<RetiredMarketView scope={retired}/>:publicWorkspace?<PublicWorkspacePanel workspace={publicWorkspace} title={publicWorkspaceTitle} peerEnabled={enabledWorkspaces.length>1}>{workspacePanels[publicWorkspace]}</PublicWorkspacePanel>:<>
-          {atlasWorkspace?<div className="atlas-workspace-intro">{heading}</div>:heading}
-          {problem&&<div className="notice" role="alert"><strong>The evidence release could not be loaded.</strong> No records are shown until it passes validation. <button onClick={()=>retry(attempt+1)}>Try again</button></div>}
-          {!problem&&!release&&<p role="status">Loading the documented public release…</p>}
-          {release&&<>
-            {atlasWorkspace?<>{atlas}
+          {networkWorkspace?<PageHeading kicker="STAGO PUBLIC INTELLIGENCE" title={globalNetworkTitle} titleRef={networkTitle} focusable
+            description="See how published Stago product, facility and source records are connected. Search by an exact identifier or name and open the evidence behind a link."/>:
+            atlasWorkspace?<div className="atlas-workspace-intro">{heading}</div>:heading}
+          {!blockedNetwork&&problem&&<div className="notice" role="alert"><strong>The evidence release could not be loaded.</strong> No records are shown until it passes validation. <button onClick={()=>retry(attempt+1)}>Try again</button></div>}
+          {!blockedNetwork&&!problem&&!release&&<p role="status">Loading the documented public release…</p>}
+          {blockedNetwork?<div className="notice" role="alert">This network address has unsupported or conflicting filters. No network records are shown. <a href={globalNetworkPath} onClick={planNetworkLinkFocus}>Reset network filters</a></div>:release&&<>
+            {networkScope?.status==='valid'?<>
+              {publishedFilters}
+              {networkScope.geography&&<p className="notice">Atlas geography: {countryName(networkScope.geography)}. This selection is kept for maps and does not filter the network. Use Evidence jurisdiction to narrow the sources shown here.</p>}
+              <ProductNetwork release={release} route={networkScope.route}/>
+            </>:atlasWorkspace?<>{atlas}
               <section className="atlas-global-evidence" aria-labelledby="atlas-global-evidence-title">
                 <h2 id="atlas-global-evidence-title">Published evidence filters</h2>
                 <p>Search and evidence jurisdiction filter source records. Atlas geography narrows the map and its evidence table separately.</p>

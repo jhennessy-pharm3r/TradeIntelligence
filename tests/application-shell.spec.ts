@@ -5,6 +5,7 @@ const pages=[
   {path:'organization',title:'Organization',nav:'Organization'},
   {path:'organization?org-view=facilities',title:'Facilities & Operations',nav:'Facilities & Operations'},
   {path:'products',title:'Products & materials',nav:'Products & materials'},
+  {path:'global-network',title:'Global network',nav:'Global network'},
   {path:'trade',title:'Global trade',nav:'Global trade'},
   {path:'partners',title:'Trading partners',nav:'Trading partners'},
   {path:'regulation',title:'Regulatory exposure',nav:'Regulatory exposure'},
@@ -45,8 +46,8 @@ for(const width of [320,390,768,1440,1920])test('shared application shell and al
     const main=page.locator('main#content');
     const heading=main.locator('.app-page-heading h1');
     const picker=page.locator('.app-shell .rail').getByRole('combobox',{name:'Go to section',exact:true,includeHidden:true});
-    // Eight client sections; the two source/assessment utility workspaces remain available.
-    await expect(nav.locator('[data-section-kind="primary"]')).toHaveText(['Executive brief','Organization','Facilities & Operations','Products & materials','Global trade','Trading partners','Regulatory exposure','Evidence library']);
+    // The Network pilot adds one primary shortcut without retiring legacy readers.
+    await expect(nav.locator('[data-section-kind="primary"]')).toHaveText(['Executive brief','Organization','Facilities & Operations','Products & materials','Global network','Global trade','Trading partners','Regulatory exposure','Evidence library']);
     await expect(nav.locator('[data-section-kind="utility"]')).toHaveText(['Material assessment','Regulatory sources']);
     await expect(page.locator('.app-location strong')).toHaveText(item.title);
     await expect(nav.locator('.app-nav-group')).toHaveText(['Company intelligence','Research & assessment']);
@@ -110,9 +111,19 @@ test('narrow native picker supports arrow keys and keeps the current rail link r
   await picker.focus();
   await expect(picker).toBeFocused();
   await picker.press('ArrowDown');
+  await expect(page).toHaveURL('/#/global-network');
+  await expect(picker).toHaveValue('global-network');
+  await expect(page.getByRole('heading',{name:'Global network',level:1})).toBeFocused();
+  await expect(nav.getByRole('link',{name:'Global network',exact:true})).toHaveAttribute('aria-current','page');
+  await picker.focus();
+  await picker.press('ArrowDown');
   await expect(page).toHaveURL('/#/trade');
   await expect(picker).toHaveValue('trade');
   await expect(nav.getByRole('link',{name:'Global trade',exact:true})).toHaveAttribute('aria-current','page');
+  await page.goBack();
+  await expect(page).toHaveURL('/#/global-network');
+  await expect(picker).toHaveValue('global-network');
+  await expect(nav.getByRole('link',{name:'Global network',exact:true})).toHaveAttribute('aria-current','page');
   await page.goBack();
   await expect(page).toHaveURL('/#/products');
   await expect(picker).toHaveValue('products');
