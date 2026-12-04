@@ -87,7 +87,7 @@ export function FrSireneEstablishments({route}:{route:Route}){
       <FrStatisticalGeocodes route={route}/>
     </>}
     {mode==='support'&&view&&(view.rows.length>0||view.scope==='full-search')&&<section className="catalogue-reader" aria-labelledby="fr-sirene-snapshot">
-      <h3 id="fr-sirene-snapshot" ref={snapshotHeading} tabIndex={view.scope==='exact-keys'?-1:undefined}>Register snapshot: {view.totals.total} establishment records</h3>
+      <h3 id="fr-sirene-snapshot" ref={snapshotHeading} tabIndex={view.scope==='exact-keys'?-1:undefined}>Register snapshot: {view.totals.total} establishment {view.totals.total===1?'record':'records'}</h3>
       <p><strong>{view.totals.open} administratively open · {view.totals.closed} administratively closed</strong> for SIREN {view.legalUnit.siren}{view.scope==='exact-keys'?' ('+view.legalUnit.legalName+')':''}.
         Captured <time dateTime={view.totals.asOf}>{view.totals.asOf}</time> UTC. These are register records for one legal unit, not a count of physical sites or subsidiaries.</p>
       <p>For administrative evidence only, not commercial prospecting or solicitation. Not included in published findings or exports.</p>
