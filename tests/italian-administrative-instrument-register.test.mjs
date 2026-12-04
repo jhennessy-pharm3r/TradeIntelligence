@@ -41,17 +41,19 @@ test('generic view does not join same labels or accept wrong type, accessory, or
 });
 
 
-test('bare printed RDM finds the exact Italy record without creating a different identity',()=>{
+test('Italy UI search opts in to the printed RDM without changing exact-key defaults',()=>{
+  const search=q=>administrativeRegisterView(cohort,{...route,q},route.jurisdiction).rows;
   assert.equal(new Set(rows('').map(row=>row.identifierAsFiled)).size,10);
-  for(const row of rows(''))assert.deepEqual(rows(row.identifierAsFiled),rows(row.registerKey));
+  for(const row of rows('')){
+    assert.deepEqual(search(row.identifierAsFiled),rows(row.registerKey));
+    assert.deepEqual(rows(row.identifierAsFiled),[],'Bare RDM is not an ownership or detail key');
+  }
   for(const q of ['217279','72172798','21727980','2172798x','x2172798','02172798','2/2172798'])
-    assert.deepEqual(rows(q),[]);
-  assert.deepEqual(administrativeRegisterView(cohort,{...route,q:'2172798'},'').rows,[]);
-  // Same displayed number is not a cross-issuer key. Across RDM types, both
-  // admissible rows (if ever present) remain separate type/number tuples.
+    assert.deepEqual(search(q),[]);
+  // Across RDM types, both reviewed rows (if ever present) remain distinct.
   const row=rows('1/2172798')[0], otherType={...row,typeAsFiled:'2',registerKey:'2/2172798'};
   const multiType={...cohort,records:[row,otherType]};
-  assert.deepEqual(administrativeRegisterView(multiType,{...route,q:'2172798'}).rows,[row,otherType]);
+  assert.deepEqual(administrativeRegisterView(multiType,{...route,q:'2172798'},'IT').rows,[row,otherType]);
   assert.deepEqual(administrativeRegisterView(multiType,{...route,q:'2/2172798'}).rows,[otherType]);
-  assert.deepEqual(administrativeRegisterView({...multiType,jurisdiction:'BR'},{...route,jurisdiction:'BR',q:'2172798'}).rows,[]);
+  assert.deepEqual(administrativeRegisterView({...multiType,jurisdiction:'BR'},{...route,jurisdiction:'BR',q:'2172798'},'BR').rows,[]);
 });

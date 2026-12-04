@@ -50,6 +50,15 @@ for(const width of [320,1440])test(`the printed RDM number finds the same Italy 
     await expect(table).toBeVisible();
     await expect(keys).toHaveCount(0);
   }
+  const exactScope='/#/products?country=IT&q=2172798&at-products-cohort=italy&at-products-observation=';
+  const detail=page.getByRole('article',{name:'ST GENESIA',exact:true});
+  for(const bare of ['2172798','italy-rdm:2172798']){
+    await page.goto(exactScope+encodeURIComponent(bare));
+    await expect(keys).toHaveCount(1);
+    await expect(detail).toHaveCount(0);
+  }
+  await page.goto(exactScope+encodeURIComponent('italy-rdm:1/2172798'));
+  await expect(detail).toContainText('Exact source identifier1/2172798');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   expect(outbound).toEqual([]);
 });
