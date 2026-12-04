@@ -11,8 +11,8 @@ export function StagoFdaEventCoverage({route}:{route:Route}){
     <p>{summary.verifiedScope}</p>
     <p><a data-finding-opener="stago-fda-verified-history" href={summary.verifiedReader}>View verified recall and enforcement details ↗</a></p>
     <details><summary>Source coverage and outstanding research</summary>
-      <p>{summary.scope}</p>
-      <dl><dt>Upstream FDA device recall records</dt><dd>{c.recallRows}</dd><dt>Upstream FDA Enforcement Report records</dt><dd>{c.enforcementRows}</dd><dt>Exact cross-source record pairs</dt><dd>{c.exactCrossSourcePairs}</dd><dt>Recall rows pending original-source review</dt><dd>{c.heldRecallRows}</dd><dt>Enforcement rows pending original-source review</dt><dd>{c.heldEnforcementRows}</dd></dl>
+      <p>{summary.scope} The figures below reproduce the reviewed inventory snapshot, not a current unresolved total. Later source reviews are shown separately in the facility detail and are not duplicate events.</p>
+      <dl><dt>Upstream FDA device recall records</dt><dd>{c.recallRows}</dd><dt>Upstream FDA Enforcement Report records</dt><dd>{c.enforcementRows}</dd><dt>Exact cross-source record pairs</dt><dd>{c.exactCrossSourcePairs}</dd><dt>Recall rows pending review at the inventory snapshot</dt><dd>{c.heldRecallRows}</dd><dt>Enforcement rows pending review at the inventory snapshot</dt><dd>{c.heldEnforcementRows}</dd></dl>
       <p>These source populations overlap and must not be added. Unreviewed rows do not establish additional confirmed events, current recall status, affected facilities or product identifiers.</p>
       <ul>{summary.sourceLinks.map(s=><li key={s.kind}><a href={s.url} target="_blank" rel="noreferrer">Pinned {s.kind==='recall'?'recall':'enforcement'} inventory (new tab)</a></li>)}</ul>
     </details>

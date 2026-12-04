@@ -1,0 +1,28 @@
+{
+  "eventId": "92007",
+  "recallingFirmFei": "2245451",
+  "recallingFirmAsReported": "Diagnostica Stago, Inc.",
+  "firmInitiatedOn": "2023-03-22",
+  "fdaPostedOn": "2023-05-10",
+  "records": [
+    {
+      "cdrhRecordId": "199406",
+      "recallNumber": "Z-1575-2023",
+      "filed510kReference": "K151867",
+      "apiResultIndex": 0
+    },
+    {
+      "cdrhRecordId": "199408",
+      "recallNumber": "Z-1576-2023",
+      "filed510kReference": "K093167",
+      "apiResultIndex": 1
+    },
+    {
+      "cdrhRecordId": "199409",
+      "recallNumber": "Z-1577-2023",
+      "filed510kReference": "K130090",
+      "apiResultIndex": 2
+    }
+  ],
+  "apiVintage": "2026-12-03"
+}

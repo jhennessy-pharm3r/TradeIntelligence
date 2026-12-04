@@ -1,10 +1,11 @@
 import type {FacilityEvidenceRecord} from './fda-facility-evidence';
-import {recallEvidenceForFacility} from './fda-recall-evidence';
+import {historicalRecallEvidenceForFacility,recallEvidenceForFacility} from './fda-recall-evidence';
 import {enforcementReportsForRecall} from './fda-enforcement-evidence';
 
 export function FdaRecallEvidence({record}:{record:FacilityEvidenceRecord}){
   const evidence=recallEvidenceForFacility(record);
   if(!evidence)return null;
+  const history=historicalRecallEvidenceForFacility(record);
   const reports=enforcementReportsForRecall(evidence.records);
   return <section className="catalogue-reader" aria-labelledby="fda-recall-title">
     <h4 id="fda-recall-title">FDA device recall records for this FEI</h4>
@@ -40,6 +41,26 @@ export function FdaRecallEvidence({record}:{record:FacilityEvidenceRecord}){
         })}
       </ul>
     </details>)}
+    {history&&<details>
+      <summary>Historical FDA event {history.eventId} · {history.records.length} product recall records</summary>
+      <p>This is one separate 2023 event. These product records are not part of the 2025 cohort above. The FDA named the same recalling firm and FEI.</p>
+      <dl>
+        <dt>Firm initiation</dt><dd><time dateTime={history.firmInitiatedOn}>{history.firmInitiatedOn}</time></dd>
+        <dt>FDA posting</dt><dd><time dateTime={history.fdaPostedOn}>{history.fdaPostedOn}</time></dd>
+        <dt>openFDA source updated</dt><dd><time dateTime={history.apiVintage}>{history.apiVintage}</time></dd>
+      </dl>
+      <p>The FDA-listed 510(k) references are filing references only, not evidence of equivalent models, variants, or UDIs.</p>
+      <ul aria-label={'Product recall records for event '+history.eventId}>
+        {history.records.map(r=><li key={r.cdrhRecordId}>
+          <dl>
+            <dt>FDA recall number</dt><dd>{r.recallNumber}</dd>
+            <dt>FDA-listed 510(k) reference</dt><dd>{r.filed510kReference}</dd>
+            <dt>Source location</dt><dd>results[{r.apiResultIndex}] (zero-based) · CDRH {r.cdrhRecordId}</dd>
+          </dl>
+        </li>)}
+      </ul>
+      <p><a href={history.sourceUrl} target="_blank" rel="noreferrer">Open FDA event {history.eventId} query (live, new tab)</a></p>
+    </details>}
     <details><summary>Show FDA recall source fingerprint</summary>
       <dl><dt>FDA source vintage</dt><dd>{evidence.source.vintage}</dd>
         <dt>SHA-256</dt><dd><code>{evidence.source.sha256}</code></dd></dl>
