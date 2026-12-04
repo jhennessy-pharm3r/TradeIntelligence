@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "capturedOnUtc": "2026-12-04",
+  "publisher": "Direction de l’information légale et administrative (DILA), BODACC",
+  "dataset": "https://www.data.gouv.fr/datasets/bodacc",
+  "accessTerms": "https://www.data.gouv.fr/dataservices/api-bulletin-officiel-des-annonces-civiles-et-commerciales-bodacc",
+  "licence": "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0",
+  "sourceGrain": "DILA BODACC C initial annual-accounts deposit notice, not underlying accounts",
+  "coverage": {
+    "exactLegalUnits": 2,
+    "initialNoticesScreened": 8,
+    "targetNoticesVerified": 3,
+    "outOfTargetPeriod": 5,
+    "verifiedINPIAccountBodies": 0,
+    "verifiedOwnershipEdges": 0,
+    "runtimeRecordsAdded": 0
+  },
+  "originals": [
+    {
+      "sirenSelector": "808514277",
+      "url": "https://www.bodacc.fr/api/explore/v2.1/catalog/datasets/annonces-commerciales/records?select=id%2Cparution%2Cdateparution%2Cnumeroannonce%2Ctypeavis%2Cfamilleavis%2Cregistre%2Cdepot%2Curl_complete&where=registre%20%3D%20%22808514277%22%20and%20familleavis%20%3D%20%22dpc%22%20and%20dateparution%20%3E%3D%20date%272023-01-01%27&limit=20&order_by=dateparution%20desc",
+      "bytes": 1562,
+      "sha256": "812eb681559555d4bbca07f86ff0fea830542b41814af2cb0052d5a0eb448bdd",
+      "initialNoticesScreened": 4
+    },
+    {
+      "sirenSelector": "347897985",
+      "url": "https://www.bodacc.fr/api/explore/v2.1/catalog/datasets/annonces-commerciales/records?select=id%2Cparution%2Cdateparution%2Cnumeroannonce%2Ctypeavis%2Cfamilleavis%2Cregistre%2Cdepot%2Curl_complete&where=registre%20%3D%20%22347897985%22%20and%20familleavis%20%3D%20%22dpc%22%20and%20dateparution%20%3E%3D%20date%272023-01-01%27&limit=20&order_by=dateparution%20desc",
+      "bytes": 1550,
+      "sha256": "ac07013c403239986a469c2cc98b7ac0a948a6f56c0934820d3d4a9a317cb027",
+      "initialNoticesScreened": 4
+    }
+  ],
+  "notices": [
+    {
+      "siren": "808514277",
+      "fiscalCloseAsFiled": "2024-12-31",
+      "noticePublicationDate": "2025-07-03",
+      "noticeId": "C202501266869",
+      "bulletinNumber": "20250126",
+      "noticeNumber": 6869,
+      "noticeType": "initial annual accounts and reports deposit notice",
+      "officialNoticeUrl": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202501266869"
+    },
+    {
+      "siren": "808514277",
+      "fiscalCloseAsFiled": "2025-12-31",
+      "noticePublicationDate": "2026-06-19",
+      "noticeId": "C202601157455",
+      "bulletinNumber": "20260115",
+      "noticeNumber": 7455,
+      "noticeType": "initial annual accounts and reports deposit notice",
+      "officialNoticeUrl": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202601157455"
+    },
+    {
+      "siren": "347897985",
+      "fiscalCloseAsFiled": "2023-12-31",
+      "noticePublicationDate": "2024-08-28",
+      "noticeId": "C20240166237",
+      "bulletinNumber": "20240166",
+      "noticeNumber": 237,
+      "noticeType": "initial annual accounts and reports deposit notice",
+      "officialNoticeUrl": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C20240166237"
+    }
+  ]
+}
