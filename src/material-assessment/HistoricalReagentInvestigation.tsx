@@ -8,11 +8,15 @@ export function HistoricalReagentInvestigation({filter}:{filter:ReagentFilter}){
   const heading=useId();
   const [evidenceId,setEvidenceId]=useState(''),[jurisdiction,setJurisdiction]=useState(''),[family,setFamily]=useState('');
   const options=filterReagentEvidence(reagentRows,filter);
-  const result=historicalReagentInvestigation(filter,evidenceId,jurisdiction,family);
   const selected=options.find(row=>row.id===evidenceId);
+  // Keep the independent research context and any still-visible observation.
+  // A filtered-out selection is cleared rather than silently revived on widening.
+  const activeId=selected?.id??'';
+  if(evidenceId&&!selected)setEvidenceId('');
+  const result=historicalReagentInvestigation(filter,activeId,jurisdiction,family);
   const download=(format:'json'|'csv')=>{
     if(!result)return;
-    const content=format==='csv'?historicalInvestigationCsv(filter,evidenceId,jurisdiction,family):JSON.stringify(result,null,2)+'\n';
+    const content=format==='csv'?historicalInvestigationCsv(filter,activeId,jurisdiction,family):JSON.stringify(result,null,2)+'\n';
     if(content===null)return;
     const url=URL.createObjectURL(new Blob([content],{type:format==='csv'?'text/csv;charset=utf-8':'application/json'}));
     const a=document.createElement('a');a.href=url;a.download='historical-reagent-investigation.'+format;
@@ -22,7 +26,7 @@ export function HistoricalReagentInvestigation({filter}:{filter:ReagentFilter}){
     <h3 id={heading}>Investigate historical reagent regulatory context</h3>
     <p>Choose a visible historical evidence observation and an independent regulatory research context. A source reference does not establish a material-to-rule relationship or applicability.</p>
     <div className="ma-controls">
-      <label>Historical observation<select value={evidenceId} onChange={e=>setEvidenceId(e.currentTarget.value)}>
+      <label>Historical observation<select value={activeId} onChange={e=>setEvidenceId(e.currentTarget.value)}>
         <option value="">Select an observation</option>{options.map(row=><option key={row.id} value={row.id}>{row.product_family} · {row.material_name} · {reagentRoles[row.association_role]}</option>)}
       </select></label>
       <label>Research source jurisdiction<select value={jurisdiction} onChange={e=>setJurisdiction(e.currentTarget.value)}>

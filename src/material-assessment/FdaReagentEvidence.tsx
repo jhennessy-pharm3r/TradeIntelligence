@@ -50,7 +50,7 @@ export function FdaReagentEvidence(){
             <p><a href={r.source_url} target="_blank" rel="noreferrer">Open FDA review page (new tab)</a> · <a href={r.register_url} target="_blank" rel="noreferrer">Open FDA decision record (new tab)</a></p>
           </details></td>
       </tr>)}</tbody></table>:<p>No historical evidence matches the selected filters. This does not establish absence.</p>}
-    <HistoricalReagentInvestigation key={JSON.stringify(filters)} filter={filters}/>
+    <HistoricalReagentInvestigation filter={filters}/>
     <details className="ma-method"><summary>Outstanding material evidence</summary><p>The original publisher PDFs for this cohort were downloaded twice and their bytes/page anchors checked. Pool Norm and later compatibility modification reviews have byte receipts but their page visual checks remain outstanding. Current exact product SDS/IFU are separate acquisition gates. No historical material association is propagated to a later 510(k), catalogue number, facility, or market. Generic packaging examples below are a separate cohort.</p></details>
   </section>;
 }
