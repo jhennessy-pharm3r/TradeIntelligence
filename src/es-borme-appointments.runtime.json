@@ -1,0 +1,56 @@
+{
+  "company": "DIAGNOSTICA STAGO SL.",
+  "registry": "Registro Mercantil de Barcelona",
+  "sheet": "H B 414823",
+  "publisher": "Agencia Estatal Boletín Oficial del Estado",
+  "capturedOnUtc": "2026-12-04",
+  "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado",
+  "publisherHomepage": "https://www.boe.es",
+  "reuseTermsUrl": "https://www.boe.es/informacion/aviso_legal/index.php?lang=es",
+  "notices": [
+    {
+      "noticeNumber": "457984",
+      "cve": "BORME-A-2023-206-08",
+      "issue": "206",
+      "pdfPage": 25,
+      "printedPage": "48860",
+      "registerEntryNumber": "45",
+      "recordedOn": "2023-10-19",
+      "publishedOn": "2023-10-27",
+      "eventClassAsFiled": "Nombramientos"
+    },
+    {
+      "noticeNumber": "529673",
+      "cve": "BORME-A-2024-236-08",
+      "issue": "236",
+      "pdfPage": 26,
+      "printedPage": "55800",
+      "registerEntryNumber": "49",
+      "recordedOn": "2024-11-29",
+      "publishedOn": "2024-12-09",
+      "eventClassAsFiled": "Nombramientos"
+    },
+    {
+      "noticeNumber": "365918",
+      "cve": "BORME-A-2025-152-08",
+      "issue": "152",
+      "pdfPage": 13,
+      "printedPage": "38164",
+      "registerEntryNumber": "51",
+      "recordedOn": "2025-08-05",
+      "publishedOn": "2025-08-12",
+      "eventClassAsFiled": "Nombramientos"
+    },
+    {
+      "noticeNumber": "437301",
+      "cve": "BORME-A-2026-190-08",
+      "issue": "190",
+      "pdfPage": 17,
+      "printedPage": "46058",
+      "registerEntryNumber": "52",
+      "recordedOn": "2026-09-23",
+      "publishedOn": "2026-10-01",
+      "eventClassAsFiled": "Nombramientos"
+    }
+  ]
+}
