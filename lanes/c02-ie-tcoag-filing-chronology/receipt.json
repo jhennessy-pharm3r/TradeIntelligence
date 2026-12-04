@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "capturedOnUtc": "2026-12-04",
+  "publisher": "Companies Registration Office (Ireland)",
+  "dataset": "https://opendata.cro.ie/dataset/financial-statements",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "sourceGrain": "CRO financial statement submission index, not the underlying statements",
+  "coverage": {
+    "exactCompanyNumbers": 1,
+    "resourceYearLabelsChecked": 3,
+    "exactSubmissions": 3,
+    "accountBodiesVerified": 0,
+    "ownershipOrOperationsClaimsAdded": 0,
+    "runtimeRecordsAdded": 0
+  },
+  "originals": [
+    {
+      "captureFile": "cro-package.json",
+      "url": "https://opendata.cro.ie/api/3/action/package_show?id=financial-statements",
+      "bytes": 6148,
+      "sha256": "8255b989bb7645e8636881eae9933018f44e69c879af368f102923e229d5c04a",
+      "locator": "/result/resources"
+    },
+    {
+      "captureFile": "cro-2022.json",
+      "url": "https://opendata.cro.ie/api/3/action/datastore_search?resource_id=508d4f8a-74a1-40c7-8b86-cdf0d54a4929&filters=%7B%22company_num%22%3A%22482053%22%7D&fields=company_num%2Ccompany_name%2Csubmission_num%2Csubmission_rec_date%2Csubmission_eff_date%2Csubmissions_accounts_to_date&limit=10",
+      "bytes": 1955,
+      "sha256": "cea2c1c4d2c3b1d2002e3d03bf89117be3c414b92c875aa379ce12f1e4a5aed0",
+      "locator": "/result/records/0"
+    },
+    {
+      "captureFile": "cro-2023.json",
+      "url": "https://opendata.cro.ie/api/3/action/datastore_search?resource_id=dd413039-f628-4931-9788-dfc38eaf6b99&filters=%7B%22company_num%22%3A%22482053%22%7D&fields=company_num%2Ccompany_name%2Csubmission_num%2Csubmission_rec_date%2Csubmission_eff_date%2Csubmissions_accounts_to_date&limit=10",
+      "bytes": 1955,
+      "sha256": "8cc53a1027f18ee1649ce5ef90cd0784bf20d9046c52d8a8a18250b6225011ac",
+      "locator": "/result/records/0"
+    },
+    {
+      "captureFile": "cro-2024.json",
+      "url": "https://opendata.cro.ie/api/3/action/datastore_search?resource_id=4dc79788-845b-4373-aaf9-77be6feb049b&filters=%7B%22company_num%22%3A%22482053%22%7D&fields=company_num%2Ccompany_name%2Csubmission_num%2Csubmission_rec_date%2Csubmission_eff_date%2Csubmissions_accounts_to_date&limit=10",
+      "bytes": 1955,
+      "sha256": "67d1e87b847231987da85437a1aed2dfc2932708f16ac58377171c3b95257050",
+      "locator": "/result/records/0"
+    }
+  ],
+  "filingIndex": [
+    {
+      "resourceYearLabel": "2022",
+      "resourceId": "508d4f8a-74a1-40c7-8b86-cdf0d54a4929",
+      "companyNumber": "482053",
+      "companyNameAsFiled": "TCOAG IRELAND LIMITED",
+      "submissionNumber": "SR1988935",
+      "accountsToAsSupplied": "2022-12-31T00:00:00",
+      "submissionEffectiveAsSupplied": "2023-09-29T00:00:00",
+      "submissionReceivedAsSupplied": "2023-11-07T00:00:00"
+    },
+    {
+      "resourceYearLabel": "2023",
+      "resourceId": "dd413039-f628-4931-9788-dfc38eaf6b99",
+      "companyNumber": "482053",
+      "companyNameAsFiled": "TCOAG IRELAND LIMITED",
+      "submissionNumber": "SR4077403",
+      "accountsToAsSupplied": "2023-12-31T00:00:00",
+      "submissionEffectiveAsSupplied": "2024-09-30T00:00:00",
+      "submissionReceivedAsSupplied": "2024-11-25T00:00:00"
+    },
+    {
+      "resourceYearLabel": "2024",
+      "resourceId": "4dc79788-845b-4373-aaf9-77be6feb049b",
+      "companyNumber": "482053",
+      "companyNameAsFiled": "TCOAG IRELAND LIMITED",
+      "submissionNumber": "SR6906339",
+      "accountsToAsSupplied": "2024-12-31T00:00:00",
+      "submissionEffectiveAsSupplied": "2025-09-30T00:00:00",
+      "submissionReceivedAsSupplied": "2025-10-10T00:00:00"
+    }
+  ]
+}
