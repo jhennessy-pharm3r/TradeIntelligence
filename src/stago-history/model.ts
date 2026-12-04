@@ -32,8 +32,11 @@ function hasUnsupportedHistoricalDimension(f:Partial<HistoryFilter>){
  return historicalDimensions.some(k=>{const v=f[k];return !!v&&!filterValues[k].has(v);});
 }
 
+const selectedArchivePeriods=(f:Pick<HistoryFilter,'year'|'month'>)=>
+ historicalArchiveMonths.filter(m=>historicalDateMatches(m.month,f));
+
 export function historicalSelectionCoverage(f:Pick<HistoryFilter,'year'|'month'>&Partial<HistoryFilter>,matchingObservations:number){
- const listed=historicalArchiveMonths.filter(m=>historicalDateMatches(m.month,f));
+ const listed=selectedArchivePeriods(f);
  const reviewed=listed.filter(m=>m.reviewed).length;
  return {listedMonths:listed.length,reviewedMonths:reviewed,unreviewedMonths:listed.length-reviewed,
    status:hasUnsupportedHistoricalDimension(f)?'unsupported-filter':!listed.length?'period-not-listed':!reviewed?'archive-not-covered':matchingObservations>0?'observed':'zero-in-reviewed-selection'} as const;
@@ -55,3 +58,45 @@ export function summarizeHistory(rows:HistoryRow[]){
  return {total,by,rank:{fei:rank(by.fei),origin:rank(by.origin),code:rank(by.code),disposition:rank(by.disposition)}};
 }
 export function historyCsv(rows:HistoryRow[]){assertUniqueHistoryGroups(rows);const cell=(x:string|number)=>'"'+String(x).replace(/^[=+@\-\t\r]/,"'$&").replace(/"/g,'""')+'"';return ['archive_month,reported_manufacturer_fei,reported_origin,fda_product_code,fda_disposition,archive_line_observations,evidence_tier,upstream_commit',...rows.map(r=>[...r,'reviewed-upstream',history.upstreamCommit].map(cell).join(','))].join('\r\n')+'\r\n';}
+
+
+/** Additive export for a reviewed selection. A rows-only CSV cannot preserve
+ * its denominator when a reviewed month has no matching group rows. */
+export function historyExportReceipt(f:HistoryFilter){
+ const rows=selectHistory(f),occurrences=summarizeHistory(rows).total;
+ const status=historicalSelectionCoverage(f,occurrences).status;
+ if(status!=='observed'&&status!=='zero-in-reviewed-selection')return;
+ const periods=selectedArchivePeriods(f);
+ const inventory=archiveCoverageMetric.current;
+ return {
+  schema_version:'stago-fda-archive-aggregate-1',
+  dataset:'historical-fda-manufacturer-archive-aggregates',
+  status,
+  selected_filters:{
+   archive_year:f.year||null,archive_month:f.month||null,reported_manufacturer_fei:f.fei||null,
+   reported_origin:f.origin||null,fda_product_code:f.code||null,fda_disposition:f.disposition||null,
+  },
+  coverage:{
+   listed_months:periods.map(m=>m.month),
+   reviewed_months:periods.filter(m=>m.reviewed).map(m=>m.month),
+   unknown_months:periods.filter(m=>!m.reviewed).map(m=>m.month),
+  },
+  grouped_row_count:rows.length,archive_line_observations:occurrences,
+  provenance:{
+   evidence_tier:'reviewed-upstream',upstream_commit:history.upstreamCommit,
+   upstream_receipt_url:'https://github.com/jhennessy-pharm3r/ImportDemo/blob/'+history.upstreamCommit+'/data/stago/historical/coverage.json',
+   publisher_inventory_reviewed_on:inventory.reviewedOn,publisher_inventory_source_url:inventory.sourceUrl,
+   publisher_inventory_sha256:inventory.sourceSha256,
+  },
+  row_grain:'One group per archive filename month, reported manufacturer FEI, reported origin, FDA commodity code and FDA disposition.',
+  limits:[
+   'Group weights count archive occurrences, including repeated payloads across archives. They are not distinct FDA entry/document/line identifiers, unique shipments, or a company shipment volume.',
+   'Unknown months are outside the reviewed selection, not zero. A reviewed zero means only that no observations matched these filters in the reviewed months.',
+   'Manufacturer FEI and reported origin are as reported, not proof of historical ownership, importer role, physical activity or customs legal origin. This is not an independent original archive replay or a refusal-rate denominator.',
+  ],
+  rows:rows.map(([archive_month,reported_manufacturer_fei,reported_origin,fda_product_code,fda_disposition,archive_line_observations])=>({
+   archive_month,reported_manufacturer_fei,reported_origin,fda_product_code,fda_disposition,archive_line_observations,
+   evidence_tier:'reviewed-upstream',upstream_commit:history.upstreamCommit,
+  })),
+ } as const;
+}
