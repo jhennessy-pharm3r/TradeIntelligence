@@ -4,6 +4,7 @@ import {networkGroups,nodeGroup,networkScope,networkNeighbors,dossierHref,relati
 import {routeHref,type Release,type Route} from './model';
 import {useAnalyticalHash} from './analytics/AnalyticalTable';
 import {evidenceJurisdictionOptions} from './evidence-jurisdiction-options';
+import {RecordRelationshipGraph} from './RecordRelationshipGraph';
 import './product-network.css';
 
 const number=(n:number)=>n.toLocaleString('en-US');
@@ -178,6 +179,7 @@ function NetworkBrowser({release,route,heading,hash}:{release:Release;route:Netw
       <div className="pn-kicker">Selected evidence record</div><h4 ref={selectedHeading} tabIndex={-1}>{node.label}</h4>
       <dl className="pn-fields"><div><dt>Record type</dt><dd>{nodeLabels[node.kind]}</dd></div><div><dt>Identifier</dt><dd>{node.identifier}</dd></div><div><dt>Source jurisdiction</dt><dd>{node.jurisdiction??'Not assigned'}</dd></div>{node.asFiledParty&&<div><dt>Reported party</dt><dd>{node.asFiledParty}</dd></div>}{node.date&&<div><dt>Source event date</dt><dd>{node.date}</dd></div>}</dl>
       <p className="pn-locator">Source: {node.locator}</p>{recordLinks(node)}
+      <RecordRelationshipGraph node={node} scope={scope} onSelect={(other,keyboard)=>{if(keyboard)focusOnSelection.current=other.id;choose(nodeGroup[other.kind],other.id);}}/>
       <h5>Why these records are connected ({number(related.length)})</h5>
       {related.length?<ul className="pn-connections">{related.map(({edge,node:other})=>{
         const [meaning,limit]=relationshipMeaning[edge.kind];
