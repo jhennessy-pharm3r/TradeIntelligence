@@ -62,7 +62,7 @@ test('desktop keeps the complete vertical primary rail without shortcut scroll c
   await expect(page.getByRole('combobox',{name:'Go to section'})).toHaveCount(0);
 });
 
-test('narrow native Back recovers when saved rail scroll is restored after route paint',async({page})=>{
+test('narrow native Back repairs repeated saved rail scroll, but yields to wheel input',async({page})=>{
   await page.setViewportSize({width:320,height:900});
   await page.goto('/#/trade');
   const nav=page.getByRole('navigation',{name:'Main navigation',exact:true});
@@ -71,7 +71,7 @@ test('narrow native Back recovers when saved rail scroll is restored after route
   await expect(trade).toHaveAttribute('aria-current','page');
   await products.press('Enter');
   await expect(products).toHaveAttribute('aria-current','page');
-  await nav.evaluate(element=>{
+  const saved=await nav.evaluate(element=>{
     const current=element.querySelector<HTMLElement>('a[aria-current]')!;
     const bound=element.getBoundingClientRect();
     // Model the saved rail position seen in Chromium after restoring keyboard
@@ -87,11 +87,24 @@ test('narrow native Back recovers when saved rail scroll is restored after route
       }));
     });
     observed.observe(element,{attributes:true,subtree:true,attributeFilter:['aria-current']});
+    return saved;
   });
   await page.goBack();
   await expect(page).toHaveURL('/#/trade');
   await expect(nav).toHaveAttribute('data-late-restore','clipped');
   await expect.poll(()=>nav.evaluate(scan)).toMatchObject({leadingFragment:false,activeFits:true});
+  // A separate native focus/scroll restoration can follow the first repair,
+  // either in the next task or after the old 250ms deadline.
+  for(const delay of [0,300]){
+    const clipped=await nav.evaluate(async(element,{saved,delay})=>{
+      if(delay)await new Promise(resolve=>setTimeout(resolve,delay));
+      element.scrollLeft=saved;
+      const active=element.querySelector('a[aria-current]')!;
+      return active.getBoundingClientRect().right>element.getBoundingClientRect().right+1;
+    },{saved,delay});
+    expect(clipped).toBe(true);
+    await expect.poll(()=>nav.evaluate(scan)).toMatchObject({leadingFragment:false,activeFits:true});
+  }
   // Intentional browsing with the rail wheel must not spring back.
   const box=(await nav.boundingBox())!;
   const centered=(await nav.evaluate(scan)).left;

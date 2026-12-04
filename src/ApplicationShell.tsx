@@ -47,30 +47,39 @@ function useCurrentNavVisibility(active:string,alignLeading=false){
       }
     };
     reveal();
+    let expected=nav.scrollLeft;
     let stopSettling=()=>{};
     if(alignLeading&&getComputedStyle(nav).overflowX==='auto'&&nav.scrollWidth>nav.clientWidth){
-      // A browser can restore the focused link's saved horizontal scroll
-      // after Back has already painted. Correct one late change only.
-      const expected=nav.scrollLeft;
+      // Native history can restore focus and saved scroll separately, even
+      // after the new section paints. Keep its link aligned until the user
+      // takes over this strip, rather than guessing how long Back takes.
       const controller=new AbortController();
-      const stop=()=>{controller.abort();window.clearTimeout(deadline);};
-      const deadline=window.setTimeout(stop,250);
+      const stop=()=>controller.abort();
       stopSettling=stop;
       nav.addEventListener('scroll',()=>{
         if(Math.abs(nav.scrollLeft-expected)<=1)return;
-        stop();
         reveal();
+        expected=nav.scrollLeft;
       },{passive:true,signal:controller.signal});
+      const input={capture:true,passive:true,signal:controller.signal};
       for(const event of ['wheel','touchstart','pointerdown','keydown','click']){
-        nav.parentElement?.addEventListener(event,stop,{capture:true,passive:true,signal:controller.signal});
+        nav.parentElement?.addEventListener(event,stop,input);
       }
+      nav.parentElement?.addEventListener('pointermove',event=>{
+        if(event.buttons)stop();
+      },input);
+      // Tab can start at the picker or outside this rail and make the
+      // browser scroll the newly focused shortcut without a rail keydown.
+      document.addEventListener('keydown',event=>{
+        if(event.key==='Tab'&&event.isTrusted&&!event.altKey&&!event.ctrlKey&&!event.metaKey)stop();
+      },input);
     }
     let width=nav.clientWidth;
     const observer=new ResizeObserver(()=>{
       if(alignLeading&&getComputedStyle(nav).overflowX==='auto'&&nav.clientWidth===width)return;
       width=nav.clientWidth;
-      stopSettling();
       reveal();
+      expected=nav.scrollLeft;
     });
     observer.observe(nav);
     return()=>{stopSettling();observer.disconnect();};
