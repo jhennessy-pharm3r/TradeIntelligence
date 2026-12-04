@@ -41,7 +41,7 @@ import {SdsIndexCoverage} from './SdsIndexCoverage';
 import {MarketEvidenceDetails} from './MarketEvidence';
 import {RefusalChargeEvidence} from './RefusalChargeEvidence';
 import {corporateKinds} from './partner-policy';
-import {ExecutiveCoverage} from './ExecutiveCoverage';
+import {StagoClientOverview} from './StagoClientOverview';
 import {executiveQuestionCohorts} from './executive-question-cohorts';
 import {EvidenceGlossary} from './EvidenceGlossary';
 import {PartnerLeadEvidence} from './PartnerLeadEvidence';
@@ -168,7 +168,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
   const workspaceRequested=!networkWorkspace&&atlasIsAvailable(route.page)&&readAtlasWorkspace(dashboardHash).workspace;
   const atlasWorkspace=workspaceRequested&&!route.record;
   const routeTitle=facilitiesWorkspace?facilitiesTitle:sections[route.page];
-  useEffect(()=>{document.title=(retired?retiredTitle(retired):publicWorkspace?publicWorkspaces[publicWorkspace].title:networkWorkspace?globalNetworkTitle:atlasWorkspace?'Geographic workspace':routeTitle)+' · Pharm3r Trade Intelligence';},[publicWorkspace,networkWorkspace,atlasWorkspace,routeTitle,retired]);
+  useEffect(()=>{document.title=(retired?retiredTitle(retired):publicWorkspace?publicWorkspaces[publicWorkspace].title:networkWorkspace?globalNetworkTitle:atlasWorkspace?'Global atlas':routeTitle)+' · Pharm3r Trade Intelligence';},[publicWorkspace,networkWorkspace,atlasWorkspace,routeTitle,retired]);
   const previousWorkspace=useRef({page:route.page,record:route.record,active:atlasWorkspace});
   const workspaceTitle=useRef<HTMLHeadingElement>(null);
   const priorFacilities=useRef(facilitiesWorkspace);
@@ -181,8 +181,10 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
     const prior=previousWorkspace.current;
     previousWorkspace.current={page:route.page,record:route.record,active:atlasWorkspace};
     // Do not supersede exact record opener restoration on native Back.
-    if(prior.page===route.page&&!prior.record&&!route.record&&prior.active!==atlasWorkspace)
-      (atlasWorkspace?workspaceTitle.current:workspaceEntry.current)?.focus();
+    if(!prior.record&&!route.record&&prior.active!==atlasWorkspace){
+      if(atlasWorkspace)workspaceTitle.current?.focus();
+      else if(prior.page===route.page)workspaceEntry.current?.focus();
+    }
   },[atlasWorkspace,route.page,route.record]);
 
   const layoutLink=(page:Route['page'],record='')=>workspaceRequested&&route.record&&!record&&page===route.page?
@@ -192,7 +194,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
     if(href!==location.hash)location.hash=href;
   };
   const atlasScope=<p className={atlasWorkspace?'atlas-workspace-geography':undefined}><strong>Atlas geography {geography?'· '+countryName(geography):atlasWorkspace?'· all countries in scope':'· all selected layers'}</strong>. {!atlasWorkspace&&'This selection narrows eligible map roles and their table. Canonical charts and registers use the separate evidence jurisdiction and search controls.'}</p>;
-  const atlas=!networkWorkspace&&release&&atlasIsAvailable(route.page)&&!route.record?<div className="dashboard-atlas-boundary">
+  const atlas=!networkWorkspace&&release&&atlasIsAvailable(route.page)&&!route.record?<div className="dashboard-atlas-boundary" id="dashboard-atlas">
     {!atlasWorkspace&&atlasScope}
     <GeographicAtlas release={release} route={route} country={geography} onCountryChange={selectGeography} scopeEvidenceHref={facilitiesWorkspace?facilitiesAtlasEvidenceHref:undefined} workspaceScope={atlasWorkspace?atlasScope:undefined}/>
   </div>:undefined;
@@ -206,12 +208,20 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
   const jurisdictions=evidenceJurisdictionOptions(release?.claims.map(c=>c.jurisdiction)??[],route.page,route.jurisdiction);
   const blockedNetwork=networkScope?.status==='blocked'||(networkScope?.status==='valid'&&!!release&&
     !readNetworkFilters(dashboardHash,jurisdictions.published));
-  const shellPage=marketMode?'market':publicWorkspace??(networkWorkspace?'global-network':facilitiesWorkspace?'facilities':route.page);
-  const shellTitle=retired?retiredTitle(retired):publicWorkspace?publicWorkspaces[publicWorkspace].title:networkWorkspace?globalNetworkTitle:atlasWorkspace?'Geographic workspace':routeTitle;
+  const shellPage=marketMode?'market':publicWorkspace??(networkWorkspace?'global-network':atlasWorkspace?'global-atlas':facilitiesWorkspace?'facilities':route.page);
+  const shellTitle=retired?retiredTitle(retired):publicWorkspace?publicWorkspaces[publicWorkspace].title:networkWorkspace?globalNetworkTitle:atlasWorkspace?'Global atlas':
+    route.page==='overview'&&!facilitiesWorkspace?'Overview':route.page==='products'?'Product 360':route.page==='evidence'?'Evidence & coverage':routeTitle;
   const facilityEntryHref=facilitiesWorkspaceHref(marketMode||publicWorkspace?{page:'organization',q:'',jurisdiction:'',record:''}:route,marketMode||publicWorkspace?'':geography);
   const networkEntryHref=marketMode||publicWorkspace?globalNetworkPath:globalNetworkEntryHref(dashboardHash);
-  const sectionHref=(page:Route['page']|'facilities'|'global-network')=>page==='global-network'?networkEntryHref:
-    page==='facilities'?facilityEntryHref:marketMode||publicWorkspace?'#/'+page:layoutLink(page);
+  // The Atlas entry keeps its existing route format and admitted role layers.
+  // Other workspaces begin at the established overview atlas, without their table/detail selectors.
+  const atlasEntryBase=!networkWorkspace&&!marketMode&&!publicWorkspace&&atlasIsAvailable(route.page)
+    ?route.record?dashboardScopeHref({...route,record:''},dashboardHash):dashboardHash
+    :dashboardRouteHref({page:'overview',q:marketMode||publicWorkspace||blockedNetwork?'':route.q,
+      jurisdiction:marketMode||publicWorkspace||blockedNetwork?'':route.jurisdiction,record:''},marketMode||publicWorkspace||blockedNetwork?'':geography);
+  const atlasEntryHref=writeAtlasWorkspace(atlasEntryBase,{workspace:true});
+  const sectionHref=(page:Route['page']|'facilities'|'global-network'|'global-atlas')=>page==='global-network'?networkEntryHref:
+    page==='global-atlas'?atlasEntryHref:page==='facilities'?facilityEntryHref:marketMode||publicWorkspace?'#/'+page:layoutLink(page);
   const facilityHrefFor=(target:Route)=>keepFacilitiesWorkspace(dashboardScopeHref(target,dashboardHash),true);
   const publishedFilters=<form className="filters" role="search" autoComplete="off" onSubmit={e=>{e.preventDefault();const input=searchInput.current;if(input)go({q:input.value.trim().slice(0,160)},true);}}>
               <label>Search published evidence<input ref={searchInput} value={searchText} autoComplete="off" maxLength={160} onChange={e=>setDraft(e.currentTarget.value)} placeholder="Product, applicant or record ID"/></label><button type="submit">Search</button>
@@ -219,6 +229,15 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
                 {jurisdictions.published.map(c=><option key={c} value={c}>{countryName(c)}</option>)}
                 {!!jurisdictions.supporting.length&&<optgroup label="Supporting product records">{jurisdictions.supporting.map(c=><option key={c} value={c}>{countryName(c)}</option>)}</optgroup>}
                 {jurisdictions.retained&&<option value={jurisdictions.retained}>{countryName(jurisdictions.retained)}</option>}</select></label>
+              {atlasWorkspace&&<button type="button" className="atlas-filter-shortcut" onClick={()=>{
+                const panel=document.getElementById('dashboard-atlas');
+                const country=panel?.querySelector<HTMLElement>('[aria-label="Atlas country selection"] button[aria-pressed="true"]')
+                  ??panel?.querySelector<HTMLElement>('[aria-label="Atlas country selection"] button');
+                if(country?.getClientRects().length){country.focus();return;}
+                const show=Array.from(panel?.querySelectorAll<HTMLElement>('button[aria-expanded="false"]')??[]).find(button=>button.textContent==='Show evidence table');
+                show?.click();
+                requestAnimationFrame(()=>country?.focus());
+              }}>Map geography: {geography?countryName(geography):'All countries'}</button>}
               {filtering&&<a href={networkWorkspace?globalNetworkHref({q:'',jurisdiction:''},geography):keepFacilitiesWorkspace(dashboardScopeHref({...route,q:'',jurisdiction:'',record:''},dashboardHash),facilitiesWorkspace)} onClick={e=>{
                 if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
                 e.preventDefault();
@@ -229,36 +248,38 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
                 if(e.detail===0&&(networkWorkspace||route.page==='organization'||route.page==='evidence'))searchInput.current?.focus();
               }}>Clear filters</a>}
             </form>;
-  const heading=<PageHeading kicker="STAGO PUBLIC INTELLIGENCE" title={atlasWorkspace?'Geographic workspace':routeTitle} titleRef={workspaceTitle} focusable={atlasWorkspace||facilitiesWorkspace}
+  const compactHeading=atlasWorkspace||(!facilitiesWorkspace&&!route.record&&(['overview','products','regulation','evidence'] as Route['page'][]).includes(route.page));
+  const heading=<PageHeading compact={compactHeading} kicker="STAGO PUBLIC INTELLIGENCE" title={atlasWorkspace?'Global atlas':route.page==='overview'?'Stago group intelligence':routeTitle} titleRef={workspaceTitle} focusable={atlasWorkspace||facilitiesWorkspace}
     description={atlasWorkspace?'Map public evidence, not operations or shipments.':facilitiesWorkspace?'Find documented addresses and FDA establishment records. A filed or mapped address does not prove an operating site or an activity.':route.page==='overview'?'What public records show about Stago’s products, operations and trade. Follow each finding to its source, and see what is still unknown.':questions[route.page]}>
     {!route.record&&!atlasWorkspace&&(route.page==='products'||route.page==='regulation'||route.page==='evidence')&&<PublicWorkspaceLinks page={route.page} enabled={enabledWorkspaces}/>}
-    {!networkWorkspace&&!route.record&&!atlasWorkspace&&(route.page==='overview'||route.page==='products')&&<a className="atlas-view-link" href={networkEntryHref} onClick={planNetworkLinkFocus}>Open Global network</a>}
+    {!networkWorkspace&&!route.record&&!atlasWorkspace&&route.page==='products'&&<a className="atlas-view-link" href={networkEntryHref} onClick={planNetworkLinkFocus}>Open Global network</a>}
     {!facilitiesWorkspace&&!route.record&&!atlasWorkspace&&(route.page==='overview'||route.page==='organization')&&<a className="atlas-view-link" href={facilityEntryHref}>Browse facilities &amp; operations</a>}
-    {release&&atlasIsAvailable(route.page)&&!route.record&&!atlasWorkspace&&<a ref={workspaceEntry} className="atlas-view-link" href={writeAtlasWorkspace(dashboardHash,{workspace:true})}>Open geographic workspace</a>}
+    {release&&route.page!=='overview'&&atlasIsAvailable(route.page)&&!route.record&&!atlasWorkspace&&<a ref={workspaceEntry} className="atlas-view-link" href={atlasEntryHref}>Open geographic workspace</a>}
   </PageHeading>;
-  return <ApplicationShell active={shellPage} sectionHref={sectionHref} contextTitle={shellTitle} scopeTitle={publicWorkspace?'Public research':undefined} subPage={!publicWorkspace&&!marketMode&&atlasWorkspace} researchWorkspaces={enabledWorkspaces} mainRef={mainNode} onMainClickCapture={onFindingLink} onNetworkEntry={planNetworkFocus}>
+  return <ApplicationShell active={shellPage} sectionHref={sectionHref} contextTitle={shellTitle} scopeTitle={publicWorkspace?'Public research':undefined} filters={!retired&&!publicWorkspace&&!blockedNetwork&&release?publishedFilters:undefined} researchWorkspaces={enabledWorkspaces} mainRef={mainNode} onMainClickCapture={onFindingLink} onNetworkEntry={planNetworkFocus}>
           {retired?<RetiredMarketView scope={retired}/>:publicWorkspace?<PublicWorkspacePanel workspace={publicWorkspace} title={publicWorkspaceTitle} peerEnabled={enabledWorkspaces.length>1}>{workspacePanels[publicWorkspace]}</PublicWorkspacePanel>:<>
-          {networkWorkspace?<PageHeading kicker="STAGO PUBLIC INTELLIGENCE" title={globalNetworkTitle} titleRef={networkTitle} focusable
+          {networkWorkspace?<PageHeading compact kicker="STAGO PUBLIC INTELLIGENCE" title="Global knowledge graph" titleRef={networkTitle} focusable
             description="See how published Stago product, facility and source records are connected. Search by an exact identifier or name and open the evidence behind a link."/>:
             atlasWorkspace?<div className="atlas-workspace-intro">{heading}</div>:heading}
           {!blockedNetwork&&problem&&<div className="notice" role="alert"><strong>The evidence release could not be loaded.</strong> No records are shown until it passes validation. <button onClick={()=>retry(attempt+1)}>Try again</button></div>}
           {!blockedNetwork&&!problem&&!release&&<p role="status">Loading the documented public release…</p>}
           {blockedNetwork?<div className="notice" role="alert">This network address has unsupported or conflicting filters. No network records are shown. <a href={globalNetworkPath} onClick={planNetworkLinkFocus}>Reset network filters</a></div>:release&&<>
             {networkScope?.status==='valid'?<>
-              {publishedFilters}
               {networkScope.geography&&<p className="notice">Atlas geography: {countryName(networkScope.geography)}. This selection is kept for maps and does not filter the network. Use Evidence jurisdiction to narrow the sources shown here.</p>}
               <ProductNetwork release={release} route={networkScope.route}/>
             </>:atlasWorkspace?<>{atlas}
               <section className="atlas-global-evidence" aria-labelledby="atlas-global-evidence-title">
                 <h2 id="atlas-global-evidence-title">Published evidence filters</h2>
                 <p>Search and evidence jurisdiction filter source records. Atlas geography narrows the map and its evidence table separately.</p>
-                {publishedFilters}
               </section>
-            </>:facilitiesWorkspace?<>{publishedFilters}
+            </>:facilitiesWorkspace?<>
               {!route.record||facilityRecord?<FdaFacilityEvidence route={route} record={facilityRecord} hrefFor={facilityHrefFor} standalone/>:<p role="status" className="notice">This facility record is unavailable in the current evidence scope. <a href={facilityHrefFor({...route,record:''})}>Clear record selection</a></p>}
-            </>:<>{publishedFilters}
+            </>:<>
 
             {route.page==='regulation'&&!route.record&&<RegulatoryExposureOverview release={release}/>}
+            {route.page==='overview'&&!route.record&&<StagoClientOverview release={release} route={route} visible={visible}
+              geography={geography} atlas={atlas} networkHref={networkEntryHref} atlasHref={atlasEntryHref} atlasEntryRef={workspaceEntry}
+              onNetworkEntry={planNetworkLinkFocus}/>}
             {route.page==='overview'&&<section className="brief" aria-label="Evidence at a glance">
               <div><p className="kicker">EVIDENCE AT A GLANCE</p><h2>What’s supported by public records?</h2><p>These counts describe the evidence in view, not Stago’s full footprint, portfolio, or trade activity.</p></div>
               <div className="metrics" role="group" aria-label="Published release counts">
@@ -267,11 +288,13 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
                 <a data-metric-id="published-refusal-lines" href={layoutLink('trade')}><strong>{visibleMetrics.refusalLines}</strong><span>FDA refusal lines</span><small>Not shipment or rate data</small></a>
               </div>
             </section>}
-            <EnterpriseDashboard release={release} route={route} visible={visible} geography={geography}
-              atlas={route.page!=='overview'?atlas:undefined}
-              analysis={route.page==='organization'?<OrganizationAnalytics release={release} route={route} visible={visible} hrefFor={target=>dashboardRouteHref(target,geography)}/>:route.page==='products'?<><ProductAnalytics release={release} route={route}/><StagoListingDirectory release={release} route={route}/><MaterialEvidence release={release} route={route}/></>:undefined}
-              table={route.page==='evidence'?<EvidenceLibraryRegister release={release} route={route} visible={visible}/>:
-                route.page==='trade'?<DashboardTradeRegister release={release} route={route} geography={geography}/>:route.page!=='overview'?<CanonicalFindingRegister release={release} route={route} visible={visible} geography={geography}/>:undefined}/>
+            {route.page==='evidence'&&<EvidenceLibraryRegister release={release} route={route} visible={visible}/>}
+            {route.page==='products'&&<ProductAnalytics release={release} route={route}/>}
+            {route.page!=='overview'&&<EnterpriseDashboard release={release} route={route} visible={visible} geography={geography}
+              atlas={atlas}
+              analysis={route.page==='organization'?<OrganizationAnalytics release={release} route={route} visible={visible} hrefFor={target=>dashboardRouteHref(target,geography)}/>:route.page==='products'?<><StagoListingDirectory release={release} route={route}/><MaterialEvidence release={release} route={route}/></>:undefined}
+              table={route.page==='trade'?<DashboardTradeRegister release={release} route={route} geography={geography}/>:
+                route.page==='evidence'?undefined:<CanonicalFindingRegister release={release} route={route} visible={visible} geography={geography}/>}/> }
             {route.page==='evidence'&&<EvidenceExport release={release} route={route}/>}
             {executiveAnswers&&<section aria-label="Executive questions" className="questions">
               {topics.map((topic,i)=>{
@@ -282,8 +305,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
                 </a>;
               })}
             </section>}
-            {route.page==='overview'&&<>{atlas}<ExecutiveCoverage release={release} route={route} visible={visible}/>
-              <CanonicalFindingRegister release={release} route={route} visible={visible} geography={geography}/></>}
+            {route.page==='overview'&&<CanonicalFindingRegister release={release} route={route} visible={visible} geography={geography}/>}
             {route.page!=='overview'&&route.page!=='evidence'&&<div className="notice">{route.page==='regulation'?'No company-specific regulatory assessments are published in this evidence release. The optional scenario tool below is separate.':release.coverage.find(c=>c.topic===route.page)?.scope}</div>}
             {route.page==='trade'&&<section className="ledger" aria-labelledby="trade-coverage"><p className="kicker">SOURCE COVERAGE · ALL PERIODS</p><h2 id="trade-coverage">What the FDA records cover</h2><ul><li><strong>Refusal archives:</strong> {release.tradeCoverage.refusalGroupsReplayed} of {release.tradeCoverage.refusalGroupsAttempted} attempted archive groups replayed. The {release.tradeCoverage.refusalMissing.join(' and ')} groups were unavailable in this run.</li><li><strong>Shipment Details:</strong> TradeIntelligence has not replayed these originals and shows no independently verified Shipment Details lines. The earlier pinned archive inventory is available in the receipt calendar below.</li></ul><p data-testid="fda-publisher-inventory-summary"><strong>Latest FDA publisher inventory ({archiveCoverageMetric.current.reviewedOn}):</strong> {archiveCoverageMetric.current.receiptMonths} of {archiveCoverageMetric.current.listedMonths} currently listed months have upstream-reported whole ZIP hashes; {archiveCoverageMetric.current.unknownMonths.length} months lack a pinned upstream whole ZIP receipt. November 2026 is newly listed, not replayed.</p><p>Search and country filters apply to findings below, not to archive availability. The evidence jurisdiction is the regulator's jurisdiction, not the shipment origin.</p><p><a href="https://github.com/jhennessy-pharm3r/TradeIntelligence/blob/dcbdb1ea86b13ce62050f73fd0df6f000346a908/docs/lanes/g-current-archive-receipt-reconciliation.md" target="_blank" rel="noreferrer">Review the current Shipment Details coverage audit (new tab)</a></p><p><a href="https://github.com/jhennessy-pharm3r/TradeIntelligence/blob/9bbfb44c5735c6523f52647215c1f96e558b1d2c/docs/lanes/g.md" target="_blank" rel="noreferrer">Review the refusal archive audit and prior Shipment Details snapshot (new tab)</a></p>
               {!route.record&&<ShipmentReceiptCalendar/>}

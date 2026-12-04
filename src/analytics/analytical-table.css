@@ -58,5 +58,5 @@
 
 @media(max-width:530px){
   .analytical-toolbar>.analytical-sort-wide-mobile {width:100%}
-  .analytical-sort-wide-mobile select {padding-inline:.25rem}
+  .analytical-sort-wide-mobile select {width:100%;padding-inline:.15rem}
 }

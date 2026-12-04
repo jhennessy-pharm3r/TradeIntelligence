@@ -12,14 +12,15 @@ test('desktop executive questions drill to original evidence and preserve browse
   await page.goBack();
   await expect(page.getByRole('heading',{name:'Products & materials'})).toBeVisible();
   await expect(page.getByRole('heading',{name:'FDP Assay-20 Test Kit'})).toHaveCount(0);
-  await page.screenshot({path:'test-results/desktop-products.png',fullPage:true});
+  await page.screenshot({path:'test-results/desktop-products.png'});
 });
 test('mobile search/filter and unavailable coverage do not fabricate records',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto('/#/overview?country=US');
   await page.getByLabel('Search published evidence').fill('k852848');
   await page.getByRole('button',{name:'Search',exact:true}).click();
-  await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:/Global trade/}).click();
+  await page.locator('.app-more summary').press('Enter');
+  await page.getByRole('navigation',{name:'More workspaces',exact:true}).getByRole('link',{name:'Global trade',exact:true}).click();
   await expect(page).toHaveURL(/#\/trade\?q=k852848&country=US/);
   await expect(page.getByText('No published records match these filters.',{exact:false})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
@@ -48,7 +49,8 @@ test('catalogue reference drills into distinct documented roles, not shipments',
   await page.goBack();
   await page.getByRole('link',{name:'Diagnostica Stago S.A.S.: device owner',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Diagnostica Stago S.A.S.: device owner'})).toBeVisible();
-  await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:/Global trade/}).click();
+  await page.locator('.app-more summary').press('Enter');
+  await page.getByRole('navigation',{name:'More workspaces',exact:true}).getByRole('link',{name:'Global trade',exact:true}).click();
   await expect(page.getByText(/No published records match these filters/)).toBeVisible();
 });
 
@@ -300,7 +302,8 @@ test('Saudi notice observations show each entity and combined column without lea
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
     await page.goBack();
   }
-  await page.getByRole('navigation').getByRole('link',{name:/Trading partners/}).click();
+  await page.locator('.app-more summary').press('Enter');
+  await page.getByRole('navigation',{name:'More workspaces',exact:true}).getByRole('link',{name:'Trading partners',exact:true}).click();
   await expect(page.getByText(/No verified external partners are admitted yet/)).toBeVisible();
   await expect(page.getByRole('region',{name:'Findings you can verify'}).getByRole('link')).toHaveCount(0);
   expect(outbound).toEqual([]);
@@ -333,12 +336,12 @@ test('market and device-identity panels coexist in one release without leaking a
   await page.goto('/#/evidence?country=SA&record=evidence-sfda-sa-09-02-26-1249');
   await expect(page.getByRole('region',{name:'Source facts in app'})).toBeVisible();
   await expect(page.getByRole('region',{name:'AccessGUDID device identity'})).toHaveCount(0);
-  await page.getByRole('navigation').getByRole('link',{name:/Products & materials/}).click();
+  await page.getByRole('navigation',{name:'Main navigation',exact:true}).getByRole('link',{name:'Product 360',exact:true}).click();
   await expect(page.getByText(/No standalone product records match these filters/)).toBeVisible();
   await page.getByLabel('Evidence jurisdiction').selectOption('US');
   await page.getByLabel('Search published evidence').fill('03607450000030');
   await page.getByRole('button',{name:'Search',exact:true}).click();
-  await page.getByRole('link',{name:/STA Coag Expert® V8/}).click();
+  await page.getByRole('region',{name:'Findings you can verify'}).getByRole('link',{name:/STA Coag Expert® V8/}).click();
   await expect(page.getByRole('region',{name:'AccessGUDID device identity'})).toBeVisible();
   await expect(page.getByRole('region',{name:'Source facts in app'})).toHaveCount(0);
 });
