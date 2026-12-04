@@ -1,4 +1,4 @@
-import {useId,useMemo,useRef,useState} from 'react';
+import {useId,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import type {Release} from './model';
 import {regulatorySourceRows} from './regulatory-source-register-data';
 import {coverage,jurisdictions,sourceReceiptUrl,type SourceRow} from './regulatory-source-register';
@@ -6,16 +6,32 @@ import {coverageFamilyMatrix,exposureSummary,filterExposureSources,regulatoryFam
 import {materialRegisterHrefForRef} from './material-evidence';
 import {useAnalyticalHash} from './analytics/AnalyticalTable';
 import {publicWorkspaceUrl} from './public-workspaces';
+import {reagentRoles,reagentRows,type ReagentEvidenceRow} from './material-assessment/fda-reagent-evidence';
 import './regulatory-exposure-overview.css';
 
 type Panel='materials'|'sources'|'gaps'|'assessments'|'updates';
 const materialSelectionKey='at-rex-material';
-const readMaterialSelection=(hash:string)=>{
+const materialViewKey='at-rex-view';
+// Keep the exact FDA family grain. Similar names, later modifications, and
+// catalogue identifiers do not establish the same product or material.
+const historicalFamily=reagentRows.filter(row=>row.decision_id==='K111822'&&row.product_family==='STA Liquid Anti-Xa');
+const historicalKey=(row:ReagentEvidenceRow)=>'historical-'+row.id;
+const parseMaterialQuery=(hash:string)=>{
   const parts=hash.split('?');
-  if(parts.length!==2||parts[0]!=='#/regulation')return '';
-  const query=new URLSearchParams(parts[1]);
-  const ids=query.getAll(materialSelectionKey);
-  return ids.length===1&&/^\d{5}-(plastic|steel)$/.test(ids[0])?ids[0]:'';
+  return parts[0]==='#/regulation'&&parts.length<=2 ? new URLSearchParams(parts[1]) : null;
+};
+const materialHref=(hash:string,key:string,source=false)=>{
+  const query=parseMaterialQuery(hash);
+  if(!query)return undefined;
+  query.set(materialSelectionKey,key);
+  if(source)query.set(materialViewKey,'source');else query.delete(materialViewKey);
+  return '#/regulation?'+query;
+};
+const readMaterialSelection=(hash:string)=>{
+  const query=parseMaterialQuery(hash),ids=query?.getAll(materialSelectionKey)??[],views=query?.getAll(materialViewKey)??[];
+  if(ids.length!==1||views.length>1||views.length===1&&views[0]!=='source')return {id:'',source:false};
+  if(historicalFamily.some(row=>historicalKey(row)===ids[0]))return {id:ids[0],source:views.length===1};
+  return {id:!views.length&&/^\d{5}-(plastic|steel)$/.test(ids[0])?ids[0]:'',source:false};
 };
 const familyLabel=(id:string)=>regulatoryFamilies.find(f=>f[0]===id)?.[1]??'Other source context';
 const desc=(row:SourceRow)=>sourceFamilies(row).map(familyLabel).join(' · ')||'Other source context';
@@ -32,20 +48,26 @@ function SourceList({rows}:{rows:readonly SourceRow[]}){
 }
 export function RegulatoryExposureOverview({release}:{release:Release}){
   const id=useId(),panelHeading=useRef<HTMLHeadingElement>(null);
-  const materialHeading=useRef<HTMLHeadingElement>(null),currentHash=useAnalyticalHash(),materialId=readMaterialSelection(currentHash);
+  const materialHeading=useRef<HTMLHeadingElement>(null),sourceOpener=useRef<HTMLAnchorElement>(null);
+  const currentHash=useAnalyticalHash(),{id:materialId,source:sourceView}=readMaterialSelection(currentHash);
+  const previousSource=useRef<{materialId:string;sourceView:boolean}|null>(null);
+  useLayoutEffect(()=>{
+    const previous=previousSource.current;
+    previousSource.current={materialId,sourceView};
+    if(sourceView&&!previous?.sourceView)materialHeading.current?.focus();
+    else if(previous?.sourceView&&previous.materialId===materialId&&!sourceView)sourceOpener.current?.focus();
+  },[materialId,sourceView]);
   const [panel,setPanel]=useState<Panel>('gaps'),[jurisdiction,setJurisdiction]=useState(''),[family,setFamily]=useState(''),[status,setStatus]=useState('gap'),[priority,setPriority]=useState(false);
   const summary=useMemo(()=>exposureSummary(release,regulatorySourceRows),[release]);
   const selectedMaterial=summary.hardware.find(row=>row.id===materialId);
+  const selectedHistorical=historicalFamily.find(row=>historicalKey(row)===materialId);
+  const analyteComparisons=selectedHistorical?historicalFamily.filter(row=>row.association_role==='analyte'&&row.id!==selectedHistorical.id):[];
   const selectMaterial=(key:string)=>{
-    if(!summary.hardware.some(row=>row.id===key))return;
-    const raw=window.location.hash;
-    const split=raw.indexOf('?');
-    if(split!==raw.lastIndexOf('?'))return;
-    const path=split<0?window.location.hash:window.location.hash.slice(0,split);
-    const query=new URLSearchParams(split<0?'':window.location.hash.slice(split+1));
-    query.set(materialSelectionKey,key);
+    if(!summary.hardware.some(row=>row.id===key)&&!historicalFamily.some(row=>historicalKey(row)===key))return;
+    const hash=materialHref(window.location.hash,key);
+    if(!hash)return;
     const url=new URL(window.location.href);
-    url.hash=path+'?'+query.toString();
+    url.hash=hash;
     const oldURL=window.location.href;
     window.history.replaceState(window.history.state,'',url);
     window.dispatchEvent(new HashChangeEvent('hashchange',{oldURL,newURL:url.href}));
@@ -84,8 +106,14 @@ export function RegulatoryExposureOverview({release}:{release:Release}){
     <div className="rex-material-first">
       <section className="rex-work-card" aria-labelledby={id+'materials-register'}>
         <header><h3 id={id+'materials-register'}>Material investigation register</h3>
-          <p>{summary.hardware.length} indexed observations across {summary.refs} exact accessory references. Each row describes one named part, not a complete formulation.</p>
+          <p>Compare historical reagent observations with indexed evidence for {summary.refs} exact accessory references. Neither shows a current formulation.</p>
         </header>
+        {!!historicalFamily.length&&<section className="rex-historical-family" aria-label="Historical reagent observations">
+          <h4>{historicalFamily[0].product_family}</h4>
+          <p>FDA review {historicalFamily[0].decision_id} · Historical product family, not an exact current variant.</p>
+          <ul>{historicalFamily.map(row=><li key={row.id}><button type="button" aria-pressed={historicalKey(row)===materialId}
+            onClick={()=>selectMaterial(historicalKey(row))}><strong>{row.material_name}{row.alias&&' ('+row.alias+')'}</strong><small>{reagentRoles[row.association_role]}</small></button></li>)}</ul>
+        </section>}
         <div className="rex-work-table"><table>
           <caption>Stago accessory material evidence · indexed, not original bytes</caption>
           <thead><tr><th scope="col">Material / part</th><th scope="col">Product reference</th><th scope="col">Supporting evidence</th></tr></thead>
@@ -97,22 +125,45 @@ export function RegulatoryExposureOverview({release}:{release:Release}){
           </tr>)}</tbody>
         </table></div>
         {!summary.hardware.length&&<p className="rex-work-copy">No eligible indexed accessory observations in this release.</p>}
-        <p className="rex-work-copy">Historical family-level evidence is separate. <button className="rex-textbutton" type="button" onClick={()=>open('materials')}>Review historical evidence coverage</button></p>
+        <p className="rex-work-copy">More historical product families are reviewed separately. <button className="rex-textbutton" type="button" onClick={()=>open('materials')}>Review historical evidence coverage</button></p>
       </section>
       <section className="rex-work-card rex-investigation-detail" aria-labelledby={id+'materials-detail'}>
-        <header><h3 id={id+'materials-detail'} ref={materialHeading} tabIndex={-1}>{selectedMaterial?selectedMaterial.cells.material+' · REF '+selectedMaterial.cells.ref:'Select a material observation'}</h3>
-          <p>Start from the documented part, then check which facts are missing before assessing a requirement.</p>
+        <header><h3 id={id+'materials-detail'} ref={materialHeading} tabIndex={-1}>
+          {selectedHistorical?sourceView?'FDA review '+selectedHistorical.decision_id+' · '+selectedHistorical.source_locator.split(' · ')[0]:
+            selectedHistorical.material_name+' · '+selectedHistorical.product_family:
+            selectedMaterial?selectedMaterial.cells.material+' · REF '+selectedMaterial.cells.ref:'Select a material observation'}
+        </h3>
+          <p>{sourceView?'Read the exact source and what it supports.':'Start from the documented observation, then check which facts are missing before assessing a requirement.'}</p>
         </header>
         <div className="rex-work-copy">
           <span className="rex-state rex-assessment-state">Applicability not assessed</span>
-          {selectedMaterial?<dl><dt>Product as named</dt><dd>{selectedMaterial.cells.product}</dd>
+          {selectedHistorical?<>
+            <dl><dt>Historical product family</dt><dd>{selectedHistorical.product_family}</dd>
+              <dt>Material as named</dt><dd>{selectedHistorical.material_name}{selectedHistorical.alias&&' ('+selectedHistorical.alias+')'}</dd>
+              <dt>Documented role</dt><dd>{reagentRoles[selectedHistorical.association_role]}</dd>
+              <dt>Source locator</dt><dd>{selectedHistorical.decision_id} · {selectedHistorical.source_locator}</dd>
+              {sourceView?<><dt>Publisher</dt><dd>{selectedHistorical.source_publisher}</dd>
+                <dt>FDA decision date</dt><dd><time dateTime={selectedHistorical.decision_date}>{selectedHistorical.decision_date}</time> (not an effective date)</dd>
+                <dt>Source verification</dt><dd>Original FDA PDF and page locator independently checked.</dd></>:null}
+              <dt>Still unknown</dt><dd>{selectedHistorical.limit}</dd></dl>
+            {sourceView?<div className="rex-historical-actions">
+              <a className="rex-primary" href={selectedHistorical.source_url} target="_blank" rel="noreferrer">Open FDA review page (new tab)</a>
+              <a href={selectedHistorical.register_url} target="_blank" rel="noreferrer">Open FDA decision record (new tab)</a>
+              <a href={materialHref(currentHash,materialId)}>Return to material observation</a>
+            </div>:<><a ref={sourceOpener} className="rex-primary" href={materialHref(currentHash,materialId,true)}>
+              Read FDA review {selectedHistorical.decision_id} · {selectedHistorical.source_locator.split(' · ')[0]}
+            </a>
+              {!!analyteComparisons.length&&<p className="rex-source-control-note"><strong>Measured, not ingredients:</strong>{' '}
+                {analyteComparisons.map(row=>row.alias??row.material_name).join(' and ')} {analyteComparisons.length===1?'is an analyte':'are analytes'} in this historical assay.</p>}
+            </>}
+          </>:selectedMaterial?<dl><dt>Product as named</dt><dd>{selectedMaterial.cells.product}</dd>
             <dt>Part described</dt><dd>{selectedMaterial.cells.component}</dd>
             <dt>Source locator</dt><dd>{selectedMaterial.cells.locator}</dd>
             <dt>Still unknown</dt><dd>Material grade, document revision and applicability to a proposed activity.</dd></dl>
-            :<p>An indexed source can identify a material observation, but does not establish a current formulation, shipment or legal obligation.</p>}
+            :<p>Source evidence can identify a historical material or part, but does not establish a current formulation, shipment or legal obligation.</p>}
           {selectedMaterial&&typeof selectedMaterial.cells.ref==='string'&&materialRegisterHrefForRef(selectedMaterial.cells.ref)&&<a className="rex-primary" rel="noreferrer" href={materialRegisterHrefForRef(selectedMaterial.cells.ref)}>Browse readiness options for REF {selectedMaterial.cells.ref}</a>}
-          <button className="rex-textbutton" type="button" onClick={()=>open('assessments')}>See what’s needed for an assessment</button>
-          <p className="rex-scope-note">Source jurisdiction below filters official records, not these accessory observations or the jurisdiction of an assessment.</p>
+          {!sourceView&&<button className="rex-textbutton" type="button" onClick={()=>open('assessments')}>See what’s needed for an assessment</button>}
+          <p className="rex-scope-note">Source jurisdiction below filters official records, not the material observations above or the jurisdiction of an assessment.</p>
         </div>
       </section>
     </div>

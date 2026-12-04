@@ -47,3 +47,14 @@
 .rex-evidence-path{display:block;margin-top:.4rem;font-size:.78rem}
 
 .rex-work-intro{align-items:center}.rex-work-intro>p{margin:0;flex:1 1 16rem}
+
+.rex-historical-family{padding:9px 12px 10px;border-bottom:1px solid #e4eaed;background:#f7fafb}
+.rex-historical-family h4{margin:0;color:#203e4a;font-size:.87rem}
+.rex-historical-family p{margin:2px 0 7px;color:#526d7a;font-size:.77rem}
+.rex-historical-family ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;list-style:none;margin:0;padding:0}
+.rex-historical-family button{width:100%;height:100%;text-align:left;border-color:#d6e1e2;padding:6px 8px;overflow-wrap:anywhere;line-height:1.2;font-size:.8rem}
+.rex-historical-family button[aria-pressed=true]{background:#ecf7f3;border-color:#548780;color:#145e59}
+.rex-historical-family button small{line-height:1.2;margin-top:3px;font-size:.72rem}
+.rex-historical-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.rex-source-control-note{color:#526d7a;font-size:.85rem}
+@media(max-width:420px){.rex-historical-family{padding:8px 9px}.rex-historical-family button{padding:5px 6px}}

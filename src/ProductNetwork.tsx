@@ -11,7 +11,12 @@ import './product-network.css';
 const number=(n:number)=>n.toLocaleString('en-US');
 const groupName=(id:NetworkGroup)=>networkGroups.find(g=>g[0]===id)![1];
 const groupDescription=(id:NetworkGroup)=>networkGroups.find(g=>g[0]===id)![2];
-const center=(id:NetworkGroup)=>{
+const overviewLayout:Record<NetworkGroup,readonly [number,number]>={
+  catalogue:[150,38],udi:[246,55],international:[251,142],documents:[246,231],
+  applications:[150,261],trade:[54,231],facilities:[49,142],listings:[54,55],materials:[150,145],
+};
+const center=(id:NetworkGroup,overview=false)=>{
+  if(overview){const [x,y]=overviewLayout[id];return {x,y};}
   const i=networkGroups.findIndex(g=>g[0]===id);
   return {x:50+100*(i%3),y:50+100*Math.floor(i/3)};
 };
@@ -79,7 +84,7 @@ function takeNetworkReturn(){
   return opener;
 }
 
-export function ProductNetwork({release,route}:{release:Release;route:Route}){
+export function ProductNetwork({release,route,overview=false}:{release:Release;route:Route;overview?:boolean}){
   const hash=useAnalyticalHash();
   const heading=useId();
   const jurisdictions=useMemo(()=>{
@@ -93,10 +98,10 @@ export function ProductNetwork({release,route}:{release:Release;route:Route}){
       <a className="pn-primary" href={routeHref({page:route.page,q:'',jurisdiction:'',record:''})}>Clear network filters</a></header>
   </section>;
   if(route.page==='products'&&filters.q)return null;
-  return <NetworkBrowser release={release} route={filters} heading={heading} hash={hash} fullCanvas={hash.split('?',1)[0]===globalNetworkPath}/>;
+  return <NetworkBrowser release={release} route={filters} heading={heading} hash={hash} overview={overview} fullCanvas={hash.split('?',1)[0]===globalNetworkPath}/>;
 }
 
-function NetworkBrowser({release,route,heading,hash,fullCanvas}:{release:Release;route:NetworkFilters;heading:string;hash:string;fullCanvas:boolean}){
+function NetworkBrowser({release,route,heading,hash,fullCanvas,overview}:{release:Release;route:NetworkFilters;heading:string;hash:string;fullCanvas:boolean;overview:boolean}){
   const graph=useMemo(()=>buildProduct360(release),[release]);
   const scope=useMemo(()=>networkScope(graph,route),[graph,route.q,route.jurisdiction]);
   const [group,setGroup]=useState<NetworkGroup>('materials');
@@ -176,21 +181,22 @@ function NetworkBrowser({release,route,heading,hash,fullCanvas}:{release:Release
       <p>{fullCanvas?'Pick a group to see the evidence behind its links.':'Choose a record type, then a record, to see how it connects to other evidence. Follow the links to the full source details.'}</p></div>
       {!fullCanvas&&<a className="pn-primary" href={routeHref({page:'regulation',q:'',jurisdiction:'',record:''})}>Investigate regulatory exposure</a>}</header>
     <div className="pn-summary" aria-live="polite"><strong>{number(scope.nodes.length)} evidence nodes</strong><span>{number(scope.edges.length)} documented links</span><span>{route.jurisdiction?'Source jurisdiction: '+route.jurisdiction:'All source jurisdictions'}{route.q?' · search matches and direct neighbors':''}</span></div>
-    {!fullCanvas&&<p className="pn-note">These are source records and reference dossiers, not a count of unique products. Lines show existing documented connections only; a missing line is not proof that no relationship exists.</p>}
+    {!fullCanvas&&!overview&&<p className="pn-note">These are source records and reference dossiers, not a count of unique products. Lines show existing documented connections only; a missing line is not proof that no relationship exists.</p>}
     <div className="pn-layout">
-      <div className="pn-map">
+      <div className={'pn-map'+(overview?' pn-overview-map':'')}>
         <div ref={canvas} className={fullCanvas?'pn-canvas-frame':undefined}
           role={fullCanvas?'region':undefined} aria-label={fullCanvas?'Evidence group diagram':undefined} tabIndex={fullCanvas?0:undefined}>
         <div className={fullCanvas?'pn-canvas-board'+(expanded?' pn-canvas-expanded':''):undefined} style={fullCanvas?{width:zoom+'%'}:undefined}>
         <svg viewBox="0 0 300 300" preserveAspectRatio="none" className="pn-lines" aria-hidden="true" focusable="false">
           {renderedGraph.connections.filter(e=>e.from!==e.to).map(e=>{
-            const a=center(e.from),b=center(e.to),highlight=e.from===active||e.to===active;
+            const a=center(e.from,overview),b=center(e.to,overview),highlight=e.from===active||e.to===active;
             return <line key={e.from+':'+e.to} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={highlight?'#197e72':'#9db4b7'} strokeWidth={Math.min(3.5,0.7+Math.log10(e.count+1))} strokeOpacity={highlight?0.9:0.55}/>;
           })}
         </svg>
         <div className="pn-clusters" aria-label="Evidence record types">{networkGroups.map(([id,label])=>{
           const count=scope.buckets.get(id)!.length;
-          return <button key={id} type="button" className={'pn-node pn-'+id} aria-pressed={active===id} disabled={!count} onClick={()=>choose(id)}><strong>{number(count)}</strong><span>{label}</span></button>;
+          const position=overview?center(id,true):null;
+          return <button key={id} type="button" className={'pn-node pn-'+id} style={position?{left:position.x/3+'%',top:position.y/3+'%'}:undefined} aria-pressed={active===id} disabled={!count} onClick={()=>choose(id)}><strong>{number(count)}</strong><span>{label}</span></button>;
         })}</div>
         </div></div>
         {fullCanvas&&<div className="pn-canvas-tools" aria-label="Graph controls">
@@ -210,7 +216,7 @@ function NetworkBrowser({release,route,heading,hash,fullCanvas}:{release:Release
         {fullCanvas?<div className="pn-canvas-legend">
           <div><strong aria-live="polite">{number(renderedGraph.count)} documented links in this layer</strong><p>Thicker lines mean more links between groups. Links within a group appear in its record details. Zoom and use the scroll area or arrow keys to pan.</p></div>
           <button type="button" onClick={()=>browserTitle.current?.focus()}>Browse records in a table</button>
-        </div>:<p className="pn-note">Lines join record categories only when a source-backed link exists. Thicker lines represent more links; internal links within a category remain in the record details.</p>}
+        </div>:<p className="pn-note">{overview&&'These are source records and reference dossiers, not unique products. '}Lines join record categories only when a source-backed link exists. Thicker lines represent more links; internal links within a category remain in the record details.</p>}
       </div>
       <div className="pn-browser">
         <h4 ref={browserTitle} tabIndex={fullCanvas?-1:undefined}>{groupName(active)}</h4><p>{groupDescription(active)}</p>

@@ -141,3 +141,13 @@
   .sco-geography .atlas-renderer-switch{margin:0 0 4px;padding:0;gap:3px 5px;font-size:.73rem}
   .sco-geography .atlas-renderer-switch button{min-height:30px}
 }
+
+/* Overview is a material-centered summary, not a second graph or a different data model. */
+.sco-network .pn-overview-map :is(.pn-clusters,.pn-lines){height:300px}
+.sco-network .pn-overview-map .pn-clusters{display:block;padding:0}
+.sco-network .pn-overview-map .pn-node{position:absolute;transform:translate(-50%,-50%);width:min(27%,116px);min-height:66px;padding:6px 4px;border-radius:32px}
+.sco-network .pn-overview-map .pn-materials{border-color:#937025;background:#faf0dc;color:#503c17}
+@media(max-width:520px){
+  .sco-network .pn-overview-map .pn-node{width:27%;min-height:62px;gap:3px;padding:4px 2px}
+  .sco-network .pn-overview-map .pn-node span{font-size:.62rem}
+}

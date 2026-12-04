@@ -48,7 +48,7 @@ export function StagoClientOverview({release,route,visible,geography,atlas,netwo
         <div className="sco-card-head"><div><p className="sco-eyebrow">Connections</p><h2 id={id+'network'}>Global relationship network</h2>
           <p>Choose a record type, then follow the evidence behind a connection.</p></div>
           <a className="sco-action" href={networkHref} onClick={onNetworkEntry}>Explore the network</a></div>
-        <div className="sco-visual-body" role="region" aria-label="Network diagram and record controls" tabIndex={0}><ProductNetwork release={release} route={route}/></div>
+        <div className="sco-visual-body" role="region" aria-label="Network diagram and record controls" tabIndex={0}><ProductNetwork release={release} route={route} overview/></div>
       </section>
       <section className="sco-card sco-geography" aria-labelledby={id+'atlas'}>
         <div className="sco-card-head"><div><p className="sco-eyebrow">Geography</p><h2 id={id+'atlas'}>Global evidence map</h2>
