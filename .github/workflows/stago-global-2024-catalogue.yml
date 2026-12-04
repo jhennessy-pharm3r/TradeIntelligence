@@ -1,0 +1,25 @@
+name: P0 Stago global 2024 catalogue original capture
+on:
+  push:
+    branches: [pharm3r/p0-stago-global-2024-catalogue]
+    paths: ['.github/workflows/stago-global-2024-catalogue.yml','scripts/capture-stago-global-catalogue.py','scripts/test-stago-global-catalogue.py','docs/audits/stago-global-en-2024-visual-seed-2026-12-04.json']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils
+      - run: python3 scripts/test-stago-global-catalogue.py
+      - run: python3 scripts/capture-stago-global-catalogue.py --output original-evidence/stago-global-catalogue-receipt.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stago-global-catalogue-minimized-receipt
+          path: original-evidence/stago-global-catalogue-receipt.json
+          if-no-files-found: error
+          retention-days: 14
