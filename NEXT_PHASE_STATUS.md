@@ -1,5 +1,9 @@
 # Next phase status — operational resume tracker
 
+## December 4 — P0 Vietnam portfolio discovery candidate (source-only)
+
+- New indexed Vietnam Ministry of Health-hosted Stago declaration (2024-10-25; expired as stated 2025-12-31), 188 source rows, 182 exact Stago REF strings, 101 rows with literal candidates across pinned catalogues, FDA UDI/listings and scoped BioCytex references; 81 REF-bearing rows without literal candidates. Six instrument rows lack REF. Eleven dual-code rows preserve manufacturer namespace; all edges held. See [lane](docs/lanes/p0-stago-vietnam-authorization.md). Original bytes/screenshots unavailable; rights, independent review and native CI outstanding. No public runtime changes or new release claim.
+
 ## December 4, 13:53 UTC — Stago-only candidate merged; exact release checks underway
 
 - **Merged [#440](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/440)** at `3c09b900d3fe67b93f2f436f746d45ed154d576d` after [push Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47346846639), [PR Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47346860566), and independent validation of 18 browser and 8 model checks, including 320px and 1440px visual review. Source patch remained byte-identical after a documentation-only base update. Together with merged #439 and #446, it retires unrelated Market/NDC, standalone tariff and national aggregate content, preserves contextual customs metadata and the offline Atlas, and links vetted Product 360 evidence in both directions. Six runtime assets, 4,056,340 bytes in reviewed rehearsal; canonical 122 findings, 50 sources and 37 original-byte records unchanged.
