@@ -69,7 +69,7 @@ for(const width of [320,1440]){
       ['#/evidence?q=DENW17HK0000Rpgl&country=DE','Public evidence records']
     ]){
       await page.evaluate(value=>{location.hash=value},hash);
-      await expect(page.getByText(visible,{exact:false}).first()).toBeVisible();
+      await expect(page.locator('main').getByText(visible,{exact:false}).first()).toBeVisible();
       await expect(source).toHaveCount(0);
     }
     await expect(page.getByRole('button',{name:'Download CSV'})).toBeDisabled();

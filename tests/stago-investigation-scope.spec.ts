@@ -162,3 +162,25 @@ test('an unrelated material change does not resolve conflicting dedicated Atlas 
     return p.getAll('at-atlas-layer').join(',')==='mapped-business-address,filed-address'&&p.get('stago-material')===bovine;
   });
 });
+
+test('secondary registers and exact source readers retain scope without listing unrelated global filter options',async({page})=>{
+  await page.goto('/#/partners');
+  await expect(page.getByRole('heading',{name:'Trading partners'})).toBeVisible();
+  await expect(page.getByRole('combobox',{name:'Company',exact:true})).toHaveCount(0);
+  await expect(page.getByText('Tcoag Deutschland GmbH')).toHaveCount(0);
+  await page.goto('/#/organization?country=US&record=fda-facility-3003943960');
+  await expect(page.getByRole('combobox',{name:'Product',exact:true})).toHaveCount(0);
+  await expect(page.getByRole('region',{name:'FDA facility address records',exact:true})).toBeVisible();
+  await page.goto('/#/overview?stago-company=documented%3Aorg-tcoag-de&stago-product=catalogue-ref%3Astago%3A00801');
+  await page.getByRole('navigation',{name:'Main navigation',exact:true}).getByRole('link',{name:'Evidence & coverage',exact:true}).press('Enter');
+  const findings=page.getByRole('region',{name:'Public evidence records',exact:true});
+  const opener=findings.getByRole('link',{name:/Tcoag Deutschland GmbH/});
+  await opener.press('Enter');
+  await expect(page.getByRole('combobox',{name:'Company',exact:true})).toHaveCount(0);
+  const scope=page.getByRole('region',{name:'Current investigation selection'});
+  await expect(scope).toContainText('Tcoag Deutschland GmbH');
+  await expect(scope.getByRole('link',{name:'Clear investigation selection'})).toBeVisible();
+  await page.goBack();
+  await expect(opener).toBeFocused();
+  await expect(page.getByRole('combobox',{name:'Company',exact:true})).toHaveValue(company);
+});

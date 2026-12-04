@@ -112,7 +112,8 @@ test('Brazil and Canada stay distinct and Brazil stays out of canonical exports'
     await page.goto('/#'+path);
     await expect(page.getByRole('heading',{name:/Findings you can verify|Public evidence records/})).toBeVisible();
     await expect(brazil).toHaveCount(0);
-    await expect(page.getByText('81457600063')).toHaveCount(0);
+    // Global investigation options are navigation controls, not evidence records.
+    await expect(page.locator('main').getByText('81457600063')).toHaveCount(0);
     if(path.startsWith('/evidence')){
       await expect(page.getByRole('button',{name:'Download CSV'})).toBeDisabled();
       await expect(page.getByRole('button',{name:'Download JSON'})).toBeDisabled();

@@ -280,6 +280,10 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
     if(href&&href!==from)location.hash=href;
   };
   const blockedInvestigation=!retired&&!publicWorkspace&&investigation.status==='blocked';
+  // Scope persists in links and URL state; exact readers and secondary
+  // registers should not expose a global list of unrelated source identities.
+  const investigationControls=!route.record&&!atlasWorkspace&&!facilitiesWorkspace&&
+    (networkWorkspace||(['overview','products','regulation','evidence'] as Route['page'][]).includes(route.page));
   const publishedFilters=<form className="filters" role="search" autoComplete="off" onSubmit={e=>{e.preventDefault();const input=searchInput.current;if(input)go({q:input.value.trim().slice(0,160)},true);}}>
               <label>Search published evidence<input ref={searchInput} value={searchText} autoComplete="off" maxLength={160} onChange={e=>setDraft(e.currentTarget.value)} placeholder="Product, applicant or record ID"/></label><button type="submit">Search</button>
               <label>Evidence jurisdiction<select value={route.jurisdiction} onChange={e=>go({jurisdiction:e.target.value})}><option value="">{route.page==='products'||networkWorkspace?'All evidence jurisdictions':'All in this release'}</option>
@@ -295,7 +299,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
                 show?.click();
                 requestAnimationFrame(()=>country?.focus());
               }}>Map geography: {geography?countryName(geography):'All countries'}</button>}
-              {!atlasWorkspace&&investigationIndex&&<InvestigationScopeFilters index={investigationIndex} scope={investigation} onChange={setInvestigation} clearHref={investigationResetHref}/>}
+              {investigationControls&&investigationIndex&&<InvestigationScopeFilters index={investigationIndex} scope={investigation} onChange={setInvestigation} clearHref={investigationResetHref}/>}
               {(route.q||route.jurisdiction)&&<a className="app-clear-evidence" href={networkWorkspace?globalNetworkHref({q:'',jurisdiction:''},geography,networkScope?.status==='valid'?networkScope.investigation:undefined):keepInvestigation(keepFacilitiesWorkspace(dashboardScopeHref({...route,q:'',jurisdiction:'',record:''},dashboardHash),facilitiesWorkspace))} onClick={e=>{
                 if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
                 e.preventDefault();
@@ -322,7 +326,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
           {!blockedNetwork&&!blockedInvestigation&&problem&&<div className="notice" role="alert"><strong>The evidence release could not be loaded.</strong> No records are shown until it passes validation. <button onClick={()=>retry(attempt+1)}>Try again</button></div>}
           {!blockedNetwork&&!blockedInvestigation&&!problem&&!release&&<p role="status">Loading the documented public release…</p>}
           {blockedNetwork?<div className="notice" role="alert">This network address has unsupported or conflicting filters. No network records are shown. <a href={globalNetworkPath} onClick={planNetworkLinkFocus}>Reset network filters</a></div>:blockedInvestigation?<div className="notice" role="alert">This investigation has an unsupported or conflicting selection. No records are shown. <a href={investigationResetHref}>Reset investigation selection</a></div>:release&&<>
-            {activeInvestigation&&!atlasWorkspace&&<InvestigationScopeSummary scope={activeInvestigation}/>}
+            {activeInvestigation&&!atlasWorkspace&&<InvestigationScopeSummary scope={activeInvestigation} clearHref={investigationControls?undefined:investigationResetHref}/>}
             {networkScope?.status==='valid'?<>
               {networkScope.geography&&<p className="notice">Atlas geography: {countryName(networkScope.geography)}. This selection is kept for maps and does not filter the network. Use Evidence jurisdiction to narrow the sources shown here.</p>}
               <ProductNetwork release={release} route={networkScope.route} investigationGraph={scopedGraph}/>

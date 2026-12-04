@@ -1,0 +1,7 @@
+# Shared investigation scope — hosted regression correction
+
+Exact initial #479 head 36fe8e1cb15714ce32848de0b6fc93150c06a0e3 passed 621 and failed six hosted Chromium scenarios (Quality 47370489330 / 47370465878). Two geometry failures reflected the extra mobile control row; other failures were broad page text locators matching global choice labels, including hidden options before an actual facility record.
+
+The correction limits editable company/product/material choices to primary landing workspaces and the existing dedicated Atlas control location. Selected scope remains in URL/navigation and is shown read-only with a clear action on source/legacy views. No new source admission or ownership inference. External partner register still excludes group entities and unverified parties. Canonical record tests inspect the actual main evidence content rather than dropdown options. The narrow primary filter band uses a more compact genuine layout with native controls, unchanged graph canvas and Overview geometry assertions, and unchanged scope/focus regression checks. Added explicit exact-reader/secondary-register scope isolation and native Back coverage.
+
+#475 merged separately at 14eeffc697cb9ae7516bfc80df3add9961893602. Keep the release train separate; #479 remains a follow-on, requiring exact native Quality, independent review, integrated main checks and separate staged/served release verification. Do not publish this draft on the earlier partial local tests.

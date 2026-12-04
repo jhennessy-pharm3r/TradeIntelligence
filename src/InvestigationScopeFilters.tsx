@@ -20,7 +20,7 @@ export function InvestigationScopeFilters({index,scope,onChange,clearHref}:{
   </fieldset>;
 }
 
-export function InvestigationScopeSummary({scope}:{scope:Extract<ResolvedInvestigationScope,{status:'selected'}>}){
+export function InvestigationScopeSummary({scope,clearHref}:{scope:Extract<ResolvedInvestigationScope,{status:'selected'}>;clearHref?:string}){
   return <section className="notice investigation-summary" aria-label="Current investigation selection">
     <h2>Current investigation selection</h2>
     <ul>{dimensions.flatMap(([key,label])=>{
@@ -28,6 +28,7 @@ export function InvestigationScopeSummary({scope}:{scope:Extract<ResolvedInvesti
       return option?[<li key={key}><strong>{label}:</strong> {option.label}</li>]:[];
     })}</ul>
     <p>{scope.noMatches?'These selections have no exact shared record. Nothing was broadened.':'Only records with exact documented matches across the selected filters are in the investigation.'}</p>
+    {clearHref&&<a className="investigation-reset" href={clearHref}>Clear investigation selection</a>}
   </section>;
 }
 

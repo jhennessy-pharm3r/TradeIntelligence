@@ -22,3 +22,14 @@
 .atlas-workspace-investigation{margin:12px 0;padding:9px 12px;border:1px solid #d4e0e7;border-radius:8px;background:#fff}
 .atlas-workspace-investigation .investigation-filters{border:0;margin:0;padding:0;min-width:0}
 .atlas-workspace-investigation>p{margin:0 0 8px;font-size:.8rem}
+
+/* Keep real scope controls above the fold on the narrow primary workspaces.
+   Compact controls retain native labels, keyboard behavior and >=32px height. */
+@media(max-width:520px){
+  .frame.app-shell .app-filter-band:has(.investigation-filters){padding-block:4px}
+  .frame.app-shell .app-filter-band .filters:has(.investigation-filters){gap:3px 5px}
+  .frame.app-shell .app-filter-band .filters:has(.investigation-filters) label{font-size:10px;line-height:1.15;gap:1px}
+  .frame.app-shell .app-filter-band .filters:has(.investigation-filters) :is(input,select,button,.app-clear-evidence){min-height:32px;height:32px;padding-block:3px}
+  .frame.app-shell .app-filter-band .filters:has(.investigation-filters) select{padding-inline:4px}
+  .frame.app-shell .app-filter-band .investigation-filter-inputs{gap:3px}
+}
