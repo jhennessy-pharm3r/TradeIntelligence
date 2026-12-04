@@ -6,7 +6,7 @@ import './fda-declared-pair.css';
 
 type DeclaredPairEvidence=NonNullable<ReturnType<typeof fdaDeclaredPairFor>>;
 
-function ArchivedObservation({evidence,route}:{evidence:DeclaredPairEvidence;route:Route}){
+function ArchivedObservation({evidence,route,hrefFor}:{evidence:DeclaredPairEvidence;route:Route;hrefFor:(target:Route)=>string}){
   const {pair,other,registration}=evidence;
   const otherId='fda-facility-'+other.fei;
   const inSearch=selectFacilityEvidence(route).some(entry=>entry.id===otherId);
@@ -42,7 +42,7 @@ function ArchivedObservation({evidence,route}:{evidence:DeclaredPairEvidence;rou
           </li>;
         })}
       </ul>
-      <p><a href={routeHref(otherRoute)}>Open companion FDA facility record for FEI {other.fei}</a>{!inSearch&&<span> (outside your current search; clears search only)</span>}</p>
+      <p><a href={hrefFor(otherRoute)}>Open companion FDA facility record for FEI {other.fei}</a>{!inSearch&&<span> (outside your current search; clears search only)</span>}</p>
       <details>
         <summary>Show FDA archive fingerprints and original links</summary>
         <p>Publisher: {pair.publisher}</p>
@@ -56,13 +56,13 @@ function ArchivedObservation({evidence,route}:{evidence:DeclaredPairEvidence;rou
   </>;
 }
 
-export function FdaDeclaredPairEvidence({record,route}:{record:FacilityEvidenceRecord;route:Route}){
+export function FdaDeclaredPairEvidence({record,route,hrefFor=routeHref}:{record:FacilityEvidenceRecord;route:Route;hrefFor?:(target:Route)=>string}){
   const earlier=fdaDeclaredPairFor(record,facilityArchive.sha256);
   const additional=additionalFdaDeclaredPairsFor(record,facilityArchive.sha256);
   if(!earlier&&!additional)return null;
   return <section className="fda-declared-pair" aria-labelledby="fda-declared-pair-title">
     <h4 id="fda-declared-pair-title">FDA-reported manufacturer and importer</h4>
-    {earlier&&<ArchivedObservation evidence={earlier} route={route}/>}
+    {earlier&&<ArchivedObservation evidence={earlier} route={route} hrefFor={hrefFor}/>}
     {additional&&<details>
       <summary>Read additional FDA registration reporting</summary>
       <p>Weekly FDA registration and listing files packaged on <time dateTime={additional.packagingDate}>{additional.packagingDate}</time> and checked on <time dateTime={additional.reviewedOn}>{additional.reviewedOn}</time> UTC. The packaging date is not a role effective date.</p>
@@ -83,7 +83,7 @@ export function FdaDeclaredPairEvidence({record,route}:{record:FacilityEvidenceR
             <dt>File keys in the importer report only</dt><dd>{counts.importerReportOnly}</dd>
             <dt>File keys with an exact manufacturer listing match</dt><dd>{counts.exactManufacturerListingCompanions} of {counts.distinctPairFileIds}</dd>
           </dl>
-          <p><a href={routeHref({...route,record:otherId,q:inSearch?route.q:''})}>Open companion FDA facility record for FEI {other.fei}</a>{!inSearch&&<span> (outside your current search; clears search only)</span>}</p>
+          <p><a href={hrefFor({...route,record:otherId,q:inSearch?route.q:''})}>Open companion FDA facility record for FEI {other.fei}</a>{!inSearch&&<span> (outside your current search; clears search only)</span>}</p>
         </div>;
       })}
       {additional.scopeCheck&&<>

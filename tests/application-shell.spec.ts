@@ -3,6 +3,7 @@ import {test,expect} from '@playwright/test';
 const pages=[
   {path:'overview',title:'Executive brief',nav:'Executive brief'},
   {path:'organization',title:'Organization',nav:'Organization'},
+  {path:'organization?org-view=facilities',title:'Facilities & Operations',nav:'Facilities & Operations'},
   {path:'products',title:'Products & materials',nav:'Products & materials'},
   {path:'trade',title:'Global trade',nav:'Global trade'},
   {path:'partners',title:'Trading partners',nav:'Trading partners'},
@@ -20,6 +21,7 @@ const pages=[
   {path:'material-assessment',title:'Material exposure assessment',nav:'Material assessment'},
   {path:'regulatory-sources',title:'Regulatory source coverage',nav:'Regulatory sources'},
   {path:'organization?at-atlas-view=workspace',title:'Geographic workspace',nav:'Organization',sub:true},
+  {path:'organization?org-view=facilities&at-atlas-view=workspace',title:'Geographic workspace',nav:'Facilities & Operations',sub:true},
 ] as const;
 
 function pickerWidths(select:HTMLSelectElement){
@@ -43,7 +45,9 @@ for(const width of [320,390,768,1440,1920])test('shared application shell and al
     const main=page.locator('main#content');
     const heading=main.locator('.app-page-heading h1');
     const picker=page.locator('.app-shell .rail').getByRole('combobox',{name:'Go to section',exact:true,includeHidden:true});
-    await expect(nav.getByRole('link')).toHaveCount(9);
+    // Eight client sections; the two source/assessment utility workspaces remain available.
+    await expect(nav.locator('[data-section-kind="primary"]')).toHaveText(['Executive brief','Organization','Facilities & Operations','Products & materials','Global trade','Trading partners','Regulatory exposure','Evidence library']);
+    await expect(nav.locator('[data-section-kind="utility"]')).toHaveText(['Material assessment','Regulatory sources']);
     await expect(page.locator('.app-location strong')).toHaveText(item.title);
     await expect(nav.locator('.app-nav-group')).toHaveText(['Company intelligence','Research & assessment']);
     await expect(heading).toHaveText(item.title);
@@ -77,7 +81,7 @@ for(const width of [320,390,768,1440,1920])test('shared application shell and al
     else if(item.path!=='material-assessment')await expect(page.getByRole('search')).toBeVisible();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     await page.evaluate(()=>window.scrollTo(0,0));
-    await page.screenshot({path:info.outputPath('shell-'+width+'-'+item.path.replace('?view=','-').replace('?at-atlas-view=workspace','-atlas')+'.png')});
+    await page.screenshot({path:info.outputPath('shell-'+width+'-'+item.path.replace('?view=','-').replace('?at-atlas-view=workspace','-atlas').replace('?org-view=facilities','-facilities').replace('&at-atlas-view=workspace','-atlas')+'.png')});
   }
 });
 

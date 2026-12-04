@@ -14,12 +14,13 @@ import {selectMappedBusinessAddress} from './mapped-business-address';
 import {FacilityCountryCoverage} from './FacilityCountryCoverage';
 import {facilityRecordsByFiledCountry,type FiledCountrySelection} from './facility-country-coverage';
 import {routeHref,type Route} from './model';
+import {facilityCompanionHref} from './facilities-workspace';
 import {registryDossierForExactQuery} from './organization-registry-dossiers';
 import {facilityArchive,selectFacilityEvidence,type FacilityEvidenceRecord} from './fda-facility-evidence';
 
 declare const __RELEASE_CONTENT_SHA256__: string;
 
-export function FdaFacilityEvidence({route,record,closeHref}:{route:Route;record?:FacilityEvidenceRecord;closeHref?:string}){
+export function FdaFacilityEvidence({route,record,closeHref,hrefFor=routeHref,standalone=false}:{route:Route;record?:FacilityEvidenceRecord;closeHref?:string;hrefFor?:(target:Route)=>string;standalone?:boolean}){
   const detailRef=useRef<HTMLElement>(null);
   const hash=useAnalyticalHash();
   const exactFrenchPoint=record?.kind==='facility'&&record.id===frenchFeiPointId;
@@ -41,7 +42,7 @@ export function FdaFacilityEvidence({route,record,closeHref}:{route:Route;record
   const byCountry=facilityRecordsByFiledCountry(matches,selection);
   // The typed India dossier is a separate legal-unit source, not an FDA
   // facility search. Leave ordinary input, filters and actual FDA results alone.
-  if(!record&&!route.record&&route.page==='organization'&&!route.jurisdiction&&!matches.length){
+  if(!standalone&&!record&&!route.record&&route.page==='organization'&&!route.jurisdiction&&!matches.length){
     const dossier=registryDossierForExactQuery(route.q);
     if(dossier?.kind==='india'&&dossier.id===route.q.trim().toLowerCase())return null;
   }
@@ -54,7 +55,7 @@ export function FdaFacilityEvidence({route,record,closeHref}:{route:Route;record
     {!record&&<FacilityCountryCoverage records={matches} selection={selection} choose={selection=>setCountryView({scope,selection})}
       outlinesOpen={outlinesOpen} setOutlinesOpen={setOutlinesOpen}/>}
     {record?<article key={record.id} ref={detailRef} tabIndex={-1} className="detail" aria-labelledby="fda-facility-record-title">
-      <a className="close" href={closeHref??routeHref({...route,record:''})}>Close facility detail</a>
+      <a className="close" href={closeHref??hrefFor({...route,record:''})}>Close facility detail</a>
       <p className="kicker">FDA ESTABLISHMENT ID · {record.fei}</p>
       <h3 id="fda-facility-record-title">{record.kind==='facility'?record.name:'Unresolved in this snapshot'}</h3>
       {record.kind==='facility'?<>
@@ -75,7 +76,8 @@ export function FdaFacilityEvidence({route,record,closeHref}:{route:Route;record
         {mappedAddress&&<MappedBusinessAddressEvidence view={mappedAddress}/>}
         {listing&&<FdaListingEvidence evidence={listing} target={filingTarget}/>}
         <FdaRecallEvidence record={record}/>
-        <FdaDeclaredPairEvidence key={record.id} record={record} route={route}/>
+        <FdaDeclaredPairEvidence key={record.id} record={record} route={route}
+          hrefFor={standalone?target=>facilityCompanionHref(target,hash):undefined}/>
       </>:<p>No exact facility address row was found in the weekly file, and the matching openFDA query returned no record. This does not show that the facility is unregistered, inactive, or nonexistent.</p>}
       <HistoricalFeiContext record={record}/>
       <p>The facility-address file by itself does not establish legal ownership, group affiliation, an activity or regulatory role, approval, or trade.</p>
@@ -89,7 +91,7 @@ export function FdaFacilityEvidence({route,record,closeHref}:{route:Route;record
       </dl></details>
       <p><a href={facilityArchive.url} target="_blank" rel="noreferrer">Open FDA registration ZIP (new tab)</a></p>
     </article>:byCountry.length?<ul className="records" aria-label="FDA establishment IDs in view">
-      {byCountry.map(r=><li key={r.id}><a data-finding-opener={'facility:'+r.id} href={routeHref({...route,record:r.id})}><div>
+      {byCountry.map(r=><li key={r.id}><a data-finding-opener={'facility:'+r.id} href={hrefFor({...route,record:r.id})}><div>
         <small>{r.kind==='facility'?'FDA facility address as filed':'Unresolved in this snapshot'}</small>
         <strong>{r.kind==='facility'?r.name:'FEI '+r.fei}</strong>
       </div>{r.kind==='facility'&&<span>{r.fei} ↗</span>}</a></li>)}
