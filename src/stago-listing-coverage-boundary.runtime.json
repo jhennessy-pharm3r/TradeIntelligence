@@ -1,0 +1,14 @@
+{
+  "releaseId": "integrated-2026-12-02-5a2bebfabeba",
+  "releaseSha256": "ce78d4e9a1db6e8b9040de3550693e6165c41e178059b5b5f9d94bc148d990d9",
+  "receiptSha256": "b6615354d1d9b696bcd7682ac737b39799fd206164a403d8825b56577ab4153c",
+  "upstreamCommit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+  "packagedOn": "2026-11-30",
+  "checkedOn": "2026-12-03",
+  "ordinaryProofKeys": 34,
+  "literalParityOnlyKeys": 350,
+  "upstreamTextHeldKeys": 2,
+  "originalTextHeldKeys": 2,
+  "repeatedParityOnlyOccurrences": 8,
+  "repeatedParityOnlyKeys": 4
+}

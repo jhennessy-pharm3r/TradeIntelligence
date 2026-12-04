@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import data from '../src/stago-listing-directory.runtime.json' with {type:'json'};
 for(const width of [320,1440])test('reviewed upstream registration directory filters, exports and opens exact facility '+width,async({page,context})=>{await page.setViewportSize({width,height:900});await context.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());await page.goto('/#/products?country=US');const panel=page.getByRole('region',{name:'FDA registration and listing directory'}),table=panel.getByRole('region',{name:'Reviewed upstream registration combinations'});await expect(panel).toContainText('288 listing rows');await expect(panel).toContainText('386 distinct reported combinations');await expect(table).toContainText('386 of 386 rows match');const fei='3003943960',n=data.rows.filter(r=>r.fei===fei).length;await table.getByLabel('Reported establishment FEI').selectOption(JSON.stringify(fei));await expect(table).toContainText(n+' of 386 rows match');await expect(table.locator('[data-analytical-row]')).toHaveCount(n);const event=page.waitForEvent('download');await table.getByRole('button',{name:'Export table JSON'}).click();const output=JSON.parse(readFileSync((await(await event).path())!,'utf8'));expect(output.row_count).toBe(n);expect(output.filters.scope.evidenceTier).toBe('reviewed-upstream');expect(output.rows.every((r:{values:{fei:string};detail_route:string})=>r.values.fei===fei&&r.detail_route==='#/organization?country=US&record=fda-facility-'+fei)).toBe(true);const opener=table.getByRole('link',{name:/Open exact FDA filing evidence for 3003943960/}).first();await opener.press('Enter');await expect(page).toHaveURL(/record=fda-facility-3003943960/);await page.goBack();await expect(opener).toBeVisible();await expect(opener).toBeFocused();expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);await page.goto('/#/products?country=FR');await expect(panel).toHaveCount(0);});
 
-for(const width of [320,1440])test('original-listing parity appears only as fixed-cohort provenance '+width,async({page,context})=>{
+for(const width of [320,1440])test('original-listing parity appears only as fixed-cohort provenance '+width,async({page,context},info)=>{
  const audit=JSON.parse(readFileSync(new URL('../lanes/d-fda-listing-parity/receipt.json',import.meta.url),'utf8'));
  await page.setViewportSize({width,height:900});
  let outbound=0;
@@ -20,12 +20,36 @@ for(const width of [320,1440])test('original-listing parity appears only as fixe
  await summary.press('Enter');
  await expect(evidence).toBeVisible();
  await expect(panel).toContainText(audit.exactTupleMatches+' of '+audit.counts.upstreamDistinctTuples+' exact combination keys');
- await expect(panel).toContainText('For '+audit.upstreamOnlyKeysHeld+' combinations, the original FDA name text differed. Those links were not confirmed.');
+ const coverage=panel.getByRole('list',{name:'Full-directory coverage at this source vintage',exact:true});
+ await expect(coverage.getByRole('listitem')).toHaveCount(3);
+ await expect(coverage.getByRole('listitem').nth(0)).toHaveText('34 combinations have a verified archived FDA filing link in the directory.');
+ await expect(coverage.getByRole('listitem').nth(1)).toHaveText('350 more reproduce the filed text exactly but are outside that filing proof.');
+ await expect(coverage.getByRole('listitem').nth(2)).toHaveText('2 directory labels differ from the original FDA text and remain unconfirmed.');
+ await expect(panel).toContainText('The original archives also contain 2 separately held keys. These are not confirmed matches to the held directory labels and are not additional directory rows.');
+ await expect(panel).toContainText('Coverage partition receipt SHA-256: b6615354d1d9b696bcd7682ac737b39799fd206164a403d8825b56577ab4153c');
+ await expect(panel).toContainText('All 8 repeats came from 4 of the exact-text-only combinations.');
  await expect(panel).toContainText('originals contained '+audit.counts.rawExpandedOccurrences+' expanded observations');
  await expect(panel).toContainText('gives '+audit.counts.distinctListingTupleOccurrences);
  await expect(panel).toContainText('not the filtered directory rows');
  await expect(panel.getByRole('link',{name:'Original FDA archive audit receipt (new tab)'})).toHaveAttribute('href',/\/blob\/14191df63dfd57b767737b8765c679719894fbe5\/lanes\/d-fda-listing-parity\/receipt.json$/);
  await expect(table).toContainText(count+' of '+count+' rows match');
+ const original=page.url();
+ const search=table.getByLabel('Search this table',{exact:true});
+ await search.fill('not an exact FDA directory witness');await search.press('Enter');
+ await expect(table).toContainText('0 of '+count+' rows match');
+ await expect(coverage).toBeVisible();
+ await expect(coverage).toContainText('350 more reproduce');
+ await page.goBack();
+ await expect(page).toHaveURL(original);
+ await expect(table).toContainText(count+' of '+count+' rows match');
+ await expect(coverage).toBeVisible();
+ await summary.locator('..').screenshot({path:info.outputPath('listing-coverage-provenance-'+width+'.png')});
+ const opener=table.getByRole('link',{name:/Open exact FDA filing evidence for 3003943960/}).first();
+ await opener.press('Enter');
+ await expect(page).toHaveURL(/record=fda-facility-3003943960&at-fda-filing-name=/);
+ await page.goBack();
+ await expect(page).toHaveURL(original);
+ await expect(opener).toBeFocused();
  expect(outbound).toBe(0);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
 });
