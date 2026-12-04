@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "run": 47376618597,
+  "artifact": 15861926766,
+  "acquisitionCommit": "482e244bb57ee8a58ecffca8177f8fbcf8f0f568",
+  "zipSha256": "67bc9ce1cc2bb20a69c266a2115d3602c0a42a78796a4356902410882b43e709",
+  "zipBytes": 1399,
+  "zipCrc": "passed",
+  "receiptMember": "subsequent-code-receipt.json",
+  "receiptSha256": "8083d6182030d400ba9e437e43eb01441df60a7cba5481464dc0a75fa0c64e2d",
+  "receiptBytes": 9195,
+  "receiptGitBlob": "d827c440abf5b13eb96ed96330ae7d213978b86f",
+  "scope": "Exact minimized artifact; 3 original detail fields and 30 distinct listing references matched, no additional product, approval, ownership or runtime admission."
+}
