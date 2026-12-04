@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "captureDateUtc": "2026-12-04",
+  "publisher": "Insee Sirene, via DINUM",
+  "dataset": "https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret",
+  "licence": "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0",
+  "apiAccessTerms": "https://www.data.gouv.fr/dataservices/api-recherche-dentreprises",
+  "apiFieldDefinitions": "https://github.com/annuaire-entreprises-data-gouv-fr/search-api/blob/8141d574062152883fa19f008c472f5f39c0596c/app/doc/open-api.yml#L1696-L1775",
+  "apiIndexUpdateCode": "https://github.com/annuaire-entreprises-data-gouv-fr/search-infra/blob/654f1eece7703a730ab42550c507ec3a1d14002c/workflows/data_pipelines/elasticsearch/process_unites_legales.py#L271-L288",
+  "rneProspectingRule": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000005634379/LEGISCTA000046069662/",
+  "coverage": {
+    "legalUnitsChecked": 4,
+    "completeLegalUnits": 1,
+    "sourceReportedEstablishmentRecords": 11,
+    "sourceReportedOpenEstablishmentRecords": 5,
+    "exactRecordsChecked": 5,
+    "exactOpenRecordsChecked": 4,
+    "exactClosedRecordsChecked": 1,
+    "additionalExactKeysUnresolved": 6,
+    "newExactSiretKeys": 1,
+    "newRuntimeRecords": 0
+  },
+  "units": [
+    {
+      "siren": "401011168",
+      "legalNameAsFiled": "GOSTA",
+      "publicDiffusionCode": "O",
+      "legalUnitRegistryCreationDate": "1995-04-14",
+      "opposition_diffusion_commerciale": true,
+      "legalUnitSourceUpdateFieldsAsSupplied": {
+        "date_mise_a_jour": "2026-12-03T10:29:00",
+        "date_mise_a_jour_insee": "2026-11-16T19:31:31",
+        "date_mise_a_jour_rne": "2026-11-18T23:01:16"
+      },
+      "denominator": {
+        "sourceReportedEstablishmentRecords": 3,
+        "sourceReportedOpenEstablishmentRecords": 1,
+        "exactRecordsChecked": 2,
+        "exactOpenRecordsChecked": 1,
+        "exactClosedRecordsChecked": 1,
+        "additionalExactKeysUnresolved": 1,
+        "status": "partial"
+      },
+      "establishments": [
+        {
+          "siret": "40101116800028",
+          "registryRoleAtCapture": "not-current-seat",
+          "publicDiffusionCode": "O",
+          "registryCreationDate": "2014-04-14",
+          "administrativeState": "F",
+          "registryClosureDate": "2026-10-28",
+          "establishmentUpdateTimestampFromMatchingRecord": null,
+          "keyDisposition": "existing-key-independently-checked"
+        },
+        {
+          "siret": "40101116800036",
+          "registryRoleAtCapture": "registered-seat",
+          "publicDiffusionCode": "O",
+          "registryCreationDate": "2026-10-28",
+          "administrativeState": "A",
+          "registryClosureDate": null,
+          "establishmentUpdateTimestampFromMatchingRecord": null,
+          "keyDisposition": "existing-key-independently-checked"
+        }
+      ]
+    },
+    {
+      "siren": "511603987",
+      "legalNameAsFiled": "ARTEION",
+      "publicDiffusionCode": "O",
+      "legalUnitRegistryCreationDate": "2009-03-01",
+      "opposition_diffusion_commerciale": false,
+      "legalUnitSourceUpdateFieldsAsSupplied": {
+        "date_mise_a_jour": "2026-12-03T10:18:59",
+        "date_mise_a_jour_insee": "2025-12-06T05:20:47",
+        "date_mise_a_jour_rne": "2026-11-09T16:52:36"
+      },
+      "denominator": {
+        "sourceReportedEstablishmentRecords": 4,
+        "sourceReportedOpenEstablishmentRecords": 2,
+        "exactRecordsChecked": 1,
+        "exactOpenRecordsChecked": 1,
+        "exactClosedRecordsChecked": 0,
+        "additionalExactKeysUnresolved": 3,
+        "status": "partial"
+      },
+      "establishments": [
+        {
+          "siret": "51160398700021",
+          "registryRoleAtCapture": "registered-seat",
+          "publicDiffusionCode": "O",
+          "registryCreationDate": "2011-07-15",
+          "administrativeState": "A",
+          "registryClosureDate": null,
+          "establishmentUpdateTimestampFromMatchingRecord": null,
+          "keyDisposition": "existing-key-independently-checked"
+        }
+      ]
+    },
+    {
+      "siren": "808514277",
+      "legalNameAsFiled": "HOLDING GROUPE DIAGNOSTIC",
+      "publicDiffusionCode": "O",
+      "legalUnitRegistryCreationDate": "2014-12-12",
+      "opposition_diffusion_commerciale": true,
+      "legalUnitSourceUpdateFieldsAsSupplied": {
+        "date_mise_a_jour": "2026-12-03T09:39:54",
+        "date_mise_a_jour_insee": "2025-12-06T10:37:55",
+        "date_mise_a_jour_rne": "2026-09-25T04:02:27"
+      },
+      "denominator": {
+        "sourceReportedEstablishmentRecords": 1,
+        "sourceReportedOpenEstablishmentRecords": 1,
+        "exactRecordsChecked": 1,
+        "exactOpenRecordsChecked": 1,
+        "exactClosedRecordsChecked": 0,
+        "additionalExactKeysUnresolved": 0,
+        "status": "complete"
+      },
+      "establishments": [
+        {
+          "siret": "80851427700017",
+          "registryRoleAtCapture": "registered-seat",
+          "publicDiffusionCode": "O",
+          "registryCreationDate": "2014-12-12",
+          "administrativeState": "A",
+          "registryClosureDate": null,
+          "establishmentUpdateTimestampFromMatchingRecord": null,
+          "keyDisposition": "new-exact-key"
+        }
+      ]
+    },
+    {
+      "siren": "989844345",
+      "legalNameAsFiled": "STAGO HOLDING",
+      "publicDiffusionCode": "O",
+      "legalUnitRegistryCreationDate": "2025-07-23",
+      "opposition_diffusion_commerciale": true,
+      "legalUnitSourceUpdateFieldsAsSupplied": {
+        "date_mise_a_jour": "2026-12-03T10:23:30",
+        "date_mise_a_jour_insee": "2026-07-07T05:22:50",
+        "date_mise_a_jour_rne": "2026-10-09T17:08:46"
+      },
+      "denominator": {
+        "sourceReportedEstablishmentRecords": 3,
+        "sourceReportedOpenEstablishmentRecords": 1,
+        "exactRecordsChecked": 1,
+        "exactOpenRecordsChecked": 1,
+        "exactClosedRecordsChecked": 0,
+        "additionalExactKeysUnresolved": 2,
+        "status": "partial"
+      },
+      "establishments": [
+        {
+          "siret": "98984434500037",
+          "registryRoleAtCapture": "registered-seat",
+          "publicDiffusionCode": "O",
+          "registryCreationDate": "2026-05-01",
+          "administrativeState": "A",
+          "registryClosureDate": null,
+          "establishmentUpdateTimestampFromMatchingRecord": null,
+          "keyDisposition": "existing-key-independently-checked"
+        }
+      ]
+    }
+  ],
+  "originals": [
+    {
+      "selector": "401011168",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=401011168",
+      "bytes": 3593,
+      "sha256": "c862609cc77540dc1bd5a452b2ba8812eb2dcffb5863a1163569be698c5b654b",
+      "locator": "/results/0"
+    },
+    {
+      "selector": "40101116800028",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=40101116800028",
+      "bytes": 4402,
+      "sha256": "c79067729715416c57909d381fbbd355487da5c2f392dd6b9dedea6962181d56",
+      "locator": "/results/0/matching_etablissements/0"
+    },
+    {
+      "selector": "40101116800036",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=40101116800036",
+      "bytes": 4379,
+      "sha256": "7d7e205809229905141954303b82ce9f8af760ffcbea43eae0eb8ace214df1ab",
+      "locator": "/results/0/matching_etablissements/0"
+    },
+    {
+      "selector": "511603987",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=511603987",
+      "bytes": 3486,
+      "sha256": "73e52e29635c0f56e820c2139b50a6647fd67ea51de35a7caad4e85904aff7e3",
+      "locator": "/results/0"
+    },
+    {
+      "selector": "51160398700021",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=51160398700021",
+      "bytes": 4269,
+      "sha256": "e4e98144f9f6de5f3ca519fb24944e536a279baa6690132705089e61f008e1cc",
+      "locator": "/results/0/matching_etablissements/0"
+    },
+    {
+      "selector": "808514277",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=808514277",
+      "bytes": 3322,
+      "sha256": "c78ce9196df1b0939f31371f56a7c3ba9ef2c2ce0a430439063370536155859e",
+      "locator": "/results/0"
+    },
+    {
+      "selector": "80851427700017",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=80851427700017",
+      "bytes": 4118,
+      "sha256": "6da506a324ea21dbd8db85018ce6d9af28de2edd2c68901568fdc60f427b9c03",
+      "locator": "/results/0/matching_etablissements/0"
+    },
+    {
+      "selector": "989844345",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=989844345",
+      "bytes": 3335,
+      "sha256": "51325aa5bb065b62f37449937fcfc923f4fb1dd904e291c71a059b06c8c70626",
+      "locator": "/results/0"
+    },
+    {
+      "selector": "98984434500037",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=98984434500037",
+      "bytes": 4143,
+      "sha256": "a99e26adb2be944c912d7f2bd1e6199a266a2125f47ec56e1d3ba75141e5ddcd",
+      "locator": "/results/0/matching_etablissements/0"
+    }
+  ]
+}
