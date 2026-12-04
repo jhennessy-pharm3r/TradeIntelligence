@@ -19,7 +19,10 @@ export function Product360({release,route}:{release:Release;route:Route}){
       {node.asFiledParty&&<p>Reported party: {node.asFiledParty}</p>}
       {node.date&&<p>Source event date: <time dateTime={node.date}>{node.date}</time></p>}
       <p>{node.locator}</p>
-      {node.href?<a href={node.href}>Open source record or register</a>:<p>{node.kind==='reported-ref'?'A separate catalogue record is not verified for this labeler-reported REF. Open a linked device record below to see the number as filed.':'No exact source record is available in this dossier.'}</p>}
+      {node.kind==='catalogue-ref'?<p>{related.some(r=>r.relation==='ref-edition')
+        ?'This is a reference dossier, not a source document. Open a reviewed catalogue edition below.'
+        :'No reviewed catalogue edition is shown in this evidence scope. Use the linked source records below.'}</p>:
+        node.href?<a href={node.href}>Open source record or register</a>:<p>{node.kind==='reported-ref'?'A separate catalogue record is not verified for this labeler-reported REF. Open a linked device record below to see the number as filed.':'No exact source record is available in this dossier.'}</p>}
       {related.length?<ul>{related.map(({node:target,relation})=><li key={relation+':'+target.id}><strong>{linkLabels[relation]}</strong> · {target.label} ({target.identifier}) · {target.href?<a href={target.href}>Open {nodeLabels[target.kind]}</a>:<span>No separate source record verified</span>}<small> · {target.locator}</small></li>)}</ul>:<p>No verified linked records in this scope. Unresolved does not mean absent or noncompliant.</p>}
       <p><strong>Current legal holder, commercial variant, full composition and product-specific trade/exposure:</strong> not established by identifier links alone.</p>
     </article>)}

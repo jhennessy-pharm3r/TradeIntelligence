@@ -17,7 +17,6 @@ const applicationId=(v:string)=>'application:'+v;
 const diId=(v:string)=>'device-id:'+v;
 const listingId=(v:string)=>'listing:'+v;
 const feiId=(v:string)=>'filed-fei:'+v;
-const exactHref=(identifier:string,country='')=>routeHref({...route,q:identifier,jurisdiction:country});
 const claimHref=(c:Claim)=>routeHref({page:c.topic,q:'',jurisdiction:c.jurisdiction??'',record:c.id});
 const originalDirectory=directory.upstream.commit==='ea81fd570c6f4cadd8531dc827f17dcda5f76f5b'&&directory.upstream.sourceDate==='2026-11-30'&&directory.counts.distinctCombinations===386;
 const held=new Set(['registration-index-0301','registration-index-0369']);
@@ -56,7 +55,7 @@ export function buildProduct360(release:Release):Product360Graph{
     const c=claims.get(row.canonicalClaimId);
     if(!c?.catalogueScope)continue;
     const id=refId(c.relatedKey);
-    ensure({id,kind:'catalogue-ref',identifier:c.relatedKey,label:'Stago catalogue REF '+c.relatedKey,jurisdiction:null,href:exactHref(c.relatedKey),locator:'Reference dossier; not a verified commercial SKU equivalence',anchor:true});
+    ensure({id,kind:'catalogue-ref',identifier:c.relatedKey,label:'Stago catalogue REF '+c.relatedKey,jurisdiction:null,href:null,locator:'Reference dossier; not a verified commercial SKU equivalence',anchor:true});
     const node='claim:'+c.id;
     put({id:node,kind:'catalogue-edition',identifier:c.relatedKey,label:c.catalogueScope.designation+' · '+row.identityContext,jurisdiction:row.evidenceJurisdiction,href:row.detailHref,locator:row.publisher+' · '+row.locator,anchor:false});
     link(id,node,'ref-edition');

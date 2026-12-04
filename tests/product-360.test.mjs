@@ -48,7 +48,9 @@ test('Catalogue dossiers, edition links and lookup scopes match the existing rev
  const ids=new Set(selected.map(row=>row.canonicalClaimId));
  const refs=new Set(selected.map(row=>row.sourceIdentifier));
  assert.equal(refs.size,19);assert.equal(ids.size,39);
- assert.deepEqual(new Set([...g.nodes.values()].filter(n=>n.kind==='catalogue-ref').map(n=>n.identifier)),refs);
+ const dossiers=[...g.nodes.values()].filter(n=>n.kind==='catalogue-ref');
+ assert.deepEqual(new Set(dossiers.map(n=>n.identifier)),refs);
+ assert(dossiers.every(n=>n.href===null), 'An exact REF dossier is not its own source document');
  assert.deepEqual(new Set([...g.nodes.values()].filter(n=>n.kind==='catalogue-edition').map(n=>n.id.slice(6))),ids);
  for(const row of selected){
    const node=g.nodes.get('claim:'+row.canonicalClaimId);
@@ -56,6 +58,10 @@ test('Catalogue dossiers, edition links and lookup scopes match the existing rev
    const visible=selectProduct360(g,{...route,q:row.sourceIdentifier,jurisdiction:row.evidenceJurisdiction??''});
    assert(visible.some(d=>d.related.some(r=>r.node.id===node.id&&r.relation==='ref-edition')));
  }
+ const scoped=selectProduct360(g,{...route,q:'00801',jurisdiction:'VN'});
+ assert.equal(scoped.length,1);assert.equal(scoped[0].node.href,null);
+ assert(!scoped[0].related.some(r=>r.node.kind==='catalogue-edition'));
+ for(const related of scoped[0].related)assert.equal(parseRoute(related.node.href).jurisdiction,'VN');
  const excluded=release.claims.filter(c=>c.catalogueScope&&!ids.has(c.id));
  assert.equal(excluded.length,18);
  assert.equal(new Set(excluded.map(c=>c.originalId)).size,11);
