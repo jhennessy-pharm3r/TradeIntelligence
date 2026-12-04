@@ -1,0 +1,82 @@
+{
+  "schema": "fda-historical-recalling-firm-fei-v1",
+  "retrievedOnUtc": "2026-12-04",
+  "reuse": {
+    "openFdaTerms": "https://open.fda.gov/terms/",
+    "scope": "FDA factual historical administrative fields only, not raw or third-party material.",
+    "FDAWebsitePolicy": "https://www.fda.gov/about-fda/about-website/website-policies"
+  },
+  "sources": [
+    {
+      "file": "recall-fei.json",
+      "url": "https://api.fda.gov/device/recall.json?search=firm_fei_number%3A%223005261996%22&limit=20",
+      "bytes": 4722,
+      "sha256": "218d42e5f6e8d10bbc2f355606fa0aa437f540ebceced6965e847ec05fac7e3d",
+      "authorObservedHttp": 200,
+      "matchingCaptureCountPerSelector": 2
+    },
+    {
+      "file": "recall-fei-and-number.json",
+      "url": "https://api.fda.gov/device/recall.json?search=firm_fei_number%3A%223005261996%22+AND+product_res_number%3A%22Z-0030-2012%22&limit=20",
+      "bytes": 4722,
+      "sha256": "218d42e5f6e8d10bbc2f355606fa0aa437f540ebceced6965e847ec05fac7e3d",
+      "authorObservedHttp": 200,
+      "matchingCaptureCountPerSelector": 2
+    },
+    {
+      "file": "cdrh-104078.html",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=104078",
+      "bytes": 41538,
+      "sha256": "32ba51839b456cd9c4e59083b832aa62185d3e0fa0828119bf6e3c645e9e067b",
+      "authorObservedHttp": 200,
+      "matchingCaptureCountPerSelector": 2
+    }
+  ],
+  "apiLastUpdated": "2026-12-03",
+  "projection": {
+    "historicalReportedRecallingFirmRecord": {
+      "firm_fei_number": "3005261996",
+      "recalling_firm": "Tcoag Us, Incorporated",
+      "cfres_id": "104078",
+      "product_res_number": "Z-0030-2012",
+      "res_event_number": "59957",
+      "event_date_initiated": "2011-06-13",
+      "event_date_posted": "2011-10-07"
+    },
+    "boundedRecallRows": 1,
+    "boundedDistinctFdaEvents": 1,
+    "independentWeeklyBoundary": {
+      "packagingDayUnzoned": "2026-11-30",
+      "screenedRows": 45128,
+      "quarantinedRows": 1,
+      "rawZipSha256": "6b6f3f62e4cbb101bf6d52a90087dbeb6314138e4de4dd7a58c75dbde5976cfd",
+      "rawMemberCrc32": "d854d109",
+      "historicalFeiFiledAddressRows": 0,
+      "historicalFeiAgentAddressRows": 0,
+      "otherExactFeiControls": [
+        {
+          "fei": "3004737529",
+          "filedAddressRows": 1,
+          "agentAddressRows": 0
+        },
+        {
+          "fei": "3008386529",
+          "filedAddressRows": 1,
+          "agentAddressRows": 1
+        }
+      ]
+    },
+    "earlierDiscoveryBoundary": {
+      "rosterOnlyLead": "STAGO-041",
+      "heldDiscoveryRowsNowSourceChecked": 1,
+      "separateUpstreamManufacturerOccurrencesNotRecounted": 60,
+      "separateUpstreamArchiveMonthsNotRecounted": 18
+    }
+  },
+  "limits": [
+    "Two query selectors and a CDRH table are not independent recall events.",
+    "Recalling-firm FEI is not manufacturing, ownership, physical site, current FDA registration, or an import role.",
+    "Manufacturer-role aggregate observations and current weekly nonmatch have different roles and vintages.",
+    "No product or raw record fields provided. Only the selected FDA query vintage was verified."
+  ]
+}
