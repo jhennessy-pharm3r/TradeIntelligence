@@ -1,0 +1,5 @@
+# Preserve keyboard position when returning from an exact FDA listing
+
+Product 360 can show separately sourced FDA listing records for the same reported token. Opening an exact filing with a keyboard reaches its own row. Native Back should return to the original filing link in the right dossier, rather than restart at the top of the app. A private same-document history marker is scoped to the exact reviewed link; no public URL change and no marker for bookmarks or other tabs. Modifier clicks and links to other records keep their existing behavior. The marker is not product identity, legal ownership or a source relationship.
+
+Exact independent checks verified distinct DSRV/Tcoag filings, native Back and Forward, marker-free new tabs, unavailable-scope behavior, and retained Facilities/Atlas controls at desktop and 320px. Data, source rights and original evidence are unchanged. The exact integrated native and hosted release gates remain separate. This correction resolves an observed keyboard hold in the next candidate; it is independent of the six-workspace Design D1 review.
