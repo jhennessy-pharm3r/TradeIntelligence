@@ -1,0 +1,90 @@
+{
+  "schema": "c02-es-borme-scoped-administrative-events-v1",
+  "capturedOnUtc": "2026-12-04",
+  "publisher": "Agencia Estatal Boletín Oficial del Estado",
+  "mandatoryAttribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado",
+  "publisherHomepage": "https://www.boe.es",
+  "rights": {
+    "file": "rights.html",
+    "url": "https://www.boe.es/informacion/aviso_legal/index.php?lang=es",
+    "bytes": 36293,
+    "sha256": "744fcb66dc62e4d438e4b406d3e2efd829f74b855f8a685d1f6bf90e31429989"
+  },
+  "knownIdentity": {
+    "nameAsFiled": "DIAGNOSTICA STAGO SL.",
+    "registry": "Registro Mercantil de Barcelona",
+    "sheetAsFiled": "H B 414823",
+    "precedingEvidence": "lanes/b-c-j-es-borme/receipt.json",
+    "discoveryLeadOnly": "STAGO-036"
+  },
+  "coverage": {
+    "selectedNotices": 4,
+    "exactNotices": 4,
+    "distinctKnownSheets": 1,
+    "priorOfficeEpisodeNoticesNotCounted": 2,
+    "unresolvedSelectedNotices": 0
+  },
+  "events": [
+    {
+      "file": "notice2023.pdf",
+      "publishedOn": "2023-10-27",
+      "issue": "206",
+      "pdfPage": 25,
+      "printedPage": "48860",
+      "noticeNumber": "457984",
+      "registerEntryNumber": "45",
+      "recordedOn": "2023-10-19",
+      "bytes": 559715,
+      "sha256": "0574d5fb53b610b34964413cbe70614f728953a956c35a61264d89e0d39dec5d",
+      "cve": "BORME-A-2023-206-08",
+      "eventClassAsFiled": "Nombramientos",
+      "url": "https://www.boe.es/borme/dias/2023/10/27/pdfs/BORME-A-2023-206-08.pdf"
+    },
+    {
+      "file": "older.pdf",
+      "publishedOn": "2024-12-09",
+      "issue": "236",
+      "pdfPage": 26,
+      "printedPage": "55800",
+      "noticeNumber": "529673",
+      "registerEntryNumber": "49",
+      "recordedOn": "2024-11-29",
+      "bytes": 433583,
+      "sha256": "ac0fd9012e31e31ea3c569e780ca2d2ab8c20f8d867b817d10f3fc4b12f77276",
+      "cve": "BORME-A-2024-236-08",
+      "eventClassAsFiled": "Nombramientos",
+      "url": "https://www.boe.es/borme/dias/2024/12/09/pdfs/BORME-A-2024-236-08.pdf"
+    },
+    {
+      "file": "notice2025.pdf",
+      "publishedOn": "2025-08-12",
+      "issue": "152",
+      "pdfPage": 13,
+      "printedPage": "38164",
+      "noticeNumber": "365918",
+      "registerEntryNumber": "51",
+      "recordedOn": "2025-08-05",
+      "bytes": 671120,
+      "sha256": "1a6e55c28502323115c73e23e4d3f633beb34c4f386353f5eee07b99654002af",
+      "cve": "BORME-A-2025-152-08",
+      "eventClassAsFiled": "Nombramientos",
+      "url": "https://www.boe.es/borme/dias/2025/08/12/pdfs/BORME-A-2025-152-08.pdf"
+    },
+    {
+      "file": "newer.pdf",
+      "publishedOn": "2026-10-01",
+      "issue": "190",
+      "pdfPage": 17,
+      "printedPage": "46058",
+      "noticeNumber": "437301",
+      "registerEntryNumber": "52",
+      "recordedOn": "2026-09-23",
+      "bytes": 483959,
+      "sha256": "181b9749d24aa53588f442abd6221f7d22f9d53f358459de47c757698e6d9547",
+      "cve": "BORME-A-2026-190-08",
+      "eventClassAsFiled": "Nombramientos",
+      "url": "https://www.boe.es/borme/dias/2026/10/01/pdfs/BORME-A-2026-190-08.pdf"
+    }
+  ],
+  "limits": "Four selected corporate notice types, not an exhaustive register search. No new company, people, location, office move, operations, ownership, trade or proof of legal effective date."
+}
