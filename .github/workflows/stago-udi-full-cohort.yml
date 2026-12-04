@@ -1,0 +1,30 @@
+name: P0 Stago complete UDI source cohort
+on:
+  push:
+    branches: ['dot/p0-udi-full-cohort-original-replay-20261204']
+    paths:
+      - 'scripts/replay-stago-udi-full-cohort.py'
+      - 'scripts/test-stago-udi-full-cohort.py'
+      - 'docs/audits/stago-udi-full-cohort-seed-2026-12-04.json'
+      - '.github/workflows/stago-udi-full-cohort.yml'
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Validate exact pair and data minimization fixtures
+        run: python3 scripts/test-stago-udi-full-cohort.py
+      - name: Capture original FDA labeler cohorts and bounded NLM selectors
+        run: python3 scripts/replay-stago-udi-full-cohort.py --nlm-limit 162 --output original-evidence/udi-receipt.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stago-full-udi-source-receipt
+          path: original-evidence/udi-receipt.json
+          if-no-files-found: error
+          retention-days: 14
