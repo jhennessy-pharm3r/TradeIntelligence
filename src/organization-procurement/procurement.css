@@ -13,3 +13,7 @@
 .org-procurement-detail dd{margin:0}
 .org-procurement-detail ul{margin:.15rem 0;padding-inline-start:1.2rem}
 @media (max-width:440px){.org-procurement th,.org-procurement td{padding:.3rem .15rem}.org-procurement th:first-child{width:35%}.org-procurement table{font-size:.82rem}}
+.org-procurement-administrative summary{cursor:pointer;font-weight:650}
+.org-procurement-administrative dl{margin:.5rem 0}
+.org-procurement-administrative dt{font-weight:650;margin-top:.3rem}
+.org-procurement-administrative dd{margin:0}

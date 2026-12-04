@@ -1,0 +1,16 @@
+[
+  {
+    "jurisdiction": "FR",
+    "sourceCode": "DECP",
+    "attribution": "Direction des affaires juridiques (DAJ), French Ministry of the Economy",
+    "licence": "Licence Ouverte v2.0 (Etalab)",
+    "record": {
+      "contractIdAsFiled": "2026F00222",
+      "buyerIdAsFiled": "13000501000033",
+      "holderPosition1SiretAsFiled": "84102571100018",
+      "noticeReceiptDateAsFiled": "2026-01-08",
+      "essentialDataPublicationDateAsFiled": "2026-01-11",
+      "holderIdentifierTypeAsFiled": "SIRET"
+    }
+  }
+]

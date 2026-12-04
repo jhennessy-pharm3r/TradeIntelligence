@@ -1,7 +1,7 @@
 import {useLayoutEffect,useRef} from 'react';
 import {useAnalyticalHash} from '../analytics/AnalyticalTable';
 import type {Route} from '../model';
-import {procurementHref,procurementRows,procurementSelection,type ProcurementObservation} from './model';
+import {procurementAdministrativeRecords,procurementHref,procurementRows,procurementSelection,type ProcurementObservation} from './model';
 import './procurement.css';
 
 const tableDateLabels={
@@ -14,6 +14,7 @@ export function OrganizationProcurement({route}:{route:Route}){
   const hash=useAnalyticalHash();
   const rows=procurementRows(route);
   const selected=procurementSelection(hash,rows);
+  const administrative=procurementAdministrativeRecords(route);
   const direct=rows.filter(r=>r.group!=='excluded-from-stago-link'&&r.group!=='tender-intent-only');
   const intent=rows.find(r=>r.group==='tender-intent-only');
   const context=rows.filter(r=>r.group==='excluded-from-stago-link');
@@ -64,6 +65,24 @@ export function OrganizationProcurement({route}:{route:Route}){
           <td><time dateTime={r.date}>{r.date}</time><small>{tableDateLabels[r.eventKey]}<br/>{nameFor[r.jurisdiction]}</small></td>
           <td>{rowLink(r)}<small>{r.participants.map(x=>x.label+' ('+x.role+')').join(' · ')}</small></td></tr>)}
         </tbody></table>:<p>No dated rows match in the main procurement chronology. Intent and third-party evidence are listed separately when available. This is not a search of all public procurement.</p>}
+      {!!administrative.length&&<aside className="org-procurement-administrative" aria-labelledby="org-procurement-administrative">
+        <h4 id="org-procurement-administrative">Separate administrative procurement evidence</h4>
+        <p>These filed records are not counted in the chronology above.</p>
+        {administrative.map(({record,sourceCode,attribution,licence})=><details
+          key={JSON.stringify([route.jurisdiction,route.q,sourceCode,record.buyerIdAsFiled,record.contractIdAsFiled])}>
+          <summary>{sourceCode} {record.contractIdAsFiled}: administrative fields</summary>
+          <dl>
+            <dt>Contract key as filed</dt><dd>{record.contractIdAsFiled}</dd>
+            <dt>Buyer identifier as filed</dt><dd>{record.buyerIdAsFiled}</dd>
+            <dt>Holder identifier in position 1 as filed</dt><dd>{record.holderPosition1SiretAsFiled}</dd>
+            <dt>Holder identifier type as filed</dt><dd>{record.holderIdentifierTypeAsFiled}</dd>
+            <dt>Notification receipt date as filed</dt><dd><time dateTime={record.noticeReceiptDateAsFiled}>{record.noticeReceiptDateAsFiled}</time></dd>
+            <dt>Essential data publication date as filed</dt><dd><time dateTime={record.essentialDataPublicationDateAsFiled}>{record.essentialDataPublicationDateAsFiled}</time></dd>
+          </dl>
+          <p><strong>Source:</strong> {attribution}. {licence}.</p>
+          <p>The holder field is not a sole-holder finding. Neither date establishes signature, purchase, delivery, payment, a site or ownership. For administrative evidence only, not prospecting or solicitation.</p>
+        </details>)}
+      </aside>}
       {intent&&<aside aria-labelledby="org-procurement-tender-intent">
         <h4 id="org-procurement-tender-intent">Separate tender intent evidence</h4>
         <p>{rowLink(intent)}. A {nameFor[intent.jurisdiction]} public notice names {intent.participants[0]?.label} as tenderer. It shows declared intent, not an award, and is not counted in the chronology above.</p>
