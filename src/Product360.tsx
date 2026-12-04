@@ -2,12 +2,32 @@ import {useMemo,useState,type MouseEvent} from 'react';
 import {buildProduct360,linkLabels,nodeLabels,selectProduct360} from './product-360';
 import type {Release,Route} from './model';
 import {useProductListingFocus} from './product-listing-focus';
+import {useProductPreviewFocus} from './product-preview-focus';
+import type {ProductObservation} from './product-analytics';
 import {useAnalyticalHash} from './analytics/AnalyticalTable';
 import {portfolioIndex,productPortfolioHref,searchPortfolio,type PortfolioGroup} from './product-portfolio';
 import {SubsequentCodeSource} from './SubsequentCodeSource';
 import './product-portfolio.css';
 
 const pageSize=8;
+type PreviewItem={record:ProductObservation;sourceHref:string};
+function safePreviewLink(hash:string,route:Route,cohortId:string|undefined){
+  if(!/^#\/?products(?:\?|$)/.test(hash)||route.record||hash.indexOf('?')!==hash.lastIndexOf('?')||hash.includes('#',1))return false;
+  const seen=new Set<string>();
+  try{
+    for(const field of (hash.includes('?')?hash.slice(hash.indexOf('?')+1).split('&'):[])){
+      const n=field.indexOf('=');
+      if(n<1)return false;
+      const key=decodeURIComponent(field.slice(0,n)),value=decodeURIComponent(field.slice(n+1).replace(/\+/g,' '));
+      if(!/^(q|country|record|at-products-cohort|at-products-observation)$/i.test(key))continue;
+      if(key!==key.toLowerCase()||seen.has(key)||/[\p{Cc}\p{Cf}]/u.test(value))return false;
+      seen.add(key);
+      if(key==='record'||key==='at-products-observation'||key==='at-products-cohort'&&value!==cohortId)return false;
+      if(key==='country'&&!/^[A-Z]{2}$/.test(value)||key==='q'&&(!value.trim()||value.length>160))return false;
+    }
+  }catch{return false;}
+  return true;
+}
 
 function PortfolioBranch({group,route,hash,defaultOpen}:{group:PortfolioGroup;route:Route;hash:string;defaultOpen:boolean}){
   const [limit,setLimit]=useState(pageSize);
@@ -31,7 +51,7 @@ function PortfolioBranch({group,route,hash,defaultOpen}:{group:PortfolioGroup;ro
   </details>;
 }
 
-export function Product360({release,route}:{release:Release;route:Route}){
+export function Product360({release,route,preview,cohortId,cohortTitle,registerTarget}:{release:Release;route:Route;preview:readonly PreviewItem[];cohortId?:string;cohortTitle?:string;registerTarget:string}){
   const graph=useMemo(()=>buildProduct360(release),[release]);
   const dossiers=useMemo(()=>selectProduct360(graph,route),[graph,route.page,route.q,route.jurisdiction,route.record]);
   const browse=useMemo(()=>portfolioIndex(graph,route.jurisdiction),[graph,route.jurisdiction]);
@@ -39,17 +59,12 @@ export function Product360({release,route}:{release:Release;route:Route}){
   const results=useMemo(()=>searchPortfolio(browse,query),[browse,query]);
   const hash=useAnalyticalHash();
   const {panel,follow}=useProductListingFocus(route);
+  const quick=useProductPreviewFocus(hash,route,!!dossiers.length);
   if(route.page!=='products'||route.record)return null;
   const search=!!route.q.trim();
-  const openCatalogue=!search&&!query.trim();
-  return <section className="product-portfolio" aria-labelledby="product-portfolio-title">
-    <header className="portfolio-heading">
-      <p className="kicker">PRODUCT EVIDENCE</p>
-      <h2 id="product-portfolio-title">Product portfolio &amp; Product 360</h2>
-      <p>Find a catalogue reference or a regulator’s record, then follow what is actually linked.</p>
-    </header>
-    <div className="portfolio-layout">
-      <nav className="portfolio-tree" aria-labelledby="product-tree-title">
+  const reviewed=safePreviewLink(hash,route,cohortId)?preview:[];
+  const front=!dossiers.length&&reviewed.length>0&&!search;
+  const tree=<nav className="portfolio-tree" aria-labelledby="product-tree-title">
         <h3 id="product-tree-title">Browse the product tree</h3>
         <p>Records are grouped by what the source calls them. Names and parties are shown as filed, not as a company hierarchy.</p>
         <label className="portfolio-search">Find in product tree
@@ -57,20 +72,31 @@ export function Product360({release,route}:{release:Release;route:Route}){
         </label>
         {query&&<p className="portfolio-local-scope">This search narrows the tree only. Open a record to apply its exact identifier to this workspace.</p>}
         {results.length?results.map(group=><PortfolioBranch key={route.jurisdiction+':'+group.kind+':'+query}
-          group={group} route={route} hash={hash} defaultOpen={!!query.trim()||(openCatalogue&&group.kind==='catalogue-ref')||group.entries.some(({node})=>node.identifier.toLowerCase()===route.q.trim().toLowerCase())}/>):
+          group={group} route={route} hash={hash} defaultOpen={!!query.trim()||group.entries.some(({node})=>node.identifier.toLowerCase()===route.q.trim().toLowerCase())}/>):
           <p role="status">No tree entries match this search in the selected jurisdiction.</p>}
-      </nav>
-      <div className="portfolio-dossier">
-        {!dossiers.length? <div className="portfolio-empty">
-          <p className="kicker">THE EVIDENCE BEHIND THE RECORD</p>
-          <h3>{search?'No exact dossier in view':'Choose a record to investigate'}</h3>
-          {search?<p className="product-analytics-note"><strong>Product 360:</strong> No exact dossier matches this search with the current filters. Check the identifier or change the filters. Matching source records may still appear below.</p>:
-            <p className="product-analytics-note"><strong>Product 360:</strong> Enter an exact catalogue REF, FDA application number, primary DI, registration identifier, listing reference token or FEI in the page search to follow its source records. Different identifiers are not assumed to represent the same product.</p>}
-          <p>The evidence table below lists the reviewed source records in the current workspace, even when no exact dossier can be opened.</p>
-        </div>:<section ref={panel} className="portfolio-records" aria-label="Product 360 source dossier">
+      </nav>;
+  const dossierPanel=<div className="portfolio-dossier">
+        {!dossiers.length? <section ref={quick.preview} className="portfolio-preview" aria-labelledby="portfolio-preview-title">
+          <h3 id="portfolio-preview-title">{search?'No exact dossier in view':'Choose a record to investigate'}</h3>
+          {search&&<p className="product-analytics-note">No exact dossier matches this search with the current filters. Check the identifier or open the register below.</p>}
+          {reviewed.length>0?<><p>{cohortTitle} · {reviewed[0].record.cohort==='canonical'?'Published evidence':'Supporting observations'}. Each row is one reviewed source record, not one unique product.</p>
+            <ul className="portfolio-preview-list">{reviewed.map(({record,sourceHref})=>{
+              const dossier=record.cohort==='canonical'&&selectProduct360(graph,{...route,q:record.sourceIdentifier}).length>0;
+              const next=productPortfolioHref(route,hash,record.sourceIdentifier);
+              return <li key={record.id}><div><strong>{record.title}</strong><small>{record.sourceIdentifier}{record.identityContext?' · '+record.identityContext:''}</small></div>
+                {dossier?<a href={next} data-product-preview-opener={record.id} onClick={e=>quick.follow(e,record.id)} aria-label={'View dossier for '+record.sourceIdentifier+(record.identityContext?' · '+record.identityContext:'')}>View dossier</a>
+                  :<a href={sourceHref} aria-label={'Open evidence for '+record.sourceIdentifier}>View source</a>}</li>;
+            })}</ul></>:
+            !search&&<p>No reviewed rows can be previewed with these filters. This is not evidence of absence.</p>}
+          {!search&&<p>Enter an exact catalogue REF, device identifier, or application number to open its dossier.</p>}
+          <a href={'#'+registerTarget} onClick={event=>{
+            const heading=document.getElementById(registerTarget);if(!heading)return;
+            event.preventDefault();heading.focus();
+          }}>Go to the full evidence register</a>
+        </section>:<section ref={panel} className="portfolio-records" aria-label="Product 360 source dossier">
           <header className="portfolio-records-heading">
             <p className="kicker">PRODUCT 360 · EXACT IDENTIFIER</p>
-            <h3>Linked product evidence</h3>
+            <h3 ref={quick.title} tabIndex={-1}>Linked product evidence</h3>
             <p>Each card describes a single source record or reference. Names and numbers that look alike are not assumed to be the same product.</p>
           </header>
           {dossiers.map(({node,related})=><article key={node.id} className="portfolio-record" aria-label={nodeLabels[node.kind]+' '+node.identifier}>
@@ -98,7 +124,11 @@ export function Product360({release,route}:{release:Release;route:Route}){
             <p className="portfolio-limit"><strong>Limits:</strong> These links do not establish the current legal holder, commercial variant, composition, trade or regulatory exposure.</p>
           </article>)}
         </section>}
-      </div>
+      </div>;
+  return <section className="product-portfolio" aria-labelledby="product-portfolio-title">
+    <h2 id="product-portfolio-title" className="portfolio-sr-title">Product portfolio &amp; Product 360</h2>
+    <div className={'portfolio-layout'+(front?' portfolio-layout-front':'')}>
+      {front?<>{dossierPanel}{tree}</>:<>{tree}{dossierPanel}</>}
     </div>
   </section>;
 }

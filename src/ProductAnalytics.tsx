@@ -123,10 +123,15 @@ export function ProductAnalytics({release,route}:Props){
   const decision=cohorts.find(c=>c.id==='decision');
   const docs=decision?view.documentContext.auditedDecisionReferences.filter(id=>decision.filtered.some(row=>row.cells.identifier===id)).length:0;
   const tableTitle=active?active.title+' register':'Selected cohort';
-  return <><Product360 release={release} route={route}/><section className="product-analytics" aria-labelledby="product-analytics-title">
+  const observationById=new Map(active?.rows.map(row=>[row.id,row]));
+  const preview=active?.filtered.slice(0,5).flatMap(row=>{
+    const record=observationById.get(row.id);
+    return record&&row.detail?[{record,sourceHref:row.detail.href}]:[];
+  })??[];
+  return <><Product360 release={release} route={route} preview={preview} cohortId={active?.id} cohortTitle={active?.title} registerTarget="product-analytics-title"/><section className="product-analytics" aria-labelledby="product-analytics-title">
     <header>
       <p className="kicker">PRODUCT COVERAGE</p>
-      <h2 id="product-analytics-title">Product identity and registration evidence</h2>
+      <h2 id="product-analytics-title" tabIndex={-1}>Product identity and registration evidence</h2>
       <p>Choose a source cohort to inspect its records. Selected public records, not a product census. Identification does not establish material composition.</p>
     </header>
     {!route.q&&(!route.jurisdiction||route.jurisdiction==='US')&&<details className="product-analytics-note"><summary>U.S. source inventory reconciliation</summary><p><strong>{identityCoverage.counts.udiCanonical+identityCoverage.counts.udiSupporting} of {identityCoverage.counts.udiSourcePairs} exact DI and public record-key pairs</strong> have verified reader matches; {identityCoverage.counts.udiHeld} are not in the verified reader set. The separate decision inventory has {identityCoverage.counts.decisionCanonical510k+identityCoverage.counts.decisionSupporting510k} matched 510(k) records and {identityCoverage.counts.decisionSupportingDeNovo} matched De Novo record. That original decision-source baseline excludes {recoveredApplicationCount} additional archive decisions recovered through exact listing references. Fixed pinned source coverage, not a filtered company product count.</p><p>Decision pathways, canonical evidence and supporting records remain separate. No material, ownership, current authorization or product-to-UDI relationship is established by these counts.</p></details>}

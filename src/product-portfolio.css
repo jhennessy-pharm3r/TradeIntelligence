@@ -36,3 +36,13 @@
 .product-portfolio :is(a,button,input,summary):focus-visible { outline:2px solid var(--dash-teal,#11645b); outline-offset:2px; }
 @media(max-width:770px){.portfolio-layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:445px){.portfolio-tree,.portfolio-dossier,.portfolio-record{padding:.65rem}.portfolio-record-facts{grid-template-columns:minmax(0,1fr);gap:.16rem}.portfolio-record-facts dd{margin-bottom:.35rem}}
+
+.portfolio-sr-title{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.portfolio-preview p,.portfolio-preview small{font-size:.85rem;color:var(--dash-muted,#526b70)}
+.portfolio-preview-list{margin:0 0 .6rem;padding:0;list-style:none}
+.portfolio-preview-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.4rem;padding:.43rem .08rem;border-top:1px solid #dce8e5}
+.portfolio-preview-list li div{min-width:0;display:grid;gap:.08rem}
+.portfolio-preview-list strong{font-size:.9rem;font-weight:650;line-height:1.24}
+.portfolio-preview-list a{min-height:2rem;display:flex;align-items:center;font-size:.84rem;font-weight:650;white-space:nowrap}
+.portfolio-preview>a{font-size:.86rem;font-weight:650}
+@media(min-width:771px){.portfolio-layout-front .portfolio-dossier{grid-column:2;grid-row:1}.portfolio-layout-front .portfolio-tree{grid-column:1;grid-row:1}}
