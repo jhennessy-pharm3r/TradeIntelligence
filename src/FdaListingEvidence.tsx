@@ -1,5 +1,6 @@
 import {useLayoutEffect,useRef} from 'react';
 import "./fda-listing-evidence.css";
+import {filedApplicationHref,filedApplicationReference} from './fda-filed-application-reference';
 import type {selectFdaListingEvidence} from './fda-listing-evidence';
 import {prepareDirectoryReturnFocus,type readDirectoryFilingTarget} from './stago-listing-directory-bridge';
 
@@ -9,6 +10,7 @@ export function FdaListingEvidence({evidence,target}:{evidence:Evidence;target?:
   const filingsDisclosure=useRef<HTMLDetailsElement>(null);
   const exactName=useRef<HTMLLIElement>(null);
   const focusId=target?.label.id;
+  const application=target&&filedApplicationReference(target,evidence.packagedOn);
   useLayoutEffect(()=>{
     const name=exactName.current, outer=filingsDisclosure.current;
     const listing=name?.closest('details');
@@ -53,6 +55,13 @@ export function FdaListingEvidence({evidence,target}:{evidence:Evidence;target?:
                       if(event.nativeEvent.isTrusted&&!event.defaultPrevented&&event.button===0&&
                          !event.altKey&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey)prepareDirectoryReturnFocus(target);
                     }}>View this filed name in the FDA listing directory</a></p>
+                    {application&&<p>
+                      <a href={filedApplicationHref(application.hash,location)} rel="noreferrer"
+                        data-finding-opener={'fda-filed-application:'+target.directoryId}>Filed application reference</a>
+                      {' '}{application.application} (JPA). The listing snapshot was packaged <time dateTime={evidence.packagedOn}>{evidence.packagedOn}</time>;
+                      {' '}FDA’s separate historical decision is dated <time dateTime={application.decisionDate}>{application.decisionDate}</time>.
+                      {' '}The shared reference does not establish the same product, current approval, ownership, operations or trade.
+                    </p>}
                   </>}
                 </li>;
               })}
