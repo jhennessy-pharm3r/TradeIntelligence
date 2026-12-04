@@ -1,10 +1,12 @@
 """Bounded BioCytex detail locator and 17 kit detail acquisition. No raw HTML or PDFs retained."""
+from datetime import datetime,timezone
 import argparse,hashlib,html.parser,json,pathlib,re,time,urllib.request,urllib.parse,urllib.error
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 HOSTS={"www.biocytex.com","biocytex.com"}
 CATALOG="https://www.biocytex.com/products-services/catalogue/"
 MAX=8*1024*1024
 KIT_REFS={"7008","7014","7502","CP068","7004","7005","7804","7803","7501","7503","7802","7801","CP010","7011","CP011","CP051","7301"}
+def utc_now(): return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00","Z")
 def normalized(text): return " ".join(text.split())
 def safe_url(url):
     p=urllib.parse.urlsplit(url)
@@ -20,7 +22,7 @@ def fetch(url):
         if res.status!=200 or res.headers.get_content_type() not in ("text/html","application/xhtml+xml"):raise ValueError("unexpected source response")
         raw=res.read(MAX+1)
         if len(raw)>MAX:raise ValueError("oversize HTML")
-        return res.geturl(),raw,res.headers.get_content_charset() or "utf-8"
+        return res.geturl(),raw,res.headers.get_content_charset() or "utf-8",utc_now()
 class Page(html.parser.HTMLParser):
     def __init__(self,url):
         super().__init__(convert_charrefs=True);self.url=url;self.lis=[];self.items=[];self.links=[];self.visible=[];self.hidden=0
@@ -69,10 +71,11 @@ def main():
     report={"scope":"Original HTML exact product page references and publisher-stated use status, document pointers only; no current regulatory determination, raw source, product equivalence or rights claim.","status":"unavailable","catalogueUrl":CATALOG,"rows":[],"kitDetails":[]}
     def save():a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(report,indent=2)+"\n")
     try:
-        url,raw,encoding=fetch(CATALOG);digest=hashlib.sha256(raw).hexdigest()
-        report.update(catalogueSha256=digest,catalogueBytes=len(raw),priorCatalogueHashMatches=digest==brand["sha256"],status="catalogue_acquired")
+        url,raw,encoding,captured=fetch(CATALOG);digest=hashlib.sha256(raw).hexdigest()
+        report.update(catalogueRetrievedAtUtc=captured,catalogueSha256=digest,catalogueBytes=len(raw),priorCatalogueHashMatches=digest==brand["sha256"],status="catalogue_acquired")
         if digest!=brand["sha256"]:
-            _,second,_=fetch(CATALOG)
+            _,second,_,repeat_captured=fetch(CATALOG)
+            report["repeatCaptureRetrievedAtUtc"]=repeat_captured
             report["repeatCaptureSha256"]=hashlib.sha256(second).hexdigest()
             if report["repeatCaptureSha256"]!=digest:raise ValueError("unstable catalogue vintage")
         report["rows"]=discover(parse(raw,encoding,url),refs);save()
@@ -82,8 +85,8 @@ def main():
             try:
                 if row["status"]!="exact_unique_detail_locator":raise ValueError("ambiguous detail URL")
                 time.sleep(0.5)
-                final,data,enc=fetch(row["detailUrls"][0])
-                item.update(url=final,sha256=hashlib.sha256(data).hexdigest(),bytes=len(data),status="original_acquired",**detail(parse(data,enc,final),row["ref"]))
+                final,data,enc,captured=fetch(row["detailUrls"][0])
+                item.update(url=final,retrievedAtUtc=captured,sha256=hashlib.sha256(data).hexdigest(),bytes=len(data),status="original_acquired",**detail(parse(data,enc,final),row["ref"]))
             except Exception as e:
                 item["errorType"]=type(e).__name__
                 if isinstance(e,urllib.error.HTTPError):

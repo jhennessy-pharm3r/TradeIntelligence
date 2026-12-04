@@ -4,5 +4,8 @@
   "head": "38160ca8fba42eb6c7faa12e955dc9f6c8f9cbe4",
   "zipSha256": "da25ba46a1923bec250b7699be3cd9be50da31d029bf70722e0472a8d6ecdd7b",
   "memberSha256": "f16040088ecf2ba2bbea203e7aeb885943fcaf0137fd3f0bfcef41d9bd06fb3d",
-  "zipCrc": "passed"
+  "zipCrc": "passed",
+  "workflowRunStartedAtUtc": "2026-12-04T14:36:19Z",
+  "workflowRunCompletedAtUtc": "2026-12-04T14:36:51Z",
+  "timestampScope": "GitHub Actions run interval, not individual source acquisition timestamps; original receipt unchanged."
 }
