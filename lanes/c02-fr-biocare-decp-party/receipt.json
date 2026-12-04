@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "capturedOnUtc": "2026-12-04",
+  "jurisdiction": "FR",
+  "disposition": "one administrative party observation; no canonical or runtime admission",
+  "publisher": {
+    "datasetId": "decp-2022-marches-valides",
+    "publisherAsSupplied": "DAJ",
+    "licenceAsSupplied": "Licence Ouverte v2.0 (Etalab)",
+    "licenceUrl": "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0",
+    "datasetModifiedAsSupplied": "2026-12-03T17:13:11.717000+00:00",
+    "fieldDefinitionSource": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000046850496"
+  },
+  "record": {
+    "contractIdAsFiled": "2026F00222",
+    "buyerIdAsFiled": "13000501000033",
+    "holderPosition1SiretAsFiled": "84102571100018",
+    "noticeReceiptDateAsFiled": "2026-01-08",
+    "essentialDataPublicationDateAsFiled": "2026-01-11"
+  },
+  "holderIdentityAnchor": {
+    "legalNameInSeparateRegister": "STAGO BIOCARE",
+    "holderSiren": "841025711",
+    "exactSiretLink": "84102571100018",
+    "priorReceipt": "lanes/c02-biocare-sirene-denominator/receipt.json",
+    "priorReceiptSha256": "0179acf7d78915f518db354372ff6e0ee1acc6a55432589ca2923efa2d723ac9",
+    "useRestriction": "administrative evidence only; not for commercial prospecting or solicitation"
+  },
+  "limitations": [
+    "Position 1 is a holder field, not proof of sole holder. Buyer is only the as-filed key.",
+    "No purchase, payment, delivery, execution, trade, ownership or operating conclusion.",
+    "The contract key is scoped to its buyer; the dates are distinct from signature or website capture."
+  ],
+  "originals": [
+    {
+      "file": "exact.json",
+      "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/decp-2022-marches-valides/records?where=id+%3d+%222026F00222%22+AND+acheteur_id+%3d+%2213000501000033%22&select=id%2cacheteur_id%2cdatenotification%2cdatepublicationdonnees%2ctitulaire_id_1%2ctitulaire_typeidentifiant_1&limit=2",
+      "representation": "HTTP-decoded JSON",
+      "bytes": 236,
+      "sha256": "d2fc3c36757a9b7e02d7c4f888ea78bf04313df6a974e256f03789d1b8229d37"
+    },
+    {
+      "file": "meta.json",
+      "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/decp-2022-marches-valides",
+      "representation": "HTTP-decoded JSON",
+      "bytes": 14907,
+      "sha256": "899cd96086daaa085a856988e68780b12b45dfd65957f21248d8207951af2c56"
+    }
+  ]
+}
