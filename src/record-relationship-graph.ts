@@ -9,7 +9,7 @@ export function recordRelationshipPage(scope:NetworkScope,id:string,requestedKin
   const present=scope.nodes.some(n=>n.id===id);
   const direct=present?networkNeighbors(scope,id):[];
   const kinds=[...new Set(direct.map(x=>x.edge.kind))].sort();
-  const kind=requestedKind&&kinds.includes(requestedKind)?requestedKind:'';
+  const kind:LinkKind|''=requestedKind&&kinds.includes(requestedKind)?requestedKind:'';
   const filtered=direct.filter(x=>!kind||x.edge.kind===kind).sort((a,b)=>
     a.node.label.localeCompare(b.node.label,'en')||a.node.id.localeCompare(b.node.id,'en')||a.edge.kind.localeCompare(b.edge.kind,'en'));
   const pages=Math.max(1,Math.ceil(filtered.length/relationshipPageSize));
