@@ -14,6 +14,7 @@ import {selectMappedBusinessAddress} from './mapped-business-address';
 import {FacilityCountryCoverage} from './FacilityCountryCoverage';
 import {facilityRecordsByFiledCountry,type FiledCountrySelection} from './facility-country-coverage';
 import {routeHref,type Route} from './model';
+import {registryDossierForExactQuery} from './organization-registry-dossiers';
 import {facilityArchive,selectFacilityEvidence,type FacilityEvidenceRecord} from './fda-facility-evidence';
 
 declare const __RELEASE_CONTENT_SHA256__: string;
@@ -38,6 +39,12 @@ export function FdaFacilityEvidence({route,record,closeHref}:{route:Route;record
   const [outlinesOpen,setOutlinesOpen]=useState(false);
   const selection=countryView?.scope===scope?countryView.selection:'all';
   const byCountry=facilityRecordsByFiledCountry(matches,selection);
+  // The typed India dossier is a separate legal-unit source, not an FDA
+  // facility search. Leave ordinary input, filters and actual FDA results alone.
+  if(!record&&!route.record&&route.page==='organization'&&!route.jurisdiction&&!matches.length){
+    const dossier=registryDossierForExactQuery(route.q);
+    if(dossier?.kind==='india'&&dossier.id===route.q.trim().toLowerCase())return null;
+  }
   return <section className="ledger" aria-labelledby="fda-facility-title">
     <p className="kicker">PUBLIC SOURCE READER · UNITED STATES FDA</p>
     <h2 id="fda-facility-title">FDA facility address records</h2>
