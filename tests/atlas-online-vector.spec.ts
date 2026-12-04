@@ -88,6 +88,12 @@ for(const width of [320,1440])test('online historical reporting overlays use exa
   await expect(map).toHaveAttribute('data-atlas-rendered-reporting-origins','CN,DE,FR,IE,IT,NL,SK,TW');
   await expect(map).toHaveAttribute('data-atlas-rendered-reporting-jurisdiction','US');
   await expect(panel.getByRole('status')).toContainText('13,239 selected archive occurrences across 9 reported origins · 8 international reporting connections');
+  if(width===320){
+    const frame=await map.boundingBox();
+    expect(frame).not.toBeNull();
+    expect(frame!.height/frame!.width).toBeLessThanOrEqual(.8);
+    expect(frame!.height).toBeGreaterThanOrEqual(128);
+  }
   await map.screenshot({path:info.outputPath('historical-reporting-online-'+width+'.png')});
   await panel.getByRole('button',{name:/France · Reported origin/}).press('Enter');
   await expect(history.getByLabel('Reported origin',{exact:true})).toHaveValue('FR');

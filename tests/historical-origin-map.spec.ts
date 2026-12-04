@@ -14,6 +14,12 @@ for(const width of [320,1440])test('reported-origin map shares archive filters a
  await expect(map.locator('[data-reporting-jurisdiction="US"]')).toHaveCount(1);
  const lines=await map.locator('[data-reported-origin]').evaluateAll(nodes=>[...new Set(nodes.map(n=>n.getAttribute('data-reported-origin')))]);
  expect(lines.sort()).toEqual(['CN','DE','FR','IE','IT','NL','SK','TW']);
+ if(width===320){
+    const frame=await map.boundingBox();
+    expect(frame).not.toBeNull();
+    expect(frame!.height/frame!.width).toBeLessThanOrEqual(.8);
+    expect(frame!.height).toBeGreaterThanOrEqual(128);
+  }
  await map.screenshot({path:info.outputPath('historical-reporting-offline-'+width+'.png')});
  await panel.getByRole('button',{name:/France · Reported origin/}).press('Enter');
  await expect(history.getByLabel('Reported origin',{exact:true})).toHaveValue('FR');
