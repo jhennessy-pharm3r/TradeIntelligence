@@ -182,6 +182,9 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
                 e.preventDefault();
                 // Commit the cleared state before a following action can follow a stale scoped link.
                 go({q:'',jurisdiction:''},true);
+                // Keyboard/assistive activation removes the focused link. Return
+                // to its form without summoning the mobile keyboard on pointer taps.
+                if(e.detail===0&&(route.page==='organization'||route.page==='evidence'))searchInput.current?.focus();
               }}>Clear filters</a>}
             </form>;
   const heading=<PageHeading kicker="STAGO PUBLIC INTELLIGENCE" title={atlasWorkspace?'Geographic workspace':sections[route.page]} titleRef={workspaceTitle} focusable={atlasWorkspace}
