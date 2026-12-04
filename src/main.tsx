@@ -84,6 +84,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
   const {route,setRoute,searchText,setDraft,searchInput}=useEvidenceSearchRoute(()=>parseRoute(location.hash));
   const dashboardHash=useAnalyticalHash();
   const marketFilter=parseMarket(dashboardHash);
+  const marketMode=marketFilter!==null;
   const tariffMode=dashboardHash.split('?')[0]==='#/tariffs';
   const requestedWorkspace=parsePublicWorkspace(dashboardHash);
   const publicWorkspace=requestedWorkspace&&workspacePanels[requestedWorkspace]!=null?requestedWorkspace:null;
@@ -94,11 +95,15 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
   const [release,setRelease]=useState<Release>();
   const [problem,setProblem]=useState(false);
   const [attempt,retry]=useState(0);
-  useEffect(()=>{const controller=new AbortController();setProblem(false);fetch(import.meta.env.BASE_URL+'data/release.json?v='+__RELEASE_CONTENT_SHA256__,{signal:controller.signal})
+  // A direct Market visit uses its own pinned datasets. Once this document
+  // needs the shell release, keep the request and validated result across tabs.
+  const [releaseRequested,requestRelease]=useState(!marketMode);
+  useEffect(()=>{if(!marketMode)requestRelease(true);},[marketMode]);
+  useEffect(()=>{if(!releaseRequested)return;const controller=new AbortController();setProblem(false);fetch(import.meta.env.BASE_URL+'data/release.json?v='+__RELEASE_CONTENT_SHA256__,{signal:controller.signal})
     .then(res=>{if(!res.ok)throw Error('Public release unavailable');return res.json();})
     .then(raw=>setRelease(validateRelease(raw)))
     .catch(()=>{if(!controller.signal.aborted)setProblem(true);});
-    return()=>controller.abort();},[attempt]);
+    return()=>controller.abort();},[attempt,releaseRequested]);
   useEffect(()=>{
     if(route.page!=='partners'||!route.record)return;
     const moved=release?.claims.find(c=>c.id===route.record&&c.roleProfile&&c.topic!=='partners');
