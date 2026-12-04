@@ -1,0 +1,5 @@
+# Keep FDA filing jurisdiction and reported origin separate on the Atlas
+
+An optional context control in the existing FDA filing view explains what is and is not documented. The exact current public original FDA filing records do not carry a supported paired origin, so the context draws no arc. The map remains neutral and the same evidence rows remain available in the existing table, with exact record and Back. A filing jurisdiction is not an origin or a shipment destination. No drawn connection and unknown origin do not establish zero trade.
+
+The new control requires a valid unambiguous raw Atlas scope. A malformed or conflicting URL is left unchanged and does not expose the writer; valid filters are preserved byte for byte when toggled. Public permalinks, active geography, other maps and providers are unchanged. Independent offline and provider-fixture checks covered both widths, exact FDA records, Back, neutral geography, and malformed/duplicate filters. This is an incremental context and limitation cue, not release of a flow map, new evidence, or a material/product claim.

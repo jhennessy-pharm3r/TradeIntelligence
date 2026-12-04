@@ -4,7 +4,7 @@ import {AtlasRenderer} from './AtlasRenderer';
 import {eligibleLocalContext,localContext,type PlaceContext} from './local-place-context';
 import {AtlasLayerGuide} from './AtlasLayerGuide';
 import {atlasPages,geographyName,selectAtlasCohort,type AtlasLayerId,type AtlasRow} from './geographic-atlas-model';
-import {atlasEvidenceHref,atlasFrenchSourceUrl,atlasWorkspacePermalink,openAtlasFrenchSource,takeAtlasFrenchSourceReturn,trackAtlasFrenchOrigin,readAtlasLocation,readAtlasRegional,readAtlasWorkspace,readLocalAtlasContext,writeAtlasLocation,writeAtlasRegional,writeAtlasWorkspace,writeLocalAtlasContext,type AtlasLocation} from './atlas-location';
+import {atlasEvidenceHref,atlasFrenchSourceUrl,atlasWorkspacePermalink,canReviewAtlasFilingContext,openAtlasFrenchSource,takeAtlasFrenchSourceReturn,trackAtlasFrenchOrigin,readAtlasFilingContext,readAtlasLocation,readAtlasRegional,readAtlasWorkspace,readLocalAtlasContext,writeAtlasFilingContext,writeAtlasLocation,writeAtlasRegional,writeAtlasWorkspace,writeLocalAtlasContext,type AtlasLocation} from './atlas-location';
 import {frenchAuthorityCatalogue,frenchAuthorityTerms} from './fr-ban-address-atlas';
 import leafletNotice from './leaflet-notice.txt?raw';
 import './geographic-atlas.css';
@@ -12,6 +12,7 @@ import './geographic-atlas.css';
 declare const __RELEASE_CONTENT_SHA256__: string;
 const noLocalContext:PlaceContext[]=[];
 const noColor='#91a3a3';
+const noEvidenceCountries=new Set<string>();
 const exactRows=(rows:AtlasRow[],item:string,plural:string)=>rows.length+' '+(rows.length===1?item:plural);
 function scopedLabel(id:AtlasLayerId,rows:AtlasRow[]){
   if(id==='filed-address'){
@@ -54,6 +55,8 @@ export function GeographicAtlas({release,route,country,onCountryChange,scopeEvid
   const [panelOpen,setPanelOpen]=useState(true);
   const [draft,setDraft]=useState<{hash:string;value:string}>();
   const {layer:activeLayer,search}=readAtlasLocation(hash,route.page);
+  const canReviewOrigin=route.page==='trade'&&activeLayer==='refusal-jurisdiction'&&canReviewAtlasFilingContext(hash);
+  const reviewOrigin=canReviewOrigin&&readAtlasFilingContext(hash);
   const {workspace,address}=readAtlasWorkspace(hash);
   const regional=readAtlasRegional(hash);
   const focusedRow=useRef<HTMLTableRowElement>(null);
@@ -144,14 +147,19 @@ export function GeographicAtlas({release,route,country,onCountryChange,scopeEvid
         <label><span id={id+'layer-label'}>Evidence layer</span> <select aria-labelledby={id+'layer-label'} value={activeLayer} onChange={e=>applyAtlas({layer:e.currentTarget.value as AtlasLayerId})}>
           {layers.map(l=><option key={l.id} value={l.id}>{l.label}{l.state==='not-assessed'?' · not assessed':''}</option>)}
         </select></label>
+        {canReviewOrigin&&<button type="button" aria-pressed={reviewOrigin} onClick={()=>{
+          const current=getHash(),next=writeAtlasFilingContext(current,!reviewOrigin);
+          if(current!==next)window.location.hash=next;
+        }}>Review reported origin</button>}
         {!workspace&&atlasSearch}
       </div>
       <div className="atlas-main">
         <div>
-          <h3 className={workspace?'atlas-sr-only':'atlas-kicker'} id={id+'map-assisted'}>{layer.label} · map</h3>
+          <h3 className={workspace?'atlas-sr-only':'atlas-kicker'} id={id+'map-assisted'}>{reviewOrigin?'Reported origin → U.S. FDA filing jurisdiction':layer.label} · map</h3>
           {!workspace&&frenchContext}
-          <AtlasRenderer countries={mapped} country={country} color={paints[layer.id]} expanded={expanded||workspace} workspace={workspace} regional={regional&&workspace} localPlaces={activeLocal?.properties??noLocalContext} points={points} address={selectedPoint?.id??''} onAddressSelect={selectPoint}
-            mapFirst={workspace} labelledBy={id+'map-assisted'} describedBy={id+'map-help'+(showFrenchContext?' '+id+'map-place':'')} onSelect={apply}/>
+          {reviewOrigin&&<p className="atlas-help" id={id+'origin-limit'}>No eligible reported origins to draw. Review the exact FDA records in the evidence table.</p>}
+          <AtlasRenderer countries={reviewOrigin?noEvidenceCountries:mapped} country={reviewOrigin?'':country} color={paints[layer.id]} expanded={expanded||workspace} workspace={workspace} regional={regional&&workspace} localPlaces={activeLocal?.properties??noLocalContext} points={points} address={selectedPoint?.id??''} onAddressSelect={selectPoint}
+            mapFirst={workspace} labelledBy={id+'map-assisted'} describedBy={id+'map-help'+(reviewOrigin?' '+id+'origin-limit':'')+(showFrenchContext?' '+id+'map-place':'')} onSelect={apply}/>
           {workspace&&<div className="atlas-controls atlas-workspace-search">{atlasSearch}</div>}
           {workspace&&frenchContext}
           {workspace&&<div className="atlas-basemap-switch">
@@ -166,20 +174,22 @@ export function GeographicAtlas({release,route,country,onCountryChange,scopeEvid
             </div>}
           </div>}
           <div className="atlas-legend">
-            {layer.rule.geometry!=='none'&&<span><i className={layer.rule.geometry==='administrative-point'?'atlas-legend-point':undefined} style={{background:paints[layer.id]}}/> {layer.rule.geometry==='administrative-point'?'Mapped address point only':layer.label}</span>}
+            {!reviewOrigin&&layer.rule.geometry!=='none'&&<span><i className={layer.rule.geometry==='administrative-point'?'atlas-legend-point':undefined} style={{background:paints[layer.id]}}/> {layer.rule.geometry==='administrative-point'?'Mapped address point only':layer.label}</span>}
             {activeLocal&&<span className="atlas-map-settlement-key"><i/> Generalized settlement outline; not a company location</span>}
             {workspace&&regional&&!activeLocal&&<>
               <span className="atlas-map-reference-key"><i/> Regional boundary context</span>
               <span className="atlas-map-water-key"><i/> River or lake context</span>
             </>}
-            <span><i className="atlas-legend-neutral"/> No qualifying evidence in this view, not absence</span>
+            <span><i className="atlas-legend-neutral"/> {reviewOrigin?'Basemap only: no eligible origin connections':'No qualifying evidence in this view, not absence'}</span>
           </div>
           {selectedPoint&&panelOpen&&<button type="button" className="atlas-selected-row-jump" onClick={()=>focusedRow.current?.focus()}>Go to selected evidence row</button>}
-          <p className="atlas-help" id={id+'map-help'}>Pan by dragging or using arrow keys; + and − zoom. {workspace&&'When the map is focused, you can also use the wheel. '}Country buttons and the table work without the map.</p>
+          <p className="atlas-help" id={id+'map-help'}>Pan by dragging or using arrow keys; + and − zoom. {workspace&&'When the map is focused, you can also use the wheel. '}Country buttons and the table work without the map. {reviewOrigin&&'This is reported filing context, not a route or shipment.'}</p>
         </div>
         <div className="atlas-side" id={id+'atlas-side'} hidden={workspace&&!panelOpen}>
-          <h3>Evidence by country</h3>
-          <p className="atlas-scope">{layer.note}</p>
+          <h3>{reviewOrigin?'Reported origin → U.S. FDA filing jurisdiction':'Evidence by country'}</h3>
+          <p className="atlas-scope">{reviewOrigin
+            ?'No reviewed original refusal line here supplies a reported origin for mapping. The U.S. FDA is the filing authority, not a destination. A reported manufacturer address is not origin. No route, shipment, or volume is established.'
+            :layer.note}</p>
           {layer.state==='not-assessed'&&<p className="atlas-scope"><strong>What would qualify:</strong> {layer.rule.criterion}</p>}
           {selectedPoint&&<p className="atlas-selection" role="status"><strong>Selected: {selectedPoint.label}</strong>
             {' · '}<button type="button" onClick={clearSelectedPoint}>Clear address selection</button></p>}
@@ -192,12 +202,13 @@ export function GeographicAtlas({release,route,country,onCountryChange,scopeEvid
             {layer.state==='not-assessed'?'Not assessed. No eligible geographic rows to map.':
               layer.state==='outside-filter'?'This layer does not apply to the current evidence filters.':
               !displayed.length?'No matching rows in this reviewed layer. Not evidence of absence.':
+              reviewOrigin?'No eligible origin connections. Review the exact filings below.':
               `${scopedLabel(layer.id,displayed)} · ${country?geographyName(country):'all applicable countries'}`}
           </div>
           {displayed.length>0&&<div className="atlas-table-wrap">
             <table className="atlas-table">
-              <caption>Geography, role and source evidence</caption>
-              <thead><tr><th scope="col">Geography</th><th scope="col">Evidence record</th></tr></thead>
+              <caption>{reviewOrigin?'Exact FDA filing evidence (origin not established)':'Geography, role and source evidence'}</caption>
+              <thead><tr><th scope="col">{reviewOrigin?'Filing jurisdiction':'Geography'}</th><th scope="col">Evidence record</th></tr></thead>
               <tbody>{displayed.map(row=>{
                 const href=atlasEvidenceHref(row.href,country,hash,layer.id);
                 const publicFrench=layer.id==='mapped-business-address'?atlasFrenchSourceUrl(window.location.href,href):'';
@@ -205,7 +216,7 @@ export function GeographicAtlas({release,route,country,onCountryChange,scopeEvid
                 ref={row.id===selectedPoint?.id?focusedRow:undefined} className={row.id===selectedPoint?.id?'atlas-selected-row':undefined}>
                 <th scope="row">{row.country?
                   <button type="button" aria-pressed={country===row.country} onClick={()=>apply(row.country!)}>{geographyName(row.country)}</button>
-                  :'Unassigned'}<small>{row.role}</small></th>
+                  :'Unassigned'}<small>{reviewOrigin?'Reported origin: not established':row.role}</small></th>
                 <td><strong className="atlas-row-name" id={id+'atlas-record-'+row.id}>{row.label}</strong>
                   {row.point&&<p className="atlas-locate"><button type="button" aria-pressed={row.id===selectedPoint?.id}
                     ref={row.id===selectedPoint?.id?selectedLocateButton:undefined} onClick={()=>selectPoint(row.id===selectedPoint?.id?'':row.id)}>Locate mapped business address</button></p>}
@@ -213,7 +224,7 @@ export function GeographicAtlas({release,route,country,onCountryChange,scopeEvid
                     data-atlas-public-source-opener={publicFrench?row.id:undefined}
                     ref={publicFrench?node=>{if(node)franceOpeners.current.set(row.id,node);else franceOpeners.current.delete(row.id);}:undefined}
                     onClick={publicFrench?activatePublicFrenchSource:undefined}
-                    data-finding-opener={publicFrench?undefined:'atlas:'+layer.id+':'+row.id}
+                    data-finding-opener={publicFrench?undefined:'atlas:'+(reviewOrigin?'filing-context':layer.id)+':'+row.id}
                     aria-label={'Read atlas evidence for '+row.id} aria-describedby={id+'atlas-record-'+row.id}>Read atlas evidence <span aria-hidden="true">↗</span></a>
                   {row.measure&&<small>{row.measure.matching} of {row.measure.reviewed} reviewed {row.measure.unit}</small>}
                   <details>
