@@ -133,7 +133,7 @@ test('additional 510(k) and De Novo cohorts are searchable and linked at 320px',
  await panel.getByText('U.S. source inventory reconciliation',{exact:true}).click();await expect(panel).toContainText('18 of 162 exact DI and public record-key pairs');
  await chooser.getByRole('button',{name:/Additional FDA 510\(k\) decisions/}).press('Enter');
  const table=panel.getByRole('region',{name:'Additional FDA 510(k) decisions register'});
- await expect(chooser.getByRole('button',{name:/Additional FDA 510\(k\) decisions/})).toContainText('26 of 26 reviewed rows');
+ await expect(chooser.getByRole('button',{name:/Additional FDA 510\(k\) decisions/})).toContainText('119 of 119 reviewed rows');
  const search=table.getByRole('textbox',{name:'Search this table'});await search.fill('K010324');await search.press('Enter');
  await expect(table.locator('[data-analytical-row]')).toHaveCount(1);
  const download=page.waitForEvent('download');await table.getByRole('button',{name:'Export table JSON'}).press('Enter');

@@ -2,6 +2,7 @@ import {useLayoutEffect,useRef} from 'react';
 import {AnalyticalTable,type AnalyticalColumn} from './analytics/AnalyticalTable';
 import type {Release,Route} from './model';
 import data from './stago-listing-directory.runtime.json' with {type:'json'};
+import {recoveredApplicationForListing,recoveredApplicationHref} from './stago-application-gap';
 import {selectListingDirectory} from './stago-listing-directory';
 import {listingCoverageBoundaryFor} from './stago-listing-coverage-boundary';
 import {consumeDirectoryReturnFocus,subscribeDirectoryReturnFocus} from './stago-listing-directory-bridge';
@@ -37,6 +38,7 @@ export function StagoListingDirectory({release,route}:{release:Release;route:Rou
   return subscribeDirectoryReturnFocus(focus);
  },[route]);
  const rows=selectListingDirectory(route);if(!rows)return null;const c=data.counts;
+ const recovered=[...new Map(rows.flatMap(row=>{const r=recoveredApplicationForListing(row.id);return r?[[r.application,r] as const]:[]})).values()];
  const sameAuditedCohort=data.upstream.commit===originalAudit.upstreamCommit
   && data.upstream.sourceDate===originalAudit.sourceExportDate
   && c.distinctCombinations===originalAudit.reviewedCombinationKeys;
@@ -45,6 +47,9 @@ export function StagoListingDirectory({release,route}:{release:Release;route:Rou
  <p>Find reported device labels by facility FEI, FDA product code or application. The pinned source export contains <strong>{c.listingSourceRows} listing rows</strong>, {c.expandedObservations} exploded name/code observations and <strong>{c.distinctCombinations} distinct reported combinations</strong> across {c.reportedFeis} FEIs. Those fixed source counts are not summed or interpreted as unique products.</p>
  <p>FDA is the evidence jurisdiction; the filed facility country is a separate table filter. A name with verified filing evidence opens the exact archived FDA name record. Other linked names still open the independently checked facility address only. Neither link establishes a commercial product-to-site relationship, present authorization, manufacturing, import, material or ownership facts.</p>
  <AnalyticalTable id="stago-registration-directory" title="Reviewed upstream registration combinations" rows={rows} columns={cols} facets={facets} scope={{cohort:'supporting',grain:'One distinct FEI, exact proprietary name, FDA code and reported application combination',releaseId:release.releaseId,context:{evidenceTier:'reviewed-upstream',sourceCommit:data.upstream.commit,sourceExportDate:data.upstream.sourceDate,evidenceJurisdiction:'US'},limit:data.scope}}/>
+ {recovered.length>0&&<details><summary>Referenced FDA decisions ({recovered.length} in page search scope)</summary>
+ <p>Exact application and primary-code references from the reviewed listing combinations within the Products page search, before table-only filters. These do not establish product identity or current ownership.</p>
+ <ul>{recovered.map(r=><li key={r.application}><a href={recoveredApplicationHref(r.application)}>{r.application} — {r.deviceName}</a></li>)}</ul></details>}
  <details><summary>Source vintage and reconciliation</summary><p>FDA export date <time dateTime={data.upstream.sourceDate}>{data.upstream.sourceDate}</time>. The pinned upstream export and product index share an identical set of {c.distinctCombinations} combinations; individual upstream row ordinals and index ordinals are retained in the table. Source creation dates are fields as reported, not approval dates. The independent facility-address check is separate from the listing cross-check.</p>
  {sameAuditedCohort&&<><p><strong>Original FDA archive cross-check:</strong> in the audit on <time dateTime={originalAudit.checkedOn}>{originalAudit.checkedOn}</time>, {originalAudit.originalZipCount} FDA archives reproduced <strong>{originalAudit.exactCombinationKeys} of {originalAudit.reviewedCombinationKeys} exact combination keys</strong> in the full cohort (FEI, name, FDA code and reported application). {!coverage&&<>For {originalAudit.labelDifferences} combinations, the original FDA name text differed. Those links were not confirmed. </>}The published directory remains the reviewed-upstream view; this comparison does not verify individual product identities, source dates or reported roles.</p>
  {coverage&&<>
