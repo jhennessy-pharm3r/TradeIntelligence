@@ -5,14 +5,17 @@ import {navigatePublicWorkspace} from './public-workspace-history';
 import {facilitiesTitle} from './facilities-workspace';
 import {globalNetworkTitle} from './global-network-route';
 import './application-shell.css';
+import './client-design.css';
 
 export const sections:Record<'overview'|Topic,string>={overview:'Executive brief',organization:'Organization',products:'Products & materials',trade:'Global trade',partners:'Trading partners',regulation:'Regulatory exposure',evidence:'Evidence library'};
-type CompanyPage=Route['page']|'facilities'|'global-network';
+type CompanyPage=Route['page']|'facilities'|'global-network'|'global-atlas';
 export type PrimaryPage=CompanyPage|'market'|'tariffs'|'tariff-reference'|PublicWorkspace;
-const companyPages=['overview','organization','facilities','products','global-network',...topics.filter(topic=>topic!=='organization'&&topic!=='products')] as const;
+const companyPages=['overview','organization','facilities','products','global-network',...topics.filter(topic=>topic!=='organization'&&topic!=='products'),'global-atlas'] as const;
 const allResearchWorkspaces=['material-assessment','regulatory-sources'] as const;
 const enterprisePages=companyPages.filter(page=>page!=='regulation'&&page!=='evidence');
-const labels:Record<PrimaryPage,string>={...sections,facilities:facilitiesTitle,'global-network':globalNetworkTitle,market:'Market view retired',tariffs:'Tariff reference','tariff-reference':'Historical schedules','material-assessment':'Material assessment','regulatory-sources':'Regulatory sources'};
+const labels:Record<PrimaryPage,string>={...sections,facilities:facilitiesTitle,'global-network':globalNetworkTitle,'global-atlas':'Global atlas',market:'Market view retired',tariffs:'Tariff reference','tariff-reference':'Historical schedules','material-assessment':'Material assessment','regulatory-sources':'Regulatory sources'};
+const clientPrimary:readonly PrimaryPage[]=['overview','products','global-network','global-atlas','regulation','evidence'];
+const clientLabels:Partial<Record<PrimaryPage,string>>={overview:'Overview',products:'Product 360','global-network':'Global network','global-atlas':'Global atlas',regulation:'Regulatory exposure',evidence:'Evidence & coverage'};
 const scopeFor=(page:PrimaryPage)=>isPublicWorkspace(page)?'Public research':page==='tariffs'||page==='tariff-reference'?'Tariff intelligence':'Diagnostica Stago';
 
 // Align the leading edge to a complete shortcut while keeping the target visible.
@@ -122,12 +125,13 @@ function useCurrentNavVisibility(active:string,alignLeading=false){
   return ref;
 }
 
-export function ApplicationShell({active,sectionHref,contextTitle,scopeTitle,subPage=false,researchWorkspaces=allResearchWorkspaces,mainRef,mainLabelledBy,onMainClickCapture,onNetworkEntry,children}:{
+export function ApplicationShell({active,sectionHref,contextTitle,scopeTitle,subPage=false,researchWorkspaces=allResearchWorkspaces,mainRef,mainLabelledBy,onMainClickCapture,onNetworkEntry,investigationFilters,children}:{
   active:PrimaryPage; sectionHref:(page:CompanyPage)=>string; contextTitle?:string; scopeTitle?:string; subPage?:boolean;
   researchWorkspaces?:readonly PublicWorkspace[];
-  mainRef?:Ref<HTMLElement>;mainLabelledBy?:string;onMainClickCapture?:MouseEventHandler<HTMLElement>;onNetworkEntry?:(target:string)=>void;children:ReactNode;
+  mainRef?:Ref<HTMLElement>;mainLabelledBy?:string;onMainClickCapture?:MouseEventHandler<HTMLElement>;onNetworkEntry?:(target:string)=>void;investigationFilters?:ReactNode;children:ReactNode;
 }){
   const researchPages:PrimaryPage[]=['regulation',...allResearchWorkspaces.filter(page=>researchWorkspaces.includes(page)),'evidence'];
+  const secondaryPages:PrimaryPage[]=[...enterprisePages.filter(page=>!clientPrimary.includes(page)),...researchPages.filter(page=>!clientPrimary.includes(page))];
   const href=(page:PrimaryPage)=>isPublicWorkspace(page)?publicWorkspaceUrl(window.location.href,page):companyPages.includes(page as CompanyPage)?sectionHref(page as CompanyPage):'#/'.concat(page);
   const navRef=useCurrentNavVisibility(active+':'+subPage,true);
   const [edge,setEdge]=useState({before:false,after:false});
@@ -167,19 +171,19 @@ export function ApplicationShell({active,sectionHref,contextTitle,scopeTitle,sub
       location.hash=target;
     }
   };
-  const navLink=(page:PrimaryPage)=><a key={page} href={href(page)} data-section-kind={isPublicWorkspace(page)?'utility':'primary'} aria-current={page===active?(subPage?'location':'page'):undefined}
+  const navLink=(page:PrimaryPage)=><a key={page} href={href(page)} data-section-kind={clientPrimary.includes(page)?'primary':isPublicWorkspace(page)?'utility':'detail'} aria-current={page===active?(subPage?'location':'page'):undefined}
     rel={isPublicWorkspace(page)?'noreferrer':undefined}
     data-public-workspace-opener={isPublicWorkspace(page)?'rail-'+page:undefined}
     onClick={isPublicWorkspace(page)?event=>{
       if(!event.defaultPrevented&&event.button===0&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey&&navigatePublicWorkspace(page,'rail-'+page))event.preventDefault();
     }:page==='global-network'?event=>{
       if(!event.defaultPrevented&&event.button===0&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey)onNetworkEntry?.(href(page));
-    }:undefined}>{labels[page]}</a>;
+    }:undefined> {clientLabels[page]??labels[page]}</a>;
   return <>
     <a className="skip" href="#content" onClick={e=>{e.preventDefault();document.getElementById('content')?.focus();}}>Skip to content</a>
-    <div className={'frame app-shell'+(active==='tariffs'?' market-active':'')}>
+    <div className={'frame app-shell client-shell'+(active==='tariffs'?' market-active':'')}>
       <aside className="rail" aria-label="Workspace">
-        <a href={sectionHref('overview')} className="wordmark"><span className="brand-icon" aria-hidden="true">P</span><span>Pharm3r <small>GLOBAL TRADE INTELLIGENCE</small></span></a>
+        <a href={sectionHref('overview')} className="wordmark"><span className="brand-icon" aria-hidden="true">P</span><span>PHARM<span className="client-brand-accent">3</span>R <small>Stago Global Regulatory Intelligence</small></span></a>
         <label className="section-picker">Go to section<select aria-label="Go to section" data-public-workspace-picker value={active} onChange={e=>pick(e.currentTarget.value as PrimaryPage)}>
           {active==='market'&&<option value="market" disabled>{contextTitle??'Market view retired'}</option>}
           <optgroup label="Company intelligence">{enterprisePages.map(page=><option key={page} value={page}>{labels[page]}</option>)}</optgroup>
@@ -188,18 +192,20 @@ export function ApplicationShell({active,sectionHref,contextTitle,scopeTitle,sub
         <div className="app-rail-shortcuts">
         <button type="button" aria-disabled={!edge.before} tabIndex={edge.before?0:-1} aria-label="Show previous section shortcuts" aria-controls="app-main-navigation" onClick={()=>browseShortcuts(-1)}><span aria-hidden="true">‹</span></button>
         <nav id="app-main-navigation" ref={navRef} aria-label="Main navigation" onScroll={readEdges}>
-          <span className="app-nav-group" aria-hidden="true">Company intelligence</span>
-          {enterprisePages.map(navLink)}
-          <span className="app-nav-group" aria-hidden="true">Research &amp; assessment</span>
-          {researchPages.map(navLink)}
+          {clientPrimary.map(navLink)}
+          <span className="app-nav-group client-detail-divider" aria-hidden="true">Detailed views</span>
+          {secondaryPages.map(navLink)}
         </nav>
         <button type="button" aria-disabled={!edge.after} tabIndex={edge.after?0:-1} aria-label="Show more section shortcuts" aria-controls="app-main-navigation" onClick={()=>browseShortcuts(1)}><span aria-hidden="true">›</span></button>
         </div>
-        <p className="rail-note">PUBLIC INTELLIGENCE EDITION<br/><strong>Public-data demonstration</strong></p>
+        <p className="rail-note">CLIENT WORKSPACE<br/><strong>Public-data demonstration</strong></p>
       </aside>
       <div className="workspace">
-        <header className="app-masthead"><div className="app-location"><span>{scopeTitle??scopeFor(active)}</span><span className="app-separator" aria-hidden="true">/</span><strong>{contextTitle??labels[active]}</strong></div><div className="badge">PUBLIC DATA PILOT</div></header>
-        <main id="content" ref={mainRef} aria-labelledby={mainLabelledBy} tabIndex={-1} onClickCapture={onMainClickCapture}>{children}</main>
+        <main id="content" ref={mainRef} aria-labelledby={mainLabelledBy} tabIndex={-1} onClickCapture={onMainClickCapture}>
+          {investigationFilters&&<div className="client-investigation-filters">{investigationFilters}</div>}
+          <header className="app-masthead"><div className="app-location"><span>{scopeTitle??scopeFor(active)}</span><span className="app-separator" aria-hidden="true">/</span><strong>{contextTitle??labels[active]}</strong></div></header>
+          {children}
+        </main>
       </div>
     </div>
   </>;

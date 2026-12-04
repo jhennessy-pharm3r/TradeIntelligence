@@ -76,7 +76,7 @@ export function EnterpriseDashboard({route,release,visible,geography='',table,at
         </a>
       </li>)}</ul>
     </section>:<div className="dash-stats">{model.metrics.map(metric=><MetricCard key={metric.id} metric={metric}/>)}</div>}
-    {(route.page==='overview'||route.page==='products')&&<ProductNetwork release={release} route={route}/>}
+    {route.page==='products'&&<ProductNetwork release={release} route={route}/>}
     <div className={'dash-grid'+(!model.chart?' dash-grid-single':'')}>
       {model.chart&&<Bars key={model.chart.id} chart={model.chart} geography={geography}/>}
       {model.checks?.length?<section className="dash-card" aria-label={route.page==='overview'?'Decisions to investigate':'Evidence decision matrix'}>

@@ -1,0 +1,32 @@
+import {test,expect} from '@playwright/test';
+for(const width of [320,1440])test('approved client overview hierarchy and six primary workspaces '+width,async({page},info)=>{
+  await page.setViewportSize({width,height:900});await page.goto('/#/overview');
+  const nav=page.getByRole('navigation',{name:'Main navigation',exact:true});
+  await expect(nav.locator('[data-section-kind=primary]')).toHaveText(['Overview','Product 360','Global network','Global atlas','Regulatory exposure','Evidence & coverage']);
+  const overview=page.getByRole('region',{name:'Stago group intelligence',exact:true});
+  await expect(overview.getByRole('group',{name:'Portfolio and regulatory evidence measures'}).locator('.client-kpi')).toHaveCount(6);
+  const graph=overview.locator('.client-graph'),atlas=overview.locator('.client-atlas');
+  await expect(graph).toBeVisible();await expect(atlas).toBeVisible();
+  const g=await graph.boundingBox(),a=await atlas.boundingBox();
+  expect(g&&a).toBeTruthy();
+  if(width===1440){expect(Math.abs(g!.y-a!.y)).toBeLessThan(3);expect(a!.x).toBeGreaterThan(g!.x+g!.width-1);}
+  else expect(a!.y).toBeGreaterThan(g!.y);
+  await expect(graph.locator('.pn-detail')).toHaveCount(0);
+  await graph.getByRole('button',{name:/FDA applications/}).click();
+  await expect(graph.getByRole('searchbox',{name:'Find within this record type'})).toBeVisible();
+  await graph.getByRole('searchbox',{name:'Find within this record type'}).fill('K000528');
+  await expect(graph.getByRole('button',{name:/K000528/})).toBeVisible();
+  await graph.getByRole('button',{name:/K000528/}).click();
+  await expect(graph).toContainText('The listing reports the same application number');
+  await graph.getByRole('link',{name:'Open matching Product 360 dossiers for K000528'}).click();
+  await expect(page.getByRole('region',{name:'Product 360 source dossier'})).toBeVisible();
+  await page.goBack();
+  await expect(graph.getByRole('link',{name:'Open matching Product 360 dossiers for K000528'})).toBeFocused();
+  await nav.getByRole('link',{name:'Global atlas',exact:true}).click();
+  await expect(page).toHaveURL(/#\/overview\?at-atlas-view=workspace/);
+  await expect(page.getByRole('heading',{name:'Geographic workspace',exact:true})).toBeVisible();
+  await nav.getByRole('link',{name:'Overview',exact:true}).click();
+  await expect(overview).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:info.outputPath('client-overview-'+width+'.png')});
+});
