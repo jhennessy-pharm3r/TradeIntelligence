@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "scope": "Exact rendered FDA decision metadata and publisher role observations; no corporate transfer inferred from application reference. Preserve as-filed applicant spelling. Original HTML bytes not retrieved here; archive pins independently verified in existing source lane.",
+  "entity": "DSRV INC",
+  "fei": "3004737529",
+  "groupSource": {
+    "url": "https://www.stago.com/stago-group/key-figures/",
+    "reportedYear": 2009,
+    "reportedEvent": "DSRV created after acquisition of Life Diagnostics (Octapharma diagnostic activity). Do not attribute unrelated predecessor activities to Stago."
+  },
+  "manufacturingSource": {
+    "url": "https://www.stago.com/stago-group/stago-worldwide/manufacturing-plant/",
+    "reportedCity": "Clarkston, GA",
+    "reportedRoles": [
+      "reagents",
+      "raw materials"
+    ],
+    "limit": "Publisher-reported location; date/current physical operation and linkage to reported FDA address unresolved."
+  },
+  "decisions": [
+    {
+      "key": "K132076",
+      "applicant": "Dsrv, Inc.",
+      "name": "REAGENT, RUSSEL VIPER VENOM - LA CONFIRM",
+      "code": "GIR",
+      "date": "2014-01-10",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K132076"
+    },
+    {
+      "key": "K132130",
+      "applicant": "Dsrv, Inc.",
+      "name": "REAGENT, RUSSEL VIPER VENOM - LA SCREEN",
+      "code": "GIR",
+      "date": "2014-01-10",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K132130"
+    },
+    {
+      "key": "K993332",
+      "applicant": "Gradipore , Ltd.",
+      "name": "GRADIPLASMA LA HIGH, GRADIPLASMA LA LOW MODELS LAHP-1, LAHP-05, LALP-1, LALP-05",
+      "code": "GGC",
+      "date": "2000-02-16",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K993332"
+    },
+    {
+      "key": "K922156",
+      "applicant": "Gradipore , Ltd.",
+      "name": "LUCOR CONFIRMATORY REAGENT",
+      "code": "GIR",
+      "date": "1993-04-06",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K922156"
+    },
+    {
+      "key": "K922326",
+      "applicant": "Graoipore , Ltd.",
+      "name": "LUPO-TEST REGEANT",
+      "code": "GIR",
+      "date": "1993-04-06",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K922326"
+    }
+  ],
+  "udiWitness": {
+    "di": "00864608000226",
+    "model": "01306",
+    "catalogueNumber": null,
+    "brand": "ExpertCor Routine",
+    "labeler": "DSRV Inc",
+    "url": "https://accessgudid.nlm.nih.gov/devices/00864608000226",
+    "scope": "Indexed NLM label record; model is not catalogue number; held pending original dual-selector and rights review."
+  }
+}

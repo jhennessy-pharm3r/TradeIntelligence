@@ -1,0 +1,142 @@
+{
+  "workflow": 47353040146,
+  "artifact": 15851310079,
+  "head": "43749fefcdd5b6d2add69c83ebc9a6d87b715647",
+  "zipSha256": "970b04d7515f769fa2e74c162f024bfc8496406931412014e4ca21af93fa7cc0",
+  "memberSha256": "11b8f7c642eca634516e08e737873f6c74c45ea26cadaa488806c126e94d2a61",
+  "zipCrc": "passed",
+  "receipt": {
+    "scope": "Prior pinned FDA archive; exact historical applicant and bounded product/code scope, no predecessor ownership assumption; unscoped records aggregate only.",
+    "summary": {
+      "originalRowsScanned": 176902,
+      "aliasRows": 7,
+      "knownDsrvKeys": 5,
+      "additionalHeldKeys": 1,
+      "excludedUnscoped": 1,
+      "admitted": 0
+    },
+    "partitions": {
+      "pmn7680": {
+        "scanned": 10465,
+        "aliasRows": {},
+        "excludedByAlias": {},
+        "rows": []
+      },
+      "pmn8185": {
+        "scanned": 19139,
+        "aliasRows": {},
+        "excludedByAlias": {},
+        "rows": []
+      },
+      "pmn8690": {
+        "scanned": 22557,
+        "aliasRows": {
+          "GRADIPORE": 1
+        },
+        "excludedByAlias": {},
+        "rows": [
+          {
+            "application": "K903037",
+            "applicantAsFiled": "Gradipore , Ltd.",
+            "deviceNameAsFiled": "LUPO-TEST REAGENT",
+            "productCode": "GIR",
+            "decisionDate": "1990-12-17",
+            "decisionCode": "SESE",
+            "partition": "pmn8690",
+            "logicalRecord": 21422,
+            "disposition": "held_predecessor_product_marker_and_code",
+            "currentHolder": "unknown",
+            "publicationStatus": "held"
+          }
+        ]
+      },
+      "pmn9195": {
+        "scanned": 23316,
+        "aliasRows": {
+          "GRADIPORE": 1,
+          "GRAOIPORE": 1
+        },
+        "excludedByAlias": {},
+        "rows": [
+          {
+            "application": "K922156",
+            "applicantAsFiled": "Gradipore , Ltd.",
+            "deviceNameAsFiled": "LUCOR CONFIRMATORY REAGENT",
+            "productCode": "GIR",
+            "decisionDate": "1993-04-06",
+            "decisionCode": "SESE",
+            "partition": "pmn9195",
+            "logicalRecord": 7331,
+            "disposition": "known_dsrv_listing_reference",
+            "currentHolder": "unknown",
+            "publicationStatus": "existing_evidence_only"
+          },
+          {
+            "application": "K922326",
+            "applicantAsFiled": "Graoipore , Ltd.",
+            "deviceNameAsFiled": "LUPO-TEST REGEANT",
+            "productCode": "GIR",
+            "decisionDate": "1993-04-06",
+            "decisionCode": "SESE",
+            "partition": "pmn9195",
+            "logicalRecord": 7465,
+            "disposition": "known_dsrv_listing_reference",
+            "currentHolder": "unknown",
+            "publicationStatus": "existing_evidence_only"
+          }
+        ]
+      },
+      "pmn96cur": {
+        "scanned": 101425,
+        "aliasRows": {
+          "DSRV": 2,
+          "GRADIPORE": 2
+        },
+        "excludedByAlias": {
+          "GRADIPORE": 1
+        },
+        "rows": [
+          {
+            "application": "K132076",
+            "applicantAsFiled": "Dsrv, Inc.",
+            "deviceNameAsFiled": "REAGENT, RUSSEL VIPER VENOM - LA CONFIRM",
+            "productCode": "GIR",
+            "decisionDate": "2014-01-10",
+            "decisionCode": "SESE",
+            "partition": "pmn96cur",
+            "logicalRecord": 43892,
+            "disposition": "known_dsrv_listing_reference",
+            "currentHolder": "unknown",
+            "publicationStatus": "existing_evidence_only"
+          },
+          {
+            "application": "K132130",
+            "applicantAsFiled": "Dsrv, Inc.",
+            "deviceNameAsFiled": "REAGENT, RUSSEL VIPER VENOM - LA SCREEN",
+            "productCode": "GIR",
+            "decisionDate": "2014-01-10",
+            "decisionCode": "SESE",
+            "partition": "pmn96cur",
+            "logicalRecord": 43932,
+            "disposition": "known_dsrv_listing_reference",
+            "currentHolder": "unknown",
+            "publicationStatus": "existing_evidence_only"
+          },
+          {
+            "application": "K993332",
+            "applicantAsFiled": "Gradipore , Ltd.",
+            "deviceNameAsFiled": "GRADIPLASMA LA HIGH, GRADIPLASMA LA LOW MODELS LAHP-1, LAHP-05, LALP-1, LALP-05",
+            "productCode": "GGC",
+            "decisionDate": "2000-02-16",
+            "decisionCode": "SESE",
+            "partition": "pmn96cur",
+            "logicalRecord": 100519,
+            "disposition": "known_dsrv_listing_reference",
+            "currentHolder": "unknown",
+            "publicationStatus": "existing_evidence_only"
+          }
+        ]
+      }
+    }
+  }
+}

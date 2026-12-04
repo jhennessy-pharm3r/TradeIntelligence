@@ -99,3 +99,17 @@ test('Each FEI opens only its independently selected facility address record; la
    }
  }
 });
+
+
+test('listing reference tokens retain exact filing FEI namespaces and never admit held catalogue rows',()=>{
+ const g=buildProduct360(release);
+ const refs=[...g.nodes.values()].filter(n=>n.kind==='listing-ref');
+ assert.equal(refs.length,3);
+ assert.deepEqual(refs.map(n=>n.id).sort(),['listing-ref:3004737529:00973','listing-ref:3008386529:00973','listing-ref:3008386529:00975']);
+ const two=selectProduct360(g,{...route,q:'00973',jurisdiction:'US'}).filter(d=>d.node.kind==='listing-ref');
+ assert.equal(two.length,2);
+ for(const d of two){assert.equal(d.node.href,null);assert.equal(d.related.length,1);assert.equal(d.related[0].relation,'listing-reported-ref');assert.equal(d.related[0].node.kind,'listing');assert(g.adjacency.get(d.related[0].node.id).some(e=>e.to===d.node.id));assert(!d.related.some(r=>r.node.kind==='catalogue-edition'));}
+ assert(!g.nodes.has('catalogue-ref:stago:00973'));
+ assert.equal(selectProduct360(g,{...route,q:'00973',jurisdiction:'CA'}).filter(d=>d.node.kind==='listing-ref').length,0);
+ assert.equal(selectProduct360(g,{...route,q:'973',jurisdiction:'US'}).filter(d=>d.node.kind==='listing-ref').length,0);
+});
