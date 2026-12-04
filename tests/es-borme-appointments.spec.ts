@@ -101,13 +101,30 @@ for(const width of [320,1440]){
     await expect(modern).not.toBeVisible();
     await expect(input).toBeFocused();
     await toggle.press('Space');
+    await page.evaluate(()=>{
+      // Capture the router state at the real keyboard-generated link click, after React's handler
+      // but before a deferred native hashchange can overwrite an input draft.
+      document.addEventListener('click',event=>{
+        const expected='/organization?q=BORME+notice+529673&country=ES';
+        const finder=document.getElementById('es-borme-appointment-heading');
+        const exact=!!finder?.parentElement?.querySelector('a[href="#/organization?q=H+B+414823&country=ES"]');
+        const search=document.querySelector<HTMLInputElement>('form[role="search"] input');
+        document.documentElement.dataset.esNoticeRouteReady=String(event.defaultPrevented&&
+          location.hash==='#'+expected&&exact&&search?.value==='BORME notice 529673');
+      },{once:true});
+    });
     await modern.getByRole('link',{name:'View only notice 529673'}).press('Enter');
-    for(const q of ['BORME notice 529674','DIAGNOSTICA STAGO SL.']){
-      await input.fill(q);
-      await input.press('Enter');
-      await expect(input).toBeFocused();
-      await expect(toggle).toHaveCount(0);
-    }
+    // Immediately type and submit without waiting for the route or notice to settle.
+    await input.fill('BORME notice 529674');
+    await input.press('Enter');
+    await expect(page.locator('html')).toHaveAttribute('data-es-notice-route-ready','true');
+    await expect(page).toHaveURL(/q=BORME\+notice\+529674&country=ES/);
+    await expect(input).toBeFocused();
+    await expect(toggle).toHaveCount(0);
+    await input.fill('DIAGNOSTICA STAGO SL.');
+    await input.press('Enter');
+    await expect(input).toBeFocused();
+    await expect(toggle).toHaveCount(0);
     await input.fill('H B 414823');
     await input.press('Enter');
     await expect(input).toBeFocused();
@@ -164,4 +181,18 @@ test('No historical source file pins for modern Spain notices ship in any produc
     expect(exposed,asset+' must exclude modern Spain source URLs and archive pins').toBe(0);
   }
   for(const row of source.events)expect(bodies.some(({text})=>text.includes(row.cve))).toBe(true);
+});
+
+test('Modified notice links retain the native new-tab URL without switching the current sheet',async({page,context})=>{
+  await page.goto('/#/organization?q=H+B+414823&country=ES');
+  const region=page.getByRole('region',{name:title});
+  await region.getByText(summary,{exact:true}).press('Space');
+  const link=region.getByRole('link',{name:'View only notice 529673'});
+  const opened=context.waitForEvent('page');
+  await link.click({modifiers:['Control']});
+  const tab=await opened;
+  await expect(tab).toHaveURL(/q=BORME\+notice\+529673&country=ES/);
+  await expect(page).toHaveURL(/q=H\+B\+414823&country=ES/);
+  await expect(link).toBeVisible();
+  await tab.close();
 });

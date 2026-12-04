@@ -254,7 +254,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
             {route.page==='organization'&&!route.record&&<FrSireneEstablishments route={route}/>}
             {route.page==='organization'&&!route.record&&<UkStagoCompanyRegister route={route}/>}
             {route.page==='organization'&&!route.record&&<StagoCanadaOrganization route={route}/>}
-            {route.page==='organization'&&!route.record&&<EsBormeRegisteredOffice route={route}/>}
+            {route.page==='organization'&&!route.record&&<EsBormeRegisteredOffice route={route} onNoticeNavigate={q=>go({q})}/>}
             {route.page==='organization'&&!route.record&&<OrganizationCandidateRoster route={route}/>}
             {route.page==='organization'&&!route.record&&<OrganizationStructure claims={visible} route={route} renderLink={relatedLink}/>}
             {route.page==='organization'&&(!route.record||facilityRecord)&&<FdaFacilityEvidence route={route} record={facilityRecord} closeHref={workspaceRequested?dashboardScopeHref({...route,record:''},dashboardHash):undefined}/>}

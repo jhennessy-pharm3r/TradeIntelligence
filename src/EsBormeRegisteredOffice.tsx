@@ -3,11 +3,11 @@ import {routeHref,type Route} from './model';
 import {esBormeAppointmentEvidence,esBormeEvidence,esBormeMode,esBormeNoticeQuery} from './es-borme-registered-office';
 
 type NoticeDrill={sheetRoute:string;noticeRoute:string;noticeNumber:string;visitedNotice:boolean};
-type RememberNotice=(event:MouseEvent<HTMLAnchorElement>,href:string,noticeNumber:string,direction:'drill'|'return')=>void;
+type RememberNotice=(event:MouseEvent<HTMLAnchorElement>,href:string,query:string,noticeNumber:string,direction:'drill'|'return')=>void;
 const inSearch=()=>Boolean(document.activeElement?.closest('[role="search"]'));
 const DateText=({date}:{date:string})=><time dateTime={date}>{date}</time>;
 
-export function EsBormeRegisteredOffice({route}:{route:Route}){
+export function EsBormeRegisteredOffice({route,onNoticeNavigate}:{route:Route;onNoticeNavigate:(query:string)=>void}){
   const mode=esBormeMode(route);
   const entry=mode==='entry';
   const view=esBormeEvidence(route);
@@ -18,11 +18,15 @@ export function EsBormeRegisteredOffice({route}:{route:Route}){
   const drill=useRef<NoticeDrill|null>(null);
   const disclosure=useRef<HTMLDetailsElement>(null);
   const noticeLinks=useRef(new Map<string,HTMLAnchorElement>());
-  const remember:RememberNotice=(event,href,noticeNumber,direction)=>{
+  const remember:RememberNotice=(event,href,query,noticeNumber,direction)=>{
     if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
     drill.current=direction==='drill'
       ?{sheetRoute:currentRoute,noticeRoute:href,noticeNumber,visitedNotice:false}
       :{sheetRoute:href,noticeRoute:currentRoute,noticeNumber,visitedNotice:true};
+    // Use the app's existing synchronous route commit for these deliberate links. A native
+    // hashchange arriving after the next Search edit could otherwise replace that draft.
+    event.preventDefault();
+    onNoticeNavigate(query);
   };
   useLayoutEffect(()=>{
     const remembered=drill.current;
@@ -101,10 +105,11 @@ function EsBormeAppointments({view,route,disclosure,noticeLinks,remember}:{
     <section aria-labelledby="es-borme-appointment-heading">
       <h3 id="es-borme-appointment-heading" ref={heading} tabIndex={-1}>Spanish corporate notices, not office records</h3>
       <p>{view.company} · {view.registry} · sheet {view.sheet}. These selected notices are separate from the historical office correction and do not cover the full register history.</p>
-      {view.exactNotice&&<p><a href={returnHref} onClick={event=>remember(event,returnHref,view.notices[0].noticeNumber,'return')}>
+      {view.exactNotice&&<p><a href={returnHref} onClick={event=>remember(event,returnHref,view.sheet,view.notices[0].noticeNumber,'return')}>
         Return to the selected notices for sheet {view.sheet}</a></p>}
       {view.notices.map(n=>{
-        const href=byQuery(esBormeNoticeQuery(n.noticeNumber));
+        const query=esBormeNoticeQuery(n.noticeNumber);
+        const href=byQuery(query);
         return <section key={n.noticeNumber} aria-labelledby={`es-borme-appointment-${n.noticeNumber}`}>
         <h4 id={`es-borme-appointment-${n.noticeNumber}`}>Gazette notice {n.noticeNumber}</h4>
         <dl>
@@ -113,7 +118,7 @@ function EsBormeAppointments({view,route,disclosure,noticeLinks,remember}:{
           <dt>Gazette publication</dt><dd><DateText date={n.publishedOn}/></dd>
           <dt>Gazette locator</dt><dd>{n.cve}, issue {n.issue}, printed page {n.printedPage}, PDF page {n.pdfPage}, I/A {n.registerEntryNumber}.</dd>
         </dl>
-        {!view.exactNotice&&<p><a href={href} onClick={event=>remember(event,href,n.noticeNumber,'drill')} ref={link=>{
+        {!view.exactNotice&&<p><a href={href} onClick={event=>remember(event,href,query,n.noticeNumber,'drill')} ref={link=>{
           if(link)noticeLinks.current.set(n.noticeNumber,link);
           else noticeLinks.current.delete(n.noticeNumber);
         }}>View only notice {n.noticeNumber}</a></p>}
