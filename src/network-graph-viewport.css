@@ -1,0 +1,9 @@
+.network-graph-viewport{min-width:0}
+.network-graph-launch{display:flex;justify-content:flex-end;margin-top:6px}
+.network-graph-launch button,.network-graph-dialog>header button{padding:7px 10px;border:1px solid #9dbeb1;border-radius:6px;background:#fff;color:#194f44;font:650 12px/1.25 system-ui;cursor:pointer}
+.network-graph-dialog:modal{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;box-sizing:border-box;margin:0;padding:clamp(8px,2vw,22px);overflow:auto;overscroll-behavior:contain;border:0;background:#f9fcfa;color:#173d35}
+.network-graph-dialog::backdrop{background:#173d3555}
+.network-graph-dialog>header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:0 0 8px}
+.network-graph-dialog>header h4{margin:0;font-size:clamp(17px,2.8vw,26px)}
+.network-graph-dialog:modal .pn-canvas-frame{max-height:clamp(290px,calc(100dvh - 13rem),920px)}
+.network-graph-dialog:modal .pn-canvas-board:not(.pn-canvas-expanded){height:clamp(290px,calc(100dvh - 13rem),920px)}
