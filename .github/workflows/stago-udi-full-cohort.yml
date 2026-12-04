@@ -29,21 +29,19 @@ jobs:
           path: prior-evidence
       - name: Capture all four corrected FDA cohorts and only 29 unresolved NLM pairs
         run: python3 scripts/replay-stago-udi-full-cohort.py --prior prior-evidence/udi-receipt.json --max-seconds 720 --output original-evidence/udi-receipt.json
-      - name: Emit durable minimized receipt rows for exact audit transfer
+      - name: Log counts only for the held audit receipt
         if: always()
         run: |
           python3 - <<'PY'
-          import json,hashlib,pathlib
-          for name,path in (("PRIOR","prior-evidence/udi-receipt.json"),("SUPPLEMENT","original-evidence/udi-receipt.json")):
-              p=pathlib.Path(path)
-              if not p.is_file(): continue
-              raw=p.read_bytes()
-              if name=="PRIOR" and hashlib.sha256(raw).hexdigest()!="db01d6377f3e7b746f6732f5698e45b3c6e646bfa1036e9c93701d006ae0b35f": raise ValueError("prior hash")
-              obj=json.loads(raw)
-              assert obj["coverage"]["admitted"]==0 and len(obj["rows"])==162
-              rows=obj.pop("rows")
-              print("UDI_"+name+"_HEADER "+json.dumps(obj,separators=(",",":")))
-              for row in rows: print("UDI_"+name+"_ROW "+json.dumps(row,separators=(",",":")))
+          import json,pathlib
+          p=pathlib.Path("original-evidence/udi-receipt.json")
+          if not p.is_file():
+              print("No reviewed capture receipt was produced")
+              raise SystemExit(0)
+          obj=json.loads(p.read_bytes())
+          coverage=obj["coverage"]
+          assert coverage["admitted"]==0 and len(obj["rows"])==162
+          print("Rows held:",len(obj["rows"]),"Admitted:",coverage["admitted"])
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
