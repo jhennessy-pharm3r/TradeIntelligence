@@ -47,5 +47,22 @@ class TestReplay(unittest.TestCase):
         self.assertEqual(r["rows"][0]["htmlDifferences"],["applicant"])
         self.assertEqual(r["rows"][0]["htmlStatus"],"field-discrepancy-review")
 
+    def test_cross_partition_conflict_and_unique_partition(self):
+        keys={k:edge(k) for k in ("K000001","K000002","K000003")}
+        captures=[]
+        for i,part in enumerate(m.PARTITIONS):
+            rows=[]
+            if i<2: rows.append("K000001|A|X|01/02/2000|SESE|JPA|Traditional|")
+            if i==4: rows.append("K000002|A|Y|01/02/2000|SESE|JPA|Traditional|")
+            raw=io.BytesIO()
+            with zipfile.ZipFile(raw,"w") as z:
+                z.writestr(part+".txt","KNUMBER|APPLICANT|DEVICENAME|DECISIONDATE|DECISION|PRODUCTCODE|TYPE|CONTACT\n"+"\n".join(rows)+"\n")
+            captures.append(m.replay(raw.getvalue(),keys,[],[],expected_member=part+".txt"))
+        result=m.combine(captures,keys)
+        self.assertEqual([r["status"] for r in result["rows"]],["cross-partition-conflict","original-archive-matched","not-found-in-all-reviewed-archives"])
+        self.assertEqual(result["rows"][1]["archivePartition"],"pmn96cur")
+        self.assertEqual(result["coverage"]["archiveMatched"],1)
+        with self.assertRaises(ValueError): m.combine(captures[:-1],keys)
+
 if __name__=="__main__":
     unittest.main()

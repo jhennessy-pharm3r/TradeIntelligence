@@ -20,7 +20,9 @@ jobs:
       - name: Validate bounded replay and exclusion fixtures
         run: python3 scripts/test-stago-public-application-gaps.py
       - name: Capture and reconcile official original FDA archive
-        run: python3 scripts/replay-stago-public-application-gaps.py --output original-evidence/receipt.json
+        run: python3 scripts/replay-stago-public-application-gaps.py --all-partitions --output original-evidence/receipt.json
+      - name: Emit bounded public decision receipt for exact audit transfer
+        run: python3 -c 'import json; print("STAGO_PUBLIC_GAP_RECEIPT "+json.dumps(json.load(open("original-evidence/receipt.json")),separators=(",",":")))'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: stago-public-application-gap-original-replay
