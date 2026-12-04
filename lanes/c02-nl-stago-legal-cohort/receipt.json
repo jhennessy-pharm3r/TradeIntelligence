@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "retrievedOnUtc": "2026-12-04",
+  "frozenDiscovery": {
+    "repository": "jhennessy-pharm3r/ImportDemo",
+    "commit": "d9f53ce2ad490e62f534dfa9ab6ab80b0eeeb7bf",
+    "path": "data/stago/facility_registry.json",
+    "sha256": "1683bf718570305bf22a6d6c8e56eeb71cc433b3db613312a723ee9227cde997",
+    "use": "discovery selectors only"
+  },
+  "ledgerDenominator": {
+    "discoveryRows": 4,
+    "filedOrganisationWitnesses": 1,
+    "verifiedPrimaryRegistryJoins": 0,
+    "rowsWithoutFiledIdentityWitness": [
+      "STAGO-014",
+      "STAGO-020",
+      "STAGO-021"
+    ]
+  },
+  "tedAsFiled": {
+    "discoveryKey": "STAGO-038",
+    "publisher": "Publications Office of the European Union (TED)",
+    "reuseTerms": "https://ted.europa.eu/en/legal-notice",
+    "schemaReference": "https://docs.ted.europa.eu/eforms/latest/schema/all-in-one.html",
+    "publicationNumber": "516330-2026",
+    "noticeTypeAsFiled": "veat",
+    "noticeIssueDateAsFiled": "2026-07-23+02:00",
+    "publicationDateAsFiled": "2026-07-27+02:00",
+    "buyerAsFiled": "Leids Universitair Medisch Centrum (LUMC)",
+    "organisationLocator": "efac:Organizations / efac:Organization / efac:Company (ORG-0002)",
+    "roleLocator": "efac:NoticeResult/efac:TenderingParty/efac:Tenderer/cbc:ID = ORG-0002",
+    "registrationField": "BT-501 / cac:PartyLegalEntity/cbc:CompanyID",
+    "nameAsFiled": "Stago BNL B.V.",
+    "registrationIdentifierAsFiled": "28057968",
+    "identifierAuthorityAsFiled": null,
+    "countryCodeAsFiled": "NLD",
+    "scope": "Buyer-filed organisation identifier in a voluntary ex-ante transparency notice; no verified award or register join.",
+    "original": {
+      "url": "https://ted.europa.eu/en/notice/516330-2026/xml",
+      "bytes": 17570,
+      "sha256": "89ec5213d9f1f0c4064715e5deccd81a07b6d12da32ae593a3a6d1f4550380f9"
+    }
+  },
+  "gleif": {
+    "rights": "CC0 1.0",
+    "terms": "https://www.gleif.org/en/meta/lei-data-terms-of-use/",
+    "requests": [
+      {
+        "key": "STAGO-014",
+        "literalNameSelector": "Synapse",
+        "total": 0,
+        "goldenCopyPublishedAt": "2026-12-03T16:00:00Z",
+        "url": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=Synapse&filter%5Bentity.jurisdiction%5D=NL&page%5Bsize%5D=10",
+        "bytes": 500,
+        "sha256": "ea5c9908513b7c5fc55fc183b4bc935f649b539c45e52b51f32226c167d61039"
+      },
+      {
+        "key": "STAGO-020",
+        "literalNameSelector": "Thrombinoscope B.V.",
+        "total": 0,
+        "goldenCopyPublishedAt": "2026-12-03T16:00:00Z",
+        "url": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=Thrombinoscope+B.V.&filter%5Bentity.jurisdiction%5D=NL&page%5Bsize%5D=10",
+        "bytes": 524,
+        "sha256": "7a30bf15e8dda12836a6656395c8b78c611c838c813c9db5d806915dc13a5f9b"
+      },
+      {
+        "key": "STAGO-021",
+        "literalNameSelector": "Synapse Research Institute",
+        "total": 0,
+        "goldenCopyPublishedAt": "2026-12-03T16:00:00Z",
+        "url": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=Synapse+Research+Institute&filter%5Bentity.jurisdiction%5D=NL&page%5Bsize%5D=10",
+        "bytes": 538,
+        "sha256": "8273320d44fc3dddff2bdc2be7f44d3d68087d065ff44437996d64a5e0aece82"
+      },
+      {
+        "key": "STAGO-038",
+        "literalNameSelector": "Stago BNL B.V.",
+        "total": 0,
+        "goldenCopyPublishedAt": "2026-12-03T16:00:00Z",
+        "url": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=Stago+BNL+B.V.&filter%5Bentity.jurisdiction%5D=NL&page%5Bsize%5D=10",
+        "bytes": 514,
+        "sha256": "5eeda7fe6c921271f023a3590e62e3d54acf29561ce8ce8ad3dd2474b22c2038"
+      },
+      {
+        "key": "control",
+        "literalNameSelector": "ASML HOLDING N.V.",
+        "total": 1,
+        "goldenCopyPublishedAt": "2026-12-03T16:00:00Z",
+        "url": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=ASML+HOLDING+N.V.&filter%5Bentity.jurisdiction%5D=NL&page%5Bsize%5D=10",
+        "bytes": 3435,
+        "sha256": "fefa7b3250c08b1e7bc416e9266c889ccddff7a62f320a57ec9a30c1aa170a19"
+      }
+    ]
+  },
+  "kvkOpenDataset": {
+    "documentation": "https://developers.kvk.nl/nl/documentation/open-dataset-basis-bedrijfsgegevens-api",
+    "attemptedOnUtc": "2026-12-04T00:22:56Z",
+    "httpStatus": 429,
+    "disposition": "No original registry record; no retries or alternate route. No trade-register name or legal status verified."
+  }
+}
