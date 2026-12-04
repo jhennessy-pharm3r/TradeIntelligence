@@ -16,6 +16,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Reconciliation fixtures
         run: node --test tests/tcoag-catalogue-editions.test.mjs
+      - name: Install PDF text extraction dependency
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          pdftotext -v
       - name: Capture original source fingerprints and bounded page witnesses
         run: python3 scripts/capture-tcoag-original-editions.py
       - uses: actions/upload-artifact@v4
