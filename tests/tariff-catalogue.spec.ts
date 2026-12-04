@@ -136,3 +136,35 @@ for(const width of [320,1440])test(`invalid tariff scope cannot widen rows or CS
  await expect(csv).toBeEnabled();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
 });
+
+for(const width of [320,1440])test(`retained tariff links to Stago Trade and keeps its scope on Back at ${width}px`,async({page,context,baseURL},info)=>{
+ const origin=new URL(baseURL!).origin;
+ const outside:string[]=[];
+ await context.route('**/*',route=>{
+  const target=new URL(route.request().url());
+  if(target.origin===origin)return route.continue();
+  outside.push(target.origin);return route.abort();
+ });
+ await page.setViewportSize({width,height:900});
+ const tariff=page.locator('.tariff-catalogue');
+ const hash='#/tariffs?q=2918993000&chapter=29';
+ await page.goto('/'+hash);
+ await expect(tariff.locator('a[href^="#/market"]')).toHaveCount(0);
+ const cta=tariff.getByRole('link',{name:'Stago trade evidence ↗',exact:true});
+ await expect(cta).toHaveAttribute('href','#/trade');
+ await expect(tariff.getByRole('region',{name:'Tariff catalogue metrics',exact:true})).toHaveCSS('display','grid');
+ const table=tariff.locator('.market-table-scroll');
+ await expect(table).toHaveCSS('max-height','580px');
+ await expect(table.getByRole('link',{name:'2918.99.3000',exact:true})).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ await page.screenshot({path:info.outputPath('tariff-stago-'+width+'.png')});
+ await cta.press('Enter');
+ await expect(page).toHaveURL('/#/trade');
+ await expect(page.getByRole('region',{name:'Historical FDA activity — reported manufacturer identities'})).toBeVisible();
+ await page.goBack();
+ await expect(page).toHaveURL('/'+hash);
+ await expect(tariff.getByRole('textbox',{name:'Code or description'})).toHaveValue('2918993000');
+ await expect(tariff.getByRole('combobox',{name:'Chapter',exact:true})).toHaveValue('29');
+ await expect(table.getByRole('link',{name:'2918.99.3000',exact:true})).toBeVisible();
+ expect(outside).toEqual([]);
+});
