@@ -7,14 +7,20 @@ import {tradeArchiveRows,tradeArchiveYear,type ShipmentReceiptCell} from './trad
 import './shipment-receipt-calendar.css';
 import './trade-analytical-visuals.css';
 
-const years=[...new Set(receipt.months.map(row=>row.month.slice(0,4)))];
+// Publisher listing and receipt evidence are separate: a newly listed month is
+// selectable, but its missing receipt must remain unknown, with no member count.
+const newlyListed=new Set(currentCoverage.newlyListed);
+const publisherMonths=[...receipt.months,...currentCoverage.newlyListed.map(month=>({
+  month,status:'unknown',memberReceipts:null,
+}))];
+const years=[...new Set(publisherMonths.map(row=>row.month.slice(0,4)))].sort();
 const monthName=new Intl.DateTimeFormat('en-US',{month:'long',year:'numeric',timeZone:'UTC'});
 const shortMonth=new Intl.DateTimeFormat('en-US',{month:'short',timeZone:'UTC'});
 const outcomes:Record<ShipmentReceiptCell['status'],string>={
   upstream_zip_and_members:'Upstream ZIP and member receipts',
   upstream_members_only:'Upstream member receipts only',
   unknown:'Unknown (no verified upstream receipt)',
-  'not-listed':'Outside the pinned inventory',
+  'not-listed':'Outside the checked publisher inventory',
 };
 const compact:Record<ShipmentReceiptCell['status'],string>={
   upstream_zip_and_members:'ZIP + members',upstream_members_only:'Members only',unknown:'Unknown','not-listed':'Not listed',
@@ -29,7 +35,7 @@ export function ShipmentReceiptCalendar(){
   const [year,setYear]=useState(years[years.length-1]);
   const [month,setMonth]=useState('');
   const selectedTile=useRef<HTMLButtonElement>(null);
-  const cohort=tradeArchiveYear(receipt.months,year);
+  const cohort=tradeArchiveYear(publisherMonths,year);
   const rows=cohort?tradeArchiveRows(cohort,month):[];
   return <details className="shipment-receipt-calendar">
     <summary>FDA Shipment Details archive receipt calendar</summary>
@@ -41,7 +47,7 @@ export function ShipmentReceiptCalendar(){
       {years.map(y=><option key={y} value={y}>{y}</option>)}
     </select></label>
     {cohort?<div className="trade-analysis">
-      <p><strong>{year} pinned archive inventory</strong> · {cohort.counts.listed} listed calendar months. Select a listed month to see its receipt row.</p>
+      <p><strong>{year} FDA publisher inventory</strong> · {cohort.counts.listed} listed calendar months. Select a listed month to see its receipt row.</p>
       <ul role="list" className="trade-year-breakdown" aria-label={year+' archive receipt status counts'}>
         <li>{cohort.counts.wholeZip} ZIP + members</li><li>{cohort.counts.membersOnly} members only</li>
         <li>{cohort.counts.unknown} unknown</li><li>{cohort.counts.notListed} not listed</li>
@@ -60,10 +66,11 @@ export function ShipmentReceiptCalendar(){
       {month&&<div className="trade-month-view"><span role="status">Showing the {label(month)} receipt status below.</span>
         <button type="button" onClick={()=>{selectedTile.current?.focus();setMonth('');}}>Show all {year} listed months</button></div>}
       <table>
-        <caption>{month?label(month)+' archive receipt status':year+' archive months in the pinned inventory'}</caption>
+        <caption>{month?label(month)+' archive receipt status':year+' publisher-listed archive months'}</caption>
         <thead><tr><th scope="col">Archive month</th><th scope="col">Receipt status</th></tr></thead>
         <tbody>{rows.map(row=><tr key={row.month}><th scope="row">{label(row.month)}</th><td>
           {outcomes[row.status]}{row.memberReceipts!==null&&<> · {row.memberReceipts} member receipts</>}
+          {newlyListed.has(row.month)&&<> · Listed by FDA after the pinned ImportDemo snapshot</>}
           {overlappingPayloadMonths.includes(row.month)&&<> · Repeated member payload across October and November 2024</>}
         </td></tr>)}</tbody>
       </table>

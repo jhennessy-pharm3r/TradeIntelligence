@@ -37,11 +37,12 @@ for(const width of [1440,320]){
     const row=(scope:typeof calendar,name:string)=>scope.getByRole('row').filter({has:page.getByRole('rowheader',{name,exact:true})});
     await expect(row(calendar,'October 2026')).toContainText('Upstream ZIP and member receipts · 4 member receipts');
     await expect(row(calendar,'January 2026')).toContainText('Upstream ZIP and member receipts');
-    await expect(row(calendar,'November 2026')).toHaveCount(0);
+    await expect(row(calendar,'November 2026')).toContainText('Unknown (no verified upstream receipt)');
+    await expect(row(calendar,'December 2026')).toHaveCount(0);
     await years.press('Home');
     await expect(years).toHaveValue('2016');
     await expect(row(calendar,'January 2016')).toContainText('Upstream ZIP and member receipts · 5 member receipts');
-    await expect(calendar.getByRole('table',{name:'2016 archive months in the pinned inventory'}).getByRole('row')).toHaveCount(13);
+    await expect(calendar.getByRole('table',{name:'2016 publisher-listed archive months'}).getByRole('row')).toHaveCount(13);
     await archive.locator('summary').press('Enter');
     await expect(archive).toContainText('129,639 unique source lines screened.');
     await expect(archive).not.toContainText('128 of 130 listed archive months have upstream-reported whole ZIP hashes and member receipts');
