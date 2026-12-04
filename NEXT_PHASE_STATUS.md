@@ -1,5 +1,9 @@
 # Next phase status — operational resume tracker
 
+## December 4 — P0 full group product coverage / analyst reconciliation
+
+Owner requires all products of Stago and subsidiaries globally. Product discovery, bidirectional reconciliation and enrichment now have top substantive priority; maintain S0/privacy and exact release gates. [Lane](docs/lanes/p0-stago-full-group-portfolio.md) · [Audit](docs/audits/stago-full-group-portfolio-2026-12-04.json). Reconciled pinned source records and internal analyst seed in connector runtime; 249 unique analyst keys, 131 distinct public-cohort application identifiers, overlap 122, combined working inventory 258; 127 analyst-only and nine public-only keys. 87 of 96 previous public-reference decision gaps covered by analyst seed, still pending original-source verification. No canonical/runtime data promoted. Native Node tests/independent review and source acquisition outstanding. Product discovery must cover every group brand/entity and jurisdiction, including non-FDA/RUO. Coordinate with active S0/S2 lanes; do not publish private input rows.
+
 ## December 4 — S0 initial material-scope isolation candidate (review and validation required)
 
 PR #437 merged at [4de742d](https://github.com/jhennessy-pharm3r/TradeIntelligence/commit/4de742d1ec265cbba001cee28ebf2db302fdced3) after push/PR Quality [47330633639](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47330633639), [47330642983](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47330642983) and [independent no-findings receipt](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/437#issuecomment-7410905113). Exact main Quality 47333342597 separately required. Release pin unchanged: fully verified prior runtime 8bd8ee57399845cd2338bb280247868dbd1837cf, manifest f309b17b67954afb946911461497241fb6b37d60a556f05cf45128bc61362868, publication 47320702880.

@@ -1,0 +1,1623 @@
+{
+  "schemaVersion": 1,
+  "scope": "Offline discovery/coverage audit. No new canonical claims, no private input rows, and no publication of held records as product facts. Candidate crosswalk only. Exact keys do not establish current ownership or exact SKU equivalence.",
+  "upstream": {
+    "repository": "jhennessy-pharm3r/ImportDemo",
+    "commit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+    "sources": {
+      "index": {
+        "path": "data/stago/regulatory/product_index.json",
+        "blob": "fa7a9747698930aa17b4efb24705856e68a4de1a"
+      },
+      "udi": {
+        "path": "data/stago/udi/catalogue.json",
+        "blob": "898478a0bdc1f3be8e65032d0774d90b9d8de1d4"
+      },
+      "catalogue": {
+        "path": "data/stago/catalogues/product_master.json",
+        "blob": "a8e6593f100ab98682fedbb957491dc71cd5c254"
+      },
+      "history": {
+        "path": "data/regulated/stago_catalogue_history.json",
+        "blob": "813fd1626b20fa71af010b047fbc609e405ac0bc"
+      },
+      "corporate": {
+        "path": "data/stago/corporate_history.json",
+        "blob": "1969efb8577989319e4d92ca01eee88d776168b5"
+      },
+      "facilities": {
+        "path": "data/stago/facility_registry.json",
+        "blob": "052586dcf01cafcd98b633f19fd85118e0169f7b"
+      }
+    }
+  },
+  "summary": {
+    "public": {
+      "applicationUnion": 131,
+      "decisionKeys": 35,
+      "listingKeys": 117,
+      "udiKeys": 98,
+      "listingUdiOverlap": 96,
+      "missingDirectDecision": 96,
+      "listingRows": 386,
+      "listingRowsWithApplication": 319,
+      "udiRows": 162,
+      "udiRowsWithApplication": 123,
+      "currentCatalogueRows": 129,
+      "historicalCatalogueRows": 564,
+      "listingUdiNormalizedNameCandidateRows": 183,
+      "listingCatalogueNormalizedNameCandidateRows": 213,
+      "udiCatalogueNormalizedNameCandidateRows": 71,
+      "udiCatalogueLiteralRefCandidateRows": 0,
+      "catalogueListingNormalizedNameCandidateRows": 316,
+      "catalogueUdiNormalizedNameCandidateRows": 250,
+      "corporateRosterRows": 41,
+      "corporateMilestones": 14,
+      "unrecognizedApplicationReferences": 0
+    },
+    "analyst": {
+      "rows": 249,
+      "distinctValidKeys": 249,
+      "blankLabel": 1,
+      "applicantLiteralNames": 23,
+      "publicOverlap": 122,
+      "analystOnly": 127,
+      "publicOnly": 9,
+      "combinedUnion": 258,
+      "missingDirectCovered": 87,
+      "directOverlap": 35,
+      "invalidRows": 0
+    }
+  },
+  "publicApplicationEdges": [
+    {
+      "application": "DEN180017",
+      "decisions": [
+        24
+      ],
+      "listingOrdinals": [
+        337
+      ],
+      "udiOrdinals": [
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104
+      ]
+    },
+    {
+      "application": "K000527",
+      "decisions": [],
+      "listingOrdinals": [
+        314
+      ],
+      "udiOrdinals": [
+        130
+      ]
+    },
+    {
+      "application": "K000528",
+      "decisions": [],
+      "listingOrdinals": [
+        313
+      ],
+      "udiOrdinals": [
+        129
+      ]
+    },
+    {
+      "application": "K003267",
+      "decisions": [],
+      "listingOrdinals": [
+        319
+      ],
+      "udiOrdinals": [
+        157
+      ]
+    },
+    {
+      "application": "K003328",
+      "decisions": [],
+      "listingOrdinals": [
+        289
+      ],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K003767",
+      "decisions": [
+        1
+      ],
+      "listingOrdinals": [
+        28,
+        127
+      ],
+      "udiOrdinals": [
+        3
+      ]
+    },
+    {
+      "application": "K010324",
+      "decisions": [
+        2
+      ],
+      "listingOrdinals": [
+        96,
+        220
+      ],
+      "udiOrdinals": [
+        72
+      ]
+    },
+    {
+      "application": "K010350",
+      "decisions": [
+        3
+      ],
+      "listingOrdinals": [],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K010455",
+      "decisions": [
+        5
+      ],
+      "listingOrdinals": [],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K010963",
+      "decisions": [
+        4
+      ],
+      "listingOrdinals": [
+        81,
+        200,
+        201
+      ],
+      "udiOrdinals": [
+        61
+      ]
+    },
+    {
+      "application": "K013544",
+      "decisions": [],
+      "listingOrdinals": [
+        290,
+        342,
+        355
+      ],
+      "udiOrdinals": [
+        123
+      ]
+    },
+    {
+      "application": "K013545",
+      "decisions": [],
+      "listingOrdinals": [
+        291,
+        343,
+        356
+      ],
+      "udiOrdinals": [
+        124
+      ]
+    },
+    {
+      "application": "K021162",
+      "decisions": [],
+      "listingOrdinals": [
+        143
+      ],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K053111",
+      "decisions": [
+        6
+      ],
+      "listingOrdinals": [],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K061803",
+      "decisions": [
+        7
+      ],
+      "listingOrdinals": [
+        57,
+        58,
+        168,
+        169
+      ],
+      "udiOrdinals": [
+        44
+      ]
+    },
+    {
+      "application": "K061805",
+      "decisions": [
+        8
+      ],
+      "listingOrdinals": [
+        104,
+        105,
+        233,
+        234,
+        235
+      ],
+      "udiOrdinals": [
+        82,
+        83,
+        84
+      ]
+    },
+    {
+      "application": "K082248",
+      "decisions": [
+        10
+      ],
+      "listingOrdinals": [
+        20,
+        262
+      ],
+      "udiOrdinals": [
+        34
+      ]
+    },
+    {
+      "application": "K082675",
+      "decisions": [
+        9
+      ],
+      "listingOrdinals": [
+        19,
+        23,
+        255,
+        258,
+        273,
+        275
+      ],
+      "udiOrdinals": [
+        30,
+        31,
+        32,
+        33,
+        35,
+        36
+      ]
+    },
+    {
+      "application": "K083896",
+      "decisions": [],
+      "listingOrdinals": [
+        142
+      ],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K092113",
+      "decisions": [
+        11
+      ],
+      "listingOrdinals": [],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K092170",
+      "decisions": [
+        14
+      ],
+      "listingOrdinals": [],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K092937",
+      "decisions": [
+        15
+      ],
+      "listingOrdinals": [],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K093001",
+      "decisions": [
+        12
+      ],
+      "listingOrdinals": [
+        17,
+        22,
+        253,
+        257,
+        272,
+        274
+      ],
+      "udiOrdinals": [
+        30,
+        31,
+        32,
+        33,
+        35,
+        36
+      ]
+    },
+    {
+      "application": "K093167",
+      "decisions": [
+        13
+      ],
+      "listingOrdinals": [
+        11,
+        14
+      ],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K111822",
+      "decisions": [
+        16
+      ],
+      "listingOrdinals": [
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        93,
+        94,
+        95,
+        97,
+        98,
+        99,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226
+      ],
+      "udiOrdinals": [
+        63,
+        64,
+        65,
+        72,
+        73
+      ]
+    },
+    {
+      "application": "K120014",
+      "decisions": [
+        18
+      ],
+      "listingOrdinals": [
+        56,
+        167
+      ],
+      "udiOrdinals": [
+        42
+      ]
+    },
+    {
+      "application": "K130090",
+      "decisions": [
+        17
+      ],
+      "listingOrdinals": [
+        10,
+        13,
+        249,
+        250
+      ],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K132076",
+      "decisions": [
+        20
+      ],
+      "listingOrdinals": [
+        326
+      ],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K132130",
+      "decisions": [
+        19
+      ],
+      "listingOrdinals": [
+        327
+      ],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K141144",
+      "decisions": [
+        21
+      ],
+      "listingOrdinals": [
+        26,
+        42,
+        45,
+        47,
+        79,
+        198
+      ],
+      "udiOrdinals": [
+        60
+      ]
+    },
+    {
+      "application": "K142132",
+      "decisions": [],
+      "listingOrdinals": [
+        52,
+        159
+      ],
+      "udiOrdinals": [
+        24
+      ]
+    },
+    {
+      "application": "K151867",
+      "decisions": [
+        22
+      ],
+      "listingOrdinals": [
+        15,
+        18,
+        254
+      ],
+      "udiOrdinals": [
+        30,
+        31,
+        32,
+        33
+      ]
+    },
+    {
+      "application": "K162227",
+      "decisions": [
+        23
+      ],
+      "listingOrdinals": [
+        43,
+        196
+      ],
+      "udiOrdinals": [
+        60
+      ]
+    },
+    {
+      "application": "K201513",
+      "decisions": [
+        25
+      ],
+      "listingOrdinals": [
+        336
+      ],
+      "udiOrdinals": [
+        100
+      ]
+    },
+    {
+      "application": "K211485",
+      "decisions": [
+        28
+      ],
+      "listingOrdinals": [
+        215,
+        218
+      ],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K212183",
+      "decisions": [
+        30
+      ],
+      "listingOrdinals": [
+        251,
+        260
+      ],
+      "udiOrdinals": [
+        30,
+        33
+      ]
+    },
+    {
+      "application": "K213917",
+      "decisions": [
+        26
+      ],
+      "listingOrdinals": [
+        335
+      ],
+      "udiOrdinals": [
+        94,
+        95,
+        96
+      ]
+    },
+    {
+      "application": "K220728",
+      "decisions": [],
+      "listingOrdinals": [
+        323,
+        324
+      ],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K223433",
+      "decisions": [
+        27
+      ],
+      "listingOrdinals": [],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K230461",
+      "decisions": [
+        29
+      ],
+      "listingOrdinals": [],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K232215",
+      "decisions": [
+        31
+      ],
+      "listingOrdinals": [],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K240045",
+      "decisions": [
+        32
+      ],
+      "listingOrdinals": [],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K251404",
+      "decisions": [
+        33
+      ],
+      "listingOrdinals": [],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K253658",
+      "decisions": [
+        34
+      ],
+      "listingOrdinals": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269
+      ],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K260214",
+      "decisions": [
+        35
+      ],
+      "listingOrdinals": [],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K792048",
+      "decisions": [],
+      "listingOrdinals": [
+        36,
+        55,
+        138,
+        139,
+        166
+      ],
+      "udiOrdinals": [
+        37
+      ]
+    },
+    {
+      "application": "K832591",
+      "decisions": [],
+      "listingOrdinals": [
+        102,
+        230
+      ],
+      "udiOrdinals": [
+        77
+      ]
+    },
+    {
+      "application": "K832592",
+      "decisions": [],
+      "listingOrdinals": [
+        101,
+        228,
+        229
+      ],
+      "udiOrdinals": [
+        75
+      ]
+    },
+    {
+      "application": "K840210",
+      "decisions": [],
+      "listingOrdinals": [
+        100,
+        227
+      ],
+      "udiOrdinals": [
+        74
+      ]
+    },
+    {
+      "application": "K840211",
+      "decisions": [],
+      "listingOrdinals": [
+        49,
+        69
+      ],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K854015",
+      "decisions": [],
+      "listingOrdinals": [
+        40,
+        41,
+        120,
+        146,
+        147,
+        283
+      ],
+      "udiOrdinals": [
+        15,
+        16
+      ]
+    },
+    {
+      "application": "K854016",
+      "decisions": [],
+      "listingOrdinals": [
+        31,
+        131
+      ],
+      "udiOrdinals": [
+        6
+      ]
+    },
+    {
+      "application": "K854312",
+      "decisions": [],
+      "listingOrdinals": [
+        29,
+        129
+      ],
+      "udiOrdinals": [
+        4
+      ]
+    },
+    {
+      "application": "K854762",
+      "decisions": [],
+      "listingOrdinals": [
+        71,
+        187
+      ],
+      "udiOrdinals": [
+        56
+      ]
+    },
+    {
+      "application": "K860371",
+      "decisions": [],
+      "listingOrdinals": [
+        34,
+        134
+      ],
+      "udiOrdinals": [
+        8
+      ]
+    },
+    {
+      "application": "K861079",
+      "decisions": [],
+      "listingOrdinals": [
+        107,
+        237,
+        238
+      ],
+      "udiOrdinals": [
+        79,
+        80
+      ]
+    },
+    {
+      "application": "K861190",
+      "decisions": [],
+      "listingOrdinals": [
+        53,
+        92,
+        160,
+        219
+      ],
+      "udiOrdinals": [
+        71
+      ]
+    },
+    {
+      "application": "K862156",
+      "decisions": [],
+      "listingOrdinals": [
+        25,
+        125
+      ],
+      "udiOrdinals": [
+        1
+      ]
+    },
+    {
+      "application": "K862774",
+      "decisions": [],
+      "listingOrdinals": [
+        30,
+        130
+      ],
+      "udiOrdinals": [
+        5
+      ]
+    },
+    {
+      "application": "K862775",
+      "decisions": [],
+      "listingOrdinals": [
+        24,
+        124
+      ],
+      "udiOrdinals": [
+        11
+      ]
+    },
+    {
+      "application": "K881348",
+      "decisions": [],
+      "listingOrdinals": [
+        286,
+        353
+      ],
+      "udiOrdinals": [
+        117
+      ]
+    },
+    {
+      "application": "K881999",
+      "decisions": [],
+      "listingOrdinals": [
+        297,
+        298,
+        363,
+        364
+      ],
+      "udiOrdinals": [
+        153,
+        154
+      ]
+    },
+    {
+      "application": "K882214",
+      "decisions": [],
+      "listingOrdinals": [
+        315,
+        316,
+        381,
+        382
+      ],
+      "udiOrdinals": [
+        131,
+        147
+      ]
+    },
+    {
+      "application": "K884384",
+      "decisions": [],
+      "listingOrdinals": [
+        111,
+        242,
+        243
+      ],
+      "udiOrdinals": [
+        86,
+        87
+      ]
+    },
+    {
+      "application": "K890399",
+      "decisions": [],
+      "listingOrdinals": [
+        39,
+        119,
+        141,
+        282
+      ],
+      "udiOrdinals": [
+        14
+      ]
+    },
+    {
+      "application": "K892859",
+      "decisions": [],
+      "listingOrdinals": [
+        65,
+        178
+      ],
+      "udiOrdinals": [
+        49
+      ]
+    },
+    {
+      "application": "K893523",
+      "decisions": [],
+      "listingOrdinals": [
+        307,
+        376
+      ],
+      "udiOrdinals": [
+        140
+      ]
+    },
+    {
+      "application": "K893524",
+      "decisions": [],
+      "listingOrdinals": [
+        303,
+        371
+      ],
+      "udiOrdinals": [
+        136
+      ]
+    },
+    {
+      "application": "K893525",
+      "decisions": [],
+      "listingOrdinals": [
+        306,
+        375
+      ],
+      "udiOrdinals": [
+        139
+      ]
+    },
+    {
+      "application": "K893533",
+      "decisions": [],
+      "listingOrdinals": [
+        304,
+        372
+      ],
+      "udiOrdinals": [
+        137
+      ]
+    },
+    {
+      "application": "K893534",
+      "decisions": [],
+      "listingOrdinals": [
+        309,
+        378
+      ],
+      "udiOrdinals": [
+        142
+      ]
+    },
+    {
+      "application": "K893535",
+      "decisions": [],
+      "listingOrdinals": [
+        305,
+        373,
+        374
+      ],
+      "udiOrdinals": [
+        138
+      ]
+    },
+    {
+      "application": "K893536",
+      "decisions": [],
+      "listingOrdinals": [
+        308,
+        377
+      ],
+      "udiOrdinals": [
+        141
+      ]
+    },
+    {
+      "application": "K895255",
+      "decisions": [],
+      "listingOrdinals": [
+        301,
+        369
+      ],
+      "udiOrdinals": [
+        134
+      ]
+    },
+    {
+      "application": "K896052",
+      "decisions": [],
+      "listingOrdinals": [
+        317,
+        383,
+        384
+      ],
+      "udiOrdinals": [
+        151,
+        152
+      ]
+    },
+    {
+      "application": "K900133",
+      "decisions": [],
+      "listingOrdinals": [
+        302,
+        370
+      ],
+      "udiOrdinals": [
+        135
+      ]
+    },
+    {
+      "application": "K900792",
+      "decisions": [],
+      "listingOrdinals": [
+        163,
+        346
+      ],
+      "udiOrdinals": [
+        114
+      ]
+    },
+    {
+      "application": "K904073",
+      "decisions": [],
+      "listingOrdinals": [
+        288,
+        354
+      ],
+      "udiOrdinals": [
+        121
+      ]
+    },
+    {
+      "application": "K904297",
+      "decisions": [],
+      "listingOrdinals": [
+        2,
+        165
+      ],
+      "udiOrdinals": [
+        25
+      ]
+    },
+    {
+      "application": "K905110",
+      "decisions": [],
+      "listingOrdinals": [
+        50,
+        156
+      ],
+      "udiOrdinals": [
+        20
+      ]
+    },
+    {
+      "application": "K910286",
+      "decisions": [],
+      "listingOrdinals": [],
+      "udiOrdinals": [
+        105
+      ]
+    },
+    {
+      "application": "K912468",
+      "decisions": [],
+      "listingOrdinals": [
+        51,
+        157
+      ],
+      "udiOrdinals": [
+        21
+      ]
+    },
+    {
+      "application": "K913424",
+      "decisions": [],
+      "listingOrdinals": [
+        108,
+        239
+      ],
+      "udiOrdinals": [
+        81
+      ]
+    },
+    {
+      "application": "K920668",
+      "decisions": [],
+      "listingOrdinals": [
+        318
+      ],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K920943",
+      "decisions": [],
+      "listingOrdinals": [
+        44,
+        46,
+        48,
+        148,
+        149,
+        150
+      ],
+      "udiOrdinals": [
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "application": "K920981",
+      "decisions": [],
+      "listingOrdinals": [],
+      "udiOrdinals": [
+        113,
+        115
+      ]
+    },
+    {
+      "application": "K921396",
+      "decisions": [],
+      "listingOrdinals": [
+        299,
+        300,
+        365,
+        366
+      ],
+      "udiOrdinals": [
+        155,
+        156
+      ]
+    },
+    {
+      "application": "K921684",
+      "decisions": [],
+      "listingOrdinals": [
+        54,
+        161
+      ],
+      "udiOrdinals": [
+        22,
+        23
+      ]
+    },
+    {
+      "application": "K922021",
+      "decisions": [],
+      "listingOrdinals": [
+        112,
+        121,
+        244,
+        322
+      ],
+      "udiOrdinals": [
+        88
+      ]
+    },
+    {
+      "application": "K922040",
+      "decisions": [],
+      "listingOrdinals": [
+        90,
+        212,
+        213
+      ],
+      "udiOrdinals": [
+        68,
+        69
+      ]
+    },
+    {
+      "application": "K922156",
+      "decisions": [],
+      "listingOrdinals": [
+        330
+      ],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K922174",
+      "decisions": [],
+      "listingOrdinals": [
+        37
+      ],
+      "udiOrdinals": [
+        43
+      ]
+    },
+    {
+      "application": "K922326",
+      "decisions": [],
+      "listingOrdinals": [
+        331
+      ],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K922565",
+      "decisions": [],
+      "listingOrdinals": [
+        89
+      ],
+      "udiOrdinals": [
+        66
+      ]
+    },
+    {
+      "application": "K923731",
+      "decisions": [],
+      "listingOrdinals": [
+        115,
+        116,
+        278,
+        279
+      ],
+      "udiOrdinals": [
+        91,
+        92
+      ]
+    },
+    {
+      "application": "K925433",
+      "decisions": [],
+      "listingOrdinals": [
+        114,
+        276
+      ],
+      "udiOrdinals": [
+        90
+      ]
+    },
+    {
+      "application": "K930849",
+      "decisions": [],
+      "listingOrdinals": [
+        287,
+        352
+      ],
+      "udiOrdinals": [
+        117
+      ]
+    },
+    {
+      "application": "K930923",
+      "decisions": [],
+      "listingOrdinals": [
+        38
+      ],
+      "udiOrdinals": [
+        43
+      ]
+    },
+    {
+      "application": "K931906",
+      "decisions": [],
+      "listingOrdinals": [
+        103,
+        231
+      ],
+      "udiOrdinals": [
+        78
+      ]
+    },
+    {
+      "application": "K933432",
+      "decisions": [],
+      "listingOrdinals": [
+        61,
+        174
+      ],
+      "udiOrdinals": [
+        46
+      ]
+    },
+    {
+      "application": "K933438",
+      "decisions": [],
+      "listingOrdinals": [
+        68,
+        181
+      ],
+      "udiOrdinals": [
+        52
+      ]
+    },
+    {
+      "application": "K933440",
+      "decisions": [],
+      "listingOrdinals": [
+        64,
+        177
+      ],
+      "udiOrdinals": [
+        48
+      ]
+    },
+    {
+      "application": "K933441",
+      "decisions": [],
+      "listingOrdinals": [
+        66,
+        179
+      ],
+      "udiOrdinals": [
+        50
+      ]
+    },
+    {
+      "application": "K933444",
+      "decisions": [],
+      "listingOrdinals": [
+        67,
+        180
+      ],
+      "udiOrdinals": [
+        51
+      ]
+    },
+    {
+      "application": "K934584",
+      "decisions": [],
+      "listingOrdinals": [
+        296,
+        362
+      ],
+      "udiOrdinals": [
+        128
+      ]
+    },
+    {
+      "application": "K934605",
+      "decisions": [],
+      "listingOrdinals": [
+        62,
+        63,
+        175,
+        176
+      ],
+      "udiOrdinals": [
+        47
+      ]
+    },
+    {
+      "application": "K934606",
+      "decisions": [],
+      "listingOrdinals": [
+        59,
+        60,
+        172,
+        173
+      ],
+      "udiOrdinals": [
+        45
+      ]
+    },
+    {
+      "application": "K935308",
+      "decisions": [],
+      "listingOrdinals": [
+        293,
+        361
+      ],
+      "udiOrdinals": [
+        126
+      ]
+    },
+    {
+      "application": "K943514",
+      "decisions": [],
+      "listingOrdinals": [
+        72,
+        188
+      ],
+      "udiOrdinals": [
+        57
+      ]
+    },
+    {
+      "application": "K943517",
+      "decisions": [],
+      "listingOrdinals": [
+        106,
+        236
+      ],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K943518",
+      "decisions": [],
+      "listingOrdinals": [
+        109,
+        110,
+        117,
+        118,
+        240,
+        241,
+        280,
+        281
+      ],
+      "udiOrdinals": [
+        85
+      ]
+    },
+    {
+      "application": "K943519",
+      "decisions": [],
+      "listingOrdinals": [
+        70,
+        186
+      ],
+      "udiOrdinals": [
+        55
+      ]
+    },
+    {
+      "application": "K943520",
+      "decisions": [],
+      "listingOrdinals": [
+        73,
+        189
+      ],
+      "udiOrdinals": [
+        58
+      ]
+    },
+    {
+      "application": "K954017",
+      "decisions": [],
+      "listingOrdinals": [
+        27,
+        126
+      ],
+      "udiOrdinals": [
+        2
+      ]
+    },
+    {
+      "application": "K954040",
+      "decisions": [],
+      "listingOrdinals": [
+        32,
+        132
+      ],
+      "udiOrdinals": [
+        7
+      ]
+    },
+    {
+      "application": "K955724",
+      "decisions": [],
+      "listingOrdinals": [
+        154
+      ],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K955735",
+      "decisions": [],
+      "listingOrdinals": [
+        155
+      ],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K960438",
+      "decisions": [],
+      "listingOrdinals": [
+        321,
+        386
+      ],
+      "udiOrdinals": [
+        160
+      ]
+    },
+    {
+      "application": "K960871",
+      "decisions": [],
+      "listingOrdinals": [
+        295
+      ],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K961370",
+      "decisions": [],
+      "listingOrdinals": [
+        292
+      ],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K961579",
+      "decisions": [],
+      "listingOrdinals": [
+        9,
+        12
+      ],
+      "udiOrdinals": []
+    },
+    {
+      "application": "K962671",
+      "decisions": [],
+      "listingOrdinals": [
+        113,
+        245
+      ],
+      "udiOrdinals": [
+        89
+      ]
+    },
+    {
+      "application": "K962675",
+      "decisions": [],
+      "listingOrdinals": [
+        82,
+        202
+      ],
+      "udiOrdinals": [
+        62
+      ]
+    },
+    {
+      "application": "K963106",
+      "decisions": [],
+      "listingOrdinals": [
+        320,
+        385
+      ],
+      "udiOrdinals": [
+        159
+      ]
+    },
+    {
+      "application": "K964716",
+      "decisions": [],
+      "listingOrdinals": [
+        78,
+        195
+      ],
+      "udiOrdinals": [
+        59
+      ]
+    },
+    {
+      "application": "K964728",
+      "decisions": [],
+      "listingOrdinals": [
+        80,
+        197
+      ],
+      "udiOrdinals": [
+        60
+      ]
+    },
+    {
+      "application": "K971519",
+      "decisions": [],
+      "listingOrdinals": [
+        33,
+        133
+      ],
+      "udiOrdinals": [
+        10
+      ]
+    },
+    {
+      "application": "K971858",
+      "decisions": [],
+      "listingOrdinals": [
+        284,
+        310,
+        311,
+        312,
+        351,
+        379,
+        380
+      ],
+      "udiOrdinals": [
+        116,
+        143,
+        144,
+        145
+      ]
+    },
+    {
+      "application": "K972144",
+      "decisions": [],
+      "listingOrdinals": [
+        294,
+        360
+      ],
+      "udiOrdinals": [
+        126
+      ]
+    },
+    {
+      "application": "K983460",
+      "decisions": [],
+      "listingOrdinals": [
+        16,
+        21,
+        256,
+        271
+      ],
+      "udiOrdinals": [
+        30,
+        31,
+        32,
+        33,
+        35,
+        36
+      ]
+    },
+    {
+      "application": "K993332",
+      "decisions": [],
+      "listingOrdinals": [
+        328,
+        329
+      ],
+      "udiOrdinals": []
+    }
+  ],
+  "sourceCoverage": {
+    "groupDirectory": "https://www.stago.com/stago-group/at-the-heart-of-haemostasis/",
+    "groupHistory": "https://www.stago.com/stago-group/key-figures/",
+    "regionalDirectory": "https://www.stago.com/distribution/",
+    "biocytex": "https://www.biocytex.com/products-services/catalogue/",
+    "agrobioAntibodies": "https://agrobio.stago.com/products/antibodies/",
+    "agrobioAnimalBlood": "https://agrobio.stago.com/products/biological-raw-materials/animal-blood-by-products/",
+    "hemosonicsUS": "https://hemosonics.com/products/",
+    "hemosonicsInternational": "https://hemosonics.com/products-international/"
+  },
+  "validation": "Executed pure reconciliation logic in connector runtime against six exact pinned upstream JSON blobs plus analyst CSV; fixture assertions passed. Native Node execution, independent review, original FDA and commercial documents, full integration and publication remain open."
+}
