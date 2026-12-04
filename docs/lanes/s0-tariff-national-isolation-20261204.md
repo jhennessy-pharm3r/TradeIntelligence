@@ -7,3 +7,7 @@
 - Keep all offline model and original provenance tests. Seven reference-only browser specs and four prior versions of mixed shell/trade/mobile specs are preserved verbatim under research-tests/retired-reference. Retained mixed tests preserve Stago receipt and evidence drill-down, keyboard, navigation, scope and offline assertions; add new explicit negative reference routes.
 - No classification or applied duty asserted; retain only product-evidence requirements and an official regulatory-source workspace link. 
 - Pending: exact push/PR Quality, repeat independent review, actual desktop/mobile artifact inspection, main validation, stage and hosted verification. Do not merge stacked changes before parent is integrated. S0 broader cohort disposition and S1–S7 are not complete.
+
+## Retained overview correction
+
+Exact run 47344056715 reached browser tests with one failure in executive-coverage: Overview still linked to the retired historical tariff reader. Removed the leftover `usitc-reference` import from the Overview and replaced the CTA with the existing official regulatory-source metadata register. Retained filter parity, evidence counts, mobile/desktop screenshots and Back behavior; verify actual USITC source metadata only and no code lookup. The prior mixed browser spec is preserved verbatim in research-tests/retired-reference. No broad schedule, classification or duty reinstated. Fresh exact CI and review required; reconcile #439 after integration.

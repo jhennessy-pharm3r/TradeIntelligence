@@ -2,14 +2,14 @@ import {expect,test} from '@playwright/test';
 
 const title='What we found, and what’s still unknown';
 
-test('coverage carries filters into supporting evidence and keeps tariff lookup separate',async({page})=>{
+test('coverage carries filters into supporting evidence and keeps customs source metadata separate',async({page})=>{
   await page.goto('/#/overview?q=00801&country=VN');
   const coverage=page.getByRole('region',{name:title});
   await expect(coverage).toContainText('reflect your search and jurisdiction filters');
   const org=coverage.getByRole('link',{name:'Organization',exact:true});
   const products=coverage.getByRole('link',{name:'Products & materials'});
   const trade=coverage.getByRole('link',{name:'FDA refusals and trade coverage'});
-  const ref=coverage.getByRole('link',{name:'Historical USITC tariff reference'});
+  const ref=coverage.getByRole('link',{name:'Regulatory and customs source coverage'});
   const sources=coverage.getByRole('link',{name:'Check sources in the Evidence Library'});
   for(const [link,scope] of [[org,'organization'],[products,'products'],[trade,'trade'],[sources,'evidence']] as const)
     await expect(link).toHaveAttribute('href','#/'+scope+'?q=00801&country=VN');
@@ -26,11 +26,19 @@ test('coverage carries filters into supporting evidence and keeps tariff lookup 
   await expect(page.getByLabel('Evidence jurisdiction')).toHaveValue('VN');
   await page.goBack();
   await expect(coverage).toBeVisible();
+  await expect(ref).toHaveAttribute('href','#/regulatory-sources');
+  await expect(coverage.getByRole('link',{name:'Historical USITC tariff reference'})).toHaveCount(0);
   await ref.click();
-  await expect(page.getByRole('heading',{level:1,name:'Historical USITC reference'})).toBeFocused();
-  await expect(page.getByLabel('Historical edition')).toHaveValue('');
-  await expect(page.getByLabel('Exact 10-digit HTSUS statistical code')).toHaveValue('');
-  await expect(page.getByRole('link',{name:'Back to Global trade'})).toHaveAttribute('href','#/trade?q=00801&country=VN');
+  await expect(page).toHaveURL('/#/regulatory-sources');
+  const register=page.getByRole('region',{name:'Regulatory source coverage',exact:true});
+  await register.getByLabel('Search public source metadata').fill('USITC Harmonized Tariff Schedule archive');
+  await register.getByRole('button',{name:'Read USITC Harmonized Tariff Schedule archive',exact:true}).press('Enter');
+  const source=register.getByRole('article',{name:'USITC Harmonized Tariff Schedule archive'});
+  await expect(source).toContainText('Bibliographic metadata and official link only');
+  await expect(source).toContainText('No tariff line, chapter 99 analysis, duty, exclusion, preference or product classification assessed.');
+  await expect(page.getByLabel('Exact 10-digit HTSUS statistical code')).toHaveCount(0);
+  await page.goBack();
+  await expect(page).toHaveURL('/#/regulatory-sources');
   await page.goBack();
   await expect(sources).toBeVisible();
   await expect(page).toHaveURL(/#\/overview\?q=00801&country=VN$/);
@@ -73,7 +81,7 @@ test('unfiltered company and archive counts reconcile to release data, not refer
     await expect(coverage.getByRole('link',{name:label,exact:true}).locator('..')).toContainText(release.claims.filter((c:{topic:string})=>c.topic===topic).length+' documented findings');
   await expect(coverage.getByRole('link',{name:'FDA refusals and trade coverage'}).locator('..')).toContainText(release.claims.filter((c:{grain:string})=>c.grain==='FDA refusal line').length+' FDA refusal lines');
   await expect(coverage).toContainText(release.tradeCoverage.refusalGroupsReplayed+' of '+release.tradeCoverage.refusalGroupsAttempted+' attempted FDA refusal archive groups');
-  await expect(coverage.getByRole('link',{name:'Historical USITC tariff reference'}).locator('..')).toContainText('separate lookup');
+  await expect(coverage.getByRole('link',{name:'Regulatory and customs source coverage'}).locator('..')).toContainText('Official source metadata and links only');
   const desktop=testInfo.outputPath('executive-coverage-desktop.png');
   await coverage.screenshot({path:desktop,animations:'disabled'});
   await testInfo.attach('Executive coverage at 1280px, unfiltered',{path:desktop,contentType:'image/png'});

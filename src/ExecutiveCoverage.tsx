@@ -1,6 +1,5 @@
 import {selectClaimMetric} from './intelligence-metrics';
 import {type Claim,type Release,type Route,routeHref,summarizeEvidence} from './model';
-import {referenceHref} from './usitc-reference';
 import './executive-coverage.css';
 
 export function ExecutiveCoverage({release,route,visible}:{release:Release;route:Route;visible:Claim[]}){
@@ -12,7 +11,6 @@ export function ExecutiveCoverage({release,route,visible}:{release:Release;route
     filtered?'No findings match these filters':'No findings in this release';
   const refusalLines=summarizeEvidence(visible).refusalLines;
   const trade=release.tradeCoverage;
-  const refLink=referenceHref({edition:'',code:'',returnHref:href('trade')});
   return <section className="ledger executive-coverage" aria-labelledby="executive-coverage-title">
     <p className="kicker">PUBLIC EVIDENCE COVERAGE</p>
     <h2 id="executive-coverage-title">What we found, and what’s still unknown</h2>
@@ -24,7 +22,7 @@ export function ExecutiveCoverage({release,route,visible}:{release:Release;route
         filtered?'No FDA refusal lines match these filters':'No FDA refusal lines in this release'}.
         {trade.shipmentRowsInRelease===0?' Shipment volumes and refusal rates are not measured.':''}</p>
         <p className="coverage-note">Across the release, regardless of filters: {trade.refusalGroupsReplayed} of {trade.refusalGroupsAttempted} attempted FDA refusal archive groups were replayed.</p></li>
-      <li><p><a href={refLink}>Historical USITC tariff reference</a>: A separate lookup for selected historical editions and codes. Company filters do not apply; no Stago product or shipment is classified.</p></li>
+      <li><p><a href="#/regulatory-sources">Regulatory and customs source coverage</a>: Official source metadata and links only. Company filters do not apply; no Stago product or shipment is classified. Product-specific tariff assessment requires a verified product classification, customs origin, destination, date and applicable legal provision.</p></li>
     </ul>
     <p className="coverage-audit">No matching record does not prove no activity, exposure or obligation. <a href={href('evidence')}>Check sources in the Evidence Library</a>.</p>
   </section>;
