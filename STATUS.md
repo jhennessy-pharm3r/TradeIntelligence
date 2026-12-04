@@ -1,5 +1,13 @@
 # Current status — 2026-12-03 commercial integration
 
+## December 4, 17:43 UTC — Original FDA links and archive keyboard navigation verified live
+
+[Product 360](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/products?q=K061803&country=US) and [Global Network](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/global-network?q=K061803&country=US) now show 30 distinct FDA subsequent-code relationships between existing records with dated original-source disclosures. A subsequent code is not the same as a primary classification or a new commercial product identity. [Archive Coverage](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/trade) now keeps horizontal arrow and first/last column controls in sync. Independent 320/1440 checks verified actual source details, exact listing drill-through, Back focus, and existing map behavior. Unknown periods still read as unknown, not zero. Canonical public source data remains 122 findings, 50 sources and 37 originals.
+
+Exact source `b18a3b2c25bd963c36088ed2b5acc6db20c6bd87`, manifest `d55c7c24f9f8d6b68e6c17af4f02a18b04b146261f450fcf9dd5ed5bec515bc9`. [Main Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47387896613), [reviewed stage](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47389264464) and [Pages and hosted clean Atlas](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47389629883) passed. Independently matched all nine Pages files to stage and checked actual served root and six hashed files. [Issue #1 verification](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7419367294). Public demo only; actual client and physical-device/manual assistive-tech acceptance remains open.
+
+[Active development checkpoints](NEXT_PHASE_STATUS.md).
+
 ## December 4, 17:29 UTC — Exact Atlas civic address links verified live
 
 The [public Atlas](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/organization?org-view=facilities&country=US&at-atlas-view=workspace) now links a filed register row to its existing civic point only when the reviewed row identity and country match. This does not create an operating-site claim, add a facility, or put a marker on the filed-address layer. Germany at 320px and France at 1440px passed independent filed row → civic point → source → Back → Back navigation with unchanged geography, evidence jurisdiction and keyboard focus. All six workspaces passed live regression smoke. The public corpus is unchanged.
