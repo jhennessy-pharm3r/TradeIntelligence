@@ -1,0 +1,1224 @@
+{
+  "scope": "Original HTML exact product page references and publisher-stated use status, document pointers only; no current regulatory determination, raw source, product equivalence or rights claim.",
+  "status": "bounded_capture_complete",
+  "catalogueUrl": "https://www.biocytex.com/products-services/catalogue/",
+  "rows": [
+    {
+      "ref": "7008",
+      "htmlLines": [
+        519
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/platelet-gp-screen/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "7014",
+      "htmlLines": [
+        523,
+        587,
+        631
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/plt-vaspp2y12/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "7502",
+      "htmlLines": [
+        527,
+        591,
+        635
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/cy-quant-vaspp2y12/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "CP068",
+      "htmlLines": [
+        531
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/crp-a/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "7004",
+      "htmlLines": [
+        535
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/plt-gpreceptors/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "7005",
+      "htmlLines": [
+        539
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/platelet-paig/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "7804",
+      "htmlLines": [
+        553
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mp-count-beads/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "7803",
+      "htmlLines": [
+        557
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/megamix-plus-ssc/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "7501",
+      "htmlLines": [
+        561
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/cy-quant-elisa-scd146/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "7503",
+      "htmlLines": [
+        565
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/cy-quant-mv-tf-activity/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "7802",
+      "htmlLines": [
+        569
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/megamix-plus-fsc/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "7801",
+      "htmlLines": [
+        573
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/megamix/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "CP010",
+      "htmlLines": [
+        605
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/human-igg-calibrator/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "7011",
+      "htmlLines": [
+        609
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/platelet-calibrator/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "CP011",
+      "htmlLines": [
+        613
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/rat-igg-calibrator/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "CP051",
+      "htmlLines": [
+        617
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-igg-calibrator/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "7301",
+      "htmlLines": [
+        639
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/redquant-pnh/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5112-F100T",
+      "htmlLines": [
+        655
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd41-clone-pl2-49-fitc-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5112-PE100T",
+      "htmlLines": [
+        659
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd41-clone-pl2-49-r-pe-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5112-P",
+      "htmlLines": [
+        663
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd41-clone-pl2-49-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5125-F100T",
+      "htmlLines": [
+        677
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd50-clone-186-2g9-fitc-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5125-P",
+      "htmlLines": [
+        681
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd50-clone-186-2g9-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5125-PE100T",
+      "htmlLines": [
+        685
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd50-clone-186-2g9-r-pe-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5127-PE100T",
+      "htmlLines": [
+        699
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-igg2a-isotypic-control-clone-2dnp16c12-r-pe-conjugated-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5108-PE100T",
+      "htmlLines": [
+        703
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-igg1-isotypic-control-clone-2dnp2h112h12-r-pe-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5127-P",
+      "htmlLines": [
+        707
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-igg2a-isotypic-control-clone-2dnp16c12-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5108-P",
+      "htmlLines": [
+        711
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-igg1-isotypic-control-clone-2dnp2h112h12-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5127-F100T",
+      "htmlLines": [
+        715
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-igg2a-isotypic-control-clone-2dnp16c12-fitc-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5108-F100T",
+      "htmlLines": [
+        719
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-igg1-isotypic-control-clone-2dnp2h112h12-fitc-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5117-PE100T",
+      "htmlLines": [
+        723
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-igg2b-isotypic-control-clone-2dnp14g5-r-pe-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5117-P",
+      "htmlLines": [
+        727
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-igg2b-isotypic-control-clone-2dnp14g5-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5117-F100T",
+      "htmlLines": [
+        731
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-igg2b-isotypic-control-clone-2dnp14g5-fitc-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5040-P",
+      "htmlLines": [
+        745
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd146-endothelial-cells-clone-com-7a4-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5040-F100T",
+      "htmlLines": [
+        749
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd146-endothelial-cells-clone-com-7a4-fitc-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5040-B100T",
+      "htmlLines": [
+        753
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd146-endothelial-cells-clone-com-7a4-biotin-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5129",
+      "htmlLines": [
+        757
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/rscd146/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5030-P100T",
+      "htmlLines": [
+        761
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd146-endothelial-cells-clone-5g6-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5050-P",
+      "htmlLines": [
+        765
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd146-endothelial-cells-clone-f4-35h7-s-endo-1-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5020-P100T",
+      "htmlLines": [
+        769
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd146-endothelial-cells-clone-2f6-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5050-F100T",
+      "htmlLines": [
+        773
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd146-endothelial-cells-clone-f4-35h7-s-endo-1-fitc-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5010-P100T",
+      "htmlLines": [
+        777
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd146-endothelial-cells-clone-com3d9-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5050-B100T",
+      "htmlLines": [
+        781
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd146-endothelial-cells-clone-f4-35h7-s-endo-1-biotin-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5050-PE100T",
+      "htmlLines": [
+        785
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd146-endothelial-cells-clone-f4-35h7-s-endo-1-r-pe-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5101-P",
+      "htmlLines": [
+        799
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd61-clone-4f8-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5101-F100T",
+      "htmlLines": [
+        803
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd61-clone-4f8-fitc-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5110-P",
+      "htmlLines": [
+        817
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd10-clone-fr4d11-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5220-P",
+      "htmlLines": [
+        831
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd22-clone-fr10b4-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5100-PE100T",
+      "htmlLines": [
+        845
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd105-endothelial-cells-clone-f4-30c5-r-pe-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5100-P",
+      "htmlLines": [
+        849
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd105-endothelial-cells-clone-f4-30c5-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5100-F100T",
+      "htmlLines": [
+        853
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd105-endothelial-cells-clone-f4-30c5-fitc-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5114-P",
+      "htmlLines": [
+        867
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd36-clone-105-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5114-F100T",
+      "htmlLines": [
+        871
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd36-clone-105-fitc-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5114-PE100T",
+      "htmlLines": [
+        875
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd36-clone-105-r-pe-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5540-P",
+      "htmlLines": [
+        889
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd54-clone-f4-31c2-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5540-F100T",
+      "htmlLines": [
+        893
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd54-clone-f4-31c2-fitc-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5540-PE100T",
+      "htmlLines": [
+        897
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd54-clone-f4-31c2-r-pe-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5106-PE100T",
+      "htmlLines": [
+        911
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd5-clone-cris-1-r-pe-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5106-P",
+      "htmlLines": [
+        915
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd5-clone-cris-1-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5113-PE100T",
+      "htmlLines": [
+        929
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd42b-clone-alma-19-r-pe-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5113-P",
+      "htmlLines": [
+        933
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd42b-clone-alma-19-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5113-F100T",
+      "htmlLines": [
+        937
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd42b-clone-alma-19-fitc-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5590-PE100T",
+      "htmlLines": [
+        951
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd59-clone-bra10g-r-pe-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5590-P",
+      "htmlLines": [
+        955
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd59-clone-bra10g-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5590-F100T",
+      "htmlLines": [
+        959
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd59-clone-bra10g-fitc-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "6040-P50T",
+      "htmlLines": [
+        973
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-ceramide-clone-mid-15b4-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5104-PE100T",
+      "htmlLines": [
+        987
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd4-antigen-clone-edu-2-r-pe-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5104-P",
+      "htmlLines": [
+        991
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd4-antigen-clone-edu-2-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5104-F100T",
+      "htmlLines": [
+        995
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd4-antigen-clone-edu-2-fitc-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5451-P",
+      "htmlLines": [
+        1009
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd45ra-clone-158-4d3-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5105-PE100T",
+      "htmlLines": [
+        1023
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd8-antigen-clone-143-44-r-pe-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5105-F100T",
+      "htmlLines": [
+        1027
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd8-antigen-clone-143-44-fitc-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5105-P",
+      "htmlLines": [
+        1031
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd8-antigen-clone-143-44-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5116-PE100T",
+      "htmlLines": [
+        1045
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd31-clone-158-2b3-r-pe-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5116-P",
+      "htmlLines": [
+        1049
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd31-clone-158-2b3-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5126-P",
+      "htmlLines": [
+        1063
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-hla-dr-mhc-class-ii-clone-bra-30-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5550-F100T",
+      "htmlLines": [
+        1077
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd55-clone-f4-29d9-fitc-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5550-P",
+      "htmlLines": [
+        1081
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd55-clone-f4-29d9-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5550-PE100T",
+      "htmlLines": [
+        1085
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd55-clone-f4-29d9-r-pe-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5111-F100T",
+      "htmlLines": [
+        1099
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-cd62p-clone-lyp20-fitc-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5111-P",
+      "htmlLines": [
+        1103
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-cd62p-clone-lyp20-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5111-PE100T",
+      "htmlLines": [
+        1107
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-cd62p-clone-lyp20-r-pe-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5450-PE100T",
+      "htmlLines": [
+        1121
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd45-clone-fl3a11-r-pe-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5450-P",
+      "htmlLines": [
+        1125
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd45-clone-fl3a11-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5450-F100T",
+      "htmlLines": [
+        1129
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd45-clone-fl3a11-fitc-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5131-P",
+      "htmlLines": [
+        1143
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-gpvi-clone-1g5-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5131-PE100T",
+      "htmlLines": [
+        1147
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-gpvi-clone-1g5-r-pe-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5130-PE100T",
+      "htmlLines": [
+        1161
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd16-clone-cb16-r-pe-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5130-P",
+      "htmlLines": [
+        1165
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd16-clone-cb16-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5115-P",
+      "htmlLines": [
+        1179
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd32-clone-2b2-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5102-P",
+      "htmlLines": [
+        1193
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd2-clone-fl10d6-purified/"
+      ],
+      "status": "exact_unique_detail_locator"
+    },
+    {
+      "ref": "5009-F100T",
+      "htmlLines": [
+        1207
+      ],
+      "detailUrls": [
+        "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-bound-fibrinogen-fitc-conjugated/"
+      ],
+      "status": "exact_unique_detail_locator"
+    }
+  ],
+  "kitDetails": [
+    {
+      "ref": "7008",
+      "status": "original_acquired",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/platelet-gp-screen/",
+      "sha256": "cbfdf6eea44fe1f8449d44c89b42806bcf36b39af1bacfd148e7827bd1b99039",
+      "bytes": 53801,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23PLATELET%23Gp%23Screen_7008_20170401.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_package%23insert%23PLATELET%23Gp%23Screen_7008_20170401.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "7014",
+      "status": "original_acquired",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/plt-vaspp2y12/",
+      "sha256": "1ba7678a5904872c4fcee62876e9eddeddc6817812c6cfcd571755880306c74d",
+      "bytes": 233793,
+      "exactReferenceField": true,
+      "statusFields": [
+        "CE"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/DE_package%23insert%23PLT%23VASP%23P2Y12_7014_20180301.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Flyer%23PLT%23VASP%23P2Y12_7014_20100608.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23PLT%23VASP%23P2Y12_7014_20150301.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/ES_package%23insert%23PLT%23VASP%23P2Y12_7014_20180301.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_package%23insert%23PLT%23VASP%23P2Y12_7014_20180301.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/IT_package%23insert%23PLT%23VASP%23P2Y12_7014_20180301.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/PT_package%23insert%23PLT%23VASP%23P2Y12_7014_20180301.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "7502",
+      "status": "original_acquired",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/cy-quant-vaspp2y12/",
+      "sha256": "943d0e84b5a0d3de1e85007d52d0f1952996b22e8ecc703a9c6e163062c32114",
+      "bytes": 69028,
+      "exactReferenceField": true,
+      "statusFields": [
+        "CE"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/DE_package%23insert%23CY-QUANT%23VASP%23P2Y12_7502_20171201.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Flyer%23CY-QUANT%23VASP%23P2Y12_7502_20130901.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23CY-QUANT%23VASP%23P2Y12_7502_20171201.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/ES_package%23insert%23CY-QUANT%23VASP%23P2Y12_7502_20171201.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_package%23insert%23CY-QUANT%23VASP%23P2Y12_7502_20171201.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/IT_package%23insert%23CY-QUANT%23VASP%23P2Y12_7502_20171201.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/PT_package%23insert%23CY-QUANT%23VASP%23P2Y12_7502_20171201.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "CP068",
+      "status": "original_acquired",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/crp-a/",
+      "sha256": "c2a47b2f2ec83c6e35ae453203ba48177e599d15d86accca34e6d63ec31514f9",
+      "bytes": 53123,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/T%C3%A9l%C3%A9chargements/Datasheet_CP068-CRP-A-Datasheet-v2026-05_0.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "7004",
+      "status": "original_acquired",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/plt-gpreceptors/",
+      "sha256": "b97f47c581d115076e6c6b8d659b421f4c7ef297bb595ce9a3dc28c0d40adbdc",
+      "bytes": 58540,
+      "exactReferenceField": true,
+      "statusFields": [
+        "CE"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/DE_Package%23insert%23PLT%23Gp%23Receptors_7004_20100501.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/DE_package%23insert%23PLT%23Gp%23Receptors_7004_20181201.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Flyer%23PLT%23Gp%23Receptors_7004_20100608.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Package%23insert%23PLT%23Gp%23Receptors_7004_20100501.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23PLT%23Gp%23Receptors_7004_20181201.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_Npackage%23insert%23PLT%23Gp%23Receptors_7004_20181201.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_Package%23insert%23PLT%23Gp%23Receptors_7004_20100501.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "7005",
+      "status": "original_acquired",
+      "url": "https://www.biocytex.com/products-services/catalogue/?vid=1",
+      "sha256": "d774c3b554a9f707fc5114b128753ca7ed86e16429b32ba61afefd767b3ebc66",
+      "bytes": 52240,
+      "exactReferenceField": false,
+      "statusFields": [],
+      "publisherPdfPointers": [],
+      "disposition": "held_reference_field_unresolved"
+    },
+    {
+      "ref": "7804",
+      "status": "original_acquired",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mp-count-beads/",
+      "sha256": "69a3f6729b653f1c8962c53790a66b51b61db0c381060ce52d20bed22df89255",
+      "bytes": 54458,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23MP-Count%23Beads%20_7804_20160401.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_package%23insert%23MP-Count%23Beads%20_7804_20160401.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "7803",
+      "status": "original_acquired",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/megamix-plus-ssc/",
+      "sha256": "52f9149e6a7ce59c3603f85f004877956dd168ecffee0344716ea9f3c904c6a1",
+      "bytes": 58256,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23Megamix-Plus%23SSC_7803_20170401.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_package%23insert%23Megamix-Plus%23SSC_7803_20170401.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "7501",
+      "status": "original_acquired",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/cy-quant-elisa-scd146/",
+      "sha256": "bade52ad3ff7d45632b55c3dd43ed548ab3609e902cb33535c587371d45848d4",
+      "bytes": 78086,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23CY-QUANT%23ELISA%23sCD146_7501_20150401.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_package%23insert%23CY-QUANT%23ELISA%23sCD146_7501_20150401.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "7503",
+      "status": "original_acquired",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/cy-quant-mv-tf-activity/",
+      "sha256": "452419067f7c46dbd8acfd9c67866013baf92208867d3c75c76444164267dcef",
+      "bytes": 54598,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/T%C3%A9l%C3%A9chargements/NoticeEN-MV-TF%20Activity-7503-2023-11.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "7802",
+      "status": "original_acquired",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/megamix-plus-fsc/",
+      "sha256": "0063354e04b97000b5787871d37c275c9108a24ad9f5480d958dcd1dc0587901",
+      "bytes": 56508,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23Megamix-Plus%23FSC_7802_20170401.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_package%23insert%23Megamix-Plus%23FSC_7802_20170401.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "7801",
+      "status": "original_acquired",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/megamix/",
+      "sha256": "8d40ac260b167c7a7df1e103d77b1c3f8a6a2b5ca17a8f4ad2d88da464fe897a",
+      "bytes": 62798,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Flyer%23Megamix_7801_20100608.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Poster%23Megamix%23CYTO2011%23329_7801_20100608.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Poster%23Megamix%23CYTO2011%23330_7801_20100608.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23Megamix_7801_20161001.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_package%23insert%23Megamix_7801_20161001.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "CP010",
+      "status": "original_acquired",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/human-igg-calibrator/",
+      "sha256": "c6f0fe3b6772a686655454d29e481bfc47d72dd5ce4145e7698194a683a6f5a7",
+      "bytes": 57298,
+      "exactReferenceField": true,
+      "statusFields": [],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/T%C3%A9l%C3%A9chargements/CPB0158%20-%20Notice%20CP010%20%28ENG%29%20-%202025-05.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Poster%23HUMAN%23IgG%23Calibrator%23CD33_CP010_20100101.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Poster%23Human%23IgG%23Calibrator%23ASH2011_CP010_20111201.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23HUMAN%23IgG%23Calibrator_CP010_20160301.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package_insert_HUMAN_IgG_Calibrator_CP010_20160301.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "7011",
+      "status": "original_acquired",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/platelet-calibrator/",
+      "sha256": "214c6000f50c8c7a4075ec74b838b4ecc536a3a91b9fa71e187108de67acb43b",
+      "bytes": 66573,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_APPENDIX%23PLATELET%23Calibrator_7011_20100901.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Package%23insert%23PLATELET%23Calibrator_7011_20100901.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23PLATELET%23Calibrator_7011_20180201.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_APPENDIX%23PLATELET%23Calibrator_7011_20100901.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_Package%23insert%23PLATELET%23Calibrator_7011_20100901.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_package%23insert%23PLATELET%23Calibrator_7011_20180201.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "CP011",
+      "status": "original_acquired",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/rat-igg-calibrator/",
+      "sha256": "5a172c8e9b705ada75f07e1ef8f536728433dbd1d6b201f589baedde9fa72e01",
+      "bytes": 49899,
+      "exactReferenceField": true,
+      "statusFields": [],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Package%23insert%23RAT%23IgG%23Calibrator_CP011_20100701.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "CP051",
+      "status": "original_acquired",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-igg-calibrator/",
+      "sha256": "12bee9d99218fef421c4c9878c3dbf98724ed5a3dd4869dc8ee6f7496c78aba0",
+      "bytes": 52702,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/T%C3%A9l%C3%A9chargements/EN_Package%20Insert_CP051-2023-05.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "7301",
+      "status": "original_acquired",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/redquant-pnh/",
+      "sha256": "42170af4ddd4a70088fb26c6f06be8a5bc80f2da4162218f146b46597e0125d9",
+      "bytes": 52449,
+      "exactReferenceField": true,
+      "statusFields": [
+        "CE"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/DE_package%23insert%23REDQUANT%23PNH_7301_20181201.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Flyer%23REDQUANT%23PNH_7301_20100608.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23REDQUANT%23PNH_7301_20181201.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/ES_package%23insert%23REDQUANT%23PNH_7301_20181201.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_package%23insert%23REDQUANT%23PNH_7301_20181201.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/IT_package%23insert%23REDQUANT%23PNH_7301_20181201.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/PT_package%23insert%23REDQUANT%23PNH_7301_20181201.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    }
+  ],
+  "catalogueSha256": "c5a042d581626adcbda9ebf2e1c85ff8a8916813cf038f1a3fb52ad04578ec27",
+  "catalogueBytes": 85538,
+  "priorCatalogueHashMatches": true,
+  "summary": {
+    "catalogueRefs": 91,
+    "uniqueDetailLocators": 91,
+    "kitRefs": 17,
+    "kitOriginals": 17,
+    "exactKitReferenceFields": 16,
+    "kitStatusFields": 14,
+    "pdfPointerOccurrences": 58
+  }
+}

@@ -1,0 +1,1570 @@
+{
+  "scope": "Two separate publisher REF namespaces; source witnesses and relationships only. All candidate relationships held, no exact SKU equivalence or current manufacturer, approval, sales, material or shipment inference.",
+  "summary": {
+    "brandRefs": 91,
+    "globalVisualRefRows": 49,
+    "kitCandidates": 12,
+    "antibodyCandidates": 37,
+    "brandWithCandidate": 49,
+    "brandWithoutCandidate": 42,
+    "dualCodeWitnessPairs": 2,
+    "dispositions": {
+      "held_clone_string_difference": 2,
+      "held_exact_normalized_clone_form": 27,
+      "held_explicit_clone_alias_candidate": 4,
+      "held_missing_brand_clone": 1,
+      "held_multiple_clone_notation": 3,
+      "held_name_candidate": 12
+    },
+    "admitted": 0
+  },
+  "globalForward": [
+    {
+      "stagoRef": "00449",
+      "brandRef": "7014",
+      "name": "PLT VASP/P2Y12",
+      "pages": [
+        51
+      ],
+      "kind": "kit_name_candidate",
+      "qualification": "Matching short designations; package and intended-use/regulatory scope remain distinct.",
+      "disposition": "held_name_candidate",
+      "brandLocators": [
+        {
+          "htmlLine": 523,
+          "element": "li"
+        },
+        {
+          "htmlLine": 587,
+          "element": "li"
+        },
+        {
+          "htmlLine": 631,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [
+        {
+          "page": 12,
+          "row": 8,
+          "status": "held_indexed_dual_code_witness_original_unavailable"
+        }
+      ],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01076",
+      "brandRef": "7502",
+      "name": "Cy-Quant VASP/P2Y12",
+      "pages": [
+        51
+      ],
+      "kind": "kit_name_candidate",
+      "qualification": "Matching short designations; package and intended-use/regulatory scope remain distinct.",
+      "disposition": "held_name_candidate",
+      "brandLocators": [
+        {
+          "htmlLine": 527,
+          "element": "li"
+        },
+        {
+          "htmlLine": 591,
+          "element": "li"
+        },
+        {
+          "htmlLine": 635,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [
+        {
+          "page": 12,
+          "row": 7,
+          "status": "held_indexed_dual_code_witness_original_unavailable"
+        }
+      ],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "00111",
+      "brandRef": "7004",
+      "name": "PLT GP Receptors",
+      "pages": [
+        51
+      ],
+      "kind": "kit_name_candidate",
+      "qualification": "Matching short designations; package and intended-use/regulatory scope remain distinct.",
+      "disposition": "held_name_candidate",
+      "brandLocators": [
+        {
+          "htmlLine": 535,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "00452",
+      "brandRef": "7005",
+      "name": "Platelet PAIg",
+      "pages": [
+        51,
+        64
+      ],
+      "kind": "kit_name_candidate",
+      "qualification": "Matching short designations; package and intended-use/regulatory scope remain distinct.",
+      "disposition": "held_name_candidate",
+      "brandLocators": [
+        {
+          "htmlLine": 539,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "00457",
+      "brandRef": "7011",
+      "name": "Platelet Calibrator",
+      "pages": [
+        51,
+        64
+      ],
+      "kind": "kit_name_candidate",
+      "qualification": "Matching short designations; package and intended-use/regulatory scope remain distinct.",
+      "disposition": "held_name_candidate",
+      "brandLocators": [
+        {
+          "htmlLine": 609,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "00418",
+      "brandRef": "7008",
+      "name": "Platelet GP Screen",
+      "pages": [
+        51,
+        64
+      ],
+      "kind": "kit_name_candidate",
+      "qualification": "Matching short designations; package and intended-use/regulatory scope remain distinct.",
+      "disposition": "held_name_candidate",
+      "brandLocators": [
+        {
+          "htmlLine": 519,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "00420",
+      "brandRef": "7801",
+      "name": "Megamix",
+      "pages": [
+        51,
+        64
+      ],
+      "kind": "kit_name_candidate",
+      "qualification": "Matching short designations; package and intended-use/regulatory scope remain distinct.",
+      "disposition": "held_name_candidate",
+      "brandLocators": [
+        {
+          "htmlLine": 573,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01077",
+      "brandRef": "7802",
+      "name": "Megamix-Plus FSC",
+      "pages": [
+        51,
+        64
+      ],
+      "kind": "kit_name_candidate",
+      "qualification": "Matching short designations; package and intended-use/regulatory scope remain distinct.",
+      "disposition": "held_name_candidate",
+      "brandLocators": [
+        {
+          "htmlLine": 569,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01078",
+      "brandRef": "7803",
+      "name": "Megamix-Plus SSC",
+      "pages": [
+        51,
+        64
+      ],
+      "kind": "kit_name_candidate",
+      "qualification": "Matching short designations; package and intended-use/regulatory scope remain distinct.",
+      "disposition": "held_name_candidate",
+      "brandLocators": [
+        {
+          "htmlLine": 557,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01169",
+      "brandRef": "7804",
+      "name": "MP-Count Beads",
+      "pages": [
+        51,
+        64
+      ],
+      "kind": "kit_name_candidate",
+      "qualification": "Matching short designations; package and intended-use/regulatory scope remain distinct.",
+      "disposition": "held_name_candidate",
+      "brandLocators": [
+        {
+          "htmlLine": 553,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01514",
+      "brandRef": "7503",
+      "name": "Cy-Quant MV/TF Activity",
+      "pages": [
+        51,
+        63
+      ],
+      "kind": "kit_name_candidate",
+      "qualification": "Matching short designations; package and intended-use/regulatory scope remain distinct.",
+      "disposition": "held_name_candidate",
+      "brandLocators": [
+        {
+          "htmlLine": 565,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01004",
+      "brandRef": "7501",
+      "name": "Cy-Quant ELISA sCD146",
+      "pages": [
+        63
+      ],
+      "kind": "kit_name_candidate",
+      "qualification": "Matching short designations; package and intended-use/regulatory scope remain distinct.",
+      "disposition": "held_name_candidate",
+      "brandLocators": [
+        {
+          "htmlLine": 561,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01033",
+      "brandRef": "5115-P",
+      "target": "CD32",
+      "stagoClone": "2B2",
+      "brandClone": "2B2",
+      "form": "purified",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_exact_normalized_clone_form",
+      "brandLocators": [
+        {
+          "htmlLine": 1179,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01031",
+      "brandRef": "5114-P",
+      "target": "CD36",
+      "stagoClone": "10.5",
+      "brandClone": "10.5",
+      "form": "purified",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_exact_normalized_clone_form",
+      "brandLocators": [
+        {
+          "htmlLine": 867,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01030",
+      "brandRef": "5114-F100T",
+      "target": "CD36",
+      "stagoClone": "10.5",
+      "brandClone": "10.5",
+      "form": "FITC",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_exact_normalized_clone_form",
+      "brandLocators": [
+        {
+          "htmlLine": 871,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01032",
+      "brandRef": "5114-PE100T",
+      "target": "CD36",
+      "stagoClone": "10.5",
+      "brandClone": "10.5",
+      "form": "PE",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_exact_normalized_clone_form",
+      "brandLocators": [
+        {
+          "htmlLine": 875,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01025",
+      "brandRef": "5112-P",
+      "target": "CD41",
+      "stagoClone": "PL2 49",
+      "brandClone": "PL2-49",
+      "form": "purified",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_exact_normalized_clone_form",
+      "brandLocators": [
+        {
+          "htmlLine": 663,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01024",
+      "brandRef": "5112-F100T",
+      "target": "CD41",
+      "stagoClone": "PL2 49",
+      "brandClone": "PL2-49",
+      "form": "FITC",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_exact_normalized_clone_form",
+      "brandLocators": [
+        {
+          "htmlLine": 655,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01026",
+      "brandRef": "5112-PE100T",
+      "target": "CD41",
+      "stagoClone": "PL2 49",
+      "brandClone": "PL2-49",
+      "form": "PE",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_exact_normalized_clone_form",
+      "brandLocators": [
+        {
+          "htmlLine": 659,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01028",
+      "brandRef": "5113-P",
+      "target": "CD42b",
+      "stagoClone": "ALMA 19",
+      "brandClone": "ALMA 19",
+      "form": "purified",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_exact_normalized_clone_form",
+      "brandLocators": [
+        {
+          "htmlLine": 933,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01027",
+      "brandRef": "5113-F100T",
+      "target": "CD42b",
+      "stagoClone": "ALMA 19",
+      "brandClone": "ALMA 19",
+      "form": "FITC",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_exact_normalized_clone_form",
+      "brandLocators": [
+        {
+          "htmlLine": 937,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01029",
+      "brandRef": "5113-PE100T",
+      "target": "CD42b",
+      "stagoClone": "ALMA 19",
+      "brandClone": "ALMA 19",
+      "form": "PE",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_exact_normalized_clone_form",
+      "brandLocators": [
+        {
+          "htmlLine": 929,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01017",
+      "brandRef": "5101-P",
+      "target": "CD61",
+      "stagoClone": "4F8",
+      "brandClone": "4F8",
+      "form": "purified",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_exact_normalized_clone_form",
+      "brandLocators": [
+        {
+          "htmlLine": 799,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01016",
+      "brandRef": "5101-F100T",
+      "target": "CD61",
+      "stagoClone": "4F8",
+      "brandClone": "4F8",
+      "form": "FITC",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_exact_normalized_clone_form",
+      "brandLocators": [
+        {
+          "htmlLine": 803,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01022",
+      "brandRef": "5111-P",
+      "target": "CD62P",
+      "stagoClone": "LYP20",
+      "brandClone": "LYP20",
+      "form": "purified",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_exact_normalized_clone_form",
+      "brandLocators": [
+        {
+          "htmlLine": 1103,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01021",
+      "brandRef": "5111-F100T",
+      "target": "CD62P",
+      "stagoClone": "LYP20",
+      "brandClone": "LYP20",
+      "form": "FITC",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_exact_normalized_clone_form",
+      "brandLocators": [
+        {
+          "htmlLine": 1099,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01023",
+      "brandRef": "5111-PE100T",
+      "target": "CD62P",
+      "stagoClone": "LYP20",
+      "brandClone": "LYP20",
+      "form": "PE",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_exact_normalized_clone_form",
+      "brandLocators": [
+        {
+          "htmlLine": 1107,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01005",
+      "brandRef": "5009-F100T",
+      "target": "Fibrinogen",
+      "stagoClone": "9F9",
+      "brandClone": null,
+      "form": "FITC",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_missing_brand_clone",
+      "brandLocators": [
+        {
+          "htmlLine": 1207,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01083",
+      "brandRef": "5131-P",
+      "target": "GPVI",
+      "stagoClone": "1G5",
+      "brandClone": "1G5",
+      "form": "purified",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_exact_normalized_clone_form",
+      "brandLocators": [
+        {
+          "htmlLine": 1143,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01084",
+      "brandRef": "5131-PE100T",
+      "target": "GPVI",
+      "stagoClone": "1G5",
+      "brandClone": "1G5",
+      "form": "PE",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_exact_normalized_clone_form",
+      "brandLocators": [
+        {
+          "htmlLine": 1147,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01006",
+      "brandRef": "5010-P100T",
+      "target": "CD146",
+      "stagoClone": "COM3D9",
+      "brandClone": "COM3D9",
+      "form": "purified",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_exact_normalized_clone_form",
+      "brandLocators": [
+        {
+          "htmlLine": 777,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01007",
+      "brandRef": "5020-P100T",
+      "target": "CD146",
+      "stagoClone": "COM2F6",
+      "brandClone": "2F6",
+      "form": "purified",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_clone_string_difference",
+      "brandLocators": [
+        {
+          "htmlLine": 769,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01008",
+      "brandRef": "5030-P100T",
+      "target": "CD146",
+      "stagoClone": "COM5G6",
+      "brandClone": "5G6",
+      "form": "purified",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_clone_string_difference",
+      "brandLocators": [
+        {
+          "htmlLine": 761,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01148",
+      "brandRef": "5040-P",
+      "target": "CD146",
+      "stagoClone": "COM7A4",
+      "brandClone": "COM 7A4",
+      "form": "purified",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_exact_normalized_clone_form",
+      "brandLocators": [
+        {
+          "htmlLine": 745,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01010",
+      "brandRef": "5040-F100T",
+      "target": "CD146",
+      "stagoClone": "COM7A4",
+      "brandClone": "COM 7A4",
+      "form": "FITC",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_exact_normalized_clone_form",
+      "brandLocators": [
+        {
+          "htmlLine": 749,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01009",
+      "brandRef": "5040-B100T",
+      "target": "CD146",
+      "stagoClone": "COM7A4",
+      "brandClone": "COM 7A4",
+      "form": "biotin",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_exact_normalized_clone_form",
+      "brandLocators": [
+        {
+          "htmlLine": 753,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01149",
+      "brandRef": "5050-P",
+      "target": "CD146",
+      "stagoClone": "S ENDO 1",
+      "brandClone": "F4-35H7 (S-Endo 1)",
+      "form": "purified",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_explicit_clone_alias_candidate",
+      "brandLocators": [
+        {
+          "htmlLine": 765,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01013",
+      "brandRef": "5050-F100T",
+      "target": "CD146",
+      "stagoClone": "S ENDO 1",
+      "brandClone": "F4-35H7 (S-Endo 1)",
+      "form": "FITC",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_explicit_clone_alias_candidate",
+      "brandLocators": [
+        {
+          "htmlLine": 773,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01015",
+      "brandRef": "5050-PE100T",
+      "target": "CD146",
+      "stagoClone": "S ENDO 1",
+      "brandClone": "F4-35H7 (S-Endo 1)",
+      "form": "PE",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_explicit_clone_alias_candidate",
+      "brandLocators": [
+        {
+          "htmlLine": 785,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01012",
+      "brandRef": "5050-B100T",
+      "target": "CD146",
+      "stagoClone": "S ENDO 1",
+      "brandClone": "F4-35H7 (S-Endo 1)",
+      "form": "biotin",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_explicit_clone_alias_candidate",
+      "brandLocators": [
+        {
+          "htmlLine": 781,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01019",
+      "brandRef": "5108-P",
+      "target": "IgG1",
+      "stagoClone": "2DNP2H11",
+      "brandClone": "2DNP2H11/2H12",
+      "form": "purified",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_multiple_clone_notation",
+      "brandLocators": [
+        {
+          "htmlLine": 711,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01018",
+      "brandRef": "5108-F100T",
+      "target": "IgG1",
+      "stagoClone": "2DNP2H11",
+      "brandClone": "2DNP2H11/2H12",
+      "form": "FITC",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_multiple_clone_notation",
+      "brandLocators": [
+        {
+          "htmlLine": 719,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01020",
+      "brandRef": "5108-PE100T",
+      "target": "IgG1",
+      "stagoClone": "2DNP2H11",
+      "brandClone": "2DNP2H11/2H12",
+      "form": "PE",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_multiple_clone_notation",
+      "brandLocators": [
+        {
+          "htmlLine": 703,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01038",
+      "brandRef": "5127-P",
+      "target": "IgG2a",
+      "stagoClone": "2DNP16C12",
+      "brandClone": "2DNP16C12",
+      "form": "purified",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_exact_normalized_clone_form",
+      "brandLocators": [
+        {
+          "htmlLine": 707,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01037",
+      "brandRef": "5127-F100T",
+      "target": "IgG2a",
+      "stagoClone": "2DNP16C12",
+      "brandClone": "2DNP16C12",
+      "form": "FITC",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_exact_normalized_clone_form",
+      "brandLocators": [
+        {
+          "htmlLine": 715,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01039",
+      "brandRef": "5127-PE100T",
+      "target": "IgG2a",
+      "stagoClone": "2DNP16C12",
+      "brandClone": "2DNP16C12",
+      "form": "PE",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_exact_normalized_clone_form",
+      "brandLocators": [
+        {
+          "htmlLine": 699,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01035",
+      "brandRef": "5117-P",
+      "target": "IgG2b",
+      "stagoClone": "2DNP14G5",
+      "brandClone": "2DNP14G5",
+      "form": "purified",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_exact_normalized_clone_form",
+      "brandLocators": [
+        {
+          "htmlLine": 727,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01034",
+      "brandRef": "5117-F100T",
+      "target": "IgG2b",
+      "stagoClone": "2DNP14G5",
+      "brandClone": "2DNP14G5",
+      "form": "FITC",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_exact_normalized_clone_form",
+      "brandLocators": [
+        {
+          "htmlLine": 731,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    },
+    {
+      "stagoRef": "01036",
+      "brandRef": "5117-PE100T",
+      "target": "IgG2b",
+      "stagoClone": "2DNP14G5",
+      "brandClone": "2DNP14G5",
+      "form": "PE",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate",
+      "disposition": "held_exact_normalized_clone_form",
+      "brandLocators": [
+        {
+          "htmlLine": 723,
+          "element": "li"
+        }
+      ],
+      "dualCodeWitnesses": [],
+      "publicationStatus": "held",
+      "commercialIdentity": "unresolved"
+    }
+  ],
+  "brandReverse": [
+    {
+      "brandRef": "7008",
+      "disposition": "held_name_candidate",
+      "stagoRef": "00418"
+    },
+    {
+      "brandRef": "7014",
+      "disposition": "held_name_candidate",
+      "stagoRef": "00449"
+    },
+    {
+      "brandRef": "7502",
+      "disposition": "held_name_candidate",
+      "stagoRef": "01076"
+    },
+    {
+      "brandRef": "CP068",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "7004",
+      "disposition": "held_name_candidate",
+      "stagoRef": "00111"
+    },
+    {
+      "brandRef": "7005",
+      "disposition": "held_name_candidate",
+      "stagoRef": "00452"
+    },
+    {
+      "brandRef": "7804",
+      "disposition": "held_name_candidate",
+      "stagoRef": "01169"
+    },
+    {
+      "brandRef": "7803",
+      "disposition": "held_name_candidate",
+      "stagoRef": "01078"
+    },
+    {
+      "brandRef": "7501",
+      "disposition": "held_name_candidate",
+      "stagoRef": "01004"
+    },
+    {
+      "brandRef": "7503",
+      "disposition": "held_name_candidate",
+      "stagoRef": "01514"
+    },
+    {
+      "brandRef": "7802",
+      "disposition": "held_name_candidate",
+      "stagoRef": "01077"
+    },
+    {
+      "brandRef": "7801",
+      "disposition": "held_name_candidate",
+      "stagoRef": "00420"
+    },
+    {
+      "brandRef": "CP010",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "7011",
+      "disposition": "held_name_candidate",
+      "stagoRef": "00457"
+    },
+    {
+      "brandRef": "CP011",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "CP051",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "7301",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5112-F100T",
+      "disposition": "held_exact_normalized_clone_form",
+      "stagoRef": "01024"
+    },
+    {
+      "brandRef": "5112-PE100T",
+      "disposition": "held_exact_normalized_clone_form",
+      "stagoRef": "01026"
+    },
+    {
+      "brandRef": "5112-P",
+      "disposition": "held_exact_normalized_clone_form",
+      "stagoRef": "01025"
+    },
+    {
+      "brandRef": "5125-F100T",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5125-P",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5125-PE100T",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5127-PE100T",
+      "disposition": "held_exact_normalized_clone_form",
+      "stagoRef": "01039"
+    },
+    {
+      "brandRef": "5108-PE100T",
+      "disposition": "held_multiple_clone_notation",
+      "stagoRef": "01020"
+    },
+    {
+      "brandRef": "5127-P",
+      "disposition": "held_exact_normalized_clone_form",
+      "stagoRef": "01038"
+    },
+    {
+      "brandRef": "5108-P",
+      "disposition": "held_multiple_clone_notation",
+      "stagoRef": "01019"
+    },
+    {
+      "brandRef": "5127-F100T",
+      "disposition": "held_exact_normalized_clone_form",
+      "stagoRef": "01037"
+    },
+    {
+      "brandRef": "5108-F100T",
+      "disposition": "held_multiple_clone_notation",
+      "stagoRef": "01018"
+    },
+    {
+      "brandRef": "5117-PE100T",
+      "disposition": "held_exact_normalized_clone_form",
+      "stagoRef": "01036"
+    },
+    {
+      "brandRef": "5117-P",
+      "disposition": "held_exact_normalized_clone_form",
+      "stagoRef": "01035"
+    },
+    {
+      "brandRef": "5117-F100T",
+      "disposition": "held_exact_normalized_clone_form",
+      "stagoRef": "01034"
+    },
+    {
+      "brandRef": "5040-P",
+      "disposition": "held_exact_normalized_clone_form",
+      "stagoRef": "01148"
+    },
+    {
+      "brandRef": "5040-F100T",
+      "disposition": "held_exact_normalized_clone_form",
+      "stagoRef": "01010"
+    },
+    {
+      "brandRef": "5040-B100T",
+      "disposition": "held_exact_normalized_clone_form",
+      "stagoRef": "01009"
+    },
+    {
+      "brandRef": "5129",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5030-P100T",
+      "disposition": "held_clone_string_difference",
+      "stagoRef": "01008"
+    },
+    {
+      "brandRef": "5050-P",
+      "disposition": "held_explicit_clone_alias_candidate",
+      "stagoRef": "01149"
+    },
+    {
+      "brandRef": "5020-P100T",
+      "disposition": "held_clone_string_difference",
+      "stagoRef": "01007"
+    },
+    {
+      "brandRef": "5050-F100T",
+      "disposition": "held_explicit_clone_alias_candidate",
+      "stagoRef": "01013"
+    },
+    {
+      "brandRef": "5010-P100T",
+      "disposition": "held_exact_normalized_clone_form",
+      "stagoRef": "01006"
+    },
+    {
+      "brandRef": "5050-B100T",
+      "disposition": "held_explicit_clone_alias_candidate",
+      "stagoRef": "01012"
+    },
+    {
+      "brandRef": "5050-PE100T",
+      "disposition": "held_explicit_clone_alias_candidate",
+      "stagoRef": "01015"
+    },
+    {
+      "brandRef": "5101-P",
+      "disposition": "held_exact_normalized_clone_form",
+      "stagoRef": "01017"
+    },
+    {
+      "brandRef": "5101-F100T",
+      "disposition": "held_exact_normalized_clone_form",
+      "stagoRef": "01016"
+    },
+    {
+      "brandRef": "5110-P",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5220-P",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5100-PE100T",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5100-P",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5100-F100T",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5114-P",
+      "disposition": "held_exact_normalized_clone_form",
+      "stagoRef": "01031"
+    },
+    {
+      "brandRef": "5114-F100T",
+      "disposition": "held_exact_normalized_clone_form",
+      "stagoRef": "01030"
+    },
+    {
+      "brandRef": "5114-PE100T",
+      "disposition": "held_exact_normalized_clone_form",
+      "stagoRef": "01032"
+    },
+    {
+      "brandRef": "5540-P",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5540-F100T",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5540-PE100T",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5106-PE100T",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5106-P",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5113-PE100T",
+      "disposition": "held_exact_normalized_clone_form",
+      "stagoRef": "01029"
+    },
+    {
+      "brandRef": "5113-P",
+      "disposition": "held_exact_normalized_clone_form",
+      "stagoRef": "01028"
+    },
+    {
+      "brandRef": "5113-F100T",
+      "disposition": "held_exact_normalized_clone_form",
+      "stagoRef": "01027"
+    },
+    {
+      "brandRef": "5590-PE100T",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5590-P",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5590-F100T",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "6040-P50T",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5104-PE100T",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5104-P",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5104-F100T",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5451-P",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5105-PE100T",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5105-F100T",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5105-P",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5116-PE100T",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5116-P",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5126-P",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5550-F100T",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5550-P",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5550-PE100T",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5111-F100T",
+      "disposition": "held_exact_normalized_clone_form",
+      "stagoRef": "01021"
+    },
+    {
+      "brandRef": "5111-P",
+      "disposition": "held_exact_normalized_clone_form",
+      "stagoRef": "01022"
+    },
+    {
+      "brandRef": "5111-PE100T",
+      "disposition": "held_exact_normalized_clone_form",
+      "stagoRef": "01023"
+    },
+    {
+      "brandRef": "5450-PE100T",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5450-P",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5450-F100T",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5131-P",
+      "disposition": "held_exact_normalized_clone_form",
+      "stagoRef": "01083"
+    },
+    {
+      "brandRef": "5131-PE100T",
+      "disposition": "held_exact_normalized_clone_form",
+      "stagoRef": "01084"
+    },
+    {
+      "brandRef": "5130-PE100T",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5130-P",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5115-P",
+      "disposition": "held_exact_normalized_clone_form",
+      "stagoRef": "01033"
+    },
+    {
+      "brandRef": "5102-P",
+      "disposition": "held_no_candidate_in_selected_visual_pages",
+      "stagoRef": null
+    },
+    {
+      "brandRef": "5009-F100T",
+      "disposition": "held_missing_brand_clone",
+      "stagoRef": "01005"
+    }
+  ]
+}

@@ -1,0 +1,600 @@
+{
+  "schemaVersion": 1,
+  "scope": "Visually reviewed global Stago kit and antibody table rows paired with original-HTML-witnessed BioCytex publisher catalogue identifiers. Title/target/clone/form relationships remain candidates, not identical commercial variant, manufacturer, packaging or current authorization. No complete textual catalogue copies.",
+  "globalSource": {
+    "url": "https://www.stago.com/sites/default/files/2024-06/Stago-catalogue-2024-English-version.pdf",
+    "sha256": "e498639526bd79ea5fd3285b030ea8353657f8764cccc21af951102f96756953",
+    "receiptBlob": "04e46971cfd47c456c6da2ceb1fcaa44ba31d97e",
+    "reviewedPages": [
+      51,
+      63,
+      64,
+      66
+    ]
+  },
+  "brandSource": {
+    "url": "https://www.biocytex.com/products-services/catalogue/",
+    "sha256": "c5a042d581626adcbda9ebf2e1c85ff8a8916813cf038f1a3fb52ad04578ec27",
+    "receiptBlob": "7eaecd3f73a3634c0ea31a74827883148d82bf19",
+    "observedRefs": 91
+  },
+  "vietnamSource": {
+    "url": "https://vimda.moh.gov.vn/documents/10182/70498688/upload_00046786_1752121524173.pdf?fileId=70516871&version=1.0",
+    "seedBlob": "de4850234bdf1a73734f8dc0b978851b5ca313da",
+    "scope": "Indexed historical expired letter, original TLS verification failed; corroborating discovery only"
+  },
+  "pairs": [
+    {
+      "stagoRef": "00449",
+      "brandRef": "7014",
+      "name": "PLT VASP/P2Y12",
+      "pages": [
+        51
+      ],
+      "kind": "kit_name_candidate",
+      "qualification": "Matching short designations; package and intended-use/regulatory scope remain distinct."
+    },
+    {
+      "stagoRef": "01076",
+      "brandRef": "7502",
+      "name": "Cy-Quant VASP/P2Y12",
+      "pages": [
+        51
+      ],
+      "kind": "kit_name_candidate",
+      "qualification": "Matching short designations; package and intended-use/regulatory scope remain distinct."
+    },
+    {
+      "stagoRef": "00111",
+      "brandRef": "7004",
+      "name": "PLT GP Receptors",
+      "pages": [
+        51
+      ],
+      "kind": "kit_name_candidate",
+      "qualification": "Matching short designations; package and intended-use/regulatory scope remain distinct."
+    },
+    {
+      "stagoRef": "00452",
+      "brandRef": "7005",
+      "name": "Platelet PAIg",
+      "pages": [
+        51,
+        64
+      ],
+      "kind": "kit_name_candidate",
+      "qualification": "Matching short designations; package and intended-use/regulatory scope remain distinct."
+    },
+    {
+      "stagoRef": "00457",
+      "brandRef": "7011",
+      "name": "Platelet Calibrator",
+      "pages": [
+        51,
+        64
+      ],
+      "kind": "kit_name_candidate",
+      "qualification": "Matching short designations; package and intended-use/regulatory scope remain distinct."
+    },
+    {
+      "stagoRef": "00418",
+      "brandRef": "7008",
+      "name": "Platelet GP Screen",
+      "pages": [
+        51,
+        64
+      ],
+      "kind": "kit_name_candidate",
+      "qualification": "Matching short designations; package and intended-use/regulatory scope remain distinct."
+    },
+    {
+      "stagoRef": "00420",
+      "brandRef": "7801",
+      "name": "Megamix",
+      "pages": [
+        51,
+        64
+      ],
+      "kind": "kit_name_candidate",
+      "qualification": "Matching short designations; package and intended-use/regulatory scope remain distinct."
+    },
+    {
+      "stagoRef": "01077",
+      "brandRef": "7802",
+      "name": "Megamix-Plus FSC",
+      "pages": [
+        51,
+        64
+      ],
+      "kind": "kit_name_candidate",
+      "qualification": "Matching short designations; package and intended-use/regulatory scope remain distinct."
+    },
+    {
+      "stagoRef": "01078",
+      "brandRef": "7803",
+      "name": "Megamix-Plus SSC",
+      "pages": [
+        51,
+        64
+      ],
+      "kind": "kit_name_candidate",
+      "qualification": "Matching short designations; package and intended-use/regulatory scope remain distinct."
+    },
+    {
+      "stagoRef": "01169",
+      "brandRef": "7804",
+      "name": "MP-Count Beads",
+      "pages": [
+        51,
+        64
+      ],
+      "kind": "kit_name_candidate",
+      "qualification": "Matching short designations; package and intended-use/regulatory scope remain distinct."
+    },
+    {
+      "stagoRef": "01514",
+      "brandRef": "7503",
+      "name": "Cy-Quant MV/TF Activity",
+      "pages": [
+        51,
+        63
+      ],
+      "kind": "kit_name_candidate",
+      "qualification": "Matching short designations; package and intended-use/regulatory scope remain distinct."
+    },
+    {
+      "stagoRef": "01004",
+      "brandRef": "7501",
+      "name": "Cy-Quant ELISA sCD146",
+      "pages": [
+        63
+      ],
+      "kind": "kit_name_candidate",
+      "qualification": "Matching short designations; package and intended-use/regulatory scope remain distinct."
+    },
+    {
+      "stagoRef": "01033",
+      "brandRef": "5115-P",
+      "target": "CD32",
+      "stagoClone": "2B2",
+      "brandClone": "2B2",
+      "form": "purified",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01031",
+      "brandRef": "5114-P",
+      "target": "CD36",
+      "stagoClone": "10.5",
+      "brandClone": "10.5",
+      "form": "purified",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01030",
+      "brandRef": "5114-F100T",
+      "target": "CD36",
+      "stagoClone": "10.5",
+      "brandClone": "10.5",
+      "form": "FITC",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01032",
+      "brandRef": "5114-PE100T",
+      "target": "CD36",
+      "stagoClone": "10.5",
+      "brandClone": "10.5",
+      "form": "PE",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01025",
+      "brandRef": "5112-P",
+      "target": "CD41",
+      "stagoClone": "PL2 49",
+      "brandClone": "PL2-49",
+      "form": "purified",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01024",
+      "brandRef": "5112-F100T",
+      "target": "CD41",
+      "stagoClone": "PL2 49",
+      "brandClone": "PL2-49",
+      "form": "FITC",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01026",
+      "brandRef": "5112-PE100T",
+      "target": "CD41",
+      "stagoClone": "PL2 49",
+      "brandClone": "PL2-49",
+      "form": "PE",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01028",
+      "brandRef": "5113-P",
+      "target": "CD42b",
+      "stagoClone": "ALMA 19",
+      "brandClone": "ALMA 19",
+      "form": "purified",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01027",
+      "brandRef": "5113-F100T",
+      "target": "CD42b",
+      "stagoClone": "ALMA 19",
+      "brandClone": "ALMA 19",
+      "form": "FITC",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01029",
+      "brandRef": "5113-PE100T",
+      "target": "CD42b",
+      "stagoClone": "ALMA 19",
+      "brandClone": "ALMA 19",
+      "form": "PE",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01017",
+      "brandRef": "5101-P",
+      "target": "CD61",
+      "stagoClone": "4F8",
+      "brandClone": "4F8",
+      "form": "purified",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01016",
+      "brandRef": "5101-F100T",
+      "target": "CD61",
+      "stagoClone": "4F8",
+      "brandClone": "4F8",
+      "form": "FITC",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01022",
+      "brandRef": "5111-P",
+      "target": "CD62P",
+      "stagoClone": "LYP20",
+      "brandClone": "LYP20",
+      "form": "purified",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01021",
+      "brandRef": "5111-F100T",
+      "target": "CD62P",
+      "stagoClone": "LYP20",
+      "brandClone": "LYP20",
+      "form": "FITC",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01023",
+      "brandRef": "5111-PE100T",
+      "target": "CD62P",
+      "stagoClone": "LYP20",
+      "brandClone": "LYP20",
+      "form": "PE",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01005",
+      "brandRef": "5009-F100T",
+      "target": "Fibrinogen",
+      "stagoClone": "9F9",
+      "brandClone": null,
+      "form": "FITC",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01083",
+      "brandRef": "5131-P",
+      "target": "GPVI",
+      "stagoClone": "1G5",
+      "brandClone": "1G5",
+      "form": "purified",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01084",
+      "brandRef": "5131-PE100T",
+      "target": "GPVI",
+      "stagoClone": "1G5",
+      "brandClone": "1G5",
+      "form": "PE",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01006",
+      "brandRef": "5010-P100T",
+      "target": "CD146",
+      "stagoClone": "COM3D9",
+      "brandClone": "COM3D9",
+      "form": "purified",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01007",
+      "brandRef": "5020-P100T",
+      "target": "CD146",
+      "stagoClone": "COM2F6",
+      "brandClone": "2F6",
+      "form": "purified",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01008",
+      "brandRef": "5030-P100T",
+      "target": "CD146",
+      "stagoClone": "COM5G6",
+      "brandClone": "5G6",
+      "form": "purified",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01148",
+      "brandRef": "5040-P",
+      "target": "CD146",
+      "stagoClone": "COM7A4",
+      "brandClone": "COM 7A4",
+      "form": "purified",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01010",
+      "brandRef": "5040-F100T",
+      "target": "CD146",
+      "stagoClone": "COM7A4",
+      "brandClone": "COM 7A4",
+      "form": "FITC",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01009",
+      "brandRef": "5040-B100T",
+      "target": "CD146",
+      "stagoClone": "COM7A4",
+      "brandClone": "COM 7A4",
+      "form": "biotin",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01149",
+      "brandRef": "5050-P",
+      "target": "CD146",
+      "stagoClone": "S ENDO 1",
+      "brandClone": "F4-35H7 (S-Endo 1)",
+      "form": "purified",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01013",
+      "brandRef": "5050-F100T",
+      "target": "CD146",
+      "stagoClone": "S ENDO 1",
+      "brandClone": "F4-35H7 (S-Endo 1)",
+      "form": "FITC",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01015",
+      "brandRef": "5050-PE100T",
+      "target": "CD146",
+      "stagoClone": "S ENDO 1",
+      "brandClone": "F4-35H7 (S-Endo 1)",
+      "form": "PE",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01012",
+      "brandRef": "5050-B100T",
+      "target": "CD146",
+      "stagoClone": "S ENDO 1",
+      "brandClone": "F4-35H7 (S-Endo 1)",
+      "form": "biotin",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01019",
+      "brandRef": "5108-P",
+      "target": "IgG1",
+      "stagoClone": "2DNP2H11",
+      "brandClone": "2DNP2H11/2H12",
+      "form": "purified",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01018",
+      "brandRef": "5108-F100T",
+      "target": "IgG1",
+      "stagoClone": "2DNP2H11",
+      "brandClone": "2DNP2H11/2H12",
+      "form": "FITC",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01020",
+      "brandRef": "5108-PE100T",
+      "target": "IgG1",
+      "stagoClone": "2DNP2H11",
+      "brandClone": "2DNP2H11/2H12",
+      "form": "PE",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01038",
+      "brandRef": "5127-P",
+      "target": "IgG2a",
+      "stagoClone": "2DNP16C12",
+      "brandClone": "2DNP16C12",
+      "form": "purified",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01037",
+      "brandRef": "5127-F100T",
+      "target": "IgG2a",
+      "stagoClone": "2DNP16C12",
+      "brandClone": "2DNP16C12",
+      "form": "FITC",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01039",
+      "brandRef": "5127-PE100T",
+      "target": "IgG2a",
+      "stagoClone": "2DNP16C12",
+      "brandClone": "2DNP16C12",
+      "form": "PE",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01035",
+      "brandRef": "5117-P",
+      "target": "IgG2b",
+      "stagoClone": "2DNP14G5",
+      "brandClone": "2DNP14G5",
+      "form": "purified",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01034",
+      "brandRef": "5117-F100T",
+      "target": "IgG2b",
+      "stagoClone": "2DNP14G5",
+      "brandClone": "2DNP14G5",
+      "form": "FITC",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    },
+    {
+      "stagoRef": "01036",
+      "brandRef": "5117-PE100T",
+      "target": "IgG2b",
+      "stagoClone": "2DNP14G5",
+      "brandClone": "2DNP14G5",
+      "form": "PE",
+      "pages": [
+        66
+      ],
+      "kind": "antibody_target_clone_form_candidate"
+    }
+  ]
+}
