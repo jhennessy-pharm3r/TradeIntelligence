@@ -551,3 +551,107 @@ for(const width of [320,1440]){
     expect(errors).toEqual([]);
   });
 }
+
+for(const width of [320,1440]){
+  test(`${width}px Holding Groupe Diagnostic seat is an exact, offline administrative record only`,async({page,context},info)=>{
+    const outbound:string[]=[],errors:string[]=[];
+    page.on('pageerror',err=>errors.push(err.message));
+    await context.route('**/*',request=>{
+      const url=new URL(request.request().url());
+      if(url.hostname==='127.0.0.1')return request.continue();
+      outbound.push(url.href);return request.abort();
+    });
+    const siren='808514277',siret='80851427700017',name='HOLDING GROUPE DIAGNOSTIC';
+    const href=(q:string)=>'/#/organization?'+new URLSearchParams({q,country:'FR'});
+    await page.setViewportSize({width,height:900});
+    await page.goto('/#/organization?country=FR');
+    const reader=page.getByRole('region',{name:'French Sirene register evidence'});
+    const cohort=reader.getByRole('link',{name:`View ${name} registry evidence (SIREN ${siren})`,exact:true});
+    const rows=reader.getByRole('region',{name:'Selected establishment entries'});
+    const cards=rows.getByRole('article');
+    const snapshot=reader.getByRole('region',{name:'Register snapshot: 1 establishment record',exact:true});
+    await expect(cards).toHaveCount(13);
+    await expect(cohort).toHaveCount(1);
+    await context.setOffline(true);
+    await cohort.press('Enter');
+    await expect(page).toHaveURL(href(siren));
+    await expect(snapshot.getByRole('heading')).toBeFocused();
+    await expect(snapshot).toContainText(`1 administratively open · 0 administratively closed for SIREN ${siren} (${name})`);
+    await expect(snapshot).toContainText('Captured 2026-12-04 UTC');
+    await expect(snapshot).toContainText('not a count of physical sites or subsidiaries');
+    await expect(snapshot).toContainText('not commercial prospecting or solicitation');
+    await expect(snapshot).toContainText('Not included in published findings or exports');
+    await snapshot.getByText('Register snapshot dates and attribution',{exact:true}).press('Space');
+    const clock=(label:string)=>snapshot.locator('dt').filter({hasText:label}).locator('+ dd');
+    await expect(clock('DINUM index field (legal-unit result)')).toHaveText('2026-12-03T09:39:54');
+    await expect(clock('Insee legal-unit update field')).toHaveText('2025-12-06T10:37:55');
+    await expect(clock('RNE legal-unit update field')).toHaveText('2026-09-25T04:02:27');
+    await expect(snapshot).toContainText('opposition to commercial prospecting recorded in RNE');
+    await expect(snapshot).toContainText('the exact matched establishment records did not give update timestamps');
+    await snapshot.getByText('Audit source for '+siren,{exact:true}).press('Space');
+    await expect(snapshot).toContainText('c78ce9196df1b0939f31371f56a7c3ba9ef2c2ce0a430439063370536155859e');
+    await expect(reader.getByRole('link',{name:'Licence Ouverte 2.0 (new tab)',exact:true})).toHaveAttribute('href','https://www.data.gouv.fr/pages/legal/licences/etalab-2-0');
+    await expect(reader.getByRole('link',{name:'Insee Sirene dataset (new tab)',exact:true})).toHaveAttribute('href',/data\.gouv\.fr\/datasets\/base-sirene-/);
+    await expect(reader).not.toContainText(/Registered municipality|NAF 2008|NAF 2025|401011168|511603987|989844345|841025711/);
+    await snapshot.screenshot({path:info.outputPath('sirene-hgd-snapshot-'+width+'.png')});
+    await page.goBack();
+    await expect(cohort).toBeFocused();
+    await expect(cards).toHaveCount(13);
+    await page.goForward();
+    await expect(snapshot.getByRole('heading')).toBeFocused();
+
+    const link=rows.getByRole('link',{name:'View only SIRET '+siret,exact:true});
+    await link.press('Enter');
+    await expect(page).toHaveURL(href(siret));
+    const card=rows.getByRole('article',{name:'SIRET '+siret,exact:true});
+    await expect(card.getByRole('heading')).toBeFocused();
+    await expect(cards).toHaveCount(1);
+    await expect(card).toContainText('Registered seat');
+    await expect(card).toContainText('Administratively open (A)');
+    await expect(card.locator('time[datetime="2014-12-12"]')).toHaveCount(1);
+    await expect(card.getByText('Not supplied',{exact:true})).toBeVisible();
+    await card.getByText('Audit source for '+siret,{exact:true}).press('Space');
+    await expect(card).toContainText('/results/0/matching_etablissements/0');
+    await expect(card).toContainText('6da506a324ea21dbd8db85018ce6d9af28de2edd2c68901568fdc60f427b9c03');
+    await expect(card.getByRole('link')).toHaveCount(0);
+    await card.screenshot({path:info.outputPath('sirene-hgd-seat-'+width+'.png')});
+    await page.goBack();
+    await expect(link).toBeFocused();
+    await page.goForward();
+    await expect(card.getByRole('heading')).toBeFocused();
+
+    const search=page.getByRole('search').getByLabel('Search published evidence');
+    const query=async(q:string)=>{
+      await search.fill(q);await search.press('Enter');
+      await expect(page).toHaveURL(href(q));
+    };
+    for(const key of ['80851427700018','8085142770001','80851427','00017','HGD','HOLDING GROUPE','SIRET '+siret]){
+      await query(key);
+      await expect(card).toHaveCount(0);
+      await expect(snapshot).toHaveCount(0);
+    }
+    await query(name);
+    await expect(card).toHaveCount(1);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await page.evaluate(q=>{location.hash='/organization?q='+q;},siret);
+    await expect(card).toHaveCount(0);
+    await expect(reader.getByRole('link',{name:'View French Sirene evidence'})).toBeVisible();
+    await page.evaluate(q=>{location.hash='/organization?country=GB&q='+q;},siret);
+    await expect(reader).toHaveCount(0);
+    await page.evaluate(()=>{location.hash='/organization?geo=FR&at-atlas-layer=mapped-business-address&at-atlas-view=workspace';});
+    const atlas=page.getByRole('region',{name:'Global evidence atlas'});
+    const atlasTable=atlas.getByRole('table',{name:'Geography, role and source evidence'});
+    await expect(atlasTable.locator('tbody tr')).toHaveCount(2);
+    const atlasSearch=atlas.getByLabel('Search atlas evidence');
+    await atlasSearch.fill(siret);await atlasSearch.press('Enter');
+    await expect(atlasTable).toHaveCount(0);
+    await expect(atlas.locator('path[data-atlas-address]')).toHaveCount(0);
+    await context.setOffline(false);
+    await page.goto('/#/evidence?q='+siret+'&country=FR');
+    await expect(reader).toHaveCount(0);
+    await expect(page.getByRole('button',{name:/Download CSV/})).toBeDisabled();
+    await expect(page.getByRole('button',{name:/Download JSON/})).toBeDisabled();
+    expect(outbound).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+}

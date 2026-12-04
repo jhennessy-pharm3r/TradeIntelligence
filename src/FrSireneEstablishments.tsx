@@ -143,7 +143,7 @@ export function FrSireneEstablishments({route}:{route:Route}){
             {source!==snapshot.source&&<Capture source={snapshot.source} label={'Audit administrative state and dates for '+row.siret}/>}
           </article>;})}
         </section>
-        <p>{view.sources.source}, published by {view.sources.publisher}, reports Sirene data from {view.sources.registryProducer}. <a href={view.sources.sireneDataset} target="_blank" rel="noreferrer">{view.sources.sireneDataLicence} (new tab)</a>. Only selected registry facts are displayed, not the response bodies or directory pages.</p>
+        <p>{view.sources.source}, published by {view.sources.publisher}, reports Sirene data from {view.sources.registryProducer}. <a href={view.sources.sireneLicenceUrl??view.sources.sireneDataset} target="_blank" rel="noreferrer">{view.sources.sireneDataLicence} (new tab)</a>{view.sources.sireneLicenceUrl&&<> · <a href={view.sources.sireneDataset} target="_blank" rel="noreferrer">Insee Sirene dataset (new tab)</a></>}. Only selected registry facts are displayed, not the response bodies or directory pages.</p>
         {view.sources.downloadStartedUtc&&<p>For the legal unit and the three earlier establishment entries, exact original API bytes were hashed on two matching captures beginning {view.sources.downloadStartedUtc.map((date,i)=><span key={date}>{i?' and ':''}<time dateTime={date}>{date}</time></span>)}. The additional entry audits give their own original capture date and digest. Annuaire directory pages were checked in the official index only; their HTML was not captured or hashed.</p>}
       </>)}
   </section>;

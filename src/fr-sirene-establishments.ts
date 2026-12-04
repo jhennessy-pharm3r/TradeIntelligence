@@ -4,6 +4,7 @@ import denominator from '../lanes/c02-fr-sirene-denominator/receipt.json' with {
 import biocytex from './fr-sirene-biocytex.runtime.json' with {type:'json'};
 import agrobio from './fr-sirene-agrobio.runtime.json' with {type:'json'};
 import biocare from './fr-sirene-biocare.runtime.json' with {type:'json'};
+import hgd from './fr-sirene-hgd.runtime.json' with {type:'json'};
 import type {Route} from './model.ts';
 
 export function frSireneEvidenceMode(route:Route){
@@ -98,7 +99,7 @@ export function frSireneEvidence(route:Route){
 
 type ExactRegistryClocks={date_mise_a_jour:string;date_mise_a_jour_insee:string;date_mise_a_jour_rne:string};
 type ExactRegistryPacket={
-  schemaVersion:number;capturedOnUtc:string;dataset:string;apiAccessTerms:string;
+  schemaVersion:number;capturedOnUtc:string;dataset:string;apiAccessTerms:string;licenceUrl?:string;
   establishmentUpdateTimestampFromMatchingRecords:null;
   legalUnit:{siren:string;name:string;registryEstablishments:number;administrativelyOpen:number;administrativelyClosed:number;
     opposition_diffusion_commerciale:boolean;updateFieldsAsSupplied:ExactRegistryClocks};
@@ -111,7 +112,7 @@ type RegistryReader = {
   unitSource:FrSireneCapture;
   rows:Entry[];
   sources:{source:string;publisher:string;registryProducer:string;sireneDataLicence:string;sireneDataset:string;
-    nafEditionReference?:string;downloadStartedUtc?:readonly string[]};
+    sireneLicenceUrl?:string;nafEditionReference?:string;downloadStartedUtc?:readonly string[]};
   naf2025EditionFrom?:string;
   totals:{asOf:string;total:number;open:number;closed:number;source:FrSireneCapture;apiAccessTerms:string;
     legalUnitSourceFields:ExactRegistryClocks&{opposition_diffusion_commerciale:boolean}};
@@ -120,6 +121,7 @@ type RegistryReader = {
 function buildExactCohort(packet:ExactRegistryPacket,identity:{siren:string;name:string;seat:string;sirets:readonly string[]}){
   const {legalUnit:unit,establishments:records,originals,capturedOnUtc:asOf}=packet;
   if(packet.schemaVersion!==1||packet.establishmentUpdateTimestampFromMatchingRecords!==null||
+     (packet.licenceUrl!==undefined&&packet.licenceUrl!=='https://www.data.gouv.fr/pages/legal/licences/etalab-2-0')||
      unit.siren!==identity.siren||unit.name!==identity.name||typeof unit.opposition_diffusion_commerciale!=='boolean'||
      originals.length!==records.length+1||records.length!==identity.sirets.length)return;
   const pin=(key:string):FrSireneCapture|undefined=>{
@@ -153,7 +155,8 @@ function buildExactCohort(packet:ExactRegistryPacket,identity:{siren:string;name
   const view:RegistryReader={
     scope:'exact-keys',legalUnit:{siren:unit.siren,legalName:unit.name},unitSource,rows,
     sources:{source:'Recherche d’entreprises API',registryProducer:'Insee',publisher:'DINUM',
-      sireneDataLicence:'Licence Ouverte 2.0',sireneDataset:packet.dataset},
+      sireneDataLicence:'Licence Ouverte 2.0',sireneDataset:packet.dataset,
+      ...(packet.licenceUrl?{sireneLicenceUrl:packet.licenceUrl}:{})},
     totals:{asOf,total,open,closed,source:unitSource,apiAccessTerms:packet.apiAccessTerms,
       legalUnitSourceFields:{...unit.updateFieldsAsSupplied,opposition_diffusion_commerciale:unit.opposition_diffusion_commerciale}},
   };
@@ -167,6 +170,8 @@ const exactCohorts=[
     sirets:['30457843800018','30457843800026']}),
   buildExactCohort(biocare,{siren:'841025711',name:'STAGO BIOCARE',seat:'84102571100018',
     sirets:['84102571100018']}),
+  buildExactCohort(hgd,{siren:'808514277',name:'HOLDING GROUPE DIAGNOSTIC',seat:'80851427700017',
+    sirets:['80851427700017']}),
 ].filter((x):x is RegistryReader=>!!x);
 export const frSireneAdditionalLegalUnits=exactCohorts.map(({legalUnit})=>legalUnit);
 
