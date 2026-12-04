@@ -1,0 +1,1563 @@
+{
+  "schemaVersion": 1,
+  "directoryCommit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+  "directoryDate": "2026-11-30",
+  "receiptBlob": "79b9d17d6eb8f5e0cd02505744c38e1de6211fd9",
+  "archives": {
+    "pmn7680": {
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/pmn7680.zip",
+      "sha256": "aa3f7e33ae418f92520883ac77a8c72f81d2d71a9c8be001b75bcb68204038e0",
+      "member": "pmn7680.txt",
+      "memberDate": "2026-11-30",
+      "capturedOn": "2026-12-04",
+      "scannedLogicalRows": 10465
+    },
+    "pmn8185": {
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/pmn8185.zip",
+      "sha256": "71c599ca35a2185366cedb99784487d84e71720f3f60218a427e7faacedfa5c1",
+      "member": "pmn8185.txt",
+      "memberDate": "2026-11-30",
+      "capturedOn": "2026-12-04",
+      "scannedLogicalRows": 19139
+    },
+    "pmn8690": {
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/pmn8690.zip",
+      "sha256": "0e66871f6194aef775ca75f16a69a403be7c74148218eb69413eca4a95541538",
+      "member": "pmn8690.txt",
+      "memberDate": "2026-11-30",
+      "capturedOn": "2026-12-04",
+      "scannedLogicalRows": 22557
+    },
+    "pmn9195": {
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/pmn9195.zip",
+      "sha256": "198544824c453a276eaeb24a1e812c864b9e0699bbe578126a4347a8f51df573",
+      "member": "pmn9195.txt",
+      "memberDate": "2026-11-30",
+      "capturedOn": "2026-12-04",
+      "scannedLogicalRows": 23316
+    },
+    "pmn96cur": {
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/pmn96cur.zip",
+      "sha256": "3c2819d5eb34fab0ac349e9816e4dcbc6f1a4b2533aae5d30c484bf358749db7",
+      "member": "pmn96cur.txt",
+      "memberDate": "2026-11-30",
+      "capturedOn": "2026-12-04",
+      "scannedLogicalRows": 101425
+    }
+  },
+  "rows": [
+    {
+      "recordNumber": 441,
+      "application": "K000527",
+      "applicant": "Sigma Diagnostics, Inc.",
+      "deviceName": "ACCUCLOT DRVVT SCREEN, CATALOG NO. A6094",
+      "decisionDate": "2000-04-07",
+      "decisionCode": "SESE",
+      "productCode": "GIR",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn96cur",
+      "listingIds": [
+        "registration-index-0314"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 442,
+      "application": "K000528",
+      "applicant": "Sigma Diagnostics, Inc.",
+      "deviceName": "ACCUCLOT DRVVT CONFIRM, CATALOG NO. A62119",
+      "decisionDate": "2000-04-07",
+      "decisionCode": "SESE",
+      "productCode": "GIR",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn96cur",
+      "listingIds": [
+        "registration-index-0313"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 2648,
+      "application": "K003267",
+      "applicant": "Sigma Diagnostics, Inc.",
+      "deviceName": "SIGMA DIAGNOSTICS AUTO D-DIMER, MODEL CRS126-A",
+      "decisionDate": "2001-03-15",
+      "decisionCode": "SESE",
+      "productCode": "DAP",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn96cur",
+      "listingIds": [
+        "registration-index-0319"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 2702,
+      "application": "K003328",
+      "applicant": "Sigma Diagnostics, Inc.",
+      "deviceName": "ACCUCLOT CONTROL I, MODEL A4089",
+      "decisionDate": "2001-03-01",
+      "decisionCode": "SESE",
+      "productCode": "GIZ",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn96cur",
+      "listingIds": [
+        "registration-index-0289"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 6274,
+      "application": "K013544",
+      "applicant": "Sigma Diagnostics, Inc.",
+      "deviceName": "SIGMA DIAGNOSTICS AUTO D-DIMER CONTROL, LEVEL 2, MODEL A8096",
+      "decisionDate": "2001-11-15",
+      "decisionCode": "SESE",
+      "productCode": "DAP",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn96cur",
+      "listingIds": [
+        "registration-index-0290",
+        "registration-index-0342",
+        "registration-index-0355"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 6275,
+      "application": "K013545",
+      "applicant": "Sigma Diagnostics, Inc.",
+      "deviceName": "SIGMA DIAGNOSTICS AUTO D-DIMER CONTROL, LEVEL 3, MODEL A8221",
+      "decisionDate": "2001-11-15",
+      "decisionCode": "SESE",
+      "productCode": "DAP",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn96cur",
+      "listingIds": [
+        "registration-index-0291",
+        "registration-index-0343",
+        "registration-index-0356"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 7858,
+      "application": "K021162",
+      "applicant": "Sigma Diagnostics, Inc.",
+      "deviceName": "AMAX DENSITY COAGULATION ANALYZER, AMAX DENSTINY COAGULATION ANALYZER-EU, AMAX DESTINY COAGULATION ANALYZER-REFURBISHED",
+      "decisionDate": "2002-08-30",
+      "decisionCode": "SESE",
+      "productCode": "JPA",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn96cur",
+      "listingIds": [
+        "registration-index-0143"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 29921,
+      "application": "K083896",
+      "applicant": "Trinity Biotech",
+      "deviceName": "DESTINY MAX COAGULATION ANALYZER",
+      "decisionDate": "2009-07-02",
+      "decisionCode": "SESE",
+      "productCode": "JPA",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn96cur",
+      "listingIds": [
+        "registration-index-0142"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 47186,
+      "application": "K142132",
+      "applicant": "Diagnostics Stago S.A.S.",
+      "deviceName": "POOL NORM",
+      "decisionDate": "2014-12-12",
+      "decisionCode": "SESE",
+      "productCode": "GGN",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn96cur",
+      "listingIds": [
+        "registration-index-0052",
+        "registration-index-0159"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 70570,
+      "application": "K220728",
+      "applicant": "Siemens Healthcare Diagnostics Products GmbH",
+      "deviceName": "vWF Ag",
+      "decisionDate": "2023-06-02",
+      "decisionCode": "SESE",
+      "productCode": "GGP",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn96cur",
+      "listingIds": [
+        "registration-index-0324"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 7251,
+      "application": "K792048",
+      "applicant": "Sherwood Medical Co.",
+      "deviceName": "LANCER COAGENT APTT KIT",
+      "decisionDate": "1979-11-05",
+      "decisionCode": "SESE",
+      "productCode": "GGW",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn7680",
+      "listingIds": [
+        "registration-index-0036",
+        "registration-index-0055",
+        "registration-index-0138",
+        "registration-index-0139",
+        "registration-index-0166"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 9430,
+      "application": "K832591",
+      "applicant": "Wellcome Diagnostics",
+      "deviceName": "DIACROM *PLG",
+      "decisionDate": "1983-11-21",
+      "decisionCode": "SESE",
+      "productCode": "DDX",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8185",
+      "listingIds": [
+        "registration-index-0102",
+        "registration-index-0230"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 9431,
+      "application": "K832592",
+      "applicant": "Wellcome Diagnostics",
+      "deviceName": "DIACROM * ATIII",
+      "decisionDate": "1983-09-29",
+      "decisionCode": "SESE",
+      "productCode": "JBQ",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8185",
+      "listingIds": [
+        "registration-index-0101",
+        "registration-index-0228",
+        "registration-index-0229"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 11443,
+      "application": "K840210",
+      "applicant": "Wellcome Diagnostics",
+      "deviceName": "REPTILASE-R HA35",
+      "decisionDate": "1984-04-23",
+      "decisionCode": "SESE",
+      "productCode": "JCO",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8185",
+      "listingIds": [
+        "registration-index-0100",
+        "registration-index-0227"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 11444,
+      "application": "K840211",
+      "applicant": "Wellcome Diagnostics",
+      "deviceName": "FIBRI-PREST AUTOMATE HA34",
+      "decisionDate": "1984-03-02",
+      "decisionCode": "SESE",
+      "productCode": "KQJ",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8185",
+      "listingIds": [
+        "registration-index-0049",
+        "registration-index-0069"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 230,
+      "application": "K854015",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "FS TEST KIT",
+      "decisionDate": "1986-03-06",
+      "decisionCode": "SESE",
+      "productCode": "JBN",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8690",
+      "listingIds": [
+        "registration-index-0040",
+        "registration-index-0041",
+        "registration-index-0120",
+        "registration-index-0146",
+        "registration-index-0147",
+        "registration-index-0283"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 231,
+      "application": "K854016",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "ASSERACHROM PROTEIN C KIT",
+      "decisionDate": "1986-01-03",
+      "decisionCode": "SESE",
+      "productCode": "JLA",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8690",
+      "listingIds": [
+        "registration-index-0031",
+        "registration-index-0131"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 316,
+      "application": "K854312",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "ASSERACHROM IX:AG",
+      "decisionDate": "1986-02-04",
+      "decisionCode": "SESE",
+      "productCode": "GGP",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8690",
+      "listingIds": [
+        "registration-index-0029",
+        "registration-index-0129"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 555,
+      "application": "K854762",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "HEPANORM CALIBRATION PLASMA SET",
+      "decisionDate": "1986-03-03",
+      "decisionCode": "SESE",
+      "productCode": "KFF",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8690",
+      "listingIds": [
+        "registration-index-0071",
+        "registration-index-0187"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 1248,
+      "application": "K860371",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "ASSERACHROM VWF KIT",
+      "decisionDate": "1986-04-04",
+      "decisionCode": "SESE",
+      "productCode": "GGP",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8690",
+      "listingIds": [
+        "registration-index-0034",
+        "registration-index-0134"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 1839,
+      "application": "K861079",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "STACLOT PROTEIN C TEST KIT",
+      "decisionDate": "1986-06-19",
+      "decisionCode": "SESE",
+      "productCode": "GGP",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8690",
+      "listingIds": [
+        "registration-index-0107",
+        "registration-index-0237",
+        "registration-index-0238"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 1925,
+      "application": "K861190",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "PTT  AUTOMATE TEST KIT",
+      "decisionDate": "1986-06-23",
+      "decisionCode": "SESE",
+      "productCode": "GGW",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8690",
+      "listingIds": [
+        "registration-index-0053",
+        "registration-index-0092",
+        "registration-index-0160",
+        "registration-index-0219"
+      ],
+      "htmlNameSpacingDifference": true
+    },
+    {
+      "recordNumber": 2725,
+      "application": "K862156",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "ASSERACHROM D-DI KIT",
+      "decisionDate": "1986-09-16",
+      "decisionCode": "SESE",
+      "productCode": "DAP",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8690",
+      "listingIds": [
+        "registration-index-0025",
+        "registration-index-0125"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 3256,
+      "application": "K862774",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "ASSERACHROM PF4 KIT",
+      "decisionDate": "1986-09-04",
+      "decisionCode": "SESE",
+      "productCode": "LCO",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8690",
+      "listingIds": [
+        "registration-index-0030",
+        "registration-index-0130"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 3257,
+      "application": "K862775",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "ASSERACHROM B-TG KIT",
+      "decisionDate": "1986-10-22",
+      "decisionCode": "SESE",
+      "productCode": "JBX",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8690",
+      "listingIds": [
+        "registration-index-0024",
+        "registration-index-0124"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 10609,
+      "application": "K881348",
+      "applicant": "Organon Teknika Corp.",
+      "deviceName": "VERIFY(R) REFERENCE PLASMA",
+      "decisionDate": "1988-05-02",
+      "decisionCode": "SESE",
+      "productCode": "GGN",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8690",
+      "listingIds": [
+        "registration-index-0286",
+        "registration-index-0353"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 11144,
+      "application": "K881999",
+      "applicant": "Organon Teknika Corp.",
+      "deviceName": "PLATELIN(R) EXCEL L",
+      "decisionDate": "1988-08-17",
+      "decisionCode": "SESE",
+      "productCode": "GIT",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8690",
+      "listingIds": [
+        "registration-index-0297",
+        "registration-index-0298",
+        "registration-index-0363",
+        "registration-index-0364"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 11303,
+      "application": "K882214",
+      "applicant": "Organon Teknika Corp.",
+      "deviceName": "SIMPLASTIN EXCEL S",
+      "decisionDate": "1988-07-01",
+      "decisionCode": "SESE",
+      "productCode": "GJS",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8690",
+      "listingIds": [
+        "registration-index-0315",
+        "registration-index-0316",
+        "registration-index-0381",
+        "registration-index-0382"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 13002,
+      "application": "K884384",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "THROMBIN-PREST REAGENT KIT",
+      "decisionDate": "1988-12-28",
+      "decisionCode": "SESE",
+      "productCode": "GJA",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8690",
+      "listingIds": [
+        "registration-index-0111",
+        "registration-index-0242",
+        "registration-index-0243"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 14081,
+      "application": "K890399",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "MODIFIED D-DI-TEST KIT",
+      "decisionDate": "1989-02-07",
+      "decisionCode": "SESE",
+      "productCode": "GHH",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8690",
+      "listingIds": [
+        "registration-index-0039",
+        "registration-index-0119",
+        "registration-index-0141",
+        "registration-index-0282"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 15892,
+      "application": "K892859",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "THE STAGO VIII DEFICIENT PLASMA KIT",
+      "decisionDate": "1989-06-23",
+      "decisionCode": "SESE",
+      "productCode": "GGP",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8690",
+      "listingIds": [
+        "registration-index-0065",
+        "registration-index-0178"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 16297,
+      "application": "K893523",
+      "applicant": "Medical Diagnostic Technologies, Inc.",
+      "deviceName": "FACTOR X DEFICIENT PLASMA",
+      "decisionDate": "1989-06-23",
+      "decisionCode": "SESE",
+      "productCode": "GJT",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8690",
+      "listingIds": [
+        "registration-index-0307",
+        "registration-index-0376"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 16298,
+      "application": "K893524",
+      "applicant": "Medical Diagnostic Technologies, Inc.",
+      "deviceName": "FACTOR IX DEFICIENT PLASMA",
+      "decisionDate": "1989-06-23",
+      "decisionCode": "SESE",
+      "productCode": "GJT",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8690",
+      "listingIds": [
+        "registration-index-0303",
+        "registration-index-0371"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 16299,
+      "application": "K893525",
+      "applicant": "Medical Diagnostic Technologies, Inc.",
+      "deviceName": "FACTOR VIII DEFICIENT PLASMA",
+      "decisionDate": "1989-06-23",
+      "decisionCode": "SESE",
+      "productCode": "GJT",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8690",
+      "listingIds": [
+        "registration-index-0306",
+        "registration-index-0375"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 16306,
+      "application": "K893533",
+      "applicant": "Medical Diagnostic Technologies, Inc.",
+      "deviceName": "FACTOR V DEFICIENT PLASMA",
+      "decisionDate": "1989-06-23",
+      "decisionCode": "SESE",
+      "productCode": "GJT",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8690",
+      "listingIds": [
+        "registration-index-0304",
+        "registration-index-0372"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 16307,
+      "application": "K893534",
+      "applicant": "Medical Diagnostic Technologies, Inc.",
+      "deviceName": "FACTOR XII DEFICIENT PLASMA",
+      "decisionDate": "1989-06-23",
+      "decisionCode": "SESE",
+      "productCode": "GJT",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8690",
+      "listingIds": [
+        "registration-index-0309",
+        "registration-index-0378"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 16308,
+      "application": "K893535",
+      "applicant": "Medical Diagnostic Technologies, Inc.",
+      "deviceName": "FACTOR VII DEFICIENT PLASMA",
+      "decisionDate": "1989-06-23",
+      "decisionCode": "SESE",
+      "productCode": "GJT",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8690",
+      "listingIds": [
+        "registration-index-0305",
+        "registration-index-0373",
+        "registration-index-0374"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 16309,
+      "application": "K893536",
+      "applicant": "Medical Diagnostic Technologies, Inc.",
+      "deviceName": "FACTOR XI DEFICIENT PLASMA",
+      "decisionDate": "1989-06-23",
+      "decisionCode": "SESE",
+      "productCode": "GJT",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8690",
+      "listingIds": [
+        "registration-index-0308",
+        "registration-index-0377"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 18229,
+      "application": "K896052",
+      "applicant": "Medical Diagnostic Technologies, Inc.",
+      "deviceName": "FIBRINOGEN ASSAY KIT",
+      "decisionDate": "1989-11-09",
+      "decisionCode": "SESE",
+      "productCode": "KQJ",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8690",
+      "listingIds": [
+        "registration-index-0317",
+        "registration-index-0383",
+        "registration-index-0384"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 19223,
+      "application": "K900133",
+      "applicant": "Medical Diagnostic Technologies, Inc.",
+      "deviceName": "FACTOR II DEFICIENT PLASMA",
+      "decisionDate": "1990-01-25",
+      "decisionCode": "SESE",
+      "productCode": "GJT",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8690",
+      "listingIds": [
+        "registration-index-0302",
+        "registration-index-0370"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 19738,
+      "application": "K900792",
+      "applicant": "Medical Diagnostic Technologies, Inc.",
+      "deviceName": "RISTOCETIN",
+      "decisionDate": "1990-03-27",
+      "decisionCode": "SESE",
+      "productCode": "GHR",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8690",
+      "listingIds": [
+        "registration-index-0163",
+        "registration-index-0346"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 22079,
+      "application": "K904073",
+      "applicant": "Medi-Tech, Inc.",
+      "deviceName": "COAGULATION REFERENCE PLASMA, ABNORMAL",
+      "decisionDate": "1990-10-22",
+      "decisionCode": "SESE",
+      "productCode": "GGC",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8690",
+      "listingIds": [
+        "registration-index-0288",
+        "registration-index-0354"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 22209,
+      "application": "K904297",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "ST-4 COAGULATION INSTRUMENT",
+      "decisionDate": "1990-11-13",
+      "decisionCode": "SESE",
+      "productCode": "GKP",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn8690",
+      "listingIds": [
+        "registration-index-0002",
+        "registration-index-0165"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 693,
+      "application": "K905110",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "LIATEST(R) AT III TEST KIT",
+      "decisionDate": "1991-01-24",
+      "decisionCode": "SESE",
+      "productCode": "JBQ",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0050",
+        "registration-index-0156"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 3156,
+      "application": "K912468",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "LIATEST PROTEIN S KIT",
+      "decisionDate": "1991-10-02",
+      "decisionCode": "SESE",
+      "productCode": "GGP",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0051",
+        "registration-index-0157"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 3910,
+      "application": "K913424",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "STACLOT(R) PROTEIN S TEST KIT",
+      "decisionDate": "1991-10-08",
+      "decisionCode": "SESE",
+      "productCode": "GGP",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0108",
+        "registration-index-0239"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 6259,
+      "application": "K920668",
+      "applicant": "Biopool AB",
+      "deviceName": "MINUTEX D-DIMER LATEX TEST",
+      "decisionDate": "1992-10-16",
+      "decisionCode": "SESE",
+      "productCode": "GHH",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0318"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 6471,
+      "application": "K920943",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "FDP PLASMA TEST KIT",
+      "decisionDate": "1992-07-13",
+      "decisionCode": "SESE",
+      "productCode": "DAP",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0044",
+        "registration-index-0046",
+        "registration-index-0048",
+        "registration-index-0148",
+        "registration-index-0149",
+        "registration-index-0150"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 6789,
+      "application": "K921396",
+      "applicant": "Organon Teknika Corp.",
+      "deviceName": "PLATELIN L",
+      "decisionDate": "1992-10-19",
+      "decisionCode": "SESE",
+      "productCode": "GFO",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0299",
+        "registration-index-0300",
+        "registration-index-0365",
+        "registration-index-0366"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 6996,
+      "application": "K921684",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "PTT-LA TEST KIT",
+      "decisionDate": "1992-06-09",
+      "decisionCode": "SESE",
+      "productCode": "GGW",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0054",
+        "registration-index-0161"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 7231,
+      "application": "K922021",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "UNICALIBRATOR KIT",
+      "decisionDate": "1992-06-09",
+      "decisionCode": "SESE",
+      "productCode": "GIZ",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0112",
+        "registration-index-0121",
+        "registration-index-0244",
+        "registration-index-0322"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 7244,
+      "application": "K922040",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "NEOPLASTINE CI PLUS",
+      "decisionDate": "1992-06-23",
+      "decisionCode": "SESE",
+      "productCode": "GJS",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0090",
+        "registration-index-0212",
+        "registration-index-0213"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 7331,
+      "application": "K922156",
+      "applicant": "Gradipore , Ltd.",
+      "deviceName": "LUCOR CONFIRMATORY REAGENT",
+      "decisionDate": "1993-04-06",
+      "decisionCode": "SESE",
+      "productCode": "GIR",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0330"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 7347,
+      "application": "K922174",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "COAG-CONTROL [N] KIT",
+      "decisionDate": "1992-10-26",
+      "decisionCode": "SESE",
+      "productCode": "GGN",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0037"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 7465,
+      "application": "K922326",
+      "applicant": "Graoipore , Ltd.",
+      "deviceName": "LUPO-TEST REGEANT",
+      "decisionDate": "1993-04-06",
+      "decisionCode": "SESE",
+      "productCode": "GIR",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0331"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 7646,
+      "application": "K922565",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "NEOPLASTINE(R) CI KIT",
+      "decisionDate": "1992-12-07",
+      "decisionCode": "SESE",
+      "productCode": "GJS",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0089"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 8542,
+      "application": "K923731",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "STACLOT LA TEST KIT",
+      "decisionDate": "1992-12-23",
+      "decisionCode": "SESE",
+      "productCode": "GFO",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0115",
+        "registration-index-0116",
+        "registration-index-0278",
+        "registration-index-0279"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 9811,
+      "application": "K925433",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "THE STACHROM HEPARIN ASSAY KIT",
+      "decisionDate": "1995-05-23",
+      "decisionCode": "SESE",
+      "productCode": "KFF",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0114",
+        "registration-index-0276"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 11320,
+      "application": "K930849",
+      "applicant": "Organon Teknika Corp.",
+      "deviceName": "VERIFY REFERENCE PLASMA AND MDA VERIFY REF. PLASMA",
+      "decisionDate": "1993-04-20",
+      "decisionCode": "SESE",
+      "productCode": "JPA",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0287",
+        "registration-index-0352"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 11366,
+      "application": "K930923",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "COAG-CONTROL",
+      "decisionDate": "1993-04-27",
+      "decisionCode": "SESE",
+      "productCode": "GGC",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0038"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 12114,
+      "application": "K931906",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "NEW STACHROM PROTEIN C TEST KIT",
+      "decisionDate": "1993-11-05",
+      "decisionCode": "SESE",
+      "productCode": "GGP",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0103",
+        "registration-index-0231"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 13265,
+      "application": "K933432",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "STAGO FACTOR IX-DEFICIENT PLASMA",
+      "decisionDate": "1993-11-15",
+      "decisionCode": "SESE",
+      "productCode": "GJT",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0061",
+        "registration-index-0174"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 13270,
+      "application": "K933438",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "STAGO FACTOR XII-DEFICIENT PLASMA",
+      "decisionDate": "1993-10-27",
+      "decisionCode": "SESE",
+      "productCode": "GJT",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0068",
+        "registration-index-0181"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 13271,
+      "application": "K933440",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "STAGO FACTOR VII-DEFICIENT PLASMA",
+      "decisionDate": "1993-10-27",
+      "decisionCode": "SESE",
+      "productCode": "GJT",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0064",
+        "registration-index-0177"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 13272,
+      "application": "K933441",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "STAGO FACTOR X-DEFICIENT PLASMA",
+      "decisionDate": "1993-10-27",
+      "decisionCode": "SESE",
+      "productCode": "GJT",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0066",
+        "registration-index-0179"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 13274,
+      "application": "K933444",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "STAGO FACTOR XI-DEFICIENT PLASMA",
+      "decisionDate": "1993-10-27",
+      "decisionCode": "SESE",
+      "productCode": "GJT",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0067",
+        "registration-index-0180"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 14134,
+      "application": "K934584",
+      "applicant": "Meditech, Inc.",
+      "deviceName": "SPECTROLYSE FACTOR VII:C",
+      "decisionDate": "1993-12-06",
+      "decisionCode": "SESE",
+      "productCode": "GGP",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0296",
+        "registration-index-0362"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 14153,
+      "application": "K934605",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "STAGO FACTOR V-DEFICIENT PLASMA",
+      "decisionDate": "1994-03-01",
+      "decisionCode": "SESE",
+      "productCode": "GJT",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0063",
+        "registration-index-0175"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 14154,
+      "application": "K934606",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "STAGO FACTOR II-DEFICIENT PLASMA",
+      "decisionDate": "1994-03-01",
+      "decisionCode": "SESE",
+      "productCode": "GJT",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0060",
+        "registration-index-0172"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 14641,
+      "application": "K935308",
+      "applicant": "Sigma Diagnostics, Inc.",
+      "deviceName": "ACCUCOLOR(TM) ANTITHROMBIN III CHROMOGENIC ASSAY",
+      "decisionDate": "1994-05-17",
+      "decisionCode": "SESE",
+      "productCode": "JBQ",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0293",
+        "registration-index-0361"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 17966,
+      "application": "K943514",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "THE HEPANORM HBPM/LMWH KIT",
+      "decisionDate": "1995-09-26",
+      "decisionCode": "SESK",
+      "productCode": "KFF",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0072",
+        "registration-index-0188"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 17969,
+      "application": "K943517",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "STACLOT HEPARIN TEST KIT",
+      "decisionDate": "1995-05-11",
+      "decisionCode": "SESE",
+      "productCode": "KFF",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0106",
+        "registration-index-0236"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 17970,
+      "application": "K943518",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "STA SYSTEM CONTROL [N] + [P] KIT",
+      "decisionDate": "1995-03-21",
+      "decisionCode": "SESE",
+      "productCode": "GGN",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0109",
+        "registration-index-0117",
+        "registration-index-0240",
+        "registration-index-0280"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 17971,
+      "application": "K943519",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "HBPM/LMWH CONTROL KIT",
+      "decisionDate": "1995-09-26",
+      "decisionCode": "SESK",
+      "productCode": "KFF",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0070",
+        "registration-index-0186"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 17972,
+      "application": "K943520",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "HEPARIN CONTROL KIT",
+      "decisionDate": "1995-09-26",
+      "decisionCode": "SESK",
+      "productCode": "KFF",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0073",
+        "registration-index-0189"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 22823,
+      "application": "K954017",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "ASSERACHROM FREE PROTEIN S KIT",
+      "decisionDate": "1995-11-13",
+      "decisionCode": "SESE",
+      "productCode": "GGP",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0027",
+        "registration-index-0126"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 22835,
+      "application": "K954040",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "ASSERACHROM TOTAL PROTEIN S KIT",
+      "decisionDate": "1995-11-13",
+      "decisionCode": "SESE",
+      "productCode": "GGP",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn9195",
+      "listingIds": [
+        "registration-index-0032",
+        "registration-index-0132"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 85829,
+      "application": "K955724",
+      "applicant": "Sigma Diagnostics, Inc.",
+      "deviceName": "KC 1A COAGULATION ANALYZER/SET",
+      "decisionDate": "1996-03-12",
+      "decisionCode": "SESE",
+      "productCode": "JPA",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn96cur",
+      "listingIds": [
+        "registration-index-0154"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 85838,
+      "application": "K955735",
+      "applicant": "Sigma Diagnostics, Inc.",
+      "deviceName": "KC 4A MICRO COAGULATION ANALYZER SET/SYSTEM",
+      "decisionDate": "1996-03-11",
+      "decisionCode": "SESE",
+      "productCode": "JPA",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn96cur",
+      "listingIds": [
+        "registration-index-0155"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 86365,
+      "application": "K960438",
+      "applicant": "Medical Diagnostic Technologies, Inc.",
+      "deviceName": "TINTELIZE PAI-1 KIT",
+      "decisionDate": "1996-06-05",
+      "decisionCode": "SESE",
+      "productCode": "GGP",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn96cur",
+      "listingIds": [
+        "registration-index-0321",
+        "registration-index-0386"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 86683,
+      "application": "K960871",
+      "applicant": "Medical Diagnostic Technologies, Inc.",
+      "deviceName": "SPECTROLYSE ANTITHROMBIN III (ANTI-XA)",
+      "decisionDate": "1996-08-14",
+      "decisionCode": "SESE",
+      "productCode": "JBQ",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn96cur",
+      "listingIds": [
+        "registration-index-0295"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 87078,
+      "application": "K961370",
+      "applicant": "Medical Diagnostic Technologies, Inc.",
+      "deviceName": "LA POSITIVE CONTROL PLASMA",
+      "decisionDate": "1996-05-24",
+      "decisionCode": "SESE",
+      "productCode": "GGC",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn96cur",
+      "listingIds": [
+        "registration-index-0292"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 87261,
+      "application": "K961579",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "STA COMPACT AUTOMATED MULTI-PARAMETRIC ANALYZER",
+      "decisionDate": "1996-07-10",
+      "decisionCode": "SESE",
+      "productCode": "GKP",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn96cur",
+      "listingIds": [
+        "registration-index-0009",
+        "registration-index-0012"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 88143,
+      "application": "K962671",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "STA-VWF CALIBRATOR KIT",
+      "decisionDate": "1996-09-13",
+      "decisionCode": "SESE",
+      "productCode": "GJT",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn96cur",
+      "listingIds": [
+        "registration-index-0113",
+        "registration-index-0245"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 88147,
+      "application": "K962675",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "STA - LIATEST VWF TEST KIT",
+      "decisionDate": "1996-10-25",
+      "decisionCode": "SESE",
+      "productCode": "GJT",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn96cur",
+      "listingIds": [
+        "registration-index-0082",
+        "registration-index-0202"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 88510,
+      "application": "K963106",
+      "applicant": "Medical Diagnostic Technologies, Inc.",
+      "deviceName": "CHROMOLIZE PAI-1 KIT",
+      "decisionDate": "1996-11-18",
+      "decisionCode": "SESE",
+      "productCode": "GGP",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn96cur",
+      "listingIds": [
+        "registration-index-0320",
+        "registration-index-0385"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 89833,
+      "application": "K964716",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "STA LIATEST CONTROL [N]+[P] KIT",
+      "decisionDate": "1997-06-26",
+      "decisionCode": "SESE",
+      "productCode": "GGN",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn96cur",
+      "listingIds": [
+        "registration-index-0078",
+        "registration-index-0195"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 89841,
+      "application": "K964728",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "STA-LIATEST D-DI TEST KIT",
+      "decisionDate": "1997-06-26",
+      "decisionCode": "SESE",
+      "productCode": "DAP",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn96cur",
+      "listingIds": [
+        "registration-index-0080",
+        "registration-index-0197"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 91513,
+      "application": "K971519",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "ASSERACHROM TPA TEST KIT",
+      "decisionDate": "1997-08-19",
+      "decisionCode": "SESE",
+      "productCode": "GGP",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn96cur",
+      "listingIds": [
+        "registration-index-0033",
+        "registration-index-0133"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 91790,
+      "application": "K971858",
+      "applicant": "Sigma Diagnostics, Inc.",
+      "deviceName": "SIGMA DIAGNOSTICS FIBRINOGEN KIT (886A/887A)",
+      "decisionDate": "1997-10-09",
+      "decisionCode": "SESE",
+      "productCode": "KQJ",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn96cur",
+      "listingIds": [
+        "registration-index-0284",
+        "registration-index-0310",
+        "registration-index-0311",
+        "registration-index-0312",
+        "registration-index-0351",
+        "registration-index-0379",
+        "registration-index-0380"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 92023,
+      "application": "K972144",
+      "applicant": "Sigma Diagnostics, Inc.",
+      "deviceName": "SIGMA DIAGNOSTICS ACCUCOLOR ANTITHROMBIN III",
+      "decisionDate": "1997-07-25",
+      "decisionCode": "SESE",
+      "productCode": "JBQ",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn96cur",
+      "listingIds": [
+        "registration-index-0294",
+        "registration-index-0360"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 96887,
+      "application": "K983460",
+      "applicant": "American Bioproducts Co.",
+      "deviceName": "STAR AUTOMATED MULTI-PARAMETRIC ANALYZER",
+      "decisionDate": "1998-11-12",
+      "decisionCode": "SESE",
+      "productCode": "JPA",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn96cur",
+      "listingIds": [
+        "registration-index-0016",
+        "registration-index-0021",
+        "registration-index-0256",
+        "registration-index-0271"
+      ],
+      "htmlNameSpacingDifference": false
+    },
+    {
+      "recordNumber": 100519,
+      "application": "K993332",
+      "applicant": "Gradipore , Ltd.",
+      "deviceName": "GRADIPLASMA LA HIGH, GRADIPLASMA LA LOW MODELS LAHP-1, LAHP-05, LALP-1, LALP-05",
+      "decisionDate": "2000-02-16",
+      "decisionCode": "SESE",
+      "productCode": "GGC",
+      "submissionType": "Traditional",
+      "archivePartition": "pmn96cur",
+      "listingIds": [
+        "registration-index-0328",
+        "registration-index-0329"
+      ],
+      "htmlNameSpacingDifference": false
+    }
+  ]
+}

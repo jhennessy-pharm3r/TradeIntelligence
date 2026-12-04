@@ -1,3 +1,4 @@
+import {RecoveredFdaApplications} from './RecoveredFdaApplications';
 import {Fda510kTerminology} from './Fda510kTerminology';
 import {routeHref,type Route} from './model';
 import {fdaHistoricalEvidence,fdaHistoricalMode,type HistoricalDecision} from './fda-historical-decisions';
@@ -29,7 +30,7 @@ export function FdaHistoricalDecisionEvidence({route}:{route:Route}){
   const view=fdaHistoricalEvidence(route);
   const paired=view?.rows.filter(r=>r.source!==null)??[];
   const archived=view?.rows.filter(r=>r.source===null)??[];
-  return <section className="ledger" aria-labelledby="fda-historical-decisions">
+  return <><section className="ledger" aria-labelledby="fda-historical-decisions">
     <p className="kicker">SUPPORTING SOURCE EVIDENCE · NOT IN PUBLISHED COUNTS</p>
     <h2 id="fda-historical-decisions">{mode==='entry'?'Historical U.S. FDA decisions':'Selected historical FDA 510(k) decisions'}</h2>
     {mode==='entry'?<p>View selected historical 510(k) decisions and a separate De Novo decision. The two pathways are not combined.</p>:
@@ -67,5 +68,5 @@ export function FdaHistoricalDecisionEvidence({route}:{route:Route}){
         </section>}
       </>}
     </>)}
-  </section>;
+  </section><RecoveredFdaApplications route={route}/></>;
 }
