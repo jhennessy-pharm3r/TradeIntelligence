@@ -61,3 +61,44 @@ test('desktop keeps the complete vertical primary rail without shortcut scroll c
   await expect(page.getByRole('button',{name:/section shortcuts/})).toHaveCount(0);
   await expect(page.getByRole('combobox',{name:'Go to section'})).toHaveCount(0);
 });
+
+test('narrow native Back recovers when saved rail scroll is restored after route paint',async({page})=>{
+  await page.setViewportSize({width:320,height:900});
+  await page.goto('/#/trade');
+  const nav=page.getByRole('navigation',{name:'Main navigation',exact:true});
+  const trade=nav.getByRole('link',{name:'Global trade',exact:true});
+  const products=nav.getByRole('link',{name:'Products & materials',exact:true});
+  await expect(trade).toHaveAttribute('aria-current','page');
+  await products.press('Enter');
+  await expect(products).toHaveAttribute('aria-current','page');
+  await nav.evaluate(element=>{
+    const current=element.querySelector<HTMLElement>('a[aria-current]')!;
+    const bound=element.getBoundingClientRect();
+    // Model the saved rail position seen in Chromium after restoring keyboard
+    // focus: Products fully visible, but part of Global trade past the right edge.
+    const saved=element.scrollLeft+current.getBoundingClientRect().left-bound.left-52;
+    const observed=new MutationObserver(()=>{
+      const active=element.querySelector<HTMLAnchorElement>('a[aria-current]');
+      if(active?.hash!=='#/trade')return;
+      observed.disconnect();
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        element.scrollLeft=saved;
+        element.dataset.lateRestore=(active.getBoundingClientRect().right>element.getBoundingClientRect().right+1)?'clipped':'not-clipped';
+      }));
+    });
+    observed.observe(element,{attributes:true,subtree:true,attributeFilter:['aria-current']});
+  });
+  await page.goBack();
+  await expect(page).toHaveURL('/#/trade');
+  await expect(nav).toHaveAttribute('data-late-restore','clipped');
+  await expect.poll(()=>nav.evaluate(scan)).toMatchObject({leadingFragment:false,activeFits:true});
+  // Intentional browsing with the rail wheel must not spring back.
+  const box=(await nav.boundingBox())!;
+  const centered=(await nav.evaluate(scan)).left;
+  await page.mouse.move(box.x+box.width/2,box.y+box.height/2);
+  await page.mouse.wheel(229,0);
+  await expect.poll(async()=>(await nav.evaluate(scan)).left).toBeGreaterThan(centered+100);
+  await trade.evaluate(()=>new Promise<void>(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
+  expect((await nav.evaluate(scan)).left).toBeGreaterThan(centered+100);
+  await expect(page).toHaveURL('/#/trade');
+});

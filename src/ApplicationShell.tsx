@@ -47,8 +47,33 @@ function useCurrentNavVisibility(active:string,alignLeading=false){
       }
     };
     reveal();
-    const observer=new ResizeObserver(reveal);observer.observe(nav);
-    return()=>observer.disconnect();
+    let stopSettling=()=>{};
+    if(alignLeading&&getComputedStyle(nav).overflowX==='auto'&&nav.scrollWidth>nav.clientWidth){
+      // A browser can restore the focused link's saved horizontal scroll
+      // after Back has already painted. Correct one late change only.
+      const expected=nav.scrollLeft;
+      const controller=new AbortController();
+      const stop=()=>{controller.abort();window.clearTimeout(deadline);};
+      const deadline=window.setTimeout(stop,250);
+      stopSettling=stop;
+      nav.addEventListener('scroll',()=>{
+        if(Math.abs(nav.scrollLeft-expected)<=1)return;
+        stop();
+        reveal();
+      },{passive:true,signal:controller.signal});
+      for(const event of ['wheel','touchstart','pointerdown','keydown','click']){
+        nav.parentElement?.addEventListener(event,stop,{capture:true,passive:true,signal:controller.signal});
+      }
+    }
+    let width=nav.clientWidth;
+    const observer=new ResizeObserver(()=>{
+      if(alignLeading&&getComputedStyle(nav).overflowX==='auto'&&nav.clientWidth===width)return;
+      width=nav.clientWidth;
+      stopSettling();
+      reveal();
+    });
+    observer.observe(nav);
+    return()=>{stopSettling();observer.disconnect();};
   },[active,alignLeading]);
   return ref;
 }
