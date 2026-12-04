@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "scope": "Source-only continuation. Recovered exact public FDA detail fields corroborate a listed code, not current authorization, product equivalence, product composition, ownership or movement. No additions to the published site.",
+  "parentReceiptSha256": "27ee944fe0633241e41a050bdaa6133dabe9101ba4ffb87a3a6b20c53d90afd2",
+  "reviewStatus": "independent-original-byte-and-labeled-field-verification-passed",
+  "publishedSiteRowsAdded": 0,
+  "summary": {
+    "distinctListingReferences": 30,
+    "sourceDeclaredSubsequent": 28,
+    "heldNoDeclaredSubsequentField": 2
+  },
+  "parentDirectReceiptSha256": "74fb3cc88cfe5b73bd26d0ee1580e094e43be3d763bf61f0b4b3d72bf00d3766",
+  "recoveries": [
+    {
+      "application": "K061803",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K061803",
+      "sourceBytes": 39057,
+      "sourceSha256": "2a1a760d03eeecc934cf13963426c124252002e3968b1e56dcd31bd85dbdb829",
+      "observationDateUtc": "2026-12-04",
+      "decisionDate": "2006-07-28",
+      "primaryCode": "GGC",
+      "subsequentFieldPresent": false,
+      "subsequentCodes": [],
+      "locators": {
+        "applicationLine": 755,
+        "primaryCodeLine": 842,
+        "decisionDateLine": 881,
+        "subsequentCodesLine": null
+      }
+    },
+    {
+      "application": "K111822",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K111822",
+      "sourceBytes": 39829,
+      "sourceSha256": "d15ad108f3b88c5a1325458195168bcee648ecf51d7b40e9ea558d3f1dec2f7d",
+      "observationDateUtc": "2026-12-04",
+      "decisionDate": "2011-10-26",
+      "primaryCode": "KFF",
+      "subsequentFieldPresent": true,
+      "subsequentCodes": [
+        "GGN",
+        "JIS"
+      ],
+      "locators": {
+        "applicationLine": 755,
+        "primaryCodeLine": 850,
+        "decisionDateLine": 894,
+        "subsequentCodesLine": 865
+      }
+    }
+  ]
+}
