@@ -1,9 +1,10 @@
 import {useMemo,useState,type MouseEvent} from 'react';
-import {buildProduct360,linkLabels,nodeLabels,selectProduct360} from './product-360';
+import {buildProduct360,linkLabels,nodeLabels,selectProduct360,type Product360Graph} from './product-360';
 import type {Release,Route} from './model';
 import {useProductListingFocus} from './product-listing-focus';
 import {useAnalyticalHash} from './analytics/AnalyticalTable';
 import {portfolioIndex,productPortfolioHref,searchPortfolio,type PortfolioGroup} from './product-portfolio';
+import {hasInvestigationParameters,preserveInvestigationScope} from './stago-investigation-scope';
 import {SubsequentCodeSource} from './SubsequentCodeSource';
 import './product-portfolio.css';
 
@@ -17,7 +18,8 @@ function PortfolioBranch({group,route,hash,defaultOpen}:{group:PortfolioGroup;ro
     <summary>{group.label}</summary>
     <ul>
       {entries.map(({node,editionLabels})=>{
-        const anchor=productPortfolioHref(route,hash,node.identifier);
+        const base=productPortfolioHref(route,hash,node.identifier);
+        const anchor=hasInvestigationParameters(hash)?preserveInvestigationScope(hash,base)??hash:base;
         return <li key={node.id}><a className="portfolio-leaf" href={anchor}
           aria-current={current===node.identifier.toLowerCase()?'location':undefined}>
           <strong>{node.identifier}</strong>
@@ -31,8 +33,8 @@ function PortfolioBranch({group,route,hash,defaultOpen}:{group:PortfolioGroup;ro
   </details>;
 }
 
-export function Product360({release,route}:{release:Release;route:Route}){
-  const graph=useMemo(()=>buildProduct360(release),[release]);
+export function Product360({release,route,investigationGraph}:{release:Release;route:Route;investigationGraph?:Product360Graph}){
+  const graph=useMemo(()=>investigationGraph??buildProduct360(release),[release,investigationGraph]);
   const dossiers=useMemo(()=>selectProduct360(graph,route),[graph,route.page,route.q,route.jurisdiction,route.record]);
   const browse=useMemo(()=>portfolioIndex(graph,route.jurisdiction),[graph,route.jurisdiction]);
   const [query,setQuery]=useState('');
@@ -58,7 +60,7 @@ export function Product360({release,route}:{release:Release;route:Route}){
         {query&&<p className="portfolio-local-scope">This search narrows the tree only. Open a record to apply its exact identifier to this workspace.</p>}
         {results.length?results.map(group=><PortfolioBranch key={route.jurisdiction+':'+group.kind+':'+query}
           group={group} route={route} hash={hash} defaultOpen={!!query.trim()||(openCatalogue&&group.kind==='catalogue-ref')||group.entries.some(({node})=>node.identifier.toLowerCase()===route.q.trim().toLowerCase())}/>):
-          <p role="status">No tree entries match this search in the selected jurisdiction.</p>}
+          <p role="status">No tree entries match this search and selection.</p>}
       </nav>
       <div className="portfolio-dossier">
         {!dossiers.length? <div className="portfolio-empty">
@@ -66,7 +68,7 @@ export function Product360({release,route}:{release:Release;route:Route}){
           <h3>{search?'No exact dossier in view':'Choose a record to investigate'}</h3>
           {search?<p className="product-analytics-note"><strong>Product 360:</strong> No exact dossier matches this search with the current filters. Check the identifier or change the filters. Matching source records may still appear below.</p>:
             <p className="product-analytics-note"><strong>Product 360:</strong> Enter an exact catalogue REF, FDA application number, primary DI, registration identifier, listing reference token or FEI in the page search to follow its source records. Different identifiers are not assumed to represent the same product.</p>}
-          <p>The evidence table below lists the reviewed source records in the current workspace, even when no exact dossier can be opened.</p>
+          <p>{investigationGraph?'Only exact documented joins are shown below. Source-reader links open the record in its own view; Back returns to this selection.':'The evidence table below lists the reviewed source records in the current workspace, even when no exact dossier can be opened.'}</p>
         </div>:<section ref={panel} className="portfolio-records" aria-label="Product 360 source dossier">
           <header className="portfolio-records-heading">
             <p className="kicker">PRODUCT 360 · EXACT IDENTIFIER</p>

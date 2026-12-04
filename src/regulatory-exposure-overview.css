@@ -69,3 +69,12 @@
 .rex-historical-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
 .rex-source-control-note{color:#526d7a;font-size:.85rem}
 @media(max-width:420px){.rex-historical-family{padding:8px 9px}.rex-historical-family button{padding:5px 6px}}
+
+.rex-assessment-scope{display:grid;grid-template-columns:minmax(14rem,1fr) minmax(0,2fr);gap:7px 12px;align-items:center;border:1px solid #d5e1de;background:#f7fafb;border-radius:.6rem;margin:9px 0 0;padding:8px 11px}
+.rex-assessment-scope p{margin:0;color:#415e6a;font-size:.82rem;overflow-wrap:anywhere}
+.rex-assessment-scope p[role=alert]{margin-top:4px;color:#745126}
+.rex-assessment-scope p strong{color:#765011}
+.rex-assessment-scope .rex-textbutton{min-height:24px;font-size:.8rem}
+.rex-assessment-leads{margin-top:10px}
+.rex-assessment-leads .rex-source-list{max-height:24rem}
+@media(max-width:680px){.rex-assessment-scope{grid-template-columns:minmax(0,1fr);padding:7px 9px}}

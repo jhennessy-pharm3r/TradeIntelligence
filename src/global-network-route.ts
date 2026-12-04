@@ -1,12 +1,13 @@
 import {dashboardGeography} from './dashboard-route.ts';
 import {routeHref,type Route} from './model.ts';
 import {readNetworkFilters} from './product-network.ts';
+import {investigationKeys,readInvestigationScope,writeInvestigationScope,type InvestigationSelection} from './stago-investigation-scope.ts';
 
 export const globalNetworkPath='#/global-network';
 export const globalNetworkTitle='Global network';
-const scopeKeys=new Set(['q','country','geo']);
+const scopeKeys=new Set(['q','country','geo',...Object.values(investigationKeys)]);
 const blockedPath=globalNetworkPath+'?scope=unavailable';
-type NetworkScope={status:'valid';route:Route;geography:string}|{status:'blocked'};
+type NetworkScope={status:'valid';route:Route;geography:string;investigation?:InvestigationSelection}|{status:'blocked'};
 const knownRegion=(value:string)=>value!=='ZZ'&&dashboardGeography('#/overview?geo='+encodeURIComponent(value));
 
 export function readGlobalNetwork(hash:string):NetworkScope|null{
@@ -23,6 +24,8 @@ export function readGlobalNetwork(hash:string):NetworkScope|null{
   try{decodeURIComponent(raw);}catch{return {status:'blocked'};}
   const p=new URLSearchParams(raw);
   if([...p.keys()].some(k=>!scopeKeys.has(k)||p.getAll(k).length!==1))return {status:'blocked'};
+  const investigation=readInvestigationScope(hash);
+  if(investigation.status==='blocked')return {status:'blocked'};
   const country=p.get('country')??'';
   // At initial entry only the syntax is known. Once the validated release is
   // available, the shell reapplies D1's published-jurisdiction guard.
@@ -30,20 +33,21 @@ export function readGlobalNetwork(hash:string):NetworkScope|null{
   if(!filters||/[\p{Cc}\p{Cf}]/u.test(p.get('q')??''))return {status:'blocked'};
   const geography=knownRegion(p.get('geo')??'')||'';
   if(p.has('geo')&&!geography)return {status:'blocked'};
-  return {status:'valid',route:{page:'overview',...filters,record:''},geography};
+  return {status:'valid',route:{page:'overview',...filters,record:''},geography,...(investigation.status==='selected'?{investigation:investigation.selection}:{})};
 }
 
-export function globalNetworkHref(route:Pick<Route,'q'|'jurisdiction'>,geography:string){
+export function globalNetworkHref(route:Pick<Route,'q'|'jurisdiction'>,geography:string,investigation?:InvestigationSelection){
   const q=routeHref({...route,page:'overview',record:''}).slice('#/overview'.length);
-  const target=globalNetworkPath+q+(geography?(q?'&':'?')+'geo='+encodeURIComponent(geography):'');
-  return readGlobalNetwork(target)?.status==='valid'?target:blockedPath;
+  const base=globalNetworkPath+q+(geography?(q?'&':'?')+'geo='+encodeURIComponent(geography):'');
+  const target=investigation?writeInvestigationScope(base,investigation):base;
+  return target&&readGlobalNetwork(target)?.status==='valid'?target:blockedPath;
 }
 
 /** Leave other readers' specific selectors where they belong. If their shared
  * fields conflict, do not convert a first-picked value into a new graph scope. */
 export function globalNetworkEntryHref(hash:string){
   const source=readGlobalNetwork(hash);
-  if(source)return source.status==='valid'?globalNetworkHref(source.route,source.geography):blockedPath;
+  if(source)return source.status==='valid'?globalNetworkHref(source.route,source.geography,source.investigation):blockedPath;
   const index=hash.indexOf('?');
   if(index<0)return globalNetworkPath;
   const raw=hash.slice(index+1);
@@ -59,5 +63,5 @@ export function globalNetworkEntryHref(hash:string){
   const exact=readGlobalNetwork(globalNetworkPath+'?'+picked);
   if(exact?.status!=='valid')return blockedPath;
   // A legacy view cannot start honoring geography that it previously ignored.
-  return globalNetworkHref(exact.route,dashboardGeography(hash));
+  return globalNetworkHref(exact.route,dashboardGeography(hash),exact.investigation);
 }
