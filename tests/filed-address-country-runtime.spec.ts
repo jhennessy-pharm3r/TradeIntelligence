@@ -1,6 +1,7 @@
 import {expect,test} from '@playwright/test';
 import {readFileSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
+import {assertAssetInventory} from '../scripts/asset-profiles.mjs';
 const paths:Record<string,{main:string;inset?:string}>=JSON.parse(
   readFileSync('src/filed-address-country-outlines.runtime.json','utf8'));
 
@@ -53,9 +54,12 @@ for(const width of [1440,320]){
 test('production ships approved inline outlines and atlas projection, not the raw geometry or projector',()=>{
   const files=readdirSync('dist',{recursive:true}).map(String);
   const scripts=files.filter(p=>p.endsWith('.js'));
-  expect(scripts).toHaveLength(1);
+  const manifest=JSON.parse(readFileSync('dist/build-manifest.json','utf8'));
+  const {entryJs,vectorJs}=assertAssetInventory(Object.keys(manifest.assets),manifest.assetProfile);
+  expect(scripts.sort()).toEqual([entryJs,vectorJs].filter(Boolean).sort());
   expect(files.some(p=>/\.geojson$/.test(p))).toBeFalsy();
-  const js=readFileSync(join('dist',scripts[0]),'utf8');
+  const js=readFileSync(join('dist',entryJs),'utf8');
+  const allJs=scripts.map(path=>readFileSync(join('dist',path),'utf8')).join('\n');
   for(const [code,path] of Object.entries(paths)){
     expect(js).toContain(path.main);
     if(path.inset){
@@ -65,13 +69,13 @@ test('production ships approved inline outlines and atlas projection, not the ra
   }
   const geo=JSON.parse(readFileSync('lanes/cim-public-country-boundary/country-boundaries.geojson','utf8'));
   for(const feature of geo.features)
-    expect(js).not.toContain(JSON.stringify(feature.geometry.coordinates).slice(0,100));
+    expect(allJs).not.toContain(JSON.stringify(feature.geometry.coordinates).slice(0,100));
   // The independent full offline atlas is intentionally compiled into the
   // same allowlisted JS asset; absence of a generic GeoJSON type is no longer
   // a valid guard. Keep the raw archived outline and publisher inputs absent.
   expect(js).toContain('FeatureCollection');
   expect(js).toContain('Natural Earth');
-  for(const raw of ['NE_ID','SOVEREIGNT','ne_110m_admin_0_countries.shp'])expect(js).not.toContain(raw);
+  for(const raw of ['NE_ID','SOVEREIGNT','ne_110m_admin_0_countries.shp'])expect(allJs).not.toContain(raw);
   const atlas=JSON.parse(readFileSync('src/atlas/world-boundaries.json','utf8'));
   expect(atlas.features).toHaveLength(177);
   expect(atlas.features.every((f:{properties:Record<string,unknown>})=>Object.keys(f.properties).join(',')==='country')).toBe(true);

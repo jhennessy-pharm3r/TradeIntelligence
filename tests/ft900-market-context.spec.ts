@@ -1,3 +1,4 @@
+import {assertAssetInventory} from '../scripts/asset-profiles.mjs';
 import {createHash} from 'node:crypto';
 import {expect,test,type BrowserContext,type Page} from '@playwright/test';
 
@@ -27,7 +28,7 @@ async function openTrade(page:Page,context:BrowserContext,width:number,height:nu
   return {external,requests};
 }
 
-test('Trade desktop reads the fixed FT900 aggregate and audited eight-asset preview without external requests',async({page,context},info)=>{
+test('Trade desktop reads the fixed FT900 aggregate and audited fixed asset profile without external requests',async({page,context},info)=>{
   const {external,requests}=await openTrade(page,context,1440,900);
   const panel=region(page);
   const table=august(page).getByRole('table',{name:tableName,exact:true});
@@ -56,8 +57,8 @@ test('Trade desktop reads the fixed FT900 aggregate and audited eight-asset prev
   const manifest=JSON.parse(manifestBytes.toString());
   expect(manifest.algorithm).toBe('sha256');
   expect(manifest.releaseId).toBe('integrated-2026-12-02-5a2bebfabeba');
-  expect(Object.keys(manifest.assets)).toHaveLength(9);
-        expect(Object.keys(manifest.assets).filter(p=>p.startsWith('data/')).sort()).toEqual(['data/market-2026-08.json','data/market-2026-09.json','data/market-2026-10.json','data/market-index.json','data/market-ndc-index.json','data/release.json']);
+  assertAssetInventory(Object.keys(manifest.assets),manifest.assetProfile);
+  expect(Object.keys(manifest.assets).filter(p=>p.startsWith('data/')).sort()).toEqual(['data/market-2026-08.json','data/market-2026-09.json','data/market-2026-10.json','data/market-index.json','data/market-ndc-index.json','data/release.json']);
   expect(manifest.assets['data/release.json'].sha256).toBe('ce78d4e9a1db6e8b9040de3550693e6165c41e178059b5b5f9d94bc148d990d9');
   for(const [path,pin] of Object.entries(manifest.assets) as [string,{sha256:string,bytes:number}][]){
     const asset=await page.request.get('/'+path);

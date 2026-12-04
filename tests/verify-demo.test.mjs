@@ -18,6 +18,46 @@ const mime = f => ({ js: 'application/javascript', css: 'text/css', json: 'appli
 const INDEX = Buffer.from('<!doctype html><script type="module" src="./' + JS +
   '"></script><link rel="stylesheet" href="./' + CSS + '">');
 
+const SPLIT_PROFILE = 'deferred-online-atlas-v1';
+const CHUNK_JS = 'assets/OnlineAtlasMap-testAtlas1.js';
+const CHUNK_CSS = 'assets/OnlineAtlasMap-testAtlas1.css';
+const MARKETS = ['data/market-index.json', 'data/market-2026-08.json',
+  'data/market-2026-09.json', 'data/market-2026-10.json'];
+const NDC = 'data/market-ndc-index.json';
+const SPLIT_INDEX = '<!doctype html><html lang="en"><head><meta charset="UTF-8">' +
+  '<meta name="referrer" content="no-referrer">' +
+  '<meta http-equiv="Content-Security-Policy" content="connect-src \'self\' https://tiles.openfreemap.org; ' +
+  'img-src \'self\' data: blob: https://tiles.openfreemap.org; worker-src \'self\' blob:">' +
+  '<meta name="viewport" content="width=device-width, initial-scale=1.0">' +
+  '<meta name="description" content="Pharm3r Global Trade Intelligence public evidence workbench">' +
+  '<title>Pharm3r Global Trade Intelligence</title>  <script type="module" crossorigin src="./' + JS +
+  '"></script>\n  <link rel="stylesheet" crossorigin href="./' + CSS +
+  '">\n</head><body><div id="root"></div></body></html>\n';
+
+function setAsset(files, manifest, path, body) {
+  const bytes = Buffer.from(body);
+  files.set(path, bytes);
+  manifest.assets[path] = {sha256: digest(bytes), bytes: bytes.length};
+}
+
+function addMarketAssets(files, manifest, withNdc) {
+  for (const path of withNdc ? [...MARKETS, NDC] : MARKETS) {
+    setAsset(files, manifest, path, json({fixture: true}));
+  }
+}
+
+function splitFixture(edit = () => {}) {
+  return fixture((files, manifest) => {
+    manifest.assetProfile = SPLIT_PROFILE;
+    addMarketAssets(files, manifest, true);
+    setAsset(files, manifest, 'index.html', SPLIT_INDEX);
+    setAsset(files, manifest, JS, 'export const loadFixture = () => import("./' + CHUNK_JS.split('/').at(-1) + '");');
+    setAsset(files, manifest, CHUNK_JS, 'export const fixture = true;');
+    setAsset(files, manifest, CHUNK_CSS, '.atlas-fixture { color: blue; }');
+    edit(files, manifest);
+  });
+}
+
 function fixture(edit = () => {}) {
   const files = new Map([
     [JS, Buffer.from('console.log("synthetic test fixture only")')],
@@ -68,6 +108,101 @@ test('verifies all served fixture paths, roots, independent digest and exact sou
     assert.deepEqual(requests.map(p => p.replace('/TradeIntelligence/', '')).sort(),
       ['', JS, CSS, 'build-manifest.json', 'data/release.json', 'deployment.json', 'index.html'].sort());
   });
+});
+
+test('the original unprofiled eight and nine asset manifests still verify', async () => {
+  for (const withNdc of [false, true]) {
+    await serve(fixture((files, m) => addMarketAssets(files, m, withNdc)), async p => {
+      const r = await verifyDemo(p);
+      assert.equal(Object.keys(r.assets).length, withNdc ? 9 : 8);
+      assert.equal(Object.hasOwn(r, 'assetProfile'), false);
+    });
+  }
+});
+
+test('explicit split profile verifies exactly eleven assets and both deferred bytes', async () => {
+  const f = splitFixture();
+  await serve(f, async (p, requests) => {
+    const r = await verifyDemo(p);
+    assert.equal(r.assetProfile, SPLIT_PROFILE);
+    assert.equal(r.siteRootMatchesIndex, true);
+    assert.deepEqual(Object.keys(r.assets), [JS, CSS, CHUNK_JS, CHUNK_CSS, 'index.html',
+      'data/release.json', ...MARKETS, NDC].sort());
+    for (const path of [CHUNK_JS, CHUNK_CSS]) {
+      const bytes = f.files.get(path);
+      assert.deepEqual(r.assets[path], {sha256: digest(bytes), bytes: bytes.length});
+      assert.equal(requests.filter(req => req === '/TradeIntelligence/' + path).length, 1);
+    }
+    assert.equal(requests.length, 14); // marker, manifest, eleven assets, site root
+  });
+});
+
+test('split profile cannot be guessed, substituted, extended, or applied to partial/extra inventories', async () => {
+  const cases = [
+    ['absent profile', (_f, m) => { delete m.assetProfile; }, /unexpected asset paths/],
+    ['unknown profile', (_f, m) => { m.assetProfile = 'deferred-online-atlas-v2'; }, /unexpected asset profile/],
+    ['legacy profile literal', (_f, m) => { m.assetProfile = 'legacy'; }, /unexpected asset profile/],
+    ['null profile', (_f, m) => { m.assetProfile = null; }, /unexpected asset profile/],
+    ['array profile', (_f, m) => { m.assetProfile = [SPLIT_PROFILE]; }, /unexpected asset profile/],
+    ['extra top-level field', (_f, m) => { m.extra = true; }, /unexpected manifest schema/],
+    ['missing chunk stylesheet', (_f, m) => { delete m.assets[CHUNK_CSS]; }, /unexpected asset paths/],
+    ['split profile on legacy inventory', (_f, m) => {
+      delete m.assets[CHUNK_JS];
+      delete m.assets[CHUNK_CSS];
+    }, /unexpected asset paths/],
+    ['missing registry', (_f, m) => { delete m.assets[NDC]; }, /unexpected asset paths/],
+    ['second chunk script', (_f, m) => { m.assets['assets/OnlineAtlasMap-second.js'] = m.assets[CHUNK_JS]; },
+      /unexpected asset paths/],
+    ['nested chunk alias', (_f, m) => {
+      m.assets['assets/fixtures/' + CHUNK_JS.split('/').at(-1)] = m.assets[CHUNK_JS];
+      delete m.assets[CHUNK_JS];
+    }, /unexpected asset paths/],
+    ['malformed chunk metadata', (_f, m) => { m.assets[CHUNK_JS].bytes = 0; }, /invalid expected hash or byte count/],
+    ['oversized chunk metadata', (_f, m) => { m.assets[CHUNK_CSS].bytes = 16 * 1024 * 1024 + 1; },
+      /invalid expected hash or byte count/],
+  ];
+  for (const [name, edit, message] of cases) {
+    await serve(splitFixture(edit), async (p, requests) => {
+      await assert.rejects(verifyDemo(p), message, name);
+      assert.deepEqual(requests, ['/TradeIntelligence/deployment.json', '/TradeIntelligence/build-manifest.json'], name);
+    });
+  }
+});
+
+test('split chunk redirects, MIME mismatches, substitutions and oversized responses fail closed', async () => {
+  const f = splitFixture();
+  await serve(f, async (p, requests) => {
+    await assert.rejects(verifyDemo(p), /OnlineAtlasMap-testAtlas1\.js: HTTP 302/);
+    assert.equal(requests.includes('/TradeIntelligence/' + JS), false);
+  }, {
+    [CHUNK_JS](res) { res.writeHead(302, {Location: './index-test01.js'}).end(); },
+  });
+  await serve(f, p => assert.rejects(verifyDemo(p), /OnlineAtlasMap-testAtlas1\.css: unexpected Content-Type/), {
+    [CHUNK_CSS](res, bytes) { res.writeHead(200, {'Content-Type': 'text/plain'}).end(bytes); },
+  });
+  await serve(f, p => assert.rejects(verifyDemo(p), /OnlineAtlasMap-testAtlas1\.js: served build asset size or SHA-256 mismatch/), {
+    [CHUNK_JS](res, bytes) {
+      res.writeHead(200, {'Content-Type': mime(CHUNK_JS)}).end(Buffer.alloc(bytes.length, 45));
+    },
+  });
+  await serve(f, p => assert.rejects(verifyDemo(p), /OnlineAtlasMap-testAtlas1\.css: response exceeds byte cap/), {
+    [CHUNK_CSS](res, bytes) { res.writeHead(200, {'Content-Type': mime(CHUNK_CSS)}).end(Buffer.concat([bytes, Buffer.from('\n')])); },
+  });
+});
+
+test('split shell must reference only direct main entrypoints and retain reviewed head metadata', async () => {
+  const cases = [
+    ['chunk as main', SPLIT_INDEX.replace(JS, CHUNK_JS), /expected exact relative JavaScript/],
+    ['chunk preload', SPLIT_INDEX.replace('</head>', '<link rel="modulepreload" href="./' + CHUNK_JS + '"></head>'),
+      /expected exact relative JavaScript/],
+    ['unquoted main script', SPLIT_INDEX.replace('src="./' + JS + '"', 'src=./' + JS), /expected exact relative JavaScript/],
+    ['extra harmless attribute', SPLIT_INDEX.replace('type="module"', 'type="module" data-fixture="extra"'), /reviewed.*shell/i],
+    ['no referrer policy', SPLIT_INDEX.replace('<meta name="referrer" content="no-referrer">', ''), /reviewed.*shell/i],
+  ];
+  for (const [name, index, error] of cases) {
+    await serve(splitFixture((f, m) => setAsset(f, m, 'index.html', index)),
+      p => assert.rejects(verifyDemo(p), error, name));
+  }
 });
 
 test('refuses live verification without external commit, release and manifest hash pins', async () => {

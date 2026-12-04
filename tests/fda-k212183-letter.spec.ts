@@ -1,3 +1,4 @@
+import {assertAssetInventory} from '../scripts/asset-profiles.mjs';
 import {createHash} from 'node:crypto';
 import {expect,test,type Page} from '@playwright/test';
 
@@ -29,8 +30,8 @@ for(const width of [1440,320]){
       const bytes=await response.body();
       const manifest=JSON.parse(bytes.toString());
       expect(manifest.algorithm).toBe('sha256');
-      expect(Object.keys(manifest.assets)).toHaveLength(9);
-        expect(Object.keys(manifest.assets).filter(p=>p.startsWith('data/')).sort()).toEqual(['data/market-2026-08.json','data/market-2026-09.json','data/market-2026-10.json','data/market-index.json','data/market-ndc-index.json','data/release.json']);
+      const {entryJs}=assertAssetInventory(Object.keys(manifest.assets),manifest.assetProfile);
+      expect(Object.keys(manifest.assets).filter(p=>p.startsWith('data/')).sort()).toEqual(['data/market-2026-08.json','data/market-2026-09.json','data/market-2026-10.json','data/market-index.json','data/market-ndc-index.json','data/release.json']);
       for(const [path,pin] of Object.entries(manifest.assets) as [string,{bytes:number,sha256:string}][]){
         const res=await page.request.get('/'+path);
         expect(res.ok()).toBe(true);
@@ -38,7 +39,7 @@ for(const width of [1440,320]){
         expect(payload.length).toBe(pin.bytes);
         expect(createHash('sha256').update(payload).digest('hex')).toBe(pin.sha256);
         if(path.endsWith('.js')){
-          expect(payload.toString()).toContain('e3dd4745d14353ea80574a66d81757811752a03fcb1fe5b5fc6f0a73d46e3823');
+          if(path===entryJs)expect(payload.toString()).toContain('e3dd4745d14353ea80574a66d81757811752a03fcb1fe5b5fc6f0a73d46e3823');
           expect(payload.toString()).not.toMatch(/%PDF-|\/pdf21\/K212183\.pdf|529b340d97157aa9beef9d5e9e7673b598bddd1a29005b7cea403871130187ba|parsedAdministrativePages/);
         }
       }

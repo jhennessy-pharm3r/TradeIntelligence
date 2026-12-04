@@ -1,6 +1,7 @@
 import {expect,test} from '@playwright/test';
 import {readFileSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
+import {assertAssetInventory} from '../scripts/asset-profiles.mjs';
 
 const label='Original FDA Refusal Archives audit (2011–2013)';
 const oldLabel='Original FDA Refusal Archives audit (2002–2006)';
@@ -260,8 +261,11 @@ test('supporting archive proof is absent from evidence exports',async({page})=>{
 
 test('production scripts contain supporting allowlist but not original replay internals',()=>{
   const paths=readdirSync('dist',{recursive:true}).map(String).filter(p=>p.endsWith('.js'));
-  const js=paths.map(p=>readFileSync(join('dist',p),'utf8')).join('\n');
-  expect(paths).toHaveLength(1);
+  const manifest=JSON.parse(readFileSync('dist/build-manifest.json','utf8'));
+  const {entryJs,vectorJs}=assertAssetInventory(Object.keys(manifest.assets),manifest.assetProfile);
+  expect(paths.sort()).toEqual([entryJs,vectorJs].filter(Boolean).sort());
+  const js=readFileSync(join('dist',entryJs),'utf8');
+  const allJs=paths.map(p=>readFileSync(join('dist',p),'utf8')).join('\n');
   expect(js).toContain('Original FDA Refusal Archives audit (');
   expect(js).toContain('REFUSAL_ENTRY_2011_2013.csv');
   expect(js).toContain('REFUSAL_ENTRY_2002_2006.csv');
@@ -272,6 +276,6 @@ test('production scripts contain supporting allowlist but not original replay in
     '7b8b8ae679c094d223fc2bd43228ca8f8255cd63d459a395d6ae6be65760785e',
     'source_rows_by_refusal_month','earlier_receipt_sha256',
     'ef2338672c6db57c27837d4d496e186a6a9cddf22fb253ef265885a3af58ade3']){
-    expect(js).not.toContain(marker);
+    expect(allJs).not.toContain(marker);
   }
 });
