@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "capturedOnUtc": "2026-12-04",
+  "disposition": "reference-data-only candidate; no canonical, map, operation, parent or shipment claim admitted",
+  "source": {
+    "publisher": "Global Legal Entity Identifier Foundation (GLEIF)",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenceScope": "GLEIF LEI reference data",
+    "termsUrl": "https://www.gleif.org/en/meta/lei-data-terms-of-use/",
+    "authorityDictionaryUrl": "https://www.gleif.org/lei-data/code-lists/gleif-registration-authorities-list/",
+    "authorityDictionaryVersion": "1.9"
+  },
+  "gleifIdentity": {
+    "lei": "391200R1EWRCWR115356",
+    "registeredNameAsReported": "Tcoag Deutschland GmbH",
+    "registrationIdentifierAsReported": "HRB 5903",
+    "registeredMunicipalityAsReported": "Lemgo",
+    "country": "DE",
+    "entityStatusFieldAsReported": "ACTIVE",
+    "leiRegistrationStatusFieldAsReported": "ISSUED",
+    "leiInitialRegistrationTimestamp": "2023-07-20T13:09:32Z",
+    "leiRecordLastUpdateTimestamp": "2026-05-26T13:35:21Z",
+    "authorityCode": "RA000288",
+    "court": "Amtsgericht Lemgo",
+    "register": "Handelsregister"
+  },
+  "reportingExceptions": [
+    {
+      "category": "DIRECT_ACCOUNTING_CONSOLIDATION_PARENT",
+      "reasonAsReported": "NO_KNOWN_PERSON",
+      "validFromAsSupplied": null,
+      "validToAsSupplied": null,
+      "parentLegalEntityIdentifier": null
+    },
+    {
+      "category": "ULTIMATE_ACCOUNTING_CONSOLIDATION_PARENT",
+      "reasonAsReported": "NO_KNOWN_PERSON",
+      "validFromAsSupplied": null,
+      "validToAsSupplied": null,
+      "parentLegalEntityIdentifier": null
+    }
+  ],
+  "parentNamesOrOwnershipResolved": false,
+  "excludedPeerKey": {
+    "court": "Amtsgericht Düsseldorf",
+    "registerIdentifier": "HRB 65801",
+    "previousEvidence": "docs/lanes/h-roche-stago-service-source-cohort.md"
+  },
+  "existingWitnesses": [
+    "docs/lanes/l-nrw-building-address-reader.md",
+    "docs/lanes/b-i-ie-tcoag-cro-history.md",
+    "docs/lanes/h-roche-stago-service-source-cohort.md"
+  ],
+  "counts": {
+    "knownIdentityKeysRechecked": 1,
+    "newIdentityKeys": 0,
+    "reportingExceptions": 2,
+    "newParentRelationships": 0,
+    "newRegisteredAddressPoints": 0,
+    "newOperationalSites": 0
+  },
+  "originals": [
+    {
+      "fileName": "lemgo.json",
+      "url": "https://api.gleif.org/api/v1/lei-records/391200R1EWRCWR115356",
+      "locator": "/data/id; /data/attributes/entity; /data/attributes/registration",
+      "bytes": 2398,
+      "sha256": "d0372b44b81a5279d4817d4f059002bf4ace2fd05f2e387f9d5f21a8ed82049b"
+    },
+    {
+      "fileName": "direct-parent-reporting-exception.json",
+      "url": "https://api.gleif.org/api/v1/lei-records/391200R1EWRCWR115356/direct-parent-reporting-exception",
+      "locator": "/data/attributes",
+      "bytes": 569,
+      "sha256": "a2a7d4777eca5384a1eb720db19a4b4415748fbae9df99d3484445451bf5e408"
+    },
+    {
+      "fileName": "ultimate-parent-reporting-exception.json",
+      "url": "https://api.gleif.org/api/v1/lei-records/391200R1EWRCWR115356/ultimate-parent-reporting-exception",
+      "locator": "/data/attributes",
+      "bytes": 573,
+      "sha256": "13a76833bb3a8134615aa1fb0931db67d1b7b48decbc0842077807366849e403"
+    },
+    {
+      "fileName": "authorities.csv",
+      "url": "https://www.gleif.org/lei-data/code-lists/gleif-registration-authorities-list/2026-09-30_ra-list-v1.9.csv",
+      "locator": "Registration Authority Code = RA000288, v1.9",
+      "bytes": 259228,
+      "sha256": "080b3197d8191d80a2bc81acd018b8ec43f223adf7a3a5457c2a58b825cfde66"
+    }
+  ]
+}
