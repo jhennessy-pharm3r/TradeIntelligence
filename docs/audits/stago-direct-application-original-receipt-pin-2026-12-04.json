@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "run": 47369066833,
+  "artifact": 15857308064,
+  "acquisitionCommit": "b369711b7e641df1c25e4b7abe8b7a25b1732d25",
+  "artifactName": "stago-direct-application-original-receipt",
+  "zipSha256": "3618b82748c12f90b05b5b976eccc9a0ea268a73bc2018abb13414055d2695c3",
+  "zipBytes": 5261,
+  "zipCrc": "passed",
+  "receiptMember": "direct-application-receipt.json",
+  "receiptSha256": "74fb3cc88cfe5b73bd26d0ee1580e094e43be3d763bf61f0b4b3d72bf00d3766",
+  "receiptGitBlob": "68afad3d8ba8cd7acbc8e7271523ee02e3b42cf9",
+  "receiptBytes": 58068,
+  "originalArchiveSha256": "3c2819d5eb34fab0ac349e9816e4dcbc6f1a4b2533aae5d30c484bf358749db7",
+  "scope": "Exact downloaded minimized original FDA archive receipt; 34/34 public 510(k) matches, all held pending independent admission review. No raw archive, private identifiers or runtime additions."
+}

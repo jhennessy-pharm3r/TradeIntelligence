@@ -1,0 +1,50 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import seed from '../docs/audits/stago-direct-application-reagent-crosswalk-2026-12-04.json' with {type:'json'};
+import pin from '../docs/audits/stago-direct-application-original-receipt-pin-2026-12-04.json' with {type:'json'};
+import directory from '../src/stago-listing-directory.runtime.json' with {type:'json'};
+import baseline from '../docs/audits/stago-full-group-portfolio-2026-12-04.json' with {type:'json'};
+const raw=readFileSync(new URL('../docs/audits/stago-direct-application-original-receipt-2026-12-04.json',import.meta.url));
+const receipt=JSON.parse(raw);
+test('original direct decision receipt is byte-identical to the downloaded artifact member',()=>{
+  assert.equal(raw.length,pin.receiptBytes);
+  assert.equal(createHash('sha256').update(raw).digest('hex'),pin.receiptSha256);
+  assert.equal(createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex'),pin.receiptGitBlob);
+  assert.equal(receipt.archive.sha256,pin.originalArchiveSha256);
+  assert.equal(receipt.archive.priorPinMatched,true);
+  assert.equal(receipt.archive.scannedLogicalRows,101425);
+  assert.deepEqual(receipt.upstream,seed.upstream);
+});
+test('all 34 exact archive decision rows reconcile bidirectionally to public inputs; none admitted by receipt',()=>{
+ const direct=seed.direct.filter(r=>/^K\d{6}$/.test(r.application));
+ assert.equal(direct.length,34);
+ assert.deepEqual(new Set(receipt.rows.map(r=>r.application)),new Set(direct.map(r=>r.application)));
+ assert.equal(new Set(receipt.rows.map(r=>r.decision.recordNumber)).size,34);
+ const expected=baseline.publicApplicationEdges.filter(r=>r.decisions.length&&/^K\d{6}$/.test(r.application));
+ assert.deepEqual(new Set(receipt.rows.map(r=>r.application)),new Set(expected.map(r=>r.application)));
+ let refs=0,primary=0;
+ for(const row of receipt.rows){
+  const input=direct.find(r=>r.application===row.application);
+  const edge=expected.find(r=>r.application===row.application);
+  assert.equal(row.upstreamDirectOrdinal,input.ordinal);
+  assert.deepEqual(row.listingOrdinals,edge.listingOrdinals);
+  assert.deepEqual(row.udiOrdinals,edge.udiOrdinals);
+  assert.equal(row.status,'original-archive-matched');
+  assert.equal(row.publicationStatus,'held');
+  assert.equal(row.currentHolder,'unknown');
+  assert.equal(row.exactProductIdentity,'unresolved');
+  assert.deepEqual(row.archiveRecordNumbers,[row.decision.recordNumber]);
+  for(const k of ['applicant','deviceName','decisionDate','productCode'])assert.equal(row.decision[k].trim().toLowerCase(),input[k].trim().toLowerCase());
+  const listings=directory.rows.filter(r=>r.application===row.application).map(r=>({id:r.id,fei:r.fei,establishment:r.establishment,label:r.label,productCode:r.code}));
+  assert.deepEqual(row.directoryReferences,listings);
+  refs+=listings.length;
+  if(listings.some(r=>r.productCode===row.decision.productCode))primary++;
+ }
+ assert.equal(refs,96);assert.equal(primary,22);
+ assert.equal(receipt.coverage.archiveMatched,34);
+ assert.equal(receipt.coverage.upstreamFieldsAgree,34);
+ assert.equal(receipt.coverage.integrated,0);
+ assert(!receipt.rows.some(r=>r.application==='DEN180017'));
+});
