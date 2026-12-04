@@ -1,9 +1,11 @@
 """Original pinned FDA archive replay for DSRV historical product-line candidates."""
 import argparse,csv,datetime,io,json,re,zipfile
 from pathlib import Path
-import discover_stago_fda_group_applicants as discovery
-archive=discovery.archive
+import importlib.util
 ROOT=Path(__file__).resolve().parents[1]
+spec=importlib.util.spec_from_file_location('dsrv_group_discovery',ROOT/'scripts/discover-stago-fda-group-applicants.py')
+discovery=importlib.util.module_from_spec(spec);spec.loader.exec_module(discovery)
+archive=discovery.archive
 ALIASES=("DSRV","GRADIPORE","GRAOIPORE","LIFE DIAGNOSTICS","OCTAPHARMA")
 DSRV_KEYS={"K132076","K132130","K993332","K922156","K922326"}
 CODES={"GIR","GGC"}
