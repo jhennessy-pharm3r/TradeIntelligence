@@ -1,0 +1,859 @@
+{
+  "schemaVersion": 1,
+  "scope": "Pinned public direct-applicant source cohort, not new runtime admissions. Official FDA page-text observations for three material-review keys, exact upstream listing and UDI reference candidates. No contact fields, exact SKU, current holder, commercial availability, material or shipment inference.",
+  "observedOn": "2026-12-04",
+  "upstream": {
+    "repository": "jhennessy-pharm3r/ImportDemo",
+    "commit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+    "sources": {
+      "index": {
+        "path": "data/stago/regulatory/product_index.json",
+        "blob": "fa7a9747698930aa17b4efb24705856e68a4de1a"
+      },
+      "udi": {
+        "path": "data/stago/udi/catalogue.json",
+        "blob": "898478a0bdc1f3be8e65032d0774d90b9d8de1d4"
+      },
+      "catalogue": {
+        "path": "data/stago/catalogues/product_master.json",
+        "blob": "a8e6593f100ab98682fedbb957491dc71cd5c254"
+      },
+      "history": {
+        "path": "data/regulated/stago_catalogue_history.json",
+        "blob": "813fd1626b20fa71af010b047fbc609e405ac0bc"
+      },
+      "corporate": {
+        "path": "data/stago/corporate_history.json",
+        "blob": "1969efb8577989319e4d92ca01eee88d776168b5"
+      },
+      "facilities": {
+        "path": "data/stago/facility_registry.json",
+        "blob": "052586dcf01cafcd98b633f19fd85118e0169f7b"
+      }
+    }
+  },
+  "summary": {
+    "directSourceKeys": 35,
+    "archive510kKeys": 34,
+    "separateDeNovoKeys": 1,
+    "officialPageWitnesses": 3,
+    "listingReferences": 34,
+    "primaryCodeListings": 16,
+    "subsequentCodeListings": 18,
+    "udiReferences": 8,
+    "primaryCodeUdi": 5,
+    "subsequentCodeUdi": 3
+  },
+  "direct": [
+    {
+      "ordinal": 1,
+      "application": "K003767",
+      "applicant": "Diagnostica Stago, Inc.",
+      "deviceName": "ASSERACHROM HPIA TEST KIT",
+      "decisionDate": "2001-02-12",
+      "productCode": "LCO",
+      "applicantCountry": "US",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K003767"
+    },
+    {
+      "ordinal": 2,
+      "application": "K010324",
+      "applicant": "Diagnostica Stago, Inc.",
+      "deviceName": "STA-QUALITY HBPM/LMWH KIT",
+      "decisionDate": "2001-04-09",
+      "productCode": "GGN",
+      "applicantCountry": "US",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K010324"
+    },
+    {
+      "ordinal": 3,
+      "application": "K010350",
+      "applicant": "Diagnostica Stago, Inc.",
+      "deviceName": "STA -CALIBRATOR HBPM/LMWH KIT",
+      "decisionDate": "2001-04-09",
+      "productCode": "GGN",
+      "applicantCountry": "US",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K010350"
+    },
+    {
+      "ordinal": 4,
+      "application": "K010963",
+      "applicant": "Diagnostica Stago, Inc.",
+      "deviceName": "STA-LIATEST FREE PROTEIN S TEST KIT",
+      "decisionDate": "2001-06-06",
+      "productCode": "GGP",
+      "applicantCountry": "US",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K010963"
+    },
+    {
+      "ordinal": 5,
+      "application": "K010455",
+      "applicant": "Diagnostica-Stago",
+      "deviceName": "ROTACHROM HEPARIN AND STA -ROTACHROM HEPARIN",
+      "decisionDate": "2001-06-07",
+      "productCode": "KFF",
+      "applicantCountry": "US",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K010455"
+    },
+    {
+      "ordinal": 6,
+      "application": "K053111",
+      "applicant": "Diagnostica Stago, Inc.",
+      "deviceName": "STA-CEPHASCREEN KIT",
+      "decisionDate": "2006-05-04",
+      "productCode": "GFO",
+      "applicantCountry": "US",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K053111"
+    },
+    {
+      "ordinal": 7,
+      "application": "K061803",
+      "applicant": "Diagnostica Stago, Inc.",
+      "deviceName": "STA - CONTROL LA 1+2",
+      "decisionDate": "2006-07-28",
+      "productCode": "GGC",
+      "applicantCountry": "US",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K061803"
+    },
+    {
+      "ordinal": 8,
+      "application": "K061805",
+      "applicant": "Diagnostica Stago, Inc.",
+      "deviceName": "STA - STACLOT DRVV SCREEN; STA - STACLOT DRVV CONFIRM",
+      "decisionDate": "2006-12-06",
+      "productCode": "GIR",
+      "applicantCountry": "US",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K061805"
+    },
+    {
+      "ordinal": 9,
+      "application": "K082675",
+      "applicant": "Diagnostica Stago, Inc.",
+      "deviceName": "STA-R EVOLUTION AUTOMATED MULTI-PARAMETRIC ANALYZER",
+      "decisionDate": "2008-10-10",
+      "productCode": "JPA",
+      "applicantCountry": "US",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K082675"
+    },
+    {
+      "ordinal": 10,
+      "application": "K082248",
+      "applicant": "Diagnostica Stago, Inc.",
+      "deviceName": "STA SATELLITE AUTOMATED MULTI-PARAMETER ANALYZER",
+      "decisionDate": "2008-12-12",
+      "productCode": "JPA",
+      "applicantCountry": "US",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K082248"
+    },
+    {
+      "ordinal": 11,
+      "application": "K092113",
+      "applicant": "Diagnostica Stago, Inc.",
+      "deviceName": "STA - FREE PS CALIBRATOR",
+      "decisionDate": "2009-11-13",
+      "productCode": "JIX",
+      "applicantCountry": "US",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K092113"
+    },
+    {
+      "ordinal": 12,
+      "application": "K093001",
+      "applicant": "Diagnostica Stago, Incorporated",
+      "deviceName": "STA-R EVOLUTION EXPERT SERIES HEMOSTASIS SYSTEM AUTOMATED MULTI-PARAMETRIC ANALYZER",
+      "decisionDate": "2009-12-18",
+      "productCode": "JPA",
+      "applicantCountry": "US",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K093001"
+    },
+    {
+      "ordinal": 13,
+      "application": "K093167",
+      "applicant": "Diagnostica Stago, Inc.",
+      "deviceName": "STA COMPACT AUTOMATED MULTI-PARAMETRIC ANALYZER",
+      "decisionDate": "2009-12-22",
+      "productCode": "JPA",
+      "applicantCountry": "US",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K093167"
+    },
+    {
+      "ordinal": 14,
+      "application": "K092170",
+      "applicant": "Diagnostica Stago, Inc.",
+      "deviceName": "STA LIATEST FREE PS",
+      "decisionDate": "2009-12-22",
+      "productCode": "GGP",
+      "applicantCountry": "US",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K092170"
+    },
+    {
+      "ordinal": 15,
+      "application": "K092937",
+      "applicant": "Diagnostica Stago, Inc.",
+      "deviceName": "STA-HYBRID HEP CALIBRATOR",
+      "decisionDate": "2010-08-02",
+      "productCode": "JIT",
+      "applicantCountry": "US",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K092937"
+    },
+    {
+      "ordinal": 16,
+      "application": "K111822",
+      "applicant": "Diagnostica Stago, Inc.",
+      "deviceName": "STA(R) - LIQUID ANTI-XA, MULTI HEP CALIBRATOR, QUALITY HNF / UFH, QUALITY HBPM / LMWH",
+      "decisionDate": "2011-10-26",
+      "productCode": "KFF",
+      "applicantCountry": "IT",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K111822"
+    },
+    {
+      "ordinal": 17,
+      "application": "K130090",
+      "applicant": "Diagnostica Stago, Incorporated",
+      "deviceName": "STA COMPACT MAX",
+      "decisionDate": "2013-02-12",
+      "productCode": "JPA",
+      "applicantCountry": "IT",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K130090"
+    },
+    {
+      "ordinal": 18,
+      "application": "K120014",
+      "applicant": "Diagnostica Stago, Inc.",
+      "deviceName": "STA- COAG CONTROL (N+ABN) PLUS",
+      "decisionDate": "2013-03-14",
+      "productCode": "GGN",
+      "applicantCountry": "US",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K120014"
+    },
+    {
+      "ordinal": 19,
+      "application": "K132130",
+      "applicant": "Dsrv, Inc.",
+      "deviceName": "REAGENT, RUSSEL VIPER VENOM - LA SCREEN",
+      "decisionDate": "2014-01-10",
+      "productCode": "GIR",
+      "applicantCountry": "US",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K132130"
+    },
+    {
+      "ordinal": 20,
+      "application": "K132076",
+      "applicant": "Dsrv, Inc.",
+      "deviceName": "REAGENT, RUSSEL VIPER VENOM - LA CONFIRM",
+      "decisionDate": "2014-01-10",
+      "productCode": "GIR",
+      "applicantCountry": "US",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K132076"
+    },
+    {
+      "ordinal": 21,
+      "application": "K141144",
+      "applicant": "Diagnostica Stago",
+      "deviceName": "STA LIATEST D-DI",
+      "decisionDate": "2014-09-03",
+      "productCode": "DAP",
+      "applicantCountry": "IT",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K141144"
+    },
+    {
+      "ordinal": 22,
+      "application": "K151867",
+      "applicant": "Diagnostica Stago S.A.S",
+      "deviceName": "STA R MAX",
+      "decisionDate": "2015-08-07",
+      "productCode": "JPA",
+      "applicantCountry": "FR",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K151867"
+    },
+    {
+      "ordinal": 23,
+      "application": "K162227",
+      "applicant": "Diagnostica Stago",
+      "deviceName": "STA® - Liatest® D-Di",
+      "decisionDate": "2016-12-10",
+      "productCode": "DAP",
+      "applicantCountry": "FR",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K162227"
+    },
+    {
+      "ordinal": 24,
+      "application": "DEN180017",
+      "applicant": "Hemosonics, LLC",
+      "deviceName": "Quantra Hemostasis Analyzer, QPlus Cartridge",
+      "decisionDate": "2019-03-12",
+      "productCode": "QFR",
+      "applicantCountry": "US",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=DEN180017"
+    },
+    {
+      "ordinal": 25,
+      "application": "K201513",
+      "applicant": "Hemosonics, LLC",
+      "deviceName": "Quantra QPlus System",
+      "decisionDate": "2020-08-21",
+      "productCode": "QFR",
+      "applicantCountry": "US",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K201513"
+    },
+    {
+      "ordinal": 26,
+      "application": "K213917",
+      "applicant": "Hemosonics, LLC",
+      "deviceName": "QStat Cartridge",
+      "decisionDate": "2022-11-29",
+      "productCode": "QFR",
+      "applicantCountry": "US",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K213917"
+    },
+    {
+      "ordinal": 27,
+      "application": "K223433",
+      "applicant": "Hemosonics, LLC",
+      "deviceName": "Quantra QPlus System",
+      "decisionDate": "2022-12-13",
+      "productCode": "QFR",
+      "applicantCountry": "US",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K223433"
+    },
+    {
+      "ordinal": 28,
+      "application": "K211485",
+      "applicant": "Diagnostica Stago S.A.S",
+      "deviceName": "STA- NeoPTimal",
+      "decisionDate": "2022-12-23",
+      "productCode": "GJS",
+      "applicantCountry": "FR",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K211485"
+    },
+    {
+      "ordinal": 29,
+      "application": "K230461",
+      "applicant": "Hemosonics, LLC",
+      "deviceName": "Quantra Hemostasis Analyzer",
+      "decisionDate": "2023-03-24",
+      "productCode": "QFR",
+      "applicantCountry": "US",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K230461"
+    },
+    {
+      "ordinal": 30,
+      "application": "K212183",
+      "applicant": "Diagnostica Stago S.A.S",
+      "deviceName": "STA R Max 3, STA Compact Max 3",
+      "decisionDate": "2023-06-07",
+      "productCode": "JPA",
+      "applicantCountry": "FR",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K212183"
+    },
+    {
+      "ordinal": 31,
+      "application": "K232215",
+      "applicant": "Hemosonics, LLC",
+      "deviceName": "Quantra Hemostasis Analyzer",
+      "decisionDate": "2023-08-24",
+      "productCode": "QFR",
+      "applicantCountry": "US",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K232215"
+    },
+    {
+      "ordinal": 32,
+      "application": "K240045",
+      "applicant": "Hemosonics, LLC",
+      "deviceName": "QStat Cartridge",
+      "decisionDate": "2024-03-27",
+      "productCode": "QFR",
+      "applicantCountry": "US",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K240045"
+    },
+    {
+      "ordinal": 33,
+      "application": "K251404",
+      "applicant": "Hemosonics, LLC",
+      "deviceName": "Quantra QStat Cartridge",
+      "decisionDate": "2025-08-25",
+      "productCode": "QFR",
+      "applicantCountry": "US",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K251404"
+    },
+    {
+      "ordinal": 34,
+      "application": "K253658",
+      "applicant": "Diagnostica Stago, Inc.",
+      "deviceName": "STA Satellite Max®",
+      "decisionDate": "2026-04-27",
+      "productCode": "JPA",
+      "applicantCountry": "US",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K253658"
+    },
+    {
+      "ordinal": 35,
+      "application": "K260214",
+      "applicant": "Diagnostica Stago, Inc.",
+      "deviceName": "STA® - Liquid Anti-Xa",
+      "decisionDate": "2026-09-24",
+      "productCode": "KFF",
+      "applicantCountry": "US",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260214"
+    }
+  ],
+  "reagentCrosswalk": [
+    {
+      "application": "K061805",
+      "upstreamOrdinal": 8,
+      "official": {
+        "application": "K061805",
+        "applicant": "Diagnostica Stago, Inc.",
+        "deviceName": "STA - STACLOT DRVV SCREEN; STA - STACLOT DRVV CONFIRM",
+        "decisionDate": "2006-12-06",
+        "decisionCode": "SESE",
+        "productCode": "GIR",
+        "subsequentProductCodes": [],
+        "submissionType": "Traditional",
+        "applicantCountry": "US",
+        "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K061805",
+        "sourceAccess": "official-page-text-observed-not-original-bytes"
+      },
+      "listingReferences": [
+        {
+          "id": "registration-index-0104",
+          "fei": "3003565434",
+          "reportedName": "STA - Staclot dRVV Confirm",
+          "productCode": "GIR",
+          "codeRole": "primary"
+        },
+        {
+          "id": "registration-index-0105",
+          "fei": "3003565434",
+          "reportedName": "STA - Staclot dRVV Screen",
+          "productCode": "GIR",
+          "codeRole": "primary"
+        },
+        {
+          "id": "registration-index-0233",
+          "fei": "2245451",
+          "reportedName": "STA - Staclot dRVV Confirm",
+          "productCode": "GIR",
+          "codeRole": "primary"
+        },
+        {
+          "id": "registration-index-0234",
+          "fei": "2245451",
+          "reportedName": "STA - Staclot dRVV Screen 2",
+          "productCode": "GIR",
+          "codeRole": "primary"
+        },
+        {
+          "id": "registration-index-0235",
+          "fei": "2245451",
+          "reportedName": "STA - Staclot dRVV Screen 5",
+          "productCode": "GIR",
+          "codeRole": "primary"
+        }
+      ],
+      "udiReferences": [
+        {
+          "ordinal": 82,
+          "publicDeviceRecordKey": "d6615e15-65b3-43db-82ed-c51bda9bc156",
+          "deviceIdentifier": "13607450003342",
+          "reportedBrand": "STA® - Staclot® dRVV Confirm",
+          "reportedLabeler": "DIAGNOSTICA STAGO",
+          "reportedProductCodes": [
+            "GIR"
+          ],
+          "reportedCatalogueNumber": null,
+          "reportedModel": null,
+          "matchingSubmissions": [
+            {
+              "submission_number": "K061805",
+              "supplement_number": "000"
+            }
+          ],
+          "codeRole": "primary"
+        },
+        {
+          "ordinal": 83,
+          "publicDeviceRecordKey": "12bb32f5-e5b1-4239-a08e-e52b5199b3b0",
+          "deviceIdentifier": "13607450003397",
+          "reportedBrand": "STA® - Staclot® dRVV Screen 2",
+          "reportedLabeler": "DIAGNOSTICA STAGO",
+          "reportedProductCodes": [
+            "GIR"
+          ],
+          "reportedCatalogueNumber": null,
+          "reportedModel": null,
+          "matchingSubmissions": [
+            {
+              "submission_number": "K061805",
+              "supplement_number": "000"
+            }
+          ],
+          "codeRole": "primary"
+        },
+        {
+          "ordinal": 84,
+          "publicDeviceRecordKey": "7297f4fe-3bfd-4f43-8bc2-97b4c30c07a3",
+          "deviceIdentifier": "13607450003335",
+          "reportedBrand": "STA® - Staclot® dRVV Screen 5",
+          "reportedLabeler": "DIAGNOSTICA STAGO",
+          "reportedProductCodes": [
+            "GIR"
+          ],
+          "reportedCatalogueNumber": null,
+          "reportedModel": null,
+          "matchingSubmissions": [
+            {
+              "submission_number": "K061805",
+              "supplement_number": "000"
+            }
+          ],
+          "codeRole": "primary"
+        }
+      ],
+      "disposition": "held-for-exact-original-and-reader-admission"
+    },
+    {
+      "application": "K111822",
+      "upstreamOrdinal": 16,
+      "official": {
+        "application": "K111822",
+        "applicant": "Diagnostica Stago, Inc.",
+        "deviceName": "STA(R) - LIQUID ANTI-XA, MULTI HEP CALIBRATOR, QUALITY HNF / UFH, QUALITY HBPM / LMWH",
+        "decisionDate": "2011-10-26",
+        "decisionCode": "SESE",
+        "productCode": "KFF",
+        "subsequentProductCodes": [
+          "GGN",
+          "JIS"
+        ],
+        "submissionType": "Traditional",
+        "applicantCountry": "IT",
+        "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K111822",
+        "sourceAccess": "official-page-text-observed-not-original-bytes"
+      },
+      "listingReferences": [
+        {
+          "id": "registration-index-0083",
+          "fei": "3003565434",
+          "reportedName": "STA - Liquid Anti-Xa 4",
+          "productCode": "KFF",
+          "codeRole": "primary"
+        },
+        {
+          "id": "registration-index-0084",
+          "fei": "3003565434",
+          "reportedName": "STA - Liquid Anti-Xa 4",
+          "productCode": "GGN",
+          "codeRole": "subsequent"
+        },
+        {
+          "id": "registration-index-0085",
+          "fei": "3003565434",
+          "reportedName": "STA - Liquid Anti-Xa 4",
+          "productCode": "JIS",
+          "codeRole": "subsequent"
+        },
+        {
+          "id": "registration-index-0086",
+          "fei": "3003565434",
+          "reportedName": "STA - Multi Hep Calibrator",
+          "productCode": "KFF",
+          "codeRole": "primary"
+        },
+        {
+          "id": "registration-index-0087",
+          "fei": "3003565434",
+          "reportedName": "STA - Multi Hep Calibrator",
+          "productCode": "GGN",
+          "codeRole": "subsequent"
+        },
+        {
+          "id": "registration-index-0088",
+          "fei": "3003565434",
+          "reportedName": "STA - Multi Hep Calibrator",
+          "productCode": "JIS",
+          "codeRole": "subsequent"
+        },
+        {
+          "id": "registration-index-0093",
+          "fei": "3003565434",
+          "reportedName": "STA - Quality HBPM/LMWH",
+          "productCode": "KFF",
+          "codeRole": "primary"
+        },
+        {
+          "id": "registration-index-0094",
+          "fei": "3003565434",
+          "reportedName": "STA - Quality HBPM/LMWH",
+          "productCode": "GGN",
+          "codeRole": "subsequent"
+        },
+        {
+          "id": "registration-index-0095",
+          "fei": "3003565434",
+          "reportedName": "STA - Quality HBPM/LMWH",
+          "productCode": "JIS",
+          "codeRole": "subsequent"
+        },
+        {
+          "id": "registration-index-0097",
+          "fei": "3003565434",
+          "reportedName": "STA - Quality HNF/UFH",
+          "productCode": "KFF",
+          "codeRole": "primary"
+        },
+        {
+          "id": "registration-index-0098",
+          "fei": "3003565434",
+          "reportedName": "STA - Quality HNF/UFH",
+          "productCode": "GGN",
+          "codeRole": "subsequent"
+        },
+        {
+          "id": "registration-index-0099",
+          "fei": "3003565434",
+          "reportedName": "STA - Quality HNF/UFH",
+          "productCode": "JIS",
+          "codeRole": "subsequent"
+        },
+        {
+          "id": "registration-index-0203",
+          "fei": "2245451",
+          "reportedName": "STA - Liquid Anti-Xa 4",
+          "productCode": "JIS",
+          "codeRole": "subsequent"
+        },
+        {
+          "id": "registration-index-0204",
+          "fei": "2245451",
+          "reportedName": "STA - Liquid Anti-Xa 4",
+          "productCode": "GGN",
+          "codeRole": "subsequent"
+        },
+        {
+          "id": "registration-index-0205",
+          "fei": "2245451",
+          "reportedName": "STA - Liquid Anti-Xa 4",
+          "productCode": "KFF",
+          "codeRole": "primary"
+        },
+        {
+          "id": "registration-index-0206",
+          "fei": "2245451",
+          "reportedName": "STA - Liquid Anti-Xa 8",
+          "productCode": "JIS",
+          "codeRole": "subsequent"
+        },
+        {
+          "id": "registration-index-0207",
+          "fei": "2245451",
+          "reportedName": "STA - Liquid Anti-Xa 8",
+          "productCode": "GGN",
+          "codeRole": "subsequent"
+        },
+        {
+          "id": "registration-index-0208",
+          "fei": "2245451",
+          "reportedName": "STA - Liquid Anti-Xa 8",
+          "productCode": "KFF",
+          "codeRole": "primary"
+        },
+        {
+          "id": "registration-index-0209",
+          "fei": "2245451",
+          "reportedName": "STA - Multi Hep Calibrator",
+          "productCode": "JIS",
+          "codeRole": "subsequent"
+        },
+        {
+          "id": "registration-index-0210",
+          "fei": "2245451",
+          "reportedName": "STA - Multi Hep Calibrator",
+          "productCode": "GGN",
+          "codeRole": "subsequent"
+        },
+        {
+          "id": "registration-index-0211",
+          "fei": "2245451",
+          "reportedName": "STA - Multi Hep Calibrator",
+          "productCode": "KFF",
+          "codeRole": "primary"
+        },
+        {
+          "id": "registration-index-0221",
+          "fei": "2245451",
+          "reportedName": "STA - Quality HBPM/LMWH",
+          "productCode": "JIS",
+          "codeRole": "subsequent"
+        },
+        {
+          "id": "registration-index-0222",
+          "fei": "2245451",
+          "reportedName": "STA - Quality HBPM/LMWH",
+          "productCode": "GGN",
+          "codeRole": "subsequent"
+        },
+        {
+          "id": "registration-index-0223",
+          "fei": "2245451",
+          "reportedName": "STA - Quality HBPM/LMWH",
+          "productCode": "KFF",
+          "codeRole": "primary"
+        },
+        {
+          "id": "registration-index-0224",
+          "fei": "2245451",
+          "reportedName": "STA - Quality HNF/UFH",
+          "productCode": "JIS",
+          "codeRole": "subsequent"
+        },
+        {
+          "id": "registration-index-0225",
+          "fei": "2245451",
+          "reportedName": "STA - Quality HNF/UFH",
+          "productCode": "GGN",
+          "codeRole": "subsequent"
+        },
+        {
+          "id": "registration-index-0226",
+          "fei": "2245451",
+          "reportedName": "STA - Quality HNF/UFH",
+          "productCode": "KFF",
+          "codeRole": "primary"
+        }
+      ],
+      "udiReferences": [
+        {
+          "ordinal": 63,
+          "publicDeviceRecordKey": "5b40b061-8172-42ed-9506-c21a2fefcc00",
+          "deviceIdentifier": "03607450011784",
+          "reportedBrand": "STA® - Liquid Anti-Xa 4",
+          "reportedLabeler": "DIAGNOSTICA STAGO",
+          "reportedProductCodes": [
+            "KFF"
+          ],
+          "reportedCatalogueNumber": null,
+          "reportedModel": null,
+          "matchingSubmissions": [
+            {
+              "submission_number": "K111822",
+              "supplement_number": "000"
+            }
+          ],
+          "codeRole": "primary"
+        },
+        {
+          "ordinal": 64,
+          "publicDeviceRecordKey": "05a46ced-8a37-4c16-a040-509895323e5d",
+          "deviceIdentifier": "03607450011791",
+          "reportedBrand": "STA® - Liquid Anti-Xa 8",
+          "reportedLabeler": "DIAGNOSTICA STAGO",
+          "reportedProductCodes": [
+            "KFF"
+          ],
+          "reportedCatalogueNumber": null,
+          "reportedModel": null,
+          "matchingSubmissions": [
+            {
+              "submission_number": "K111822",
+              "supplement_number": "000"
+            }
+          ],
+          "codeRole": "primary"
+        },
+        {
+          "ordinal": 65,
+          "publicDeviceRecordKey": "871750fa-e99c-43dd-9fec-50a54bf04217",
+          "deviceIdentifier": "03607450003482",
+          "reportedBrand": "STA® - Multi Hep Calibrator",
+          "reportedLabeler": "DIAGNOSTICA STAGO",
+          "reportedProductCodes": [
+            "JIS"
+          ],
+          "reportedCatalogueNumber": null,
+          "reportedModel": null,
+          "matchingSubmissions": [
+            {
+              "submission_number": "K111822",
+              "supplement_number": "000"
+            }
+          ],
+          "codeRole": "subsequent"
+        },
+        {
+          "ordinal": 72,
+          "publicDeviceRecordKey": "6e3ca3ee-99a6-408d-8c4e-f57d28f34ae3",
+          "deviceIdentifier": "03607450006865",
+          "reportedBrand": "STA® - Quality HBPM/LMWH",
+          "reportedLabeler": "DIAGNOSTICA STAGO",
+          "reportedProductCodes": [
+            "GGN"
+          ],
+          "reportedCatalogueNumber": null,
+          "reportedModel": null,
+          "matchingSubmissions": [
+            {
+              "submission_number": "K111822",
+              "supplement_number": "000"
+            }
+          ],
+          "codeRole": "subsequent"
+        },
+        {
+          "ordinal": 73,
+          "publicDeviceRecordKey": "73390d5a-dcaa-48ee-99e9-079ec250852e",
+          "deviceIdentifier": "03607450003819",
+          "reportedBrand": "STA® - Quality HNF/UFH",
+          "reportedLabeler": "DIAGNOSTICA STAGO",
+          "reportedProductCodes": [
+            "GGN"
+          ],
+          "reportedCatalogueNumber": null,
+          "reportedModel": null,
+          "matchingSubmissions": [
+            {
+              "submission_number": "K111822",
+              "supplement_number": "000"
+            }
+          ],
+          "codeRole": "subsequent"
+        }
+      ],
+      "disposition": "held-for-exact-original-and-reader-admission"
+    },
+    {
+      "application": "K211485",
+      "upstreamOrdinal": 28,
+      "official": {
+        "application": "K211485",
+        "applicant": "Diagnostica Stago S.A.S",
+        "deviceName": "STA- NeoPTimal",
+        "decisionDate": "2022-12-23",
+        "decisionCode": "SESE",
+        "productCode": "GJS",
+        "subsequentProductCodes": [],
+        "submissionType": "Traditional",
+        "applicantCountry": "FR",
+        "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K211485",
+        "sourceAccess": "official-page-text-observed-not-original-bytes"
+      },
+      "listingReferences": [
+        {
+          "id": "registration-index-0215",
+          "fei": "2245451",
+          "reportedName": "STA - NeoPTimal 10",
+          "productCode": "GJS",
+          "codeRole": "primary"
+        },
+        {
+          "id": "registration-index-0218",
+          "fei": "2245451",
+          "reportedName": "STA - NeoPTimal 5",
+          "productCode": "GJS",
+          "codeRole": "primary"
+        }
+      ],
+      "udiReferences": [],
+      "disposition": "held-for-exact-original-and-reader-admission"
+    }
+  ]
+}
