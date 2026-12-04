@@ -1,0 +1,1344 @@
+{
+  "scope": "Pinned prior catalogue locators for 74 non-kit references; original detail field evidence, publisher status and PDF pointers only. Not commercial equivalence, legal status, composition, rights or current availability.",
+  "priorReceiptSha256": "f16040088ecf2ba2bbea203e7aeb885943fcaf0137fd3f0bfcef41d9bd06fb3d",
+  "startedAtUtc": "2026-12-04T15:04:27.511Z",
+  "status": "bounded_capture_complete",
+  "rows": [
+    {
+      "ref": "5112-F100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd41-clone-pl2-49-fitc-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:04:28.161Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd41-clone-pl2-49-fitc-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:04:28.683Z",
+      "sha256": "9580bb2892a284a8434f15e72bae6e9dc5c24a92579b7a997ee55228337b3ae4",
+      "bytes": 52075,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD41-FITC_5112-F100T_20040201.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5112-PE100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd41-clone-pl2-49-r-pe-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:04:29.338Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd41-clone-pl2-49-r-pe-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:04:29.821Z",
+      "sha256": "3dd60fcccbc2ad49f7200a55954ce52615c67ee83d53e5ff0e80f21b65636905",
+      "bytes": 52073,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD41-PE_5112-PE100T_20050801.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5112-P",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd41-clone-pl2-49-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:04:30.477Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd41-clone-pl2-49-purified/",
+      "retrievedAtUtc": "2026-12-04T15:04:30.991Z",
+      "sha256": "25f7207f8e9ef4ed2dc494bd9efd00b1d009aac708241db49b441ba679485718",
+      "bytes": 53219,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD41-PE_5112-PE100T_20050801.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD41_5112-P_20040201.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5125-F100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd50-clone-186-2g9-fitc-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:04:31.646Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd50-clone-186-2g9-fitc-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:04:32.152Z",
+      "sha256": "caaecf37ccda8e3a6e920969a4cda0a6f35045af4aa1919a2a175330cc500fe4",
+      "bytes": 52074,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD50-FITC_5125-F100T_20050801.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5125-P",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd50-clone-186-2g9-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:04:32.806Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd50-clone-186-2g9-purified/",
+      "retrievedAtUtc": "2026-12-04T15:04:33.288Z",
+      "sha256": "1978d47bea52923797cc663fe49ec30d31b9a988322fbf1443dcfc9579c744ac",
+      "bytes": 51398,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD50-PE_5125-PE100T_20050801.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD50_5125-P_20050801.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5125-PE100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd50-clone-186-2g9-r-pe-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:04:33.942Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd50-clone-186-2g9-r-pe-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:04:34.447Z",
+      "sha256": "344e989707d679a4ab0e98c0d67a7857fc9083c1cb4c5fe96283b37c9b576ece",
+      "bytes": 52072,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD50-PE_5125-PE100T_20050801.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5127-PE100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-igg2a-isotypic-control-clone-2dnp16c12-r-pe-conjugated-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:04:35.101Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-igg2a-isotypic-control-clone-2dnp16c12-r-pe-conjugated-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:04:35.604Z",
+      "sha256": "c7d54b422ab7d8727a3928b160d353d8a93a804b6cfca3f64cc7fced49d24d77",
+      "bytes": 51742,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Isotypic%23Control%23IgG2a-PE_5127-PE100T_20051101.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5108-PE100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-igg1-isotypic-control-clone-2dnp2h112h12-r-pe-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:04:36.258Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-igg1-isotypic-control-clone-2dnp2h112h12-r-pe-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:04:36.739Z",
+      "sha256": "5a1dafc19b20db8818db74158c4ce06b949e32779db2b8429bfc1043196308ba",
+      "bytes": 61437,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Isotypic%23Control%23IgG1-PE_5108-PE100T_20030801.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5127-P",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-igg2a-isotypic-control-clone-2dnp16c12-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:04:37.399Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-igg2a-isotypic-control-clone-2dnp16c12-purified/",
+      "retrievedAtUtc": "2026-12-04T15:04:37.878Z",
+      "sha256": "fd278582554de86959e44dddcf5af18fb5081dfa41442172ef0b189d82be89c9",
+      "bytes": 60656,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Isotypic%23Control%23IgG2a-PE_5127-PE100T_20051101.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Isotypic%23Control%23IgG2a_5127-P_20050501.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5108-P",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-igg1-isotypic-control-clone-2dnp2h112h12-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:04:38.534Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-igg1-isotypic-control-clone-2dnp2h112h12-purified/",
+      "retrievedAtUtc": "2026-12-04T15:04:39.045Z",
+      "sha256": "dcbc82efc08b1f87b58a26bfb324cfed19e177486349746ff1fde98c2ad48dbe",
+      "bytes": 69244,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Isotypic%23Control%23IgG1-PE_5108-PE100T_20030801.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Isotypic%23Control%23IgG1_5108-P_20050301.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5127-F100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-igg2a-isotypic-control-clone-2dnp16c12-fitc-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:04:39.702Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-igg2a-isotypic-control-clone-2dnp16c12-fitc-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:04:40.185Z",
+      "sha256": "07433de3547fa3af2b8c68eaab3d2c7bf96284dbb3a18383e1d8a3ba92b68b3c",
+      "bytes": 51712,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Isotypic%23Control%23IgG2a-FITC_5127-F100T_20051101.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5108-F100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-igg1-isotypic-control-clone-2dnp2h112h12-fitc-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:04:40.839Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-igg1-isotypic-control-clone-2dnp2h112h12-fitc-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:04:41.380Z",
+      "sha256": "2525530efbc85a5bf451bd4c1b30f3280e01ad4ce90f0474a2d445a66988aecb",
+      "bytes": 60948,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Isotypic%23Control%23IgG1-FITC_5108-F100T_20050301.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5117-PE100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-igg2b-isotypic-control-clone-2dnp14g5-r-pe-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:04:42.035Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-igg2b-isotypic-control-clone-2dnp14g5-r-pe-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:04:42.517Z",
+      "sha256": "c247e3725eff40abeecf085ac0a6ac5faa2f96be1f143f7df91ae5d18ab7f9d0",
+      "bytes": 51285,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5117-P",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-igg2b-isotypic-control-clone-2dnp14g5-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:04:43.171Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-igg2b-isotypic-control-clone-2dnp14g5-purified/",
+      "retrievedAtUtc": "2026-12-04T15:04:43.683Z",
+      "sha256": "0f192e639c7cb158b80f19faff395b57fcdcbe1ae64407b396c4dc10dee36c4c",
+      "bytes": 55478,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Isotypic%23Control%23IgG2b_5117-P_20051101.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5117-F100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-igg2b-isotypic-control-clone-2dnp14g5-fitc-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:04:44.342Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-igg2b-isotypic-control-clone-2dnp14g5-fitc-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:04:44.827Z",
+      "sha256": "7942919ca63ab05427a1879fc0332630ade572ab17c150a37ea23df6fdc81829",
+      "bytes": 51665,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Isotypic%23Control%23IgG2b-FITC_5117-F100T_20051101.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5040-P",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd146-endothelial-cells-clone-com-7a4-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:04:45.482Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd146-endothelial-cells-clone-com-7a4-purified/",
+      "retrievedAtUtc": "2026-12-04T15:04:45.983Z",
+      "sha256": "8501e9fa533a36a66ada5ea661df738871bb5c9716263a635d13e6cee955f338",
+      "bytes": 56077,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD146%23Clone%23COM7A4_5040-P_20141101.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5040-F100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd146-endothelial-cells-clone-com-7a4-fitc-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:04:46.638Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd146-endothelial-cells-clone-com-7a4-fitc-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:04:47.148Z",
+      "sha256": "3a87dcc4461b38723aa605a8a166470f15aa54995c9678b9f018b509206de6fe",
+      "bytes": 52112,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD146-FITC%23Clone%23COM7A4_5040-F100T_20050701.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5040-B100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd146-endothelial-cells-clone-com-7a4-biotin-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:04:47.803Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd146-endothelial-cells-clone-com-7a4-biotin-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:04:48.311Z",
+      "sha256": "2001e53c5f2b95d9a025993da40f7289d055cadb01a0708946d7abdf1d640996",
+      "bytes": 52118,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD146-Biotin%23Clone%23COM7A4_5040-B100T_20050701.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5129",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/rscd146/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:04:48.965Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/rscd146/",
+      "retrievedAtUtc": "2026-12-04T15:04:49.447Z",
+      "sha256": "4e5c7fad7f3a37635e94dc9d646a25eb2ae7513ab559554b44e0dc88e086d5e7",
+      "bytes": 52755,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5030-P100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd146-endothelial-cells-clone-5g6-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:04:50.102Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd146-endothelial-cells-clone-5g6-purified/",
+      "retrievedAtUtc": "2026-12-04T15:04:50.608Z",
+      "sha256": "d889c71de0c749a6569f275ca4d6e678a689eed23aad49552947c6380854f385",
+      "bytes": 55013,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD146%23Clone%23COM5G6_5030-P100T_20050701.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5050-P",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd146-endothelial-cells-clone-f4-35h7-s-endo-1-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:04:51.268Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd146-endothelial-cells-clone-f4-35h7-s-endo-1-purified/",
+      "retrievedAtUtc": "2026-12-04T15:04:51.749Z",
+      "sha256": "e02b5ee110bb10143e0ea644bfebf3584c00eff4fe9baf18176ea7629ef69a25",
+      "bytes": 81172,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD146%23Clone%23S-Endo1_5050-P_20141101.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD146-PE%23Clone%23S-Endo1_5050-PE100T_20030801.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5020-P100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd146-endothelial-cells-clone-2f6-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:04:52.405Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd146-endothelial-cells-clone-2f6-purified/",
+      "retrievedAtUtc": "2026-12-04T15:04:52.917Z",
+      "sha256": "57788c29b7ae45c93bc4790d8f9500b7571c41d5198ff064f69ae9dde230b8bd",
+      "bytes": 54020,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD146%23Clone%23COM2F6_5020-P100T_20050501.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5050-F100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd146-endothelial-cells-clone-f4-35h7-s-endo-1-fitc-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:04:53.572Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd146-endothelial-cells-clone-f4-35h7-s-endo-1-fitc-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:04:54.076Z",
+      "sha256": "08c2b081e10d1c1ad87ae4a80a0baf41c0113fef45d8ab826f631cb0feb24f9f",
+      "bytes": 55103,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD146-FITC%23Clone%23S-Endo1_5050-F100T_20050601.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5010-P100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd146-endothelial-cells-clone-com3d9-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:04:54.730Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd146-endothelial-cells-clone-com3d9-purified/",
+      "retrievedAtUtc": "2026-12-04T15:04:55.210Z",
+      "sha256": "e478989e9c3dc7acbff84411b3d64d16a0199c11478b41df6478e5af923702b4",
+      "bytes": 54029,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD146%23Clone%23COM3D9_5010-P100T_20050701.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5050-B100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd146-endothelial-cells-clone-f4-35h7-s-endo-1-biotin-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:04:55.865Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd146-endothelial-cells-clone-f4-35h7-s-endo-1-biotin-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:04:56.343Z",
+      "sha256": "9427ffe06f4ffc59ec0eebb8b6d5acfea997f5495c3abe5954be02d7edce508d",
+      "bytes": 53592,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD146-Biotin%23Clone%23S-Endo1_5050-B100T_20050701.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5050-PE100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd146-endothelial-cells-clone-f4-35h7-s-endo-1-r-pe-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:04:56.999Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd146-endothelial-cells-clone-f4-35h7-s-endo-1-r-pe-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:04:57.501Z",
+      "sha256": "ee8590260cfb642b6ed8624151d89b768103e1fbc80a1d27ffa4a9ecaaf39e15",
+      "bytes": 55086,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD146-PE%23Clone%23S-Endo1_5050-PE100T_20030801.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5101-P",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd61-clone-4f8-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:04:58.160Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd61-clone-4f8-purified/",
+      "retrievedAtUtc": "2026-12-04T15:04:58.640Z",
+      "sha256": "973b398acd658f9509fa4f4f207e14f175d52c2f84a51919e9ebc5c64262fd22",
+      "bytes": 53092,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD61%23Clone%234F8_5101-P_20071001.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5101-F100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd61-clone-4f8-fitc-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:04:59.295Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd61-clone-4f8-fitc-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:04:59.774Z",
+      "sha256": "4132b442ab3afd14ab8878063590d51ffd4b9457cb5bafc92f91f6931f2b4faf",
+      "bytes": 51921,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5110-P",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd10-clone-fr4d11-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:00.429Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd10-clone-fr4d11-purified/",
+      "retrievedAtUtc": "2026-12-04T15:05:00.948Z",
+      "sha256": "22582958343689b9abc766e185d23e30ccb0e85c609b3be0c50907c41d747aad",
+      "bytes": 49453,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD10_5110-P_20050901.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5220-P",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd22-clone-fr10b4-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:01.603Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd22-clone-fr10b4-purified/",
+      "retrievedAtUtc": "2026-12-04T15:05:02.120Z",
+      "sha256": "b2cbf469d5f2444dc1b0d546c10fa7824a461b2511888b5da889e11a6ca705fb",
+      "bytes": 48903,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5100-PE100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd105-endothelial-cells-clone-f4-30c5-r-pe-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:02.775Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd105-endothelial-cells-clone-f4-30c5-r-pe-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:05:03.280Z",
+      "sha256": "2d99ec6e07558b1b87c2cba9c5279c52afb18e76bc7d8f2708ea2c57caa650ba",
+      "bytes": 52328,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD105-PE_5100-PE100T_20050901.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5100-P",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd105-endothelial-cells-clone-f4-30c5-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:03.934Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd105-endothelial-cells-clone-f4-30c5-purified/",
+      "retrievedAtUtc": "2026-12-04T15:05:04.438Z",
+      "sha256": "918f5ed354b63c4e6fee3c00d037e70eed29995f8c39c1aec8902919c8307504",
+      "bytes": 52626,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD105-PE_5100-PE100T_20050901.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD105_5100-P_20050901.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5100-F100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd105-endothelial-cells-clone-f4-30c5-fitc-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:05.097Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd105-endothelial-cells-clone-f4-30c5-fitc-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:05:05.578Z",
+      "sha256": "47523ba5a6006e61ff5fc5e94eb236ce0db7e9c4516db1a1943cd8965d57ba25",
+      "bytes": 52303,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD105-FITC_5100-F100T_20060601.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5114-P",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd36-clone-105-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:06.233Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd36-clone-105-purified/",
+      "retrievedAtUtc": "2026-12-04T15:05:06.731Z",
+      "sha256": "5f5f2445229ea299b9c088728049121fafef5b5fc4cb115f4cea9c16b4868e9f",
+      "bytes": 53075,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD36-PE_5114-PE100T_20050801.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD36_5114-P_20050501.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Isotypic%23Control%23IgG2b-PE_5114-PE100T_20051101.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5114-F100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd36-clone-105-fitc-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:07.386Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd36-clone-105-fitc-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:05:07.866Z",
+      "sha256": "02fdd3730488d50bd878ea04659cbd907f0aa15168da2445b9336d1e188a4713",
+      "bytes": 51552,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD36-FITC_5114-F100T_20050801.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5114-PE100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd36-clone-105-r-pe-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:08.520Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd36-clone-105-r-pe-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:05:09.028Z",
+      "sha256": "97d350a536ebeb38fdc829da42ce6c637e6973be9a8685eb01dd9ff98e1a8215",
+      "bytes": 51930,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD36-PE_5114-PE100T_20050801.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Isotypic%23Control%23IgG2b-PE_5114-PE100T_20051101.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5540-P",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd54-clone-f4-31c2-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:09.683Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd54-clone-f4-31c2-purified/",
+      "retrievedAtUtc": "2026-12-04T15:05:10.188Z",
+      "sha256": "df3e1d15e812437158b952038bb74bf1981f072c7d875f92a3c29abc2276c4a4",
+      "bytes": 51726,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5540-F100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd54-clone-f4-31c2-fitc-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:10.842Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd54-clone-f4-31c2-fitc-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:05:11.353Z",
+      "sha256": "265651951c9b8741afeb73b925063943943f5056ed0de9e7ee61b59b780af4d0",
+      "bytes": 51756,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5540-PE100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd54-clone-f4-31c2-r-pe-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:12.011Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd54-clone-f4-31c2-r-pe-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:05:12.493Z",
+      "sha256": "aeaa540148bb41745516396073f6004a014d94d942a6d6790e7431f8b6343ca1",
+      "bytes": 51756,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5106-PE100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd5-clone-cris-1-r-pe-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:13.148Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd5-clone-cris-1-r-pe-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:05:13.624Z",
+      "sha256": "a2eb06e4aecd48aa653207cac7a4f79f330148580f39bdae864c52d49ab94899",
+      "bytes": 50856,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD5-PE_5106-PE100T_20050901.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5106-P",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd5-clone-cris-1-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:14.279Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd5-clone-cris-1-purified/",
+      "retrievedAtUtc": "2026-12-04T15:05:14.758Z",
+      "sha256": "84b7f5719041b233f29bccf620f57dd682c4e228d71c3fda605132d03b561672",
+      "bytes": 51151,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD5-PE_5106-PE100T_20050901.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD5_5106-P_20050901.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5113-PE100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd42b-clone-alma-19-r-pe-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:15.413Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd42b-clone-alma-19-r-pe-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:05:15.892Z",
+      "sha256": "ac6ec34a7834c2ba3c86b5bbd1b5222d327446c33723999c4ee325bff37124e6",
+      "bytes": 51815,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD42b-PE_5113-PE100T_20050301.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5113-P",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd42b-clone-alma-19-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:16.547Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd42b-clone-alma-19-purified/",
+      "retrievedAtUtc": "2026-12-04T15:05:17.050Z",
+      "sha256": "fbc1526f3ea79648345eff8dfdc3ae99403f7471e4399b73e5e623e81412185a",
+      "bytes": 52962,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD42b-PE_5113-PE100T_20050301.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD42b_5113-P_20050301.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5113-F100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd42b-clone-alma-19-fitc-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:17.704Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd42b-clone-alma-19-fitc-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:05:18.225Z",
+      "sha256": "613cf2c6229aa7b6484f310801186227bffa5f00ab0505191864bca042096651",
+      "bytes": 51818,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD42b-FITC_5113-F100T_20050301.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5590-PE100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd59-clone-bra10g-r-pe-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:18.884Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd59-clone-bra10g-r-pe-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:05:19.368Z",
+      "sha256": "306e2318c8b269174c200ab4f52b2c404500fab5ca75f90139b5d2e9611f403c",
+      "bytes": 52094,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD59-PE_5590-PE100T_20051001.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5590-P",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd59-clone-bra10g-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:20.023Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd59-clone-bra10g-purified/",
+      "retrievedAtUtc": "2026-12-04T15:05:20.524Z",
+      "sha256": "0c2f3e7822164dce6c6c7ce5b8892c7418e3c37efef3d79428671f542d6b71d4",
+      "bytes": 53003,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD59-PE_5590-PE100T_20051001.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5590-F100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd59-clone-bra10g-fitc-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:21.178Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd59-clone-bra10g-fitc-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:05:21.682Z",
+      "sha256": "e066392029eac59dac5d61faa840b33a7bf8208ffe58165509ae38304efbb12d",
+      "bytes": 50815,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "6040-P50T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-ceramide-clone-mid-15b4-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:22.337Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-ceramide-clone-mid-15b4-purified/",
+      "retrievedAtUtc": "2026-12-04T15:05:22.844Z",
+      "sha256": "d6f810cc33427b5feb7042d4e61e870d06e1111cf0210325554ad2cc5734f039",
+      "bytes": 50995,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Ceramide_6040-P50T_20040301.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5104-PE100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd4-antigen-clone-edu-2-r-pe-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:23.499Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd4-antigen-clone-edu-2-r-pe-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:05:23.980Z",
+      "sha256": "5a284f6bc4a04bae7144362d22f6d778fd13be60060a186919e072cecc5a7b7a",
+      "bytes": 51909,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD4-PE_5104-PE100T_20020801.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5104-P",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd4-antigen-clone-edu-2-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:24.634Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd4-antigen-clone-edu-2-purified/",
+      "retrievedAtUtc": "2026-12-04T15:05:25.145Z",
+      "sha256": "2e803b941e592ff04599bfcd179b89f02530acae7116886c1b0ab1d54680be5a",
+      "bytes": 52203,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD4-PE_5104-PE100T_20020801.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD4_5104-P_20060401.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5104-F100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd4-antigen-clone-edu-2-fitc-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:25.804Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd4-antigen-clone-edu-2-fitc-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:05:26.284Z",
+      "sha256": "b6e224bef768ff00f299ffb8e06fda60cd168d793f6b36a778ac37232e3ca863",
+      "bytes": 49825,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD4-FITC_5104-F100T_20060901.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5451-P",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd45ra-clone-158-4d3-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:26.938Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd45ra-clone-158-4d3-purified/",
+      "retrievedAtUtc": "2026-12-04T15:05:27.475Z",
+      "sha256": "93cf0ed148b5ec748164a11cb58be483de96518b9baf26e6b3f49001e7ce8980",
+      "bytes": 49412,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5105-PE100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd8-antigen-clone-143-44-r-pe-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:28.130Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd8-antigen-clone-143-44-r-pe-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:05:28.609Z",
+      "sha256": "218d1079d63f6955f4fbe29bed992b6bc634c9b7a344894032557fe0045b8c77",
+      "bytes": 50932,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD8-PE_5105-PE100T_20021101.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5105-F100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd8-antigen-clone-143-44-fitc-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:29.264Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd8-antigen-clone-143-44-fitc-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:05:29.785Z",
+      "sha256": "622f87dbeca89108e6d33ad12e0c4316e19ce3aa5f0338a262a0ec2300899736",
+      "bytes": 51123,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5105-P",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd8-antigen-clone-143-44-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:30.440Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd8-antigen-clone-143-44-purified/",
+      "retrievedAtUtc": "2026-12-04T15:05:30.951Z",
+      "sha256": "ae7cc5870fbcfe4d5389d46a5fff95f240acc0252eaa98c786f57d1cd21217c0",
+      "bytes": 51890,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD8-PE_5105-PE100T_20021101.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5116-PE100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd31-clone-158-2b3-r-pe-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:31.605Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd31-clone-158-2b3-r-pe-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:05:32.110Z",
+      "sha256": "bf49bea33996d5fac80ca41d9caa76ac91c28fe3f11b56e01b9c2c742912e349",
+      "bytes": 51118,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD31-PE_5116-PE100T_20050801.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5116-P",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd31-clone-158-2b3-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:32.769Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd31-clone-158-2b3-purified/",
+      "retrievedAtUtc": "2026-12-04T15:05:33.245Z",
+      "sha256": "8162db900d0782509935d4638ba66d8fa03fcb3770efd98e23daa2a60fcd6ea1",
+      "bytes": 51415,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD31-PE_5116-PE100T_20050801.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD31_5116-P_20050801.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5126-P",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-hla-dr-mhc-class-ii-clone-bra-30-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:33.900Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-hla-dr-mhc-class-ii-clone-bra-30-purified/",
+      "retrievedAtUtc": "2026-12-04T15:05:34.424Z",
+      "sha256": "16cf3a8f527225c868a9d9f7231465322bf8e05d21d39793c699290062f19c3f",
+      "bytes": 49249,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5550-F100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd55-clone-f4-29d9-fitc-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:35.078Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd55-clone-f4-29d9-fitc-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:05:35.578Z",
+      "sha256": "95f0d8b6105c2006366f9390f2091dabc7c1184b1b2b42041ee28707d9cbb90b",
+      "bytes": 50835,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5550-P",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd55-clone-f4-29d9-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:36.233Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd55-clone-f4-29d9-purified/",
+      "retrievedAtUtc": "2026-12-04T15:05:36.739Z",
+      "sha256": "060374ed6f8fe99bd0539fc5c08da5c81b2d7e0daed2df448ae82fe3898816f9",
+      "bytes": 51724,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5550-PE100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd55-clone-f4-29d9-r-pe-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:37.394Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd55-clone-f4-29d9-r-pe-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:05:37.895Z",
+      "sha256": "12e599dd707502774d3a41f09e8433a591d5773357bb02611118b1180f3ae54e",
+      "bytes": 51780,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5111-F100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-cd62p-clone-lyp20-fitc-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:38.550Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-cd62p-clone-lyp20-fitc-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:05:39.031Z",
+      "sha256": "b7be81acf028f2a1a033088fb208b82d690c9a7fed481007af7fb8810efbc75a",
+      "bytes": 53213,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD62P-FITC_5111-F100T_20050301.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5111-P",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-cd62p-clone-lyp20-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:39.690Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-cd62p-clone-lyp20-purified/",
+      "retrievedAtUtc": "2026-12-04T15:05:40.201Z",
+      "sha256": "e7bc95db1cfa3e51c4b7782ca951f33526f7451e2b0f58d952aa51cd9206524d",
+      "bytes": 52923,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD62P-PE_5111-PE100T_20050301.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD62P_5111-P_20050301.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5111-PE100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-cd62p-clone-lyp20-r-pe-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:40.856Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-cd62p-clone-lyp20-r-pe-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:05:41.337Z",
+      "sha256": "2552d7cc9362732178f83dbcf0be4ec7763d98accfa2bf9f6044c2a0fe336a11",
+      "bytes": 51775,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD62P-PE_5111-PE100T_20050301.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5450-PE100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd45-clone-fl3a11-r-pe-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:41.991Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd45-clone-fl3a11-r-pe-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:05:42.497Z",
+      "sha256": "a8a49a278aa9d83ef7934e0df08942cfb8599667f1a04ecdae777ff7cf3b2763",
+      "bytes": 51806,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD45-PE_5450-PE100T_20020801.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5450-P",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd45-clone-fl3a11-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:43.152Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd45-clone-fl3a11-purified/",
+      "retrievedAtUtc": "2026-12-04T15:05:43.630Z",
+      "sha256": "f96b63475ddc07207d8d09f4ed8f4d56ce3733164035322350a05417caa110d4",
+      "bytes": 52102,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD45-PE_5450-PE100T_20020801.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD45_5450-P_20060401.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5450-F100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd45-clone-fl3a11-fitc-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:44.285Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd45-clone-fl3a11-fitc-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:05:44.795Z",
+      "sha256": "ba111b835dac18eb561fcf530308a8c985626fa3d48d13362d22dcb50ea752f8",
+      "bytes": 51810,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD45-FITC_5450-F100T_20060601.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5131-P",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-gpvi-clone-1g5-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:45.450Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-gpvi-clone-1g5-purified/",
+      "retrievedAtUtc": "2026-12-04T15:05:45.933Z",
+      "sha256": "2553d3dcef4c5310d0fabbc46f4363a3d112becaac4fb0d9186734258a31a830",
+      "bytes": 54554,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Flyer%23GpVI-PE_5131-PE100T_20130701.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Flyer%23GpVI_5131-P_20130701.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23GpVI-PE_5131-PE100T_20130701.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23GpVI_5131-P_20130701.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5131-PE100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-gpvi-clone-1g5-r-pe-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:46.592Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-gpvi-clone-1g5-r-pe-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:05:47.076Z",
+      "sha256": "eb680af74276f2f2de422cba5963690c0cb80e1c194f74c735ef47d5d82e7b13",
+      "bytes": 53153,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Flyer%23GpVI-PE_5131-PE100T_20130701.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23GpVI-PE_5131-PE100T_20130701.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5130-PE100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd16-clone-cb16-r-pe-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:47.731Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd16-clone-cb16-r-pe-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:05:48.228Z",
+      "sha256": "0ae763bb700e03b2bae0bb39ca110559343b486a1061fe43cfb24d14eb5c92b9",
+      "bytes": 50784,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD16-PE_5130-PE100T_20051001.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5130-P",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd16-clone-cb16-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:48.883Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd16-clone-cb16-purified/",
+      "retrievedAtUtc": "2026-12-04T15:05:49.386Z",
+      "sha256": "e85eb04448422dc8633b06645394c9a874bc8bca4d4e9aa7cb7af7fbd82d068e",
+      "bytes": 51080,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD16-PE_5130-PE100T_20051001.pdf",
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD16_5130-P_20051001.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5115-P",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd32-clone-2b2-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:50.040Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd32-clone-2b2-purified/",
+      "retrievedAtUtc": "2026-12-04T15:05:50.542Z",
+      "sha256": "60a3b583e21e7c04a674f30a383de0ea4020a8bc47806a59a1dd9471a151c28c",
+      "bytes": 50664,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD32_5115-P_20050901.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5102-P",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd2-clone-fl10d6-purified/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:51.196Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-cd2-clone-fl10d6-purified/",
+      "retrievedAtUtc": "2026-12-04T15:05:51.700Z",
+      "sha256": "452169e22a8febd37187a7aa86bc7ba49c42387f693fe7b80253711c69839a2e",
+      "bytes": 49468,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD2_5102-P_20050901.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    },
+    {
+      "ref": "5009-F100T",
+      "requestedUrl": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-bound-fibrinogen-fitc-conjugated/",
+      "status": "original_acquired",
+      "attemptedAtUtc": "2026-12-04T15:05:52.354Z",
+      "url": "https://www.biocytex.com/products-services/catalogue/detail/product/mouse-mab-anti-human-bound-fibrinogen-fitc-conjugated/",
+      "retrievedAtUtc": "2026-12-04T15:05:52.838Z",
+      "sha256": "5e858edac331e5cfc1403407a7424c35c457314955daa83726fbf9ccc68db237",
+      "bytes": 51028,
+      "exactReferenceField": true,
+      "statusFields": [
+        "RUO"
+      ],
+      "publisherPdfPointers": [
+        "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Fibrinogen-FITC_5009-F100T_20061201.pdf"
+      ],
+      "disposition": "held_reference_field_verified"
+    }
+  ],
+  "summary": {
+    "remainingReferences": 74,
+    "attempted": 74,
+    "originalResponses": 74,
+    "exactReferenceFields": 74,
+    "publisherStatusFields": 74,
+    "pdfPointerOccurrences": 80,
+    "distinctPdfPointers": 61,
+    "unattempted": 0
+  },
+  "finishedAtUtc": "2026-12-04T15:05:52.847Z",
+  "stopReason": "cohort_attempted"
+}
