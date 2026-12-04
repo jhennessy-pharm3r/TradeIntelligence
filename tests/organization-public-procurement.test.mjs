@@ -3,7 +3,9 @@ import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {parseRoute} from '../src/model.ts';
-import {procurementObservations as rows,procurementRows,procurementSelection,procurementHref} from '../src/organization-procurement/model.ts';
+import {procurementObservations,procurementRows,procurementSelection,procurementHref} from '../src/organization-procurement/model.ts';
+
+const rows=procurementObservations.filter(r=>r.group!=='tender-intent-only');
 
 const exact=[
  ['8d433ccb3150731bd361298a344012545f71640e','c-h-boamp-ugap-roles'],
@@ -69,4 +71,33 @@ test('exact selections are scoped to submitted search, jurisdiction and Organiza
   assert.deepEqual(procurementRows(parseRoute('#/organization?q=777777')),[]);
   assert.deepEqual(procurementRows(parseRoute('#/organization?record=org-stago-fr')),[]);
   assert.deepEqual(procurementRows(parseRoute('#/partners')),[]);
+});
+
+test('tender-intent witness has a separate grain and does not search by bare identifiers',()=>{
+  const intent=procurementObservations.filter(r=>r.group==='tender-intent-only');
+  assert.equal(intent.length,1);
+  const [r]=intent;
+  assert.equal(r.date,'2026-07-27+02:00');
+  assert.deepEqual(r.participants,[{label:'Stago BNL B.V.',role:'tenderer as filed',nativePartyKey:'ORG-0002'}]);
+  assert.deepEqual(r.intent,{
+    noticeType:'Voluntary ex-ante transparency notice (VEAT)',publicationNumber:'516330-2026',
+    identifierAsFiled:'28057968',retrievedOnUtc:'2026-12-04',
+  });
+  assert.notEqual(r.participants[0].nativePartyKey,r.intent.publicationNumber);
+  assert.match(r.locator,/TED 516330-2026; tenderer reference and organisation record ORG-0002; BT-501/);
+  assert.match(r.institution,/No independent trade-register match/);
+  const visible=(q='',country='')=>procurementRows(parseRoute('#/organization?'+new URLSearchParams({q,country}))).includes(r);
+  assert.equal(visible(),true);
+  assert.equal(visible('','NL'),true);
+  assert.equal(visible('TED 516330-2026'),true);
+  assert.equal(visible('Stago BNL B.V.','NL'),true);
+  for(const q of ['516330-2026','28057968','ORG-0002','Stago BNL','BT-501','VEAT','LUMC'])assert.equal(visible(q),false,q);
+  assert.equal(visible('TED 516330-2026','US'),false);
+  assert.equal(visible('28057968','NL'),false);
+  const q='#/organization?country=NL&q=TED+516330-2026';
+  const hash=procurementHref(q,r.eventKey);
+  assert.equal(procurementSelection(hash,procurementRows(parseRoute(hash))),r);
+  assert.equal(procurementHref(hash),q);
+  assert.equal(procurementSelection(hash+'&at-org-procurement='+r.eventKey,[r]),undefined);
+  assert.equal(procurementHref('#/partners',r.eventKey),'#/partners');
 });
