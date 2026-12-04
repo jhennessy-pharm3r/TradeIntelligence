@@ -153,7 +153,7 @@ export const linkLabels:Record<LinkKind,string>={
   'listing-reported-ref':'Reference token as written in FDA listing label',
   'fei-reported-refusal':'Refusal evidence at reported FEI (not a product link)',
   'review-historical-material':'Historical FDA review material observation',
-  'application-reviewed-document':'Same independently reviewed FDA decision and review date',
+  'application-reviewed-document':'Same FDA decision identifier and decision date',
 };
 export const nodeLabels:Record<NodeKind,string>={
   'catalogue-ref':'Catalogue reference dossier','catalogue-edition':'Catalogue edition','reported-ref':'Labeler-reported REF','listing-ref':'FDA listing reference token',

@@ -11,7 +11,7 @@ export function HistoricalReagentProductEvidence({route}:{route:Route}){
   const heading=useRef<HTMLHeadingElement>(null),id=useId();
   useLayoutEffect(()=>{
     if(selection?.status==='valid'&&selection.explicit)heading.current?.focus();
-  },[hash]);
+  },[hash,selection?.status,route.q,route.jurisdiction]);
   if(!selection)return null;
   if(selection.status==='blocked')return <section className="ledger" aria-label="Historical reagent source selection"><p role="status">This historical reagent evidence selection does not match the exact reviewed source scope. No observations are shown.</p><a href="#/products">Clear historical selection</a></section>;
   const {decision,rows,selected}=selection;

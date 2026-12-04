@@ -1,6 +1,7 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
 import release from '../public/data/release.json' with {type:'json'};
 import {buildProduct360,selectProduct360} from '../src/product-360.ts';
+import {productAnalytics} from '../src/product-analytics.ts';
 import {historicalReviewGroups,historicalReviewHref,readHistoricalReagentSelection} from '../src/historical-reagent-links.ts';
 import {reagentRows} from '../src/material-assessment/fda-reagent-evidence.ts';
 import {parseRoute} from '../src/model.ts';
@@ -11,7 +12,9 @@ test('existing FDA review evidence connects reversibly, without merging identity
   assert.equal(groups.length,3);assert.equal(reagentRows.length,17);
   assert.equal([...graph.nodes.values()].filter(n=>n.kind==='historical-review').length,3);
   assert.equal([...graph.nodes.values()].filter(n=>n.kind==='historical-material').length,17);
-  assert.equal([...graph.nodes.values()].filter(n=>n.kind==='application').length,128);
+  const baseline=productAnalytics(release,{page:'products',q:'',jurisdiction:'',record:''}).cohorts.flatMap(c=>c.rows).filter(r=>['decision','supporting-decision','denovo'].includes(r.kind));
+  assert.equal(baseline.length,128);
+  assert.deepEqual(new Set([...graph.nodes.values()].filter(n=>n.kind==='application').map(n=>n.identifier)),new Set(baseline.map(r=>r.sourceIdentifier)));
   assert.equal([...graph.nodes.values()].filter(n=>n.kind==='material').length,2);
   const scope=networkScope(graph,{q:'',jurisdiction:'US'});
   for(const g of groups){
@@ -19,7 +22,14 @@ test('existing FDA review evidence connects reversibly, without merging identity
     const dossier=selectProduct360(graph,{page:'products',q:g.decision,jurisdiction:'US',record:''}).find(x=>x.node.id===parent);
     assert(dossier);
     assert.equal(dossier.related.filter(r=>r.relation==='review-historical-material').length,g.observations.length);
-    assert(!graph.nodes.has('application:'+g.decision),'No archive decision was admitted by this lane');
+    const admitted=baseline.find(n=>n.sourceIdentifier===g.decision);
+    const matches=admitted?.evidenceJurisdiction==='US'&&admitted.eventDate===g.source.decision_date;
+    const reviewLinks=dossier.related.filter(r=>r.relation==='application-reviewed-document');
+    assert.equal(reviewLinks.length,matches?1:0);
+    if(matches){
+      assert.equal(reviewLinks[0].node.id,'application:'+g.decision);
+      assert(networkNeighbors(scope,'application:'+g.decision).some(x=>x.node.id===parent&&x.edge.kind==='application-reviewed-document'));
+    }
     for(const row of g.observations){
       const id='historical-material:'+row.id,n=graph.nodes.get(id);
       assert(n);assert.equal(n.jurisdiction,'US');assert.equal(n.anchor,false);
