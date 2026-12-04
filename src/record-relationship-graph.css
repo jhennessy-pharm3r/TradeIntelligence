@@ -1,0 +1,28 @@
+/* Local, offline graph: native HTML controls and SVG lines derived from admitted edges. */
+.rrg{margin-top:14px;border:1px solid #d6e5e1;border-radius:8px;background:#f7fbfa;padding:12px;min-width:0}
+.rrg-header{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:flex-start}
+.rrg-header>div{flex:1 1 220px;min-width:0}
+.rrg .rrg-header h5{margin:0 0 4px;font-size:15px}
+.rrg .rrg-header p{margin:0 0 6px}
+.rrg button:not(.rrg-neighbor),.rrg select{border:1px solid #a9c8bf;border-radius:5px;background:#fff;color:#11645b;padding:6px 8px;font:inherit;font-size:12px;cursor:pointer}
+.rrg button:disabled{opacity:.45;cursor:default}
+.rrg-controls,.rrg-paging{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px;margin:8px 0;font-size:12px}
+.rrg-controls label{display:grid;gap:4px;min-width:0;max-width:100%;flex:1 1 200px}
+.rrg-controls select{width:100%;min-width:0}
+.rrg-zoom,.rrg-paging>div{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.rrg .rrg-help{font-size:11px;color:#536d67}
+.rrg-frame{max-width:100%;max-height:490px;overflow:auto;overscroll-behavior:contain;border:1px solid #d6e5e1;border-radius:6px;background:#fff;padding:8px;scrollbar-gutter:stable}
+.rrg-frame:focus-visible{outline:2px solid #197e72;outline-offset:2px}
+.rrg-board{display:grid;grid-template-columns:36% 14% 50%;position:relative;align-items:center;min-height:184px}
+.rrg-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rrg-lines path{fill:none;stroke:#438e80;stroke-width:1.7;opacity:.78}
+.rrg-center,.rrg-neighbor{position:relative;z-index:1;border:1px solid #83b3a7;border-radius:7px;background:#eaf5f1;padding:8px;min-width:0;overflow-wrap:anywhere;display:grid;gap:3px;align-content:center;text-align:left;color:#153630}
+.rrg-center{grid-column:1;max-height:100%;overflow:auto;min-height:88px}
+.rrg-center>span,.rrg-neighbor>span{font-size:10px;color:#11645b;font-weight:700}
+.rrg-center strong,.rrg-neighbor strong{font-size:12px;line-height:1.25}
+.rrg-center small,.rrg-neighbor small{font-size:10px;color:#536d67}
+.rrg-neighbors{grid-column:3;display:grid;gap:6px;align-self:stretch}
+.rrg-neighbor{width:100%;background:#fff;cursor:pointer;overflow:auto}
+.rrg-neighbor:hover,.rrg-neighbor:focus-visible{background:#eaf5f1}
+.rrg-neighbor strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:420px){.rrg{padding:8px}.rrg-frame{padding:6px}.rrg-header>div{flex-basis:100%}}
