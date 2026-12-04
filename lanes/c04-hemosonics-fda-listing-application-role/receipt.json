@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "publisher": "U.S. Food and Drug Administration",
+  "scopeFei": "3014240198",
+  "archivedRegistrationLogicalRecord": 19780,
+  "memberPackagingDate": "2026-11-30",
+  "sourceDateBasis": "Weekly archive packaging date, not filing, role, operation or decision date.",
+  "fdaLayout": "https://www.fda.gov/medical-devices/medical-device-establishment-registration-device-registration-and-listing/establishment-registration-and-medical-device-listing-files-download",
+  "reportedRoleAsDefined": "Manufacture Medical Device",
+  "priorSourcePins": [
+    {
+      "path": "lanes/c-fda-identity/registration-identity-receipt.json",
+      "sha256": "4cfc1199efdb4e17220d8900397e969ce69adbf0396e25ce0708335af740ccfd"
+    },
+    {
+      "path": "lanes/d-fda-listing-parity/receipt.json",
+      "sha256": "6b4793884c36f6f4f6aa6275dd51c06cc562d18831d1c46bf8da0c6548fa5ddc"
+    },
+    {
+      "path": "lanes/d-ordinary-equipment-cohort/receipt.json",
+      "sha256": "d2fe0b0d3e6f3f6fcd1a95b6eeb8a86340496e1c6c5c653d1b0884fbb929993a"
+    },
+    {
+      "path": "src/stago-listing-directory.runtime.json",
+      "sha256": "0e0deb26857099bcd4e7e497749d3aa6cc9ffc16becc352ef31295f811def811"
+    },
+    {
+      "path": "lanes/d-i-fda-other-510k/receipt.json",
+      "sha256": "dfd2a9479e59d85bc81f2f83e17aa98cd9c1cd54329b91a0031b703250b32567"
+    },
+    {
+      "path": "lanes/d-i-fda-den180017/receipt.json",
+      "sha256": "55d4e941c6a03da691fbbf4ad4f8c7889e7ecb231df8b445b3681db4bb75c4b4"
+    }
+  ],
+  "archiveZips": [
+    {
+      "member": "Registration.txt",
+      "sourceUrl": "https://www.accessdata.fda.gov/premarket/ftparea/Registration.zip",
+      "bytes": 2094568,
+      "sha256": "6b6f3f62e4cbb101bf6d52a90087dbeb6314138e4de4dd7a58c75dbde5976cfd"
+    },
+    {
+      "member": "registration_listing.txt",
+      "sourceUrl": "https://www.accessdata.fda.gov/premarket/ftparea/registration_listing.zip",
+      "bytes": 3140317,
+      "sha256": "a1f858ff7b5d155c2cf1d5182f83a6d23b906a616f933aa1142e9688c2c12a2d"
+    },
+    {
+      "member": "Listing_PCD.txt",
+      "sourceUrl": "https://www.accessdata.fda.gov/premarket/ftparea/Listing_PCD.zip",
+      "bytes": 3652993,
+      "sha256": "ddce2cca4931cd576a113b1c99f5a0b730dba89c7d62879d369ec2c2479fdbff"
+    },
+    {
+      "member": "Listing_Proprietary_Name.txt",
+      "sourceUrl": "https://www.accessdata.fda.gov/premarket/ftparea/Listing_Proprietary_Name.zip",
+      "bytes": 10234307,
+      "sha256": "c0d406095edf807d4891f2e635ed1fad4b71ec31d65a9bf1a5930def65536d0e"
+    },
+    {
+      "member": "listing_estabtypes.txt",
+      "sourceUrl": "https://www.accessdata.fda.gov/premarket/ftparea/listing_estabtypes.zip",
+      "bytes": 1034519,
+      "sha256": "83fe0e8286708da3fa6740fabf8fd9dcd46b31e325196952d239ecb80a969db4"
+    }
+  ],
+  "counts": {
+    "filingRelationships": 3,
+    "applicationReferences": 3,
+    "prior510kPeers": 2,
+    "priorDeNovoPeers": 1,
+    "roleOccurrences": 3,
+    "nameOccurrences": 3,
+    "newStandaloneInstruments": 0
+  },
+  "rows": [
+    {
+      "existingDirectoryId": "registration-index-0335",
+      "filingLogicalRecord": 213729,
+      "nameLogicalRecord": 435631,
+      "codeLogicalRecord": 70991,
+      "roleLogicalRecord": 284744,
+      "reportedEstablishmentTypeId": "5",
+      "applicationAsFiled": "K213917",
+      "decisionReference": {
+        "pathway": "510(k)",
+        "code": "QFR",
+        "date": "2022-11-29",
+        "priorEvidenceLogicalRecord": 69790
+      },
+      "instrumentIdentityAdmitted": false
+    },
+    {
+      "existingDirectoryId": "registration-index-0336",
+      "filingLogicalRecord": 213731,
+      "nameLogicalRecord": 435633,
+      "codeLogicalRecord": 63031,
+      "roleLogicalRecord": 284746,
+      "reportedEstablishmentTypeId": "5",
+      "applicationAsFiled": "K201513",
+      "decisionReference": {
+        "pathway": "510(k)",
+        "code": "QFR",
+        "date": "2020-08-21",
+        "priorEvidenceLogicalRecord": 64929
+      },
+      "instrumentIdentityAdmitted": false
+    },
+    {
+      "existingDirectoryId": "registration-index-0337",
+      "filingLogicalRecord": 213730,
+      "nameLogicalRecord": 435632,
+      "codeLogicalRecord": 101418,
+      "roleLogicalRecord": 284745,
+      "reportedEstablishmentTypeId": "5",
+      "applicationAsFiled": "DEN180017",
+      "decisionReference": {
+        "pathway": "De Novo",
+        "code": "QFR",
+        "date": "2019-03-12",
+        "priorEvidenceLogicalRecord": null
+      },
+      "instrumentIdentityAdmitted": false
+    }
+  ]
+}
