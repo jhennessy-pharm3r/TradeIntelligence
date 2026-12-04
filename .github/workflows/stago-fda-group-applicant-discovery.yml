@@ -1,0 +1,24 @@
+name: P0 FDA group and historical applicant discovery
+on:
+  push:
+    branches: ['dot/p0-fda-group-applicant-discovery-20261204']
+    paths: ['scripts/discover-stago-fda-group-applicants.py','scripts/test-stago-fda-group-applicants.py','.github/workflows/stago-fda-group-applicant-discovery.yml']
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 scripts/test-stago-fda-group-applicants.py
+      - run: python3 scripts/discover-stago-fda-group-applicants.py --output original-evidence/group-fda-discovery.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stago-fda-group-applicant-discovery
+          path: original-evidence/group-fda-discovery.json
+          if-no-files-found: error
+          retention-days: 14
