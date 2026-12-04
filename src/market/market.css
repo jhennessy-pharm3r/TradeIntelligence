@@ -4,3 +4,6 @@
 /* Reserve native option width before wrapping the Market cohort filters.
    The NDC registry and tariff controls keep their own responsive layout. */
 .market-cohort-filters>label{flex:1 1 max-content;min-inline-size:0;max-inline-size:100%}
+
+/* Make more room for wide system fonts without shrinking native controls. */
+@media(max-width:360px){.frame.app-shell .workspace .market-filters.market-cohort-filters{padding-inline:4px}}

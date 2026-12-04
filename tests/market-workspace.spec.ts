@@ -98,8 +98,8 @@ for(const width of [320,390,1440])test(`Market filter labels fit native controls
   expect(Math.max(...rows)-Math.min(...rows)).toBeLessThanOrEqual(1);
  }
  await page.screenshot({path:info.outputPath(`market-${width}-default.png`)});
- // Stress wider system font metrics using the same native controls, arrow and padding.
- await page.addStyleTag({content:'.market-cohort-filters select{font-size:14px}'});
+ // DejaVu Sans reproduces hosted Chromium's wider native option metrics locally.
+ await page.addStyleTag({content:'.market-cohort-filters select{font-size:14px;font-family:"DejaVu Sans",system-ui,sans-serif}'});
  await expectNativeOptionsToFit(filters);
  await origin.selectOption('VC');
  await expect(page).toHaveURL('/#/market?origin=VC');
