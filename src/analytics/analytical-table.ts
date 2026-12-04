@@ -8,7 +8,7 @@ export type AnalyticalRow = {
   cells: Readonly<Record<string,AnalyticalValue>>;
   detail?: {href:string; label?:string; openerKey?:string};
 };
-export type AnalyticalColumn = {key:string; label:string; primary?:boolean; defaultVisible?:boolean};
+export type AnalyticalColumn = {key:string; label:string; sortOptionLabel?:string; primary?:boolean; defaultVisible?:boolean};
 export type AnalyticalFacet = {key:string; label:string};
 export type AnalyticalScope = {
   cohort:'canonical'|'supporting'|'candidate'|'context'; grain:string; releaseId:string;

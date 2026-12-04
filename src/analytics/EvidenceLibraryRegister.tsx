@@ -43,7 +43,7 @@ const publicContext=(route:Route)=>({page:route.page,evidenceJurisdiction:route.
 
 export function CanonicalFindingRegister({release,route,visible,geography}:Props){
   if(route.record)return null;
-  return <AnalyticalTable id="published-evidence" title="Published findings" rows={canonicalFindingRows(release,route,visible,geography)}
+  return <AnalyticalTable wideMobileSort={route.page==='organization'} id="published-evidence" title="Published findings" rows={canonicalFindingRows(release,route,visible,geography)}
     columns={findingColumns} facets={findingFacets} scope={{cohort:'canonical',grain:'One row per published finding',
       releaseId:release.releaseId,context:publicContext(route),
       limit:'Page filters define the input. Table controls refine this view and its own export only; they do not change the legacy download or imply a product or entity count.'}}/>;
