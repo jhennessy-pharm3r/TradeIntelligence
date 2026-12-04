@@ -3,15 +3,16 @@ import {topics,type Route,type Topic} from './model';
 import {isPublicWorkspace,publicWorkspaceUrl,type PublicWorkspace} from './public-workspaces';
 import {navigatePublicWorkspace} from './public-workspace-history';
 import {facilitiesTitle} from './facilities-workspace';
+import {globalNetworkTitle} from './global-network-route';
 import './application-shell.css';
 
 export const sections:Record<'overview'|Topic,string>={overview:'Executive brief',organization:'Organization',products:'Products & materials',trade:'Global trade',partners:'Trading partners',regulation:'Regulatory exposure',evidence:'Evidence library'};
-type CompanyPage=Route['page']|'facilities';
+type CompanyPage=Route['page']|'facilities'|'global-network';
 export type PrimaryPage=CompanyPage|'market'|'tariffs'|'tariff-reference'|PublicWorkspace;
-const companyPages=['overview','organization','facilities',...topics.filter(topic=>topic!=='organization')] as const;
+const companyPages=['overview','organization','facilities','products','global-network',...topics.filter(topic=>topic!=='organization'&&topic!=='products')] as const;
 const allResearchWorkspaces=['material-assessment','regulatory-sources'] as const;
 const enterprisePages=companyPages.filter(page=>page!=='regulation'&&page!=='evidence');
-const labels:Record<PrimaryPage,string>={...sections,facilities:facilitiesTitle,market:'Market view retired',tariffs:'Tariff reference','tariff-reference':'Historical schedules','material-assessment':'Material assessment','regulatory-sources':'Regulatory sources'};
+const labels:Record<PrimaryPage,string>={...sections,facilities:facilitiesTitle,'global-network':globalNetworkTitle,market:'Market view retired',tariffs:'Tariff reference','tariff-reference':'Historical schedules','material-assessment':'Material assessment','regulatory-sources':'Regulatory sources'};
 const scopeFor=(page:PrimaryPage)=>isPublicWorkspace(page)?'Public research':page==='tariffs'||page==='tariff-reference'?'Tariff intelligence':'Diagnostica Stago';
 
 // Align the leading edge to a complete shortcut while keeping the target visible.
@@ -121,10 +122,10 @@ function useCurrentNavVisibility(active:string,alignLeading=false){
   return ref;
 }
 
-export function ApplicationShell({active,sectionHref,contextTitle,scopeTitle,subPage=false,researchWorkspaces=allResearchWorkspaces,mainRef,mainLabelledBy,onMainClickCapture,children}:{
+export function ApplicationShell({active,sectionHref,contextTitle,scopeTitle,subPage=false,researchWorkspaces=allResearchWorkspaces,mainRef,mainLabelledBy,onMainClickCapture,onNetworkEntry,children}:{
   active:PrimaryPage; sectionHref:(page:CompanyPage)=>string; contextTitle?:string; scopeTitle?:string; subPage?:boolean;
   researchWorkspaces?:readonly PublicWorkspace[];
-  mainRef?:Ref<HTMLElement>;mainLabelledBy?:string;onMainClickCapture?:MouseEventHandler<HTMLElement>;children:ReactNode;
+  mainRef?:Ref<HTMLElement>;mainLabelledBy?:string;onMainClickCapture?:MouseEventHandler<HTMLElement>;onNetworkEntry?:(target:string)=>void;children:ReactNode;
 }){
   const researchPages:PrimaryPage[]=['regulation',...allResearchWorkspaces.filter(page=>researchWorkspaces.includes(page)),'evidence'];
   const href=(page:PrimaryPage)=>isPublicWorkspace(page)?publicWorkspaceUrl(window.location.href,page):companyPages.includes(page as CompanyPage)?sectionHref(page as CompanyPage):'#/'.concat(page);
@@ -160,13 +161,19 @@ export function ApplicationShell({active,sectionHref,contextTitle,scopeTitle,sub
   const pick=(page:PrimaryPage)=>{
     if(isPublicWorkspace(page)){
       if(!navigatePublicWorkspace(page,'picker-'+page))window.location.assign(href(page));
-    }else location.hash=href(page);
+    }else{
+      const target=href(page);
+      if(page==='global-network')onNetworkEntry?.(target);
+      location.hash=target;
+    }
   };
   const navLink=(page:PrimaryPage)=><a key={page} href={href(page)} data-section-kind={isPublicWorkspace(page)?'utility':'primary'} aria-current={page===active?(subPage?'location':'page'):undefined}
     rel={isPublicWorkspace(page)?'noreferrer':undefined}
     data-public-workspace-opener={isPublicWorkspace(page)?'rail-'+page:undefined}
     onClick={isPublicWorkspace(page)?event=>{
       if(!event.defaultPrevented&&event.button===0&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey&&navigatePublicWorkspace(page,'rail-'+page))event.preventDefault();
+    }:page==='global-network'?event=>{
+      if(!event.defaultPrevented&&event.button===0&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey)onNetworkEntry?.(href(page));
     }:undefined}>{labels[page]}</a>;
   return <>
     <a className="skip" href="#content" onClick={e=>{e.preventDefault();document.getElementById('content')?.focus();}}>Skip to content</a>
