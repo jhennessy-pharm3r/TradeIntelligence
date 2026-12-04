@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "lane": "C02 P0 Austrian-Luxembourg administrative identity chain",
+  "sources": [
+    {
+      "file": "austria_evi.html",
+      "url": "https://www.evi.gv.at/f/365418f",
+      "bytes": 90531,
+      "sha256": "3fa74b5ac329e9d51d18b4d8c0844962329693db10e0e95172419a37a27b332d",
+      "capturedUtc": "2026-12-04T14:39:38Z"
+    },
+    {
+      "file": "austria_evi_terms.html",
+      "url": "https://www.evi.gv.at/agb",
+      "bytes": 70272,
+      "sha256": "fbfef180671b5a26f644294944c76843d3d18979e67e47834a175d5947d0cc67",
+      "capturedUtc": "2026-12-04T14:39:41Z"
+    },
+    {
+      "file": "gleif_lux_exact.json",
+      "url": "https://api.gleif.org/api/v1/lei-records/213800BDV5XSCZ6DU571",
+      "bytes": 2635,
+      "sha256": "372da7e7ae2cf2e77aed22ba7f150bf9bce089f3bdddc4a3cd651d0cff60db7f",
+      "capturedUtc": "2026-12-04T14:39:44Z"
+    },
+    {
+      "file": "gleif_lux_reverse.json",
+      "url": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.registeredAs%5D=B199193&page%5Bsize%5D=15",
+      "bytes": 2995,
+      "sha256": "b80e133d6c20bcbca10cee012d5437a376f0adc7d0a0d770b0b75a076423b07b",
+      "capturedUtc": "2026-12-04T14:39:46Z"
+    },
+    {
+      "file": "lux_gazette.pdf",
+      "url": "https://memorialc.public.lu/memorial/2015/C/Pdf/c268701A.pdf",
+      "bytes": 629649,
+      "sha256": "23711a643f687f71cd318aa1d9244e84a6bfff5b59a52d6aeb95c151599cfe7a",
+      "capturedUtc": "2026-12-04T14:39:50Z"
+    },
+    {
+      "file": "gleif_lux_name.json",
+      "url": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=DIAGNOSTICA+STAGO+LUXEMBOURG+S.%C3%80+R.L.&page%5Bsize%5D=15",
+      "bytes": 3059,
+      "sha256": "e329dee940d14f49265deb2a7c2258d9230afc55c1821e963a423b2ba6b689ad",
+      "capturedUtc": "2026-12-04T14:41:02Z"
+    }
+  ],
+  "austrianFirmenbuchProfile": {
+    "entity": {
+      "legalName": "Stago Österreich GmbH",
+      "registry": "AT Firmenbuch",
+      "id": "365418f",
+      "entityEntryDate": "2011-07-20",
+      "statusAsShown": "Eingetragen"
+    },
+    "relationship": {
+      "recordedName": "Diagnostica Stago Luxembourg S.á r.l.",
+      "roleAsShown": "Gesellschafter/in",
+      "roleEntryDate": "2016-02-03",
+      "sourceRows": 1,
+      "displayState": "source-only; EVI factual metadata review before client display"
+    }
+  },
+  "luxembourgOfficialHistoricalFiling": {
+    "entityNameAsShown": "Diagnostica Stago Luxembourg S.à r.l.",
+    "registry": "LU RCS",
+    "id": "B199193",
+    "deedDate": "2015-07-24",
+    "filedDate": "2015-08-11",
+    "gazetteIssueDate": "2015-10-01",
+    "gazetteIssue": "Mémorial C 2687",
+    "filingLocator": "150148664",
+    "pdfPages": [
+      31,
+      34,
+      35,
+      39
+    ],
+    "foundingSubscriber": {
+      "legalNameAsShown": "Holding Groupe Diagnostic S.A.S.",
+      "roleAsShown": "Subscriber",
+      "registry": "FR RCS",
+      "siren": "808514277",
+      "scope": "incorporation deed only; no present shareholder claim"
+    }
+  },
+  "gleifLevel1": {
+    "legalName": "DIAGNOSTICA STAGO LUXEMBOURG S.À R.L.",
+    "lei": "213800BDV5XSCZ6DU571",
+    "registry": "LU RCS",
+    "authorityId": "RA000432",
+    "id": "B199193",
+    "creationDateAsShown": "2015-08-11",
+    "entityStatusAsShown": "ACTIVE",
+    "leiStatusAsShown": "ISSUED",
+    "goldenCopyPublishedUtc": "2026-12-04T08:00:00Z"
+  },
+  "disposition": {
+    "austrianExactProfiles": 1,
+    "austrianRecordedCorporateShareholderRows": 1,
+    "luxembourgExactLevel1Identities": 1,
+    "crossCheckedSelectorsForSameLuxembourgIdentity": 3,
+    "luxembourgFoundingSubscriberRows": 1,
+    "reverseAustriaRelationshipInLuEvidence": "not shown; identity corroboration only",
+    "separateFrenchLookup": {
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=808514277&per_page=10",
+      "status": "timed out; not retried",
+      "knownPriorLane": "c02-fr-legal-admin-denominator"
+    },
+    "runtimeAdmissions": 0
+  },
+  "rights": {
+    "gleif": "CC0 1.0; GLEIF LEI data terms",
+    "evi": "freely accessible official selected register profile; linked publication terms are not a whole-page reuse grant; no client display approved",
+    "gazette": "public historical filing; limited facts/locators only, no whole-file/third-party text reuse assumed"
+  },
+  "limitations": [
+    "Austrian registry company entry, shareholder registry entry, Luxembourg deed, filing, issue and GLEIF copy dates are distinct.",
+    "The Austrian role is only as filed; Luxembourg sources corroborate corporate identity, not a reverse statement or current ownership interval.",
+    "The Austrian role row lacks a Luxembourg registry identifier; its bridge is unique exact corporate name after accent/case normalization and the independent Luxembourg RCS/LEI proofs.",
+    "No acquisition closing date, equity percentage or ultimate/current Holding Groupe Diagnostic relationship established.",
+    "No locations, persons, product, operating site, regulatory authorization, trade or partner facts are projected."
+  ]
+}

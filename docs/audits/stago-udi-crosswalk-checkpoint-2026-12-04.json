@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "scope": "P0 UDI bidirectional candidate reconciliation; aggregate-only, no runtime admission",
+  "receipts": {
+    "prior": {
+      "run": 47341107024,
+      "artifact": 15845806245,
+      "jsonSha256": "db01d6377f3e7b746f6732f5698e45b3c6e646bfa1036e9c93701d006ae0b35f"
+    },
+    "supplement": {
+      "run": 47345548604,
+      "artifact": 15847826309,
+      "jsonSha256": "900524351fb553120edf4ad59373ade9cccb4a3fef6d5773c4100a252e410055"
+    }
+  },
+  "pins": {
+    "index": {
+      "repository": "jhennessy-pharm3r/ImportDemo",
+      "path": "data/stago/regulatory/product_index.json",
+      "commit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+      "gitBlob": "fa7a9747698930aa17b4efb24705856e68a4de1a"
+    },
+    "gap": {
+      "repository": "jhennessy-pharm3r/TradeIntelligence",
+      "path": "docs/audits/stago-fda-all-partition-gap-replay-2026-12-04.json",
+      "commit": "97169cf634c1e247c9c9d4a8e702733c7cd2c3a1",
+      "gitBlob": "79b9d17d6eb8f5e0cd02505744c38e1de6211fd9"
+    },
+    "directory": {
+      "repository": "jhennessy-pharm3r/TradeIntelligence",
+      "path": "src/stago-listing-directory.runtime.json",
+      "commit": "97169cf634c1e247c9c9d4a8e702733c7cd2c3a1",
+      "gitBlob": "03cb077adddeb8b3dda5fb9f2e10793b4d50291c"
+    },
+    "current": {
+      "repository": "jhennessy-pharm3r/ImportDemo",
+      "path": "data/stago/catalogues/product_master.json",
+      "commit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+      "gitBlob": "a8e6593f100ab98682fedbb957491dc71cd5c254"
+    },
+    "history": {
+      "repository": "jhennessy-pharm3r/ImportDemo",
+      "path": "data/regulated/stago_catalogue_history.json",
+      "commit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+      "gitBlob": "813fd1626b20fa71af010b047fbc609e405ac0bc"
+    },
+    "admitted": {
+      "repository": "jhennessy-pharm3r/TradeIntelligence",
+      "path": "src/stago-application-gap.runtime.json",
+      "commit": "97169cf634c1e247c9c9d4a8e702733c7cd2c3a1",
+      "gitBlob": "ab66de2b45633b935c371ce646d090a10f33289e"
+    }
+  },
+  "result": {
+    "identity": {
+      "fda": 162,
+      "nlmDual": 137,
+      "nlmUnresolved": 25,
+      "fieldAgreement": 136,
+      "fieldDisagreement": 1,
+      "withModel": 162,
+      "withExplicitRef": 5
+    },
+    "submission": {
+      "udiWithSubmissions": 123,
+      "udiWithoutSubmissions": 39,
+      "distinctUdiSubmissionSupplementEdges": 148,
+      "distinctApplicationKeys": 98,
+      "decisionDispositions": {
+        "admittedCodeMatch": 138,
+        "heldCodeMatch": 4,
+        "codeMissingOrMismatch": 6,
+        "noDecision": 0
+      },
+      "distinctAdmittedCodeMatchedApplicationKeys": 94,
+      "reverseDecisionInventory": 128
+    },
+    "listing": {
+      "udiWithExactApplicationCodeListing": 116,
+      "distinctNonHeldListingRows": 274,
+      "distinctUdiListingPairs": 469,
+      "reverseNonHeldListingInventory": 384
+    },
+    "catalogue": {
+      "modelCurrent": {
+        "distinctUdi": 64,
+        "distinctRefStrings": 64,
+        "sourceObservations": 64
+      },
+      "modelHistory": {
+        "distinctUdi": 68,
+        "distinctRefStrings": 68,
+        "sourceObservations": 216
+      },
+      "refCurrent": {
+        "distinctUdi": 0,
+        "distinctRefStrings": 0,
+        "sourceObservations": 0
+      },
+      "refHistory": {
+        "distinctUdi": 0,
+        "distinctRefStrings": 0,
+        "sourceObservations": 0
+      }
+    },
+    "nonprimaryIdentifierObservations": {
+      "unitOfUse": 55,
+      "package": 1,
+      "other": 0
+    },
+    "admission": {
+      "newRuntimeRows": 0,
+      "newProductIdentities": 0
+    },
+    "limitations": [
+      "Exact key/code joins are reference relationships only, not commercial variant identity, ownership, current authorization, manufacture, materials or trade.",
+      "Model strings and explicit catalogue REF fields are separate candidate joins. Historical catalogue observations are edition-specific, not current products.",
+      "NLM unresolved identities and cross-source field differences remain held; absence of a listing, submission or catalogue match is not absence of a product."
+    ]
+  }
+}
