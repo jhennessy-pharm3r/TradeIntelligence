@@ -62,14 +62,20 @@ def submitted(items,number,supplement):
             if pair not in result: result.append(pair)
     return sorted(result,key=lambda p:(p["number"],p["supplement"] or ""))
 
+def bool_field(v):
+    if type(v) is bool:return v
+    if isinstance(v,str) and v.casefold() in ("true","false"):return v.casefold()=="true"
+    return None
+
 def openfda_projection(row):
     ids=[i for i in arr(row.get("identifiers")) if str(i.get("type","")).casefold()=="primary"]
     # Support explicit field spellings only; never substitute package DI.
     require(len(ids)==1,"missing unique primary DI")
-    di=text(ids[0].get("id")); key=text(row.get("record_key"))
+    di=text(ids[0].get("id")); public_key=text(row.get("public_device_record_key")); record_key=text(row.get("record_key"))
+    key=public_key or record_key
     require(di and DI.fullmatch(di) and key and UUID.fullmatch(key),"invalid pair")
     codes=sorted({c["code"] for c in arr(row.get("product_codes")) if isinstance(c.get("code"),str) and CODE.fullmatch(c["code"])})
-    return {"di":di,"key":key,"labeler":text(row.get("company_name")),"brand":text(row.get("brand_name")),"model":text(row.get("version_or_model_number")),"ref":text(row.get("catalog_number")),"codes":codes,"submissions":submitted(row.get("premarket_submissions"),"submission_number","supplement_number"),"devicePublishDate":date(row.get("publish_date")),"publicVersionDate":date(row.get("public_version_date")),"distributionStatus":text(row.get("commercial_distribution_status")),"recordStatus":text(row.get("record_status")),"premarketExempt":row.get("is_pm_exempt") if isinstance(row.get("is_pm_exempt"),bool) else None}
+    return {"di":di,"key":key,"keySourceField":"public_device_record_key" if public_key else "record_key","alternateRecordKey":record_key if public_key and record_key and record_key!=public_key and UUID.fullmatch(record_key) else None,"labeler":text(row.get("company_name")),"brand":text(row.get("brand_name")),"model":text(row.get("version_or_model_number")),"ref":text(row.get("catalog_number")),"codes":codes,"submissions":submitted(row.get("premarket_submissions"),"submission_number","supplement_number"),"devicePublishDate":date(row.get("publish_date")),"publicVersionDate":date(row.get("public_version_date")),"distributionStatus":text(row.get("commercial_distribution_status")),"recordStatus":text(row.get("record_status")),"premarketExempt":bool_field(row.get("is_pm_exempt"))}
 
 def nlm_projection(payload):
     d=payload["gudid"]["device"]
@@ -89,7 +95,7 @@ def nlm_projection(payload):
         child=text(i.get("deviceId"))
         if child and DI.fullmatch(child):
             packages.append({"di":child,"type":text(i.get("deviceIdType")),"containsDI":text(i.get("containsDINumber")),"status":text(i.get("pkgStatus")),"quantity":i.get("pkgQuantity") if type(i.get("pkgQuantity")) is int else None})
-    return {"di":di,"key":key,"labeler":text(d.get("companyName")),"brand":text(d.get("brandName")),"model":text(d.get("versionModelNumber")),"ref":text(d.get("catalogNumber")),"codes":sorted({i["productCode"] for i in c if isinstance(i.get("productCode"),str) and CODE.fullmatch(i["productCode"])}),"submissions":submitted(items,"submissionNumber","supplementNumber"),"devicePublishDate":date(d.get("devicePublishDate")),"publicVersionDate":date(d.get("publicVersionDate")),"recordStatus":text(d.get("deviceRecordStatus")),"distributionStatus":text(d.get("deviceCommDistributionStatus")),"premarketExempt":d.get("premarketExempt") if isinstance(d.get("premarketExempt"),bool) else None,"packageIdentifiers":packages}
+    return {"di":di,"key":key,"labeler":text(d.get("companyName")),"brand":text(d.get("brandName")),"model":text(d.get("versionModelNumber")),"ref":text(d.get("catalogNumber")),"codes":sorted({i["productCode"] for i in c if isinstance(i.get("productCode"),str) and CODE.fullmatch(i["productCode"])}),"submissions":submitted(items,"submissionNumber","supplementNumber"),"devicePublishDate":date(d.get("devicePublishDate")),"publicVersionDate":date(d.get("publicVersionDate")),"recordStatus":text(d.get("deviceRecordStatus")),"distributionStatus":text(d.get("deviceCommDistributionStatus")),"premarketExempt":bool_field(d.get("premarketExempt")),"packageIdentifiers":packages}
 
 def compare(a,b):
     fields=("di","key","labeler","brand","model","ref","codes","submissions")
@@ -130,11 +136,14 @@ def reconcile(seed,pages,observations):
 def safe_error(exc):
     return {"kind":type(exc).__name__,**({"httpStatus":exc.code} if isinstance(exc,urllib.error.HTTPError) else {})}
 
-def capture_nlm_pair(row,fetcher=fetch,pause=time.sleep):
+def capture_nlm_pair(row,fetcher=fetch,pause=time.sleep,may_start=lambda:True,save=lambda _:None):
     expected=(row["di"],row["key"])
     result={"nlmStatus":"unavailable","nlmSources":[],"nlmSelectorProjections":{},"nlmSelectorErrors":{}}
     stop=False
     for selector,value in (("di",row["di"]),("record_key",row["key"])):
+        if not may_start():
+            result["nlmSelectorErrors"][selector]={"kind":"capture-budget-exhausted"}
+            stop=True;break
         try:
             data,receipt=fetcher(NLM,{selector:value})
             result["nlmSources"].append({"selector":selector,**receipt})
@@ -142,7 +151,11 @@ def capture_nlm_pair(row,fetcher=fetch,pause=time.sleep):
         except (OSError,ValueError,KeyError,TypeError) as e:
             result["nlmSelectorErrors"][selector]=safe_error(e)
             if isinstance(e,urllib.error.HTTPError) and e.code==429:
-                stop=True;break
+                stop=True
+        if result["nlmSelectorProjections"]:
+            result["nlmStatus"]="partial-selector-review"
+        save(result)
+        if stop:break
         pause(.5)
     projections=result["nlmSelectorProjections"]
     result["nlmExpectedPairMatched"]={k:(v["di"],v["key"])==expected for k,v in projections.items()}
@@ -152,42 +165,110 @@ def capture_nlm_pair(row,fetcher=fetch,pause=time.sleep):
         result["nlmStatus"]="partial-selector-review"
     return result,stop
 
+PRIOR_SHA="db01d6377f3e7b746f6732f5698e45b3c6e646bfa1036e9c93701d006ae0b35f"
+
+def prior_receipt(path,seed):
+    raw=path.read_bytes()
+    require(digest(raw)==PRIOR_SHA,"prior receipt hash mismatch")
+    prior=json.loads(raw)
+    require(prior["coverage"]["seedPairs"]==162 and prior["coverage"]["admitted"]==0,"unexpected prior receipt")
+    require([(r["seedOrdinal"],r["di"],r["key"]) for r in prior["rows"]]==[(r["ordinal"],r["di"],r["key"]) for r in seed],"prior/seed identity drift")
+    require(sum(r["nlmStatus"]=="dual-selector-exact-pair-matched" for r in prior["rows"])==133,"prior match count drift")
+    return prior
+
+def write_checkpoint(output,payload):
+    output.parent.mkdir(parents=True,exist_ok=True)
+    tmp=output.with_suffix(output.suffix+".tmp")
+    tmp.write_text(json.dumps(payload,indent=2)+"\n",encoding="utf-8")
+    tmp.replace(output)
+
+def make_payload(seed,pages,captures,observations,prior,target_ordinals,complete,stop_reason):
+    rows,extra=reconcile(seed,pages,observations)
+    prior_rows={r["seedOrdinal"]:r for r in prior["rows"]} if prior else {}
+    captures_by_labeler={r["labeler"]:r for r in captures}
+    for seed_row,row in zip(seed,rows):
+        capture=captures_by_labeler.get(seed_row["labeler"])
+        if row["openFdaStatus"]=="not-found-or-query-unavailable":
+            if not capture:row["openFdaStatus"]="query-not-attempted"
+            elif capture["status"]=="captured":
+                row["openFdaStatus"]="unparsed-cohort-review" if capture["unparsed"] else "exact-pair-not-found-in-captured-cohort"
+            else:row["openFdaStatus"]="query-unavailable"
+        old=prior_rows.get(row["seedOrdinal"])
+        if old:
+            row["priorNlmStatus"]=old["nlmStatus"]
+            row["priorReceiptOrdinal"]=old["seedOrdinal"]
+        if row.get("openFda"):
+            witness=row.get("nlm") or (old or {}).get("nlm")
+            if witness:
+                fields=("di","key","labeler","brand","model","ref","codes","submissions","devicePublishDate","publicVersionDate","distributionStatus","recordStatus","premarketExempt")
+                row["fdaNlmComparison"]={"nlmReceipt":"supplement" if row.get("nlm") else "prior","differences":[f for f in fields if row["openFda"].get(f)!=witness.get(f)]}
+    counts=lambda field:{s:sum(r[field]==s for r in rows) for s in sorted({r[field] for r in rows})}
+    preserved=sum(r.get("priorNlmStatus")=="dual-selector-exact-pair-matched" for r in rows)
+    recovered=sum(r.get("priorNlmStatus")!="dual-selector-exact-pair-matched" and r["nlmStatus"]=="dual-selector-exact-pair-matched" for r in rows)
+    return {"schemaVersion":2,"scope":"Public FDA/NLM minimized source receipts; all new facts held. Exact identity is not current authorization, manufacturer, ownership, commercial product, material or trade equivalence.","priorReceiptSha256":PRIOR_SHA if prior else None,"captureComplete":complete,"stopReason":stop_reason,"targetNlmOrdinals":target_ordinals,"sources":captures,"coverage":{"seedPairs":len(seed),"openFda":counts("openFdaStatus"),"nlm":counts("nlmStatus"),"priorNlmExactPairsPreserved":preserved,"additionalNlmExactPairs":recovered,"combinedNlmExactPairs":preserved+recovered,"additionalPublicLeads":len(extra),"admitted":0},"rows":rows,"additionalLeads":extra}
+
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--output",type=Path,required=True);p.add_argument("--nlm-limit",type=int,default=0);args=p.parse_args()
+    p=argparse.ArgumentParser()
+    p.add_argument("--output",type=Path,required=True);p.add_argument("--nlm-limit",type=int,default=0)
+    p.add_argument("--prior",type=Path);p.add_argument("--max-seconds",type=int,default=720);args=p.parse_args()
     seed=json.loads(SEED.read_text())["rows"]
     require(len(seed)==162 and len({(x["di"],x["key"]) for x in seed})==162,"cohort changed")
-    require(0<=args.nlm_limit<=162,"request scope too broad")
+    require(0<=args.nlm_limit<=162 and 60<=args.max_seconds<=840,"request scope/budget too broad")
+    prior=prior_receipt(args.prior,seed) if args.prior else None
+    targets=([r for r,old in zip(seed,prior["rows"]) if old["nlmStatus"]!="dual-selector-exact-pair-matched"] if prior else seed[:args.nlm_limit])
+    target_ordinals=[r["ordinal"] for r in targets]
+    if prior:require(len(targets)==29,"supplement must target only 29 unresolved prior pairs")
     aliases=sorted({r["labeler"] for r in seed})
-    pages=[];captures=[]
-    # Exact literal labeler cohorts. A changed/extra alias is not inferred to be a subsidiary.
+    pages=[];captures=[];observations={};stop_reason=None
+    deadline=time.monotonic()+args.max_seconds
+    def may_start():return time.monotonic()+30<deadline
+    def checkpoint(complete=False):
+        payload=make_payload(seed,pages,captures,observations,prior,target_ordinals,complete,stop_reason)
+        write_checkpoint(args.output,payload)
+        return payload
+    checkpoint()
     for alias in aliases:
+        if not may_start():stop_reason="capture-budget-exhausted";break
+        receipt={}
         try:
             data,receipt=fetch(FDA,{"search":'company_name:"'+alias+'"',"limit":1000})
             records=data["results"];total=data["meta"]["results"]["total"]
             require(total==len(records) and total<=1000,"incomplete query; requires pagination review")
-            projected=[];rejected=0;other=0
+            projected=[];rejected=0;other=0;errors={};key_fields={"public_device_record_key":0,"record_key":0,"both":0}
             for row in records:
                 if text(row.get("company_name"))!=alias:
                     other+=1;continue
-                try: projected.append(openfda_projection(row))
-                except (ValueError,TypeError,KeyError):rejected+=1
-            captures.append({"labeler":alias,**receipt,"sourceTotal":total,"exactLabelerRecords":len(projected),"nonExactLabeler":other,"unparsed":rejected,"status":"captured"})
+                if text(row.get("public_device_record_key")):key_fields["public_device_record_key"]+=1
+                if text(row.get("record_key")):key_fields["record_key"]+=1
+                if text(row.get("public_device_record_key")) and text(row.get("record_key")):key_fields["both"]+=1
+                try:projected.append(openfda_projection(row))
+                except (ValueError,TypeError,KeyError) as e:
+                    rejected+=1
+                    reason=str(e) if type(e) is ValueError and str(e) in ("missing unique primary DI","invalid pair","unexpected array") else type(e).__name__
+                    errors[reason]=errors.get(reason,0)+1
+            captures.append({"labeler":alias,**receipt,"sourceTotal":total,"exactLabelerRecords":len(projected),"nonExactLabeler":other,"unparsed":rejected,"parseErrorCounts":errors,"nonemptyKeyFieldCounts":key_fields,"status":"captured"})
             pages.append((alias,receipt,projected))
         except (OSError,ValueError,KeyError,TypeError) as e:
-            captures.append({"labeler":alias,"status":"capture-unavailable",**safe_error(e)})
-            if isinstance(e,urllib.error.HTTPError) and e.code==429:break
+            captures.append({"labeler":alias,**receipt,"status":"capture-unavailable",**safe_error(e)})
+            if isinstance(e,urllib.error.HTTPError) and e.code==429:stop_reason="rate-limited"
+        checkpoint()
+        if stop_reason:break
         time.sleep(.5)
-    observations={}
-    for r in seed[:args.nlm_limit]:
-        k=(r["di"],r["key"])
-        result,stop=capture_nlm_pair(r)
-        observations[k]=result
-        if stop:break
-    rows,extra=reconcile(seed,pages,observations)
-    counts=lambda field:{s:sum(r[field]==s for r in rows) for s in sorted({r[field] for r in rows})}
-    payload={"schemaVersion":1,"scope":"Public FDA/NLM source-field receipts; no product merge, current authorization, manufacturing, ownership, ingredient or trade inference. No contact, DUNS, GMDN or raw payload retained. All new records held until review.","sources":captures,"coverage":{"seedPairs":len(seed),"openFda":counts("openFdaStatus"),"nlm":counts("nlmStatus"),"additionalPublicLeads":len(extra),"admitted":0},"rows":rows,"additionalLeads":extra}
-    args.output.parent.mkdir(parents=True,exist_ok=True);args.output.write_text(json.dumps(payload,indent=2)+"\n")
+    if not stop_reason:
+        for r in targets:
+            if not may_start():stop_reason="capture-budget-exhausted";break
+            k=(r["di"],r["key"])
+            def save_partial(value):
+                observations[k]=value
+                checkpoint()
+            result,stop=capture_nlm_pair(r,may_start=may_start,save=save_partial)
+            observations[k]=result
+            if stop:stop_reason="rate-limited" if any(e.get("httpStatus")==429 for e in result["nlmSelectorErrors"].values()) else "capture-budget-exhausted"
+            checkpoint()
+            if stop_reason:break
+    payload=checkpoint(complete=stop_reason is None and len(captures)==len(aliases) and len(observations)==len(targets))
     print("UDI_COVERAGE "+json.dumps(payload["coverage"],sort_keys=True),flush=True)
     print("UDI_SOURCE_SUMMARY "+json.dumps(captures,separators=(",",":")),flush=True)
+    print("UDI_CAPTURE_STATE "+json.dumps({"captureComplete":payload["captureComplete"],"stopReason":stop_reason,"targets":len(targets)},separators=(",",":")),flush=True)
 
 if __name__=="__main__": main()

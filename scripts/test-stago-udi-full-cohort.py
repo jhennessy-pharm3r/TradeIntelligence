@@ -46,4 +46,31 @@ class Tests(unittest.TestCase):
         calls.append(next(iter(query)));raise HTTPError(url,429,"limited",{},None)
     row,stop=m.capture_nlm_pair({"di":"0001","key":KEY},limited,lambda _:None)
     self.assertTrue(stop);self.assertEqual(calls,["di"])
+ def test_public_device_record_key_field_and_explicit_boolean(self):
+    r={"public_device_record_key":KEY,"record_key":None,"identifiers":[{"type":"Primary","id":"0001"}],"is_pm_exempt":"false"}
+    p=m.openfda_projection(r)
+    self.assertEqual(p["key"],KEY);self.assertEqual(p["keySourceField"],"public_device_record_key");self.assertIs(p["premarketExempt"],False)
+    r["record_key"]="b9140ace-225f-4e9b-8de2-d3862f13b489"
+    p=m.openfda_projection(r)
+    self.assertEqual(p["key"],KEY);self.assertEqual(p["alternateRecordKey"],r["record_key"])
+    self.assertIsNone(m.bool_field("unknown"))
+ def test_checkpoint_retains_first_selector_and_budget_stops_before_second(self):
+    import copy
+    calls=[];saved=[]
+    d={"gudid":{"device":{"publicDeviceRecordKey":KEY,"companyName":"A","identifiers":{"identifier":[{"deviceId":"0001","deviceIdType":"Primary"}]}}}}
+    def fetcher(url,query):
+        calls.append(next(iter(query)));return d,{"sha256":"pin"}
+    row,stop=m.capture_nlm_pair({"di":"0001","key":KEY},fetcher,lambda _:None,may_start=lambda:not calls,save=lambda x:saved.append(copy.deepcopy(x)))
+    self.assertEqual(calls,["di"]);self.assertTrue(stop)
+    self.assertEqual(saved[0]["nlmSelectorProjections"]["di"]["di"],"0001")
+    self.assertEqual(row["nlmStatus"],"partial-selector-review")
+    self.assertEqual(row["nlmSelectorErrors"]["record_key"]["kind"],"capture-budget-exhausted")
+ def test_checkpoint_is_atomic_and_prior_receipt_is_hash_bound(self):
+    import tempfile,json
+    with tempfile.TemporaryDirectory() as folder:
+        p=pathlib.Path(folder)/"receipt.json"
+        m.write_checkpoint(p,{"a":1});m.write_checkpoint(p,{"a":2})
+        self.assertEqual(json.loads(p.read_text()),{"a":2})
+        self.assertFalse(p.with_suffix(".json.tmp").exists())
+        with self.assertRaises(ValueError):m.prior_receipt(p,[])
 if __name__=="__main__":unittest.main()

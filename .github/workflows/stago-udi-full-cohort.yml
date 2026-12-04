@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   capture:
     if: github.ref == 'refs/heads/dot/p0-udi-full-cohort-original-replay-20261204'
@@ -19,8 +20,31 @@ jobs:
           persist-credentials: false
       - name: Validate exact pair and data minimization fixtures
         run: python3 scripts/test-stago-udi-full-cohort.py
-      - name: Capture original FDA labeler cohorts and bounded NLM selectors
-        run: python3 scripts/replay-stago-udi-full-cohort.py --nlm-limit 162 --output original-evidence/udi-receipt.json
+      - name: Retrieve prior exact minimized source receipt
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: stago-full-udi-source-receipt
+          run-id: 47341107024
+          github-token: ${{ github.token }}
+          path: prior-evidence
+      - name: Capture all four corrected FDA cohorts and only 29 unresolved NLM pairs
+        run: python3 scripts/replay-stago-udi-full-cohort.py --prior prior-evidence/udi-receipt.json --max-seconds 720 --output original-evidence/udi-receipt.json
+      - name: Emit durable minimized receipt rows for exact audit transfer
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json,hashlib,pathlib
+          for name,path in (("PRIOR","prior-evidence/udi-receipt.json"),("SUPPLEMENT","original-evidence/udi-receipt.json")):
+              p=pathlib.Path(path)
+              if not p.is_file(): continue
+              raw=p.read_bytes()
+              if name=="PRIOR" and hashlib.sha256(raw).hexdigest()!="db01d6377f3e7b746f6732f5698e45b3c6e646bfa1036e9c93701d006ae0b35f": raise ValueError("prior hash")
+              obj=json.loads(raw)
+              assert obj["coverage"]["admitted"]==0 and len(obj["rows"])==162
+              rows=obj.pop("rows")
+              print("UDI_"+name+"_HEADER "+json.dumps(obj,separators=(",",":")))
+              for row in rows: print("UDI_"+name+"_ROW "+json.dumps(row,separators=(",",":")))
+          PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
