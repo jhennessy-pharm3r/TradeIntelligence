@@ -4,10 +4,19 @@ import {regulatorySourceRows} from './regulatory-source-register-data';
 import {coverage,jurisdictions,sourceReceiptUrl,type SourceRow} from './regulatory-source-register';
 import {coverageFamilyMatrix,exposureSummary,filterExposureSources,regulatoryFamilies,sourceFamilies,exposureInvestigationExport,exposureInvestigationCsv,latestReviewedSources} from './regulatory-exposure-overview';
 import {materialRegisterHrefForRef} from './material-evidence';
+import {useAnalyticalHash} from './analytics/AnalyticalTable';
 import {publicWorkspaceUrl} from './public-workspaces';
 import './regulatory-exposure-overview.css';
 
 type Panel='materials'|'sources'|'gaps'|'assessments'|'updates';
+const materialSelectionKey='at-rex-material';
+const readMaterialSelection=(hash:string)=>{
+  const parts=hash.split('?');
+  if(parts.length!==2||parts[0]!=='#/regulation')return '';
+  const query=new URLSearchParams(parts[1]);
+  const ids=query.getAll(materialSelectionKey);
+  return ids.length===1&&/^\d{5}-(plastic|steel)$/.test(ids[0])?ids[0]:'';
+};
 const familyLabel=(id:string)=>regulatoryFamilies.find(f=>f[0]===id)?.[1]??'Other source context';
 const desc=(row:SourceRow)=>sourceFamilies(row).map(familyLabel).join(' · ')||'Other source context';
 function SourceList({rows}:{rows:readonly SourceRow[]}){
@@ -23,8 +32,25 @@ function SourceList({rows}:{rows:readonly SourceRow[]}){
 }
 export function RegulatoryExposureOverview({release}:{release:Release}){
   const id=useId(),panelHeading=useRef<HTMLHeadingElement>(null);
+  const materialHeading=useRef<HTMLHeadingElement>(null),currentHash=useAnalyticalHash(),materialId=readMaterialSelection(currentHash);
   const [panel,setPanel]=useState<Panel>('gaps'),[jurisdiction,setJurisdiction]=useState(''),[family,setFamily]=useState(''),[status,setStatus]=useState('gap'),[priority,setPriority]=useState(false);
   const summary=useMemo(()=>exposureSummary(release,regulatorySourceRows),[release]);
+  const selectedMaterial=summary.hardware.find(row=>row.id===materialId);
+  const selectMaterial=(key:string)=>{
+    if(!summary.hardware.some(row=>row.id===key))return;
+    const raw=window.location.hash;
+    const split=raw.indexOf('?');
+    if(split!==raw.lastIndexOf('?'))return;
+    const path=split<0?window.location.hash:window.location.hash.slice(0,split);
+    const query=new URLSearchParams(split<0?'':window.location.hash.slice(split+1));
+    query.set(materialSelectionKey,key);
+    const url=new URL(window.location.href);
+    url.hash=path+'?'+query.toString();
+    const oldURL=window.location.href;
+    window.history.replaceState(window.history.state,'',url);
+    window.dispatchEvent(new HashChangeEvent('hashchange',{oldURL,newURL:url.href}));
+    requestAnimationFrame(()=>materialHeading.current?.focus());
+  };
   const scoped=useMemo(()=>filterExposureSources(regulatorySourceRows,jurisdiction,family,status,priority),[jurisdiction,family,status,priority]);
   const downloadQueue=(format:'json'|'csv')=>{
     const filter={jurisdiction,family,status,priorityOnly:priority};
@@ -55,6 +81,41 @@ export function RegulatoryExposureOverview({release}:{release:Release}){
     <div className="rex-heading"><div><p className="kicker">REGULATORY INTELLIGENCE · PUBLIC EVIDENCE</p><h2 id={id+'title'}>Regulatory exposure overview</h2>
       <p>Identify documented material evidence, relevant source context and the missing inputs for a qualified assessment.</p></div>
       <a className="rex-primary" rel="noreferrer" href={publicWorkspaceUrl(window.location.href,'material-assessment')}>Open assessment workspace</a></div>
+    <div className="rex-material-first">
+      <section className="rex-work-card" aria-labelledby={id+'materials-register'}>
+        <header><h3 id={id+'materials-register'}>Material investigation register</h3>
+          <p>{summary.hardware.length} indexed observations across {summary.refs} exact accessory references. Each row describes one named part, not a complete formulation.</p>
+        </header>
+        <div className="rex-work-table"><table>
+          <caption>Stago accessory material evidence · indexed, not original bytes</caption>
+          <thead><tr><th scope="col">Material / part</th><th scope="col">Product reference</th><th scope="col">Supporting evidence</th></tr></thead>
+          <tbody>{summary.hardware.map(row=><tr key={row.id} data-selected={row.id===materialId}>
+            <td><button type="button" aria-pressed={row.id===materialId} onClick={()=>selectMaterial(row.id)}><strong>{row.cells.material}</strong><span>{row.cells.component}</span><span className="rex-sr-only"> · REF {row.cells.ref}</span></button></td>
+            <td><strong>REF {row.cells.ref}</strong><small>{row.cells.product}</small></td>
+            <td>{row.detail&&<a href={row.detail.href}>Open exact product evidence</a>}<small>{row.cells.locator}</small>{summary.hardware.find(item=>item.cells.ref===row.cells.ref)===row&&typeof row.cells.ref==='string'&&materialRegisterHrefForRef(row.cells.ref)&&
+            <a className="rex-evidence-path" href={materialRegisterHrefForRef(row.cells.ref)}>Investigate REF {row.cells.ref} readiness</a>}</td>
+          </tr>)}</tbody>
+        </table></div>
+        {!summary.hardware.length&&<p className="rex-work-copy">No eligible indexed accessory observations in this release.</p>}
+        <p className="rex-work-copy">Historical family-level evidence is separate. <button className="rex-textbutton" type="button" onClick={()=>open('materials')}>Review historical evidence coverage</button></p>
+      </section>
+      <section className="rex-work-card rex-investigation-detail" aria-labelledby={id+'materials-detail'}>
+        <header><h3 id={id+'materials-detail'} ref={materialHeading} tabIndex={-1}>{selectedMaterial?selectedMaterial.cells.material+' · REF '+selectedMaterial.cells.ref:'Select a material observation'}</h3>
+          <p>Start from the documented part, then check which facts are missing before assessing a requirement.</p>
+        </header>
+        <div className="rex-work-copy">
+          <span className="rex-state rex-assessment-state">Applicability not assessed</span>
+          {selectedMaterial?<dl><dt>Product as named</dt><dd>{selectedMaterial.cells.product}</dd>
+            <dt>Part described</dt><dd>{selectedMaterial.cells.component}</dd>
+            <dt>Source locator</dt><dd>{selectedMaterial.cells.locator}</dd>
+            <dt>Still unknown</dt><dd>Material grade, document revision and applicability to a proposed activity.</dd></dl>
+            :<p>An indexed source can identify a material observation, but does not establish a current formulation, shipment or legal obligation.</p>}
+          {selectedMaterial&&typeof selectedMaterial.cells.ref==='string'&&materialRegisterHrefForRef(selectedMaterial.cells.ref)&&<a className="rex-primary" rel="noreferrer" href={materialRegisterHrefForRef(selectedMaterial.cells.ref)}>Browse readiness options for REF {selectedMaterial.cells.ref}</a>}
+          <button className="rex-textbutton" type="button" onClick={()=>open('assessments')}>See what’s needed for an assessment</button>
+          <p className="rex-scope-note">Source jurisdiction below filters official records, not these accessory observations or the jurisdiction of an assessment.</p>
+        </div>
+      </section>
+    </div>
     <div className="rex-metrics">{metrics.map(m=><button type="button" key={m.label} onClick={m.action}><strong>{m.value}</strong><span>{m.label}</span><small>{m.note}</small></button>)}</div>
     <div className="rex-grid"><div className="rex-card"><div className="rex-heading"><div><h3>Coverage across regulatory families</h3><p>Source slices only · families can overlap. The matrix follows source jurisdiction; family, coverage and P0 filters narrow the investigation list below. Dashboard KPIs describe all reviewed jurisdictions.</p></div>
       <label><span id={id+'source-jurisdiction-label'}>Source jurisdiction</span><select aria-labelledby={id+'source-jurisdiction-label'} value={jurisdiction} onChange={e=>setJurisdiction(e.target.value)}><option value="">All reviewed jurisdictions</option>{[...new Set(regulatorySourceRows.map(r=>r.jurisdiction))].sort().map(j=><option key={j} value={j}>{jurisdictions[j]}</option>)}</select></label></div>
@@ -81,8 +142,7 @@ export function RegulatoryExposureOverview({release}:{release:Release}){
           <div><strong>{summary.historical.observations} historical source observations</strong><span>{summary.historical.families} named reagent families · {summary.historical.decisions} FDA decisions</span><small>Historical product-family evidence; exact current REF, UDI and composition not established.</small><a href={publicWorkspaceUrl(window.location.href,'material-assessment')}>Investigate historical reagent evidence</a></div>
           <div><strong>Association roles</strong>{summary.historical.roles.map(role=><span key={role.id}>{role.count} · {role.label}</span>)}<small>Analytes and test samples are not ingredient evidence. No regulatory applicability established.</small></div>
         </section>
-        <h4>Stago accessory material evidence · indexed, not original bytes</h4>
-        {summary.hardware.length?<div className="rex-material-list">{summary.hardware.map(r=><div key={r.id}><strong>{r.cells.material} · REF {r.cells.ref}</strong><span>{r.cells.product} · {r.cells.component}</span><small>{r.cells.locator} · grade and revision date not established</small>{r.detail&&<a href={r.detail.href}>Open exact product evidence</a>}{typeof r.cells.ref==='string'&&materialRegisterHrefForRef(r.cells.ref)&&<a href={materialRegisterHrefForRef(r.cells.ref)}>Investigate REF {r.cells.ref} readiness</a>}</div>)}</div>:<p>No eligible indexed accessory evidence in this release.</p>}
+        <p>Individual indexed accessory observations are available in the material investigation register above.</p>
       </>}
       {panel==='assessments'&&<><p className="rex-empty"><strong>Not assessed.</strong> No Stago product has been assessed against a rule in this release. A source record alone does not establish a requirement, authorization or noncompliance.</p>
         <p><strong>Source records are available to review.</strong> Source jurisdiction describes the records you’re browsing, not the shipment destination or the jurisdiction for an assessment. In view: <strong>{jurisdiction?jurisdictions[jurisdiction as keyof typeof jurisdictions]:'All reviewed jurisdictions'}</strong>.</p>

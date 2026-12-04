@@ -60,6 +60,7 @@ export function GeographicAtlas({release,route,country,onCountryChange,scopeEvid
   const {workspace,address}=readAtlasWorkspace(hash);
   const regional=readAtlasRegional(hash);
   const focusedRow=useRef<HTMLTableRowElement>(null);
+  const registerHeading=useRef<HTMLHeadingElement>(null);
   const selectedLocateButton=useRef<HTMLButtonElement>(null);
   const setRegional=(enabled:boolean)=>{
     const current=getHash();
@@ -125,6 +126,9 @@ export function GeographicAtlas({release,route,country,onCountryChange,scopeEvid
           {(searchInput||search)&&<button type="button" onClick={()=>{applyAtlas({search:''});setDraft(undefined);field.current?.focus();}}>Clear atlas search</button>}
         </form>;
   const frenchContext=showFrenchContext?<p className="atlas-help" id={id+'map-place'}>Hauts-de-Seine, France · civic address points, not operating sites.</p>:null;
+  const mapHelp=<p className="atlas-help" id={id+'map-help'}>Pan by dragging or using arrow keys; + and − zoom. {workspace&&'When the map is focused, you can also use the wheel. '}Country buttons and the table work without the map. {reviewOrigin&&'This is reported filing context, not a route or shipment.'}</p>;
+  const registerTitle=reviewOrigin?'Reported origin → U.S. FDA filing jurisdiction':
+    !workspace?'Evidence by country':layer.id==='filed-address'||layer.id==='mapped-business-address'?'Location register':'Evidence register';
   return <section className={'geographic-atlas'+(workspace?' geographic-atlas-workspace':'')} aria-labelledby={id+'heading'}>
     <div className="atlas-heading">
       {workspace?<h2 className="atlas-sr-only" id={id+'heading'}>Global evidence atlas</h2>:<div>
@@ -133,10 +137,16 @@ export function GeographicAtlas({release,route,country,onCountryChange,scopeEvid
         <p>Compare what the sources document. A shaded country is not a site, shipment or sales market.</p>
       </div>}
       <div className="atlas-view-actions">
-        <a className="atlas-view-link" href={writeAtlasWorkspace(hash,{workspace:!workspace})}>{workspace?'Return to dashboard':'Open full map workspace'}</a>
-        {workspace?<button type="button" aria-expanded={panelOpen} aria-controls={id+'atlas-side'} onClick={()=>setPanelOpen(!panelOpen)}>
-          {panelOpen?'Hide evidence table':'Show evidence table'}
-        </button>:<button type="button" aria-expanded={expanded} aria-controls={id+'atlas-body'} onClick={()=>setExpanded(!expanded)}>
+        <a className="atlas-view-link" href={writeAtlasWorkspace(hash,{workspace:!workspace})} aria-label={workspace?'Return to dashboard':undefined}>
+          {workspace?<><span className="atlas-wide-label">Return to dashboard</span><span className="atlas-compact-label">Dashboard</span></>:'Open full map workspace'}
+        </a>
+        {workspace?<><button type="button" aria-expanded={panelOpen} aria-controls={id+'atlas-side'}
+          aria-label={panelOpen?'Hide evidence table':'Show evidence table'} onClick={()=>setPanelOpen(!panelOpen)}>
+          <span className="atlas-wide-label">{panelOpen?'Hide evidence table':'Show evidence table'}</span>
+          <span className="atlas-compact-label">{panelOpen?'Hide table':'Show table'}</span>
+        </button>
+          <button className="atlas-register-jump" type="button" aria-controls={id+'atlas-side'} disabled={!panelOpen}
+            onClick={()=>registerHeading.current?.focus()}>Jump to records</button></>:<button type="button" aria-expanded={expanded} aria-controls={id+'atlas-body'} onClick={()=>setExpanded(!expanded)}>
           {expanded?'Compact view':'Expand map'}
         </button>}
       </div>
@@ -154,18 +164,14 @@ export function GeographicAtlas({release,route,country,onCountryChange,scopeEvid
         {!workspace&&atlasSearch}
       </div>
       <div className="atlas-main">
-        <div>
+        <div className={workspace?'atlas-workspace-map':undefined}>
           <h3 className={workspace?'atlas-sr-only':'atlas-kicker'} id={id+'map-assisted'}>{reviewOrigin?'Reported origin → U.S. FDA filing jurisdiction':layer.label} · map</h3>
           {!workspace&&frenchContext}
           {reviewOrigin&&<p className="atlas-help" id={id+'origin-limit'}>No eligible reported origins to draw. Review the exact FDA records in the evidence table.</p>}
           <AtlasRenderer countries={reviewOrigin?noEvidenceCountries:mapped} country={reviewOrigin?'':country} color={paints[layer.id]} expanded={expanded||workspace} workspace={workspace} regional={regional&&workspace} localPlaces={activeLocal?.properties??noLocalContext} points={points} address={selectedPoint?.id??''} onAddressSelect={selectPoint}
             mapFirst={workspace} labelledBy={id+'map-assisted'} describedBy={id+'map-help'+(reviewOrigin?' '+id+'origin-limit':'')+(showFrenchContext?' '+id+'map-place':'')} onSelect={apply}/>
-          {workspace&&<div className="atlas-controls atlas-workspace-search">{atlasSearch}</div>}
+          {workspace&&!panelOpen&&<div className="atlas-controls atlas-workspace-search">{atlasSearch}</div>}
           {workspace&&frenchContext}
-          {workspace&&<div className="atlas-basemap-switch">
-            <label><input type="checkbox" checked={regional} onChange={e=>setRegional(e.currentTarget.checked)}/> Regional basemap detail</label>
-            <span>Bundled fallback reference detail only. Available when zoomed in.</span>
-          </div>}
           {canShowLocal&&<div className="atlas-local-control">
             <button type="button" aria-pressed={!!activeLocal} onClick={toggleLocal}>Lemgo area context</button>
             {activeLocal&&<div>
@@ -183,10 +189,11 @@ export function GeographicAtlas({release,route,country,onCountryChange,scopeEvid
             <span><i className="atlas-legend-neutral"/> {reviewOrigin?'Basemap only: no eligible origin connections':'No qualifying evidence in this view, not absence'}</span>
           </div>
           {selectedPoint&&panelOpen&&<button type="button" className="atlas-selected-row-jump" onClick={()=>focusedRow.current?.focus()}>Go to selected evidence row</button>}
-          <p className="atlas-help" id={id+'map-help'}>Pan by dragging or using arrow keys; + and − zoom. {workspace&&'When the map is focused, you can also use the wheel. '}Country buttons and the table work without the map. {reviewOrigin&&'This is reported filing context, not a route or shipment.'}</p>
+          {!workspace&&mapHelp}
         </div>
-        <div className="atlas-side" id={id+'atlas-side'} hidden={workspace&&!panelOpen}>
-          <h3>{reviewOrigin?'Reported origin → U.S. FDA filing jurisdiction':'Evidence by country'}</h3>
+        <div className={'atlas-side'+(workspace?' atlas-workspace-register':'')} id={id+'atlas-side'} hidden={workspace&&!panelOpen}
+          role={workspace?'region':undefined} aria-labelledby={workspace?id+'register-title':undefined}>
+          <h3 id={id+'register-title'} ref={registerHeading} tabIndex={workspace?-1:undefined}>{registerTitle}</h3>
           <p className="atlas-scope">{reviewOrigin
             ?'No reviewed original refusal line here supplies a reported origin for mapping. The U.S. FDA is the filing authority, not a destination. A reported manufacturer address is not origin. No route, shipment, or volume is established.'
             :layer.note}</p>
@@ -205,6 +212,7 @@ export function GeographicAtlas({release,route,country,onCountryChange,scopeEvid
               reviewOrigin?'No eligible origin connections. Review the exact filings below.':
               `${scopedLabel(layer.id,displayed)} · ${country?geographyName(country):'all applicable countries'}`}
           </div>
+          {workspace&&panelOpen&&<div className="atlas-controls atlas-workspace-search">{atlasSearch}</div>}
           {displayed.length>0&&<div className="atlas-table-wrap">
             <table className="atlas-table">
               <caption>{reviewOrigin?'Exact FDA filing evidence (origin not established)':'Geography, role and source evidence'}</caption>
@@ -240,8 +248,19 @@ export function GeographicAtlas({release,route,country,onCountryChange,scopeEvid
       </div>
     </div>
     {workspace&&<div className="atlas-workspace-references">
-      <p className="atlas-help">Compare what the sources document. A shaded country is not a site, shipment or sales market.</p>
-      <AtlasLayerGuide layers={layers} active={activeLayer} onSelect={layer=>applyAtlas({layer})}/>
+      <section className="atlas-context-card" aria-labelledby={id+'interpretation'}>
+        <h3 id={id+'interpretation'}>How to read the map</h3>
+        <p>Shading shows a country named in a source. A mapped civic address does not establish where a company operates. Neither shading nor an address point establishes a shipment or sales market.</p>
+        {mapHelp}
+        <p id={id+'basemap-scope'}>The bundled fallback adds regional reference detail when zoomed in. Boundaries, water and place names are map context, not company evidence.</p>
+        <div className="atlas-basemap-switch"><label><input type="checkbox" checked={regional}
+          aria-describedby={id+'basemap-scope'} onChange={e=>setRegional(e.currentTarget.checked)}/> Regional basemap detail</label></div>
+      </section>
+      <section className="atlas-context-card" aria-labelledby={id+'role-scope'}>
+        <h3 id={id+'role-scope'}>Documented roles and filings</h3>
+        <p>Change the evidence layer to compare registered or reported roles. The U.S. FDA filing jurisdiction is not a reported origin or destination. An assessed relationship needs its own source.</p>
+        <AtlasLayerGuide layers={layers} active={activeLayer} onSelect={layer=>applyAtlas({layer})}/>
+      </section>
       {publicPermalink&&<details className="atlas-permalink">
       <summary>Public permalink</summary>
       <p>This link excludes searches and other analysis filters. Copying your current browser address includes any submitted searches.</p>

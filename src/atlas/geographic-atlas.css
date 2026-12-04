@@ -258,3 +258,66 @@
   padding:.1rem 0;
   max-width:28rem;
 }
+
+/* Dedicated Global atlas: one location register beside the existing map. */
+.geographic-atlas-workspace :is(.atlas-compact-label,.atlas-register-jump){display:none}
+.atlas-workspace-register > h3:focus {outline: 2px solid #ac542f;outline-offset:2px}
+.geographic-atlas-workspace .atlas-main {
+  align-items:start;
+  grid-template-columns:minmax(0,2.15fr) minmax(17rem,1fr);
+}
+.geographic-atlas-workspace .atlas-panel-closed .atlas-main {grid-template-columns:minmax(0,1fr)}
+.atlas-workspace-map {min-width:0}
+.atlas-workspace-register,.atlas-context-card {
+  min-width:0;
+  padding:.7rem .75rem;
+  border:1px solid #cedbd8;
+  border-radius:.7rem;
+  background:#fff;
+}
+.atlas-workspace-register > h3,.atlas-context-card > h3 {
+  color:#173c3f;
+  font-size:1.04rem;
+  margin:0 0 .3rem;
+}
+.atlas-workspace-register .atlas-scope {margin:.15rem 0 .55rem}
+.atlas-workspace-register .atlas-results {padding:.4rem 0 .2rem}
+.atlas-workspace-register .atlas-workspace-search {
+  background:#edf4f2;
+  margin:.2rem 0 .55rem;
+  padding:.35rem .45rem;
+}
+.atlas-workspace-register .atlas-search {gap:.3rem .4rem}
+.atlas-workspace-register .atlas-search label {flex-basis:8rem}
+.geographic-atlas-workspace .atlas-workspace-references {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  gap:.65rem;
+  padding-top:.75rem;
+}
+.atlas-context-card p {margin:.2rem 0 .45rem;color:#365c61;font-size:.84rem}
+.atlas-workspace-references > .atlas-permalink {grid-column:1/-1}
+@media(max-width:760px) {
+  .geographic-atlas-workspace .atlas-view-actions {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:.3rem;
+  }
+  .geographic-atlas-workspace .atlas-view-actions > *{
+    min-height:2.35rem;
+    font-size:.73rem;
+    line-height:1.15;
+    padding-inline:.24rem;
+  }
+  .geographic-atlas-workspace .atlas-wide-label{display:none}
+  .geographic-atlas-workspace :is(.atlas-compact-label,.atlas-register-jump){display:inline}
+  .geographic-atlas-workspace .atlas-map-actions{gap:.25rem}
+  .geographic-atlas-workspace .atlas-map-actions button{font-size:.75rem;padding-inline:.38rem}
+  .geographic-atlas-workspace .atlas-main,
+  .geographic-atlas-workspace .atlas-workspace-references {grid-template-columns:minmax(0,1fr)}
+  .geographic-atlas-workspace .atlas-map {height:clamp(20rem,42vh,27rem)}
+  .geographic-atlas-workspace .atlas-map-vector {height:clamp(20rem,46vh,29rem)}
+  .geographic-atlas-workspace .atlas-map.atlas-map-local {height:clamp(15rem,35vh,23rem)}
+  .geographic-atlas-workspace .atlas-workspace-register {padding:.55rem}
+}
+.geographic-atlas-workspace .atlas-vector-canvas:fullscreen .atlas-map-vector {height:auto;flex:1;min-height:0}
