@@ -1,4 +1,4 @@
-import {isHistoricalParam} from '../stago-history/params.ts';
+import {hashRouteCarryParams,isHistoricalParam} from '../stago-history/params.ts';
 import {isSourceCoverageGapId} from './source-coverage-gaps.ts';
 import {csvCell} from '../evidence-export.ts';
 
@@ -67,7 +67,9 @@ export function parseAnalysisView(hash:string,id:string,columns:readonly Analyti
 }
 
 export function analysisViewHref(hash:string,id:string,view:AnalyticalView,columns:readonly AnalyticalColumn[]) {
-  const request=hash.split('?',2)[0], p=inputParams(hash), key=prefix(id);
+  const request=hash.split('?',2)[0], key=prefix(id);
+  // Preserve the sibling history reader’s unmodified fields when writing refusal-table controls.
+  const p=(request==='#/trade'||request==='#trade')&&id==='trade-fda-refusals'?hashRouteCarryParams(hash):inputParams(hash);
   for(const name of Array.from(p.keys()))if(name.startsWith(key))p.delete(name);
   if(view.search.trim())p.set(key+'search',view.search.trim().slice(0,160));
   if(view.sort) {p.set(key+'sort',view.sort.key);p.set(key+'direction',view.sort.direction);}
@@ -81,9 +83,9 @@ export function analysisViewHref(hash:string,id:string,view:AnalyticalView,colum
 // Inside-app drill-through carries only the current table namespace. Exported links are sanitized separately.
 export function carryAnalysisParams(href:string,currentHash:string,id?:string) {
   if(!/^#\/[a-z]+(?:\?|$)/.test(href))return href;
-  const p=inputParams(href);
+  const p=hashRouteCarryParams(href);
   const copiedHistoryParams=new Set<string>();
-  for(const [name,value] of inputParams(currentHash)){
+  for(const [name,value] of hashRouteCarryParams(currentHash)){
     if(!(id?name.startsWith(prefix(id)):name.startsWith('at-')))continue;
     // An unrelated analytical or Atlas change must not resolve a historical filter conflict.
     if(isHistoricalParam(name)){

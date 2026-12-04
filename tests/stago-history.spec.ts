@@ -344,6 +344,26 @@ for(const width of [320,1440])test('refusal drill-through and Close keep the exa
  await expect(status).toContainText('not a reviewed zero');
  await expect(exportJson).toBeDisabled();
  await expect(exportCsv).toBeDisabled();
+
+ // A literal question mark inside a value must not truncate its suffix or
+ // drop the competing value when the detail link serializes this state.
+ const malformed='/#/trade?country=US&at-stago-history-month=2021-06&at-stago-history-origin=US?bogus&at-stago-history-origin=FR';
+ await page.goto(malformed);
+ await expect(status).toContainText('not a reviewed zero');
+ expect(getScope((await detail.getAttribute('href'))!,'origin')).toEqual(['US?bogus','FR']);
+ await detail.press('Enter');
+ await expect(close).toBeVisible();
+ expect(getScope(page.url(),'origin')).toEqual(['US?bogus','FR']);
+ await page.goBack();
+ await expect(page).toHaveURL(malformed);
+ await expect(exportJson).toBeDisabled();
+ await page.goForward();
+ await expect(close).toBeVisible();
+ await close.press('Enter');
+ expect(getScope(page.url(),'origin')).toEqual(['US?bogus','FR']);
+ await expect(status).toContainText('not a reviewed zero');
+ await expect(exportJson).toBeDisabled();
+ await expect(exportCsv).toBeDisabled();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
 });
 
@@ -387,4 +407,49 @@ for(const width of [320,1440])test('source coverage table reconciles listed and 
  await h.getByText('Source coverage and duplicate reconciliation',{exact:true}).press('Space');
  await expect(table).toHaveCount(0);
  await expect(h.getByText('No publisher-listed archive months match the selected date.',{exact:true})).toBeVisible();
+});
+
+for(const width of [320,1440])test('refusal table controls cannot broaden sibling historical exports '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ const h=page.getByRole('region',{name:'Historical FDA activity — reported manufacturer identities'});
+ const refusal=page.getByRole('region',{name:'Published FDA refusal records'});
+ const exports=h.getByRole('group',{name:'Historical archive downloads'});
+ const status=h.getByRole('status',{name:'Selected archive coverage'});
+ const origin='at-stago-history-origin',month='at-stago-history-month';
+ const path='/#/trade?country=US&'+month+'=2016-01';
+ const malformed=path+'&'+origin+'=US?bogus&'+origin+'=FR';
+ const valid=path+'&at-stago-history-fei=2245451';
+ const query=()=>{const hash=new URL(page.url()).hash;return new URLSearchParams(hash.slice(hash.indexOf('?')));};
+ const controls=[
+  {field:'search',value:'Ireland',act:async()=>{await refusal.getByLabel('Search this table').fill('Ireland');await refusal.getByRole('button',{name:'Search table'}).click();}},
+  {field:'columns',value:/publisher/,act:async()=>{
+   const disclosure=refusal.locator('details.analytical-columns');
+   if(await disclosure.getAttribute('open')===null)await disclosure.getByText('Columns',{exact:true}).press('Enter');
+   await disclosure.getByRole('checkbox',{name:'Publisher'}).check();
+  }},
+  {field:'size',value:'10',act:async()=>{await refusal.getByLabel('Rows per page').selectOption('10');}},
+ ];
+ for(const {field,value,act} of controls){
+  await page.goto(field==='size'?malformed.replace('#/trade','#trade'):malformed);
+  await expect(status).toContainText('not a reviewed zero');
+  await act();
+  await expect.poll(()=>query().get('at-trade-fda-refusals-'+field)).toEqual(typeof value==='string'?value:expect.stringMatching(value));
+  expect(query().getAll(origin)).toEqual(['US?bogus','FR']);
+  await expect(status).toContainText('not a reviewed zero');
+  await expect(exports.getByRole('button',{name:/^Export/}).nth(0)).toBeDisabled();
+  await expect(exports.getByRole('button',{name:/^Export/}).nth(1)).toBeDisabled();
+
+  await page.goto(valid);
+  const before=h.getByRole('button',{name:'Export rows and coverage (JSON)'});
+  const downloadBytes=async()=>{
+   const event=page.waitForEvent('download');await before.click();
+   return readFileSync((await (await event).path())!,'utf8');
+  };
+  const stored=await downloadBytes();
+  await act();
+  await expect.poll(()=>query().get('at-trade-fda-refusals-'+field)).toEqual(typeof value==='string'?value:expect.stringMatching(value));
+  expect(query().get(month)).toBe('2016-01');
+  expect(query().get('at-stago-history-fei')).toBe('2245451');
+  expect(await downloadBytes()).toBe(stored);
+ }
 });
