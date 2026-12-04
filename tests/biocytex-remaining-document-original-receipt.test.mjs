@@ -1,0 +1,44 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import request from '../docs/audits/biocytex-remaining-document-request-2026-12-04.json' with {type:'json'};
+import prior from '../docs/audits/biocytex-kit-document-original-receipt-2026-12-04.json' with {type:'json'};
+import crosswalk from '../docs/audits/biocytex-full-detail-document-crosswalk-2026-12-04.json' with {type:'json'};
+import pin from '../docs/audits/biocytex-remaining-document-original-receipt-pin-2026-12-04.json' with {type:'json'};
+const raw=readFileSync(new URL('../docs/audits/biocytex-remaining-document-original-receipt-2026-12-04.json',import.meta.url));
+const receipt=JSON.parse(raw);
+const gitBlob=bytes=>createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+test('both original BioCytex batches account for the exact 119-pointer inventory without duplicate requests or admissions',()=>{
+ assert.equal(raw.length,pin.receiptBytes);
+ assert.equal(createHash('sha256').update(raw).digest('hex'),pin.receiptSha256);
+ assert.equal(gitBlob(raw),pin.receiptGitBlob);
+ assert.equal(gitBlob(readFileSync(new URL('../docs/audits/biocytex-remaining-document-request-2026-12-04.json',import.meta.url))),receipt.requestGitBlob);
+ assert.deepEqual(receipt.sourcePin,request.crosswalk);
+ assert.deepEqual(receipt.kitReceiptPin,request.kitReceipt);
+ assert.deepEqual(receipt.priorDocumentReceiptPin,request.priorDocumentReceipt);
+ assert.deepEqual(receipt.rows.map(r=>({url:r.requestedUrl,refs:r.refs})),request.documents);
+ const all=[...prior.rows,...receipt.rows],byURL=new Map(all.map(r=>[r.requestedUrl,r.refs]));
+ assert.equal(all.length,119);assert.equal(byURL.size,119);
+ assert.deepEqual(crosswalk.documentReverse.map(r=>[r.url,r.sourceDetailRefs]),crosswalk.documentReverse.map(r=>[r.url,byURL.get(r.url)]));
+ assert.equal(new Set(all.flatMap(r=>r.refs)).size,76);
+ assert.equal(new Set(all.map(r=>r.sha256)).size,117);
+ assert.equal(new Set(receipt.rows.map(r=>r.sha256)).size,98);
+ assert.equal(receipt.rows.flatMap(r=>r.referenceWitnesses).length,118);
+ assert.equal(all.flatMap(r=>r.referenceWitnesses).filter(w=>w.tokenPages.length).length,108);
+ assert.equal(all.flatMap(r=>r.referenceWitnesses).filter(w=>w.labelCandidatePages.length).length,0);
+ let previous=Date.parse(receipt.startedAtUtc);
+ for(const r of receipt.rows){
+   assert.equal(r.status,'original_pdf_parsed');
+   assert.equal(r.requestedUrl,r.finalUrl);
+   const url=new URL(r.finalUrl);assert.equal(url.origin,'https://www.biocytex.com');assert(!url.search&&!url.hash);
+   assert.match(r.sha256,/^[0-9a-f]{64}$/);assert(r.bytes>0&&r.bytes<=12*1024*1024);
+   assert(Date.parse(r.attemptedAtUtc)>=previous);previous=Date.parse(r.retrievedAtUtc);
+   assert(previous>=Date.parse(r.attemptedAtUtc)&&previous<=Date.parse(receipt.finishedAtUtc));
+   assert(r.pageCount>=1&&r.pageCount<=80);assert.equal(r.textPages,r.pageCount);
+   assert.deepEqual(r.referenceWitnesses.map(w=>w.ref),r.refs);
+   for(const w of r.referenceWitnesses)assert(w.tokenPages.length===0||(w.tokenPages.length===1&&w.tokenPages[0]===1));
+ }
+ assert.deepEqual(receipt.summary,{requestedDocuments:99,attempted:99,originalPdfs:99,parsedPdfs:99,distinctOriginalHashes:98,documentReferenceTokenPairs:88,labelCandidatePairs:0,unattempted:0,runtimeAdmissions:0});
+ assert.deepEqual(receipt.combinedCoverage,{publisherUrlDenominator:119,priorAcquiredUrls:20,newAcquiredUrls:99,totalAcquiredUrls:119,unacquiredUrls:0,priorDistinctOriginalHashes:19,newDistinctOriginalHashes:98,sharedOriginalHashes:0,combinedDistinctOriginalHashes:117,runtimeAdmissions:0});
+});
