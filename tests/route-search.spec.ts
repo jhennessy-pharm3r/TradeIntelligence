@@ -97,7 +97,8 @@ for(const width of [1440,320]){
     await expect(list(page).getByRole('status')).toHaveText('3 selected decisions in view');
     await country(page).selectOption('FR');
     await assertQuery(page,'#/products?q=GIR&country=FR',draft);
-    const organization=page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:/Organization/});
+    await page.locator('.app-more summary').press('Enter');
+    const organization=page.getByRole('navigation',{name:'More workspaces',exact:true}).getByRole('link',{name:'Organization',exact:true});
     await organization.focus();
     await organization.press('Enter');
     await assertQuery(page,'#/organization?q=GIR&country=FR',draft);

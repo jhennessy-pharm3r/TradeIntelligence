@@ -20,6 +20,14 @@ for(const width of [320,1440])test(`dedicated knowledge canvas, verified layers,
   expect(bounds.y).toBeLessThan(710);
   expect(bounds.height).toBeGreaterThanOrEqual(300);
   await expect(graph.getByRole('complementary',{name:'Evidence and scope'})).toContainText('not ownership, shipment routes or regulatory applicability');
+  const layer=graph.getByRole('combobox',{name:'Connection layer',exact:true});
+  const unfilteredLines=await canvas.locator('svg line').count();
+  expect(unfilteredLines).toBeGreaterThan(1);
+  await layer.selectOption('listing-application-primary-code');
+  await expect(canvas.locator('svg line')).toHaveCount(1);
+  await graph.getByRole('button',{name:'Reset canvas'}).press('Enter');
+  await expect(layer).toHaveValue('');
+  await expect(canvas.locator('svg line')).toHaveCount(unfilteredLines);
   await context.setOffline(true);
   await page.goto('/#/global-network?q=K000528&country=US&geo=DE');
   const table=graph.getByRole('table',{name:'Records in this group'});
@@ -27,7 +35,7 @@ for(const width of [320,1440])test(`dedicated knowledge canvas, verified layers,
   await application.press('Enter');
   const before=await graph.locator('.pn-summary').innerText();
   const allLines=await canvas.locator('svg line').count();
-  await graph.getByLabel('Connection layer',{exact:true}).selectOption('listing-application-primary-code');
+  await layer.selectOption('listing-application-primary-code');
   await expect(canvas.locator('svg line')).toHaveCount(1);
   expect(allLines).toBeGreaterThanOrEqual(1);
   await expect(graph.locator('.pn-summary')).toHaveText(before);
@@ -37,7 +45,7 @@ for(const width of [320,1440])test(`dedicated knowledge canvas, verified layers,
   await graph.getByRole('button',{name:'Expand canvas'}).press('Enter');
   expect((await canvas.boundingBox())!.height).toBeGreaterThanOrEqual(570);
   await graph.getByRole('button',{name:'Reset canvas'}).press('Enter');
-  await expect(graph.getByLabel('Connection layer',{exact:true})).toHaveValue('');
+  await expect(layer).toHaveValue('');
   expect(await canvas.evaluate(e=>e.scrollWidth)).toBeLessThanOrEqual(baseWidth);
   await graph.getByRole('button',{name:'Browse records in a table'}).press('Enter');
   await expect(graph.getByRole('heading',{name:'FDA applications',exact:true})).toBeFocused();

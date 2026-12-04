@@ -248,7 +248,8 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
                 if(e.detail===0&&(networkWorkspace||route.page==='organization'||route.page==='evidence'))searchInput.current?.focus();
               }}>Clear filters</a>}
             </form>;
-  const heading=<PageHeading kicker="STAGO PUBLIC INTELLIGENCE" title={atlasWorkspace?'Global atlas':route.page==='overview'?'Stago group intelligence':routeTitle} titleRef={workspaceTitle} focusable={atlasWorkspace||facilitiesWorkspace}
+  const compactHeading=atlasWorkspace||(!facilitiesWorkspace&&!route.record&&(['overview','products','regulation','evidence'] as Route['page'][]).includes(route.page));
+  const heading=<PageHeading compact={compactHeading} kicker="STAGO PUBLIC INTELLIGENCE" title={atlasWorkspace?'Global atlas':route.page==='overview'?'Stago group intelligence':routeTitle} titleRef={workspaceTitle} focusable={atlasWorkspace||facilitiesWorkspace}
     description={atlasWorkspace?'Map public evidence, not operations or shipments.':facilitiesWorkspace?'Find documented addresses and FDA establishment records. A filed or mapped address does not prove an operating site or an activity.':route.page==='overview'?'What public records show about Stago’s products, operations and trade. Follow each finding to its source, and see what is still unknown.':questions[route.page]}>
     {!route.record&&!atlasWorkspace&&(route.page==='products'||route.page==='regulation'||route.page==='evidence')&&<PublicWorkspaceLinks page={route.page} enabled={enabledWorkspaces}/>}
     {!networkWorkspace&&!route.record&&!atlasWorkspace&&route.page==='products'&&<a className="atlas-view-link" href={networkEntryHref} onClick={planNetworkLinkFocus}>Open Global network</a>}
@@ -257,7 +258,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
   </PageHeading>;
   return <ApplicationShell active={shellPage} sectionHref={sectionHref} contextTitle={shellTitle} scopeTitle={publicWorkspace?'Public research':undefined} filters={!retired&&!publicWorkspace&&!blockedNetwork&&release?publishedFilters:undefined} researchWorkspaces={enabledWorkspaces} mainRef={mainNode} onMainClickCapture={onFindingLink} onNetworkEntry={planNetworkFocus}>
           {retired?<RetiredMarketView scope={retired}/>:publicWorkspace?<PublicWorkspacePanel workspace={publicWorkspace} title={publicWorkspaceTitle} peerEnabled={enabledWorkspaces.length>1}>{workspacePanels[publicWorkspace]}</PublicWorkspacePanel>:<>
-          {networkWorkspace?<PageHeading kicker="STAGO PUBLIC INTELLIGENCE" title="Global knowledge graph" titleRef={networkTitle} focusable
+          {networkWorkspace?<PageHeading compact kicker="STAGO PUBLIC INTELLIGENCE" title="Global knowledge graph" titleRef={networkTitle} focusable
             description="See how published Stago product, facility and source records are connected. Search by an exact identifier or name and open the evidence behind a link."/>:
             atlasWorkspace?<div className="atlas-workspace-intro">{heading}</div>:heading}
           {!blockedNetwork&&problem&&<div className="notice" role="alert"><strong>The evidence release could not be loaded.</strong> No records are shown until it passes validation. <button onClick={()=>retry(attempt+1)}>Try again</button></div>}
@@ -288,9 +289,10 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
               </div>
             </section>}
             {route.page==='evidence'&&<EvidenceLibraryRegister release={release} route={route} visible={visible}/>}
+            {route.page==='products'&&<ProductAnalytics release={release} route={route}/>}
             {route.page!=='overview'&&<EnterpriseDashboard release={release} route={route} visible={visible} geography={geography}
               atlas={atlas}
-              analysis={route.page==='organization'?<OrganizationAnalytics release={release} route={route} visible={visible} hrefFor={target=>dashboardRouteHref(target,geography)}/>:route.page==='products'?<><ProductAnalytics release={release} route={route}/><StagoListingDirectory release={release} route={route}/><MaterialEvidence release={release} route={route}/></>:undefined}
+              analysis={route.page==='organization'?<OrganizationAnalytics release={release} route={route} visible={visible} hrefFor={target=>dashboardRouteHref(target,geography)}/>:route.page==='products'?<><StagoListingDirectory release={release} route={route}/><MaterialEvidence release={release} route={route}/></>:undefined}
               table={route.page==='trade'?<DashboardTradeRegister release={release} route={route} geography={geography}/>:
                 route.page==='evidence'?undefined:<CanonicalFindingRegister release={release} route={route} visible={visible} geography={geography}/>}/> }
             {route.page==='evidence'&&<EvidenceExport release={release} route={route}/>}

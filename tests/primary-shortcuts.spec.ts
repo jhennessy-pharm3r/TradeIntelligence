@@ -17,6 +17,20 @@ const scan=(nav:HTMLElement)=>{
     activeFits:inside(nav.querySelector('a[aria-current]')!),left:nav.scrollLeft};
 };
 
+async function browseWithWheel(page:import('@playwright/test').Page,nav:Locator){
+  const box=(await nav.boundingBox())!;
+  const {left,remaining}=await nav.evaluate(element=>({
+    left:element.scrollLeft,remaining:element.scrollWidth-element.clientWidth-element.scrollLeft,
+  }));
+  // Demand meaningful native scroll, but not an impossible move past the actual end.
+  expect(remaining).toBeGreaterThan(40);
+  const minimum=left+Math.min(100,remaining-2);
+  await page.mouse.move(box.x+box.width/2,box.y+box.height/2);
+  await page.mouse.wheel(229,0);
+  await expect.poll(async()=>(await nav.evaluate(scan)).left).toBeGreaterThan(minimum);
+  return minimum;
+}
+
 for(const width of [320,390])test(`primary rail presents complete starting shortcuts and navigable overflow at ${width}px`,async({page},info)=>{
   await page.setViewportSize({width,height:900});
   await page.goto('/#/regulation');
@@ -121,13 +135,9 @@ test('narrow native Back repairs repeated saved rail scroll, but yields to wheel
     await expect.poll(()=>nav.evaluate(scan)).toMatchObject({leadingFragment:false,activeFits:true});
   }
   // Intentional browsing with the rail wheel must not spring back.
-  const box=(await nav.boundingBox())!;
-  const centered=(await nav.evaluate(scan)).left;
-  await page.mouse.move(box.x+box.width/2,box.y+box.height/2);
-  await page.mouse.wheel(229,0);
-  await expect.poll(async()=>(await nav.evaluate(scan)).left).toBeGreaterThan(centered+100);
+  const minimum=await browseWithWheel(page,nav);
   await trade.evaluate(()=>new Promise<void>(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
-  expect((await nav.evaluate(scan)).left).toBeGreaterThan(centered+100);
+  expect((await nav.evaluate(scan)).left).toBeGreaterThan(minimum);
   await expect(page).toHaveURL('/#/regulation');
 });
 
@@ -207,14 +217,10 @@ test('rapid native Back restores a clipped rail even if the intermediate section
   await expect.poll(()=>nav.evaluate(scan)).toMatchObject({leadingFragment:false,activeFits:true});
 
   // A native same-section query change is not permission to undo browsing.
-  const box=(await nav.boundingBox())!;
-  const start=(await nav.evaluate(scan)).left;
-  await page.mouse.move(box.x+box.width/2,box.y+box.height/2);
-  await page.mouse.wheel(229,0);
-  await expect.poll(async()=>(await nav.evaluate(scan)).left).toBeGreaterThan(start+100);
+  const minimum=await browseWithWheel(page,nav);
   await page.evaluate(()=>{location.hash='#/regulation?country=US';});
   await expect(page).toHaveURL('/#/regulation?country=US');
   await expect(picker).toHaveValue('regulation');
   await nav.evaluate(()=>new Promise<void>(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
-  expect((await nav.evaluate(scan)).left).toBeGreaterThan(start+100);
+  expect((await nav.evaluate(scan)).left).toBeGreaterThan(minimum);
 });

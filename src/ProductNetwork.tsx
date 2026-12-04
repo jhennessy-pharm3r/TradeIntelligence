@@ -173,7 +173,7 @@ function NetworkBrowser({release,route,heading,hash,fullCanvas}:{release:Release
   };
   return <section ref={workspace} className={'pn-workspace'+(fullCanvas?' pn-full':'')} aria-label={fullCanvas?'Explore the Stago evidence network':undefined} aria-labelledby={fullCanvas?undefined:heading}>
     <header className="pn-heading"><div><p className="pn-kicker">Connected product intelligence</p><h3 id={heading}>{fullCanvas?'Explore documented connections':'Explore the Stago evidence network'}</h3>
-      <p>{fullCanvas?'Pick a group, then open a record to see the evidence behind its links.':'Choose a record type, then a record, to see how it connects to other evidence. Follow the links to the full source details.'}</p></div>
+      <p>{fullCanvas?'Pick a group to see the evidence behind its links.':'Choose a record type, then a record, to see how it connects to other evidence. Follow the links to the full source details.'}</p></div>
       {!fullCanvas&&<a className="pn-primary" href={routeHref({page:'regulation',q:'',jurisdiction:'',record:''})}>Investigate regulatory exposure</a>}</header>
     <div className="pn-summary" aria-live="polite"><strong>{number(scope.nodes.length)} evidence nodes</strong><span>{number(scope.edges.length)} documented links</span><span>{route.jurisdiction?'Source jurisdiction: '+route.jurisdiction:'All source jurisdictions'}{route.q?' · search matches and direct neighbors':''}</span></div>
     {!fullCanvas&&<p className="pn-note">These are source records and reference dossiers, not a count of unique products. Lines show existing documented connections only; a missing line is not proof that no relationship exists.</p>}
@@ -194,9 +194,11 @@ function NetworkBrowser({release,route,heading,hash,fullCanvas}:{release:Release
         })}</div>
         </div></div>
         {fullCanvas&&<div className="pn-canvas-tools" aria-label="Graph controls">
-          <label>Connection layer<select value={visibleLayer} onChange={e=>setLayer(e.currentTarget.value as LinkKind|'')}>
-            <option value="">All documented links</option>{layers.map(kind=><option key={kind} value={kind}>{linkLabels[kind]}</option>)}
-          </select></label>
+          <div className="pn-layer-control"><label htmlFor={heading+'-layer'}>Connection layer</label>
+            <select id={heading+'-layer'} value={visibleLayer} onChange={e=>setLayer(e.currentTarget.value as LinkKind|'')}>
+              <option value="">All documented links</option>{layers.map(kind=><option key={kind} value={kind}>{linkLabels[kind]}</option>)}
+            </select>
+          </div>
           <div className="pn-canvas-actions">
             <button type="button" aria-label="Zoom out knowledge graph" disabled={zoom===100} onClick={()=>setZoom(v=>v-25)}>−</button>
             <span aria-live="polite">{zoom}%</span>

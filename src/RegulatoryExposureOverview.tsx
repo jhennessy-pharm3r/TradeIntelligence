@@ -78,8 +78,8 @@ export function RegulatoryExposureOverview({release}:{release:Release}){
   ];
   const title=panel==='materials'?'Documented material evidence':panel==='assessments'?'Assessment readiness':panel==='updates'?'Latest recorded source reviews':panel==='gaps'?'Priority investigations and source gaps':'Regulatory source slices';
   return <section className="rex" aria-labelledby={id+'title'}>
-    <div className="rex-heading"><div><p className="kicker">REGULATORY INTELLIGENCE · PUBLIC EVIDENCE</p><h2 id={id+'title'}>Regulatory exposure overview</h2>
-      <p>Identify documented material evidence, relevant source context and the missing inputs for a qualified assessment.</p></div>
+    <div className="rex-heading rex-work-intro"><h2 className="rex-sr-only" id={id+'title'}>Regulatory exposure overview</h2>
+      <p>Trace documented material roles to supporting evidence and the next information needed.</p>
       <a className="rex-primary" rel="noreferrer" href={publicWorkspaceUrl(window.location.href,'material-assessment')}>Open assessment workspace</a></div>
     <div className="rex-material-first">
       <section className="rex-work-card" aria-labelledby={id+'materials-register'}>
@@ -90,7 +90,7 @@ export function RegulatoryExposureOverview({release}:{release:Release}){
           <caption>Stago accessory material evidence · indexed, not original bytes</caption>
           <thead><tr><th scope="col">Material / part</th><th scope="col">Product reference</th><th scope="col">Supporting evidence</th></tr></thead>
           <tbody>{summary.hardware.map(row=><tr key={row.id} data-selected={row.id===materialId}>
-            <td><button type="button" aria-pressed={row.id===materialId} onClick={()=>selectMaterial(row.id)}><strong>{row.cells.material}</strong><span>{row.cells.component}</span><span className="rex-sr-only"> · REF {row.cells.ref}</span></button></td>
+            <td><button type="button" aria-label={`Select ${row.cells.material} · ${row.cells.component} · REF ${row.cells.ref}`} aria-pressed={row.id===materialId} onClick={()=>selectMaterial(row.id)}><strong>{row.cells.material}</strong><span>{row.cells.component}</span><span className="rex-sr-only"> · REF {row.cells.ref}</span></button></td>
             <td><strong>REF {row.cells.ref}</strong><small>{row.cells.product}</small></td>
             <td>{row.detail&&<a href={row.detail.href}>Open exact product evidence</a>}<small>{row.cells.locator}</small>{summary.hardware.find(item=>item.cells.ref===row.cells.ref)===row&&typeof row.cells.ref==='string'&&materialRegisterHrefForRef(row.cells.ref)&&
             <a className="rex-evidence-path" href={materialRegisterHrefForRef(row.cells.ref)}>Investigate REF {row.cells.ref} readiness</a>}</td>

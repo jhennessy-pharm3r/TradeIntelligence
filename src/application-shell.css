@@ -49,6 +49,10 @@
 .frame.app-shell .app-page-heading h1:focus-visible{outline:2px solid var(--app-accent);outline-offset:4px;border-radius:2px}
 .frame.app-shell .app-page-heading .page-description{font-size:14px;line-height:1.45;color:var(--app-muted);max-width:86ch;margin:0}
 .frame.app-shell .page-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.frame.app-shell .workspace .app-page-heading.app-page-heading--compact{background:transparent;border:0;border-radius:0;margin:0 0 12px;padding:0}
+.frame.app-shell .workspace .app-page-heading--compact h1{font-size:clamp(27px,2.55vw,36px);margin:0 0 3px}
+.frame.app-shell .workspace .app-page-heading--compact .page-description{line-height:1.35}
+.frame.app-shell .workspace .app-page-heading--compact .page-actions{margin-top:7px}
 .frame.app-shell .page-actions:empty{display:none}
 .frame.app-shell .page-actions .public-workspace-links{margin:0}
 .frame.app-shell .page-actions :is(.atlas-view-link,.market-button){display:inline-flex;align-items:center;background:var(--app-paper);border:1px solid #aac8bc;border-radius:7px;padding:7px 10px;font:650 12px/1.35 system-ui,sans-serif;color:var(--app-accent);text-decoration:none;white-space:normal}
@@ -72,7 +76,8 @@
   .frame.app-shell .app-rail-shortcuts{display:grid;grid-template-columns:22px minmax(0,1fr) 22px;align-items:start}
   .frame.app-shell .app-rail-shortcuts>button{display:grid;place-items:center;margin-top:3px;min-width:22px;height:34px;padding:0;border:0;background:#fff;color:#235b55;font-size:23px;line-height:1;cursor:pointer}
   .frame.app-shell .app-rail-shortcuts>button[aria-disabled=true]:not(:focus){visibility:hidden}
-  .frame.app-shell .app-rail-shortcuts>nav{grid-column:2;grid-row:1;overflow-x:auto;scrollbar-width:thin;gap:4px}
+  .frame.app-shell .app-rail-shortcuts>nav{grid-column:2;grid-row:1;overflow-x:auto;scrollbar-width:thin;--shortcut-gap:4px;gap:var(--shortcut-gap)}
+  .frame.app-shell .app-rail-shortcuts>nav::after{content:"";flex:0 0 var(--shortcut-end,0px);margin-inline-start:calc(-1 * var(--shortcut-gap));pointer-events:none}
   .frame.app-shell .app-rail-shortcuts>button:first-child{grid-column:1;grid-row:1}
   .frame.app-shell .app-rail-shortcuts>button:last-child{grid-column:3;grid-row:1}
   .frame.app-shell .app-rail-shortcuts>nav a{flex:none;padding:7px 9px;min-height:41px;font-size:12px}

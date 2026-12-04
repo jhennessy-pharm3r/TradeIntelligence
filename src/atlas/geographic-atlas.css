@@ -321,3 +321,78 @@
   .geographic-atlas-workspace .atlas-workspace-register {padding:.55rem}
 }
 .geographic-atlas-workspace .atlas-vector-canvas:fullscreen .atlas-map-vector {height:auto;flex:1;min-height:0}
+
+/* The dedicated atlas begins with a compact title and one map-control toolbar. */
+.frame.app-shell .workspace .atlas-workspace-intro .app-page-heading {
+  display:flex;
+  align-items:center;
+  gap:.75rem;
+  margin-bottom:.5rem;
+  padding:.48rem .75rem;
+}
+.frame.app-shell .workspace .atlas-workspace-intro .app-page-heading .kicker {display:none}
+.frame.app-shell .workspace .atlas-workspace-intro .app-page-heading h1 {
+  flex:none;
+  margin:0;
+  font-size:clamp(1.35rem,2.3vw,2rem);
+}
+.frame.app-shell .workspace .atlas-workspace-intro .app-page-heading .page-description {
+  font-size:.87rem;
+  line-height:1.25;
+}
+.geographic-atlas-workspace {padding:clamp(.54rem,1vw,.85rem)}
+.geographic-atlas-workspace .atlas-workspace-toolbar {
+  display:grid;
+  grid-template-columns:auto minmax(11rem,1fr) auto;
+  align-items:center;
+  gap:.45rem .8rem;
+  margin:0 0 .55rem;
+}
+.geographic-atlas-workspace .atlas-workspace-toolbar .atlas-workspace-layer {
+  display:flex;
+  align-items:center;
+  min-width:0;
+  margin:0;
+  padding:0;
+  max-width:30rem;
+}
+.atlas-workspace-layer > label {
+  display:flex;
+  align-items:center;
+  gap:.42rem;
+}
+.atlas-workspace-layer > label span {flex:none}
+.atlas-workspace-layer > label select {margin:0}
+@media(max-width:950px){
+  .geographic-atlas-workspace .atlas-workspace-toolbar {
+    grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);
+    gap:.32rem .55rem;
+    margin-bottom:.45rem;
+  }
+  .geographic-atlas-workspace .atlas-workspace-toolbar .atlas-view-actions {grid-column:1/-1}
+  .geographic-atlas-workspace .atlas-workspace-toolbar .atlas-workspace-layer {max-width:none}
+  .geographic-atlas-workspace .atlas-workspace-toolbar .atlas-workspace-geography {
+    font-size:.73rem;
+    line-height:1.12;
+  }
+  .atlas-workspace-layer > label span {
+    position:absolute;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+    clip-path:inset(50%);
+    white-space:nowrap;
+  }
+  .atlas-workspace-layer > label select {min-height:2.08rem}
+}
+@media(max-width:450px){
+  .frame.app-shell .workspace .atlas-workspace-intro .app-page-heading {
+    gap:.5rem;
+    margin-bottom:.4rem;
+    padding:.38rem .55rem;
+  }
+  .frame.app-shell .workspace .atlas-workspace-intro .app-page-heading .page-description {
+    font-size:.74rem;
+    line-height:1.2;
+  }
+}

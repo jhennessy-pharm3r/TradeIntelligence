@@ -126,11 +126,21 @@ export function GeographicAtlas({release,route,country,onCountryChange,scopeEvid
           {(searchInput||search)&&<button type="button" onClick={()=>{applyAtlas({search:''});setDraft(undefined);field.current?.focus();}}>Clear atlas search</button>}
         </form>;
   const frenchContext=showFrenchContext?<p className="atlas-help" id={id+'map-place'}>Hauts-de-Seine, France · civic address points, not operating sites.</p>:null;
+  const layerControls=<div className={'atlas-controls'+(workspace?' atlas-workspace-layer':'')}>
+        <label><span id={id+'layer-label'}>Evidence layer</span> <select aria-labelledby={id+'layer-label'} value={activeLayer} onChange={e=>applyAtlas({layer:e.currentTarget.value as AtlasLayerId})}>
+          {layers.map(l=><option key={l.id} value={l.id}>{l.label}{l.state==='not-assessed'?' · not assessed':''}</option>)}
+        </select></label>
+        {canReviewOrigin&&<button type="button" aria-pressed={reviewOrigin} onClick={()=>{
+          const current=getHash(),next=writeAtlasFilingContext(current,!reviewOrigin);
+          if(current!==next)window.location.hash=next;
+        }}>Review reported origin</button>}
+        {!workspace&&atlasSearch}
+      </div>;
   const mapHelp=<p className="atlas-help" id={id+'map-help'}>Pan by dragging or using arrow keys; + and − zoom. {workspace&&'When the map is focused, you can also use the wheel. '}Country buttons and the table work without the map. {reviewOrigin&&'This is reported filing context, not a route or shipment.'}</p>;
   const registerTitle=reviewOrigin?'Reported origin → U.S. FDA filing jurisdiction':
     !workspace?'Evidence by country':layer.id==='filed-address'||layer.id==='mapped-business-address'?'Location register':'Evidence register';
   return <section className={'geographic-atlas'+(workspace?' geographic-atlas-workspace':'')} aria-labelledby={id+'heading'}>
-    <div className="atlas-heading">
+    <div className={workspace?'atlas-heading atlas-workspace-toolbar':'atlas-heading'}>
       {workspace?<h2 className="atlas-sr-only" id={id+'heading'}>Global evidence atlas</h2>:<div>
         <p className="atlas-kicker">GEOGRAPHIC INTELLIGENCE</p>
         <h2 id={id+'heading'}>Global evidence atlas</h2>
@@ -150,19 +160,11 @@ export function GeographicAtlas({release,route,country,onCountryChange,scopeEvid
           {expanded?'Compact view':'Expand map'}
         </button>}
       </div>
+      {workspace&&layerControls}
       {workspace&&workspaceScope}
     </div>
     <div id={id+'atlas-body'} className={'atlas-body'+(expanded?' atlas-expanded':'')+(workspace&&!panelOpen?' atlas-panel-closed':'')}>
-      <div className="atlas-controls">
-        <label><span id={id+'layer-label'}>Evidence layer</span> <select aria-labelledby={id+'layer-label'} value={activeLayer} onChange={e=>applyAtlas({layer:e.currentTarget.value as AtlasLayerId})}>
-          {layers.map(l=><option key={l.id} value={l.id}>{l.label}{l.state==='not-assessed'?' · not assessed':''}</option>)}
-        </select></label>
-        {canReviewOrigin&&<button type="button" aria-pressed={reviewOrigin} onClick={()=>{
-          const current=getHash(),next=writeAtlasFilingContext(current,!reviewOrigin);
-          if(current!==next)window.location.hash=next;
-        }}>Review reported origin</button>}
-        {!workspace&&atlasSearch}
-      </div>
+      {!workspace&&layerControls}
       <div className="atlas-main">
         <div className={workspace?'atlas-workspace-map':undefined}>
           <h3 className={workspace?'atlas-sr-only':'atlas-kicker'} id={id+'map-assisted'}>{reviewOrigin?'Reported origin → U.S. FDA filing jurisdiction':layer.label} · map</h3>

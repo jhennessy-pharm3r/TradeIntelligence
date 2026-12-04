@@ -1,4 +1,4 @@
-import {useEffect,useId,useMemo,useRef} from 'react';
+import {useEffect,useId,useLayoutEffect,useMemo,useRef,type MouseEvent} from 'react';
 import {parseRoute,type Claim,type Release,type Route} from '../model';
 import {evidenceJurisdictionOptions} from '../evidence-jurisdiction-options';
 import {partnerLeadCoverageFor,partnerLeadReceiptHref} from '../partner-lead-evidence';
@@ -24,6 +24,8 @@ const coverageColumns:AnalyticalColumn[]=[
 ];
 const titles:Record<EvidenceView,string>={published:'Published findings',sources:'Published source records',held:'Held role leads',coverage:'Source coverage gaps'};
 const noRows:readonly AnalyticalRow[]=[];
+const coverageOpenerKey='tradeEvidenceCoverageOpener';
+let coverageSequence=0;
 const publicContext=(route:Route)=>({page:route.page,evidenceJurisdiction:route.jurisdiction||null,pageSearchApplied:!!route.q});
 
 export function CanonicalFindingRegister({release,route,visible,geography,scopedRows}:Props&{scopedRows?:readonly AnalyticalRow[]}){
@@ -106,6 +108,34 @@ export function EvidenceLibraryRegister({release,route,visible}:Props){
     return current.page===route.page&&current.q===route.q&&current.jurisdiction===route.jurisdiction&&current.record===route.record
       ?evidenceCoverageJourney(hash,jurisdictions,publishedRows):null;
   },[hash,jurisdictions,publishedRows,route]);
+  const shortcut=useRef<HTMLAnchorElement>(null);
+  const journeyOpener=useRef<{id:number;origin:string;coverage:string}|null>(null);
+  const previousJourneyHash=useRef(hash);
+  const rememberCoverageOpener=(event:MouseEvent<HTMLAnchorElement>)=>{
+    if(coverageJourney?.action!=='inspect'||event.defaultPrevented||event.button!==0||
+       event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||hash!==location.hash||
+       event.currentTarget.hash!==coverageJourney.href)return;
+    const id=++coverageSequence;
+    try{
+      // Mark only the actual source history entry. The anchor still performs
+      // normal hash navigation, and the opaque marker contains no filters.
+      history.replaceState({...history.state,[coverageOpenerKey]:id},'');
+      journeyOpener.current={id,origin:hash,coverage:coverageJourney.href};
+    }catch{} // The existing native link works if history metadata is blocked.
+  };
+  const journeyAction=coverageJourney?.action;
+  useLayoutEffect(()=>{
+    // Do not consume the previous hash while the page and analytical router
+    // are catching up to one another and the shortcut is absent.
+    if(hash!==location.hash||!journeyAction)return;
+    const prior=previousJourneyHash.current;
+    previousJourneyHash.current=hash;
+    const opener=journeyOpener.current;
+    if(opener&&journeyAction==='inspect'&&hash===opener.origin&&prior===opener.coverage&&
+       history.state?.[coverageOpenerKey]===opener.id){
+      shortcut.current?.focus();
+    }
+  },[hash,journeyAction]);
   const hrefFor=(view:EvidenceView,id='')=>evidenceViewHref(route,hash,view,id,coverageJourney);
   const cohort=partnerLeadCoverageFor(route);
   const selected=mode==='held'?cohort?.leads.find(row=>row.id===readSelectedLead(hash)):undefined;
@@ -139,7 +169,8 @@ export function EvidenceLibraryRegister({release,route,visible}:Props){
       <p id={uid+'-coverage-journey'} aria-live="polite">{coverageJourney.action==='inspect'
         ?'See the sources included in this fixed review, what was checked, and what still needs evidence. Your applied evidence filters are kept for your return; they do not filter the review.'
         :'These are fixed source reviews. Your applied evidence filters are still saved. Use the coverage table’s own filters to narrow the reviews.'}</p>
-      <a href={coverageJourney.href} aria-describedby={uid+'-coverage-journey'}>{coverageJourney.action==='inspect'
+      <a ref={shortcut} href={coverageJourney.href} onClick={rememberCoverageOpener}
+        aria-describedby={uid+'-coverage-journey'}>{coverageJourney.action==='inspect'
         ?'Check source coverage gaps'
         :coverageJourney.owner==='sources'?'Return to published source records':'Return to published findings'}</a>
     </aside>}

@@ -45,3 +45,5 @@
 @media(max-width:420px){.rex-work-table th,.rex-work-table td{padding:5px;font-size:.75rem}.rex-work-table small,.rex-work-table td button span{font-size:.73rem}.rex-work-card header,.rex-work-copy{padding:9px}.rex-work-table caption{padding:7px 9px}}
 
 .rex-evidence-path{display:block;margin-top:.4rem;font-size:.78rem}
+
+.rex-work-intro{align-items:center}.rex-work-intro>p{margin:0;flex:1 1 16rem}

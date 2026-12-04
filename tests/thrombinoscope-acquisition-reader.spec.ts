@@ -58,13 +58,20 @@ for(const width of [1440,320]){
     await expect(page).toHaveURL(/#\/organization\?q=Thrombinoscope$/);
     await expect(card).toBeVisible();
 
-    for(const destination of ['Trading Partners','Evidence Library','Products & materials','Trade']){
-      const navigation=page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:new RegExp(destination,'i')});
+    for(const [destination,group] of [
+      ['Trading partners','More workspaces'],['Evidence & coverage','Main navigation'],
+      ['Product 360','Main navigation'],['Global trade','More workspaces'],
+    ]){
+      if(group==='More workspaces'){
+        const menu=page.locator('.app-more');
+        if(!await menu.evaluate(details=>(details as HTMLDetailsElement).open))await menu.locator('summary').press('Enter');
+      }
+      const navigation=page.getByRole('navigation',{name:group,exact:true}).getByRole('link',{name:destination,exact:true});
       await navigation.focus();
       await navigation.press('Enter');
       await expect(page).not.toHaveURL(/#\/organization/);
       await expect(card).toHaveCount(0);
-      if(destination==='Evidence Library'){
+      if(destination==='Evidence & coverage'){
         await expect(page.getByRole('button',{name:'Download CSV'})).toBeDisabled();
         await expect(page.getByRole('button',{name:'Download JSON'})).toBeDisabled();
       }

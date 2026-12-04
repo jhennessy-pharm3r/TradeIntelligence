@@ -20,13 +20,30 @@ export const workspaceLabels:Record<PrimaryPage,string>={...sections,overview:'O
 const scopeFor=(page:PrimaryPage)=>isPublicWorkspace(page)?'Public research':page==='tariffs'||page==='tariff-reference'?'Tariff intelligence':'Diagnostica Stago';
 
 // Align the leading edge to a complete shortcut while keeping the target visible.
-function showThrough(nav:HTMLElement,target:HTMLElement){
+function firstCompleteShortcut(nav:HTMLElement,target:HTMLElement){
   const edge=target.getBoundingClientRect();
-  const first=Array.from(nav.querySelectorAll('a')).find(a=>{
+  return Array.from(nav.querySelectorAll('a')).find(a=>{
     const start=a.getBoundingClientRect().left;
     return start<=edge.left&&edge.right-start<=nav.clientWidth-4;
   })??target;
+}
+function showThrough(nav:HTMLElement,target:HTMLElement){
+  const first=firstCompleteShortcut(nav,target);
   nav.scrollLeft+=first.getBoundingClientRect().left-nav.getBoundingClientRect().left-2;
+}
+
+function sizeShortcutEnd(nav:HTMLElement){
+  const last=nav.querySelector('a:last-of-type');
+  const first=nav.querySelector('a');
+  if(!first||!last)return;
+  const end=last.getBoundingClientRect().right;
+  // Add only the tail needed for the last view's first fully visible link.
+  // Without that space the browser clamps scrollLeft at the old end and
+  // leaves a partial preceding shortcut, even when the active link fits.
+  const entirelyFits=end-first.getBoundingClientRect().left<=nav.clientWidth;
+  const start=firstCompleteShortcut(nav,last).getBoundingClientRect().left;
+  const tail=entirelyFits?0:Math.max(0,Math.ceil(nav.clientWidth-(end-start)-2));
+  nav.style.setProperty('--shortcut-end',tail+'px');
 }
 
 /** Reveal current link within its navigation only; no main-page scrolling. */
@@ -111,14 +128,16 @@ function useCurrentNavVisibility(active:string,alignLeading=false){
         stopSettling();
       }
     };
+    if(alignLeading)sizeShortcutEnd(nav);
     realign();
     armSettling();
     syncHistoryListener();
     let width=nav.clientWidth;
     const observer=new ResizeObserver(()=>{
-      syncHistoryListener();
       if(alignLeading&&getComputedStyle(nav).overflowX==='auto'&&nav.clientWidth===width)return;
       width=nav.clientWidth;
+      if(alignLeading)sizeShortcutEnd(nav);
+      syncHistoryListener();
       realign();
     });
     observer.observe(nav);
@@ -221,11 +240,11 @@ export function ApplicationShell({active,sectionHref,contextTitle,scopeTitle,sub
   </>;
 }
 
-export function PageHeading({kicker,title,description,titleRef,titleId,focusable=false,children}:{
-  kicker:string;title:string;description:string;titleRef?:Ref<HTMLHeadingElement>;titleId?:string;focusable?:boolean;children?:ReactNode;
+export function PageHeading({kicker,title,description,titleRef,titleId,focusable=false,compact=false,children}:{
+  kicker:string;title:string;description:string;titleRef?:Ref<HTMLHeadingElement>;titleId?:string;focusable?:boolean;compact?:boolean;children?:ReactNode;
 }){
-  return <div className="hero app-page-heading">
-    <p className="kicker">{kicker}</p>
+  return <div className={compact?"hero app-page-heading app-page-heading--compact":"hero app-page-heading"}>
+    {!compact&&<p className="kicker">{kicker}</p>}
     <h1 id={titleId} ref={titleRef} tabIndex={focusable?-1:undefined}>{title}</h1>
     <p className="page-description">{description}</p>
     {children&&<div className="page-actions">{children}</div>}

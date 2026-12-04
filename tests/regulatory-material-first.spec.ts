@@ -8,10 +8,10 @@ for(const width of [320,1440])test('material investigation starts with the exact
  await page.goto('/#/regulation?country=US&geo=FR');
  const space=page.getByRole('region',{name:'Regulatory exposure overview'});
  const material=space.getByRole('region',{name:'Material investigation register'});
- const row=material.getByRole('row').filter({has:material.getByRole('button',{name:/Plastic.*Cuvette.*39430/i})});
+ const choose=material.getByRole('button',{name:'Select Plastic · Cuvette · REF 39430',exact:true});
  await expect(material.getByRole('row')).toHaveCount(5);
  expect((await material.boundingBox())!.y).toBeLessThan((await space.getByRole('heading',{name:'Coverage across regulatory families'}).boundingBox())!.y);
- await row.getByRole('button').press('Enter');
+ await choose.press('Enter');
  const selected=page.getByRole('region',{name:'Plastic · REF 39430',exact:true});
  await expect(selected.getByRole('heading')).toBeFocused();
  await expect(selected.getByText('Applicability not assessed')).toBeVisible();
@@ -24,7 +24,7 @@ for(const width of [320,1440])test('material investigation starts with the exact
  await expect(readiness.getByText('2 matching hardware material observations.',{exact:false})).toBeVisible();
  await page.goBack();
  await expect(selected).toBeVisible();
- await expect(row.getByRole('button')).toHaveAttribute('aria-pressed','true');
+ await expect(choose).toHaveAttribute('aria-pressed','true');
  await space.getByLabel('Source jurisdiction',{exact:true}).selectOption('CA');
  await expect(material.getByRole('row')).toHaveCount(5);
  await expect(selected.getByText(/Source jurisdiction below filters official records/)).toBeVisible();
