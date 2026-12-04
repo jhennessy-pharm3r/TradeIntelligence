@@ -46,4 +46,13 @@ class ExactCodes(unittest.TestCase):
     def test_unstructured_subsequent_label_fails_closed(self):
         data=fixture("K111822","KFF","10/26/2011",None).replace(b"</html>",b"<p>Subsequent Product Codes</p></html>")
         with self.assertRaises(m.FieldProblem):m.parse(data,"utf-8")
+    def test_singular_subsequent_label_and_ambiguity(self):
+        raw=fixture("K111822","KFF","10/26/2011","GGN JIS").replace(b"Subsequent Product Codes",b"Subsequent Product Code")
+        fields=m.parse(raw,"utf-8")
+        self.assertEqual(fields["subsequentCodes"],["GGN","JIS"])
+        self.assertEqual(len(m.project(m.cohort()[1],fields)),18)
+        duplicate=raw.replace(b"</table>",b"<tr><td>Subsequent Product Codes</td><td>GGN JIS</td></tr></table>")
+        with self.assertRaises(m.FieldProblem):m.parse(duplicate,"utf-8")
+        unstructured=fixture("K111822","KFF","10/26/2011",None).replace(b"</html>",b"<p>Subsequent Product Code</p></html>")
+        with self.assertRaises(m.FieldProblem):m.parse(unstructured,"utf-8")
 if __name__=="__main__":unittest.main()
