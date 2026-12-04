@@ -21,7 +21,12 @@ for(const width of [320,1440])test('current FDA publisher inventory is separate 
  await expect(pub).toContainText('November 2026');
  await expect(pub.getByRole('link',{name:'Open FDA publisher availability inventory (new tab)'})).toHaveAttribute('href','https://datadashboard.fda.gov/content/sdata/shipment-data.json');
  await expect(pub.getByRole('link',{name:'Open FDA publisher availability inventory (new tab)'})).toHaveAttribute('rel','noreferrer');
- await expect(calendar.getByRole('table',{name:'2026 archive months in the pinned inventory'}).getByRole('row')).toHaveCount(11);
+ const breakdown=calendar.getByRole('list',{name:'2026 archive receipt status counts'});
+ await expect(breakdown.getByRole('listitem')).toHaveText(['10 ZIP + members','0 members only','1 unknown','1 not listed']);
+ const rows=calendar.getByRole('table',{name:'2026 publisher-listed archive months'}).getByRole('row');
+ await expect(rows).toHaveCount(12);
+ await expect(rows.last()).toContainText('November 2026');
+ await expect(rows.last()).toContainText('Unknown (no verified upstream receipt) · Listed by FDA after the pinned ImportDemo snapshot');
  await pub.screenshot({path:info.outputPath('fda-publisher-inventory-'+width+'.png')});
  expect(requests).toEqual(baseline);expect(errors).toEqual([]);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);

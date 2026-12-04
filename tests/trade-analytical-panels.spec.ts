@@ -53,8 +53,8 @@ for(const width of [1440,320]){
     await expect(year).toHaveValue('2026');
     const heat=archive.getByRole('list',{name:'2026 archive status heatmap'});
     await expect(heat.getByRole('listitem')).toHaveCount(12);
-    await expect(heat.getByText('Not listed',{exact:true})).toHaveCount(2);
-    await expect(heat.getByRole('button',{name:/November 2026/})).toHaveCount(0);
+    await expect(heat.getByText('Not listed',{exact:true})).toHaveCount(1);
+    await expect(heat.getByRole('listitem').filter({hasText:'Dec'})).toContainText('Not listed');
     const oct=heat.getByRole('button',{name:'October 2026: Upstream ZIP and member receipts'});
     await oct.press('Enter');
     await expect(oct).toHaveAttribute('aria-pressed','true');
@@ -63,8 +63,8 @@ for(const width of [1440,320]){
     await expect(single).toContainText('4 member receipts');
     await archive.getByRole('button',{name:'Show all 2026 listed months'}).press('Enter');
     await expect(oct).toBeFocused();
-    await expect(archive.getByRole('table',{name:'2026 archive months in the pinned inventory'}).getByRole('row')).toHaveCount(11);
-    for(const [value,label] of [['2021','July 2021'],['2025','March 2025']]){
+    await expect(archive.getByRole('table',{name:'2026 publisher-listed archive months'}).getByRole('row')).toHaveCount(12);
+    for(const [value,label] of [['2026','November 2026'],['2021','July 2021'],['2025','March 2025']]){
       await year.selectOption(value);
       const tile=archive.getByRole('button',{name:label+': Unknown (no verified upstream receipt)'});
       await tile.press('Enter');
@@ -94,7 +94,7 @@ for(const width of [1440,320]){
       .toHaveAttribute('href',/ea81fd570c6f4cadd8531dc827f17dcda5f76f5b/);
     await year.press('Home');
     await expect(year).toHaveValue('2016');
-    await expect(archive.getByRole('table',{name:'2016 archive months in the pinned inventory'}).getByRole('row')).toHaveCount(13);
+    await expect(archive.getByRole('table',{name:'2016 publisher-listed archive months'}).getByRole('row')).toHaveCount(13);
     expect(await page.evaluate(()=>history.length)).toBe(historyBefore);
 
     const jurisdiction=page.getByRole('search').getByLabel('Evidence jurisdiction');
