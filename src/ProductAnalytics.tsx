@@ -1,3 +1,4 @@
+import {Product360} from './Product360';
 import {useEffect,useMemo,useRef,type ReactNode} from 'react';
 import {routeHref,type Claim,type Release,type Route} from './model';
 import {analyticalFacets,analyticalSelection,parseAnalysisView,type AnalyticalColumn,
@@ -129,6 +130,7 @@ export function ProductAnalytics({release,route}:Props){
       <p>Choose a source cohort to inspect its records. Selected public records, not a product census. Identification does not establish material composition.</p>
     </header>
     {!route.q&&(!route.jurisdiction||route.jurisdiction==='US')&&<details className="product-analytics-note"><summary>U.S. source inventory reconciliation</summary><p><strong>{identityCoverage.counts.udiCanonical+identityCoverage.counts.udiSupporting} of {identityCoverage.counts.udiSourcePairs} exact DI and public record-key pairs</strong> have verified reader matches; {identityCoverage.counts.udiHeld} are not in the verified reader set. The separate decision inventory has {identityCoverage.counts.decisionCanonical510k+identityCoverage.counts.decisionSupporting510k} matched 510(k) records and {identityCoverage.counts.decisionSupportingDeNovo} matched De Novo record. That original decision-source baseline excludes {recoveredApplicationCount} additional archive decisions recovered through exact listing references. Fixed pinned source coverage, not a filtered company product count.</p><p>Decision pathways, canonical evidence and supporting records remain separate. No material, ownership, current authorization or product-to-UDI relationship is established by these counts.</p></details>}
+    <Product360 release={release} route={route}/>
     <StagoCatalogueCoverage route={route}/>
     {catalogue&&<p><strong>{exactRefs} exact catalogue reference{exactRefs===1?'':'s'}</strong> across {catalogue.filtered.length} edition observation{catalogue.filtered.length===1?'':'s'} in view. A REF shown in multiple editions is counted once in the reference total, but each source edition remains visible.</p>}
     <div className="product-analytics-note">Each bar compares matching selected rows with that cohort’s reviewed total. Unlike counts are not added together.</div>
