@@ -31,3 +31,33 @@ test('Tree search is local and exact links preserve evidence scope without a sta
     '#/products?country=US&at-products-cohort=denovo&at-products-observation=supporting-denovo%3ADEN180017',
     'K000528'),'#/products?q=K000528&country=US&at-products-cohort=denovo');
 });
+
+test('historical review browse and search reuse only exact document anchors, separate from ordinary and indexed records',()=>{
+  const groups=portfolioIndex(graph,'US');
+  const history=groups.find(group=>group.kind==='historical-review');
+  assert.equal(history?.label,'Historical FDA reagent reviews');
+  assert.deepEqual(history.entries.map(({node})=>node.identifier),['K061805','K111822','K211485']);
+  const ordinary=groups.find(group=>group.kind==='application').entries;
+  assert.equal(ordinary.length,128);
+  assert(ordinary.some(({node})=>node.id==='application:K111822'));
+  assert(!ordinary.some(({node})=>node.kind!=='application'));
+  assert(!portfolioIndex(graph,'VN').some(group=>group.kind==='historical-review'));
+  assert(!portfolioIndex(graph,'CA').some(group=>group.kind==='historical-review'));
+  assert.equal(portfolioIndex(graph,'').find(group=>group.kind==='historical-review').entries.length,3);
+
+  const exact=searchPortfolio(groups,'K111822 historical reagent review').flatMap(group=>group.entries);
+  assert.deepEqual(exact.map(({node})=>node.id),['historical-review:K111822']);
+  const matchedByObservedFamily=searchPortfolio(groups,'liquid anti-xa bovine').flatMap(group=>group.entries);
+  assert.deepEqual(matchedByObservedFamily.map(({node})=>node.id),['historical-review:K111822']);
+  assert.equal(searchPortfolio(groups,'bovine measured analyte').length,0);
+  assert.deepEqual(searchPortfolio(groups,'K111822').flatMap(group=>group.entries).map(({node})=>node.id),
+    ['application:K111822','historical-review:K111822']);
+  assert(groups.flatMap(group=>group.entries).every(({node})=>node.anchor&&node.kind!=='material'&&node.kind!=='historical-material'));
+
+  const ref=selectProduct360(graph,{...route,q:'00801',jurisdiction:'VN'}).find(({node})=>node.id==='catalogue-ref:stago:00801');
+  assert(ref.related.some(({relation,node})=>relation==='ref-indexed-material'&&node.kind==='material'));
+  assert(!ref.related.some(({node})=>node.kind==='historical-review'||node.kind==='historical-material'));
+  const href=productPortfolioHref({...route,jurisdiction:'US'},
+    '#/products?q=K061805&country=US&reagent-evidence=drvvt-venom&at-products-observation=supporting-510k%3AK061805','K111822');
+  assert.equal(href,'#/products?q=K111822&country=US');
+});
