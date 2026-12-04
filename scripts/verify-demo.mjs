@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
-import { SPLIT_PROFILE, assertAssetInventory, verifySplitIndex } from './asset-profiles.mjs';
+import { isSplitProfile, assertAssetInventory, verifySplitIndex } from './asset-profiles.mjs';
 
 const PUBLIC_URL = 'https://jhennessy-pharm3r.github.io/TradeIntelligence/';
 const SHA = /^[a-f0-9]{64}$/;
@@ -107,13 +107,13 @@ export async function verifyDemo({
       manifest.releaseId !== releaseId || manifest.algorithm !== 'sha256' || !isObject(manifest.assets)) {
     throw Error('build-manifest.json: unexpected manifest schema, algorithm or release ID');
   }
-  if (hasAssetProfile && manifest.assetProfile !== SPLIT_PROFILE) {
+  if (hasAssetProfile && !isSplitProfile(manifest.assetProfile)) {
     throw Error('build-manifest.json: unexpected asset profile');
   }
   const paths = Object.keys(manifest.assets).sort();
   let inventory;
   try {
-    inventory = assertAssetInventory(paths, hasAssetProfile ? SPLIT_PROFILE : undefined);
+    inventory = assertAssetInventory(paths, hasAssetProfile ? manifest.assetProfile : undefined);
   } catch (err) {
     throw Error('build-manifest.json: unexpected asset paths', { cause: err });
   }
@@ -148,7 +148,7 @@ export async function verifyDemo({
     status: 'verified', scope: allowLocal && base.href !== PUBLIC_URL ? 'local-fixture' : 'public-demo',
     channel: deployment.channel, url: base.href, sourceCommit, releaseId,
     ...(hasRequestMarker ? { deploymentRequest: deployment.deployment_request } : {}),
-    ...(hasAssetProfile ? { assetProfile: SPLIT_PROFILE } : {}),
+    ...(hasAssetProfile ? { assetProfile: manifest.assetProfile } : {}),
     buildManifestSha256: manifestSha256, deploymentMetadataSha256: sha256(deploymentBytes),
     assets: Object.fromEntries(paths.map(path => [path, manifest.assets[path]])), siteRootMatchesIndex: true,
     checkedAtUtc: new Date().toISOString(),

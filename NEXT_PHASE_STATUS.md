@@ -1,5 +1,11 @@
 # Next phase status — operational resume tracker
 
+## December 4 — S0b general Market and registry isolation candidate (stacked; not published)
+
+Second S0 increment removes seven general Market/NDC views from runtime and navigation, substitutes a fail-closed retired deep-link view, excludes five generated market/registry JSON projections from production, and adds a six-asset exact manifest profile without changing legacy rollback profiles. The canonical Stago release data is unchanged; historical source/research and model tests retained. See [lane disposition](docs/lanes/s0-market-payload-isolation-20261204.md). Four obsolete Market-only browser suites archived verbatim; replaced with negative package/HTTP/route/scope regression, and adapted shared shell/map tests. Standalone tariffs and broad national aggregates remain to be isolated; S0 incomplete.
+
+Branch dot/s0-market-payload-isolation-20261204 is stacked on #438 ece396e555168bfb31051e8bab241edb1c09a598; no integration before exact parent gates and retargeted main review. No measured package byte reduction or live release claimed until Quality, independent review, screenshot inspection and stage/HTTPS verification. Prior verified public runtime unchanged.
+
 ## December 4 — S0 initial material-scope isolation candidate (review and validation required)
 
 PR #437 merged at [4de742d](https://github.com/jhennessy-pharm3r/TradeIntelligence/commit/4de742d1ec265cbba001cee28ebf2db302fdced3) after push/PR Quality [47330633639](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47330633639), [47330642983](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47330642983) and [independent no-findings receipt](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/437#issuecomment-7410905113). Exact main Quality 47333342597 separately required. Release pin unchanged: fully verified prior runtime 8bd8ee57399845cd2338bb280247868dbd1837cf, manifest f309b17b67954afb946911461497241fb6b37d60a556f05cf45128bc61362868, publication 47320702880.

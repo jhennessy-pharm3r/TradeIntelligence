@@ -5,7 +5,10 @@ import {buildRuntimeInventory} from '../scripts/runtime-input-inventory.mjs';
 test('C00 accounts for tracked data inputs, 19 route roots, and generated public projections',()=>{
   const r=buildRuntimeInventory();
   assert.equal(r.counts.routeVariants,19);
-  assert.equal(r.publicProjections.length,6);
+  assert.equal(r.publicProjections.length,1);
+  assert.equal(r.retiredPublicProjections.length,5);
+  assert.equal(r.publicProjections[0].path,'public/data/release.json');
+  for(const path of ['src/market/MarketIntelligence.tsx','src/market/MarketRegistry.tsx','src/market/MarketSourceArchiveNote.tsx'])assert.ok(!r.runtimeReachable.includes(path),path+' is offline research only');
   assert.ok(r.publicProjections.every(x=>x.producerTracked&&x.consumerFilesTracked));
   assert.ok(r.runtimeReachable.includes('src/main.tsx'));
   assert.ok(r.runtimeReachable.includes('src/stago-history/runtime.json'));

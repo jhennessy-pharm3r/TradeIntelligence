@@ -3,7 +3,7 @@ import {expect,test} from '@playwright/test';
 for(const [from,to] of [
   ['organization','products'],
   ['trade','partners'],
-  ['market?view=atlas','market?view=sources'],
+  ['organization?at-atlas-view=workspace','market?view=atlas'],
 ]){
   test('bundled Atlas survives resize and immediate route exit: '+from,async({page})=>{
     const errors:string[]=[];

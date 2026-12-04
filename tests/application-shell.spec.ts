@@ -8,13 +8,13 @@ const pages=[
   {path:'partners',title:'Trading partners',nav:'Trading partners'},
   {path:'regulation',title:'Regulatory exposure',nav:'Regulatory exposure'},
   {path:'evidence',title:'Evidence library',nav:'Evidence library'},
-  {path:'market',title:'Import exposure intelligence',nav:'Global market intelligence',view:'Overview'},
-  {path:'market?view=companies',title:'Reported manufacturers',nav:'Global market intelligence',view:'Manufacturers'},
-  {path:'market?view=products',title:'FDA product codes',nav:'Global market intelligence',view:'FDA product codes'},
-  {path:'market?view=records',title:'FDA line explorer',nav:'Global market intelligence',view:'Line explorer'},
-  {path:'market?view=atlas',title:'Market geographic atlas',nav:'Global market intelligence',view:'Geographic atlas'},
-  {path:'market?view=registry',title:'NDC product directory',nav:'Global market intelligence',view:'NDC directory'},
-  {path:'market?view=sources',title:'Market source coverage',nav:'Global market intelligence',view:'Source coverage'},
+  {path:'market',title:'Market view retired',nav:'Market view retired',retired:true},
+  {path:'market?view=companies',title:'Market view retired',nav:'Market view retired',retired:true},
+  {path:'market?view=products',title:'Market view retired',nav:'Market view retired',retired:true},
+  {path:'market?view=records',title:'Market view retired',nav:'Market view retired',retired:true},
+  {path:'market?view=atlas',title:'Market view retired',nav:'Market view retired',retired:true},
+  {path:'market?view=registry',title:'Market view retired',nav:'Market view retired',retired:true},
+  {path:'market?view=sources',title:'Market view retired',nav:'Market view retired',retired:true},
   {path:'tariffs',title:'Tariff reference intelligence',nav:'Tariff reference'},
   {path:'tariff-reference',title:'Historical USITC reference',nav:'Historical schedules'},
   {path:'material-assessment',title:'Material exposure assessment',nav:'Material assessment'},
@@ -43,13 +43,18 @@ for(const width of [320,390,768,1440,1920])test('shared application shell and al
     const main=page.locator('main#content');
     const heading=main.locator('.app-page-heading h1');
     const picker=page.locator('.app-shell .rail').getByRole('combobox',{name:'Go to section',exact:true,includeHidden:true});
-    await expect(nav.getByRole('link')).toHaveCount(12);
+    await expect(nav.getByRole('link')).toHaveCount(11);
     await expect(page.locator('.app-location strong')).toHaveText(item.title);
     await expect(nav.locator('.app-nav-group')).toHaveText(['Company intelligence','Global intelligence','Research & assessment']);
     await expect(heading).toHaveText(item.title);
     await expect(main.getByRole('heading',{level:1})).toHaveCount(1);
-    await expect(nav.getByRole('link',{name:item.nav,exact:true})).toHaveAttribute('aria-current','sub' in item&&item.sub?'location':'page');
-    await expect(nav.locator('a[aria-current]')).toHaveCount(1);
+    if('retired' in item){
+      await expect(nav.locator('a[aria-current]')).toHaveCount(0);
+      await expect(nav.getByRole('link',{name:'Global market intelligence',exact:true})).toHaveCount(0);
+    }else{
+      await expect(nav.getByRole('link',{name:item.nav,exact:true})).toHaveAttribute('aria-current','sub' in item&&item.sub?'location':'page');
+      await expect(nav.locator('a[aria-current]')).toHaveCount(1);
+    }
     if(item.path==='material-assessment'||item.path==='regulatory-sources')await expect(page.locator('.app-location')).toContainText('Public research');
     await expect(page.locator('.app-shell .rail')).toHaveCSS('background-color','rgb(36, 67, 73)');
     const font=await heading.evaluate(e=>getComputedStyle(e).fontSize);
@@ -60,17 +65,14 @@ for(const width of [320,390,768,1440,1920])test('shared application shell and al
       await expect(picker).toBeVisible();await expect(picker.locator('option:checked')).toHaveText(item.nav);
       const {visible,intrinsic}=await picker.evaluate(pickerWidths);
       expect(visible+1,`native picker width for ${item.nav} at ${width}px`).toBeGreaterThanOrEqual(intrinsic);
-      await expect.poll(()=>nav.evaluate(node=>{const a=node.querySelector('a[aria-current]')!;const n=node.getBoundingClientRect(),b=a.getBoundingClientRect();return b.left>=n.left-1&&b.right<=n.right+1;})).toBe(true);
+      if(!('retired' in item))await expect.poll(()=>nav.evaluate(node=>{const a=node.querySelector('a[aria-current]')!;const n=node.getBoundingClientRect(),b=a.getBoundingClientRect();return b.left>=n.left-1&&b.right<=n.right+1;})).toBe(true);
     }
     else await expect(picker).toBeHidden();
     // Wait for the actual workspace data, not just its heading, when applicable.
-    if('view' in item){
-      const local=page.getByRole('navigation',{name:'Market workspaces',exact:true});
-      await expect(local.getByRole('link')).toHaveCount(7);
-      await expect(local.getByRole('link',{name:item.view,exact:true})).toHaveAttribute('aria-current','page');
-      if(width<=900)await expect.poll(()=>local.evaluate(node=>{const a=node.querySelector('a[aria-current]')!;const n=node.getBoundingClientRect(),b=a.getBoundingClientRect();return b.left>=n.left-1&&b.right<=n.right+1;})).toBe(true);
-      if(item.path.includes('view=registry'))await expect(page.getByRole('region',{name:'Registry metrics'})).toContainText('30,433');
-      else await expect(page.locator('.market-kpis')).toContainText('291,602');
+    if('retired' in item){
+      await expect(main.getByRole('search')).toHaveCount(0);
+      await expect(main.getByRole('navigation',{name:'Market workspaces'})).toHaveCount(0);
+      await expect(main.locator('a[href="#/products"]')).toBeVisible();
     }else if(item.path==='tariffs'||item.path==='tariff-reference'){
       const local=page.getByRole('navigation',{name:'Tariff workspaces',exact:true});
       await expect(local.getByRole('link')).toHaveCount(2);
@@ -87,15 +89,16 @@ for(const width of [320,390,768,1440,1920])test('shared application shell and al
 
 test('320px native picker reserves enough width for larger system text',async({page},info)=>{
   await page.setViewportSize({width:320,height:900});
-  await page.goto('/#/market');
+  await page.goto('/#/products');
   const rail=page.locator('.app-shell .rail');
   const picker=rail.getByRole('combobox',{name:'Go to section',exact:true});
-  await expect(picker.locator('option:checked')).toHaveText('Global market intelligence');
+  await expect(picker.locator('option:checked')).toHaveText('Products & materials');
+  const original=await picker.evaluate(pickerWidths);
   // Model wider native font metrics without replacing the browser's arrow,
   // padding, intrinsic sizing or keyboard behavior with a custom control.
   await page.addStyleTag({content:'.frame.app-shell .rail .section-picker{font-size:11px}.frame.app-shell .rail .section-picker select{font-size:14px}'});
   const {visible,intrinsic}=await picker.evaluate(pickerWidths);
-  expect(intrinsic).toBeGreaterThanOrEqual(228);
+  expect(intrinsic).toBeGreaterThanOrEqual(original.intrinsic);
   expect(visible+1,'native picker width with larger system text').toBeGreaterThanOrEqual(intrinsic);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await rail.screenshot({path:info.outputPath('picker-320-larger-system-text.png')});
@@ -128,9 +131,11 @@ test('primary navigation preserves company scope and isolates market and tariff 
   const nav=page.getByRole('navigation',{name:'Main navigation',exact:true});
   await expect(nav.getByRole('link',{name:'Organization',exact:true})).toHaveAttribute('href',/#\/organization\?q=Tcoag&country=US$/);
   const picker=page.locator('.app-shell .rail').getByRole('combobox',{name:'Go to section',exact:true,includeHidden:true});
-  await picker.selectOption('market');
-  await expect(page).toHaveURL(/#\/market$/);
-  await expect(nav.getByRole('link',{name:'Global market intelligence',exact:true})).toHaveAttribute('aria-current','page');
+  await page.evaluate(()=>{location.hash='#/market?view=registry&origin=IN&fei=3009530424';});
+  await expect(page.getByRole('heading',{name:'Market view retired',level:1})).toBeVisible();
+  await expect(picker).toHaveValue('market');
+  await expect(picker.locator('option:checked')).toBeDisabled();
+  await expect(nav.getByRole('link',{name:'Products & materials',exact:true})).toHaveAttribute('href','#/products');
   await picker.selectOption('tariff-reference');
   await expect(page.getByRole('heading',{name:'Historical USITC reference',level:1})).toBeFocused();
   await expect(picker).toHaveValue('tariff-reference');
@@ -168,19 +173,17 @@ for(const width of [320,390,1440])test('direct public research navigation preser
   expect(requests).toEqual(baseline);
 });
 
-test('market registry keeps all sibling tabs and independent market filter context',async({page})=>{
+test('retired registry links preserve native Back without applying unrelated filters',async({page})=>{
   await page.setViewportSize({width:390,height:844});
-  await page.goto('/#/market?view=registry&origin=IN&fei=3009530424');
-  const nav=page.getByRole('navigation',{name:'Market workspaces',exact:true});
-  await expect(nav.getByRole('link')).toHaveCount(7);
-  await expect(page.getByRole('heading',{level:1,name:'NDC product directory'})).toBeVisible();
-  await expect(page.getByText('Name-only candidate FEI 3009530424',{exact:true})).toBeVisible();
-  await nav.getByRole('link',{name:'Line explorer',exact:true}).click();
-  await expect(page).toHaveURL(/origin=IN&fei=3009530424&view=records$/);
-  await expect(page.getByRole('heading',{level:1,name:'FDA line explorer'})).toBeVisible();
+  const retired='/#/market?view=registry&origin=IN&fei=3009530424';
+  await page.goto(retired);
+  await expect(page.getByRole('heading',{name:'Market view retired',level:1})).toBeVisible();
+  await expect(page.locator('main')).not.toContainText('3009530424');
+  await page.locator('main a[href="#/products"]').click();
+  await expect(page).toHaveURL('/#/products');
   await page.goBack();
-  await expect(nav.getByRole('link',{name:'NDC directory',exact:true})).toHaveAttribute('aria-current','page');
-  await expect(page.getByText('Name-only candidate FEI 3009530424',{exact:true})).toBeVisible();
+  await expect(page).toHaveURL(retired);
+  await expect(page.getByRole('heading',{name:'Market view retired',level:1})).toBeVisible();
 });
 
 test('dated and historical tariff references share local navigation without implying applicability',async({page})=>{

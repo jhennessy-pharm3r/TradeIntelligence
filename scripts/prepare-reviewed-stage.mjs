@@ -2,7 +2,7 @@ import {createHash} from 'node:crypto';
 import {lstatSync,mkdirSync,readFileSync,readdirSync,writeFileSync} from 'node:fs';
 import {dirname,join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {assertAssetInventory,SPLIT_PROFILE,verifySplitIndex} from './asset-profiles.mjs';
+import {assertAssetInventory,isSplitProfile,verifySplitIndex} from './asset-profiles.mjs';
 
 const metadataLimit=128*1024, assetLimit=16*1024*1024;
 const sha=/^[a-f0-9]{64}$/, commit=/^[a-f0-9]{40}$/, release=/^[a-z0-9][a-z0-9-]{0,127}$/;
@@ -48,7 +48,7 @@ export function prepareReviewedStage({from,to,mode,sourceCommit,expectedManifest
     typeof manifest.releaseId!=='string'||!release.test(manifest.releaseId)||manifest.algorithm!=='sha256'||!object(manifest.assets))
   throw Error('Unexpected build manifest schema');
  if(mode==='deploy'&&manifestSha256!==expectedManifest)throw Error('Rebuilt artifact does not match reviewed manifest');
- if(profile===SPLIT_PROFILE&&!manifestBytes.equals(Buffer.from(JSON.stringify(manifest,null,2)+'\n')))
+ if(isSplitProfile(profile)&&!manifestBytes.equals(Buffer.from(JSON.stringify(manifest,null,2)+'\n')))
    throw Error('Split profile manifest must be the exact canonical builder encoding');
  const expectedPaths=Object.keys(manifest.assets), entries=assertAssetInventory(expectedPaths,profile);
  const expectedFiles=new Set([...expectedPaths,'build-manifest.json']);
@@ -64,7 +64,7 @@ export function prepareReviewedStage({from,to,mode,sourceCommit,expectedManifest
   files.set(path,bytes);
  }
  const index=utf8(files.get('index.html'));
- if(profile===SPLIT_PROFILE)verifySplitIndex(index,entries);
+ if(isSplitProfile(profile))verifySplitIndex(index,entries);
  else{
   const scripts=references(index,'script','src'),css=references(index,'link','href');
   if(scripts.length!==1||scripts[0]!=='./'+entries.entryJs||css.length!==1||css[0]!=='./'+entries.entryCss)

@@ -332,3 +332,20 @@ test('CLI emits fixture-only verified JSON and exits one without a success recei
       err.code === 1 && err.stdout === '' && /differs from expected public demo/.test(err.stderr));
   });
 });
+
+test('market-free split profile verifies the six retained assets and excludes all retired paths',async()=>{
+ const profile='market-free-online-atlas-v1';
+ const f=splitFixture((files,m)=>{
+  m.assetProfile=profile;
+  for(const path of [...MARKETS,NDC]){files.delete(path);delete m.assets[path];}
+ });
+ await serve(f,async(p,requests)=>{
+  const r=await verifyDemo(p);
+  assert.equal(r.assetProfile,profile);
+  assert.equal(r.siteRootMatchesIndex,true);
+  assert.equal(Object.keys(r.assets).length,6);
+  assert.equal(requests.length,9);
+  assert(!requests.some(path=>path.includes('/data/market-')));
+ });
+ await serve(splitFixture((_f,m)=>{m.assetProfile=profile;}),p=>assert.rejects(verifyDemo(p),/unexpected asset paths/));
+});

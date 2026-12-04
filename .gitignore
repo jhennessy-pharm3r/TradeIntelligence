@@ -7,3 +7,5 @@ playwright-report/
 public/data/market-*.json
 
 public/data/market-ndc-index.json
+
+.stago-public/

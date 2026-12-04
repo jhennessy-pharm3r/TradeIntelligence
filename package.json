@@ -8,13 +8,14 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build --base=./ --manifest && node scripts/build-manifest.mjs --profile deferred-online-atlas-v1",
+    "build": "tsc --noEmit && vite build --base=./ --manifest && node scripts/build-manifest.mjs --profile market-free-online-atlas-v1",
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/*.test.mjs",
     "validate": "node scripts/check-release.mjs",
     "ingest:integrated": "node scripts/build-integrated-pilot.mjs",
     "ingest:market": "node scripts/build-market-data.mjs",
-    "prebuild": "npm run ingest:market && npm run ingest:registry",
-    "ingest:registry": "node scripts/build-registry-data.mjs"
+    "prebuild": "node scripts/prepare-stago-public.mjs",
+    "ingest:registry": "node scripts/build-registry-data.mjs",
+    "predev": "node scripts/prepare-stago-public.mjs"
   },
   "dependencies": {
     "leaflet": "1.9.4",
