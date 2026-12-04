@@ -148,7 +148,7 @@ function supportingProductObservations(route:Route,udiRows:readonly RegisterRow[
     }
   }
   if(within(route,'IT')){
-    const v=administrativeRegisterView(italy,selectRoute(route,'IT'));
+    const v=administrativeRegisterView(italy,selectRoute(route,'IT'),route.jurisdiction);
     if(v.mode==='supporting')for(const r of v.rows){
       results.push({...base,id:'italy-rdm:'+r.registerKey,kind:'italy',title:r.labelAsFiled,sourceIdentifier:r.registerKey,
         asFiledParty:r.partyAsFiled,asFiledRole:'Manufacturer as filed',evidenceJurisdiction:'IT',

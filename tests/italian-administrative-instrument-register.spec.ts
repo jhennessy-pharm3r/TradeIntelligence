@@ -40,6 +40,8 @@ test('Italy register is offline and keeps both ST GENESIA keys, dates and search
   await page.goto('/#/products?q=1%2F2294393&country=IT');
   await expect(list.locator('summary')).toHaveCount(1);
   await page.goto('/#/products?q=2294393&country=IT');
+  await expect(list.locator('summary')).toHaveText('ST GENESIA · 1/2294393');
+  await page.goto('/#/products?q=22943930&country=IT');
   await expect(list).toContainText('not evidence of absence');
   await page.goto('/#/products?country=TW');
   await expect(section).toHaveCount(0);
