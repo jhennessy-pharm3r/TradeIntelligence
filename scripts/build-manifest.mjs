@@ -35,6 +35,10 @@ const release=JSON.parse(readFileSync(join(into,'data/release.json'),'utf-8'));
 if(typeof release.releaseId!=='string'||!/^[a-z0-9][a-z0-9-]{0,127}$/.test(release.releaseId))throw Error('Unknown public evidence release ID');
 const manifest={releaseId:release.releaseId,algorithm:'sha256',...(profile===SPLIT_PROFILE?{assetProfile:profile}:{}),assets:Object.fromEntries(files.map(p=>{
  const bytes=readFileSync(join(into,p));
+ // S0: keep the original generic example receipt and model in research, not public bytes.
+ for(const marker of ['uk-defra-ordinary-packaging-examples','ordinary-packaging-material-examples.v1','public-material-evidence.v1']){
+   if(bytes.includes(marker))throw Error('Retired generic material fixture in public asset '+p+': '+marker);
+ }
  if(bytes.length<1||bytes.length>16*1024*1024)throw Error('Unexpected asset byte length: '+p);
  return [p,{sha256:createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length}];
 }))};

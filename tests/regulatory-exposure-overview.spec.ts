@@ -5,11 +5,12 @@ const caGaps=regulatorySourceRows.filter(r=>r.jurisdiction==='CA'&&r.coverage!==
 for(const width of [320,1440])test('regulatory executive workbench reconciles evidence, source gaps and assessment boundaries '+width,async({page},info)=>{
   await page.setViewportSize({width,height:900});await page.goto('/#/regulation');
   const work=page.getByRole('region',{name:'Regulatory exposure overview',exact:true});
-  await expect(work.getByRole('button',{name:/5 Documented public material examples/})).toBeVisible();
+  await expect(work.getByRole('button',{name:/17 Historical reagent material observations/})).toBeVisible();
   await work.getByRole('button',{name:/3 Exact accessory references/}).click();
   await expect(work.getByRole('heading',{name:'Documented material evidence'})).toBeFocused();
   await expect(work.getByText('Stago accessory material evidence · indexed, not original bytes')).toBeVisible();
-  await expect(work.getByText('Generic published examples · no product association')).toBeVisible();
+  await expect(work.getByText('Generic published examples · no product association')).toHaveCount(0);
+  await expect(work.getByRole('button',{name:/Documented public material examples/})).toHaveCount(0);
   await expect(work.getByRole('link',{name:'Open exact product evidence'})).toHaveCount(4);
   await work.getByRole('button',{name:/Controlled substances: 1 source slices/}).click();
   await expect(work.getByText('Controlled-substance authority overview')).toBeVisible();

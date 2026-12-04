@@ -14,6 +14,9 @@ test('C00 accounts for tracked data inputs, 19 route roots, and generated public
   assert.equal(new Set(r.inputs.map(x=>x.path)).size,r.inputs.length);
   assert.ok(r.inputs.every(x=>/^[a-f0-9]{64}$/.test(x.sha256)&&x.bytes>=0&&x.disposition));
   assert.ok(r.counts.trackedInputs>r.counts.staticRuntimeInputs);
+  for(const path of ['lanes/b-material-ordinary-packaging/receipt.json','src/public-material-receipt.ts','src/material-assessment/material-assessment.ts']){
+    assert.ok(!r.runtimeReachable.includes(path),path+' is offline research only');
+  }
   assert.deepEqual(r.unresolved.filter(x=>x.reachableFromMain&&x.kind!=='asset-url'),[]);
   console.log('C00 RUNTIME INPUT INVENTORY '+JSON.stringify(r.counts));
 });

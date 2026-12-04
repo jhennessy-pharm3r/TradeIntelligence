@@ -3,14 +3,12 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {coverageFamilyMatrix,exposureSummary,filterExposureSources,sourceFamilies,regulatoryFamilies,exposureInvestigationExport,exposureInvestigationCsv,latestReviewedSources,historicalMaterialSummary} from '../src/regulatory-exposure-overview.ts';
 import {regulatorySourceRows} from '../src/regulatory-source-register-data.ts';
-import {publicMaterialInputs} from '../src/public-material-receipt.ts';
 import {reagentRows} from '../src/material-assessment/fda-reagent-evidence.ts';
 const release=JSON.parse(readFileSync(new URL('../public/data/release.json',import.meta.url)));
-const receipt=JSON.parse(readFileSync(new URL('../lanes/b-material-ordinary-packaging/receipt.json',import.meta.url)));
-test('exposure overview separates actual indexed REF associations from generic published examples',()=>{
-  const i=publicMaterialInputs(receipt);
-  const s=exposureSummary(release,regulatorySourceRows,i.examples,i.source);
-  assert.equal(s.hardware.length,4);assert.equal(s.refs,3);assert.equal(s.knownMaterials.length,5);
+test('exposure overview preserves indexed Stago REF associations and excludes generic example projections',()=>{
+  const s=exposureSummary(release,regulatorySourceRows);
+  assert.equal(s.hardware.length,4);assert.equal(s.refs,3);
+  assert.ok(!Object.hasOwn(s,'knownMaterials')&&!Object.hasOwn(s,'materials'));
   assert.equal(s.applicabilityState,'not-assessed');
   assert.deepEqual(s.historical,historicalMaterialSummary());
   assert.equal(s.originalChecked.length+s.gaps.length,regulatorySourceRows.length);

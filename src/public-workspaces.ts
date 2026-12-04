@@ -1,7 +1,7 @@
 export const publicWorkspaces={
   'material-assessment':{
     title:'Material exposure assessment',
-    intro:'Review documented public examples and see which evidence is missing. This workspace does not assess privately supplied materials or make permit or compliance determinations.',
+    intro:'Review documented Stago historical material evidence and the facts missing for a product-specific assessment. This workspace does not assess privately supplied materials or make permit or compliance determinations.',
   },
   'regulatory-sources':{
     title:'Regulatory source coverage',
