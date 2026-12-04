@@ -77,7 +77,7 @@ export function AccessGudidDestiny({route,release}:{route:Route;release:Release}
       {!rows.length?<p className="empty">No selected AccessGUDID records match this search. This is not evidence of absence from AccessGUDID.</p>:
         rows.length<=3?rows.map(row=><LabelRecord key={row.identity.primaryDi} view={row} route={route}/>):
         <ul className="udi-register-list" aria-label="Individual AccessGUDID label records">
-          {rows.map(row=><li key={row.identity.primaryDi}><details>
+          {rows.map(row=><li key={row.identity.primaryDi}><details data-restore-finding-disclosure={row.publishedClaimId?'':undefined}>
             <summary>{row.identity.brand} · {row.identity.primaryDi} · {row.identity.reportedLabeler}</summary>
             <LabelRecord view={row} route={route}/>
           </details></li>)}
