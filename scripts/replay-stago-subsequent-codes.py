@@ -37,35 +37,90 @@ def fetch(key):
             return raw,res.headers.get_content_charset() or "utf-8",res.geturl()
     finally:
         signal.setitimer(signal.ITIMER_REAL,0);signal.signal(signal.SIGALRM,previous)
-class Rows(html.parser.HTMLParser):
+# Extract only explicit labelled structures. The FDA site may use table
+# rows with blank spacer cells or definition/list/grid label-value pairs.
+# Never search the entire page for bare codes or dates.
+class Element:
+    def __init__(self,tag,line,parent=None):
+        self.tag=tag;self.line=line;self.parent=parent;self.parts=[];self.children=[]
+    def text(self):
+        return " ".join(" ".join(p.text() if isinstance(p,Element) else p for p in self.parts).split())
+class DetailParser(html.parser.HTMLParser):
+    VOID={"area","base","br","col","embed","hr","img","input","link","meta","param","source","track","wbr"}
     def __init__(self):
-        super().__init__(convert_charrefs=True);self.rows=[];self.stack=[];self.hidden=0
+        super().__init__(convert_charrefs=True);self.root=Element("root",1);self.stack=[self.root];self.elements=[]
     def handle_starttag(self,tag,attrs):
-        if tag in ("script","style","template"):self.hidden+=1
-        if self.hidden:return
-        if tag=="tr":self.stack.append({"cells":[],"parts":None,"line":self.getpos()[0]})
-        if tag in ("td","th") and self.stack:self.stack[-1]["parts"]=[]
+        if tag in ("td","th") and self.stack[-1].tag in ("td","th"):self.stack.pop()
+        if tag in ("dt","dd") and self.stack[-1].tag in ("dt","dd"):self.stack.pop()
+        if tag=="tr" and self.stack[-1].tag=="tr":self.stack.pop()
+        parent=self.stack[-1];node=Element(tag,self.getpos()[0],parent)
+        a=dict(attrs)
+        node.hidden=getattr(parent,"hidden",False) or tag in ("script","style","template","noscript","svg") or "hidden" in a or (a.get("aria-hidden") or "").lower()=="true" or bool(re.search(r"(?:^|;)\s*display\s*:\s*none\b",a.get("style") or "",re.I))
+        parent.children.append(node)
+        if not node.hidden:parent.parts.append(node)
+        self.elements.append(node)
+        if tag not in self.VOID:self.stack.append(node)
+    def handle_startendtag(self,tag,attrs):
+        self.handle_starttag(tag,attrs)
+        if tag not in self.VOID:self.handle_endtag(tag)
     def handle_endtag(self,tag):
-        if tag in ("script","style","template"):self.hidden=max(0,self.hidden-1)
-        if self.hidden:return
-        if tag in ("td","th") and self.stack and self.stack[-1]["parts"] is not None:
-            row=self.stack[-1];row["cells"].append(" ".join(" ".join(row["parts"]).split()));row["parts"]=None
-        if tag=="tr" and self.stack:self.rows.append(self.stack.pop())
+        for i in range(len(self.stack)-1,0,-1):
+            if self.stack[i].tag==tag:
+                del self.stack[i:];return
     def handle_data(self,data):
-        if self.hidden:return
-        if self.stack and self.stack[-1]["parts"] is not None:self.stack[-1]["parts"].append(data)
+        if not getattr(self.stack[-1],"hidden",False):self.stack[-1].parts.append(data)
+LABELS={"application":"510(k) Number","primaryCode":"Classification Product Code","decisionDate":"Decision Date","subsequentCodes":"Subsequent Product Codes"}
+def label_text(value):
+    return re.sub(r"\s+"," ",value).strip().rstrip(":").strip().casefold()
+class FieldProblem(ValueError):
+    def __init__(self,reason,diagnostic):
+        super().__init__(reason);self.reason=reason;self.diagnostic=diagnostic
 def parse(raw,encoding):
-    parser=Rows();parser.feed(raw.decode(encoding,errors="strict"));parser.close()
-    def field(label,required=True):
-        hits=[r for r in parser.rows if len(r["cells"])==2 and r["cells"][0].rstrip(":").casefold()==label.casefold()]
-        require(len(hits)==1 or (not required and not hits),"ambiguous or missing field: "+label)
-        return (hits[0]["cells"][1],hits[0]["line"]) if hits else (None,None)
-    key,kl=field("510(k) Number");primary,pl=field("Classification Product Code");date,dl=field("Decision Date")
-    subsequent,sl=field("Subsequent Product Codes",False)
-    require(re.fullmatch(r"K[0-9]{6}",key) and CODE.fullmatch(primary),"invalid key or primary code")
-    iso=dt.datetime.strptime(date,"%m/%d/%Y").date().isoformat()
+    parser=DetailParser();parser.feed(raw.decode(encoding,errors="strict"));parser.close()
+    visible=[n for n in parser.elements if not n.hidden]
+    candidates={}
+    diagnostics={}
+    for key,label in LABELS.items():
+        exact=[n for n in visible if n.tag in ("td","th","dt","label","div","span","strong","b","p") and label_text(n.text())==label_text(label)]
+        leaves=[n for n in exact if not any(c in exact for c in n.children)]
+        hits={}
+        for node in leaves:
+            n=node
+            # Ascend label-only wrappers, then pair the label with immediate
+            # value siblings. This excludes navigation and unlabelled mentions.
+            while n.parent and n.parent.tag not in ("root","html","body","tr","dl") and label_text(n.parent.text())==label_text(label):
+                n=n.parent
+            parent=n.parent
+            if not parent:continue
+            siblings=[c for c in parent.children if not c.hidden and c.text()]
+            if n not in siblings:continue
+            index=siblings.index(n)
+            value=None
+            if parent.tag=="tr" and n.tag in ("td","th") and index==0:
+                following=[c for c in siblings[1:] if c.tag in ("td","th")]
+                if len(following)==1 or (key=="subsequentCodes" and following):
+                    value=" ".join(c.text() for c in following)
+            elif n.tag=="dt" and parent.tag=="dl" and index+1<len(siblings) and siblings[index+1].tag=="dd":
+                value=siblings[index+1].text()
+            elif parent.tag in ("div","p","section","li") and index==0 and len(siblings)==2 and n.tag in ("label","div","span","strong","b","p"):
+                value=siblings[1].text()
+            if value is not None:hits[id(n)]=(value,n.line)
+        candidates[key]=list(hits.values())
+        diagnostics[key]={"exactLabels":len(leaves),"structuredPairs":len(hits),"labelTags":sorted({n.tag for n in leaves}),"parentTags":sorted({n.parent.tag for n in leaves if n.parent})}
+    def field(key,required=True):
+        hits=candidates[key]
+        if len(hits)!=1:
+            if not required and not hits and not diagnostics[key]["exactLabels"]:return None,None
+            raise FieldProblem("missing-or-ambiguous-"+key,diagnostics)
+        return hits[0]
+    key,kl=field("application");primary,pl=field("primaryCode");date,dl=field("decisionDate")
+    subsequent,sl=field("subsequentCodes",False)
+    if not re.fullmatch(r"K[0-9]{6}",key) or not CODE.fullmatch(primary):raise FieldProblem("invalid-key-or-primary-code",diagnostics)
+    try:
+        iso=dt.datetime.strptime(date,"%m/%d/%Y").date().isoformat() if "/" in date else dt.date.fromisoformat(date).isoformat()
+    except ValueError:raise FieldProblem("invalid-decision-date",diagnostics) from None
     codes=[] if subsequent is None else re.split(r"[\s,;]+",subsequent.strip())
-    require(all(CODE.fullmatch(c) for c in codes) and len(codes)==len(set(codes)) and primary not in codes,"ambiguous subsequent code field")
+    if not all(CODE.fullmatch(c) for c in codes) or len(codes)!=len(set(codes)) or primary in codes:raise FieldProblem("invalid-subsequent-code-field",diagnostics)
     return {"application":key,"primaryCode":primary,"decisionDate":iso,"subsequentCodes":sorted(codes),"subsequentFieldPresent":sl is not None,"locators":{"applicationLine":kl,"primaryCodeLine":pl,"decisionDateLine":dl,"subsequentCodesLine":sl}}
 def cohort():
     raw=RECEIPT.read_bytes()
@@ -95,6 +150,9 @@ def run(output,fetcher=fetch):
             r.update(status="original-fields-matched",fields=page,references=refs)
         except Exception as error:
             r["errorType"]=type(error).__name__
+            if "sourceSha256" in r:r["status"]="held-field-validation-failed"
+            if isinstance(error,FieldProblem):r.update(validationReason=error.reason,fieldStructure=error.diagnostic)
+            elif "sourceSha256" in r and isinstance(error,ValueError):r["validationReason"]="source-field-or-identity-disagreement"
             if isinstance(error,urllib.error.HTTPError):r["httpStatus"]=error.code
             r["references"]=[{"listingId":l["id"],"reportedFEI":l["fei"],"reportedCode":l["productCode"],"status":"unresolved-source-not-verified"} for l in row["directoryReferences"] if l["productCode"]!=row["decision"]["productCode"]]
         result["rows"].append(r)

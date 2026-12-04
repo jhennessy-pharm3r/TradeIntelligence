@@ -28,4 +28,22 @@ class ExactCodes(unittest.TestCase):
         self.assertEqual(report["summary"],{"detailTargets":3,"originalFieldsMatched":2,"otherCodeReferences":30,"subsequentCodeReferences":19,"unresolvedReferences":11,"runtimeAdmissions":0})
         self.assertFalse(m.exact_url(m.source_url("K111822")+"&extra=1","K111822"))
         self.assertFalse(m.exact_url(m.source_url("K111822"),"K061803"))
+    def test_spacer_cells_and_nested_label_value_structures(self):
+        html=b"""<html><div><table><tr><td><strong>510(k) Number:</strong></td><td>&nbsp;</td><td>K111822</td></tr>
+        <tr><td>Classification <span>Product Code</span></td><td><a>KFF</a></td></tr></table>
+        <dl><dt>Decision Date</dt><dd>10/26/2011</dd></dl>
+        <div><div><span>Subsequent Product Codes</span></div><div><a>GGN</a> <a>JIS</a></div></div>
+        <div hidden><span>510(k) Number</span><span>K000000</span></div></div></html>"""
+        fields=m.parse(html,"utf-8")
+        self.assertEqual(fields["application"],"K111822")
+        self.assertEqual(fields["primaryCode"],"KFF")
+        self.assertEqual(fields["decisionDate"],"2011-10-26")
+        self.assertEqual(fields["subsequentCodes"],["GGN","JIS"])
+        duplicated=html.replace(b"</dl>",b"<dt>Decision Date</dt><dd>10/26/2011</dd></dl>")
+        with self.assertRaises(m.FieldProblem) as e:m.parse(duplicated,"utf-8")
+        self.assertEqual(e.exception.reason,"missing-or-ambiguous-decisionDate")
+        self.assertEqual(e.exception.diagnostic["decisionDate"]["structuredPairs"],2)
+    def test_unstructured_subsequent_label_fails_closed(self):
+        data=fixture("K111822","KFF","10/26/2011",None).replace(b"</html>",b"<p>Subsequent Product Codes</p></html>")
+        with self.assertRaises(m.FieldProblem):m.parse(data,"utf-8")
 if __name__=="__main__":unittest.main()
