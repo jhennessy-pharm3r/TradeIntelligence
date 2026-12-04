@@ -2,11 +2,12 @@ import {routeHref,type Claim,type Release,type Route} from './model.ts';
 import {productAnalytics,type ProductObservation} from './product-analytics.ts';
 import {materialEvidence} from './material-evidence.ts';
 import {selectListingDirectory} from './stago-listing-directory.ts';
+import {selectFacilityEvidence} from './fda-facility-evidence.ts';
 import directory from './stago-listing-directory.runtime.json' with {type:'json'};
 
 export type NodeKind='catalogue-ref'|'catalogue-edition'|'reported-ref'|'application'|'device-id'|'international-register'|'listing'|'filed-fei'|'document'|'role'|'material'|'facility-context';
 export type LinkKind='ref-edition'|'ref-document'|'ref-role'|'ref-indexed-material'|'di-reported-ref'|'listing-application-primary-code'|'listing-filed-fei'|'fei-reported-refusal';
-export type EvidenceNode={id:string;kind:NodeKind;identifier:string;label:string;jurisdiction:string|null;href:string;locator:string;asFiledParty?:string|null;date?:string|null;anchor:boolean};
+export type EvidenceNode={id:string;kind:NodeKind;identifier:string;label:string;jurisdiction:string|null;href:string|null;locator:string;asFiledParty?:string|null;date?:string|null;anchor:boolean};
 export type EvidenceEdge={from:string;to:string;kind:LinkKind};
 export type Product360Graph={nodes:Map<string,EvidenceNode>;edges:EvidenceEdge[];adjacency:Map<string,EvidenceEdge[]>};
 const route:Route={page:'products',q:'',jurisdiction:'',record:''};
@@ -46,13 +47,18 @@ export function buildProduct360(release:Release):Product360Graph{
     for(const id of [from,to])adjacency.set(id,[...(adjacency.get(id)??[]),e]);
   };
   const sources=new Map(release.sources.map(s=>[s.id,s]));
+  // The existing Products selector owns catalogue admission as well as other product grains.
+  const observations=productAnalytics(release,route)?.cohorts.flatMap(c=>c.rows)??[];
+  const claims=new Map(release.claims.map(c=>[c.id,c]));
   // Reference groups are named dossier keys; catalogue observations remain edition-specific.
-  for(const c of release.claims.filter(c=>c.catalogueScope&&c.relatedKey===c.originalId)){
-    const s=sources.get(c.sourceId);if(!s||s.accessMethod!=='original-bytes')continue;
+  for(const row of observations){
+    if(row.kind!=='catalogue'||!row.canonicalClaimId)continue;
+    const c=claims.get(row.canonicalClaimId);
+    if(!c?.catalogueScope)continue;
     const id=refId(c.relatedKey);
     ensure({id,kind:'catalogue-ref',identifier:c.relatedKey,label:'Stago catalogue REF '+c.relatedKey,jurisdiction:null,href:exactHref(c.relatedKey),locator:'Reference dossier; not a verified commercial SKU equivalence',anchor:true});
     const node='claim:'+c.id;
-    put({id:node,kind:'catalogue-edition',identifier:c.relatedKey,label:c.catalogueScope!.designation+' · '+[c.catalogueScope!.edition,c.catalogueScope!.publicationRegion,c.catalogueScope!.language].filter(Boolean).join(' · '),jurisdiction:c.jurisdiction,href:claimHref(c),locator:s.publisher+' · '+c.locator,anchor:false});
+    put({id:node,kind:'catalogue-edition',identifier:c.relatedKey,label:c.catalogueScope.designation+' · '+row.identityContext,jurisdiction:row.evidenceJurisdiction,href:row.detailHref,locator:row.publisher+' · '+row.locator,anchor:false});
     link(id,node,'ref-edition');
   }
   for(const c of release.claims.filter(c=>!!c.relatedKey&&(!!c.roleProfile||!!c.insertScope))){
@@ -70,7 +76,6 @@ export function buildProduct360(release:Release):Product360Graph{
   }
   // Use the existing admitted selector. It owns the regulatory decision / DI /
   // register grains; do not create a second population of the same records.
-  const observations=productAnalytics(release,route)?.cohorts.flatMap(c=>c.rows)??[];
   const appCodes=new Map<string,string>();
   for(const row of observations){
     if(row.kind==='catalogue')continue;
@@ -84,18 +89,20 @@ export function buildProduct360(release:Release):Product360Graph{
       // The labeler-reported string is not merged with any manufacturer
       // catalogue namespace even when the literal reference happens to match.
       const ref=scopedRefId(row.asFiledParty,row.catalogueNumberAsFiled);
-      ensure({id:ref,kind:'reported-ref',identifier:row.catalogueNumberAsFiled,label:row.asFiledParty+' · reported catalogue number',jurisdiction:'US',href:exactHref(row.catalogueNumberAsFiled,'US'),locator:'AccessGUDID filed catalogue-number field only',anchor:true});
+      ensure({id:ref,kind:'reported-ref',identifier:row.catalogueNumberAsFiled,label:row.asFiledParty+' · reported catalogue number',jurisdiction:'US',href:null,locator:'AccessGUDID filed catalogue-number field only',anchor:true});
       link(id,ref,'di-reported-ref');
     }
   }
   if(originalDirectory){
-    const reviewed=new Map((selectListingDirectory({...route,jurisdiction:'US'})??[]).map(row=>[row.id,row]));
+    const reviewed=new Set((selectListingDirectory({...route,jurisdiction:'US'})??[]).map(row=>row.id));
+    const facilityRoute:Route={page:'organization',q:'',jurisdiction:'US',record:''};
+    const facilities=new Map(selectFacilityEvidence(facilityRoute).filter(row=>row.kind==='facility').map(row=>[row.fei,row.id]));
     for(const l of directory.rows){
       if(held.has(l.id)||!reviewed.has(l.id))continue;
       const id=listingId(l.id),fei=feiId(l.fei);
-      const filed=reviewed.get(l.id)!;
+      const facilityRecord=facilities.get(l.fei);
       put({id,kind:'listing',identifier:l.id,label:l.label,jurisdiction:'US',href:listingHref(l.id,l.application),locator:'FDA registration/listing directory · '+l.id+' · original tuple parity',asFiledParty:l.establishment,anchor:true});
-      ensure({id:fei,kind:'filed-fei',identifier:l.fei,label:l.establishment,jurisdiction:'US',href:filed.detail?.href??exactHref(l.fei,'US'),locator:'Reported FDA establishment identifier; not proof of operating site',anchor:true});
+      ensure({id:fei,kind:'filed-fei',identifier:l.fei,label:l.establishment,jurisdiction:'US',href:facilityRecord?routeHref({...facilityRoute,record:facilityRecord}):null,locator:'Reported FDA establishment identifier; not proof of operating site',anchor:true});
       link(id,fei,'listing-filed-fei');
       if(l.application&&appCodes.get(l.application)===l.code&&nodes.has(applicationId(l.application)))link(id,applicationId(l.application),'listing-application-primary-code');
     }
