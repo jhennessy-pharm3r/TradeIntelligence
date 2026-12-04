@@ -2,8 +2,10 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {parseRoute} from '../src/model.ts';
-import {procurementObservations,procurementRows,procurementSelection,procurementHref} from '../src/organization-procurement/model.ts';
+import {parseRoute,selectClaims} from '../src/model.ts';
+import {evidenceExportRows} from '../src/evidence-export.ts';
+import release from '../public/data/release.json' with {type:'json'};
+import {procurementAdministrativeRecords,procurementObservations,procurementRows,procurementSelection,procurementHref} from '../src/organization-procurement/model.ts';
 
 const rows=procurementObservations.filter(r=>r.group!=='tender-intent-only');
 
@@ -100,4 +102,34 @@ test('tender-intent witness has a separate grain and does not search by bare ide
   assert.equal(procurementHref(hash),q);
   assert.equal(procurementSelection(hash+'&at-org-procurement='+r.eventKey,[r]),undefined);
   assert.equal(procurementHref('#/partners',r.eventKey),'#/partners');
+});
+
+
+test('one exact six-field administrative observation stays out of main, publisher-link and global search scopes',()=>{
+  const data=readFileSync(new URL('../lanes/c02-fr-biocare-decp-party/receipt.json',import.meta.url));
+  assert.equal(createHash('sha256').update(data).digest('hex'),'3d592d3b16aec4c7797e7c90fd0b0f8a61b1bf492f2729b0ed1efc0e6cac3d40');
+  const witness=JSON.parse(data);
+  const route=(q='',country='')=>parseRoute('#/organization?'+new URLSearchParams({q,country}));
+  const [administrative]=procurementAdministrativeRecords(route('','FR'));
+  assert.deepEqual(administrative,{
+    jurisdiction:witness.jurisdiction,sourceCode:'DECP',
+    attribution:'Direction des affaires juridiques (DAJ), French Ministry of the Economy',
+    licence:witness.publisher.licenceAsSupplied,
+    record:{...witness.record,holderIdentifierTypeAsFiled:'SIRET'},
+  });
+  const {contractIdAsFiled,buyerIdAsFiled,holderPosition1SiretAsFiled}=administrative.record;
+  for(const country of ['','FR'])assert.equal(procurementAdministrativeRecords(route('  decp '+contractIdAsFiled+' ',country))[0],administrative);
+  for(const q of [contractIdAsFiled,buyerIdAsFiled,holderPosition1SiretAsFiled,'STAGO BIOCARE','2026-01-08','DECP','417384']){
+    assert.deepEqual(procurementAdministrativeRecords(route(q,'FR')),[],q);
+  }
+  const exact=route('DECP '+contractIdAsFiled,'FR');
+  for(const other of [{page:'products'},{page:'evidence'},{page:'partners'},{record:contractIdAsFiled},{jurisdiction:'US'}]){
+    assert.deepEqual(procurementAdministrativeRecords({...exact,...other}),[]);
+  }
+  assert.deepEqual(procurementAdministrativeRecords(route()),[]);
+  assert.deepEqual(procurementRows(exact),[]);
+  assert.deepEqual(procurementRows(route('417384','FR')).map(x=>x.eventKey),['public-award-signature']);
+  assert.deepEqual(selectClaims(release,exact),[]);
+  assert.deepEqual(evidenceExportRows(release,{...exact,page:'evidence'}),[]);
+  assert.doesNotMatch(JSON.stringify(administrative),/https:\/\/|proof|legalName|coverage|address/);
 });

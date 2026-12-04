@@ -157,3 +157,68 @@ for(const width of [320,1440]){
     expect(errors).toEqual([]);
   });
 }
+
+for(const width of [320,1440]){
+  test(`exact French administrative disclosure uses keyboard and remains outside procurement counts at ${width}px`,async({page,context},info)=>{
+    const outside:string[]=[],errors:string[]=[];
+    await context.route('**/*',r=>{
+      if(new URL(r.request().url()).hostname==='127.0.0.1')return r.continue();
+      outside.push(r.request().url());return r.abort();
+    });
+    page.on('pageerror',e=>errors.push(e.message));
+    await page.setViewportSize({width,height:900});
+    await page.goto('/#/organization?country=FR');
+    const region=page.getByRole('region',{name:'Public procurement chronology',exact:true});
+    const auxiliary=region.getByRole('complementary',{name:'Separate administrative procurement evidence'});
+    const summary=auxiliary.getByText('DECP 2026F00222: administrative fields',{exact:true});
+    const table=region.getByRole('table');
+    await expect(auxiliary).toHaveCount(1);
+    await expect(table.locator('tbody tr')).toHaveCount(1);
+    await expect(table).toContainText('UGAP public award 417384');
+    await expect(table).not.toContainText('2026F00222');
+    await expect(region.getByRole('status')).toContainText('1 dated observation across 1 case');
+    await expect(auxiliary.getByText('Notification receipt date as filed',{exact:true})).toBeHidden();
+    await context.setOffline(true);
+    await summary.press('Enter');
+    await expect(summary).toBeFocused();
+    const field=(label:string)=>auxiliary.getByText(label,{exact:true}).and(auxiliary.locator('dt')).locator('xpath=following-sibling::dd[1]');
+    await expect(auxiliary.locator('dt')).toHaveCount(6);
+    await expect(field('Contract key as filed')).toHaveText('2026F00222');
+    await expect(field('Buyer identifier as filed')).toHaveText('13000501000033');
+    await expect(field('Holder identifier in position 1 as filed')).toHaveText('84102571100018');
+    await expect(field('Holder identifier type as filed')).toHaveText('SIRET');
+    await expect(field('Notification receipt date as filed').locator('time')).toHaveAttribute('datetime','2026-01-08');
+    await expect(field('Essential data publication date as filed').locator('time')).toHaveAttribute('datetime','2026-01-11');
+    await expect(auxiliary).toContainText('not a sole-holder finding');
+    await expect(auxiliary).toContainText('not prospecting or solicitation');
+    await expect(auxiliary).not.toContainText(/UGAP|STAGO BIOCARE|Paris|product|adresse|€/i);
+    await expect(auxiliary.getByRole('link')).toHaveCount(0);
+    await auxiliary.screenshot({path:info.outputPath(`decp-role-${width}.png`)});
+    await summary.press('Space');
+    await expect(summary).toBeFocused();
+    await expect(auxiliary.getByText('Notification receipt date as filed',{exact:true})).toBeHidden();
+    const go=(q:string,country='FR')=>page.evaluate(({q,country})=>{
+      location.hash='/organization?'+new URLSearchParams({q,country});
+    },{q,country});
+    for(const q of ['417384','STAGO BIOCARE','2026F00222','13000501000033','84102571100018']){
+      await go(q);await expect(auxiliary).toHaveCount(0);
+    }
+    await go('DECP 2026F00222','US');await expect(auxiliary).toHaveCount(0);
+    await go('decp 2026F00222');await expect(auxiliary).toHaveCount(1);
+    await expect(region.getByRole('status')).toContainText('0 dated observations across 0 cases');
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    expect(outside).toEqual([]);expect(errors).toEqual([]);
+  });
+}
+
+test('administrative exact keys do not enter canonical Evidence download bytes',async({page})=>{
+  await page.goto('/#/evidence?q=DECP+2026F00222&country=FR');
+  await expect(page.getByRole('complementary',{name:'Separate administrative procurement evidence'})).toHaveCount(0);
+  for(const name of ['Download CSV','Download JSON'])await expect(page.getByRole('button',{name,exact:true})).toBeDisabled();
+  await page.goto('/#/evidence?country=FR');
+  for(const name of ['Download CSV','Download JSON']){
+    const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name,exact:true}).press('Enter')]);
+    expect(readFileSync((await download.path())!,'utf8')).not.toMatch(/2026F00222|13000501000033/);
+  }
+  expect(readFileSync('dist/data/release.json')).toEqual(readFileSync('public/data/release.json'));
+});
