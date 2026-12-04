@@ -1,5 +1,13 @@
 # Current status — 2026-12-03 commercial integration
 
+## December 4, 17:29 UTC — Exact Atlas civic address links verified live
+
+The [public Atlas](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/organization?org-view=facilities&country=US&at-atlas-view=workspace) now links a filed register row to its existing civic point only when the reviewed row identity and country match. This does not create an operating-site claim, add a facility, or put a marker on the filed-address layer. Germany at 320px and France at 1440px passed independent filed row → civic point → source → Back → Back navigation with unchanged geography, evidence jurisdiction and keyboard focus. All six workspaces passed live regression smoke. The public corpus is unchanged.
+
+Source `0d9b706cd6d2d431bbb69012b68126e218b14768`, manifest `e71c67d9f347775d72327337a1f89f5dc89b84277fe4b5bacfb7963e2922681a`. [Main Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47385483657), [reviewed stage](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47386845673), and [Pages and hosted live Atlas](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47387105106) all passed. All nine Pages files matched the reviewed stage; checked exact served root and all six HTTPS asset digests. [Issue #1 verification](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7419042652). Public demo, not final client or physical-device acceptance.
+
+[Active development checkpoints](NEXT_PHASE_STATUS.md).
+
 ## December 4, 17:14 UTC — Historical FDA reporting map independently verified live
 
 The updated [historical FDA activity view](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/trade) is live from [#472](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/472). Selecting a reported country changes the existing archive table and downloads; keyboard Clear returns focus to the map control. Domestic U.S. records have no international line. Default coverage is 13,239 reviewed archive occurrences, nine reported origins and eight international reporting connections. These are not shipments, routes, volumes, operating sites, or complete Stago shipment coverage. The canonical public evidence corpus stays at 122 findings, 50 sources and 37 originals.
