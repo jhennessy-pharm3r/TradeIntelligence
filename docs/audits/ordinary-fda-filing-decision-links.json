@@ -1,0 +1,509 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Same exact FDA filed application identifier and product code; not product identity.",
+  "inputs": [
+    {
+      "path": "lanes/c04-ordinary-listing-proof-bridge/receipt.json",
+      "sha256": "fa4e763d52a822f071fe147ffc50e812f2f606b609aca716b0f0db28c2503d89"
+    },
+    {
+      "path": "src/stago-listing-directory.runtime.json",
+      "sha256": "0e0deb26857099bcd4e7e497749d3aa6cc9ffc16becc352ef31295f811def811"
+    },
+    {
+      "path": "lanes/d-e-decisions/decision-receipt.json",
+      "sha256": "4db4d04ff4e98d0e14c35c4a9f5473ebf7bc99e8ae081d7260ef165be277392d"
+    },
+    {
+      "path": "lanes/d-i-fda-other-510k/receipt.json",
+      "sha256": "dfd2a9479e59d85bc81f2f83e17aa98cd9c1cd54329b91a0031b703250b32567"
+    },
+    {
+      "path": "lanes/d-i-fda-ggn-decisions/receipt.json",
+      "sha256": "7856bb168bd69f16dcb8fbef065f49717182d18eb2a2748d7f716bb166cd016f"
+    }
+  ],
+  "archiveSourcePins": {
+    "filing": [
+      {
+        "member": "registration_listing.txt",
+        "sha256": "a1f858ff7b5d155c2cf1d5182f83a6d23b906a616f933aa1142e9688c2c12a2d",
+        "packagingDate": [
+          2026,
+          11,
+          30
+        ]
+      },
+      {
+        "member": "Listing_PCD.txt",
+        "sha256": "ddce2cca4931cd576a113b1c99f5a0b730dba89c7d62879d369ec2c2479fdbff",
+        "packagingDate": [
+          2026,
+          11,
+          30
+        ]
+      },
+      {
+        "member": "Listing_Proprietary_Name.txt",
+        "sha256": "c0d406095edf807d4891f2e635ed1fad4b71ec31d65a9bf1a5930def65536d0e",
+        "packagingDate": [
+          2026,
+          11,
+          30
+        ]
+      }
+    ],
+    "decision": {
+      "member": "pmn96cur.txt",
+      "sha256": "3c2819d5eb34fab0ac349e9816e4dcbc6f1a4b2533aae5d30c484bf358749db7",
+      "packagingDate": "2026-11-30"
+    }
+  },
+  "counts": {
+    "reviewedNameOccurrences": 34,
+    "reviewedListingRelationships": 23,
+    "referencesAsFiled": 27,
+    "blankApplication": 7,
+    "exactDecisionPointers": 20,
+    "distinctReviewedDecisionsReferenced": 7,
+    "referencesWithoutReviewedTarget": 7,
+    "distinctUnreviewedDecisionKeys": 5,
+    "newProductIdentityLinks": 0,
+    "newRuntimeRows": 0
+  },
+  "rows": [
+    {
+      "directoryId": "registration-index-0010",
+      "registrationListingId": "882060",
+      "proprietaryNameId": "4706602",
+      "listingRow": 225458,
+      "codeRow": 174275,
+      "nameRow": 461423,
+      "submittedApplication": "K130090",
+      "disposition": "filed application references same reviewed decision ID",
+      "decision": {
+        "existingClaimId": "fda-decision-jpa-k130090",
+        "archiveRow": 42347,
+        "documentedDate": "2013-02-12"
+      }
+    },
+    {
+      "directoryId": "registration-index-0011",
+      "registrationListingId": "882059",
+      "proprietaryNameId": "4706601",
+      "listingRow": 225457,
+      "codeRow": 128499,
+      "nameRow": 461422,
+      "submittedApplication": "K093167",
+      "disposition": "filed application references same reviewed decision ID",
+      "decision": {
+        "existingClaimId": "fda-decision-jpa-k093167",
+        "archiveRow": 32378,
+        "documentedDate": "2009-12-22"
+      }
+    },
+    {
+      "directoryId": "registration-index-0015",
+      "registrationListingId": "882053",
+      "proprietaryNameId": "4706588",
+      "listingRow": 225451,
+      "codeRow": 95063,
+      "nameRow": 461409,
+      "submittedApplication": "K151867",
+      "disposition": "filed application references same reviewed decision ID",
+      "decision": {
+        "existingClaimId": "fda-decision-jpa-k151867",
+        "archiveRow": 50031,
+        "documentedDate": "2015-08-07"
+      }
+    },
+    {
+      "directoryId": "registration-index-0020",
+      "registrationListingId": "882057",
+      "proprietaryNameId": "4706595",
+      "listingRow": 225455,
+      "codeRow": 211233,
+      "nameRow": 461416,
+      "submittedApplication": "K082248",
+      "disposition": "filed application references same reviewed decision ID",
+      "decision": {
+        "existingClaimId": "fda-decision-jpa-k082248",
+        "archiveRow": 28602,
+        "documentedDate": "2008-12-12"
+      }
+    },
+    {
+      "directoryId": "registration-index-0021",
+      "registrationListingId": "882055",
+      "proprietaryNameId": "4706591",
+      "listingRow": 225453,
+      "codeRow": 85055,
+      "nameRow": 461412,
+      "submittedApplication": "K983460",
+      "disposition": "no exact reviewed JPA decision target"
+    },
+    {
+      "directoryId": "registration-index-0022",
+      "registrationListingId": "882058",
+      "proprietaryNameId": "4706596",
+      "listingRow": 225456,
+      "codeRow": 45797,
+      "nameRow": 461417,
+      "submittedApplication": "K093001",
+      "disposition": "filed application references same reviewed decision ID",
+      "decision": {
+        "existingClaimId": "fda-decision-jpa-k093001",
+        "archiveRow": 32262,
+        "documentedDate": "2009-12-18"
+      }
+    },
+    {
+      "directoryId": "registration-index-0023",
+      "registrationListingId": "882056",
+      "proprietaryNameId": "4706594",
+      "listingRow": 225454,
+      "codeRow": 44729,
+      "nameRow": 461415,
+      "submittedApplication": "K082675",
+      "disposition": "filed application references same reviewed decision ID",
+      "decision": {
+        "existingClaimId": "fda-decision-jpa-k082675",
+        "archiveRow": 28955,
+        "documentedDate": "2008-10-10"
+      }
+    },
+    {
+      "directoryId": "registration-index-0142",
+      "registrationListingId": "722142",
+      "proprietaryNameId": "3033642",
+      "listingRow": 155654,
+      "codeRow": 22409,
+      "nameRow": 272513,
+      "submittedApplication": "K083896",
+      "disposition": "no exact reviewed JPA decision target"
+    },
+    {
+      "directoryId": "registration-index-0143",
+      "registrationListingId": "722151",
+      "proprietaryNameId": "3033673",
+      "listingRow": 155660,
+      "codeRow": 146478,
+      "nameRow": 272518,
+      "submittedApplication": "K021162",
+      "disposition": "no exact reviewed JPA decision target"
+    },
+    {
+      "directoryId": "registration-index-0154",
+      "registrationListingId": "722148",
+      "proprietaryNameId": "3033666",
+      "listingRow": 155658,
+      "codeRow": 22410,
+      "nameRow": 272516,
+      "submittedApplication": "K955724",
+      "disposition": "no exact reviewed JPA decision target"
+    },
+    {
+      "directoryId": "registration-index-0155",
+      "registrationListingId": "722149",
+      "proprietaryNameId": "3033670",
+      "listingRow": 155659,
+      "codeRow": 22411,
+      "nameRow": 272517,
+      "submittedApplication": "K955735",
+      "disposition": "no exact reviewed JPA decision target"
+    },
+    {
+      "directoryId": "registration-index-0249",
+      "registrationListingId": "722097",
+      "proprietaryNameId": "3033574",
+      "listingRow": 155646,
+      "codeRow": 63780,
+      "nameRow": 272502,
+      "submittedApplication": "K130090",
+      "disposition": "filed application references same reviewed decision ID",
+      "decision": {
+        "existingClaimId": "fda-decision-jpa-k130090",
+        "archiveRow": 42347,
+        "documentedDate": "2013-02-12"
+      }
+    },
+    {
+      "directoryId": "registration-index-0250",
+      "registrationListingId": "722097",
+      "proprietaryNameId": "3033575",
+      "listingRow": 155646,
+      "codeRow": 63780,
+      "nameRow": 272503,
+      "submittedApplication": "K130090",
+      "disposition": "filed application references same reviewed decision ID",
+      "decision": {
+        "existingClaimId": "fda-decision-jpa-k130090",
+        "archiveRow": 42347,
+        "documentedDate": "2013-02-12"
+      }
+    },
+    {
+      "directoryId": "registration-index-0251",
+      "registrationListingId": "847001",
+      "proprietaryNameId": "4428687",
+      "listingRow": 206954,
+      "codeRow": 318807,
+      "nameRow": 420470,
+      "submittedApplication": "K212183",
+      "disposition": "filed application references same reviewed decision ID",
+      "decision": {
+        "existingClaimId": "fda-decision-jpa-k212183",
+        "archiveRow": 68441,
+        "documentedDate": "2023-06-07"
+      }
+    },
+    {
+      "directoryId": "registration-index-0253",
+      "registrationListingId": "722093",
+      "proprietaryNameId": "3033550",
+      "listingRow": 155644,
+      "codeRow": 22407,
+      "nameRow": 272500,
+      "submittedApplication": "K093001",
+      "disposition": "filed application references same reviewed decision ID",
+      "decision": {
+        "existingClaimId": "fda-decision-jpa-k093001",
+        "archiveRow": 32262,
+        "documentedDate": "2009-12-18"
+      }
+    },
+    {
+      "directoryId": "registration-index-0254",
+      "registrationListingId": "722082",
+      "proprietaryNameId": "3033528",
+      "listingRow": 155640,
+      "codeRow": 229434,
+      "nameRow": 272490,
+      "submittedApplication": "K151867",
+      "disposition": "filed application references same reviewed decision ID",
+      "decision": {
+        "existingClaimId": "fda-decision-jpa-k151867",
+        "archiveRow": 50031,
+        "documentedDate": "2015-08-07"
+      }
+    },
+    {
+      "directoryId": "registration-index-0255",
+      "registrationListingId": "722091",
+      "proprietaryNameId": "3033538",
+      "listingRow": 155642,
+      "codeRow": 229435,
+      "nameRow": 272492,
+      "submittedApplication": "K082675",
+      "disposition": "filed application references same reviewed decision ID",
+      "decision": {
+        "existingClaimId": "fda-decision-jpa-k082675",
+        "archiveRow": 28955,
+        "documentedDate": "2008-10-10"
+      }
+    },
+    {
+      "directoryId": "registration-index-0256",
+      "registrationListingId": "722075",
+      "proprietaryNameId": "3033506",
+      "listingRow": 155637,
+      "codeRow": 63776,
+      "nameRow": 272488,
+      "submittedApplication": "K983460",
+      "disposition": "no exact reviewed JPA decision target"
+    },
+    {
+      "directoryId": "registration-index-0257",
+      "registrationListingId": "722093",
+      "proprietaryNameId": "3033549",
+      "listingRow": 155644,
+      "codeRow": 22407,
+      "nameRow": 272499,
+      "submittedApplication": "K093001",
+      "disposition": "filed application references same reviewed decision ID",
+      "decision": {
+        "existingClaimId": "fda-decision-jpa-k093001",
+        "archiveRow": 32262,
+        "documentedDate": "2009-12-18"
+      }
+    },
+    {
+      "directoryId": "registration-index-0258",
+      "registrationListingId": "722091",
+      "proprietaryNameId": "3033541",
+      "listingRow": 155642,
+      "codeRow": 229435,
+      "nameRow": 272495,
+      "submittedApplication": "K082675",
+      "disposition": "filed application references same reviewed decision ID",
+      "decision": {
+        "existingClaimId": "fda-decision-jpa-k082675",
+        "archiveRow": 28955,
+        "documentedDate": "2008-10-10"
+      }
+    },
+    {
+      "directoryId": "registration-index-0259",
+      "registrationListingId": "1023619",
+      "proprietaryNameId": "5757903",
+      "listingRow": 327330,
+      "codeRow": 100445,
+      "nameRow": 694708,
+      "disposition": "no application recorded"
+    },
+    {
+      "directoryId": "registration-index-0260",
+      "registrationListingId": "847001",
+      "proprietaryNameId": "4428686",
+      "listingRow": 206954,
+      "codeRow": 318807,
+      "nameRow": 420469,
+      "submittedApplication": "K212183",
+      "disposition": "filed application references same reviewed decision ID",
+      "decision": {
+        "existingClaimId": "fda-decision-jpa-k212183",
+        "archiveRow": 68441,
+        "documentedDate": "2023-06-07"
+      }
+    },
+    {
+      "directoryId": "registration-index-0261",
+      "registrationListingId": "1023619",
+      "proprietaryNameId": "5757905",
+      "listingRow": 327330,
+      "codeRow": 100445,
+      "nameRow": 694710,
+      "disposition": "no application recorded"
+    },
+    {
+      "directoryId": "registration-index-0262",
+      "registrationListingId": "721892",
+      "proprietaryNameId": "3032807",
+      "listingRow": 155535,
+      "codeRow": 311886,
+      "nameRow": 272395,
+      "submittedApplication": "K082248",
+      "disposition": "filed application references same reviewed decision ID",
+      "decision": {
+        "existingClaimId": "fda-decision-jpa-k082248",
+        "archiveRow": 28602,
+        "documentedDate": "2008-12-12"
+      }
+    },
+    {
+      "directoryId": "registration-index-0263",
+      "registrationListingId": "1023619",
+      "proprietaryNameId": "5757904",
+      "listingRow": 327330,
+      "codeRow": 100445,
+      "nameRow": 694709,
+      "disposition": "no application recorded"
+    },
+    {
+      "directoryId": "registration-index-0271",
+      "registrationListingId": "722075",
+      "proprietaryNameId": "3033505",
+      "listingRow": 155637,
+      "codeRow": 63776,
+      "nameRow": 272487,
+      "submittedApplication": "K983460",
+      "disposition": "no exact reviewed JPA decision target"
+    },
+    {
+      "directoryId": "registration-index-0272",
+      "registrationListingId": "722093",
+      "proprietaryNameId": "3033547",
+      "listingRow": 155644,
+      "codeRow": 22407,
+      "nameRow": 272497,
+      "submittedApplication": "K093001",
+      "disposition": "filed application references same reviewed decision ID",
+      "decision": {
+        "existingClaimId": "fda-decision-jpa-k093001",
+        "archiveRow": 32262,
+        "documentedDate": "2009-12-18"
+      }
+    },
+    {
+      "directoryId": "registration-index-0273",
+      "registrationListingId": "722091",
+      "proprietaryNameId": "3033540",
+      "listingRow": 155642,
+      "codeRow": 229435,
+      "nameRow": 272494,
+      "submittedApplication": "K082675",
+      "disposition": "filed application references same reviewed decision ID",
+      "decision": {
+        "existingClaimId": "fda-decision-jpa-k082675",
+        "archiveRow": 28955,
+        "documentedDate": "2008-10-10"
+      }
+    },
+    {
+      "directoryId": "registration-index-0274",
+      "registrationListingId": "722093",
+      "proprietaryNameId": "3033548",
+      "listingRow": 155644,
+      "codeRow": 22407,
+      "nameRow": 272498,
+      "submittedApplication": "K093001",
+      "disposition": "filed application references same reviewed decision ID",
+      "decision": {
+        "existingClaimId": "fda-decision-jpa-k093001",
+        "archiveRow": 32262,
+        "documentedDate": "2009-12-18"
+      }
+    },
+    {
+      "directoryId": "registration-index-0275",
+      "registrationListingId": "722091",
+      "proprietaryNameId": "3033539",
+      "listingRow": 155642,
+      "codeRow": 229435,
+      "nameRow": 272493,
+      "submittedApplication": "K082675",
+      "disposition": "filed application references same reviewed decision ID",
+      "decision": {
+        "existingClaimId": "fda-decision-jpa-k082675",
+        "archiveRow": 28955,
+        "documentedDate": "2008-10-10"
+      }
+    },
+    {
+      "directoryId": "registration-index-0338",
+      "registrationListingId": "254066",
+      "proprietaryNameId": "400914",
+      "listingRow": 28753,
+      "codeRow": 252869,
+      "nameRow": 21443,
+      "disposition": "no application recorded"
+    },
+    {
+      "directoryId": "registration-index-0339",
+      "registrationListingId": "254065",
+      "proprietaryNameId": "400913",
+      "listingRow": 28752,
+      "codeRow": 87465,
+      "nameRow": 21442,
+      "disposition": "no application recorded"
+    },
+    {
+      "directoryId": "registration-index-0340",
+      "registrationListingId": "254064",
+      "proprietaryNameId": "400912",
+      "listingRow": 28751,
+      "codeRow": 87464,
+      "nameRow": 21441,
+      "disposition": "no application recorded"
+    },
+    {
+      "directoryId": "registration-index-0341",
+      "registrationListingId": "254070",
+      "proprietaryNameId": "400921",
+      "listingRow": 28754,
+      "codeRow": 45886,
+      "nameRow": 21444,
+      "disposition": "no application recorded"
+    }
+  ]
+}
