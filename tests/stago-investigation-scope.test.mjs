@@ -185,3 +185,27 @@ test('every actual admitted investigation selector round trips and resolves exac
  }
  assert.equal(resolve({product:'register:taiwan:不存在/000'}).status,'blocked');
 });
+
+
+test('product/material scope requires an exact observation, not a shared source or application',()=>{
+ const families=index.options.product.filter(o=>o.basis==='reviewed-historical-family');
+ const observations=index.options.material.filter(o=>o.basis==='reviewed-historical-observation');
+ assert(families.length>1&&observations.length>1);
+ let positive=0,negative=0;
+ for(const family of families)for(const material of observations){
+   const f=index.byId.product.get(family.id).ids.historicalObservationIds;
+   const m=index.byId.material.get(material.id).ids.historicalObservationIds;
+   const expected=[...f].filter(id=>m.has(id));
+   const result=resolve({product:family.id,material:material.id});
+   assert.equal(result.status,'selected');
+   assert.deepEqual([...result.ids.historicalObservationIds],expected);
+   assert.equal(result.noMatches,expected.length===0);
+   if(expected.length){positive++;assert(projectInvestigationGraph(graph,result).nodes.size>0);}
+   else{negative++;assert.equal(projectInvestigationGraph(graph,result).nodes.size,0);assert.equal(result.ids.canonicalClaimIds.size,0);}
+ }
+ assert(positive>0&&negative>0);
+ const other=by('product',o=>o.basis==='reviewed-historical-family'&&o.label.startsWith('STA Multi Hep Calibrator'));
+ const mismatch=resolve({product:other.id,material:'historical-observation:anti-xa-factor'});
+ assert.equal(mismatch.noMatches,true);
+ assert.equal(projectInvestigationGraph(graph,mismatch).edges.length,0);
+});

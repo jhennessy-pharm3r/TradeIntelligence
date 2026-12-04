@@ -245,3 +245,16 @@ test('international product identifiers remain exact in selectors and regulatory
  await page.getByRole('region',{name:'Global relationship network',exact:true}).getByRole('link',{name:'Investigate regulatory exposure',exact:true}).press('Enter');
  await expect(page.getByRole('combobox',{name:'Material',exact:true})).toHaveValue(bovine);
 });
+
+
+test('same-review reagent families do not imply an exact material connection',async({page})=>{
+ await page.goto('/#/global-network');
+ const product=page.getByRole('combobox',{name:'Product',exact:true});
+ const other=product.locator('option').filter({hasText:/STA Multi Hep Calibrator.*historical family/});
+ const value=await other.getAttribute('value');expect(value).toBeTruthy();
+ await product.selectOption(value!);
+ await page.getByRole('combobox',{name:'Material',exact:true}).selectOption(bovine);
+ await expect(page.getByRole('region',{name:'Current investigation selection'})).toContainText('no exact shared record');
+ await expect(page.getByRole('region',{name:'Explore the Stago evidence network',exact:true})).toContainText('0 evidence nodes');
+ await expect(page.getByRole('region',{name:'Explore the Stago evidence network',exact:true})).toContainText('0 documented links');
+});

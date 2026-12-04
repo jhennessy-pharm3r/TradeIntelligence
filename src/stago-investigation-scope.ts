@@ -231,6 +231,13 @@ export function resolveInvestigationScope(index:InvestigationIndex,scope:Investi
   }
   const ids=emptyIDs();
   for(const grain of grains)for(const id of inputs[0][grain])if(inputs.every(input=>input[grain].has(id)))ids[grain].add(id);
+  // Source documents and application nodes can be shared by different
+  // families. A combined product/material investigation needs the actual
+  // selected observation, not merely an overlapping supporting source.
+  if(selected.product&&selected.material){
+    const grain=selected.material.basis==='reviewed-historical-observation'?'historicalObservationIds':'indexedObservationIds';
+    if(!ids[grain].size)return {status:'selected',selection:scope.selection,options:selected,ids:emptyIDs(),noMatches:true};
+  }
   return {status:'selected',selection:scope.selection,options:selected,ids,noMatches:grains.every(grain=>!ids[grain].size)};
 }
 
