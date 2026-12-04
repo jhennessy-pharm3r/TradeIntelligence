@@ -1,12 +1,13 @@
 import {useEffect,useRef,useState} from 'react';
 import {Map as GLMap,Popup,LngLatBounds,addProtocol,type GeoJSONSource,type MapMouseEvent} from 'maplibre-gl';
 import {Protocol} from 'pmtiles';
-import type {FeatureCollection,Point,Polygon,MultiPolygon} from 'geojson';
+import type {FeatureCollection,Point,Polygon,MultiPolygon,LineString} from 'geojson';
 import {atlasCountryColor,worldGeometry,type AtlasMapProps} from './AtlasMap';
 import {allowedBasemapRequest,ownerBasemap,OPENFREEMAP_STYLE} from './basemap-policy';
 import 'maplibre-gl/dist/maplibre-gl.css';
 const countriesId='pharm3r-countries',pointsId='pharm3r-addresses';
 const fills='pharm3r-country-fill',lines='pharm3r-country-line',clusters='pharm3r-address-clusters',markers='pharm3r-address-points';
+const originLinksId='pharm3r-reported-origin-links',originReportId='pharm3r-reporting-jurisdiction';
 const worldCenter:[number,number]=[0,20];
 const worldZoom=0.65;
 function worldView(map:GLMap,duration=0){
@@ -21,7 +22,10 @@ function pointData(p:AtlasMapProps):FeatureCollection<Point>{
   return {type:'FeatureCollection',features:p.points.map(a=>({type:'Feature',geometry:{type:'Point',coordinates:[a.longitude,a.latitude]},
     properties:{id:a.id,label:a.label,publisher:a.publisher,selected:a.id===p.address}}))};
 }
+function originLines(p:AtlasMapProps):FeatureCollection<LineString>{return {type:'FeatureCollection',features:(p.reportedOriginContext?.links??[]).flatMap(link=>link.segments.map(coordinates=>({type:'Feature' as const,geometry:{type:'LineString' as const,coordinates},properties:{origin:link.origin}})))}}
+function originReport(p:AtlasMapProps):FeatureCollection<Point>{return {type:'FeatureCollection',features:p.reportedOriginContext?[{type:'Feature',geometry:{type:'Point',coordinates:p.reportedOriginContext.reportingAnchor},properties:{jurisdiction:'US'}}]:[]}}
 function fit(map:GLMap,p:AtlasMapProps){
+  if(p.reportedOriginContext){worldView(map,350);return;}
   if(p.points.length===1){const a=p.points[0];map.easeTo({center:[a.longitude,a.latitude],zoom:12,duration:450});return;}
   const b=new LngLatBounds();
   if(p.points.length>1){for(const a of p.points)b.extend([a.longitude,a.latitude]);}
@@ -90,6 +94,10 @@ export function OnlineAtlasMap({props,onFailure}:{props:AtlasMapProps;onFailure:
           m.addLayer({id:lines,type:'line',source:countriesId,paint:{'line-color':'#286260',
             'line-width':['case',['boolean',['get','selected'],false],2,1],
             'line-opacity':['interpolate',['linear'],['zoom'],0,0.85,4,0.65,7,0]}});
+          m.addSource(originLinksId,{type:'geojson',data:originLines(latest.current)});
+          m.addLayer({id:'pharm3r-origin-context-lines',type:'line',source:originLinksId,paint:{'line-color':'#9a4a2e','line-width':2,'line-dasharray':[2,2],'line-opacity':.85}});
+          m.addSource(originReportId,{type:'geojson',data:originReport(latest.current)});
+          m.addLayer({id:'pharm3r-reporting-context-marker',type:'circle',source:originReportId,paint:{'circle-color':'#ffffff','circle-radius':6,'circle-stroke-color':'#244349','circle-stroke-width':3}});
           m.addSource(pointsId,{type:'geojson',data:pointData(latest.current),cluster:true,clusterRadius:36,clusterMaxZoom:12});
           m.addLayer({id:clusters,type:'circle',source:pointsId,filter:['has','point_count'],
             paint:{'circle-color':'#286260','circle-radius':['step',['get','point_count'],15,10,20,30,25],
@@ -151,9 +159,11 @@ export function OnlineAtlasMap({props,onFailure}:{props:AtlasMapProps;onFailure:
     const m=mapRef.current;if(!m||!ready)return;
     try{
       void Promise.resolve((m.getSource(countriesId) as GeoJSONSource).setData(countryData(props))).catch(()=>failure.current(reason));
+      void Promise.resolve((m.getSource(originLinksId) as GeoJSONSource).setData(originLines(props))).catch(()=>failure.current(reason));
+      void Promise.resolve((m.getSource(originReportId) as GeoJSONSource).setData(originReport(props))).catch(()=>failure.current(reason));
       void Promise.resolve((m.getSource(pointsId) as GeoJSONSource).setData(pointData(props))).catch(()=>failure.current(reason));
     }catch{failure.current(reason);}
-  },[props.countries,props.country,props.color,props.countryValues,props.points,props.address,ready]);
+  },[props.countries,props.country,props.color,props.countryValues,props.points,props.address,props.reportedOriginContext,ready]);
   useEffect(()=>{const m=mapRef.current;if(m&&ready)focus(m,latest.current);},[props.country,props.address,ready]);
   const reset=()=>{if(mapRef.current)worldView(mapRef.current,350);};
   const toggleFull=()=>{if(document.fullscreenElement===container.current){void document.exitFullscreen?.().catch(()=>{});}
