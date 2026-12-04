@@ -1,0 +1,5 @@
+# F/E/C06 — preserve historical investigation context
+
+The historical reagent reader previously keyed its investigation child by the entire evidence filter, remounting the child and discarding independently selected research jurisdiction, family and even a still-visible exact observation. This change keeps the research selections, preserves a still-visible observation, and explicitly clears an excluded observation without reviving it on filter widening. The model and both exports continue to recompute only from the filtered public cohort; no material-to-rule match, source admission, current variant, trade or legal conclusion is introduced.
+
+No source or canonical counts change. The existing 320/1440 offline browser regression now checks narrowing, widening, selection exclusion, preserved independent source context and a gap-only JSON export for a newly selected analyte. Exact hosted Quality and independent review are required. Local GitHub checkout unavailable (DNS); no local browser pass claimed. No map or release changes.
