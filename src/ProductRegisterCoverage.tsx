@@ -67,7 +67,13 @@ export function ProductRegisterCoverage({route}:{route:Route}){
       {selected==='CA'&&<CanadaEquipmentEvidence route={route}/>}
       {selected==='BR'&&<BrazilEquipmentEvidence route={route}/>}
       {selected==='TW'&&<TfdaInstrumentEvidence route={route}/>}
-      {selected==='IT'&&<AdministrativeInstrumentRegister route={route} register={italyProductRegister}/>}
+      {selected==='IT'&&<AdministrativeInstrumentRegister route={route} register={italyProductRegister} coverageNote={
+        <p role="note"><strong>Weekly archive check:</strong> The November 16, 23 and 30, 2026 change files matched none of the 10 reviewed type × RDM identifiers.
+          {' '}This does not establish absence from the full register, current authorization or availability.
+          {' '}VAT coverage was incomplete.
+          {' '}<a href="https://www.dati.salute.gov.it/it/dataset/dispositivi-medici-variazioni-settimanali/" target="_blank" rel="noreferrer">Ministry archive index (new tab)</a>.
+        </p>
+      }/>}
     </div>}
   </>;
 }
