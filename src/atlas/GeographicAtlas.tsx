@@ -58,6 +58,7 @@ export function GeographicAtlas({release,route,country,onCountryChange,workspace
   const {workspace,address}=readAtlasWorkspace(hash);
   const regional=readAtlasRegional(hash);
   const focusedRow=useRef<HTMLTableRowElement>(null);
+  const selectedLocateButton=useRef<HTMLButtonElement>(null);
   const setRegional=(enabled:boolean)=>{
     const current=getHash();
     const target=writeAtlasRegional(current,enabled);
@@ -106,6 +107,12 @@ export function GeographicAtlas({release,route,country,onCountryChange,workspace
     const current=getHash();
     const target=writeAtlasWorkspace(current,{address:next});
     if(current!==target)window.location.hash=target;
+  };
+  const clearSelectedPoint=(event:MouseEvent<HTMLButtonElement>)=>{
+    // The keyboard/assistive click removes its own control; pointer clicks
+    // should not scroll the user to the evidence row.
+    if(event.detail===0)selectedLocateButton.current?.focus();
+    selectPoint('');
   };
   const atlasSearch=<form className="atlas-search" onSubmit={e=>{e.preventDefault();applyAtlas({search:searchInput});setDraft(undefined);}}>
           <label>Search atlas evidence <input ref={field} value={searchInput} maxLength={160} onChange={e=>setDraft({hash,value:e.currentTarget.value})} placeholder="Country, record or source" type="search"/></label>
@@ -173,7 +180,7 @@ export function GeographicAtlas({release,route,country,onCountryChange,workspace
           <p className="atlas-scope">{layer.note}</p>
           {layer.state==='not-assessed'&&<p className="atlas-scope"><strong>What would qualify:</strong> {layer.rule.criterion}</p>}
           {selectedPoint&&<p className="atlas-selection" role="status"><strong>Selected: {selectedPoint.label}</strong>
-            {' · '}<button type="button" onClick={()=>selectPoint('')}>Clear address selection</button></p>}
+            {' · '}<button type="button" onClick={clearSelectedPoint}>Clear address selection</button></p>}
           <div className="atlas-country-buttons" role="group" aria-label="Atlas country selection">
             <button type="button" aria-pressed={!country} onClick={()=>onCountryChange('')}>All countries</button>
             {keys.map(key=><button key={key} type="button" aria-pressed={country===key} onClick={()=>apply(key)}>{geographyName(key)}</button>)}
@@ -199,7 +206,7 @@ export function GeographicAtlas({release,route,country,onCountryChange,workspace
                   :'Unassigned'}<small>{row.role}</small></th>
                 <td><strong className="atlas-row-name" id={id+'atlas-record-'+row.id}>{row.label}</strong>
                   {row.point&&<p className="atlas-locate"><button type="button" aria-pressed={row.id===selectedPoint?.id}
-                    onClick={()=>selectPoint(row.id===selectedPoint?.id?'':row.id)}>Locate mapped business address</button></p>}
+                    ref={row.id===selectedPoint?.id?selectedLocateButton:undefined} onClick={()=>selectPoint(row.id===selectedPoint?.id?'':row.id)}>Locate mapped business address</button></p>}
                   <a href={publicFrench||href} rel={publicFrench?'noreferrer':undefined}
                     data-atlas-public-source-opener={publicFrench?row.id:undefined}
                     ref={publicFrench?node=>{if(node)franceOpeners.current.set(row.id,node);else franceOpeners.current.delete(row.id);}:undefined}
