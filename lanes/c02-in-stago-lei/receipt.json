@@ -1,0 +1,45 @@
+{
+  "schema": "c02-in-stago-level1-identity-v1",
+  "capturedOnUtc": "2026-12-04",
+  "publisher": "Global Legal Entity Identifier Foundation, Global LEI Index",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "terms": "https://www.gleif.org/en/meta/lei-data-terms-of-use/",
+  "fieldDefinitions": "https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-1-data-lei-cdf-3-1-format",
+  "discoveryLeadOnly": "STAGO-031",
+  "coverage": {
+    "exactLeiSelectors": 1,
+    "legalUnits": 1,
+    "namespacedLegalIdentifiers": 2,
+    "replayedAuthorityDictionaryRows": 1
+  },
+  "leiSource": {
+    "url": "https://api.gleif.org/api/v1/lei-records/335800EGSHHKVNY7G995",
+    "bytes": 2587,
+    "sha256": "965d1e88b238350933463baad8be0ca50da2185cc6683207f510f61144538eb5"
+  },
+  "validationAuthority": {
+    "code": "RA000394",
+    "registry": "Companies Register",
+    "registryAuthority": "Ministry of Corporate Affairs",
+    "jurisdiction": "IN",
+    "dictionaryVersion": "1.9",
+    "url": "https://www.gleif.org/lei-data/code-lists/gleif-registration-authorities-list/2026-09-30_ra-list-v1.9.csv",
+    "bytes": 259228,
+    "sha256": "080b3197d8191d80a2bc81acd018b8ec43f223adf7a3a5457c2a58b825cfde66",
+    "retainedFromSeparatePriorGleifReview": true
+  },
+  "identity": {
+    "legalName": "STAGO INDIA PRIVATE LIMITED",
+    "lei": "335800EGSHHKVNY7G995",
+    "cinAsRegisteredAndValidated": "U33110DL2013FTC247473",
+    "entityStatusAsReportedByGleif": "ACTIVE",
+    "leiStatusAsReportedByGleif": "ISSUED",
+    "corroborationAsReportedByGleif": "FULLY_CORROBORATED"
+  },
+  "clocks": {
+    "entityCreationAsSupplied": "2013-01-17T18:30:00Z",
+    "leiInitialRegistrationAsSupplied": "2025-07-15T09:53:42Z",
+    "leiRecordLastUpdateAsSupplied": "2026-05-27T06:47:37Z"
+  },
+  "limits": "One dated GLEIF Level 1 record, not a direct MCA extract or corporate/current operating status, group, ownership, geographic or trade evidence."
+}
