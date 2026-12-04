@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useMemo,useState} from 'react';
 import type {Claim,Release,Route} from './model';
 import {selectOrganizationAnalytics,type CorporateObservation,type ObservationDate,type OrganizationReference} from './organization-analytics';
 import {EvidenceRelationshipLinks} from './EvidenceRelationshipLinks';
@@ -19,7 +19,8 @@ function DateLabel({date}:{date:ObservationDate}){
 export function OrganizationAnalytics({release,route,visible,hrefFor}:{
   release:Release;route:Route;visible:readonly Claim[];hrefFor?:(target:Route)=>string
 }){
-  const view=selectOrganizationAnalytics(release,route,visible,hrefFor);
+  // Timeline ordering is local; the verified evidence model depends only on the page scope.
+  const view=useMemo(()=>selectOrganizationAnalytics(release,route,visible,hrefFor),[release,route,visible,hrefFor]);
   const [newestFirst,setNewestFirst]=useState(false);
   if(!view)return null;
   const {dated,undated,bands,affiliationObservations,addresses,roles,reciprocal}=view;
