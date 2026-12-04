@@ -4,9 +4,9 @@ import {historicalReagentInvestigation,historicalInvestigationCsv} from './histo
 import {regulatoryFamilies} from '../regulatory-exposure-overview';
 import {coverage,jurisdictions} from '../regulatory-source-register';
 
-export function HistoricalReagentInvestigation({filter}:{filter:ReagentFilter}){
+export function HistoricalReagentInvestigation({filter,initialEvidenceId=''}:{filter:ReagentFilter;initialEvidenceId?:string}){
   const heading=useId();
-  const [evidenceId,setEvidenceId]=useState(''),[jurisdiction,setJurisdiction]=useState(''),[family,setFamily]=useState('');
+  const [evidenceId,setEvidenceId]=useState(initialEvidenceId),[jurisdiction,setJurisdiction]=useState(''),[family,setFamily]=useState('');
   const options=filterReagentEvidence(reagentRows,filter);
   const selected=options.find(row=>row.id===evidenceId);
   // Keep the independent research context and any still-visible observation.

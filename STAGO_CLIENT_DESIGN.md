@@ -1,5 +1,18 @@
 # Stago Global Regulatory Intelligence — owner-approved client design baseline
 
+## Visual fidelity is a release criterion
+
+The approved baseline is the **integrated six-workspace mockup**, not the previous side-rail dashboard with added modules. Use its visible composition: a full-width dark-teal brand header, white horizontal primary navigation, a persistent compact investigation-filter row, quiet breadcrumb, and light blue-gray content with clean white bordered cards. Preserve established routes and source readers through context links and secondary navigation. Do not copy prototype evidence, sample counts, sample labels, map geometry or illustrative relations.
+
+- **Overview:** one plain-English heading, six evidence-grain measures in a 3-by-2 desktop grouping, then a prominent relationship graph and geographic card side by side, followed by two compact investigation and coverage sections.
+- **Product 360:** expandable group/record browser and searchable evidence table feeding a detailed profile, not parallel product tables with overlapping counts.
+- **Global network:** a visually prominent interactive canvas with contextual controls and a clear legend; selected record, exact relationship explanation and evidence are part of the same view.
+- **Global atlas:** detailed offline-capable geography beside a synchronized location register, then relationship and interpretation panels. Keep stated address, supporting role, source jurisdiction and actual trade observations distinct.
+- **Regulatory exposure:** the material investigation register and one selected record profile precede source-coverage details. Clearly distinguish a research area, source availability, unassessed status and qualified applicability.
+- **Evidence & coverage:** measured original-grain coverage and real gaps lead into the existing searchable register and scoped exports.
+
+Before labelling a release an implementation of this design, compare actual 1440px and 320px screenshots for all six workspaces with the approved hierarchy, order, prominence and responsive behavior. Exercise a real keyboard/pointer investigation spanning workspace, exact record, source and native Back. A green build or small graph insert alone does not pass visual acceptance.
+
 **Approved by owner, 2026-12-04:** use the integrated chat mockup as the basis of the application. Explain data in simple language; provide drill-through to the underlying records, details of relevant relationships and the evidence for those relationships. This is a functional design direction, not discretionary cosmetic redesign. Keep the P0 worldwide Stago group portfolio acquisition and verification mandate active in parallel. Build on the existing React application, Product 360 graph, Atlas and source readers. This specification supersedes incompatible older client UX proposals, not security, source admission, privacy, rights, independent review or exact release gates.
 
 ## 1. Commercial objective
