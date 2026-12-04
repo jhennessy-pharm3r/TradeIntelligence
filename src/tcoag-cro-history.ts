@@ -1,4 +1,5 @@
 import context from '../lanes/b-i-ie-tcoag-cro-reader/runtime.json' with {type:'json'};
+import filingIndex from './tcoag-cro-filing-index.runtime.json' with {type:'json'};
 import type {Claim,Route,Source} from './model.ts';
 
 const record='org-tcoag-ie';
@@ -14,4 +15,12 @@ export function tcoagCroHistory(route:Route,claim:Claim,source:Source){
      profile?.kind!=='group-affiliation'||profile.date!=='2010'||profile.through!==null)return;
   if(route.jurisdiction!==''&&route.jurisdiction!=='IE')return;
   return context;
+}
+
+export function tcoagCroOrganizationEvidence(route:Route,claim:Claim,source:Source){
+  const history=tcoagCroHistory(route,claim,source);
+  if(!history)return;
+  const filing=history.notice.companyNumberAsShown===filingIndex.companyNumber&&
+    history.register.companyNumberAsShown===filingIndex.companyNumber?filingIndex:undefined;
+  return {history,filing};
 }
