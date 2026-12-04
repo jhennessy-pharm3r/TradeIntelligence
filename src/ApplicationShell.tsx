@@ -1,4 +1,4 @@
-import {useLayoutEffect,useRef,type MouseEventHandler,type ReactNode,type Ref} from 'react';
+import {useCallback,useLayoutEffect,useRef,useState,type MouseEventHandler,type ReactNode,type Ref} from 'react';
 import {topics,type Route,type Topic} from './model';
 import {isPublicWorkspace,publicWorkspaceUrl,type PublicWorkspace} from './public-workspaces';
 import {navigatePublicWorkspace} from './public-workspace-history';
@@ -14,8 +14,18 @@ const enterprisePages=companyPages.filter(page=>page!=='regulation'&&page!=='evi
 const labels:Record<PrimaryPage,string>={...sections,market:'Global market intelligence',tariffs:'Tariff reference','tariff-reference':'Historical schedules','material-assessment':'Material assessment','regulatory-sources':'Regulatory sources'};
 const scopeFor=(page:PrimaryPage)=>isPublicWorkspace(page)?'Public research':page==='market'?'Global market':page==='tariffs'||page==='tariff-reference'?'Tariff intelligence':'Diagnostica Stago';
 
+// Align the leading edge to a complete shortcut while keeping the target visible.
+function showThrough(nav:HTMLElement,target:HTMLElement){
+  const edge=target.getBoundingClientRect();
+  const first=Array.from(nav.querySelectorAll('a')).find(a=>{
+    const start=a.getBoundingClientRect().left;
+    return start<=edge.left&&edge.right-start<=nav.clientWidth-4;
+  })??target;
+  nav.scrollLeft+=first.getBoundingClientRect().left-nav.getBoundingClientRect().left-2;
+}
+
 /** Reveal current link within its navigation only; no main-page scrolling. */
-function useCurrentNavVisibility(active:string){
+function useCurrentNavVisibility(active:string,alignLeading=false){
   const ref=useRef<HTMLElement>(null);
   useLayoutEffect(()=>{
     const nav=ref.current;
@@ -25,7 +35,8 @@ function useCurrentNavVisibility(active:string){
       if(!current)return;
       if(nav.scrollWidth>nav.clientWidth){
         const bounds=nav.getBoundingClientRect(),link=current.getBoundingClientRect();
-        if(link.left<bounds.left+4)nav.scrollLeft+=link.left-bounds.left-4;
+        if(alignLeading)showThrough(nav,current);
+        else if(link.left<bounds.left+4)nav.scrollLeft+=link.left-bounds.left-4;
         else if(link.right>bounds.right-4)nav.scrollLeft+=link.right-bounds.right+4;
       }
       const rail=nav.closest<HTMLElement>('.rail');
@@ -36,9 +47,34 @@ function useCurrentNavVisibility(active:string){
       }
     };
     reveal();
-    const observer=new ResizeObserver(reveal);observer.observe(nav);
-    return()=>observer.disconnect();
-  },[active]);
+    let stopSettling=()=>{};
+    if(alignLeading&&getComputedStyle(nav).overflowX==='auto'&&nav.scrollWidth>nav.clientWidth){
+      // A browser can restore the focused link's saved horizontal scroll
+      // after Back has already painted. Correct one late change only.
+      const expected=nav.scrollLeft;
+      const controller=new AbortController();
+      const stop=()=>{controller.abort();window.clearTimeout(deadline);};
+      const deadline=window.setTimeout(stop,250);
+      stopSettling=stop;
+      nav.addEventListener('scroll',()=>{
+        if(Math.abs(nav.scrollLeft-expected)<=1)return;
+        stop();
+        reveal();
+      },{passive:true,signal:controller.signal});
+      for(const event of ['wheel','touchstart','pointerdown','keydown','click']){
+        nav.parentElement?.addEventListener(event,stop,{capture:true,passive:true,signal:controller.signal});
+      }
+    }
+    let width=nav.clientWidth;
+    const observer=new ResizeObserver(()=>{
+      if(alignLeading&&getComputedStyle(nav).overflowX==='auto'&&nav.clientWidth===width)return;
+      width=nav.clientWidth;
+      stopSettling();
+      reveal();
+    });
+    observer.observe(nav);
+    return()=>{stopSettling();observer.disconnect();};
+  },[active,alignLeading]);
   return ref;
 }
 
@@ -49,7 +85,35 @@ export function ApplicationShell({active,sectionHref,contextTitle,scopeTitle,sub
 }){
   const researchPages:PrimaryPage[]=['regulation',...allResearchWorkspaces.filter(page=>researchWorkspaces.includes(page)),'evidence'];
   const href=(page:PrimaryPage)=>isPublicWorkspace(page)?publicWorkspaceUrl(window.location.href,page):companyPages.includes(page as CompanyPage)?sectionHref(page as CompanyPage):'#/'.concat(page);
-  const navRef=useCurrentNavVisibility(active+':'+subPage);
+  const navRef=useCurrentNavVisibility(active+':'+subPage,true);
+  const [edge,setEdge]=useState({before:false,after:false});
+  const readEdges=useCallback(()=>{
+    const nav=navRef.current;
+    if(!nav)return;
+    const before=nav.scrollLeft>1,after=nav.scrollWidth-nav.clientWidth-nav.scrollLeft>1;
+    setEdge(old=>old.before===before&&old.after===after?old:{before,after});
+  },[navRef]);
+  useLayoutEffect(()=>{
+    const nav=navRef.current;
+    if(!nav)return;
+    readEdges();
+    const observer=new ResizeObserver(readEdges);observer.observe(nav);
+    return()=>observer.disconnect();
+  },[active,navRef,readEdges,subPage]);
+  const browseShortcuts=(direction:-1|1)=>{
+    if(direction<0?!edge.before:!edge.after)return;
+    const nav=navRef.current;
+    if(!nav)return;
+    const bounds=nav.getBoundingClientRect(),links=Array.from(nav.querySelectorAll('a'));
+    if(direction<0){
+      const target=links.reverse().find(a=>a.getBoundingClientRect().left<bounds.left-1);
+      if(target)showThrough(nav,target);
+    }else{
+      const target=links.find(a=>a.getBoundingClientRect().right>bounds.right+1);
+      if(target)nav.scrollLeft+=target.getBoundingClientRect().left-bounds.left-2;
+    }
+    readEdges();
+  };
   const pick=(page:PrimaryPage)=>{
     if(isPublicWorkspace(page)){
       if(!navigatePublicWorkspace(page,'picker-'+page))window.location.assign(href(page));
@@ -71,7 +135,9 @@ export function ApplicationShell({active,sectionHref,contextTitle,scopeTitle,sub
           <optgroup label="Global intelligence">{marketPages.map(page=><option key={page} value={page}>{labels[page]}</option>)}</optgroup>
           <optgroup label="Research & assessment">{researchPages.map(page=><option key={page} value={page}>{labels[page]}</option>)}</optgroup>
         </select></label>
-        <nav ref={navRef} aria-label="Main navigation">
+        <div className="app-rail-shortcuts">
+        <button type="button" aria-disabled={!edge.before} tabIndex={edge.before?0:-1} aria-label="Show previous section shortcuts" aria-controls="app-main-navigation" onClick={()=>browseShortcuts(-1)}><span aria-hidden="true">‹</span></button>
+        <nav id="app-main-navigation" ref={navRef} aria-label="Main navigation" onScroll={readEdges}>
           <span className="app-nav-group" aria-hidden="true">Company intelligence</span>
           {enterprisePages.map(navLink)}
           <span className="app-nav-group" aria-hidden="true">Global intelligence</span>
@@ -79,6 +145,8 @@ export function ApplicationShell({active,sectionHref,contextTitle,scopeTitle,sub
           <span className="app-nav-group" aria-hidden="true">Research &amp; assessment</span>
           {researchPages.map(navLink)}
         </nav>
+        <button type="button" aria-disabled={!edge.after} tabIndex={edge.after?0:-1} aria-label="Show more section shortcuts" aria-controls="app-main-navigation" onClick={()=>browseShortcuts(1)}><span aria-hidden="true">›</span></button>
+        </div>
         <p className="rail-note">PUBLIC INTELLIGENCE EDITION<br/><strong>Public-data demonstration</strong></p>
       </aside>
       <div className="workspace">
