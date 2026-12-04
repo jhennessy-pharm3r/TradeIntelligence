@@ -82,10 +82,10 @@ function MarketCohort({filter}:{filter:MarketFilter}){
     <MarketWorkspaceHeading filter={filter}/>
     {error?<div role="alert" className="notice">{error} No counts are published for the failed view. <button onClick={()=>retry(n=>n+1)}>Retry</button></div>:!index||!months?<p role="status">Loading the selected, integrity-checked market dataset…</p>:<>
       <div className="market-scope"><strong>Reviewed upstream data · not independent original-source replay</strong><span>{index.scope}</span></div>
-      <div className="market-filters" aria-label="Market filters">
+      <div className="market-filters market-cohort-filters" aria-label="Market filters">
         <label>Source archive<select aria-label="Source archive" value={filter.period} onChange={e=>change({period:e.target.value as MarketFilter['period']})}><option value="">All 3 archives</option>{periods.map(p=><option key={p}>{p}</option>)}</select></label>
         <label>Reported origin<select aria-label="Reported origin" value={filter.origin} onChange={e=>change({origin:e.target.value})}><option value="">All origins</option>{[...new Set([...full.maps.origin.keys(),...(filter.origin?[filter.origin]:[])])].sort((a,b)=>country(a).localeCompare(country(b))).map(c=><option key={c} value={c}>{country(c)} ({c})</option>)}</select></label>
-        <label>FDA category<select aria-label="FDA category" value={filter.category} onChange={e=>change({category:e.target.value})}><option value="">All selected categories</option>{categories.map(c=><option key={c}>{c}</option>)}</select></label>
+        <label>FDA category<select aria-label="FDA category" value={filter.category} onChange={e=>change({category:e.target.value})}><option value="">All in cohort</option>{categories.map(c=><option key={c}>{c}</option>)}</select></label>
         <label>FDA disposition<select aria-label="FDA disposition" value={filter.action} onChange={e=>change({action:e.target.value})}><option value="">All dispositions</option>{[...new Set([...full.maps.action.keys(),...(filter.action?[filter.action]:[])])].sort().map(a=><option key={a}>{a}</option>)}</select></label>
         <button className="market-button" onClick={clear}>Reset filters</button><button className="market-button" onClick={download}>Export cohort CSV</button>
       </div>
