@@ -75,7 +75,7 @@ for(const width of [1440,320]){
     await query.fill(rows[0][0]);
     await query.press('Enter');
     await expect(page).toHaveURL(href(rows[0][0]));
-    const evidence=page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:/Evidence library/i});
+    const evidence=page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Evidence & coverage',exact:true});
     await evidence.press('Enter');
     await expect(page).toHaveURL(href(rows[0][0],'evidence'));
     await expect(panel).toHaveCount(0);

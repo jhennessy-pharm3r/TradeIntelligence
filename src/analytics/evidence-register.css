@@ -7,3 +7,37 @@
 .evidence-analytics-detail {border:1px solid #adc2bd;border-radius:.75rem;background:#f5f9f8;padding:1rem;overflow-wrap:anywhere}
 .evidence-analytics-detail h3 {margin-top:0}
 .evidence-analytics-detail li {margin-block:.65rem}
+
+.evidence-coverage-journey {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.35rem .85rem;padding:.65rem .75rem;border-inline-start:3px solid #507e77;background:#f5f9f8}
+.evidence-coverage-journey p {flex:1 1 23rem;margin:0}
+.evidence-coverage-journey a {font-weight:700;color:#194b48}
+
+.evidence-workspace {display:grid;gap:1rem;min-width:0;color:#203e4a}
+.evidence-workspace-title {display:grid;gap:.25rem}
+.evidence-workspace-title :is(h2,p) {margin:0}
+.evidence-workspace-title h2 {font-size:clamp(1.4rem,2.25vw,1.9rem);line-height:1.15;letter-spacing:-.02em;color:#173b43}
+.evidence-workspace-title p:first-child {font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.evidence-coverage-layout {display:grid;gap:.8rem;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+.evidence-workspace-panel {min-width:0;padding:clamp(.65rem,1.25vw,1rem);border:1px solid #d8e3e8;border-radius:.7rem;background:#fff}
+.evidence-workspace-panel h3,.evidence-repository-title p {margin:0}
+.evidence-workspace-panel > p,.evidence-repository-title p {font-size:.88rem;line-height:1.45;color:#3e5a68;margin:.3rem 0 0}
+.evidence-coverage-cards,.evidence-gap-list {display:grid;gap:.5rem;margin:.8rem 0 0;padding:0}
+.evidence-coverage-cards > div,.evidence-gap-list li {padding:.65rem .7rem;border:1px solid #e1e9ec;border-radius:.45rem;background:#fafcfd;overflow-wrap:anywhere}
+.evidence-coverage-cards dt {font-size:.83rem;font-weight:700}
+.evidence-coverage-cards dd {display:grid;gap:.2rem;margin:0;color:#3e5a68;font-size:.81rem}
+.evidence-coverage-cards dd strong {font-size:1.45rem;color:#18454a;line-height:1.1}
+.evidence-coverage-cards dd small {font-size:.9rem;color:#3e5a68}
+.evidence-coverage-cards progress {display:block;inline-size:100%;block-size:.45rem;accent-color:#137970;margin-block:.15rem;border-radius:1rem}
+.evidence-gap-list {list-style:none}
+.evidence-gap-list li > div {display:flex;align-items:baseline;justify-content:space-between;gap:.4rem;flex-wrap:wrap}
+.evidence-gap-list li p {margin:.25rem 0 0;color:#3e5a68;font-size:.81rem;line-height:1.4}
+.evidence-gap-list li span {border-radius:.25rem;padding:.1rem .4rem;font-weight:700;font-size:.72rem}
+.evidence-gap-held {background:#fbf1de;color:#714d13}
+.evidence-gap-reviewed {background:#e3f2ed;color:#176052}
+@media (max-width:730px) {.evidence-coverage-layout {grid-template-columns:minmax(0,1fr)}}
+
+/* Equal-width coverage cards for the two published measures; the separate
+   fixed review denominator receives a full row and cannot narrow one tile. */
+.frame.app-shell .workspace dl.evidence-coverage-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.frame.app-shell .workspace dl.evidence-coverage-cards>div:last-child{grid-column:1/-1}
+@media(max-width:540px){.frame.app-shell .workspace dl.evidence-coverage-cards{grid-template-columns:minmax(0,1fr)}}
