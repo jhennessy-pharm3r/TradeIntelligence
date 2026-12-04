@@ -6,19 +6,17 @@ import {regionalContextInView,regionalContextZoom,type RegionalContextKind} from
 import type {PlaceContext} from './local-place-context';
 import type {AtlasPoint} from './mapped-address-atlas';
 import world from './world-boundaries.json' with {type:'json'};
-import marketWorld from './market-boundaries.json' with {type:'json'};
 
 type CountryProps={country:string|null};
 type WorldShape=Feature<Polygon|MultiPolygon,CountryProps>;
-const worldGeometry=world as FeatureCollection<Polygon|MultiPolygon,CountryProps>;
-export const marketGeometry=marketWorld as FeatureCollection<Polygon|MultiPolygon,CountryProps>;
-export const marketBoundaryCodes=new Set(marketGeometry.features.map(f=>f.properties.country).filter((c):c is string=>!!c));
+export type AtlasCountryGeometry=FeatureCollection<Polygon|MultiPolygon,CountryProps>;
+export const worldGeometry=world as AtlasCountryGeometry;
 const worldFrame=latLngBounds([-76,-177],[83,177]);
 export function atlasCountryColor(key:string,fallback:string,values?:ReadonlyMap<string,number>){if(!values)return fallback;const max=Math.max(1,...values.values()),t=Math.sqrt((values.get(key)??0)/max);return '#'+[221,239,234].map((v,i)=>Math.round(v+([48,111,112][i]-v)*t).toString(16).padStart(2,'0')).join('');}
 const noFill='#e5ecec';
 const standardLine='#879f9f';
 
-export type AtlasMapProps={countries:ReadonlySet<string>;country:string;color:string;countryValues?:ReadonlyMap<string,number>;onSelect:(country:string)=>void;
+export type AtlasMapProps={countries:ReadonlySet<string>;country:string;color:string;countryValues?:ReadonlyMap<string,number>;countryGeometry?:AtlasCountryGeometry;onSelect:(country:string)=>void;
   expanded:boolean;workspace:boolean;regional:boolean;localPlaces:PlaceContext[];points:AtlasPoint[];address:string;onAddressSelect:(id:string)=>void;
   labelledBy:string;describedBy:string};
 
@@ -36,7 +34,7 @@ function fitLocal(map:LeafletMap,rows:PlaceContext[],point:AtlasPoint){
   for(const row of rows)for(const p of row.polygons)for(const ring of p)for(const [lon,lat] of ring)bounds.extend([lat,lon]);
   map.fitBounds(bounds,{padding:[16,16],maxZoom,animate:false});
 }
-export function AtlasMap({countries,country,color,countryValues,onSelect,expanded,workspace,regional,localPlaces,points,address,onAddressSelect,labelledBy,describedBy}:AtlasMapProps){
+export function AtlasMap({countries,country,color,countryValues,countryGeometry=worldGeometry,onSelect,expanded,workspace,regional,localPlaces,points,address,onAddressSelect,labelledBy,describedBy}:AtlasMapProps){
   const host=useRef<HTMLDivElement>(null);
   const state=useRef<Engine>(null);
   const live=useRef({onSelect,countries,onAddressSelect,points});
@@ -72,7 +70,7 @@ export function AtlasMap({countries,country,color,countryValues,onSelect,expande
       });
       map=engine;
       const features=new Map<string,LeafletPolygon>();
-      geoJSON(countryValues?marketGeometry:worldGeometry,{
+      geoJSON(countryGeometry,{
         interactive:true,
         style:{color:standardLine,fillColor:noFill,fillOpacity:1,weight:0.8},
         onEachFeature:(feature:WorldShape,path)=>{

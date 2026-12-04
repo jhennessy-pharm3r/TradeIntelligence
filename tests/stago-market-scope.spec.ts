@@ -17,6 +17,25 @@ test('public package has only the six approved retained assets; market files and
   expect(js).not.toContain('pharm3r-fda-market-intersections.csv');
 });
 
+test('neither shipped Atlas renderer contains the retired Market-only outline',()=>{
+  const manifest=JSON.parse(readFileSync('dist/build-manifest.json','utf8'));
+  const {entryJs,vectorJs}=assertAssetInventory(Object.keys(manifest.assets),manifest.assetProfile);
+  // Consecutive vertices distinguish these retired Market shapes from the
+  // retained world and regional Natural Earth context in the public package.
+  const marketOnlyOutlines=[
+    '[-122.84,49],[-120,49],[-117.03121,49],[-116.04818,49],[-113,49]',
+    '[12.43916,41.898389],[12.430566,41.897559],[12.427539,41.900732],[12.430566,41.905469],[12.438379,41.906201]',
+  ];
+  const marketGeometry=readFileSync('src/atlas/market-boundaries.json','utf8');
+  const retainedGeometry=['world-boundaries.json','natural-earth-regional.runtime.json']
+    .map(name=>readFileSync('src/atlas/'+name,'utf8'));
+  const shipped=[entryJs,vectorJs].map(path=>readFileSync('dist/'+path,'utf8'));
+  for(const outline of marketOnlyOutlines){
+    expect(marketGeometry).toContain(outline);
+    for(const body of [...retainedGeometry,...shipped])expect(body.includes(outline)).toBe(false);
+  }
+});
+
 test('retired data files cannot be requested directly from the production preview',async({request})=>{
   for(const name of retired){
     const r=await request.get('/data/'+name,{headers:{accept:'application/json'},maxRedirects:0});
