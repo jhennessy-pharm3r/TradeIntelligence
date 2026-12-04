@@ -3,6 +3,8 @@ import {trackAtlasFrenchSource} from './atlas/atlas-location';
 import {frenchFeiPointId} from './atlas/fr-ban-address-atlas';
 import {FdaListingEvidence} from './FdaListingEvidence';
 import {selectFdaListingEvidence} from './fda-listing-evidence';
+import {readDirectoryFilingTarget} from './stago-listing-directory-bridge';
+import {useAnalyticalHash} from './analytics/AnalyticalTable';
 import {FdaRecallEvidence} from './FdaRecallEvidence';
 import {StagoFdaEventCoverage} from './StagoFdaEventCoverage';
 import {HistoricalFeiContext} from './HistoricalFeiContext';
@@ -18,6 +20,7 @@ declare const __RELEASE_CONTENT_SHA256__: string;
 
 export function FdaFacilityEvidence({route,record,closeHref}:{route:Route;record?:FacilityEvidenceRecord;closeHref?:string}){
   const detailRef=useRef<HTMLElement>(null);
+  const hash=useAnalyticalHash();
   const exactFrenchPoint=record?.kind==='facility'&&record.id===frenchFeiPointId;
   useLayoutEffect(()=>exactFrenchPoint?trackAtlasFrenchSource(frenchFeiPointId):undefined,[exactFrenchPoint]);
   useEffect(()=>{
@@ -28,6 +31,7 @@ export function FdaFacilityEvidence({route,record,closeHref}:{route:Route;record
   },[record]);
   const matches=selectFacilityEvidence(route);
   const listing=record?selectFdaListingEvidence(record,facilityArchive.sha256):undefined;
+  const filingTarget=record&&listing?readDirectoryFilingTarget(hash,route,record,listing):undefined;
   const mappedAddress=record?selectMappedBusinessAddress(route,record,facilityArchive.sha256,__RELEASE_CONTENT_SHA256__):undefined;
   const scope=JSON.stringify([route.q,route.jurisdiction]);
   const [countryView,setCountryView]=useState<{scope:string;selection:FiledCountrySelection}>();
@@ -62,7 +66,7 @@ export function FdaFacilityEvidence({route,record,closeHref}:{route:Route;record
         </dl>
         <p>The as-filed expiry year is not a registration date or proof of current registration status. One returned device-listing record in openFDA (dataset date {record.corroborationDate}) corroborated the selected identity and address fields. This address cross-check did not verify product listings or roles.</p>
         {mappedAddress&&<MappedBusinessAddressEvidence view={mappedAddress}/>}
-        {listing&&<FdaListingEvidence evidence={listing}/>}
+        {listing&&<FdaListingEvidence evidence={listing} target={filingTarget}/>}
         <FdaRecallEvidence record={record}/>
         <FdaDeclaredPairEvidence key={record.id} record={record} route={route}/>
       </>:<p>No exact facility address row was found in the weekly file, and the matching openFDA query returned no record. This does not show that the facility is unregistered, inactive, or nonexistent.</p>}
