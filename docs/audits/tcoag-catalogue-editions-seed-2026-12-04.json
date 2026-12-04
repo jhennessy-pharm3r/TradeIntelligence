@@ -1,0 +1,1299 @@
+{
+  "schemaVersion": 1,
+  "scope": "Indexed manufacturer catalogue order-code observations only. English reviewed table and summary references; Spanish bounded witnessed subset, not a complete Spanish inventory. No original-byte fingerprint or rights determination. Distinct publisher namespace, exact string and source page; repeated same page token deduplicated. Not current sales, manufacturer identity or product equivalence.",
+  "sources": [
+    {
+      "edition": "en-2024",
+      "url": "https://www.tcoag.com/fileadmin/user_upload/PDF/Reagents/Catalogue_TCoag_2024-Web.pdf",
+      "pages": 32,
+      "language": "en"
+    },
+    {
+      "edition": "es-2024",
+      "url": "https://www.tcoag.com/fileadmin/user_upload/PDF/Reagents/Catalogue_TCoag_ES_Web_2024.pdf",
+      "pages": 32,
+      "language": "es"
+    }
+  ],
+  "rows": [
+    {
+      "edition": "en-2024",
+      "pageIndex": 5,
+      "ref": "T1103",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 5,
+      "ref": "T1104",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 6,
+      "ref": "T1201",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 6,
+      "ref": "T1212",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 6,
+      "ref": "T1203",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 6,
+      "ref": "T1204",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 6,
+      "ref": "T1205",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 6,
+      "ref": "T1902",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 7,
+      "ref": "T1411",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 7,
+      "ref": "T1414",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 7,
+      "ref": "T1301",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 7,
+      "ref": "T1302",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 7,
+      "ref": "T1901",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 7,
+      "ref": "T5104",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 8,
+      "ref": "T1502",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 8,
+      "ref": "T1505",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 8,
+      "ref": "T1507",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 8,
+      "ref": "T1508",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 8,
+      "ref": "T1509",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 8,
+      "ref": "T1510",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 8,
+      "ref": "T1511",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 8,
+      "ref": "T1512",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 8,
+      "ref": "T2608",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 8,
+      "ref": "T1901",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 8,
+      "ref": "T1902",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 8,
+      "ref": "T1903",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 9,
+      "ref": "T3101",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 9,
+      "ref": "T4303",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 9,
+      "ref": "T4304",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 9,
+      "ref": "T4305",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 9,
+      "ref": "T3104",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 9,
+      "ref": "T4306",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 10,
+      "ref": "T1607",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 10,
+      "ref": "T1608",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 10,
+      "ref": "T1604",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 10,
+      "ref": "T1605",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 10,
+      "ref": "T4203",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 11,
+      "ref": "T2602",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 12,
+      "ref": "5010004",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 12,
+      "ref": "T5102",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 12,
+      "ref": "T5104",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 12,
+      "ref": "T5105",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 13,
+      "ref": "T4101",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 13,
+      "ref": "T4102",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 13,
+      "ref": "T4104",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 13,
+      "ref": "T4203",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 13,
+      "ref": "T4111",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 13,
+      "ref": "T4303",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 13,
+      "ref": "T4304",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 13,
+      "ref": "T4305",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 13,
+      "ref": "T4306",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 16,
+      "ref": "01044",
+      "kind": "product_order_table",
+      "namespace": "Qualiris-as-marketed"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 16,
+      "ref": "01045",
+      "kind": "product_order_table",
+      "namespace": "Qualiris-as-marketed"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 18,
+      "ref": "T6003",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 18,
+      "ref": "T6004",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 19,
+      "ref": "T6007",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 19,
+      "ref": "T6008",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 19,
+      "ref": "T6010",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 20,
+      "ref": "50705",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 24,
+      "ref": "H02000 PACK",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 24,
+      "ref": "DTW",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 24,
+      "ref": "Z04050",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 24,
+      "ref": "DTF",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 24,
+      "ref": "626060-01",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 24,
+      "ref": "242360",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 24,
+      "ref": "626065",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 26,
+      "ref": "N04000PACK",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 26,
+      "ref": "Z05111",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 26,
+      "ref": "Z09165",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 26,
+      "ref": "852015",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 26,
+      "ref": "G05000",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 26,
+      "ref": "Z05100",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 26,
+      "ref": "Z01000",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 26,
+      "ref": "Z09160",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 26,
+      "ref": "838830",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 28,
+      "ref": "B01000",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T1103",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T1104",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T5010004",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T4101",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T4102",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T1201",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T1212",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T1203",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T1204",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T1205",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T1902",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T1301",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T1302",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T1901",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T5104",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T4104",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T1411",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T1414",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T3101",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T4304",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T4305",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T3104",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T1903",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T4306",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T1502",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T1505",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T1507",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T1510",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T1508",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T1509",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T1511",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T1512",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T5102",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T1604",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T1605",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T4111",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T4203",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T1607",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T5105",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T1608",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 17,
+      "ref": "T2602",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 5,
+      "ref": "T1103",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 5,
+      "ref": "T1104",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 12,
+      "ref": "T5102",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 12,
+      "ref": "T5104",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 12,
+      "ref": "T5105",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 12,
+      "ref": "5010004",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 13,
+      "ref": "T4101",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 13,
+      "ref": "T4102",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 13,
+      "ref": "T4104",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 13,
+      "ref": "T4203",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 13,
+      "ref": "T4111",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 13,
+      "ref": "T4303",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 13,
+      "ref": "T4304",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 13,
+      "ref": "T4305",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 13,
+      "ref": "T4306",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 16,
+      "ref": "01044",
+      "kind": "product_order_table",
+      "namespace": "Qualiris-as-marketed"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 16,
+      "ref": "01045",
+      "kind": "product_order_table",
+      "namespace": "Qualiris-as-marketed"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T5010004",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T1103",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T1104",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T1201",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T1212",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T1203",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T1204",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T1205",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T1902",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T1301",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T1302",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T1901",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T5104",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T1411",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T1414",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T3101",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T3104",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T1903",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T4304",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T4305",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T4306",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T1502",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T1505",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T1507",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T1510",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T1508",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T1509",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T1511",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T1512",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T5102",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T4101",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T4102",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T4104",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T1604",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T1605",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T4111",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 17,
+      "ref": "T4203",
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 26,
+      "ref": "N04000PACK",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 26,
+      "ref": "Z05111",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 26,
+      "ref": "Z09165",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 26,
+      "ref": "852015",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 26,
+      "ref": "G05000",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 26,
+      "ref": "Z05100",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 26,
+      "ref": "Z01000",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 26,
+      "ref": "Z09160",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "es-2024",
+      "pageIndex": 26,
+      "ref": "838830",
+      "kind": "product_order_table",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "edition": "en-2024",
+      "pageIndex": 19,
+      "ref": "T6002",
+      "kind": "related_product_mention",
+      "namespace": "Tcoag-publisher-order-code"
+    }
+  ],
+  "conflicts": [
+    {
+      "refA": "5010004",
+      "refB": "T5010004",
+      "reason": "AK Calibrant product table versus ordering summary, both language editions; retain distinct references until corroborated"
+    }
+  ],
+  "notes": [
+    "H02000 PACK retains literal whitespace; do not collapse N04000PACK or other code spellings.",
+    "T6002 is a related-product mention, not an observed order-table entry.",
+    "01044/01045 are Qualiris marketed offerings, not inferred Tcoag-owned products."
+  ]
+}

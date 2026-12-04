@@ -8,7 +8,7 @@ export function Product360({release,route}:{release:Release;route:Route}){
   if(route.page!=='products'||route.record)return null;
   if(!dossiers.length){
     if(route.q.trim())return <p className="product-analytics-note"><strong>Product 360:</strong> No exact dossier matches this search with the current filters. Check the identifier or change the filters. Matching source records may still appear below.</p>;
-    return <p className="product-analytics-note"><strong>Product 360:</strong> Enter an exact catalogue REF, FDA application number, primary DI, registration identifier or FEI in the page search to follow its source records. Different identifiers are not assumed to represent the same product.</p>;
+    return <p className="product-analytics-note"><strong>Product 360:</strong> Enter an exact catalogue REF, FDA application number, primary DI, registration identifier, listing reference token or FEI in the page search to follow its source records. Different identifiers are not assumed to represent the same product.</p>;
   }
   return <section className="ledger" aria-label="Product 360 source dossier">
     <p className="kicker">PRODUCT 360 · EXACT IDENTIFIER</p>
@@ -22,7 +22,7 @@ export function Product360({release,route}:{release:Release;route:Route}){
       {node.kind==='catalogue-ref'?<p>{related.some(r=>r.relation==='ref-edition')
         ?'This is a reference dossier, not a source document. Open a reviewed catalogue edition below.'
         :'No reviewed catalogue edition is shown in this evidence scope. Use the linked source records below.'}</p>:
-        node.href?<a href={node.href}>Open source record or register</a>:<p>{node.kind==='reported-ref'?'A separate catalogue record is not verified for this labeler-reported REF. Open a linked device record below to see the number as filed.':'No exact source record is available in this dossier.'}</p>}
+        node.href?<a href={node.href}>Open source record or register</a>:<p>{node.kind==='reported-ref'?'A separate catalogue record is not verified for this labeler-reported REF. Open a linked device record below to see the number as filed.':node.kind==='listing-ref'?'This reference token was written in the FDA listing label. Open its listing below; a manufacturer catalogue identity is not established.':'No exact source record is available in this dossier.'}</p>}
       {related.length?<ul>{related.map(({node:target,relation})=><li key={relation+':'+target.id}><strong>{linkLabels[relation]}</strong> · {target.label} ({target.identifier}) · {target.href?<a href={target.href}>Open {nodeLabels[target.kind]}</a>:<span>No separate source record verified</span>}<small> · {target.locator}</small></li>)}</ul>:<p>No verified linked records in this scope. Unresolved does not mean absent or noncompliant.</p>}
       <p><strong>Current legal holder, commercial variant, full composition and product-specific trade/exposure:</strong> not established by identifier links alone.</p>
     </article>)}

@@ -2,12 +2,9 @@ import {useEffect,useRef,useState} from 'react';
 import {Map as GLMap,Popup,LngLatBounds,addProtocol,type GeoJSONSource,type MapMouseEvent} from 'maplibre-gl';
 import {Protocol} from 'pmtiles';
 import type {FeatureCollection,Point,Polygon,MultiPolygon} from 'geojson';
-import {atlasCountryColor,marketGeometry,type AtlasMapProps} from './AtlasMap';
+import {atlasCountryColor,worldGeometry,type AtlasMapProps} from './AtlasMap';
 import {allowedBasemapRequest,ownerBasemap,OPENFREEMAP_STYLE} from './basemap-policy';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import world from './world-boundaries.json' with {type:'json'};
-
-const shapes=world as FeatureCollection<Polygon|MultiPolygon,{country:string|null}>;
 const countriesId='pharm3r-countries',pointsId='pharm3r-addresses';
 const fills='pharm3r-country-fill',lines='pharm3r-country-line',clusters='pharm3r-address-clusters',markers='pharm3r-address-points';
 const worldCenter:[number,number]=[0,20];
@@ -17,7 +14,7 @@ function worldView(map:GLMap,duration=0){
 }
 let pmtilesRegistered=false;
 function countryData(p:AtlasMapProps):FeatureCollection<Polygon|MultiPolygon>{
-  return {type:'FeatureCollection',features:(p.countryValues?marketGeometry:shapes).features.filter(f=>p.points.length===0&&f.properties.country&&p.countries.has(f.properties.country))
+  return {type:'FeatureCollection',features:(p.countryGeometry??worldGeometry).features.filter(f=>p.points.length===0&&f.properties.country&&p.countries.has(f.properties.country))
     .map(f=>({...f,properties:{country:f.properties.country,selected:f.properties.country===p.country,quantitative:!!p.countryValues,color:atlasCountryColor(f.properties.country!,p.color,p.countryValues)}}))};
 }
 function pointData(p:AtlasMapProps):FeatureCollection<Point>{
@@ -28,7 +25,7 @@ function fit(map:GLMap,p:AtlasMapProps){
   if(p.points.length===1){const a=p.points[0];map.easeTo({center:[a.longitude,a.latitude],zoom:12,duration:450});return;}
   const b=new LngLatBounds();
   if(p.points.length>1){for(const a of p.points)b.extend([a.longitude,a.latitude]);}
-  else for(const f of (p.countryValues?marketGeometry:shapes).features){
+  else for(const f of (p.countryGeometry??worldGeometry).features){
     const c=f.properties.country;
     if(!c||!(p.country?c===p.country:p.countries.has(c)))continue;
     const polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;

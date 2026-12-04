@@ -1,0 +1,31 @@
+name: P0 Tcoag original catalogue edition capture
+on:
+  push:
+    branches: [pharm3r/p0-tcoag-catalogue-editions-20261204]
+    paths:
+      - '.github/workflows/tcoag-original-edition-capture.yml'
+      - 'scripts/capture-tcoag-original-editions.py'
+      - 'docs/audits/tcoag-catalogue-editions-seed-2026-12-04.json'
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconciliation fixtures
+        run: node --test tests/tcoag-catalogue-editions.test.mjs
+      - name: Install PDF text extraction dependency
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          pdftotext -v
+      - name: Capture original source fingerprints and bounded page witnesses
+        run: python3 scripts/capture-tcoag-original-editions.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tcoag-original-editions-minimized-receipt
+          path: /tmp/tcoag-original-receipt.json
+          if-no-files-found: warn
