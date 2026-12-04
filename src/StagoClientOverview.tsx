@@ -61,15 +61,15 @@ export function StagoClientOverview({release,route,visible,geography,atlas,netwo
     <div className="sco-split sco-visuals">
       <section className="sco-card sco-network" aria-labelledby={id+'network'}>
         <div className="sco-card-head"><div><p className="sco-eyebrow">Connections</p><h2 id={id+'network'}>Global relationship network</h2>
-          <p>Choose a record type, then follow the evidence behind a connection.</p></div>
+          <p>Select a group to explore its documented connections.</p></div>
           <a className="sco-action" href={networkHref} onClick={onNetworkEntry}>Explore the network</a></div>
-        <div className="sco-visual-body" role="region" aria-label="Network diagram and record controls" tabIndex={0}><ProductNetwork release={release} route={route} overview investigationGraph={investigationGraph}/></div>
+        <div className="sco-visual-body" role="region" aria-label="Network diagram and record controls"><ProductNetwork release={release} route={route} overview investigationGraph={investigationGraph}/></div>
       </section>
       <section className="sco-card sco-geography" aria-labelledby={id+'atlas'}>
         <div className="sco-card-head"><div><p className="sco-eyebrow">Geography</p><h2 id={id+'atlas'}>Global evidence map</h2>
-          <p><strong>{geography?geographyName(geography):'All countries'}</strong> · record geography, not operations or shipments.</p></div>
+          <p><strong>{geography?geographyName(geography):'All countries'}</strong> · documented locations and reporting context.</p></div>
           <a className="sco-action" href={atlasHref} ref={atlasEntryRef}>{atlasEntryRef?'Open geographic workspace':'Explore the atlas'}</a></div>
-        <div className="sco-visual-body" role="region" aria-label="Evidence map and country controls" tabIndex={0}>{atlas}</div>
+        <div className="sco-visual-body" role="region" aria-label="Evidence map and country controls">{atlas}</div>
       </section>
     </div>
 

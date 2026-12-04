@@ -60,6 +60,14 @@ export function GeographicAtlas({release,route,country,onCountryChange,scopeEvid
   const canReviewOrigin=route.page==='trade'&&activeLayer==='refusal-jurisdiction'&&canReviewAtlasFilingContext(hash);
   const reviewOrigin=canReviewOrigin&&readAtlasFilingContext(hash);
   const {workspace,address}=readAtlasWorkspace(hash);
+  const preview=route.page==='overview'&&!workspace;
+  const previewHistoryKey='stagoOverviewAtlasRecords';
+  const [previewDetailsOpen,setPreviewDetailsOpen]=useState(()=>!!history.state?.[previewHistoryKey]||!!country||!!search||!!address||activeLayer!=='filed-address');
+  const rememberPreview=(open:boolean)=>{
+    setPreviewDetailsOpen(open);
+    if(preview){try{history.replaceState({...history.state,[previewHistoryKey]:open},'');}catch{/* local view remains usable */}}
+  };
+  useLayoutEffect(()=>{if(preview&&(country||search||address||activeLayer!=='filed-address'))setPreviewDetailsOpen(true);},[preview,country,search,address,activeLayer]);
   const regional=readAtlasRegional(hash);
   const focusedRow=useRef<HTMLTableRowElement>(null);
   const registerHeading=useRef<HTMLHeadingElement>(null);
@@ -142,10 +150,10 @@ export function GeographicAtlas({release,route,country,onCountryChange,scopeEvid
   };
   const publicPermalink=workspace?atlasWorkspacePermalink(window.location.href,selectedPoint?.id??''):'';
   if(!atlasPages.some(page=>page===route.page)||route.record||!layer)return null;
-  const apply=(value:string)=>onCountryChange(country===value?'':value);
+  const apply=(value:string)=>{if(preview)rememberPreview(true);onCountryChange(country===value?'':value);};
 
   const selectPoint=(next:string)=>{
-    setPanelOpen(true);
+    setPanelOpen(true);if(preview)rememberPreview(true);
     const current=getHash();
     const target=writeAtlasWorkspace(current,{address:next});
     if(current!==target)window.location.hash=target;
@@ -163,19 +171,24 @@ export function GeographicAtlas({release,route,country,onCountryChange,scopeEvid
         </form>;
   const frenchContext=showFrenchContext?<p className="atlas-help" id={id+'map-place'}>Hauts-de-Seine, France · civic address points, not operating sites.</p>:null;
   const layerControls=<div className={'atlas-controls'+(workspace?' atlas-workspace-layer':'')}>
-        <label><span id={id+'layer-label'}>Evidence layer</span> <select aria-labelledby={id+'layer-label'} value={activeLayer} onChange={e=>applyAtlas({layer:e.currentTarget.value as AtlasLayerId})}>
+        <label><span id={id+'layer-label'}>Evidence layer</span> <select aria-labelledby={id+'layer-label'} value={activeLayer} onChange={e=>{if(preview)rememberPreview(true);applyAtlas({layer:e.currentTarget.value as AtlasLayerId});}}>
           {layers.map(l=><option key={l.id} value={l.id}>{l.label}{l.state==='not-assessed'?' · not assessed':''}</option>)}
         </select></label>
         {canReviewOrigin&&<button type="button" aria-pressed={reviewOrigin} onClick={()=>{
           const current=getHash(),next=writeAtlasFilingContext(current,!reviewOrigin);
           if(current!==next)window.location.hash=next;
         }}>Review reported origin</button>}
-        {!workspace&&atlasSearch}
+        {!workspace&&!preview&&atlasSearch}
       </div>;
   const mapHelp=<p className="atlas-help" id={id+'map-help'}>Pan by dragging or using arrow keys; + and − zoom. {workspace&&'When the map is focused, you can also use the wheel. '}Country buttons and the table work without the map. {reviewOrigin&&'This is reported filing context, not a route or shipment.'}</p>;
   const registerTitle=reviewOrigin?'Reported origin → U.S. FDA filing jurisdiction':
     !workspace?'Evidence by country':layer.id==='filed-address'||layer.id==='mapped-business-address'?'Location register':'Evidence register';
-  return <section className={'geographic-atlas'+(workspace?' geographic-atlas-workspace':'')} aria-labelledby={id+'heading'}>
+  const resultText=layer.state==='not-assessed'?'Not assessed. No eligible geographic rows to map.':
+    layer.state==='outside-filter'?'This layer does not apply to the current evidence filters.':
+    !displayed.length?'No matching rows in this reviewed layer. Not evidence of absence.':
+    reviewOrigin?'No eligible origin connections. Review the exact filings below.':
+    `${scopedLabel(layer.id,displayed)} · ${country?geographyName(country):'all applicable countries'}`;
+  return <section className={'geographic-atlas'+(workspace?' geographic-atlas-workspace':'')+(preview?' geographic-atlas-overview-preview':'')} aria-labelledby={id+'heading'}>
     <div className={workspace?'atlas-heading atlas-workspace-toolbar':'atlas-heading'}>
       {workspace?<h2 className="atlas-sr-only" id={id+'heading'}>Global evidence atlas</h2>:<div>
         <p className="atlas-kicker">GEOGRAPHIC INTELLIGENCE</p>
@@ -207,7 +220,7 @@ export function GeographicAtlas({release,route,country,onCountryChange,scopeEvid
           {!workspace&&frenchContext}
           {reviewOrigin&&<p className="atlas-help" id={id+'origin-limit'}>No eligible reported origins to draw. Review the exact FDA records in the evidence table.</p>}
           <AtlasRenderer countries={reviewOrigin?noEvidenceCountries:mapped} country={reviewOrigin?'':country} color={paints[layer.id]} expanded={expanded||workspace} workspace={workspace} regional={regional&&workspace} localPlaces={activeLocal?.properties??noLocalContext} points={points} address={selectedPoint?.id??''} onAddressSelect={selectPoint}
-            mapFirst={workspace} labelledBy={id+'map-assisted'} describedBy={id+'map-help'+(reviewOrigin?' '+id+'origin-limit':'')+(showFrenchContext?' '+id+'map-place':'')} onSelect={apply}/>
+            mapFirst={workspace||preview} labelledBy={id+'map-assisted'} describedBy={id+'map-help'+(reviewOrigin?' '+id+'origin-limit':'')+(showFrenchContext?' '+id+'map-place':'')} onSelect={apply}/>
           {workspace&&!panelOpen&&<div className="atlas-controls atlas-workspace-search">{atlasSearch}</div>}
           {workspace&&frenchContext}
           {canShowLocal&&<div className="atlas-local-control">
@@ -226,10 +239,11 @@ export function GeographicAtlas({release,route,country,onCountryChange,scopeEvid
             </>}
             <span><i className="atlas-legend-neutral"/> {reviewOrigin?'Basemap only: no eligible origin connections':'No qualifying evidence in this view, not absence'}</span>
           </div>
-          {selectedPoint&&panelOpen&&<button type="button" className="atlas-selected-row-jump" onClick={()=>focusedRow.current?.focus()}>Go to selected evidence row</button>}
+          {selectedPoint&&panelOpen&&(!preview||previewDetailsOpen)&&<button type="button" className="atlas-selected-row-jump" onClick={()=>focusedRow.current?.focus()}>Go to selected evidence row</button>}
           {!workspace&&mapHelp}
         </div>
-        <div className={'atlas-side'+(workspace?' atlas-workspace-register':'')} id={id+'atlas-side'} hidden={workspace&&!panelOpen}
+        {preview&&<div className="atlas-preview-disclosure"><div role="status" className="atlas-results">{resultText}</div><button type="button" aria-expanded={previewDetailsOpen} aria-controls={id+'atlas-side'} onClick={()=>rememberPreview(!previewDetailsOpen)}>{previewDetailsOpen?'Hide map records':'Show map records'}</button></div>}
+        <div className={'atlas-side'+(workspace?' atlas-workspace-register':'')} id={id+'atlas-side'} hidden={(workspace&&!panelOpen)||(preview&&!previewDetailsOpen)}
           role={workspace?'region':undefined} aria-labelledby={workspace?id+'register-title':undefined}>
           <h3 id={id+'register-title'} ref={registerHeading} tabIndex={workspace?-1:undefined}>{registerTitle}</h3>
           <p className="atlas-scope">{reviewOrigin
@@ -243,14 +257,8 @@ export function GeographicAtlas({release,route,country,onCountryChange,scopeEvid
             {keys.map(key=><button key={key} type="button" aria-pressed={country===key} onClick={()=>apply(key)}>{geographyName(key)}</button>)}
             {country&&!mapped.has(country)&&<span>{geographyName(country)} selected outside this layer</span>}
           </div>
-          <div role="status" className="atlas-results">
-            {layer.state==='not-assessed'?'Not assessed. No eligible geographic rows to map.':
-              layer.state==='outside-filter'?'This layer does not apply to the current evidence filters.':
-              !displayed.length?'No matching rows in this reviewed layer. Not evidence of absence.':
-              reviewOrigin?'No eligible origin connections. Review the exact filings below.':
-              `${scopedLabel(layer.id,displayed)} · ${country?geographyName(country):'all applicable countries'}`}
-          </div>
-          {workspace&&panelOpen&&<div className="atlas-controls atlas-workspace-search">{atlasSearch}</div>}
+          {!preview&&<div role="status" className="atlas-results">{resultText}</div>}
+          {((workspace&&panelOpen)||preview)&&<div className="atlas-controls atlas-workspace-search">{atlasSearch}</div>}
           {displayed.length>0&&<div className="atlas-table-wrap">
             <table className="atlas-table">
               <caption>{reviewOrigin?'Exact FDA filing evidence (origin not established)':'Geography, role and source evidence'}</caption>

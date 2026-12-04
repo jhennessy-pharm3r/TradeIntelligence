@@ -13,6 +13,8 @@ for(const width of [320,1440])test(`offline atlas map, table and drill-back at $
   const table=atlas.getByRole('table',{name:'Geography, role and source evidence'});
   const countries=atlas.getByRole('group',{name:'Atlas country selection'});
   await expect(map.locator('svg path')).toHaveCount(177);
+  await expect(table).toHaveCount(0);
+  await atlas.getByRole('button',{name:'Show map records',exact:true}).press('Enter');
   await expect(table.locator('tbody tr')).toHaveCount(9);
   await expect(atlas.getByRole('status')).toContainText('7 filed address rows · 2 unassigned candidate FEIs');
   await context.setOffline(true);
