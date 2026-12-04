@@ -131,5 +131,7 @@
         "CP010"
       ]
     }
-  ]
+  ],
+  "requestRevision": 2,
+  "requestReason": "Initial fixture run 47387628391 passed; capture skipped because push head_commit path arrays were unavailable. No original PDF request was made. Explicit request retry only."
 }
