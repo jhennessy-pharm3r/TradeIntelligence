@@ -2,6 +2,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import release from '../public/data/release.json' with {type:'json'};
 import {productAnalytics} from '../src/product-analytics.ts';
+import {udiRegister} from '../src/udi-equipment-register.ts';
+import {parseRoute,selectClaims} from '../src/model.ts';
 
 const route={page:'products',q:'',jurisdiction:'',record:''};
 const cohort=(v,key)=>v.cohorts.find(c=>c.id===key);
@@ -69,4 +71,30 @@ test('additional historical decisions and De Novo are separate supporting regist
  assert.equal(cohort(exact,'supporting-decision').rows.length,1);
  assert.equal(cohort(exact,'decision').rows.length,0);assert.equal(cohort(exact,'denovo').rows.length,0);
  assert.equal(cohort(exact,'supporting-decision').rows[0].detailHref,'#/products?q=K010324&country=US');
+});
+
+test('UDI summary uses the same filed-source search for separate canonical and supporting labels',()=>{
+  const us={...route,jurisdiction:'US'};
+  for(const [q,canonical,supporting] of [
+    ['',11,7],['GS1',11,7],['2022-12-09',4,0],['2016-09-15',5,1],
+    ['2022-12-19',4,0],['nonexistent-label-sentinel',0,0],
+  ]){
+    const scoped={...us,q};
+    const source=udiRegister(release,scoped).rows;
+    const view=productAnalytics(release,scoped);
+    for(const [kind,expected,isPublished] of [['primary-di',canonical,true],['supporting-di',supporting,false]]){
+      const rows=cohort(view,kind).rows;
+      assert.equal(rows.length,expected,q+':'+kind);
+      assert.deepEqual(rows.map(r=>r.sourceIdentifier).sort(),
+        source.filter(r=>!!r.publishedClaimId===isPublished).map(r=>r.identity.primaryDi).sort());
+      if(isPublished)for(const row of rows){
+        const target=parseRoute(row.detailHref);
+        assert.equal(target.record,row.canonicalClaimId);
+        assert.equal(target.jurisdiction,'US');
+        assert(selectClaims(release,target).some(c=>c.id===target.record));
+        if(q==='2022-12-09')assert.equal(target.q,row.sourceIdentifier);
+      }
+    }
+  }
+  assert.equal(productAnalytics(release,{...us,jurisdiction:'CA',q:'GS1'}).cohorts.some(c=>c.id.endsWith('di')),false);
 });

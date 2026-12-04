@@ -3,7 +3,7 @@ import {brazilEquipmentEvidence} from './brazil-anvisa-equipment.ts';
 import {administrativeRegisterView} from './administrative-instrument-register.ts';
 import {italyProductRegister as italy} from './product-register-coverage.ts';
 import {tfdaInstrumentEvidence} from './tfda-instrument-evidence.ts';
-import {udiRegister} from './udi-equipment-register.ts';
+import {udiRegister,type RegisterRow} from './udi-equipment-register.ts';
 import {fdaHistoricalEvidence} from './fda-historical-decisions.ts';
 import {selectFdaDeNovoEvidence} from './fda-denovo-evidence.ts';
 import reviews from '../lanes/e-i-fda-instrument-docs/runtime.json' with {type:'json'};
@@ -72,17 +72,20 @@ const selectRoute=(route:Route,jurisdiction:string)=>({...route,jurisdiction,rec
 const supportingHref=(jurisdiction:string,q:string)=>routeHref({page:'products',q,jurisdiction,record:''});
 const claimHref=(route:Route,c:Claim)=>routeHref({...route,page:'products',record:c.id});
 
-function canonicalProductObservations(release:Release,route:Route){
+function canonicalProductObservations(release:Release,route:Route,udiRows:readonly RegisterRow[]){
   const sources=new Map(release.sources.map(s=>[s.id,s]));
-  const selected=selectClaims(release,{...route,page:'products'});
-  const diIds=new Set(within(route,'US')?udiRegister(release,selectRoute({...route,q:''},'US')).rows
-    .flatMap(row=>row.publishedClaimId?[row.publishedClaimId]:[]):[]);
-  return selected.flatMap((c): ProductObservation[]=>{
+  const selected=new Set(selectClaims(release,{...route,page:'products'}).map(c=>c.id));
+  const diIds=new Set(udiRows.flatMap(row=>row.publishedClaimId?[row.publishedClaimId]:[]));
+  return release.claims.flatMap((c): ProductObservation[]=>{
+    if(c.udiScope?!diIds.has(c.id):!selected.has(c.id))return [];
     const s=sources.get(c.sourceId);
     if(!s)return [];
+    // A label can match a filed date or issuer in the audited UDI register
+    // without matching generic findings search. Its drill must still resolve.
+    const target=c.udiScope&&!selected.has(c.id)?{...route,q:c.originalId}:route;
     const base={id:c.id,cohort:'canonical' as const,title:c.title,
       evidenceJurisdiction:c.jurisdiction,eventDate:c.date,publisher:s.publisher,
-      captureDate:s.retrievedAt.slice(0,10),locator:c.locator,detailHref:claimHref(route,c),canonicalClaimId:c.id};
+      captureDate:s.retrievedAt.slice(0,10),locator:c.locator,detailHref:claimHref(target,c),canonicalClaimId:c.id};
     if(c.mdallScope)return [{...base,kind:'canada',sourceIdentifier:c.originalId,identityContext:null,
       catalogueNumberAsFiled:null,asFiledRole:'Company ID on parent licence; name from company record',asFiledParty:c.mdallScope.filedCompanyName,
       eventDateRole:'Device added to licence'}];
@@ -103,19 +106,17 @@ function canonicalProductObservations(release:Release,route:Route){
   });
 }
 
-function supportingProductObservations(release:Release,route:Route):ProductObservation[]{
+function supportingProductObservations(route:Route,udiRows:readonly RegisterRow[]):ProductObservation[]{
   const base={cohort:'supporting' as const,catalogueNumberAsFiled:null,identityContext:null};
   const results:ProductObservation[]=[];
-  if(within(route,'US')){
-    for(const r of udiRegister(release,selectRoute(route,'US')).rows.filter(item=>!item.publishedClaimId)){
-      const i=r.identity;
-      results.push({...base,id:'supporting-di:'+i.primaryDi,kind:'supporting-di',title:i.brand,sourceIdentifier:i.primaryDi,
-        identityContext:i.versionModelNumber,catalogueNumberAsFiled:i.catalogNumber,
-        asFiledParty:i.reportedLabeler,asFiledRole:'Labeler as filed',evidenceJurisdiction:'US',
-        eventDate:i.devicePublishDate,eventDateRole:'Device publication',publisher:r.publisher,captureDate:r.observedOn.slice(0,10),
-        locator:r.access.locator,detailHref:supportingHref('US',i.primaryDi),
-        ...(r.instrumentWitness?{manufacturerReportedInstrumentWitness:true as const}:{})});
-    }
+  for(const r of udiRows.filter(item=>!item.publishedClaimId)){
+    const i=r.identity;
+    results.push({...base,id:'supporting-di:'+i.primaryDi,kind:'supporting-di',title:i.brand,sourceIdentifier:i.primaryDi,
+      identityContext:i.versionModelNumber,catalogueNumberAsFiled:i.catalogNumber,
+      asFiledParty:i.reportedLabeler,asFiledRole:'Labeler as filed',evidenceJurisdiction:'US',
+      eventDate:i.devicePublishDate,eventDateRole:'Device publication',publisher:r.publisher,captureDate:r.observedOn.slice(0,10),
+      locator:r.access.locator,detailHref:supportingHref('US',i.primaryDi),
+      ...(r.instrumentWitness?{manufacturerReportedInstrumentWitness:true as const}:{})});
   }
   if(within(route,'US')){
     const historical=fdaHistoricalEvidence(selectRoute(route,'US'));
@@ -171,7 +172,10 @@ function supportingProductObservations(release:Release,route:Route):ProductObser
 
 export function productAnalytics(release:Release,route:Route){
   if(route.page!=='products'||route.record)return;
-  const all=(r:Route)=>[...canonicalProductObservations(release,r),...supportingProductObservations(release,r)];
+  const all=(r:Route)=>{
+    const udiRows=within(r,'US')?udiRegister(release,selectRoute(r,'US')).rows:[];
+    return [...canonicalProductObservations(release,r,udiRows),...supportingProductObservations(r,udiRows)];
+  };
   const selected=all(route), baseline=all({...route,q:'',jurisdiction:''});
   const cohorts:Shown[]=productCohorts.filter(def=>!route.jurisdiction||
     baseline.some(row=>row.kind===def.id&&row.evidenceJurisdiction===route.jurisdiction))

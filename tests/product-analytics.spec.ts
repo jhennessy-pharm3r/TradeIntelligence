@@ -148,3 +148,35 @@ test('additional 510(k) and De Novo cohorts are searchable and linked at 320px',
 });
 
 test('exported De Novo locator reloads exact supporting decision',async({page})=>{await page.goto('/#/products?country=US&at-products-cohort=denovo');const panel=page.getByRole('region',{name:dashboard,exact:true}),t=panel.getByRole('region',{name:'FDA De Novo decisions register'});const download=page.waitForEvent('download');await t.getByRole('button',{name:'Export table JSON'}).click();const report=JSON.parse(readFileSync((await(await download).path())!,'utf8'));expect(report.rows[0].detail_route).toBe('#/products?country=US&at-products-cohort=denovo&at-products-observation=supporting-denovo%3ADEN180017');await page.goto('/'+report.rows[0].detail_route);await expect(panel.getByRole('article')).toContainText('DEN180017');});
+
+for(const width of [320,1440])test(`US Device ID summary and source register agree for filed dates at ${width}px`,async({page,context})=>{
+  await page.setViewportSize({width,height:900});
+  const requests:string[]=[];
+  page.on('request',req=>requests.push(req.url()));
+  const filtered='/#/products?q=2022-12-09&country=US&at-products-cohort=primary-di';
+  await page.goto(filtered);
+  const panel=page.getByRole('region',{name:dashboard,exact:true});
+  const chart=panel.getByRole('list',{name:'Product evidence cohorts'});
+  const table=panel.getByRole('region',{name:'Published U.S. device IDs register'});
+  const register=page.getByRole('region',{name:'AccessGUDID equipment and software labels'});
+  await expect(register.getByRole('status')).toHaveText('4 selected label records in view');
+  await expect(chart.getByRole('button',{name:/Published U.S. device IDs/})).toContainText('4 of 11 reviewed rows');
+  await expect(chart.getByRole('button',{name:/Additional U.S. device IDs/})).toContainText('0 of 7 reviewed rows');
+  await expect(table.locator('[data-analytical-row]')).toHaveCount(4);
+  const opener=table.getByRole('link',{name:/Open evidence for \d+/}).first();
+  const target=new URL(await opener.evaluate((a:HTMLAnchorElement)=>a.href));
+  const params=new URLSearchParams(target.hash.split('?')[1]);
+  expect(params.get('q')).toMatch(/^\d{14}$/);
+  expect(params.get('record')).toBe('gudid-'+params.get('q'));
+  const count=requests.length;
+  await context.setOffline(true);
+  await opener.press('Enter');
+  await expect(page).toHaveURL(target.href);
+  await expect(page.getByRole('heading',{name:'AccessGUDID device identity'})).toBeVisible();
+  await page.goBack();
+  await expect(opener).toBeFocused();
+  await expect(page).toHaveURL(new URL(filtered,page.url()).href);
+  await expect(table.locator('[data-analytical-row]')).toHaveCount(4);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  expect(requests).toHaveLength(count);
+});
