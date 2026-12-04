@@ -1,0 +1,568 @@
+{
+  "schemaVersion": 1,
+  "scope": "Short catalogue designations or explicit family/model labels from indexed English catalogue tables, mapped to already fingerprinted code/page witnesses. Not independent row-level visual validation. No copyrighted descriptions, protected contents or private data. Related mentions and marketed brands kept distinct.",
+  "url": "https://www.tcoag.com/fileadmin/user_upload/PDF/Reagents/Catalogue_TCoag_2024-Web.pdf",
+  "sha256": "48282018996a51a4beb075b56b33313b370a45482e88591294ac20b52f52c2fa",
+  "rows": [
+    {
+      "ref": "T1103",
+      "pageIndex": 5,
+      "designation": "TriniCLOT PT Excel S 20 mL",
+      "family": "TriniCLOT PT Excel S",
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T1104",
+      "pageIndex": 5,
+      "designation": "TriniCLOT PT Excel S 6 mL",
+      "family": "TriniCLOT PT Excel S",
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T1201",
+      "pageIndex": 6,
+      "designation": "TriniCLOT aPTT S 10 mL",
+      "family": "TriniCLOT aPTT S",
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T1212",
+      "pageIndex": 6,
+      "designation": "TriniCLOT aPTT S 5 mL",
+      "family": "TriniCLOT aPTT S",
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T1203",
+      "pageIndex": 6,
+      "designation": "TriniCLOT aPTT HS 10 mL",
+      "family": "TriniCLOT aPTT HS",
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T1204",
+      "pageIndex": 6,
+      "designation": "TriniCLOT aPTT HS 3 mL",
+      "family": "TriniCLOT aPTT HS",
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T1205",
+      "pageIndex": 6,
+      "designation": "TriniCLOT Automated aPTT 6 mL",
+      "family": "TriniCLOT Automated aPTT",
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T1902",
+      "pageIndex": 6,
+      "designation": "TriniCLOT Calcium Chloride 0.025 M",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T1411",
+      "pageIndex": 7,
+      "designation": "TriniCLOT Thrombin Time 1 mL (10NIH)",
+      "family": "TriniCLOT Thrombin Time",
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T1414",
+      "pageIndex": 7,
+      "designation": "TriniCLOT Thrombin Time 4 mL (10NIH)",
+      "family": "TriniCLOT Thrombin Time",
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T1301",
+      "pageIndex": 7,
+      "designation": "TriniCLOT Fibrinogen Kit",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T1302",
+      "pageIndex": 7,
+      "designation": "TriniCLOT Fibrinogen 6 mL (75NIH)",
+      "family": "TriniCLOT Fibrinogen",
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T1901",
+      "pageIndex": 7,
+      "designation": "TriniCLOT Imidazole Buffer",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T5104",
+      "pageIndex": 7,
+      "designation": "TriniCAL Fibrinogen",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T1502",
+      "pageIndex": 8,
+      "designation": "TriniCLOT Factor II",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T1505",
+      "pageIndex": 8,
+      "designation": "TriniCLOT Factor V",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T1507",
+      "pageIndex": 8,
+      "designation": "TriniCLOT Factor VII",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T1508",
+      "pageIndex": 8,
+      "designation": "TriniCLOT Factor VIII",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T1509",
+      "pageIndex": 8,
+      "designation": "TriniCLOT Factor IX",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T1510",
+      "pageIndex": 8,
+      "designation": "TriniCLOT Factor X",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T1511",
+      "pageIndex": 8,
+      "designation": "TriniCLOT Factor XI",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T1512",
+      "pageIndex": 8,
+      "designation": "TriniCLOT Factor XII",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T2608",
+      "pageIndex": 8,
+      "designation": "TriniCHROM Factor VIII:C",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T1903",
+      "pageIndex": 8,
+      "designation": "TriniCLOT Owren’s Buffer",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T3101",
+      "pageIndex": 9,
+      "designation": "TriniLIA D-Dimer",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T4303",
+      "pageIndex": 9,
+      "designation": "TriniCHECK D-Dimer 1",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T4304",
+      "pageIndex": 9,
+      "designation": "TriniCHECK D-Dimer 2",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T4305",
+      "pageIndex": 9,
+      "designation": "TriniCHECK D-Dimer 3",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T3104",
+      "pageIndex": 9,
+      "designation": "TriniLIA D-Dimer II",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T4306",
+      "pageIndex": 9,
+      "designation": "TriniCHECK LIA Control Set",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T1607",
+      "pageIndex": 10,
+      "designation": "TriniCLOT PC II",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T1608",
+      "pageIndex": 10,
+      "designation": "TriniCLOT PS II",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T1604",
+      "pageIndex": 10,
+      "designation": "TriniCLOT Lupus Screen",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T1605",
+      "pageIndex": 10,
+      "designation": "TriniCLOT Lupus Confirm",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T4203",
+      "pageIndex": 10,
+      "designation": "TriniCHECK Lupus Positive Control",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T2602",
+      "pageIndex": 11,
+      "designation": "TriniCHROM Antithrombin IIa",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "5010004",
+      "pageIndex": 12,
+      "designation": "AK Calibrant",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T5010004",
+      "pageIndex": 17,
+      "designation": "AK Calibrant",
+      "family": null,
+      "kind": "ordering_summary",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T5102",
+      "pageIndex": 12,
+      "designation": "TriniCAL Reference Plasma",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T5105",
+      "pageIndex": 12,
+      "designation": "TriniCAL PC/PS",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T4101",
+      "pageIndex": 13,
+      "designation": "TriniCHECK Control 1",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T4102",
+      "pageIndex": 13,
+      "designation": "TriniCHECK Control 2",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T4104",
+      "pageIndex": 13,
+      "designation": "TriniCHECK Abnormal Control",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T4111",
+      "pageIndex": 13,
+      "designation": "TriniCHECK Level 1 (Unassayed)",
+      "family": "TriniCHECK Level 1",
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "01044",
+      "pageIndex": 16,
+      "designation": "Qualiris QC Premium S1",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Qualiris-as-marketed"
+    },
+    {
+      "ref": "01045",
+      "pageIndex": 16,
+      "designation": "Qualiris QC Premium S2",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Qualiris-as-marketed"
+    },
+    {
+      "ref": "T6003",
+      "pageIndex": 18,
+      "designation": "TriniLIZE PAI-1 Antigen",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T6004",
+      "pageIndex": 18,
+      "designation": "TriniLIZE PAI-1 Activity",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T6007",
+      "pageIndex": 19,
+      "designation": "TriniLIZE tPA/PAI Depleted Plasma",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T6008",
+      "pageIndex": 19,
+      "designation": "TriniLIZE PAI Activity Control",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T6010",
+      "pageIndex": 19,
+      "designation": "Fibrinolysis Reference Plasma",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "T6002",
+      "pageIndex": 19,
+      "designation": "TriniLIZE tPA Activity",
+      "family": null,
+      "kind": "related_product_mention",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "50705",
+      "pageIndex": 20,
+      "designation": "Ristocetin 7.5 mg/vial",
+      "family": "Ristocetin",
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "H02000 PACK",
+      "pageIndex": 24,
+      "designation": "DT 100",
+      "family": null,
+      "kind": "instrument_model_name",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "DTW",
+      "pageIndex": 24,
+      "designation": "DT Wash",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "Z04050",
+      "pageIndex": 24,
+      "designation": "Destiny Cuvette Trays",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "DTF",
+      "pageIndex": 24,
+      "designation": "DT Fluid",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "626060-01",
+      "pageIndex": 24,
+      "designation": "1.5 mL Containers",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "242360",
+      "pageIndex": 24,
+      "designation": "Stirring Magnet",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "626065",
+      "pageIndex": 24,
+      "designation": "Plastic Reagent Vessel 12 mL",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "N04000PACK",
+      "pageIndex": 26,
+      "designation": "KC4 Delta",
+      "family": null,
+      "kind": "instrument_model_name",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "Z05111",
+      "pageIndex": 26,
+      "designation": "Bulk cuvettes for KC4 Delta",
+      "family": null,
+      "kind": "shortened_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "Z09165",
+      "pageIndex": 26,
+      "designation": "Printer set KC4 Delta",
+      "family": null,
+      "kind": "shortened_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "852015",
+      "pageIndex": 26,
+      "designation": "KC Delta Thermal Printer Paper",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "G05000",
+      "pageIndex": 26,
+      "designation": "KC1 Delta",
+      "family": null,
+      "kind": "instrument_model_name",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "Z05100",
+      "pageIndex": 26,
+      "designation": "Bulk cuvettes for KC1 Delta",
+      "family": null,
+      "kind": "shortened_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "Z01000",
+      "pageIndex": 26,
+      "designation": "Ball Dispenser for Z05100",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "Z09160",
+      "pageIndex": 26,
+      "designation": "Printer Set KC1 Delta",
+      "family": null,
+      "kind": "shortened_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "838830",
+      "pageIndex": 26,
+      "designation": "Pipette KC1 Delta",
+      "family": null,
+      "kind": "product_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    },
+    {
+      "ref": "B01000",
+      "pageIndex": 28,
+      "designation": "TCURVE ADD IN SOFTWARE",
+      "family": "Tcurve",
+      "kind": "shortened_table_designation",
+      "namespace": "Tcoag-publisher-order-code"
+    }
+  ]
+}
