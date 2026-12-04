@@ -1,4 +1,5 @@
 import {dashboardRouteHref} from '../dashboard-route.ts';
+import {carryEvidenceRepositoryScope,evidenceRecordDate,readEvidenceRepositoryScope} from './evidence-repository-scope.ts';
 import {routeHref,type Claim,type Release,type Route,type Source} from '../model.ts';
 import {partnerLeadCoverageFor} from '../partner-lead-evidence.ts';
 import {readNetworkFilters} from '../product-network.ts';
@@ -90,7 +91,7 @@ function appliedPublishedTable(hash:string,owner:PublishedEvidenceView,rows:read
  * searches must not leak into the shortcut or the return link. */
 export function evidenceCoverageJourney(hash:string,allowedJurisdictions:readonly string[],rows:readonly AnalyticalRow[]):CoverageJourney|null{
   const scope=coverageJourneyScope(hash,allowedJurisdictions);
-  if(!scope)return null;
+  if(!scope||!readEvidenceRepositoryScope(hash))return null;
   const table=[...scope.state.keys()].some(key=>tableControls[scope.owner].has(key))
     ?appliedPublishedTable(hash,scope.owner,rows):new URLSearchParams();
   const pending=new Map(table);
@@ -105,9 +106,9 @@ export function evidenceCoverageJourney(hash:string,allowedJurisdictions:readonl
   if(pending.size)retained.push(new URLSearchParams([...pending]).toString());
   if(scope.mode==='coverage'){
     if(scope.owner==='sources')retained.push('at-view=sources');
-    return {action:'return',owner:scope.owner,table,href:'#/evidence'+(retained.length?'?'+retained.join('&'):'')};
+    return {action:'return',owner:scope.owner,table,href:carryEvidenceRepositoryScope('#/evidence'+(retained.length?'?'+retained.join('&'):''),hash)};
   }
-  return {action:'inspect',owner:scope.owner,table,href:'#/evidence?'+[...retained,'at-view=coverage',coverageReturnKey+'='+scope.owner].join('&')};
+  return {action:'inspect',owner:scope.owner,table,href:carryEvidenceRepositoryScope('#/evidence?'+[...retained,'at-view=coverage',coverageReturnKey+'='+scope.owner].join('&'),hash)};
 }
 export function readEvidenceView(hash:string):EvidenceView{
   const view=params(hash).get('at-view');
@@ -136,19 +137,18 @@ export function evidenceViewHref(route:Route,hash:string,view:EvidenceView,lead=
     if(lead)scoped.set('at-coverage-gap',lead);
     if(returning)scoped.set(coverageReturnKey,returning.owner);
   }
-  return target.split('?',2)[0]+(scoped.size?'?'+scoped.toString():'');
+  return carryEvidenceRepositoryScope(target.split('?',2)[0]+(scoped.size?'?'+scoped.toString():''),hash);
 }
 const releaseSources=(release:Release)=>new Map(release.sources.map(source=>[source.id,source]));
-const dateOf=(claim:Claim)=>claim.date??claim.corporateProfile?.date??null;
 const dateBasis=(claim:Claim)=>claim.date?'Record date':claim.corporateProfile?.date?'Corporate documented date':null;
 const precision=(date:string|null)=>date===null?null:date.length===4?'Year':date.length===7?'Month':'Day';
 
-export function canonicalFindingRows(release:Release,route:Route,visible:readonly Claim[],geography=''):AnalyticalRow[]{
+export function canonicalFindingRows(release:Release,route:Route,visible:readonly Claim[],geography='',scopeHash=''):AnalyticalRow[]{
   const sources=releaseSources(release);
   return visible.flatMap(claim=>{
     const source=sources.get(claim.sourceId);
     if(!source)return [];
-    const date=dateOf(claim);
+    const date=evidenceRecordDate(claim);
     return [{
       id:claim.id,
       cells:{
@@ -157,12 +157,12 @@ export function canonicalFindingRows(release:Release,route:Route,visible:readonl
         status:'Documented in pinned release',publisher:source.publisher,source_class:accessLabels[source.accessMethod],
         locator:claim.locator,source_id:source.id,original_id:claim.originalId,
       },
-      detail:{href:dashboardRouteHref({...route,record:claim.id},geography),label:'Read source record '+claim.id,openerKey:'analytics:'+claim.id},
+      detail:{href:carryEvidenceRepositoryScope(dashboardRouteHref({...route,record:claim.id},geography),scopeHash),label:'Read source record '+claim.id,openerKey:'analytics:'+claim.id},
     }];
   });
 }
 
-export function canonicalSourceRows(release:Release,route:Route,visible:readonly Claim[]):AnalyticalRow[]{
+export function canonicalSourceRows(release:Release,route:Route,visible:readonly Claim[],scopeHash=''):AnalyticalRow[]{
   const linked=new Map<string,Claim[]>();
   for(const claim of visible){
     const same=linked.get(claim.sourceId);
@@ -179,7 +179,7 @@ export function canonicalSourceRows(release:Release,route:Route,visible:readonly
         findings:records.length,retrieved_at:source.retrievedAt,rights:'Link only',
         source_id:source.id,first_locator:ref.locator,original_sha256:source.sha256,
       },
-      detail:{href:routeHref({...route,record:ref.id})+'&at-view=sources',
+      detail:{href:carryEvidenceRepositoryScope(routeHref({...route,record:ref.id})+'&at-view=sources',scopeHash),
         label:'Open one qualifying finding for '+source.title,openerKey:'analytics:source:'+source.id},
     }];
   });
