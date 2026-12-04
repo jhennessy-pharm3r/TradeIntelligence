@@ -1,5 +1,7 @@
 # Stago-only client readiness — owner-directed implementation guide
 
+**Owner-approved integrated client design — 2026-12-04:** [STAGO_CLIENT_DESIGN.md](STAGO_CLIENT_DESIGN.md) is the binding client UX, navigation, relationship graph, map, drill-through and plain-language explanation baseline. Implement the six connected workspaces incrementally on the existing application and Product 360 evidence model. This is functional delivery, not optional cosmetic work. Continue P0 worldwide portfolio and material evidence acquisition in parallel; all source, scope, rights, independent-review and release gates remain mandatory.
+
 **Owner direction:** 2026-12-04, following the full application and data review. The owner explicitly requires Stago-specific products only and instructs that unrelated products be ignored for this app. This document controls client-visible scope and next delivery priorities over conflicting older general-market requirements. All existing evidence, source-rights, security, independent-review, and release gates remain mandatory.
 
 **Repository:** [TradeIntelligence](https://github.com/jhennessy-pharm3r/TradeIntelligence) · [Live application](https://jhennessy-pharm3r.github.io/TradeIntelligence/) · [Issue #1](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1).

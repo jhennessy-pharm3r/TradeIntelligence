@@ -4,6 +4,7 @@ import {parseRoute,type Claim,type Release,type Route} from './model';
 import {dashboardRouteHref} from './dashboard-route';
 import {useAnalyticalHash,carryAnalysisParams} from './analytics/AnalyticalTable';
 import './enterprise-dashboard.css';
+import {ProductNetwork} from './ProductNetwork';
 
 type Props={route:Route;release:Release;visible:Claim[];geography?:string;table?:ReactNode;atlas?:ReactNode;analysis?:ReactNode};
 
@@ -75,6 +76,7 @@ export function EnterpriseDashboard({route,release,visible,geography='',table,at
         </a>
       </li>)}</ul>
     </section>:<div className="dash-stats">{model.metrics.map(metric=><MetricCard key={metric.id} metric={metric}/>)}</div>}
+    {(route.page==='overview'||route.page==='products')&&<ProductNetwork release={release} route={route}/>}
     <div className={'dash-grid'+(!model.chart?' dash-grid-single':'')}>
       {model.chart&&<Bars key={model.chart.id} chart={model.chart} geography={geography}/>}
       {model.checks?.length?<section className="dash-card" aria-label={route.page==='overview'?'Decisions to investigate':'Evidence decision matrix'}>
