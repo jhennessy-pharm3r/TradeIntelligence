@@ -1,5 +1,11 @@
 # Current status — 2026-12-03 commercial integration
 
+## December 4, 14:29 UTC — Facilities & Operations is verified live on Pages
+
+The current public demo serves `fc14ce19a6dc3ebedf28a439539152257fe799a8` / manifest `e8ac8a701c44116dabdc4df8e77f6500a88c8c9c034ecc025b7a686c4b3e0250`. [Exact stage](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47353209502) and [actual deployment plus live vector map](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47353873543) passed. Verified all six published assets, five retired 404s and six actual Chromium desktop/mobile journeys through Facilities, FDA filing evidence, Atlas and native Back. Dedicated navigation reuses existing records; does not establish operating-site completeness. Public demo, not final physical-device/manual AT/client acceptance.
+
+Next: reviewed startup weight reduction and DSRV filing-reference work are merged on `0edf99ee…` but await exact combined main Quality, stage, deployment and actual verification. Scoped Product 360 no-result guidance is separate after a reviewed integration with the DSRV change. See the [operational tracker](NEXT_PHASE_STATUS.md).
+
 ## December 4, 14:05 UTC — Stago-only demo verified on actual Pages
 
 The current public runtime is `3c09b900d3fe67b93f2f436f746d45ed154d576d`, manifest `8ffd26b14ad48c14b03111a5c9e9f2e5e94f38fae35c89e1b539abdaac7717aa`. [Publication 47349741220](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47349741220) and actual hosted map checks passed. Independent HTTPS confirmed all six hashed assets, five 404s for retired data, working Product 360 and contextual customs evidence at 320px and 1440px, no browser errors, and the exact Stage/Pages archive match. All six runtime assets total 4,056,340 bytes versus 15,802,656 previously; this is package size, not page speed. Canonical data remains 122 findings, 50 sources, 37 original-byte records.
