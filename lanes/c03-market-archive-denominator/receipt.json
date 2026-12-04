@@ -1,0 +1,75 @@
+{
+  "schema_version": "c03-market-archive-denominator.1",
+  "upstream_commit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+  "input_sha256": {
+    "historicalProjection": "9e96f42d4d4ec66c815babb5d987b8e1b449a9d82887002a421b4a8ac1427945",
+    "upstreamCoverageMetadata": "17cd21a99abd66aa5c0ce48f2bb68cbaa13437802f12949f221c13a7f6d69379",
+    "market-index.json": "5d31c553589d74a400e727d5e73f8a3bb08b5c5d345204d69a39d1c1ee768bd3",
+    "market-2026-08.json": "067c5b5510896cd31ec903baed14593abb1bee9d3d9a41ab76a5541c39bd65b6",
+    "market-2026-09.json": "47e242a67249cf0b8a4ffac44ae30eb9f1b7da05dbb9ea983d3851045c8e7889",
+    "market-2026-10.json": "49111e4a9117fcb7ecbe812c38aa1bbbea7f1cedd239245688f89c0183210704"
+  },
+  "market_fda_industry_prefixes": [
+    "55",
+    "56",
+    "57",
+    "60–66"
+  ],
+  "archive_months": [
+    {
+      "archive_month": "2026-08",
+      "matched_reported_members": 5,
+      "shared_upstream_all_industry_rows_reported_scanned": 14982299,
+      "market_group_bins": 32417,
+      "market_weighted_occurrences": 114718,
+      "historical_selected_manufacturer_group_bins": 26,
+      "historical_selected_manufacturer_weighted_occurrences": 61,
+      "historical_separate_manufacturer_name_review_occurrences": 6,
+      "market_weighted_occurrences_at_selected_manufacturer_feis": 0,
+      "historical_selected_manufacturer_occurrences_in_market_prefix_scope": 0
+    },
+    {
+      "archive_month": "2026-09",
+      "matched_reported_members": 4,
+      "shared_upstream_all_industry_rows_reported_scanned": 12173907,
+      "market_group_bins": 25080,
+      "market_weighted_occurrences": 87729,
+      "historical_selected_manufacturer_group_bins": 22,
+      "historical_selected_manufacturer_weighted_occurrences": 51,
+      "historical_separate_manufacturer_name_review_occurrences": 7,
+      "market_weighted_occurrences_at_selected_manufacturer_feis": 0,
+      "historical_selected_manufacturer_occurrences_in_market_prefix_scope": 0
+    },
+    {
+      "archive_month": "2026-10",
+      "matched_reported_members": 4,
+      "shared_upstream_all_industry_rows_reported_scanned": 12883298,
+      "market_group_bins": 25378,
+      "market_weighted_occurrences": 89155,
+      "historical_selected_manufacturer_group_bins": 16,
+      "historical_selected_manufacturer_weighted_occurrences": 41,
+      "historical_separate_manufacturer_name_review_occurrences": 1,
+      "market_weighted_occurrences_at_selected_manufacturer_feis": 0,
+      "historical_selected_manufacturer_occurrences_in_market_prefix_scope": 0
+    }
+  ],
+  "totals": {
+    "matched_reported_members": 13,
+    "shared_upstream_all_industry_rows_reported_scanned": 40039504,
+    "market_group_bins": 82875,
+    "market_weighted_occurrences": 291602,
+    "historical_selected_manufacturer_group_bins": 64,
+    "historical_selected_manufacturer_weighted_occurrences": 153,
+    "historical_separate_manufacturer_name_review_occurrences": 14,
+    "market_weighted_occurrences_at_selected_manufacturer_feis": 0,
+    "historical_selected_manufacturer_occurrences_in_market_prefix_scope": 0
+  },
+  "independent_original_archives_replayed": false,
+  "historical_filer_role_occurrences": null,
+  "limits": [
+    "Same reported member name, compressed and uncompressed fingerprints, CRC and row count; original FDA bytes were not independently replayed.",
+    "Shared all-industry denominator is counted once at archive-occurrence grain. Selected Market and historical projections are differently filtered; do not add them to create a new Market or company population.",
+    "No overlap observed at the selected manufacturer FEIs and Market prefix scope in these three reviewed upstream months. Not company or industry absence, unique shipments, product identity, ownership, a customs classification, or legal origin.",
+    "Manufacturer name-review counts remain a different tier. A source's zero filer-name-review candidates is not a verified count of importers or filer activity."
+  ]
+}
