@@ -12,6 +12,8 @@
 .frame.app-shell .rail .wordmark{margin:0 0 24px;padding:0 3px;color:var(--app-rail-text);font-size:21px}
 .frame.app-shell .rail .wordmark small{color:var(--app-rail-muted);font-size:8px}
 .frame.app-shell .rail .brand-icon{background:#39776c;color:#fff;flex:none}
+.app-rail-shortcuts{display:contents}
+.app-rail-shortcuts>button{display:none}
 .frame.app-shell .rail nav{display:grid;gap:4px}
 .frame.app-shell .rail nav a{min-width:0;min-height:37px;color:var(--app-rail-text);background:transparent;border-radius:7px;padding:8px 11px;font-size:13px;font-weight:550;line-height:1.35}
 .frame.app-shell .rail nav a:hover{background:#ffffff16}
@@ -58,7 +60,16 @@
   .frame.app-shell .rail .wordmark{margin:0;padding:0;gap:7px;font-size:17px}
   .frame.app-shell .rail .wordmark small{font-size:7px;letter-spacing:.06em}
   .frame.app-shell .rail .brand-icon{width:28px;height:28px;flex:0 0 28px}
-  .frame.app-shell .rail nav{grid-column:1/-1;display:flex;overflow-x:auto;scrollbar-width:thin;min-width:0;padding:2px 2px 5px;gap:5px}
+  .frame.app-shell .app-rail-shortcuts{display:grid;grid-template-columns:24px minmax(0,1fr) 24px;grid-column:1/-1;align-items:start;margin-inline:-8px}
+  .frame.app-shell .app-rail-shortcuts>button{display:grid;place-items:center;min-width:24px;height:36px;margin-top:2px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--app-rail-text);font-size:23px;font-weight:650;line-height:1;cursor:pointer}
+  .frame.app-shell .rail .app-rail-shortcuts>nav{grid-column:2;grid-row:1}
+  .frame.app-shell .app-rail-shortcuts>button:first-child{grid-column:1;grid-row:1}
+  .frame.app-shell .app-rail-shortcuts>button:last-child{grid-column:3;grid-row:1}
+  .frame.app-shell .app-rail-shortcuts>button:hover:not([aria-disabled=true]){background:#ffffff16}
+  .frame.app-shell .app-rail-shortcuts>button[aria-disabled=true]{opacity:.4;cursor:default}
+  .frame.app-shell .app-rail-shortcuts>button[aria-disabled=true]:not(:focus){visibility:hidden}
+  .frame.app-shell .app-rail-shortcuts>button:focus-visible{outline:2px solid #f5c9b5;outline-offset:-2px}
+  .frame.app-shell .rail nav{display:flex;overflow-x:auto;scrollbar-width:thin;min-width:0;padding:2px 2px 5px;gap:5px}
   .frame.app-shell .rail nav a{flex:none;white-space:nowrap;background:#36575c;padding:8px 10px;min-height:36px;font-size:12px}
   .frame.app-shell .rail nav a[aria-current]{box-shadow:inset 0 -3px #a6d9c6}
   .frame.app-shell .app-nav-group,.frame.app-shell .rail-note{display:none}
