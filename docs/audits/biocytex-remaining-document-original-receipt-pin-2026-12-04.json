@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "acquisitionCommit": "e996bd4dc4514bca27b29d4dbc15725528afb49e",
+  "run": 47394786308,
+  "artifact": 15871783104,
+  "zipBytes": 9260,
+  "zipSha256": "ab2d099f48aa5c450da0c695ac41f007458bb1d93c56607ca8cf8084ecec672d",
+  "zipCrc": "passed",
+  "receiptMember": "biocytex-remaining-document-receipt.json",
+  "receiptBytes": 85489,
+  "receiptSha256": "a49657d85c93a93fecff86c3fda609a784b271e26a1ab601b35c8746225596ce",
+  "receiptGitBlob": "370a7001600f6c4decfe1b46eff478ffbc4d1809",
+  "scope": "99 additional original publisher PDF responses; 98 distinct new fingerprints. Full 119 URL inventory acquired, 117 distinct fingerprints across both batches. Page-context and rights held; no runtime admission."
+}
