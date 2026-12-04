@@ -15,7 +15,7 @@ for(const width of [320,1440])test('Network uses one existing graph, scoped keyb
   await page.goto('/'+origin);
   const exactNav=page.getByRole('navigation',{name:'Main navigation',exact:true});
   const opener=exactNav.getByRole('link',{name:'Global network',exact:true});
-  const heading=page.getByRole('heading',{name:'Global network',exact:true,level:1});
+  const heading=page.getByRole('heading',{name:'Global knowledge graph',exact:true,level:1});
   const graph=page.getByRole('region',{name:'Explore the Stago evidence network',exact:true});
   const field=page.getByLabel('Search published evidence');
   const jurisdictions=page.getByLabel('Evidence jurisdiction');
@@ -61,7 +61,7 @@ for(const width of [320,1440])test('Network uses one existing graph, scoped keyb
   await page.goBack();
   await expect(page).toHaveURL('/'+origin);
   await expect(page.getByRole('heading',{name:'Facilities & Operations',level:1})).toBeVisible();
-  await expect(exactNav.getByRole('link',{name:'Facilities & Operations',exact:true})).toHaveAttribute('aria-current','page');
+  await expect(page.locator('.app-more nav a[aria-current]')).toHaveText('Facilities & Operations');
   await page.goForward();
   await expect(page).toHaveURL('/'+scoped);
   await expect(graph).toBeVisible();
@@ -92,7 +92,7 @@ for(const width of [320,1440])test('Network deep-link errors show no broad graph
     '#/global-network/subroute?q=secret-not-for-display',
   ]){
     await page.goto('/'+hash);
-    await expect(page.getByRole('heading',{name:'Global network',exact:true,level:1})).toBeVisible();
+    await expect(page.getByRole('heading',{name:'Global knowledge graph',exact:true,level:1})).toBeVisible();
     await expect(page.getByRole('alert')).toContainText('No network records are shown.');
     await expect(graph).toHaveCount(0);
     await expect(page.getByRole('search')).toHaveCount(0);
@@ -101,7 +101,7 @@ for(const width of [320,1440])test('Network deep-link errors show no broad graph
   expect(dataRequests).toEqual([]);
   await page.getByRole('link',{name:'Reset network filters',exact:true}).press('Enter');
   await expect(page).toHaveURL('/#/global-network');
-  await expect(page.getByRole('heading',{name:'Global network',exact:true,level:1})).toBeFocused();
+  await expect(page.getByRole('heading',{name:'Global knowledge graph',exact:true,level:1})).toBeFocused();
   await expect(graph).toBeVisible();
   expect(dataRequests).toEqual(['/data/release.json']);
   for(const [route,title] of [
@@ -127,7 +127,7 @@ test('compact picker opens one scoped Network workspace from Products without it
   await page.goto('/#/products?q=K000528&country=US');
   await page.locator('[data-public-workspace-picker]').selectOption('global-network');
   await expect(page).toHaveURL('/#/global-network?q=K000528&country=US');
-  await expect(page.getByRole('heading',{name:'Global network',level:1})).toBeFocused();
+  await expect(page.getByRole('heading',{name:'Global knowledge graph',level:1})).toBeFocused();
   await page.goBack();
   await expect(page).toHaveURL('/#/products?q=K000528&country=US');
   await expect(page.getByLabel('Search published evidence')).toHaveValue('K000528');
