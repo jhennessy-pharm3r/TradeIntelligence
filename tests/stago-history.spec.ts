@@ -453,3 +453,49 @@ for(const width of [320,1440])test('refusal table controls cannot broaden siblin
   expect(await downloadBytes()).toBe(stored);
  }
 });
+
+for(const width of [320,1440])test('manufacturer and month coverage stays in the existing archive disclosure '+width,async({page,context})=>{
+ await page.setViewportSize({width,height:900});
+ const outbound:string[]=[];
+ await context.route('**/*',r=>{
+  const url=new URL(r.request().url());if(url.hostname==='127.0.0.1')return r.continue();
+  outbound.push(url.href);return r.abort();
+ });
+ await page.goto('/#/trade');
+ const h=page.getByRole('region',{name:'Historical FDA activity — reported manufacturer identities'});
+ const summary=h.getByText('Source coverage and duplicate reconciliation',{exact:true});
+ const passage=h.getByTestId('history-fei-month-scope');
+ const fei=h.getByLabel('Reported manufacturer FEI',{exact:true});
+ const month=h.getByLabel('Source archive month',{exact:true});
+ await expect(passage).toBeHidden();
+ await summary.press('Enter');
+ await expect(passage).toContainText('1,310 selected pairs: 594 with retained rows, 686 with no retained row in the reviewed selection, and 30 unknown');
+ await expect(passage.getByRole('link',{name:'coverage method'})).toHaveAttribute('href',/50966a67.*archive-role-month-reconciliation/);
+ await fei.selectOption('2245451');
+ await month.selectOption('2016-01');
+ await expect(passage).toContainText('1 selected pair: 1 with retained rows, 0 with no retained row in the reviewed selection, and 0 unknown');
+ const before=await passage.innerText();
+ await h.getByLabel('Reported origin',{exact:true}).selectOption('FR');
+ await expect(passage).toHaveText(before);
+ for(const label of ['FDA commodity code','FDA disposition']){
+  const control=h.getByLabel(label,{exact:true});
+  await control.selectOption({index:1});
+  await expect(passage).toHaveText(before);
+ }
+ await expect(passage).toContainText('uses date and manufacturer only');
+ await month.selectOption('2016-02');
+ await expect(passage).toContainText('0 with retained rows, 1 with no retained row in the reviewed selection, and 0 unknown');
+ await month.selectOption('2026-11');
+ await expect(passage).toContainText('The selected pair is unknown');
+ await expect(passage).not.toContainText(/0 with|reviewed selection/);
+ await expect(h.getByRole('button',{name:'Export rows and coverage (JSON)'})).toBeDisabled();
+ await page.goBack();
+ await expect(passage).toContainText('1 with no retained row in the reviewed selection');
+ await page.goForward();
+ await expect(passage).toContainText('The selected pair is unknown');
+ await page.goto('/#/trade?at-stago-history-origin=US?bogus&at-stago-history-origin=FR');
+ await expect(h.getByRole('status',{name:'Selected archive coverage'})).toContainText('not a reviewed zero');
+ await expect(passage).toHaveCount(0);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ expect(outbound).toEqual([]);
+});
