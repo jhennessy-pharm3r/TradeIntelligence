@@ -51,6 +51,8 @@
   .analytical-scroll tr {border:1px solid var(--at-line);border-radius:.5rem;margin-block-end:.55rem;padding:.35rem .55rem}
   .analytical-scroll tbody :is(th,td) {border:0;padding:.24rem .2rem}
   .analytical-scroll tbody td {display:grid;grid-template-columns:minmax(0,6.4rem) minmax(0,1fr);gap:.5rem}
+  /* Lend space to ten-digit FEIs on narrow cards; other cells keep their label track. */
+  .analytical-scroll tbody td.analytical-fixed-fei {grid-template-columns:minmax(0,min(6.4rem,46%)) minmax(0,1fr)}
   .analytical-scroll tbody td .analytical-field-label {display:block;color:var(--at-muted);font-size:.77rem;font-weight:650}
 }
 

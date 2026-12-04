@@ -130,7 +130,8 @@ export function AnalyticalTable({id,title,rows,columns,scope,facets=noFacets,emp
             const content=<><span className="analytical-field-label">{c.label}</span>
               {i===0&&row.detail?<a href={carryAnalysisParams(row.detail.href,hash,id)}
                 aria-label={row.detail.label} data-finding-opener={row.detail.openerKey}>{displayed}</a>:<span>{displayed}</span>}</>;
-            return i===0?<th role="rowheader" scope="row" key={c.key}>{content}</th>:<td role="cell" key={c.key}>{content}</td>;
+            const fixedFei=(c.key==='fei'||c.key==='manufacturerFei')&&/^\d{10}$/.test(displayed);
+            return i===0?<th role="rowheader" scope="row" key={c.key}>{content}</th>:<td role="cell" key={c.key} className={fixedFei?'analytical-fixed-fei':undefined}>{content}</td>;
           })}
         </tr>)}</tbody>
       </table>
