@@ -38,8 +38,9 @@ export function AnalyticalTable({id,title,rows,columns,scope,facets=noFacets,emp
   const hash=pendingHash&&pendingHash===getHash()?pendingHash:observedHash;
   useEffect(()=>{if(pendingHash===observedHash)setPendingHash('');},[observedHash,pendingHash]);
   const available=useMemo(()=>analyticalFacets(rows,facets),[rows,facets]);
-  const view=parseAnalysisView(hash,id,columns,available);
-  const selection=analyticalSelection(rows,columns,view);
+  // An unsubmitted search draft does not change the committed table view.
+  const view=useMemo(()=>parseAnalysisView(hash,id,columns,available),[hash,id,columns,available]);
+  const selection=useMemo(()=>analyticalSelection(rows,columns,view),[rows,columns,view]);
   const shown=columns.filter(c=>view.visible.includes(c.key));
   const [draft,setDraft]=useState(view.search);
   useEffect(()=>setDraft(view.search),[view.search]);
