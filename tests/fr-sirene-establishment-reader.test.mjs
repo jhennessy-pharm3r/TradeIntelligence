@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
-import {evidenceExportRows} from '../src/evidence-export.ts';
+import {evidenceExportCsv,evidenceExportJson,evidenceExportRows} from '../src/evidence-export.ts';
 import {frSireneEvidence,frSireneEvidenceMode} from '../src/fr-sirene-establishments.ts';
 import {parseRoute,selectClaims,validateRelease} from '../src/model.ts';
 
@@ -125,7 +125,7 @@ test('the BIOCYTEX reader uses only the allowlisted registry projection and neve
   });
   assert.deepEqual(frSireneAdditionalLegalUnits,[
     {siren:'347897985',legalName:'BIOCYTEX'},{siren:'304578438',legalName:'AGRO BIO'},
-    {siren:'841025711',legalName:'STAGO BIOCARE'},
+    {siren:'841025711',legalName:'STAGO BIOCARE'},{siren:'808514277',legalName:'HOLDING GROUPE DIAGNOSTIC'},
   ]);
   assert.doesNotMatch(JSON.stringify(projection),/registeredMunicipality|ALLAUCH|MARSEILLE|search\?q=/);
   const all=frSireneReaderEvidence({...route,q:legalUnit.siren});
@@ -245,4 +245,60 @@ test('STAGO BIOCARE is one exact France-scoped administrative seat, not a canoni
   assert.equal(frSireneReaderEvidence(route).rows.length,13);
   assert.equal(frSireneReaderEvidence({...route,q:'347897985'}).rows.length,3);
   assert.equal(frSireneReaderEvidence({...route,q:'304578438'}).rows.length,2);
+});
+
+test('HOLDING GROUPE DIAGNOSTIC projects only its reviewed complete administrative seat and no canonical or geographic record',async()=>{
+  const audit=JSON.parse(load('../lanes/c02-fr-legal-admin-denominator/receipt.json'));
+  const projection=JSON.parse(load('../src/fr-sirene-hgd.runtime.json'));
+  const {frSireneReaderEvidence,frSireneAdditionalLegalUnits}=await import('../src/fr-sirene-establishments.ts');
+  const siren='808514277',siret='80851427700017',name='HOLDING GROUPE DIAGNOSTIC';
+  const unit=audit.units.find(x=>x.siren===siren);
+  assert.equal(unit.legalNameAsFiled,name);
+  assert.equal(unit.publicDiffusionCode,'O');
+  assert.equal(unit.opposition_diffusion_commerciale,true);
+  assert.deepEqual(unit.denominator,{sourceReportedEstablishmentRecords:1,sourceReportedOpenEstablishmentRecords:1,
+    exactRecordsChecked:1,exactOpenRecordsChecked:1,exactClosedRecordsChecked:0,additionalExactKeysUnresolved:0,status:'complete'});
+  const [record]=unit.establishments;
+  assert.equal(record.siret,siret);
+  assert.equal(record.keyDisposition,'new-exact-key');
+  assert.equal(record.registryRoleAtCapture,'registered-seat');
+  assert.equal(record.publicDiffusionCode,'O');
+  assert.deepEqual(projection,{
+    schemaVersion:1,capturedOnUtc:audit.captureDateUtc,dataset:audit.dataset,licenceUrl:audit.licence,apiAccessTerms:audit.apiAccessTerms,
+    establishmentUpdateTimestampFromMatchingRecords:record.establishmentUpdateTimestampFromMatchingRecord,
+    legalUnit:{siren,name,registryEstablishments:unit.denominator.sourceReportedEstablishmentRecords,
+      administrativelyOpen:unit.denominator.exactOpenRecordsChecked,administrativelyClosed:unit.denominator.exactClosedRecordsChecked,
+      opposition_diffusion_commerciale:true,updateFieldsAsSupplied:unit.legalUnitSourceUpdateFieldsAsSupplied},
+    establishments:[{siret,registryRole:'seat',registryCreationDate:record.registryCreationDate,administrativeState:record.administrativeState,
+      registryClosureDate:record.registryClosureDate}],
+    originals:audit.originals.filter(x=>[siren,siret].includes(x.selector)).map(({selector,locator,bytes,sha256})=>({requestKey:selector,locator,bytes,sha256})),
+  });
+  assert.doesNotMatch(JSON.stringify(projection),/401011168|511603987|989844345|search\?q=|registeredMunicipality|geocodes|activityCode|address/i);
+  assert.equal(frSireneAdditionalLegalUnits.filter(x=>x.siren===siren).length,1);
+  for(const q of [siren,siret,name,' '+name.toLowerCase()+' ']){
+    const view=frSireneReaderEvidence({...route,q});
+    assert.equal(view.scope,'exact-keys');
+    assert.deepEqual(view.legalUnit,{siren,legalName:name});
+    assert.deepEqual([view.totals.total,view.totals.open,view.totals.closed],[1,1,0]);
+    assert.deepEqual(view.rows.map(({row,snapshot})=>[row.siret,row.registryType,row.registryMunicipalityLabel,row.registryCreationDate,snapshot.state,snapshot.closureDate]),
+      [[siret,'registered_seat','','2014-12-12','A',null]]);
+    assert.equal(view.rows[0].row.activityCode,undefined);
+    assert.equal(view.rows[0].source.url,undefined);
+    assert.equal(view.unitSource.url,undefined);
+    assert.equal(view.unitSource.sha256,projection.originals[0].sha256);
+    assert.equal(view.rows[0].source.sha256,projection.originals[1].sha256);
+    assert.deepEqual(view.totals.legalUnitSourceFields,{...unit.legalUnitSourceUpdateFieldsAsSupplied,opposition_diffusion_commerciale:true});
+    assert.deepEqual(view.sources,{source:'Recherche d’entreprises API',registryProducer:'Insee',publisher:'DINUM',
+      sireneDataLicence:'Licence Ouverte 2.0',sireneDataset:audit.dataset,sireneLicenceUrl:audit.licence});
+  }
+  for(const q of ['80851427700018','8085142770001','80851427','00017','HGD','GROUP(E) DIAGNOSTIC','SIRET '+siret,'40101116800036','51160398700021','98984434500037','84102571100018'])
+    assert.ok(frSireneReaderEvidence({...route,q}).rows.every(x=>x.row.siret!==siret),q);
+  for(const x of [{jurisdiction:''},{jurisdiction:'GB'},{page:'evidence'},{record:siret}])
+    assert.equal(frSireneReaderEvidence({...route,q:siret,...x}),undefined);
+  assert.equal(frSireneReaderEvidence(route).rows.length,13);
+  assert.equal(frSireneReaderEvidence({...route,q:'841025711'}).rows.length,1);
+
+  const all=evidenceExportRows(release,{page:'evidence',q:'',jurisdiction:'',record:''});
+  for(const payload of [JSON.stringify(release),evidenceExportCsv(all),evidenceExportJson(release.releaseId,all)])
+    assert.ok(!payload.includes(siret)&&!payload.includes(projection.originals[1].sha256));
 });

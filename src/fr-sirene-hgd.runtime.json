@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "capturedOnUtc": "2026-12-04",
+  "dataset": "https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret",
+  "licenceUrl": "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0",
+  "apiAccessTerms": "https://www.data.gouv.fr/dataservices/api-recherche-dentreprises",
+  "establishmentUpdateTimestampFromMatchingRecords": null,
+  "legalUnit": {
+    "siren": "808514277",
+    "name": "HOLDING GROUPE DIAGNOSTIC",
+    "registryEstablishments": 1,
+    "administrativelyOpen": 1,
+    "administrativelyClosed": 0,
+    "opposition_diffusion_commerciale": true,
+    "updateFieldsAsSupplied": {
+      "date_mise_a_jour": "2026-12-03T09:39:54",
+      "date_mise_a_jour_insee": "2025-12-06T10:37:55",
+      "date_mise_a_jour_rne": "2026-09-25T04:02:27"
+    }
+  },
+  "establishments": [
+    {
+      "siret": "80851427700017",
+      "registryRole": "seat",
+      "registryCreationDate": "2014-12-12",
+      "administrativeState": "A",
+      "registryClosureDate": null
+    }
+  ],
+  "originals": [
+    {
+      "requestKey": "808514277",
+      "locator": "/results/0",
+      "sha256": "c78ce9196df1b0939f31371f56a7c3ba9ef2c2ce0a430439063370536155859e",
+      "bytes": 3322
+    },
+    {
+      "requestKey": "80851427700017",
+      "locator": "/results/0/matching_etablissements/0",
+      "sha256": "6da506a324ea21dbd8db85018ce6d9af28de2edd2c68901568fdc60f427b9c03",
+      "bytes": 4118
+    }
+  ]
+}
