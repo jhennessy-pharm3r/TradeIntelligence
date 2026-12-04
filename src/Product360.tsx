@@ -7,7 +7,7 @@ export function Product360({release,route}:{release:Release;route:Route}){
   const dossiers=selectProduct360(graph,route);
   if(route.page!=='products'||route.record)return null;
   if(!dossiers.length){
-    if(route.q.trim())return null;
+    if(route.q.trim())return <p className="product-analytics-note"><strong>Product 360:</strong> No exact dossier matches this search with the current filters. Check the identifier or change the filters. Matching source records may still appear below.</p>;
     return <p className="product-analytics-note"><strong>Product 360:</strong> Enter an exact catalogue REF, FDA application number, primary DI, registration identifier, listing reference token or FEI in the page search to follow its source records. Different identifiers are not assumed to represent the same product.</p>;
   }
   return <section className="ledger" aria-label="Product 360 source dossier">

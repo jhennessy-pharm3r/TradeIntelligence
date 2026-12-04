@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import release from '../public/data/release.json' with {type:'json'};
 import {buildProduct360} from '../src/product-360.ts';
-import {networkScope,networkNeighbors,dossierHref,relationshipMeaning,nodeGroup} from '../src/product-network.ts';
+import {networkScope,networkNeighbors,dossierHref,relationshipMeaning,nodeGroup,readNetworkFilters} from '../src/product-network.ts';
 
 test('client network is a projection of admitted Product 360 nodes and edges',()=>{
   const graph=buildProduct360(release);
@@ -34,4 +34,16 @@ test('source jurisdiction, search and exact dossier navigation retain evidence b
   assert.equal(networkScope(g,{q:'__not_a_real_record__',jurisdiction:''}).nodes.length,0);
   assert.equal(networkScope(g,{q:'K000528',jurisdiction:'CA'}).nodes.length,0);
   assert.equal(nodeGroup['listing-ref'],'catalogue');
+});
+
+test('the network reads one exact scope without repairing malformed fragments',()=>{
+  const read=hash=>readNetworkFilters(hash,['US','CA','VN']);
+  assert.deepEqual(read('#/overview'),{q:'',jurisdiction:''});
+  assert.deepEqual(read('#/overview?q=DEN180017&country=US&at-chart-unrelated=anything'),{q:'DEN180017',jurisdiction:'US'});
+  assert.deepEqual(read('#/overview?%71=A%3FB+test&countr%79=CA'),{q:'A?B test',jurisdiction:'CA'});
+  for(const fragment of ['country=US&country=CA','country=US&countr%79=US','country=ZZ','country=XX',
+    'country=us','country=US%20','country=','country','COUNTRY=US','q=DEN180017&q=other','q=DEN180017?',
+    'q%=DEN180017','q=DEN180017?&country=CA','country=US?&country=CA','q=%FF','q=%','q=%00DEN180017','q=+', 'q='+('X'.repeat(161))]){
+    assert.equal(read('#/overview?'+fragment),null,fragment);
+  }
 });

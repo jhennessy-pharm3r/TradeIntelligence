@@ -103,6 +103,37 @@ export const relationshipMeaning:Record<LinkKind,readonly [string,string]>={
   ]
 };
 
+export type NetworkFilters=Pick<Route,'q'|'jurisdiction'>;
+
+/** Read only the network's own scope from the untouched fragment. The shared
+ * dashboard route is intentionally unchanged. Reject ambiguity rather than
+ * accepting a first value, a repaired value, or an unscoped fallback. */
+export function readNetworkFilters(hash:string,allowedJurisdictions:readonly string[]):NetworkFilters|null{
+  const queryStart=hash.indexOf('?');
+  const query=queryStart<0?'':hash.slice(queryStart+1);
+  if(query.includes('?')||query.includes('#'))return null;
+  const values:Partial<Record<'q'|'country',string>>={};
+  const decode=(part:string)=>decodeURIComponent(part.replace(/\+/g,' '));
+  for(const parameter of query.split('&')){
+    const equals=parameter.indexOf('=');
+    const rawKey=equals<0?parameter:parameter.slice(0,equals);
+    let key:string;
+    try{key=decode(rawKey);}catch{return null;}
+    if(key!=='q'&&key!=='country'){
+      // A mistyped case variant must not silently mean "no filter".
+      if(/^(?:q|country)$/i.test(key))return null;
+      continue;
+    }
+    if(equals<0||Object.hasOwn(values,key))return null;
+    try{values[key]=decode(parameter.slice(equals+1));}catch{return null;}
+  }
+  const q=values.q?.trim()??'';
+  if(values.q!==undefined&&(!q||q.length>160||/[\x00-\x1f\x7f]/.test(values.q)))return null;
+  const jurisdiction=values.country??'';
+  if(values.country!==undefined&&(!/^[A-Z]{2}$/.test(jurisdiction)||!allowedJurisdictions.includes(jurisdiction)))return null;
+  return {q,jurisdiction};
+}
+
 /** A read-only view of the existing admitted graph. Source scope is not a
  * destination or a legal applicability filter. Include a jurisdiction-neutral
  * catalogue dossier only when it has an admitted neighbor in that jurisdiction. */
