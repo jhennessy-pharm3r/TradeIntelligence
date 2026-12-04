@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "capturedOnUtc": "2026-12-04",
+  "publisher": "Insee Sirene, via DINUM",
+  "dataset": "https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret",
+  "licence": "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0",
+  "apiAccessTerms": "https://www.data.gouv.fr/dataservices/api-recherche-dentreprises",
+  "apiFieldDefinitions": "https://github.com/annuaire-entreprises-data-gouv-fr/search-api/blob/8141d574062152883fa19f008c472f5f39c0596c/app/doc/open-api.yml#L1696-L1775",
+  "apiIndexUpdateCode": "https://github.com/annuaire-entreprises-data-gouv-fr/search-infra/blob/654f1eece7703a730ab42550c507ec3a1d14002c/workflows/data_pipelines/elasticsearch/process_unites_legales.py#L271-L288",
+  "rneProspectingRule": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000005634379/LEGISCTA000046069662/",
+  "legalUnit": {
+    "siren": "844852087",
+    "legalName": "STAGO HEALTHCARE",
+    "registryCreationDate": "2018-12-19",
+    "administrativeState": "A",
+    "registryEstablishments": 1,
+    "administrativelyOpen": 1,
+    "administrativelyClosed": 0,
+    "publicDiffusionCode": "O",
+    "opposition_diffusion_commerciale": false,
+    "updateFieldsAsSupplied": {
+      "date_mise_a_jour": "2026-12-03T10:25:03",
+      "date_mise_a_jour_insee": "2025-12-06T10:42:35",
+      "date_mise_a_jour_rne": "2026-09-25T23:04:20"
+    }
+  },
+  "establishmentUpdateTimestampFromMatchingRecord": null,
+  "coverage": {
+    "sourceReported": 1,
+    "exactChecked": 1,
+    "unresolved": 0,
+    "existingExactKeys": 0,
+    "newExactKeys": 1
+  },
+  "establishments": [
+    {
+      "siret": "84485208700015",
+      "registryRole": "seat",
+      "registryCreationDate": "2018-12-19",
+      "administrativeState": "A",
+      "registryClosureDate": null,
+      "publicDiffusionCode": "O",
+      "coverageDisposition": "new-exact-key"
+    }
+  ],
+  "originals": [
+    {
+      "requestKey": "844852087",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=844852087",
+      "bytes": 3315,
+      "sha256": "01065a9d3d7ac84aef07b1d898c5d69699a5fb1ec035ccd85812eaeb9e73baeb",
+      "locator": "/results/0"
+    },
+    {
+      "requestKey": "84485208700015",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=84485208700015",
+      "bytes": 4112,
+      "sha256": "55242980a4d45a0975567e446fd13d495ec2f9fe65262940b8b53c799aedc62a",
+      "locator": "/results/0/matching_etablissements/0"
+    }
+  ]
+}
