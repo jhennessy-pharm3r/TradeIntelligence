@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "scope": "First bounded original-document replay: English-labelled kit package inserts/notices and CP068 datasheet candidates. Filename is a discovery label, not verified language or document role.",
+  "crosswalk": {
+    "path": "docs/audits/biocytex-full-detail-document-crosswalk-2026-12-04.json",
+    "gitBlob": "5187636d2688e226345ba45cdf6089a9c585459d"
+  },
+  "kitReceipt": {
+    "path": "docs/audits/biocytex-kit-detail-original-receipt-2026-12-04.json",
+    "gitBlob": "b709fdccdd1ea286af3ead44420b3436f666d983"
+  },
+  "budgetSeconds": 210,
+  "documents": [
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/T%C3%A9l%C3%A9chargements/CPB0158%20-%20Notice%20CP010%20%28ENG%29%20-%202025-05.pdf",
+      "refs": [
+        "CP010"
+      ]
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/T%C3%A9l%C3%A9chargements/Datasheet_CP068-CRP-A-Datasheet-v2026-05_0.pdf",
+      "refs": [
+        "CP068"
+      ]
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/T%C3%A9l%C3%A9chargements/EN_Package%20Insert_CP051-2023-05.pdf",
+      "refs": [
+        "CP051"
+      ]
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/T%C3%A9l%C3%A9chargements/NoticeEN-MV-TF%20Activity-7503-2023-11.pdf",
+      "refs": [
+        "7503"
+      ]
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Package%23insert%23PLATELET%23Calibrator_7011_20100901.pdf",
+      "refs": [
+        "7011"
+      ]
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Package%23insert%23PLT%23Gp%23Receptors_7004_20100501.pdf",
+      "refs": [
+        "7004"
+      ]
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Package%23insert%23RAT%23IgG%23Calibrator_CP011_20100701.pdf",
+      "refs": [
+        "CP011"
+      ]
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23CY-QUANT%23ELISA%23sCD146_7501_20150401.pdf",
+      "refs": [
+        "7501"
+      ]
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23CY-QUANT%23VASP%23P2Y12_7502_20171201.pdf",
+      "refs": [
+        "7502"
+      ]
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23HUMAN%23IgG%23Calibrator_CP010_20160301.pdf",
+      "refs": [
+        "CP010"
+      ]
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23MP-Count%23Beads%20_7804_20160401.pdf",
+      "refs": [
+        "7804"
+      ]
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23Megamix-Plus%23FSC_7802_20170401.pdf",
+      "refs": [
+        "7802"
+      ]
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23Megamix-Plus%23SSC_7803_20170401.pdf",
+      "refs": [
+        "7803"
+      ]
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23Megamix_7801_20161001.pdf",
+      "refs": [
+        "7801"
+      ]
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23PLATELET%23Calibrator_7011_20180201.pdf",
+      "refs": [
+        "7011"
+      ]
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23PLATELET%23Gp%23Screen_7008_20170401.pdf",
+      "refs": [
+        "7008"
+      ]
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23PLT%23Gp%23Receptors_7004_20181201.pdf",
+      "refs": [
+        "7004"
+      ]
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23PLT%23VASP%23P2Y12_7014_20150301.pdf",
+      "refs": [
+        "7014"
+      ]
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23REDQUANT%23PNH_7301_20181201.pdf",
+      "refs": [
+        "7301"
+      ]
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package_insert_HUMAN_IgG_Calibrator_CP010_20160301.pdf",
+      "refs": [
+        "CP010"
+      ]
+    }
+  ]
+}
