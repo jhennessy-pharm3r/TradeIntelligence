@@ -26,7 +26,7 @@ function MetricCard({metric}:{metric:DashboardMetric}){
   return <div className="dash-stat">{bits}</div>;
 }
 
-function Bars({chart,geography}:{chart:DashboardChart;geography:string}){
+export function Bars({chart,geography}:{chart:DashboardChart;geography:string}){
   const hash=useAnalyticalHash();
   const key='at-chart-'+chart.id;
   const active=new URLSearchParams(hash.split('?',2)[1]).get(key);

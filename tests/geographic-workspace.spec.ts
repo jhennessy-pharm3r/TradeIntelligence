@@ -12,7 +12,7 @@ for(const width of [320,1440]) test(`public business-address only: atlas workspa
   await expect(entry).toBeVisible();
   await context.setOffline(true);
   await entry.press('Enter');
-  const title=page.getByRole('heading',{name:'Geographic workspace',exact:true});
+  const title=page.getByRole('heading',{name:'Global atlas',exact:true});
   await expect(title).toBeFocused();
   await expect(page).toHaveURL(/at-atlas-view=workspace/);
   await expect(page.getByRole('region',{name:'Executive questions',exact:true})).toHaveCount(0);
