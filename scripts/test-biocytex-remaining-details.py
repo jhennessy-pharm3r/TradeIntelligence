@@ -53,6 +53,39 @@ class CohortTest(unittest.TestCase):
             with self.assertRaises(ValueError):m.validate_final_receipt(incorrect,m.pinned_cohort())
             partial=copy.deepcopy(report);partial["rows"][0]["sha256"]="a"*64
             with self.assertRaises(ValueError):m.validate_final_receipt(partial,m.pinned_cohort())
+    def test_reject_malformed_terminal_receipts(self):
+        report=json.loads((m.ROOT/"docs/audits/biocytex-remaining-detail-original-receipt-2026-12-04.json").read_text())
+        cohort=m.pinned_cohort()
+        invalid=[
+            lambda r:r.update(finishedAtUtc="not a timestamp"),
+            lambda r:r["rows"][0].update(retrievedAtUtc="2020-01-01T00:00:00.000Z"),
+            lambda r:r["rows"][-1].update(retrievedAtUtc="not UTC"),
+            lambda r:r["rows"][0].update(statusFields=["invented status"]),
+            lambda r:r["rows"][0].update(publisherPdfPointers=["https://example.invalid/not-a-pdf"]),
+            lambda r:r["rows"][0].update(publisherPdfPointers=["https://www.biocytex.com/not-a-pdf"]),
+        ]
+        for corrupt in invalid:
+            with self.subTest(case=invalid.index(corrupt)):
+                malformed=copy.deepcopy(report)
+                corrupt(malformed)
+                malformed["summary"]=m.summarize(malformed["rows"])
+                with self.assertRaises(ValueError):m.validate_final_receipt(malformed,cohort)
+        malformed=copy.deepcopy(report)
+        malformed.update(stopReason="publisher_rate_limit")
+        malformed["rows"][-1].update(httpStatus=429)
+        with self.assertRaises(ValueError):m.validate_final_receipt(malformed,cohort)
+
+    def test_capture_accepts_actual_terminal_held_429(self):
+        error=m.urllib.error.HTTPError("https://www.biocytex.com/",429,"rate limited",None,None)
+        with tempfile.TemporaryDirectory() as tmp, patch.object(m.time,"sleep"), patch.object(m,"fetch_before",side_effect=error) as fetch:
+            report=m.run_capture(pathlib.Path(tmp)/"receipt.json",30)
+            self.assertEqual(fetch.call_count,1)
+            self.assertEqual(report["stopReason"],"publisher_rate_limit")
+            self.assertEqual(report["rows"][0]["status"],"held_detail_unavailable")
+            self.assertEqual(report["rows"][0]["httpStatus"],429)
+            self.assertEqual(report["summary"]["unattempted"],73)
+            self.assertEqual(m.validate_final_receipt(report,m.pinned_cohort()),report["summary"])
+
     def test_validate_original_pinned_capture(self):
         report=json.loads((m.ROOT/"docs/audits/biocytex-remaining-detail-original-receipt-2026-12-04.json").read_text())
         self.assertEqual(m.validate_final_receipt(report,m.pinned_cohort())["originalResponses"],74)

@@ -1,5 +1,6 @@
 """Acquire the 74 remaining pinned BioCytex detail pages, retaining minimized evidence."""
-import argparse,hashlib,importlib.util,json,pathlib,signal,time,urllib.error
+from datetime import datetime
+import argparse,hashlib,importlib.util,json,pathlib,re,signal,time,urllib.error,urllib.parse
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location("biocytex_detail",ROOT/"scripts/capture-biocytex-product-details.py")
 detail=importlib.util.module_from_spec(spec);spec.loader.exec_module(detail)
@@ -40,10 +41,21 @@ def pinned_cohort():
     if hashlib.sha256(raw).hexdigest()!=PIN:raise ValueError("prior receipt digest mismatch")
     return remaining(json.loads(raw))
 
+def receipt_utc(value):
+    if not isinstance(value,str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{3}Z",value):
+        raise ValueError("invalid receipt UTC timestamp")
+    return datetime.fromisoformat(value[:-1]+"+00:00")
+
+def publisher_pdf(value):
+    return isinstance(value,str) and detail.safe_url(value) and urllib.parse.unquote(urllib.parse.urlsplit(value).path).lower().endswith(".pdf")
+
 def validate_final_receipt(report,cohort):
     """Reject an incomplete checkpoint or inconsistent final disposition."""
     if report.get("status")!="bounded_capture_complete" or not report.get("finishedAtUtc") or not report.get("startedAtUtc") or report.get("priorReceiptSha256")!=PIN:
         raise ValueError("not a finalized pinned receipt")
+    started=receipt_utc(report["startedAtUtc"])
+    finished=receipt_utc(report["finishedAtUtc"])
+    if finished<started:raise ValueError("receipt finished before it started")
     rows=report.get("rows",[])
     expected=[(x["ref"],x["detailUrls"][0]) for x in cohort]
     if [(x.get("ref"),x.get("requestedUrl")) for x in rows]!=expected:
@@ -51,6 +63,8 @@ def validate_final_receipt(report,cohort):
     reason=report.get("stopReason")
     if reason not in ("budget","publisher_rate_limit","cohort_attempted"):raise ValueError("invalid terminal reason")
     unattempted=False
+    preceding=started
+    rate_limited=False
     for i,row in enumerate(rows):
         status=row.get("status")
         if status not in ("original_acquired","held_detail_unavailable","held_unattempted"):
@@ -60,20 +74,37 @@ def validate_final_receipt(report,cohort):
             if "attemptedAtUtc" in row:raise ValueError("unattempted row has timestamp")
         elif unattempted or not row.get("attemptedAtUtc"):
             raise ValueError("invalid attempted prefix")
+        if status!="held_unattempted":
+            attempt=receipt_utc(row["attemptedAtUtc"])
+            if not preceding<=attempt<=finished:raise ValueError("attempt timestamp is outside capture order")
+            preceding=attempt
+        if "httpStatus" in row and (status!="held_detail_unavailable" or type(row["httpStatus"]) is not int or not 300<=row["httpStatus"]<=599 or row.get("errorType")!="HTTPError"):
+            raise ValueError("invalid held HTTP response")
         evidence={"url","retrievedAtUtc","sha256","bytes","exactReferenceField","statusFields","publisherPdfPointers","disposition"}
         if status=="original_acquired":
-            if not evidence.issubset(row) or not detail.safe_url(row["url"]) or not isinstance(row["bytes"],int) or not 0<row["bytes"]<=detail.MAX or not isinstance(row["sha256"],str) or len(row["sha256"])!=64 or any(c not in "0123456789abcdef" for c in row["sha256"]):
+            if not evidence.issubset(row) or not isinstance(row["url"],str) or not detail.safe_url(row["url"]) or type(row["bytes"]) is not int or not 0<row["bytes"]<=detail.MAX or not isinstance(row["sha256"],str) or len(row["sha256"])!=64 or any(c not in "0123456789abcdef" for c in row["sha256"]):
                 raise ValueError("invalid acquired row")
             if not row["retrievedAtUtc"] or type(row["exactReferenceField"]) is not bool or not isinstance(row["statusFields"],list) or not isinstance(row["publisherPdfPointers"],list) or ("errorType" in row):
                 raise ValueError("invalid acquired evidence")
+            retrieval=receipt_utc(row["retrievedAtUtc"])
+            if not attempt<=retrieval<=finished:raise ValueError("retrieval timestamp is outside capture order")
+            preceding=retrieval
+            statuses=row["statusFields"]
+            pdfs=row["publisherPdfPointers"]
+            if any(not isinstance(value,str) or value not in {"RUO","IVD","CE-IVD","CE","IVDR"} for value in statuses) or sorted(set(statuses))!=statuses:
+                raise ValueError("invalid publisher status fields")
+            if not all(publisher_pdf(value) for value in pdfs) or sorted(set(pdfs))!=pdfs:
+                raise ValueError("invalid publisher PDF pointers")
             if not row["exactReferenceField"] and row["statusFields"]:raise ValueError("status without exact reference")
             if row["disposition"]!=("held_reference_field_verified" if row["exactReferenceField"] else "held_reference_field_unresolved"):raise ValueError("incorrect reference disposition")
         elif evidence.intersection(row):
             raise ValueError("held row contains admitted evidence")
-        if row.get("httpStatus")==429 and (reason!="publisher_rate_limit" or any(r["status"]!="held_unattempted" for r in rows[i+1:])):
-            raise ValueError("rate limit does not terminate capture")
+        if row.get("httpStatus")==429:
+            if rate_limited or reason!="publisher_rate_limit" or any(r["status"]!="held_unattempted" for r in rows[i+1:]):
+                raise ValueError("rate limit does not terminate capture")
+            rate_limited=True
     if reason=="cohort_attempted" and unattempted:raise ValueError("incomplete cohort")
-    if reason=="publisher_rate_limit" and not any(r.get("httpStatus")==429 for r in rows):raise ValueError("missing rate-limit evidence")
+    if reason=="publisher_rate_limit" and not rate_limited:raise ValueError("missing rate-limit evidence")
     if report.get("summary")!=summarize(rows):raise ValueError("receipt summary mismatch")
     return report["summary"]
 
