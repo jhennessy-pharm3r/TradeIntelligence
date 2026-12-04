@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "url": "https://www.stago.com/sites/default/files/2024-06/Stago-catalogue-2024-English-version.pdf",
+    "publisher": "Stago",
+    "edition": "Global English 2024",
+    "pageCount": 76,
+    "scope": "Global publication; country availability unspecified. Page numbers zero-based physical PDF index, not printed page. Source use limited to factual identifier locators; rights and current identity not assessed."
+  },
+  "rows": [
+    {
+      "ref": "86189",
+      "label": "CAT System QWERTY",
+      "kind": "system",
+      "pageIndex": 19,
+      "family": "CAT",
+      "visual": "reviewed"
+    },
+    {
+      "ref": "86175",
+      "label": "Immulon 2HB Plate",
+      "kind": "disposable",
+      "pageIndex": 19,
+      "family": "CAT",
+      "visual": "reviewed"
+    },
+    {
+      "ref": "86177",
+      "label": "Halogen Lamp",
+      "kind": "spare part",
+      "pageIndex": 19,
+      "family": "CAT",
+      "visual": "reviewed"
+    },
+    {
+      "ref": "86185",
+      "label": "Complete dispensing tube assembly",
+      "kind": "spare part",
+      "pageIndex": 19,
+      "family": "CAT",
+      "visual": "reviewed"
+    },
+    {
+      "ref": "86182",
+      "label": "Reagent tubing",
+      "kind": "spare part",
+      "pageIndex": 19,
+      "family": "CAT",
+      "visual": "reviewed"
+    },
+    {
+      "ref": "86518",
+      "label": "Dispensing tips",
+      "kind": "spare part",
+      "pageIndex": 19,
+      "family": "CAT",
+      "visual": "reviewed"
+    },
+    {
+      "ref": "86192",
+      "label": "Thrombin Calibrator",
+      "family": "CAT",
+      "kind": "research product table",
+      "pageIndex": 67,
+      "visual": "reviewed"
+    },
+    {
+      "ref": "86196",
+      "label": "PRP Reagent",
+      "family": "CAT",
+      "kind": "research product table",
+      "pageIndex": 67,
+      "visual": "reviewed"
+    },
+    {
+      "ref": "86222",
+      "label": "MP Reagent",
+      "family": "CAT",
+      "kind": "research product table",
+      "pageIndex": 67,
+      "visual": "reviewed"
+    },
+    {
+      "ref": "86193",
+      "label": "PPP Reagent",
+      "family": "CAT",
+      "kind": "research product table",
+      "pageIndex": 67,
+      "visual": "reviewed"
+    },
+    {
+      "ref": "86194",
+      "label": "PPP Reagent Low",
+      "family": "CAT",
+      "kind": "research product table",
+      "pageIndex": 67,
+      "visual": "reviewed"
+    },
+    {
+      "ref": "86195",
+      "label": "PPP Reagent High",
+      "family": "CAT",
+      "kind": "research product table",
+      "pageIndex": 67,
+      "visual": "reviewed"
+    },
+    {
+      "ref": "86197",
+      "label": "FluCa kit",
+      "family": "CAT",
+      "kind": "research product table",
+      "pageIndex": 67,
+      "visual": "reviewed"
+    },
+    {
+      "ref": "01277",
+      "label": "STG-Bleedscreen",
+      "family": "ST Genesia",
+      "kind": "research product table",
+      "pageIndex": 67,
+      "visual": "reviewed"
+    },
+    {
+      "ref": "01279",
+      "label": "STG-Thromboscreen",
+      "family": "ST Genesia",
+      "kind": "research product table",
+      "pageIndex": 67,
+      "visual": "reviewed"
+    },
+    {
+      "ref": "01278",
+      "label": "STG-Drugscreen",
+      "family": "ST Genesia",
+      "kind": "research product table",
+      "pageIndex": 67,
+      "visual": "reviewed"
+    },
+    {
+      "ref": "01281",
+      "label": "STG-Cal&Fluo",
+      "family": "ST Genesia",
+      "kind": "research product table",
+      "pageIndex": 67,
+      "visual": "reviewed"
+    },
+    {
+      "ref": "01280",
+      "label": "STG-Thrombiclean",
+      "family": "ST Genesia",
+      "kind": "research product table",
+      "pageIndex": 67,
+      "visual": "reviewed"
+    },
+    {
+      "ref": "01494",
+      "label": "ExpertCor Routine",
+      "family": "ExpertCor",
+      "kind": "research product table",
+      "pageIndex": 67,
+      "visual": "reviewed"
+    },
+    {
+      "ref": "01307",
+      "label": "ExpertCor DDI",
+      "family": "ExpertCor",
+      "kind": "research product table",
+      "pageIndex": 67,
+      "visual": "reviewed"
+    },
+    {
+      "ref": "01308",
+      "label": "ExpertCor UFH",
+      "family": "ExpertCor",
+      "kind": "research product table",
+      "pageIndex": 67,
+      "visual": "reviewed"
+    },
+    {
+      "ref": "01309",
+      "label": "ExpertCor LMWH",
+      "family": "ExpertCor",
+      "kind": "research product table",
+      "pageIndex": 67,
+      "visual": "reviewed"
+    },
+    {
+      "ref": "01482",
+      "label": "5B9 Monoclonal Antibody",
+      "family": "HIT",
+      "kind": "research product table",
+      "pageIndex": 67,
+      "visual": "reviewed"
+    }
+  ],
+  "roleSources": [
+    {
+      "entity": "Synapse",
+      "role": "Publisher-reported thrombin generation research and development",
+      "url": "https://www.stago.com/stago-group/stago-worldwide/research-development-centers/",
+      "scope": "No assignment of product manufacture or ownership."
+    },
+    {
+      "entity": "Thrombinoscope",
+      "role": "Reported 2009 acquisition, thrombin generation specialty",
+      "url": "https://www.stago.com/stago-group/key-figures/",
+      "scope": "Historical group relation only."
+    }
+  ],
+  "conflicts": [
+    {
+      "ref": "01494",
+      "relatedValue": "01306",
+      "relatedField": "DSRV ExpertCor Routine AccessGUDID model",
+      "source": "https://accessgudid.nlm.nih.gov/devices/00864608000226",
+      "reason": "Different identifier fields under separate source scopes; exact commercial equivalence not established."
+    }
+  ]
+}
