@@ -1,5 +1,13 @@
 # Current status — 2026-12-03 commercial integration
 
+## December 4, 17:56 UTC — Full-screen Network and compact reporting map verified live
+
+[Global Network](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/global-network) now offers a full-screen view of the same canvas. It retains the selected layer, zoom and pan; Escape returns keyboard focus and the table shortcut focuses existing records. The [historical FDA reporting map](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/trade) keeps its shared filter and controls in a shallower phone panel, with unchanged desktop frame. Independent actual Chromium at 320/1440 verified both behaviors and domestic no-arc classification. Reported origins are not shipments or operating sites; no data admissions or new product identities.
+
+Runtime `de171b6fea4b4f9c806a71cc02f3bd44f05ddd18`, manifest `a6d62c2016e1b88ea1e1e45e0b22a424cfd2dc4a3800ed00fcc5fdda48147ca8`. [Exact main Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47390401908), [reviewed stage](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47391713780), and [Pages, actual HTTPS, and hosted online Atlas](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47392037993) all succeeded. Nine deployment files were independently matched to stage. Six actual served assets and the affected browsers matched the release. [Issue #1 verification](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1#issuecomment-7419709679). Public demo only; no physical-device, manual assistive-tech, or final client acceptance claim.
+
+[Active development checkpoints](NEXT_PHASE_STATUS.md).
+
 ## December 4, 17:43 UTC — Original FDA links and archive keyboard navigation verified live
 
 [Product 360](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/products?q=K061803&country=US) and [Global Network](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/global-network?q=K061803&country=US) now show 30 distinct FDA subsequent-code relationships between existing records with dated original-source disclosures. A subsequent code is not the same as a primary classification or a new commercial product identity. [Archive Coverage](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/trade) now keeps horizontal arrow and first/last column controls in sync. Independent 320/1440 checks verified actual source details, exact listing drill-through, Back focus, and existing map behavior. Unknown periods still read as unknown, not zero. Canonical public source data remains 122 findings, 50 sources and 37 originals.
