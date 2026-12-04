@@ -1,6 +1,6 @@
 import {useLayoutEffect,useRef} from 'react';
 import {routeHref,type Route} from './model';
-import {ukHistoricalStagoEvidence,ukHistoricalStagoKey,ukStagoEvidence,ukStagoEvidenceMode} from './uk-stago-company-register';
+import {ukHistoricalStagoEvidence,ukHistoricalStagoKey,ukStagoAdministrativeIndex,ukStagoEvidence,ukStagoEvidenceMode} from './uk-stago-company-register';
 
 const auditLabels:Readonly<Record<string,string>>={
   'overview.html':'Companies House overview',
@@ -11,6 +11,33 @@ const auditLabels:Readonly<Record<string,string>>={
   'fy2010.html':'Trinity Biotech FY2010 annual report (SEC EDGAR)',
 };
 const Dated=({date}:{date:string})=><time dateTime={date}>{date}</time>;
+
+function UkStagoAdministrativeDates({index}:{index:NonNullable<ReturnType<typeof ukStagoAdministrativeIndex>>}){
+  return <section aria-labelledby="uk-stago-filing-index-title">
+    <h4 id="uk-stago-filing-index-title">Selected Companies House filing dates</h4>
+    <p>First-page filing index for <strong>{index.companyNameAsIndexed}</strong>, company number <strong>{index.companyNumber}</strong>. These are selected index entries, not the filing documents or a complete filing history.</p>
+    <div className="catalogue-reader-grid">
+      {index.rows.map(row=><section className="catalogue-reader-panel" key={row.indexDataRow} aria-label={row.formCode+' · index row '+row.indexDataRow}>
+        <h5>{row.formCode} · index row {row.indexDataRow}</h5>
+        <dl>
+          <dt>Filing date shown in the index</dt><dd><Dated date={row.filingDateAsIndexed}/></dd>
+          <dt>Date stated in the index description</dt><dd><Dated date={row.distinctDateAsDescribed}/> · {row.distinctDateRole}</dd>
+        </dl>
+      </section>)}
+    </div>
+    <p>Both CS01 rows are listed. The dates do not say what changed or whether one entry corrected or superseded the other. The SH01 description does not verify the allotment or its terms. None establish ownership, operations, a physical site or trade.</p>
+    <details>
+      <summary>Audit the selected filing-index rows</summary>
+      <dl>
+        <dt>Publisher</dt><dd>{index.publisher}</dd>
+        <dt>Original page captured</dt><dd><Dated date={index.capturedOnUtc}/> UTC</dd>
+        <dt>Locator</dt><dd>Filing history, page 1 · <code>{index.evidence.locator}</code></dd>
+        <dt>Original page SHA-256</dt><dd><code>{index.evidence.sha256}</code></dd>
+      </dl>
+      <p>Reproduces selected Companies House factual index metadata only. It does not reproduce third-party filing documents or assert reuse rights for them.</p>
+    </details>
+  </section>;
+}
 
 export function UkStagoCompanyRegister({route}:{route:Route}){
   const mode=ukStagoEvidenceMode(route);
@@ -26,6 +53,7 @@ export function UkStagoCompanyRegister({route}:{route:Route}){
   },[old,route.q,mode]);
   if(mode==='none')return null;
   const view=ukStagoEvidence(route);
+  const administrativeIndex=ukStagoAdministrativeIndex(route);
   const isEntry=mode==='entry';
   return <section className="ledger" aria-labelledby="uk-register-title">
     <p className="kicker">SUPPORTING SOURCE EVIDENCE · NOT IN PUBLISHED COUNTS</p>
@@ -85,6 +113,7 @@ export function UkStagoCompanyRegister({route}:{route:Route}){
           </dl>
           <p><a href={source.url+(source.source==='filing.pdf'?'#page='+view.incorporationCertificate.physicalPage:'')} target="_blank" rel="noreferrer">Open original {auditLabels[source.source]} (new tab)</a></p>
         </details>)}
+        {administrativeIndex&&<UkStagoAdministrativeDates index={administrativeIndex}/>}
       </article>)}
   </section>;
 }
