@@ -1,4 +1,5 @@
 import {useId,useRef,type MouseEventHandler,type ReactNode,type Ref} from 'react';
+import {geographyName} from './atlas/geographic-atlas-model';
 import {carryAnalysisParams} from './analytics/AnalyticalTable';
 import {dashboardRouteHref} from './dashboard-route';
 import {getDashboardScope} from './enterprise-dashboard';
@@ -51,7 +52,7 @@ export function StagoClientOverview({release,route,visible,geography,atlas,netwo
       </section>
       <section className="sco-card sco-geography" aria-labelledby={id+'atlas'}>
         <div className="sco-card-head"><div><p className="sco-eyebrow">Geography</p><h2 id={id+'atlas'}>Global evidence map</h2>
-          <p>Explore where public records point, not where operations or shipments are assumed.</p></div>
+          <p><strong>{geography?geographyName(geography):'All countries'}</strong> · record geography, not operations or shipments.</p></div>
           <a className="sco-action" href={atlasHref} ref={atlasEntryRef}>{atlasEntryRef?'Open geographic workspace':'Explore the atlas'}</a></div>
         <div className="sco-visual-body" role="region" aria-label="Evidence map and country controls" tabIndex={0}>{atlas}</div>
       </section>
