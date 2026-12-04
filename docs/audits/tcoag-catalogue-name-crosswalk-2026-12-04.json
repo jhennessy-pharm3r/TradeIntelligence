@@ -1,0 +1,5402 @@
+{
+  "scope": "All exact and family name candidates held; no catalogue/DI/application SKU identity, current holder, shipment or manufacture inferred. Explicit factor discrepancy holds even when FDA product codes agree.",
+  "summary": {
+    "catalogueRefs": 70,
+    "refsWithNameCandidates": 41,
+    "refsWithReportedApplicationReferences": 35,
+    "listingRows": 386,
+    "udiRows": 162,
+    "listingMatchedRows": 72,
+    "udiMatchedRows": 42,
+    "nameEdges": 135,
+    "distinctReportedApplicationKeys": 30,
+    "recoveredDecisionKeys": 29,
+    "factorDisagreements": 4,
+    "explicitDifferentVolumeEdges": 25
+  },
+  "groups": [
+    {
+      "refKey": "Tcoag-publisher-order-code|T1103",
+      "designation": "TriniCLOT PT Excel S 20 mL",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T1103",
+          "sourceId": "listing:315",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCLOT PT Excel S 20 ml",
+          "packStatus": "volume_agrees_pack_or_potency_unresolved",
+          "applicationReferences": [
+            {
+              "key": "K882214",
+              "decisionFound": true,
+              "decisionName": "SIMPLASTIN EXCEL S",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1103",
+          "sourceId": "listing:316",
+          "kind": "family_name_candidate",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCLOT PT Excel S 6 ml",
+          "packStatus": "different_volume",
+          "applicationReferences": [
+            {
+              "key": "K882214",
+              "decisionFound": true,
+              "decisionName": "SIMPLASTIN EXCEL S",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1103",
+          "sourceId": "listing:381",
+          "kind": "family_name_candidate",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT PT Excel S 10 x 6ml",
+          "packStatus": "different_volume",
+          "applicationReferences": [
+            {
+              "key": "K882214",
+              "decisionFound": true,
+              "decisionName": "SIMPLASTIN EXCEL S",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1103",
+          "sourceId": "listing:382",
+          "kind": "family_name_candidate",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT PT Excel S 5 x 20ml",
+          "packStatus": "volume_agrees_pack_or_potency_unresolved",
+          "applicationReferences": [
+            {
+              "key": "K882214",
+              "decisionFound": true,
+              "decisionName": "SIMPLASTIN EXCEL S",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1103",
+          "sourceId": "udi:131",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT™  PT Excel S 20 mL",
+          "packStatus": "volume_agrees_pack_or_potency_unresolved",
+          "applicationReferences": [
+            {
+              "key": "K882214",
+              "decisionFound": true,
+              "decisionName": "SIMPLASTIN EXCEL S",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1103",
+          "sourceId": "udi:147",
+          "kind": "family_name_candidate",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT™ PT Excel S 6 mL",
+          "packStatus": "different_volume",
+          "applicationReferences": [
+            {
+              "key": "K882214",
+              "decisionFound": true,
+              "decisionName": "SIMPLASTIN EXCEL S",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K882214"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T1104",
+      "designation": "TriniCLOT PT Excel S 6 mL",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T1104",
+          "sourceId": "listing:315",
+          "kind": "family_name_candidate",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCLOT PT Excel S 20 ml",
+          "packStatus": "different_volume",
+          "applicationReferences": [
+            {
+              "key": "K882214",
+              "decisionFound": true,
+              "decisionName": "SIMPLASTIN EXCEL S",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1104",
+          "sourceId": "listing:316",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCLOT PT Excel S 6 ml",
+          "packStatus": "volume_agrees_pack_or_potency_unresolved",
+          "applicationReferences": [
+            {
+              "key": "K882214",
+              "decisionFound": true,
+              "decisionName": "SIMPLASTIN EXCEL S",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1104",
+          "sourceId": "listing:381",
+          "kind": "family_name_candidate",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT PT Excel S 10 x 6ml",
+          "packStatus": "volume_agrees_pack_or_potency_unresolved",
+          "applicationReferences": [
+            {
+              "key": "K882214",
+              "decisionFound": true,
+              "decisionName": "SIMPLASTIN EXCEL S",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1104",
+          "sourceId": "listing:382",
+          "kind": "family_name_candidate",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT PT Excel S 5 x 20ml",
+          "packStatus": "different_volume",
+          "applicationReferences": [
+            {
+              "key": "K882214",
+              "decisionFound": true,
+              "decisionName": "SIMPLASTIN EXCEL S",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1104",
+          "sourceId": "udi:131",
+          "kind": "family_name_candidate",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT™  PT Excel S 20 mL",
+          "packStatus": "different_volume",
+          "applicationReferences": [
+            {
+              "key": "K882214",
+              "decisionFound": true,
+              "decisionName": "SIMPLASTIN EXCEL S",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1104",
+          "sourceId": "udi:147",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT™ PT Excel S 6 mL",
+          "packStatus": "volume_agrees_pack_or_potency_unresolved",
+          "applicationReferences": [
+            {
+              "key": "K882214",
+              "decisionFound": true,
+              "decisionName": "SIMPLASTIN EXCEL S",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K882214"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T1201",
+      "designation": "TriniCLOT aPTT S 10 mL",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T1201",
+          "sourceId": "listing:299",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCLOT aPTT S 10 ml",
+          "packStatus": "volume_agrees_pack_or_potency_unresolved",
+          "applicationReferences": [
+            {
+              "key": "K921396",
+              "decisionFound": true,
+              "decisionName": "PLATELIN L",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1201",
+          "sourceId": "listing:300",
+          "kind": "family_name_candidate",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCLOT aPTT S 3 ml",
+          "packStatus": "different_volume",
+          "applicationReferences": [
+            {
+              "key": "K921396",
+              "decisionFound": true,
+              "decisionName": "PLATELIN L",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1201",
+          "sourceId": "listing:365",
+          "kind": "family_name_candidate",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT aPTT S 5 x 10ml",
+          "packStatus": "volume_agrees_pack_or_potency_unresolved",
+          "applicationReferences": [
+            {
+              "key": "K921396",
+              "decisionFound": true,
+              "decisionName": "PLATELIN L",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1201",
+          "sourceId": "listing:366",
+          "kind": "family_name_candidate",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT aPTT S 5 x 3ml",
+          "packStatus": "different_volume",
+          "applicationReferences": [
+            {
+              "key": "K921396",
+              "decisionFound": true,
+              "decisionName": "PLATELIN L",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1201",
+          "sourceId": "udi:155",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT™ aPTT S 10 mL",
+          "packStatus": "volume_agrees_pack_or_potency_unresolved",
+          "applicationReferences": [
+            {
+              "key": "K921396",
+              "decisionFound": true,
+              "decisionName": "PLATELIN L",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1201",
+          "sourceId": "udi:156",
+          "kind": "family_name_candidate",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT™ aPTT S 3 mL",
+          "packStatus": "different_volume",
+          "applicationReferences": [
+            {
+              "key": "K921396",
+              "decisionFound": true,
+              "decisionName": "PLATELIN L",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K921396"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T1212",
+      "designation": "TriniCLOT aPTT S 5 mL",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T1212",
+          "sourceId": "listing:299",
+          "kind": "family_name_candidate",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCLOT aPTT S 10 ml",
+          "packStatus": "different_volume",
+          "applicationReferences": [
+            {
+              "key": "K921396",
+              "decisionFound": true,
+              "decisionName": "PLATELIN L",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1212",
+          "sourceId": "listing:300",
+          "kind": "family_name_candidate",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCLOT aPTT S 3 ml",
+          "packStatus": "different_volume",
+          "applicationReferences": [
+            {
+              "key": "K921396",
+              "decisionFound": true,
+              "decisionName": "PLATELIN L",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1212",
+          "sourceId": "listing:365",
+          "kind": "family_name_candidate",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT aPTT S 5 x 10ml",
+          "packStatus": "different_volume",
+          "applicationReferences": [
+            {
+              "key": "K921396",
+              "decisionFound": true,
+              "decisionName": "PLATELIN L",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1212",
+          "sourceId": "listing:366",
+          "kind": "family_name_candidate",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT aPTT S 5 x 3ml",
+          "packStatus": "different_volume",
+          "applicationReferences": [
+            {
+              "key": "K921396",
+              "decisionFound": true,
+              "decisionName": "PLATELIN L",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1212",
+          "sourceId": "udi:155",
+          "kind": "family_name_candidate",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT™ aPTT S 10 mL",
+          "packStatus": "different_volume",
+          "applicationReferences": [
+            {
+              "key": "K921396",
+              "decisionFound": true,
+              "decisionName": "PLATELIN L",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1212",
+          "sourceId": "udi:156",
+          "kind": "family_name_candidate",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT™ aPTT S 3 mL",
+          "packStatus": "different_volume",
+          "applicationReferences": [
+            {
+              "key": "K921396",
+              "decisionFound": true,
+              "decisionName": "PLATELIN L",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K921396"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T1203",
+      "designation": "TriniCLOT aPTT HS 10 mL",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T1203",
+          "sourceId": "listing:297",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCLOT aPTT HS 10 ml",
+          "packStatus": "volume_agrees_pack_or_potency_unresolved",
+          "applicationReferences": [
+            {
+              "key": "K881999",
+              "decisionFound": true,
+              "decisionName": "PLATELIN(R) EXCEL L",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1203",
+          "sourceId": "listing:298",
+          "kind": "family_name_candidate",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCLOT aPTT HS 3 ml",
+          "packStatus": "different_volume",
+          "applicationReferences": [
+            {
+              "key": "K881999",
+              "decisionFound": true,
+              "decisionName": "PLATELIN(R) EXCEL L",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1203",
+          "sourceId": "listing:363",
+          "kind": "family_name_candidate",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT aPTT HS 10 x 10ml",
+          "packStatus": "volume_agrees_pack_or_potency_unresolved",
+          "applicationReferences": [
+            {
+              "key": "K881999",
+              "decisionFound": true,
+              "decisionName": "PLATELIN(R) EXCEL L",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1203",
+          "sourceId": "listing:364",
+          "kind": "family_name_candidate",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT aPTT HS 10 x 3ml",
+          "packStatus": "different_volume",
+          "applicationReferences": [
+            {
+              "key": "K881999",
+              "decisionFound": true,
+              "decisionName": "PLATELIN(R) EXCEL L",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1203",
+          "sourceId": "udi:153",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT™ aPTT HS 10 mL",
+          "packStatus": "volume_agrees_pack_or_potency_unresolved",
+          "applicationReferences": [
+            {
+              "key": "K881999",
+              "decisionFound": true,
+              "decisionName": "PLATELIN(R) EXCEL L",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1203",
+          "sourceId": "udi:154",
+          "kind": "family_name_candidate",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT™ aPTT HS 3 mL",
+          "packStatus": "different_volume",
+          "applicationReferences": [
+            {
+              "key": "K881999",
+              "decisionFound": true,
+              "decisionName": "PLATELIN(R) EXCEL L",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K881999"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T1204",
+      "designation": "TriniCLOT aPTT HS 3 mL",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T1204",
+          "sourceId": "listing:297",
+          "kind": "family_name_candidate",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCLOT aPTT HS 10 ml",
+          "packStatus": "different_volume",
+          "applicationReferences": [
+            {
+              "key": "K881999",
+              "decisionFound": true,
+              "decisionName": "PLATELIN(R) EXCEL L",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1204",
+          "sourceId": "listing:298",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCLOT aPTT HS 3 ml",
+          "packStatus": "volume_agrees_pack_or_potency_unresolved",
+          "applicationReferences": [
+            {
+              "key": "K881999",
+              "decisionFound": true,
+              "decisionName": "PLATELIN(R) EXCEL L",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1204",
+          "sourceId": "listing:363",
+          "kind": "family_name_candidate",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT aPTT HS 10 x 10ml",
+          "packStatus": "different_volume",
+          "applicationReferences": [
+            {
+              "key": "K881999",
+              "decisionFound": true,
+              "decisionName": "PLATELIN(R) EXCEL L",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1204",
+          "sourceId": "listing:364",
+          "kind": "family_name_candidate",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT aPTT HS 10 x 3ml",
+          "packStatus": "volume_agrees_pack_or_potency_unresolved",
+          "applicationReferences": [
+            {
+              "key": "K881999",
+              "decisionFound": true,
+              "decisionName": "PLATELIN(R) EXCEL L",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1204",
+          "sourceId": "udi:153",
+          "kind": "family_name_candidate",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT™ aPTT HS 10 mL",
+          "packStatus": "different_volume",
+          "applicationReferences": [
+            {
+              "key": "K881999",
+              "decisionFound": true,
+              "decisionName": "PLATELIN(R) EXCEL L",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1204",
+          "sourceId": "udi:154",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT™ aPTT HS 3 mL",
+          "packStatus": "volume_agrees_pack_or_potency_unresolved",
+          "applicationReferences": [
+            {
+              "key": "K881999",
+              "decisionFound": true,
+              "decisionName": "PLATELIN(R) EXCEL L",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K881999"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T1205",
+      "designation": "TriniCLOT Automated aPTT 6 mL",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T1205",
+          "sourceId": "listing:367",
+          "kind": "family_name_candidate",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT Automated aPTT 3ml",
+          "packStatus": "different_volume",
+          "applicationReferences": []
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1205",
+          "sourceId": "listing:368",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT Automated aPTT 6ml",
+          "packStatus": "volume_agrees_pack_or_potency_unresolved",
+          "applicationReferences": []
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1205",
+          "sourceId": "udi:132",
+          "kind": "family_name_candidate",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT™ Automated aPTT 3 mL",
+          "packStatus": "different_volume",
+          "applicationReferences": []
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1205",
+          "sourceId": "udi:133",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT™ Automated aPTT 6 mL",
+          "packStatus": "volume_agrees_pack_or_potency_unresolved",
+          "applicationReferences": []
+        }
+      ],
+      "applicationKeys": [],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T1902",
+      "designation": "TriniCLOT Calcium Chloride 0.025 M",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T1902",
+          "sourceId": "udi:134",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT™ Calcium Chloride 0.025M",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K895255",
+              "decisionFound": false,
+              "decisionName": null,
+              "originalApplicant": null,
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K895255"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T1411",
+      "designation": "TriniCLOT Thrombin Time 1 mL (10NIH)",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T1411",
+          "sourceId": "listing:317",
+          "kind": "family_name_candidate",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCLOT Thrombin Time",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K896052",
+              "decisionFound": true,
+              "decisionName": "FIBRINOGEN ASSAY KIT",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1411",
+          "sourceId": "udi:151",
+          "kind": "family_name_candidate",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT™ Thrombin Time 1ml",
+          "packStatus": "volume_agrees_pack_or_potency_unresolved",
+          "applicationReferences": [
+            {
+              "key": "K896052",
+              "decisionFound": true,
+              "decisionName": "FIBRINOGEN ASSAY KIT",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1411",
+          "sourceId": "udi:152",
+          "kind": "family_name_candidate",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT™ Thrombin Time 4ml",
+          "packStatus": "different_volume",
+          "applicationReferences": [
+            {
+              "key": "K896052",
+              "decisionFound": true,
+              "decisionName": "FIBRINOGEN ASSAY KIT",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K896052"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T1414",
+      "designation": "TriniCLOT Thrombin Time 4 mL (10NIH)",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T1414",
+          "sourceId": "listing:317",
+          "kind": "family_name_candidate",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCLOT Thrombin Time",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K896052",
+              "decisionFound": true,
+              "decisionName": "FIBRINOGEN ASSAY KIT",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1414",
+          "sourceId": "udi:151",
+          "kind": "family_name_candidate",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT™ Thrombin Time 1ml",
+          "packStatus": "different_volume",
+          "applicationReferences": [
+            {
+              "key": "K896052",
+              "decisionFound": true,
+              "decisionName": "FIBRINOGEN ASSAY KIT",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1414",
+          "sourceId": "udi:152",
+          "kind": "family_name_candidate",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT™ Thrombin Time 4ml",
+          "packStatus": "volume_agrees_pack_or_potency_unresolved",
+          "applicationReferences": [
+            {
+              "key": "K896052",
+              "decisionFound": true,
+              "decisionName": "FIBRINOGEN ASSAY KIT",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K896052"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T1301",
+      "designation": "TriniCLOT Fibrinogen Kit",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T1301",
+          "sourceId": "listing:311",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCLOT Fibrinogen Kit",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K971858",
+              "decisionFound": true,
+              "decisionName": "SIGMA DIAGNOSTICS FIBRINOGEN KIT (886A/887A)",
+              "originalApplicant": "Sigma Diagnostics, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1301",
+          "sourceId": "listing:379",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT Fibrinogen Kit",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K971858",
+              "decisionFound": true,
+              "decisionName": "SIGMA DIAGNOSTICS FIBRINOGEN KIT (886A/887A)",
+              "originalApplicant": "Sigma Diagnostics, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1301",
+          "sourceId": "udi:144",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT™ Fibrinogen Kit",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K971858",
+              "decisionFound": true,
+              "decisionName": "SIGMA DIAGNOSTICS FIBRINOGEN KIT (886A/887A)",
+              "originalApplicant": "Sigma Diagnostics, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K971858"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T1302",
+      "designation": "TriniCLOT Fibrinogen 6 mL (75NIH)",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T1302",
+          "sourceId": "listing:310",
+          "kind": "family_name_candidate",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCLOT Fibrinogen",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K971858",
+              "decisionFound": true,
+              "decisionName": "SIGMA DIAGNOSTICS FIBRINOGEN KIT (886A/887A)",
+              "originalApplicant": "Sigma Diagnostics, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1302",
+          "sourceId": "udi:143",
+          "kind": "family_name_candidate",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT™ Fibrinogen 6 mL",
+          "packStatus": "volume_agrees_pack_or_potency_unresolved",
+          "applicationReferences": [
+            {
+              "key": "K971858",
+              "decisionFound": true,
+              "decisionName": "SIGMA DIAGNOSTICS FIBRINOGEN KIT (886A/887A)",
+              "originalApplicant": "Sigma Diagnostics, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K971858"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T1901",
+      "designation": "TriniCLOT Imidazole Buffer",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T1901",
+          "sourceId": "listing:312",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCLOT Imidazole Buffer",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K971858",
+              "decisionFound": true,
+              "decisionName": "SIGMA DIAGNOSTICS FIBRINOGEN KIT (886A/887A)",
+              "originalApplicant": "Sigma Diagnostics, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1901",
+          "sourceId": "listing:380",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT Imidazole Buffer",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K971858",
+              "decisionFound": true,
+              "decisionName": "SIGMA DIAGNOSTICS FIBRINOGEN KIT (886A/887A)",
+              "originalApplicant": "Sigma Diagnostics, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1901",
+          "sourceId": "udi:145",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT™ Imidazole Buffer",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K971858",
+              "decisionFound": true,
+              "decisionName": "SIGMA DIAGNOSTICS FIBRINOGEN KIT (886A/887A)",
+              "originalApplicant": "Sigma Diagnostics, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K971858"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T5104",
+      "designation": "TriniCAL Fibrinogen",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T5104",
+          "sourceId": "listing:284",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCAL Fibrinogen",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K971858",
+              "decisionFound": true,
+              "decisionName": "SIGMA DIAGNOSTICS FIBRINOGEN KIT (886A/887A)",
+              "originalApplicant": "Sigma Diagnostics, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T5104",
+          "sourceId": "listing:351",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCAL Fibrinogen",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K971858",
+              "decisionFound": true,
+              "decisionName": "SIGMA DIAGNOSTICS FIBRINOGEN KIT (886A/887A)",
+              "originalApplicant": "Sigma Diagnostics, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T5104",
+          "sourceId": "udi:116",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCAL™ Fibrinogen",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K971858",
+              "decisionFound": true,
+              "decisionName": "SIGMA DIAGNOSTICS FIBRINOGEN KIT (886A/887A)",
+              "originalApplicant": "Sigma Diagnostics, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K971858"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T1502",
+      "designation": "TriniCLOT Factor II",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T1502",
+          "sourceId": "listing:302",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCLOT Factor II",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K900133",
+              "decisionFound": true,
+              "decisionName": "FACTOR II DEFICIENT PLASMA",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1502",
+          "sourceId": "listing:370",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT Factor II",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K900133",
+              "decisionFound": true,
+              "decisionName": "FACTOR II DEFICIENT PLASMA",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1502",
+          "sourceId": "udi:135",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT™ Factor II",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K900133",
+              "decisionFound": true,
+              "decisionName": "FACTOR II DEFICIENT PLASMA",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K900133"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T1505",
+      "designation": "TriniCLOT Factor V",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T1505",
+          "sourceId": "listing:304",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCLOT Factor V",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K893533",
+              "decisionFound": true,
+              "decisionName": "FACTOR V DEFICIENT PLASMA",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1505",
+          "sourceId": "listing:372",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT Factor V",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K893533",
+              "decisionFound": true,
+              "decisionName": "FACTOR V DEFICIENT PLASMA",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1505",
+          "sourceId": "udi:137",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT™ Factor V",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K893533",
+              "decisionFound": true,
+              "decisionName": "FACTOR V DEFICIENT PLASMA",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K893533"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T1507",
+      "designation": "TriniCLOT Factor VII",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T1507",
+          "sourceId": "listing:305",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCLOT Factor VII",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K893535",
+              "decisionFound": true,
+              "decisionName": "FACTOR VII DEFICIENT PLASMA",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1507",
+          "sourceId": "listing:373",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT Factor VII",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K893535",
+              "decisionFound": true,
+              "decisionName": "FACTOR VII DEFICIENT PLASMA",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1507",
+          "sourceId": "udi:138",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT™ Factor VII",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K893535",
+              "decisionFound": true,
+              "decisionName": "FACTOR VII DEFICIENT PLASMA",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K893535"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T1508",
+      "designation": "TriniCLOT Factor VIII",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T1508",
+          "sourceId": "listing:306",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCLOT Factor VIII",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K893525",
+              "decisionFound": true,
+              "decisionName": "FACTOR VIII DEFICIENT PLASMA",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1508",
+          "sourceId": "listing:374",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT Factor VIII",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K893535",
+              "decisionFound": true,
+              "decisionName": "FACTOR VII DEFICIENT PLASMA",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_factor_number_disagreement"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1508",
+          "sourceId": "listing:375",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT Factor VIII",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K893525",
+              "decisionFound": true,
+              "decisionName": "FACTOR VIII DEFICIENT PLASMA",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1508",
+          "sourceId": "udi:139",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT™ Factor VIII",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K893525",
+              "decisionFound": true,
+              "decisionName": "FACTOR VIII DEFICIENT PLASMA",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K893525",
+        "K893535"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T1509",
+      "designation": "TriniCLOT Factor IX",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T1509",
+          "sourceId": "listing:303",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCLOT Factor IX",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K893524",
+              "decisionFound": true,
+              "decisionName": "FACTOR IX DEFICIENT PLASMA",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1509",
+          "sourceId": "listing:371",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT Factor IX",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K893524",
+              "decisionFound": true,
+              "decisionName": "FACTOR IX DEFICIENT PLASMA",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1509",
+          "sourceId": "udi:136",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT™ Factor IX",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K893524",
+              "decisionFound": true,
+              "decisionName": "FACTOR IX DEFICIENT PLASMA",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K893524"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T1510",
+      "designation": "TriniCLOT Factor X",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T1510",
+          "sourceId": "listing:307",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCLOT Factor X",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K893523",
+              "decisionFound": true,
+              "decisionName": "FACTOR X DEFICIENT PLASMA",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1510",
+          "sourceId": "listing:376",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT Factor X",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K893523",
+              "decisionFound": true,
+              "decisionName": "FACTOR X DEFICIENT PLASMA",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1510",
+          "sourceId": "udi:140",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT™ Factor X",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K893523",
+              "decisionFound": true,
+              "decisionName": "FACTOR X DEFICIENT PLASMA",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K893523"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T1511",
+      "designation": "TriniCLOT Factor XI",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T1511",
+          "sourceId": "listing:308",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCLOT Factor XI",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K893536",
+              "decisionFound": true,
+              "decisionName": "FACTOR XI DEFICIENT PLASMA",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1511",
+          "sourceId": "listing:377",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT Factor XI",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K893536",
+              "decisionFound": true,
+              "decisionName": "FACTOR XI DEFICIENT PLASMA",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1511",
+          "sourceId": "udi:141",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT™ Factor XI",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K893536",
+              "decisionFound": true,
+              "decisionName": "FACTOR XI DEFICIENT PLASMA",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K893536"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T1512",
+      "designation": "TriniCLOT Factor XII",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T1512",
+          "sourceId": "listing:309",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCLOT Factor XII",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K893534",
+              "decisionFound": true,
+              "decisionName": "FACTOR XII DEFICIENT PLASMA",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1512",
+          "sourceId": "listing:378",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT Factor XII",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K893534",
+              "decisionFound": true,
+              "decisionName": "FACTOR XII DEFICIENT PLASMA",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1512",
+          "sourceId": "udi:142",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT™ Factor XII",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K893534",
+              "decisionFound": true,
+              "decisionName": "FACTOR XII DEFICIENT PLASMA",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K893534"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T2608",
+      "designation": "TriniCHROM Factor VIII:C",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T2608",
+          "sourceId": "listing:296",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCHROM Factor VIII:C",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K934584",
+              "decisionFound": true,
+              "decisionName": "SPECTROLYSE FACTOR VII:C",
+              "originalApplicant": "Meditech, Inc.",
+              "disposition": "held_factor_number_disagreement"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T2608",
+          "sourceId": "listing:362",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCHROM Factor VIII: C",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K934584",
+              "decisionFound": true,
+              "decisionName": "SPECTROLYSE FACTOR VII:C",
+              "originalApplicant": "Meditech, Inc.",
+              "disposition": "held_factor_number_disagreement"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T2608",
+          "sourceId": "udi:128",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCHROM™ Factor VIII:C",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K934584",
+              "decisionFound": true,
+              "decisionName": "SPECTROLYSE FACTOR VII:C",
+              "originalApplicant": "Meditech, Inc.",
+              "disposition": "held_factor_number_disagreement"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K934584"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T1903",
+      "designation": "TriniCLOT Owren’s Buffer",
+      "edges": [],
+      "applicationKeys": [],
+      "disposition": "held_no_name_candidate"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T3101",
+      "designation": "TriniLIA D-Dimer",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T3101",
+          "sourceId": "listing:319",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniLIA D-Dimer",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K003267",
+              "decisionFound": true,
+              "decisionName": "SIGMA DIAGNOSTICS AUTO D-DIMER, MODEL CRS126-A",
+              "originalApplicant": "Sigma Diagnostics, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T3101",
+          "sourceId": "udi:157",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniLIA™ D-Dimer",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K003267",
+              "decisionFound": true,
+              "decisionName": "SIGMA DIAGNOSTICS AUTO D-DIMER, MODEL CRS126-A",
+              "originalApplicant": "Sigma Diagnostics, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K003267"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T4303",
+      "designation": "TriniCHECK D-Dimer 1",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T4303",
+          "sourceId": "listing:289",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCHECK D-Dimer 1",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K003328",
+              "decisionFound": true,
+              "decisionName": "ACCUCLOT CONTROL I, MODEL A4089",
+              "originalApplicant": "Sigma Diagnostics, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T4303",
+          "sourceId": "udi:122",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCHECK™ D-Dimer 1",
+          "packStatus": "not_comparable",
+          "applicationReferences": []
+        }
+      ],
+      "applicationKeys": [
+        "K003328"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T4304",
+      "designation": "TriniCHECK D-Dimer 2",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T4304",
+          "sourceId": "listing:290",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCHECK D-Dimer 2",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K013544",
+              "decisionFound": true,
+              "decisionName": "SIGMA DIAGNOSTICS AUTO D-DIMER CONTROL, LEVEL 2, MODEL A8096",
+              "originalApplicant": "Sigma Diagnostics, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T4304",
+          "sourceId": "listing:355",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCHECK D-Dimer 2",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K013544",
+              "decisionFound": true,
+              "decisionName": "SIGMA DIAGNOSTICS AUTO D-DIMER CONTROL, LEVEL 2, MODEL A8096",
+              "originalApplicant": "Sigma Diagnostics, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T4304",
+          "sourceId": "udi:123",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCHECK™ D-Dimer 2",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K013544",
+              "decisionFound": true,
+              "decisionName": "SIGMA DIAGNOSTICS AUTO D-DIMER CONTROL, LEVEL 2, MODEL A8096",
+              "originalApplicant": "Sigma Diagnostics, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K013544"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T4305",
+      "designation": "TriniCHECK D-Dimer 3",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T4305",
+          "sourceId": "listing:291",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCHECK D-Dimer 3",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K013545",
+              "decisionFound": true,
+              "decisionName": "SIGMA DIAGNOSTICS AUTO D-DIMER CONTROL, LEVEL 3, MODEL A8221",
+              "originalApplicant": "Sigma Diagnostics, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T4305",
+          "sourceId": "listing:356",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCHECK D-Dimer 3",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K013545",
+              "decisionFound": true,
+              "decisionName": "SIGMA DIAGNOSTICS AUTO D-DIMER CONTROL, LEVEL 3, MODEL A8221",
+              "originalApplicant": "Sigma Diagnostics, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T4305",
+          "sourceId": "udi:124",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCHECK™ D-Dimer 3",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K013545",
+              "decisionFound": true,
+              "decisionName": "SIGMA DIAGNOSTICS AUTO D-DIMER CONTROL, LEVEL 3, MODEL A8221",
+              "originalApplicant": "Sigma Diagnostics, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K013545"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T3104",
+      "designation": "TriniLIA D-Dimer II",
+      "edges": [],
+      "applicationKeys": [],
+      "disposition": "held_no_name_candidate"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T4306",
+      "designation": "TriniCHECK LIA Control Set",
+      "edges": [],
+      "applicationKeys": [],
+      "disposition": "held_no_name_candidate"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T1607",
+      "designation": "TriniCLOT PC II",
+      "edges": [],
+      "applicationKeys": [],
+      "disposition": "held_no_name_candidate"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T1608",
+      "designation": "TriniCLOT PS II",
+      "edges": [],
+      "applicationKeys": [],
+      "disposition": "held_no_name_candidate"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T1604",
+      "designation": "TriniCLOT Lupus Screen",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T1604",
+          "sourceId": "listing:314",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCLOT Lupus Screen",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K000527",
+              "decisionFound": true,
+              "decisionName": "ACCUCLOT DRVVT SCREEN, CATALOG NO. A6094",
+              "originalApplicant": "Sigma Diagnostics, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1604",
+          "sourceId": "udi:130",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT Lupus Screen",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K000527",
+              "decisionFound": true,
+              "decisionName": "ACCUCLOT DRVVT SCREEN, CATALOG NO. A6094",
+              "originalApplicant": "Sigma Diagnostics, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K000527"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T1605",
+      "designation": "TriniCLOT Lupus Confirm",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T1605",
+          "sourceId": "listing:313",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCLOT Lupus Confirm",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K000528",
+              "decisionFound": true,
+              "decisionName": "ACCUCLOT DRVVT CONFIRM, CATALOG NO. A62119",
+              "originalApplicant": "Sigma Diagnostics, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T1605",
+          "sourceId": "udi:129",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCLOT Lupus Confirm",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K000528",
+              "decisionFound": true,
+              "decisionName": "ACCUCLOT DRVVT CONFIRM, CATALOG NO. A62119",
+              "originalApplicant": "Sigma Diagnostics, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K000528"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T4203",
+      "designation": "TriniCHECK Lupus Positive Control",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T4203",
+          "sourceId": "listing:292",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCHECK Lupus Positive Control",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K961370",
+              "decisionFound": true,
+              "decisionName": "LA POSITIVE CONTROL PLASMA",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T4203",
+          "sourceId": "udi:125",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCHECK™ Lupus Positive Control",
+          "packStatus": "not_comparable",
+          "applicationReferences": []
+        }
+      ],
+      "applicationKeys": [
+        "K961370"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T2602",
+      "designation": "TriniCHROM Antithrombin IIa",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T2602",
+          "sourceId": "listing:293",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCHROM Antithrombin IIa",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K935308",
+              "decisionFound": true,
+              "decisionName": "ACCUCOLOR(TM) ANTITHROMBIN III CHROMOGENIC ASSAY",
+              "originalApplicant": "Sigma Diagnostics, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T2602",
+          "sourceId": "listing:294",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCHROM Antithrombin IIa",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K972144",
+              "decisionFound": true,
+              "decisionName": "SIGMA DIAGNOSTICS ACCUCOLOR ANTITHROMBIN III",
+              "originalApplicant": "Sigma Diagnostics, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T2602",
+          "sourceId": "listing:360",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCHROM Antithrombin IIa",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K972144",
+              "decisionFound": true,
+              "decisionName": "SIGMA DIAGNOSTICS ACCUCOLOR ANTITHROMBIN III",
+              "originalApplicant": "Sigma Diagnostics, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T2602",
+          "sourceId": "listing:361",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCHROM Antithrombin IIa",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K935308",
+              "decisionFound": true,
+              "decisionName": "ACCUCOLOR(TM) ANTITHROMBIN III CHROMOGENIC ASSAY",
+              "originalApplicant": "Sigma Diagnostics, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T2602",
+          "sourceId": "udi:126",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCHROM™ Antithrombin IIa",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K935308",
+              "decisionFound": true,
+              "decisionName": "ACCUCOLOR(TM) ANTITHROMBIN III CHROMOGENIC ASSAY",
+              "originalApplicant": "Sigma Diagnostics, Inc.",
+              "disposition": "held_reported_reference_only"
+            },
+            {
+              "key": "K972144",
+              "decisionFound": true,
+              "decisionName": "SIGMA DIAGNOSTICS ACCUCOLOR ANTITHROMBIN III",
+              "originalApplicant": "Sigma Diagnostics, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K935308",
+        "K972144"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|5010004",
+      "designation": "AK Calibrant",
+      "edges": [],
+      "applicationKeys": [],
+      "disposition": "held_no_name_candidate"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T5010004",
+      "designation": "AK Calibrant",
+      "edges": [],
+      "applicationKeys": [],
+      "disposition": "held_no_name_candidate"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T5102",
+      "designation": "TriniCAL Reference Plasma",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T5102",
+          "sourceId": "listing:286",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCAL Reference Plasma",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K881348",
+              "decisionFound": true,
+              "decisionName": "VERIFY(R) REFERENCE PLASMA",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T5102",
+          "sourceId": "listing:287",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCAL Reference Plasma",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K930849",
+              "decisionFound": true,
+              "decisionName": "VERIFY REFERENCE PLASMA AND MDA VERIFY REF. PLASMA",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T5102",
+          "sourceId": "listing:352",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCAL Reference Plasma",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K930849",
+              "decisionFound": true,
+              "decisionName": "VERIFY REFERENCE PLASMA AND MDA VERIFY REF. PLASMA",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T5102",
+          "sourceId": "listing:353",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCAL Reference Plasma",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K881348",
+              "decisionFound": true,
+              "decisionName": "VERIFY(R) REFERENCE PLASMA",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T5102",
+          "sourceId": "udi:117",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCAL™ Reference Plasma",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K881348",
+              "decisionFound": true,
+              "decisionName": "VERIFY(R) REFERENCE PLASMA",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            },
+            {
+              "key": "K930849",
+              "decisionFound": true,
+              "decisionName": "VERIFY REFERENCE PLASMA AND MDA VERIFY REF. PLASMA",
+              "originalApplicant": "Organon Teknika Corp.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K881348",
+        "K930849"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T5105",
+      "designation": "TriniCAL PC/PS",
+      "edges": [],
+      "applicationKeys": [],
+      "disposition": "held_no_name_candidate"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T4101",
+      "designation": "TriniCHECK Control 1",
+      "edges": [],
+      "applicationKeys": [],
+      "disposition": "held_no_name_candidate"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T4102",
+      "designation": "TriniCHECK Control 2",
+      "edges": [],
+      "applicationKeys": [],
+      "disposition": "held_no_name_candidate"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T4104",
+      "designation": "TriniCHECK Abnormal Control",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T4104",
+          "sourceId": "listing:288",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniCHECK Abnormal Control",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K904073",
+              "decisionFound": true,
+              "decisionName": "COAGULATION REFERENCE PLASMA, ABNORMAL",
+              "originalApplicant": "Medi-Tech, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T4104",
+          "sourceId": "listing:354",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCHECK Abnormal control",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K904073",
+              "decisionFound": true,
+              "decisionName": "COAGULATION REFERENCE PLASMA, ABNORMAL",
+              "originalApplicant": "Medi-Tech, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T4104",
+          "sourceId": "udi:121",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCHECK™ Abnormal control",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K904073",
+              "decisionFound": true,
+              "decisionName": "COAGULATION REFERENCE PLASMA, ABNORMAL",
+              "originalApplicant": "Medi-Tech, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K904073"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T4111",
+      "designation": "TriniCHECK Level 1 (Unassayed)",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T4111",
+          "sourceId": "listing:357",
+          "kind": "family_name_candidate",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCHECK Level 1",
+          "packStatus": "not_comparable",
+          "applicationReferences": []
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T4111",
+          "sourceId": "udi:118",
+          "kind": "family_name_candidate",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniCHECK Level 1",
+          "packStatus": "not_comparable",
+          "applicationReferences": []
+        }
+      ],
+      "applicationKeys": [],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Qualiris-as-marketed|01044",
+      "designation": "Qualiris QC Premium S1",
+      "edges": [],
+      "applicationKeys": [],
+      "disposition": "held_no_name_candidate"
+    },
+    {
+      "refKey": "Qualiris-as-marketed|01045",
+      "designation": "Qualiris QC Premium S2",
+      "edges": [],
+      "applicationKeys": [],
+      "disposition": "held_no_name_candidate"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T6003",
+      "designation": "TriniLIZE PAI-1 Antigen",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T6003",
+          "sourceId": "listing:321",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniLIZE PAI-1 Antigen",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K960438",
+              "decisionFound": true,
+              "decisionName": "TINTELIZE PAI-1 KIT",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T6003",
+          "sourceId": "listing:334",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DSRV, INC.",
+          "asFiledName": "TriniLIZE PAI-1 Antigen",
+          "packStatus": "not_comparable",
+          "applicationReferences": []
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T6003",
+          "sourceId": "listing:386",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniLIZE PAI-1 Antigen",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K960438",
+              "decisionFound": true,
+              "decisionName": "TINTELIZE PAI-1 KIT",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T6003",
+          "sourceId": "udi:160",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniLIZE™ PAI-1 Antigen",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K960438",
+              "decisionFound": true,
+              "decisionName": "TINTELIZE PAI-1 KIT",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K960438"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T6004",
+      "designation": "TriniLIZE PAI-1 Activity",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|T6004",
+          "sourceId": "listing:320",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "TriniLIZE PAI-1 Activity",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K963106",
+              "decisionFound": true,
+              "decisionName": "CHROMOLIZE PAI-1 KIT",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T6004",
+          "sourceId": "listing:333",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DSRV, INC.",
+          "asFiledName": "TriniLIZE PAI-1 Activity",
+          "packStatus": "not_comparable",
+          "applicationReferences": []
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T6004",
+          "sourceId": "listing:385",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniLIZE PAI-1 Activity",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K963106",
+              "decisionFound": true,
+              "decisionName": "CHROMOLIZE PAI-1 KIT",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|T6004",
+          "sourceId": "udi:159",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "TriniLIZE™ PAI-1 Activity",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K963106",
+              "decisionFound": true,
+              "decisionName": "CHROMOLIZE PAI-1 KIT",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K963106"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T6007",
+      "designation": "TriniLIZE tPA/PAI Depleted Plasma",
+      "edges": [],
+      "applicationKeys": [],
+      "disposition": "held_no_name_candidate"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T6008",
+      "designation": "TriniLIZE PAI Activity Control",
+      "edges": [],
+      "applicationKeys": [],
+      "disposition": "held_no_name_candidate"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T6010",
+      "designation": "Fibrinolysis Reference Plasma",
+      "edges": [],
+      "applicationKeys": [],
+      "disposition": "held_no_name_candidate"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T6002",
+      "designation": "TriniLIZE tPA Activity",
+      "edges": [],
+      "applicationKeys": [],
+      "disposition": "held_no_name_candidate"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|50705",
+      "designation": "Ristocetin 7.5 mg/vial",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|50705",
+          "sourceId": "listing:163",
+          "kind": "family_name_candidate",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "Ristocetin",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K900792",
+              "decisionFound": true,
+              "decisionName": "RISTOCETIN",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|50705",
+          "sourceId": "listing:346",
+          "kind": "family_name_candidate",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "Ristocetin",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K900792",
+              "decisionFound": true,
+              "decisionName": "RISTOCETIN",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|50705",
+          "sourceId": "udi:114",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "Ristocetin (7.5 mg/vial)",
+          "packStatus": "not_comparable",
+          "applicationReferences": [
+            {
+              "key": "K900792",
+              "decisionFound": true,
+              "decisionName": "RISTOCETIN",
+              "originalApplicant": "Medical Diagnostic Technologies, Inc.",
+              "disposition": "held_reported_reference_only"
+            }
+          ]
+        }
+      ],
+      "applicationKeys": [
+        "K900792"
+      ],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|H02000 PACK",
+      "designation": "DT 100",
+      "edges": [],
+      "applicationKeys": [],
+      "disposition": "held_no_name_candidate"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|DTW",
+      "designation": "DT Wash",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|DTW",
+          "sourceId": "udi:107",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "DT Wash",
+          "packStatus": "not_comparable",
+          "applicationReferences": []
+        }
+      ],
+      "applicationKeys": [],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|Z04050",
+      "designation": "Destiny Cuvette Trays",
+      "edges": [],
+      "applicationKeys": [],
+      "disposition": "held_no_name_candidate"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|DTF",
+      "designation": "DT Fluid",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|DTF",
+          "sourceId": "listing:144",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "DIAGNOSTICA STAGO, INC.",
+          "asFiledName": "DT Fluid",
+          "packStatus": "not_comparable",
+          "applicationReferences": []
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|DTF",
+          "sourceId": "udi:106",
+          "kind": "normalized_name_equal",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "DT Fluid",
+          "packStatus": "not_comparable",
+          "applicationReferences": []
+        }
+      ],
+      "applicationKeys": [],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|626060-01",
+      "designation": "1.5 mL Containers",
+      "edges": [],
+      "applicationKeys": [],
+      "disposition": "held_no_name_candidate"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|242360",
+      "designation": "Stirring Magnet",
+      "edges": [],
+      "applicationKeys": [],
+      "disposition": "held_no_name_candidate"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|626065",
+      "designation": "Plastic Reagent Vessel 12 mL",
+      "edges": [],
+      "applicationKeys": [],
+      "disposition": "held_no_name_candidate"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|N04000PACK",
+      "designation": "KC4 Delta",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|N04000PACK",
+          "sourceId": "listing:341",
+          "kind": "scoped_model_or_summary_name_candidate",
+          "asFiledParty": "TCOAG DEUTSCHLAND GMBH",
+          "asFiledName": "KC4 Delta",
+          "packStatus": "not_comparable",
+          "applicationReferences": []
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|N04000PACK",
+          "sourceId": "udi:112",
+          "kind": "scoped_model_or_summary_name_candidate",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "KC® 4 Delta",
+          "packStatus": "not_comparable",
+          "applicationReferences": []
+        }
+      ],
+      "applicationKeys": [],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|Z05111",
+      "designation": "Bulk cuvettes for KC4 Delta",
+      "edges": [],
+      "applicationKeys": [],
+      "disposition": "held_no_name_candidate"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|Z09165",
+      "designation": "Printer set KC4 Delta",
+      "edges": [],
+      "applicationKeys": [],
+      "disposition": "held_no_name_candidate"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|852015",
+      "designation": "KC Delta Thermal Printer Paper",
+      "edges": [],
+      "applicationKeys": [],
+      "disposition": "held_no_name_candidate"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|G05000",
+      "designation": "KC1 Delta",
+      "edges": [
+        {
+          "refKey": "Tcoag-publisher-order-code|G05000",
+          "sourceId": "listing:340",
+          "kind": "scoped_model_or_summary_name_candidate",
+          "asFiledParty": "TCOAG DEUTSCHLAND GMBH",
+          "asFiledName": "KC1 Delta",
+          "packStatus": "not_comparable",
+          "applicationReferences": []
+        },
+        {
+          "refKey": "Tcoag-publisher-order-code|G05000",
+          "sourceId": "udi:111",
+          "kind": "scoped_model_or_summary_name_candidate",
+          "asFiledParty": "TCOAG IRELAND LIMITED",
+          "asFiledName": "KC® 1 Delta",
+          "packStatus": "not_comparable",
+          "applicationReferences": []
+        }
+      ],
+      "applicationKeys": [],
+      "disposition": "held_name_candidates"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|Z05100",
+      "designation": "Bulk cuvettes for KC1 Delta",
+      "edges": [],
+      "applicationKeys": [],
+      "disposition": "held_no_name_candidate"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|Z01000",
+      "designation": "Ball Dispenser for Z05100",
+      "edges": [],
+      "applicationKeys": [],
+      "disposition": "held_no_name_candidate"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|Z09160",
+      "designation": "Printer Set KC1 Delta",
+      "edges": [],
+      "applicationKeys": [],
+      "disposition": "held_no_name_candidate"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|838830",
+      "designation": "Pipette KC1 Delta",
+      "edges": [],
+      "applicationKeys": [],
+      "disposition": "held_no_name_candidate"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|B01000",
+      "designation": "TCURVE ADD IN SOFTWARE",
+      "edges": [],
+      "applicationKeys": [],
+      "disposition": "held_no_name_candidate"
+    }
+  ],
+  "reverseRows": {
+    "listing": [
+      {
+        "ordinal": 1,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 2,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 3,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 4,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 5,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 6,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 7,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 8,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 9,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 10,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 11,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 12,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 13,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 14,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 15,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 16,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 17,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 18,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 19,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 20,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 21,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 22,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 23,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 24,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 25,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 26,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 27,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 28,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 29,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 30,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 31,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 32,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 33,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 34,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 35,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 36,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 37,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 38,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 39,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 40,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 41,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 42,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 43,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 44,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 45,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 46,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 47,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 48,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 49,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 50,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 51,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 52,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 53,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 54,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 55,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 56,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 57,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 58,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 59,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 60,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 61,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 62,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 63,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 64,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 65,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 66,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 67,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 68,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 69,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 70,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 71,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 72,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 73,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 74,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 75,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 76,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 77,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 78,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 79,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 80,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 81,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 82,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 83,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 84,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 85,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 86,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 87,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 88,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 89,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 90,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 91,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 92,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 93,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 94,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 95,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 96,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 97,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 98,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 99,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 100,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 101,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 102,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 103,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 104,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 105,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 106,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 107,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 108,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 109,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 110,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 111,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 112,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 113,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 114,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 115,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 116,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 117,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 118,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 119,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 120,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 121,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 122,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 123,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 124,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 125,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 126,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 127,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 128,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 129,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 130,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 131,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 132,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 133,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 134,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 135,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 136,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 137,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 138,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 139,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 140,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 141,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 142,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 143,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 144,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 145,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 146,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 147,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 148,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 149,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 150,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 151,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 152,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 153,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 154,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 155,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 156,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 157,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 158,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 159,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 160,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 161,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 162,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 163,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 164,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 165,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 166,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 167,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 168,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 169,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 170,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 171,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 172,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 173,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 174,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 175,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 176,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 177,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 178,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 179,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 180,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 181,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 182,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 183,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 184,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 185,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 186,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 187,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 188,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 189,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 190,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 191,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 192,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 193,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 194,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 195,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 196,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 197,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 198,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 199,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 200,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 201,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 202,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 203,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 204,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 205,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 206,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 207,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 208,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 209,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 210,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 211,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 212,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 213,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 214,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 215,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 216,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 217,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 218,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 219,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 220,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 221,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 222,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 223,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 224,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 225,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 226,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 227,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 228,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 229,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 230,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 231,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 232,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 233,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 234,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 235,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 236,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 237,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 238,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 239,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 240,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 241,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 242,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 243,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 244,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 245,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 246,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 247,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 248,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 249,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 250,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 251,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 252,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 253,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 254,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 255,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 256,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 257,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 258,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 259,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 260,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 261,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 262,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 263,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 264,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 265,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 266,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 267,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 268,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 269,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 270,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 271,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 272,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 273,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 274,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 275,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 276,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 277,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 278,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 279,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 280,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 281,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 282,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 283,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 284,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 285,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 286,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 287,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 288,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 289,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 290,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 291,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 292,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 293,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 294,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 295,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 296,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 297,
+        "candidateEdges": 2
+      },
+      {
+        "ordinal": 298,
+        "candidateEdges": 2
+      },
+      {
+        "ordinal": 299,
+        "candidateEdges": 2
+      },
+      {
+        "ordinal": 300,
+        "candidateEdges": 2
+      },
+      {
+        "ordinal": 301,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 302,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 303,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 304,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 305,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 306,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 307,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 308,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 309,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 310,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 311,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 312,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 313,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 314,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 315,
+        "candidateEdges": 2
+      },
+      {
+        "ordinal": 316,
+        "candidateEdges": 2
+      },
+      {
+        "ordinal": 317,
+        "candidateEdges": 2
+      },
+      {
+        "ordinal": 318,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 319,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 320,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 321,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 322,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 323,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 324,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 325,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 326,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 327,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 328,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 329,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 330,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 331,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 332,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 333,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 334,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 335,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 336,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 337,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 338,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 339,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 340,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 341,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 342,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 343,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 344,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 345,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 346,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 347,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 348,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 349,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 350,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 351,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 352,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 353,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 354,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 355,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 356,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 357,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 358,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 359,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 360,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 361,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 362,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 363,
+        "candidateEdges": 2
+      },
+      {
+        "ordinal": 364,
+        "candidateEdges": 2
+      },
+      {
+        "ordinal": 365,
+        "candidateEdges": 2
+      },
+      {
+        "ordinal": 366,
+        "candidateEdges": 2
+      },
+      {
+        "ordinal": 367,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 368,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 369,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 370,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 371,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 372,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 373,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 374,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 375,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 376,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 377,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 378,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 379,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 380,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 381,
+        "candidateEdges": 2
+      },
+      {
+        "ordinal": 382,
+        "candidateEdges": 2
+      },
+      {
+        "ordinal": 383,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 384,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 385,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 386,
+        "candidateEdges": 1
+      }
+    ],
+    "udi": [
+      {
+        "ordinal": 1,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 2,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 3,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 4,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 5,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 6,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 7,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 8,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 9,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 10,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 11,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 12,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 13,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 14,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 15,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 16,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 17,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 18,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 19,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 20,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 21,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 22,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 23,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 24,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 25,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 26,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 27,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 28,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 29,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 30,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 31,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 32,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 33,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 34,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 35,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 36,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 37,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 38,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 39,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 40,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 41,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 42,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 43,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 44,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 45,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 46,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 47,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 48,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 49,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 50,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 51,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 52,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 53,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 54,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 55,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 56,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 57,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 58,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 59,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 60,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 61,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 62,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 63,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 64,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 65,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 66,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 67,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 68,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 69,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 70,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 71,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 72,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 73,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 74,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 75,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 76,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 77,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 78,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 79,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 80,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 81,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 82,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 83,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 84,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 85,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 86,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 87,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 88,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 89,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 90,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 91,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 92,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 93,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 94,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 95,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 96,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 97,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 98,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 99,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 100,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 101,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 102,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 103,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 104,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 105,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 106,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 107,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 108,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 109,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 110,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 111,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 112,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 113,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 114,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 115,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 116,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 117,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 118,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 119,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 120,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 121,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 122,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 123,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 124,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 125,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 126,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 127,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 128,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 129,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 130,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 131,
+        "candidateEdges": 2
+      },
+      {
+        "ordinal": 132,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 133,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 134,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 135,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 136,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 137,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 138,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 139,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 140,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 141,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 142,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 143,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 144,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 145,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 146,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 147,
+        "candidateEdges": 2
+      },
+      {
+        "ordinal": 148,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 149,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 150,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 151,
+        "candidateEdges": 2
+      },
+      {
+        "ordinal": 152,
+        "candidateEdges": 2
+      },
+      {
+        "ordinal": 153,
+        "candidateEdges": 2
+      },
+      {
+        "ordinal": 154,
+        "candidateEdges": 2
+      },
+      {
+        "ordinal": 155,
+        "candidateEdges": 2
+      },
+      {
+        "ordinal": 156,
+        "candidateEdges": 2
+      },
+      {
+        "ordinal": 157,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 158,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 159,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 160,
+        "candidateEdges": 1
+      },
+      {
+        "ordinal": 161,
+        "candidateEdges": 0
+      },
+      {
+        "ordinal": 162,
+        "candidateEdges": 0
+      }
+    ],
+    "decisions": [
+      {
+        "application": "K000527",
+        "candidateReferences": 2
+      },
+      {
+        "application": "K000528",
+        "candidateReferences": 2
+      },
+      {
+        "application": "K003267",
+        "candidateReferences": 2
+      },
+      {
+        "application": "K003328",
+        "candidateReferences": 1
+      },
+      {
+        "application": "K013544",
+        "candidateReferences": 3
+      },
+      {
+        "application": "K013545",
+        "candidateReferences": 3
+      },
+      {
+        "application": "K021162",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K083896",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K142132",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K220728",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K792048",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K832591",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K832592",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K840210",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K840211",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K854015",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K854016",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K854312",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K854762",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K860371",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K861079",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K861190",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K862156",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K862774",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K862775",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K881348",
+        "candidateReferences": 3
+      },
+      {
+        "application": "K881999",
+        "candidateReferences": 12
+      },
+      {
+        "application": "K882214",
+        "candidateReferences": 12
+      },
+      {
+        "application": "K884384",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K890399",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K892859",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K893523",
+        "candidateReferences": 3
+      },
+      {
+        "application": "K893524",
+        "candidateReferences": 3
+      },
+      {
+        "application": "K893525",
+        "candidateReferences": 3
+      },
+      {
+        "application": "K893533",
+        "candidateReferences": 3
+      },
+      {
+        "application": "K893534",
+        "candidateReferences": 3
+      },
+      {
+        "application": "K893535",
+        "candidateReferences": 4
+      },
+      {
+        "application": "K893536",
+        "candidateReferences": 3
+      },
+      {
+        "application": "K896052",
+        "candidateReferences": 6
+      },
+      {
+        "application": "K900133",
+        "candidateReferences": 3
+      },
+      {
+        "application": "K900792",
+        "candidateReferences": 3
+      },
+      {
+        "application": "K904073",
+        "candidateReferences": 3
+      },
+      {
+        "application": "K904297",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K905110",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K912468",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K913424",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K920668",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K920943",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K921396",
+        "candidateReferences": 12
+      },
+      {
+        "application": "K921684",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K922021",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K922040",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K922156",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K922174",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K922326",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K922565",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K923731",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K925433",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K930849",
+        "candidateReferences": 3
+      },
+      {
+        "application": "K930923",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K931906",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K933432",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K933438",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K933440",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K933441",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K933444",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K934584",
+        "candidateReferences": 3
+      },
+      {
+        "application": "K934605",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K934606",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K935308",
+        "candidateReferences": 3
+      },
+      {
+        "application": "K943514",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K943517",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K943518",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K943519",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K943520",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K954017",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K954040",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K955724",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K955735",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K960438",
+        "candidateReferences": 3
+      },
+      {
+        "application": "K960871",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K961370",
+        "candidateReferences": 1
+      },
+      {
+        "application": "K961579",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K962671",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K962675",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K963106",
+        "candidateReferences": 3
+      },
+      {
+        "application": "K964716",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K964728",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K971519",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K971858",
+        "candidateReferences": 11
+      },
+      {
+        "application": "K972144",
+        "candidateReferences": 3
+      },
+      {
+        "application": "K983460",
+        "candidateReferences": 0
+      },
+      {
+        "application": "K993332",
+        "candidateReferences": 0
+      }
+    ]
+  },
+  "conflicts": [
+    {
+      "refKey": "Tcoag-publisher-order-code|T1508",
+      "sourceId": "listing:374",
+      "application": "K893535",
+      "listingOrUdiFactor": "VIII",
+      "decisionFactor": "VII",
+      "reason": "explicit_factor_number_disagreement"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T2608",
+      "sourceId": "listing:296",
+      "application": "K934584",
+      "listingOrUdiFactor": "VIII",
+      "decisionFactor": "VII",
+      "reason": "explicit_factor_number_disagreement"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T2608",
+      "sourceId": "listing:362",
+      "application": "K934584",
+      "listingOrUdiFactor": "VIII",
+      "decisionFactor": "VII",
+      "reason": "explicit_factor_number_disagreement"
+    },
+    {
+      "refKey": "Tcoag-publisher-order-code|T2608",
+      "sourceId": "udi:128",
+      "application": "K934584",
+      "listingOrUdiFactor": "VIII",
+      "decisionFactor": "VII",
+      "reason": "explicit_factor_number_disagreement"
+    }
+  ]
+}
