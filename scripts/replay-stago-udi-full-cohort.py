@@ -130,6 +130,28 @@ def reconcile(seed,pages,observations):
 def safe_error(exc):
     return {"kind":type(exc).__name__,**({"httpStatus":exc.code} if isinstance(exc,urllib.error.HTTPError) else {})}
 
+def capture_nlm_pair(row,fetcher=fetch,pause=time.sleep):
+    expected=(row["di"],row["key"])
+    result={"nlmStatus":"unavailable","nlmSources":[],"nlmSelectorProjections":{},"nlmSelectorErrors":{}}
+    stop=False
+    for selector,value in (("di",row["di"]),("record_key",row["key"])):
+        try:
+            data,receipt=fetcher(NLM,{selector:value})
+            result["nlmSources"].append({"selector":selector,**receipt})
+            result["nlmSelectorProjections"][selector]=nlm_projection(data)
+        except (OSError,ValueError,KeyError,TypeError) as e:
+            result["nlmSelectorErrors"][selector]=safe_error(e)
+            if isinstance(e,urllib.error.HTTPError) and e.code==429:
+                stop=True;break
+        pause(.5)
+    projections=result["nlmSelectorProjections"]
+    result["nlmExpectedPairMatched"]={k:(v["di"],v["key"])==expected for k,v in projections.items()}
+    if len(projections)==2:
+        result.update(reconcile_nlm_selectors(projections["di"],projections["record_key"],expected))
+    elif projections:
+        result["nlmStatus"]="partial-selector-review"
+    return result,stop
+
 def main():
     p=argparse.ArgumentParser();p.add_argument("--output",type=Path,required=True);p.add_argument("--nlm-limit",type=int,default=0);args=p.parse_args()
     seed=json.loads(SEED.read_text())["rows"]
@@ -158,18 +180,9 @@ def main():
     observations={}
     for r in seed[:args.nlm_limit]:
         k=(r["di"],r["key"])
-        result={"nlmStatus":"unavailable","nlmSources":[]}
-        try:
-            data,receipt=fetch(NLM,{"di":r["di"]});result["nlmSources"].append(receipt);a=nlm_projection(data)
-            time.sleep(.5)
-            data,receipt=fetch(NLM,{"record_key":r["key"]});result["nlmSources"].append(receipt);b=nlm_projection(data)
-            result.update(reconcile_nlm_selectors(a,b,k))
-        except (OSError,ValueError,KeyError,TypeError) as e:
-            result.update(nlmError=safe_error(e))
-            if isinstance(e,urllib.error.HTTPError) and e.code==429:
-                observations[k]=result;break
+        result,stop=capture_nlm_pair(r)
         observations[k]=result
-        time.sleep(.5)
+        if stop:break
     rows,extra=reconcile(seed,pages,observations)
     counts=lambda field:{s:sum(r[field]==s for r in rows) for s in sorted({r[field] for r in rows})}
     payload={"schemaVersion":1,"scope":"Public FDA/NLM source-field receipts; no product merge, current authorization, manufacturing, ownership, ingredient or trade inference. No contact, DUNS, GMDN or raw payload retained. All new records held until review.","sources":captures,"coverage":{"seedPairs":len(seed),"openFda":counts("openFdaStatus"),"nlm":counts("nlmStatus"),"additionalPublicLeads":len(extra),"admitted":0},"rows":rows,"additionalLeads":extra}

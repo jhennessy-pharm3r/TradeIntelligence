@@ -25,4 +25,25 @@ class Tests(unittest.TestCase):
     self.assertEqual(r["nlmSelectorProjections"],{"di":a,"record_key":b})
     self.assertEqual(r["nlmExpectedPairMatched"],{"di":True,"record_key":True})
     self.assertEqual(m.reconcile_nlm_selectors(a,a,("0001",KEY))["nlmStatus"],"dual-selector-exact-pair-matched")
+ def test_partial_selector_preserves_successful_projection_and_attempts_other_selector(self):
+    from urllib.error import HTTPError
+    d={"gudid":{"device":{"publicDeviceRecordKey":KEY,"companyName":"A","identifiers":{"identifier":[{"deviceId":"0001","deviceIdType":"Primary"}]}}}}
+    for fail in ["di","record_key"]:
+        calls=[]
+        def fetcher(url,query):
+            selector=next(iter(query));calls.append(selector)
+            if selector==fail:raise HTTPError(url,404,"missing",{},None)
+            return d,{"sha256":"pin"}
+        row,stop=m.capture_nlm_pair({"di":"0001","key":KEY},fetcher,lambda _:None)
+        self.assertEqual(calls,["di","record_key"]);self.assertFalse(stop)
+        self.assertEqual(row["nlmStatus"],"partial-selector-review")
+        self.assertEqual(row["nlmSelectorErrors"][fail]["httpStatus"],404)
+        good="di" if fail=="record_key" else "record_key"
+        self.assertEqual(row["nlmSelectorProjections"][good]["di"],"0001")
+        self.assertTrue(row["nlmExpectedPairMatched"][good])
+    calls=[]
+    def limited(url,query):
+        calls.append(next(iter(query)));raise HTTPError(url,429,"limited",{},None)
+    row,stop=m.capture_nlm_pair({"di":"0001","key":KEY},limited,lambda _:None)
+    self.assertTrue(stop);self.assertEqual(calls,["di"])
 if __name__=="__main__":unittest.main()
