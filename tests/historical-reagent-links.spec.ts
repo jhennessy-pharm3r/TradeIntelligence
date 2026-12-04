@@ -1,0 +1,23 @@
+import {test,expect} from '@playwright/test';
+for(const width of [320,1440])test('historical material from graph to exact source and back '+width,async({page},info)=>{
+ await page.setViewportSize({width,height:900});
+ await page.goto('/#/global-network?q=K111822&country=US');
+ const network=page.getByRole('region',{name:'Explore the Stago evidence network'});
+ await network.getByRole('button',{name:/Material evidence/}).click();
+ await network.getByRole('searchbox',{name:'Find within this record type'}).fill('Bovine factor Xa');
+ await network.getByRole('button',{name:/STA Liquid Anti-Xa.*Bovine factor Xa/}).first().click();
+ const open=network.getByRole('link',{name:/Open source reader for .*anti-xa-factor$/});
+ await expect(open).toBeVisible();await open.press('Enter');
+ await expect(page).toHaveURL(/#\/products\?q=K111822&country=US&reagent-evidence=anti-xa-factor$/);
+ const reader=page.getByRole('region',{name:'Historical reagent observation · K111822'});
+ await expect(reader).toBeVisible();await expect(reader).toContainText('Bovine factor Xa');
+ await expect(reader).toContainText('Historical documented component');
+ await expect(reader).toContainText('Not assessed');
+ await expect(reader.getByLabel('Historical observation')).toHaveValue('anti-xa-factor');
+ await expect(reader.getByRole('link',{name:'Read exact FDA review page (new tab)'})).toHaveAttribute('href',/K111822\.pdf#page=2$/);
+ await page.screenshot({path:info.outputPath('reagent-exact-reader-'+width+'.png')});
+ await page.goBack();await expect(open).toBeFocused();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ await page.goto('/#/products?q=K111822&country=US&reagent-evidence=drvvt-venom');
+ await expect(page.getByRole('region',{name:'Historical reagent source selection'})).toContainText('No observations are shown');
+});
