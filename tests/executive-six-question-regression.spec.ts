@@ -26,7 +26,7 @@ async function openBrief(page:Page,context:BrowserContext,width:number,height:nu
   await page.setViewportSize({width,height});
   const hash=query?'#/overview'+query:'#/overview';
   await page.goto('/'+hash);
-  await expect(page.getByRole('heading',{name:'Executive brief',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Stago group intelligence',exact:true})).toBeVisible();
   await expect(brief(page).getByRole('link')).toHaveCount(6);
   await hashIs(page,hash);
   await context.setOffline(true);

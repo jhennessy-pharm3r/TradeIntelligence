@@ -84,7 +84,7 @@ for(const width of [1440,320]){
     await expect(search).toHaveValue('K010324');
     await expect(jurisdiction).toHaveValue('US');
     await expect(historical.getByRole('status')).toHaveText('1 selected decision in view');
-    const evidence=page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:/Evidence library/i});
+    const evidence=page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Evidence & coverage',exact:true});
     await evidence.press('Enter');
     await expect(page).toHaveURL(/#\/evidence\?q=K010324&country=US$/);
     await expect(help).toHaveCount(0);

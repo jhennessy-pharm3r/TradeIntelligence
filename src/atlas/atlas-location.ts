@@ -9,6 +9,7 @@ const localContextParam='at-atlas-local';
 const exactSirene='30515140900136';
 const sireneParam='at-atlas-sirene';
 const basemapParam='at-atlas-basemap';
+const filingContextParam='at-atlas-filing-context';
 const layerParam='at-atlas-layer',searchParam='at-atlas-search',viewParam='at-atlas-view',addressParam='at-atlas-address';
 const parse=(hash:string)=>hash.split('?',2);
 const searchValue=(query:string)=>query.trim().slice(0,160);
@@ -25,6 +26,7 @@ export function writeAtlasLocation(hash:string,page:Route['page'],state:Partial<
   const params=new URLSearchParams(query);
   if(state.layer&&atlasLayerIds.includes(state.layer)){
     if(state.layer!=='mapped-business-address')params.delete(localContextParam);
+    if(state.layer!=='refusal-jurisdiction')params.delete(filingContextParam);
     if(state.layer===defaultAtlasLayer(page))params.delete(layerParam);else params.set(layerParam,state.layer);
   }
   if(state.search!==undefined){
@@ -32,6 +34,51 @@ export function writeAtlasLocation(hash:string,page:Route['page'],state:Partial<
     if(term)params.set(searchParam,term);else params.delete(searchParam);
   }
   return base+(params.size?'?'+params.toString():'');
+}
+
+/** Preserve every existing filter byte; this mode never repairs an ambiguous Trade fragment. */
+function atlasFilingContextScope(hash:string){
+  const delimiter=hash.indexOf('?');
+  const page=delimiter===-1?hash:hash.slice(0,delimiter);
+  const query=delimiter===-1?'':hash.slice(delimiter+1);
+  if(page!=='#/trade'||query.includes('?'))return;
+  const fields=query?query.split('&'):[];
+  const unique=new Set<string>();
+  let mode=-1;
+  for(let i=0;i<fields.length;i++){
+    const field=fields[i], equals=field.indexOf('=');
+    if(equals<1)return;
+    let key:string,value:string;
+    try{
+      key=decodeURIComponent(field.slice(0,equals).replace(/\+/g,' '));
+      value=decodeURIComponent(field.slice(equals+1).replace(/\+/g,' '));
+    }catch{return;}
+    if(unique.has(key))return;
+    unique.add(key);
+    if(key===layerParam&&value!=='refusal-jurisdiction')return;
+    if((key==='country'||key==='geo')&&!/^[A-Z]{2}$/.test(value))return;
+    if(key===filingContextParam){
+      if(field!==filingContextParam+'=reported-origin')return;
+      mode=i;
+    }
+  }
+  return {page,fields,mode};
+}
+
+export function canReviewAtlasFilingContext(hash:string){
+  return !!atlasFilingContextScope(hash);
+}
+
+export function readAtlasFilingContext(hash:string){
+  const scope=atlasFilingContextScope(hash);
+  return !!scope&&scope.mode!==-1;
+}
+
+export function writeAtlasFilingContext(hash:string,enabled:boolean){
+  const scope=atlasFilingContextScope(hash);
+  if(!scope||enabled===(scope.mode!==-1))return hash;
+  const fields=enabled?[...scope.fields,filingContextParam+'=reported-origin']:scope.fields.filter((_,i)=>i!==scope.mode);
+  return scope.page+(fields.length?'?'+fields.join('&'):'');
 }
 
 export function readAtlasRegional(hash:string){
@@ -79,6 +126,7 @@ export function atlasEvidenceHref(href:string,country:string,atlasHash:string,ac
   // distinguishable from the same record opened by the map's evidence table.
   const requested=activeLayer??source.get(layerParam);
   if(atlasLayerIds.some(key=>key===requested))params.set(layerParam,requested!);
+  if(route==='#/trade'&&requested==='refusal-jurisdiction'&&readAtlasFilingContext(atlasHash))params.set(filingContextParam,'reported-origin');
   const search=searchValue(source.get(searchParam)??'');
   if(search)params.set(searchParam,search);
   const scope=readAtlasWorkspace(atlasHash);

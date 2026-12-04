@@ -1,0 +1,31 @@
+{
+  "workflowRun": 47356856475,
+  "artifact": 15853362321,
+  "head": "52fc2e8ef3e2feb154bffab696df5f586d491f2f",
+  "zipSha256": "07b885ded933456515435a729bd12899a87a0fa5edf013e123a7d3a340b3ff94",
+  "zipCrc": "passed",
+  "memberSha256": "c4f7b719902cb735eb1ebcc72cc49f0d72c0052dc7f00e67c05251cbb54426af",
+  "priorMemberSha256": "f16040088ecf2ba2bbea203e7aeb885943fcaf0137fd3f0bfcef41d9bd06fb3d",
+  "remainingFieldsExactlyEqual": true,
+  "catalogueRetrievedAtUtc": "2026-12-04T14:42:57.305Z",
+  "kitRetrievedAtUtc": {
+    "7004": "2026-12-04T14:43:02.725Z",
+    "7005": "2026-12-04T14:43:04.090Z",
+    "7008": "2026-12-04T14:42:58.357Z",
+    "7011": "2026-12-04T14:43:12.420Z",
+    "7014": "2026-12-04T14:42:59.609Z",
+    "7301": "2026-12-04T14:43:15.485Z",
+    "7501": "2026-12-04T14:43:07.258Z",
+    "7502": "2026-12-04T14:43:00.648Z",
+    "7503": "2026-12-04T14:43:08.274Z",
+    "7801": "2026-12-04T14:43:10.332Z",
+    "7802": "2026-12-04T14:43:09.297Z",
+    "7803": "2026-12-04T14:43:06.221Z",
+    "7804": "2026-12-04T14:43:05.174Z",
+    "CP068": "2026-12-04T14:43:01.688Z",
+    "CP010": "2026-12-04T14:43:11.392Z",
+    "CP011": "2026-12-04T14:43:13.457Z",
+    "CP051": "2026-12-04T14:43:14.475Z"
+  },
+  "receiptEncoding": "UTF-8 JSON, two-space indentation, trailing LF; catalogueRetrievedAtUtc immediately before catalogueSha256; kit retrievedAtUtc immediately after url. Exact replay reconstructible from prior immutable receipt plus these timestamps."
+}

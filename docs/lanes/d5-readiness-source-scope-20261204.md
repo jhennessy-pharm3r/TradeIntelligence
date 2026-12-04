@@ -1,0 +1,5 @@
+# Open source records from assessment readiness
+
+The readiness view now says what is available and what is not assessed. A selected source jurisdiction offers direct in-app access to existing published records for that issuer. Source jurisdiction is not evidence country, geography, a shipment destination, or a conclusion that a legal requirement applies. Opening the source panel retains the issuer; controls specific to the prior panel reset. This is an on-page panel switch, not a new browser-history entry. The readiness tab remains available.
+
+This is a presentation-only D5 increment with no new regulation, assessment, product relationship or data. Independent 320px/1440px review exercised an ordinary administrative record and confirmed four existing Canadian source rows when Canada was selected independently of the evidence-country and map filters, exact keyboard disclosure, no unexpected requests, and unchanged canonical bytes. Full material assessment and source-backed applicability remain separate and require eligible evidence. Future release and client acceptance checks still apply.
