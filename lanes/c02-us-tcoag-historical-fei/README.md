@@ -1,0 +1,14 @@
+# C02 — STAGO-041 historical as-reported FDA recalling-firm FEI
+
+The exact [openFDA reported-firm FEI query](https://api.fda.gov/device/recall.json?search=firm_fei_number%3A%223005261996%22&limit=20) and the additional exact recall-number filter both report and return one record in the 2026-12-03 API vintage. The [FDA CDRH table](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=104078) confirms the same top-level recalling-firm FEI and label and the same recall number, event ID and dates. The firm initiated the action on June 13, 2011; the FDA posted it October 7, 2011. The year in the recall number is not either date. These are interfaces of the same agency record, not additional recall records or independent events. The two scoped API queries and the same-agency table were each checked twice as direct HTTP 200, with matching bytes per selector.
+
+This checks the one prior [held source row](../../docs/parity/stago-fda-event-reconciliation.json) and the corresponding [frozen roster lead](../b-c-h-organization-eligibility/ledger.json) at a **historical reported recalling-firm** grain only. The prior [manufacturer role archive](../c03-archive-marginal-overlap/receipt.json) contributes no new observation here: its 60 published aggregate occurrences in 18 months are a separate role, dataset and clock. Neither role is ascribed to the other. The separately pinned FDA weekly registration file from November 30, 2026 has zero eligible F/U records for the historical FEI among 45,128 screened rows, with one ambiguous-width quarantine (no selected identifier in that row). DSRV's distinct FEI has one F row; the separate Ireland FEI has one F and one U, not two facilities. Weekly nonmatch is not absence of registration across other vintages and does not establish abandonment, present status or legal continuity.
+
+[openFDA CC0 and service terms](https://open.fda.gov/terms/) and [FDA website policy](https://www.fda.gov/about-fda/about-website/website-policies) were reviewed. Data provided by the U.S. Food and Drug Administration. The CDRH source serves only to corroborate narrow administrative facts, not to copy a webpage or third-party content. No raw source is written. No product, technical, clinical, address, contact or protected narrative fields are projected. No legal-entity, manufacturing, operating site, geospatial, ownership, trade, shipment, or present recall-status claim. No change to the app, exports or release.
+
+```sh
+python -B lanes/c02-us-tcoag-historical-fei/replay.py --weekly /path/to/approved/weekly-orig-directory --fetch-official
+python -B -m unittest discover -s lanes/c02-us-tcoag-historical-fei -v
+```
+
+The optional `--originals` directory holds separately authorized exact FDA captures named by the receipt. Keep those files out of the repository. If a digest or existing pin changes, treat it as a new review rather than a successful replay.
