@@ -90,3 +90,33 @@ for(const width of [320,1440])test('source review recency follows the jurisdicti
  expect(requests).toEqual([]);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
 });
+
+
+for(const width of [320,1440])test('Regulatory Exposure links the separately counted historical reagent cohort to its owning workspace '+width,async({page,context},info)=>{
+ await page.setViewportSize({width,height:900});await page.goto('/#/regulation');
+ const work=page.getByRole('region',{name:'Regulatory exposure overview',exact:true});
+ await work.getByLabel('Source jurisdiction',{exact:true}).selectOption('CA');
+ await work.getByRole('button',{name:/Confirm material identity and composition/}).click();
+ const summary=work.getByRole('region',{name:'Historical reagent evidence summary'});
+ await expect(summary).toContainText('17 historical source observations');
+ await expect(summary).toContainText('6 named reagent families · 3 FDA decisions');
+ await expect(summary).toContainText('12 · Historical documented component');
+ await expect(summary).toContainText('2 · Component in a subset of the historical kit');
+ await expect(summary).toContainText('2 · Measured analyte');
+ await expect(summary).toContainText('1 · Test sample');
+ await expect(summary).toContainText('No regulatory applicability established.');
+ const link=summary.getByRole('link',{name:'Investigate historical reagent evidence'});
+ await expect(link).toHaveAttribute('href',/\/#\/material-assessment$/);
+ await summary.screenshot({path:info.outputPath('regulatory-historical-cohort-'+width+'.png')});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
+ // Same-document public workspace navigation; no source fetch or analyst input.
+ const external:string[]=[];page.on('request',r=>{if(new URL(r.url()).origin!==new URL(page.url()).origin)external.push(r.url())});
+ await link.click();
+ await expect(page.getByRole('region',{name:'Reagent material identity and association'})).toBeVisible();
+ await context.setOffline(true);
+ const reader=page.getByRole('region',{name:'Reagent material identity and association'});
+ await expect(reader.getByRole('status').first()).toContainText('17 of 17');
+ await reader.getByLabel('Reagent association role').selectOption('analyte');
+ await expect(reader.getByRole('status').first()).toContainText('2 of 17');
+ expect(external).toEqual([]);
+});

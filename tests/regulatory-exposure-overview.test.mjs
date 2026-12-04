@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {coverageFamilyMatrix,exposureSummary,filterExposureSources,sourceFamilies,regulatoryFamilies,exposureInvestigationExport,exposureInvestigationCsv,latestReviewedSources} from '../src/regulatory-exposure-overview.ts';
+import {coverageFamilyMatrix,exposureSummary,filterExposureSources,sourceFamilies,regulatoryFamilies,exposureInvestigationExport,exposureInvestigationCsv,latestReviewedSources,historicalMaterialSummary} from '../src/regulatory-exposure-overview.ts';
 import {regulatorySourceRows} from '../src/regulatory-source-register-data.ts';
 import {publicMaterialInputs} from '../src/public-material-receipt.ts';
+import {reagentRows} from '../src/material-assessment/fda-reagent-evidence.ts';
 const release=JSON.parse(readFileSync(new URL('../public/data/release.json',import.meta.url)));
 const receipt=JSON.parse(readFileSync(new URL('../lanes/b-material-ordinary-packaging/receipt.json',import.meta.url)));
 test('exposure overview separates actual indexed REF associations from generic published examples',()=>{
@@ -11,6 +12,7 @@ test('exposure overview separates actual indexed REF associations from generic p
   const s=exposureSummary(release,regulatorySourceRows,i.examples,i.source);
   assert.equal(s.hardware.length,4);assert.equal(s.refs,3);assert.equal(s.knownMaterials.length,5);
   assert.equal(s.applicabilityState,'not-assessed');
+  assert.deepEqual(s.historical,historicalMaterialSummary());
   assert.equal(s.originalChecked.length+s.gaps.length,regulatorySourceRows.length);
   assert.equal(s.jurisdictions,new Set(regulatorySourceRows.map(r=>r.jurisdiction)).size);
   assert.ok(s.priority.every(r=>r.priority==='P0'));
@@ -81,4 +83,16 @@ test('recent reviews follow source jurisdiction, omit undated rows, and break da
  const fixture=[{...ca[0],id:'b',reviewedOn:'2026-12-02'},{...ca[0],id:'a',reviewedOn:'2026-12-02'},
   {...ca[0],id:'c',reviewedOn:'2026-12-03'},{...ca[0],id:'undated',reviewedOn:null}];
  assert.deepEqual(latestReviewedSources(fixture,'CA').map(r=>r.id),['c','a','b']);
+});
+
+
+test('historical material coverage reconciles role partitions and distinct families without a current ingredient count',()=>{
+ const result=historicalMaterialSummary();
+ assert.equal(result.observations,17);assert.equal(result.families,6);assert.equal(result.decisions,3);
+ assert.deepEqual(Object.fromEntries(result.roles.map(r=>[r.id,r.count])),{'component':12,'component-subset':2,'analyte':2,'test-sample':1});
+ assert.equal(result.roles.reduce((n,r)=>n+r.count,0),result.observations);
+ const subset=historicalMaterialSummary(reagentRows.filter(r=>r.association_role==='analyte'));
+ assert.equal(subset.observations,2);assert.equal(subset.families,1);assert.equal(subset.decisions,1);
+ assert.equal(subset.roles.find(r=>r.id==='component').count,0);
+ assert.equal(historicalMaterialSummary([]).observations,0);
 });
