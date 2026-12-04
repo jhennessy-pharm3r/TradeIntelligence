@@ -151,3 +151,23 @@
   .sco-network .pn-overview-map .pn-node{width:27%;min-height:62px;gap:3px;padding:4px 2px}
   .sco-network .pn-overview-map .pn-node span{font-size:.62rem}
 }
+.sco-short-copy{display:none}
+@media(max-width:520px){
+  .frame.app-shell .workspace .app-page-heading--compact:has(~.stago-client-overview) h1{font-size:1.4rem}
+  .sco-metric-caption{margin-bottom:6px;gap:4px 8px}
+  .sco-metric-tools{gap:3px 7px}
+  .sco-metric-caption .sco-asof{padding:3px 5px}
+  .sco-metrics ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .sco-metrics a{padding:6px 5px;gap:4px}
+  .sco-metrics strong{font-size:1.04rem}
+  .sco-metrics strong.sco-unmeasured{font-size:.88rem;line-height:1.2}
+  .sco-summary-limit,.sco-metrics :is(.sco-full-copy,.sco-metric-note){position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .sco-metrics .sco-short-copy{display:block}
+  .sco-metrics .sco-short-note{font-size:.65rem;color:var(--sco-quiet);line-height:1.25}
+  .sco-network .pn-workspace:has(.pn-summary) .pn-heading h3{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .sco-network .pn-workspace:has(.pn-summary) .pn-heading :is(p,.pn-primary){display:none}
+  .sco-network .pn-workspace{padding-top:3px}
+  .sco-network .pn-summary{padding:4px 0}
+  .sco-network .sco-visual-body{max-height:24rem}
+  .sco-geography .dashboard-atlas-boundary>p,.sco-geography .atlas-main h3.atlas-kicker{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}

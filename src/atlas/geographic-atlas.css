@@ -386,13 +386,20 @@
   .atlas-workspace-layer > label select {min-height:2.08rem}
 }
 @media(max-width:450px){
+  /* Spend the narrow first fold on geography, not on gaps between compact
+     sections. Leave the toolbar's button and select hit areas unchanged. */
   .frame.app-shell .workspace .atlas-workspace-intro .app-page-heading {
     gap:.5rem;
-    margin-bottom:.4rem;
-    padding:.38rem .55rem;
+    margin-bottom:.25rem;
+    padding:.08rem .55rem;
   }
   .frame.app-shell .workspace .atlas-workspace-intro .app-page-heading .page-description {
     font-size:.74rem;
     line-height:1.2;
+  }
+  .geographic-atlas-workspace {padding-top:.28rem}
+  .geographic-atlas-workspace .atlas-workspace-toolbar {
+    row-gap:.2rem;
+    margin-bottom:.25rem;
   }
 }

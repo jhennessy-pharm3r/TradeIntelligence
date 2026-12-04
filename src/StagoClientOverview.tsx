@@ -15,6 +15,14 @@ type Props={
   atlas:ReactNode;networkHref:string;atlasHref:string;
   onNetworkEntry?:MouseEventHandler<HTMLAnchorElement>;atlasEntryRef?:Ref<HTMLAnchorElement>;children?:ReactNode;
 };
+const smallMetric={
+  organization:['FDA establishment IDs','Filed addresses, not verified sites'],
+  products:['Catalogue references','References, not unique products'],
+  trade:['FDA archive counts','Records, not shipments'],
+  partners:['External roles','A role is not company independence'],
+  regulation:['Rules that apply','No company assessment'],
+  evidence:['Public sources','Not total group coverage'],
+} as const;
 
 export function StagoClientOverview({release,route,visible,geography,atlas,networkHref,atlasHref,onNetworkEntry,atlasEntryRef,children}:Props){
   const id=useId(),method=useRef<HTMLDetailsElement>(null);
@@ -30,15 +38,16 @@ export function StagoClientOverview({release,route,visible,geography,atlas,netwo
   if(route.page!=='overview'||route.record)return null;
   return <section className="stago-client-overview" aria-label="Evidence monitor">
     <section className="sco-metrics" aria-label="Executive decision KPIs">
-      <div className="sco-metric-caption"><div><h2>Stago at a glance</h2><p>{model.summary} Counts describe the records in view, not the full company footprint.</p></div>
+      <div className="sco-metric-caption"><div><h2>Stago at a glance</h2><p>{model.summary} <span className="sco-summary-limit">Counts describe the records in view, not the full company footprint.</span></p></div>
         <div className="sco-metric-tools"><p className="sco-asof">Evidence through <time dateTime={release.asOf}>{release.asOf}</time></p>
         <button className="sco-limit-link" type="button" onClick={showLimits}>Source notes</button></div></div>
       <ul>{model.decisionMetrics?.map(metric=><li key={metric.topic}>
         <a href={link(metric.href)}>
-          <span className="sco-metric-label">{metric.label}</span>
-          <strong className={metric.value===null?'sco-unmeasured':undefined}>{metric.value===null?metric.status:metric.value.toLocaleString('en-US')}{metric.unit&&<> <small>{metric.unit}</small></>}</strong>
+          <span className="sco-metric-label sco-short-copy">{smallMetric[metric.topic][0]}</span><span className="sco-metric-label sco-full-copy">{metric.label}</span>
+          <strong className={metric.value===null?'sco-unmeasured':undefined}>{metric.value===null?metric.status:metric.value.toLocaleString('en-US')}{metric.unit&&<> <small className="sco-full-copy">{metric.unit}</small></>}</strong>
           {metric.topic==='trade'&&metric.value!==null&&<span className="sco-trade-brief" aria-hidden="true">Upstream FDA records. Company shipments, ownership and refusal rates are not measured.</span>}
           <span className={'sco-metric-note'+(metric.topic==='trade'&&metric.value!==null?' sco-trade-full':'')}>{metric.note}</span>
+          <span aria-hidden="true" className="sco-short-copy sco-short-note">{metric.topic==='trade'&&metric.value===null?'No shipment volume':smallMetric[metric.topic][1]}</span>
         </a>
       </li>)}</ul>
     </section>

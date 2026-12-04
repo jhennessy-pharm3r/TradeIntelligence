@@ -12,7 +12,7 @@ test('desktop executive questions drill to original evidence and preserve browse
   await page.goBack();
   await expect(page.getByRole('heading',{name:'Products & materials'})).toBeVisible();
   await expect(page.getByRole('heading',{name:'FDP Assay-20 Test Kit'})).toHaveCount(0);
-  await page.screenshot({path:'test-results/desktop-products.png',fullPage:true});
+  await page.screenshot({path:'test-results/desktop-products.png'});
 });
 test('mobile search/filter and unavailable coverage do not fabricate records',async({page})=>{
   await page.setViewportSize({width:390,height:844});
@@ -302,7 +302,8 @@ test('Saudi notice observations show each entity and combined column without lea
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
     await page.goBack();
   }
-  await page.getByRole('navigation').getByRole('link',{name:/Trading partners/}).click();
+  await page.locator('.app-more summary').press('Enter');
+  await page.getByRole('navigation',{name:'More workspaces',exact:true}).getByRole('link',{name:'Trading partners',exact:true}).click();
   await expect(page.getByText(/No verified external partners are admitted yet/)).toBeVisible();
   await expect(page.getByRole('region',{name:'Findings you can verify'}).getByRole('link')).toHaveCount(0);
   expect(outbound).toEqual([]);
@@ -340,7 +341,7 @@ test('market and device-identity panels coexist in one release without leaking a
   await page.getByLabel('Evidence jurisdiction').selectOption('US');
   await page.getByLabel('Search published evidence').fill('03607450000030');
   await page.getByRole('button',{name:'Search',exact:true}).click();
-  await page.getByRole('link',{name:/STA Coag Expert® V8/}).click();
+  await page.getByRole('region',{name:'Findings you can verify'}).getByRole('link',{name:/STA Coag Expert® V8/}).click();
   await expect(page.getByRole('region',{name:'AccessGUDID device identity'})).toBeVisible();
   await expect(page.getByRole('region',{name:'Source facts in app'})).toHaveCount(0);
 });

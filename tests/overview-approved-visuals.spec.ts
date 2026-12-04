@@ -26,7 +26,14 @@ for(const width of [320,1440]){
       expect(Math.abs(graphBox.y-atlasBox.y)).toBeLessThan(3);
       expect(900-mapBox.y).toBeGreaterThanOrEqual(100);
       expect(900-center.y).toBeGreaterThanOrEqual(65);
-    }else expect(atlasBox.y).toBeGreaterThan(graphBox.y);
+    }else{
+      expect(geometry.box.y).toBeLessThan(1150);
+      expect(atlasBox.y).toBeGreaterThan(graphBox.y);
+      expect(mapBox.y).toBeLessThan(1950);
+      const cards=page.getByRole('region',{name:'Executive decision KPIs'});
+      await expect(cards.getByRole('link')).toHaveCount(6);
+      await expect(cards.getByRole('link',{name:/^FDA establishment IDs.*Where is the group documented/})).toBeVisible();
+    }
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
     await page.screenshot({path:info.outputPath(`overview-evidence-${width}.png`)});
     const filings=types.getByRole('button',{name:/FDA applications/});

@@ -100,9 +100,7 @@ export function RegulatoryExposureOverview({release}:{release:Release}){
   ];
   const title=panel==='materials'?'Documented material evidence':panel==='assessments'?'Assessment readiness':panel==='updates'?'Latest recorded source reviews':panel==='gaps'?'Priority investigations and source gaps':'Regulatory source slices';
   return <section className="rex" aria-labelledby={id+'title'}>
-    <div className="rex-heading rex-work-intro"><h2 className="rex-sr-only" id={id+'title'}>Regulatory exposure overview</h2>
-      <p>Trace documented material roles to supporting evidence and the next information needed.</p>
-      <a className="rex-primary" rel="noreferrer" href={publicWorkspaceUrl(window.location.href,'material-assessment')}>Open assessment workspace</a></div>
+    <h2 className="rex-sr-only" id={id+'title'}>Regulatory exposure overview</h2>
     <div className="rex-material-first">
       <section className="rex-work-card" aria-labelledby={id+'materials-register'}>
         <header><h3 id={id+'materials-register'}>Material investigation register</h3>
@@ -167,6 +165,9 @@ export function RegulatoryExposureOverview({release}:{release:Release}){
         </div>
       </section>
     </div>
+    <div className="rex-heading rex-work-intro">
+      <p>Trace documented material roles to supporting evidence and the next information needed.</p>
+      <a className="rex-primary" rel="noreferrer" href={publicWorkspaceUrl(window.location.href,'material-assessment')}>Open assessment workspace</a></div>
     <div className="rex-metrics">{metrics.map(m=><button type="button" key={m.label} onClick={m.action}><strong>{m.value}</strong><span>{m.label}</span><small>{m.note}</small></button>)}</div>
     <div className="rex-grid"><div className="rex-card"><div className="rex-heading"><div><h3>Coverage across regulatory families</h3><p>Source slices only · families can overlap. The matrix follows source jurisdiction; family, coverage and P0 filters narrow the investigation list below. Dashboard KPIs describe all reviewed jurisdictions.</p></div>
       <label><span id={id+'source-jurisdiction-label'}>Source jurisdiction</span><select aria-labelledby={id+'source-jurisdiction-label'} value={jurisdiction} onChange={e=>setJurisdiction(e.target.value)}><option value="">All reviewed jurisdictions</option>{[...new Set(regulatorySourceRows.map(r=>r.jurisdiction))].sort().map(j=><option key={j} value={j}>{jurisdictions[j]}</option>)}</select></label></div>

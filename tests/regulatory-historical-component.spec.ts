@@ -13,6 +13,7 @@ for(const width of [320,1440])test('historical reagent component leads to its or
   const ufh=historical.getByRole('button',{name:/Unfractionated heparin.*UFH.*Measured analyte/});
   const lmwh=historical.getByRole('button',{name:/Low molecular weight heparin.*LMWH.*Measured analyte/});
   await expect(historical.getByRole('button')).toHaveCount(4);
+  if(width===320)expect((await bovine.boundingBox())!.y).toBeLessThan(665);
   await expect(ufh).toBeVisible();
   await expect(lmwh).toBeVisible();
   await expect(materials.getByRole('row')).toHaveCount(5);

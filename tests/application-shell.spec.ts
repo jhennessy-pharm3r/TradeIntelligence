@@ -42,7 +42,7 @@ function pickerWidths(select:HTMLSelectElement){
 for(const width of [320,390,768,1440,1920])test('shared application shell and all workspace routes at '+width+'px',async({page},info)=>{
   test.setTimeout(180000);
   await page.setViewportSize({width,height:900});
-  let headingFont:string|undefined, mainPadding:string|undefined;
+  let mainPadding:string|undefined;
   for(const item of pages){
     await page.goto('/#/'+item.path);
     const nav=page.getByRole('navigation',{name:'Main navigation',exact:true});
@@ -68,10 +68,21 @@ for(const width of [320,390,768,1440,1920])test('shared application shell and al
     if(item.path==='material-assessment'||item.path==='regulatory-sources')await expect(page.locator('.app-location')).toContainText('Public research');
     await expect(page.locator('.app-brand-strip')).toHaveCSS('background-color','rgb(20, 59, 67)');
     await expect(page.locator('.app-brand-strip')).toContainText('Stago Global Regulatory Intelligence');
-    const font=await heading.evaluate(e=>getComputedStyle(e).fontSize);
+    const narrowIntro=width<=520&&(item.path==='overview'||item.path==='regulation');
+    const metrics=await heading.evaluate(e=>{
+      const width=e.getBoundingClientRect().width;
+      const box=e.closest('.app-page-heading')!;
+      return {font:parseFloat(getComputedStyle(e).fontSize),width,parentWidth:box.getBoundingClientRect().width,compact:box.classList.contains('app-page-heading--compact')};
+    });
     const padding=await main.evaluate(e=>getComputedStyle(e).paddingInlineStart);
-    if(headingFont===undefined){headingFont=font;mainPadding=padding;}
-    expect(font).toBe(headingFont);expect(padding).toBe(mainPadding);
+    if(mainPadding===undefined)mainPadding=padding;
+    // Main investigation pages use compact headings; legacy and public readers
+    // retain their existing larger heading without creating a separate frame.
+    if(narrowIntro)expect(metrics.font).toBeCloseTo(22.4);
+    else if(item.nav==='Global atlas')expect(metrics.font).toBeCloseTo(Math.max(21.6,Math.min(width*.023,32)));
+    else expect(metrics.font).toBeCloseTo(Math.max(metrics.compact?27:26,Math.min(width*(metrics.compact ? .0255 : .03),metrics.compact?36:39)));
+    expect(metrics.width).toBeLessThanOrEqual(metrics.parentWidth);
+    expect(padding).toBe(mainPadding);
     if(width<=900){
       await expect(picker).toBeVisible();await expect(picker.locator('option:checked')).toHaveText(item.nav);
       const {visible,intrinsic}=await picker.evaluate(pickerWidths);

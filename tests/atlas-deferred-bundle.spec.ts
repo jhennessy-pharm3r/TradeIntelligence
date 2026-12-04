@@ -212,8 +212,19 @@ for(const width of [320,1440])test(`Atlas mode keeps keyboard focus and scoped e
     await expect(page).toHaveURL(atlasRoute);
   };
   await goOffline();
+  // The workspace puts its location register after the renderer. Read its
+  // country controls before its search, as laid out visually and in the DOM.
+  const countries=atlas.getByRole('group',{name:'Atlas country selection',exact:true});
+  await expect(countries.getByRole('button',{name:'France',exact:true})).toHaveAttribute('aria-pressed','true');
+  const countryButtons=countries.getByRole('button');
+  expect(await countryButtons.count()).toBeGreaterThanOrEqual(2);
+  for(const countryButton of await countryButtons.all()){
+    await page.keyboard.press('Tab');
+    await expect(countryButton).toBeFocused();
+  }
   await page.keyboard.press('Tab');
   await expect(atlas.getByRole('searchbox',{name:'Search atlas evidence'})).toBeFocused();
+  await expect(page).toHaveURL(atlasRoute);
   await online.focus();
   await page.keyboard.press(key);
   await expect(offline).toBeFocused({timeout:1500});
