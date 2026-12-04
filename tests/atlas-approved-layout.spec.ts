@@ -65,7 +65,11 @@ for(const width of [320,1440]){
     await expect(page).toHaveURL(/record=fda-facility-3003943960/);
     await page.goBack();
     await expect(opener).toBeFocused();
-    await expect(page).toHaveURL(/org-view=facilities.*geo=DE/);
+    await expect(page).toHaveURL(url=>{
+      const [route,query]=url.hash.split('?');
+      const params=new URLSearchParams(query);
+      return route==='#/organization'&&params.get('org-view')==='facilities'&&params.get('geo')==='DE'&&params.get('at-atlas-view')==='workspace'&&params.get('country')==='US';
+    });
     await expect(layer).toHaveValue('filed-address');
     await roles.getByText('Compare layer eligibility',{exact:true}).press('Enter');
     await roles.getByRole('button',{name:'Verified operating sites',exact:true}).press('Enter');

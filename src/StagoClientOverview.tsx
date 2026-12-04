@@ -1,4 +1,4 @@
-import {useId,type MouseEventHandler,type ReactNode,type Ref} from 'react';
+import {useId,useRef,type MouseEventHandler,type ReactNode,type Ref} from 'react';
 import {carryAnalysisParams} from './analytics/AnalyticalTable';
 import {dashboardRouteHref} from './dashboard-route';
 import {getDashboardScope} from './enterprise-dashboard';
@@ -16,7 +16,12 @@ type Props={
 };
 
 export function StagoClientOverview({release,route,visible,geography,atlas,networkHref,atlasHref,onNetworkEntry,atlasEntryRef,children}:Props){
-  const id=useId();
+  const id=useId(),method=useRef<HTMLDetailsElement>(null);
+  const showLimits=()=>{
+    const panel=method.current;if(!panel)return;
+    panel.open=true;panel.scrollIntoView({block:'start'});
+    panel.querySelector('summary')?.focus({preventScroll:true});
+  };
   const model=getDashboardScope(release,route,visible);
   const link=(href:string)=>carryAnalysisParams(dashboardRouteHref(parseRoute(href),geography),href);
   const registers=productRegisterCoverage({...route,page:'products',record:''}).filter(row=>row.inView>0);
@@ -25,12 +30,14 @@ export function StagoClientOverview({release,route,visible,geography,atlas,netwo
   return <section className="stago-client-overview" aria-label="Evidence monitor">
     <section className="sco-metrics" aria-label="Executive decision KPIs">
       <div className="sco-metric-caption"><div><h2>Stago at a glance</h2><p>{model.summary} Counts describe the records in view, not the full company footprint.</p></div>
-        <p className="sco-asof">Evidence through <time dateTime={release.asOf}>{release.asOf}</time></p></div>
+        <div className="sco-metric-tools"><p className="sco-asof">Evidence through <time dateTime={release.asOf}>{release.asOf}</time></p>
+        <button className="sco-limit-link" type="button" onClick={showLimits}>Source notes</button></div></div>
       <ul>{model.decisionMetrics?.map(metric=><li key={metric.topic}>
         <a href={link(metric.href)}>
           <span className="sco-metric-label">{metric.label}</span>
           <strong className={metric.value===null?'sco-unmeasured':undefined}>{metric.value===null?metric.status:metric.value.toLocaleString('en-US')}{metric.unit&&<> <small>{metric.unit}</small></>}</strong>
-          <span className="sco-metric-note">{metric.note}</span>
+          {metric.topic==='trade'&&metric.value!==null&&<span className="sco-trade-brief" aria-hidden="true">Upstream FDA records. Company shipments, ownership and refusal rates are not measured.</span>}
+          <span className={'sco-metric-note'+(metric.topic==='trade'&&metric.value!==null?' sco-trade-full':'')}>{metric.note}</span>
         </a>
       </li>)}</ul>
     </section>
@@ -75,7 +82,8 @@ export function StagoClientOverview({release,route,visible,geography,atlas,netwo
 
     <div className="sco-secondary">
       {model.chart&&<Bars chart={model.chart} geography={geography}/>}
-      <details className="sco-card sco-method" id="dashboard-methodology"><summary>How to read these numbers</summary>
+      <details className="sco-card sco-method" id="dashboard-methodology" ref={method}><summary>How to read these numbers</summary>
+        <ul>{model.decisionMetrics?.map(metric=><li key={metric.topic}><strong>{metric.label}</strong> {metric.note}</li>)}</ul>
         <ul>{model.metrics.map(metric=><li key={metric.id}><strong>{metric.label}:</strong> {metric.method}</li>)}</ul>
         <p>Supporting source cohorts and unmeasured values are not included in published findings or their exports.</p>
       </details>

@@ -35,3 +35,9 @@
 .evidence-gap-held {background:#fbf1de;color:#714d13}
 .evidence-gap-reviewed {background:#e3f2ed;color:#176052}
 @media (max-width:730px) {.evidence-coverage-layout {grid-template-columns:minmax(0,1fr)}}
+
+/* Equal-width coverage cards for the two published measures; the separate
+   fixed review denominator receives a full row and cannot narrow one tile. */
+.frame.app-shell .workspace dl.evidence-coverage-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.frame.app-shell .workspace dl.evidence-coverage-cards>div:last-child{grid-column:1/-1}
+@media(max-width:540px){.frame.app-shell .workspace dl.evidence-coverage-cards{grid-template-columns:minmax(0,1fr)}}

@@ -33,7 +33,7 @@ function showThrough(nav:HTMLElement,target:HTMLElement){
 }
 
 function sizeShortcutEnd(nav:HTMLElement){
-  const last=nav.querySelector('a:last-of-type');
+  const last=nav.querySelector<HTMLAnchorElement>('a:last-of-type');
   const first=nav.querySelector('a');
   if(!first||!last)return;
   const end=last.getBoundingClientRect().right;
@@ -183,6 +183,7 @@ export function ApplicationShell({active,sectionHref,contextTitle,scopeTitle,sub
     }else{
       const target=links.find(a=>a.getBoundingClientRect().right>bounds.right+1);
       if(target)nav.scrollLeft+=target.getBoundingClientRect().left-bounds.left-2;
+      else if(links.length)showThrough(nav,links[links.length-1]);
     }
     readEdges();
   };

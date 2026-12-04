@@ -38,7 +38,7 @@ for(const width of [320,1440])test(`dedicated knowledge canvas, verified layers,
   await layer.selectOption('listing-application-primary-code');
   await expect(canvas.locator('svg line')).toHaveCount(1);
   expect(allLines).toBeGreaterThanOrEqual(1);
-  await expect(graph.locator('.pn-summary')).toHaveText(before);
+  await expect(graph.locator('.pn-summary')).toHaveText(before,{useInnerText:true});
   const baseWidth=await canvas.evaluate(e=>e.scrollWidth);
   await graph.getByRole('button',{name:'Zoom in knowledge graph'}).press('Enter');
   expect(await canvas.evaluate(e=>e.scrollWidth)).toBeGreaterThan(baseWidth);
