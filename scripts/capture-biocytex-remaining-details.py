@@ -1,10 +1,30 @@
 """Acquire the 74 remaining pinned BioCytex detail pages, retaining minimized evidence."""
-import argparse,hashlib,importlib.util,json,pathlib,time,urllib.error
+import argparse,hashlib,importlib.util,json,pathlib,signal,time,urllib.error
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location("biocytex_detail",ROOT/"scripts/capture-biocytex-product-details.py")
 detail=importlib.util.module_from_spec(spec);spec.loader.exec_module(detail)
 PRIOR=ROOT/"docs/audits/biocytex-kit-detail-original-receipt-2026-12-04.json"
 PIN="f16040088ecf2ba2bbea203e7aeb885943fcaf0137fd3f0bfcef41d9bd06fb3d"
+class AcquisitionDeadline(RuntimeError):
+    """Hard deadline for a publisher request, including redirects and streaming reads."""
+def fetch_before(url,deadline):
+    remaining=deadline-time.monotonic()
+    if remaining<=0:raise AcquisitionDeadline("capture deadline")
+    # The acquisition CLI runs on the POSIX main thread in the Ubuntu workflow.
+    # Refuse an existing timer instead of silently overriding another deadline.
+    if signal.getitimer(signal.ITIMER_REAL)!=(0.0,0.0):
+        raise RuntimeError("existing acquisition timer")
+    old=signal.getsignal(signal.SIGALRM)
+    def expire(_signum,_frame):raise AcquisitionDeadline("capture deadline")
+    signal.signal(signal.SIGALRM,expire)
+    try:
+        signal.setitimer(signal.ITIMER_REAL,remaining)
+        result=detail.fetch(url)
+        if time.monotonic()>=deadline:raise AcquisitionDeadline("capture deadline")
+        return result
+    finally:
+        signal.setitimer(signal.ITIMER_REAL,0)
+        signal.signal(signal.SIGALRM,old)
 def remaining(prior):
     rows=prior["rows"];kits={x["ref"] for x in prior["kitDetails"]}
     if len(rows)!=91 or len({x["ref"] for x in rows})!=91 or len(kits)!=17:
@@ -34,8 +54,11 @@ def main():
         time.sleep(.65)
         row.update(status="held_detail_unavailable",attemptedAtUtc=detail.utc_now());save()
         try:
-            final,data,enc,retrieved=detail.fetch(row["requestedUrl"])
+            final,data,enc,retrieved=fetch_before(row["requestedUrl"],deadline)
             row.update(status="original_acquired",url=final,retrievedAtUtc=retrieved,sha256=hashlib.sha256(data).hexdigest(),bytes=len(data),**detail.detail(detail.parse(data,enc,final),row["ref"]))
+        except AcquisitionDeadline as e:
+            row["errorType"]=type(e).__name__
+            report["stopReason"]="budget";save();break
         except Exception as e:
             row["errorType"]=type(e).__name__
             if isinstance(e,urllib.error.HTTPError):

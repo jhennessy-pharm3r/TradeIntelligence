@@ -1,5 +1,6 @@
 name: P0 BioCytex remaining original detail capture
 on:
+  workflow_dispatch:
   push:
     branches: [pharm3r/p0-biocytex-remaining-detail-20261204]
     paths: ['.github/workflows/biocytex-remaining-detail-capture.yml','scripts/capture-biocytex-remaining-details.py','scripts/test-biocytex-remaining-details.py']
@@ -14,9 +15,10 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/test-biocytex-remaining-details.py
-      - run: python3 scripts/capture-biocytex-remaining-details.py --output original-evidence/biocytex-remaining-detail-receipt.json
+      - if: github.event_name == 'workflow_dispatch'
+        run: python3 scripts/capture-biocytex-remaining-details.py --output original-evidence/biocytex-remaining-detail-receipt.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
+        if: always() && github.event_name == 'workflow_dispatch'
         with:
           name: biocytex-remaining-detail-minimized-receipt
           path: original-evidence/biocytex-remaining-detail-receipt.json
