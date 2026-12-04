@@ -128,7 +128,8 @@ test('primary navigation preserves company scope and isolates market and tariff 
   await page.evaluate(()=>{location.hash='#/market?view=registry&origin=IN&fei=3009530424';});
   await expect(page.getByRole('heading',{name:'Market view retired',level:1})).toBeVisible();
   await expect(picker).toHaveValue('market');
-  await expect(picker.locator('option:checked')).toBeDisabled();
+  // Chromium exposes the native disabled option; assert the actual HTML property.
+  await expect(picker.locator('option:checked')).toHaveJSProperty('disabled',true);
   await expect(nav.getByRole('link',{name:'Products & materials',exact:true})).toHaveAttribute('href','#/products');
   await page.evaluate(()=>{location.hash='#/tariff-reference?code=9018113000';});
   await expect(page.getByRole('heading',{name:'Tariff reference retired',level:1})).toBeVisible();
