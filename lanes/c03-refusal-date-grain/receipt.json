@@ -1,0 +1,120 @@
+{
+  "schema_version": "c03-refusal-date-grain.1",
+  "input_sha256": {
+    "national": "5b20a51219f01aea1bf77ebd5d66ec79141519665b3fb46cbc32f94273609465",
+    "fr_ie": "f164442826b06f6684a9c761835009c19934700565f7b7d3ed76afc624601882",
+    "de_early": "78e4379f6c40328df50598fac44d20d261998fb9b37a64c3fabae14cf4557af2",
+    "de_late": "b2ed8b5379c62762095695dfbbf2be8baec5d1ede8a1c192dd9b00d219537cec",
+    "release": "ce78d4e9a1db6e8b9040de3550693e6165c41e178059b5b5f9d94bc148d990d9",
+    "2002-2006": "34715fad09d662136ef65f959aeb99bef19422bdd78b197f0fe70a25920f9d00",
+    "2007-2010": "49e04ff56b395e08b07f718e39a99064487cfd5a425e135d496721c5f2562931",
+    "2011-2013": "0a0b4c9ece5bc23e662efb002d19769d23917f8859b91cc2511eb3cecee79e85",
+    "2024-present": "dba380a0faeb18e0b6c847a721952ee67932c98e6d6e0ec0f641947e973f5e67"
+  },
+  "national_original_groups_attempted": 6,
+  "national_original_groups_with_reviewed_replay": 4,
+  "national_replay_observed_date_envelopes": [
+    {
+      "archive_group": "2002-2006",
+      "first_recorded_refusal_date": "2002-01-01",
+      "last_recorded_refusal_date": "2006-12-29",
+      "source_lines_screened": 91411
+    },
+    {
+      "archive_group": "2007-2010",
+      "first_recorded_refusal_date": "2007-01-03",
+      "last_recorded_refusal_date": "2010-12-31",
+      "source_lines_screened": 68110
+    },
+    {
+      "archive_group": "2011-2013",
+      "first_recorded_refusal_date": "2011-01-03",
+      "last_recorded_refusal_date": "2013-12-31",
+      "source_lines_screened": 129639
+    },
+    {
+      "archive_group": "2024-present",
+      "first_recorded_refusal_date": "2024-01-02",
+      "last_recorded_refusal_date": "2026-10-23",
+      "source_lines_screened": 103953
+    }
+  ],
+  "missing_national_groups": [
+    {
+      "nominal_window": "2014-2018",
+      "national_source_row_count": null
+    },
+    {
+      "nominal_window": "2019-2023",
+      "national_source_row_count": null
+    }
+  ],
+  "scoped_reports": [
+    {
+      "nominal_gap_window": "2014-2018",
+      "bounded_report_country": "FR",
+      "country_months": 60,
+      "screened_nonempty_months": 60,
+      "reconciled_report_empty_months": 0,
+      "screened_rows_in_this_report_scope": 2238,
+      "matched_exact_target_rows_in_this_report_scope": 0
+    },
+    {
+      "nominal_gap_window": "2014-2018",
+      "bounded_report_country": "IE",
+      "country_months": 60,
+      "screened_nonempty_months": 56,
+      "reconciled_report_empty_months": 4,
+      "screened_rows_in_this_report_scope": 420,
+      "matched_exact_target_rows_in_this_report_scope": 0
+    },
+    {
+      "nominal_gap_window": "2014-2018",
+      "bounded_report_country": "DE",
+      "country_months": 60,
+      "screened_nonempty_months": 60,
+      "reconciled_report_empty_months": 0,
+      "screened_rows_in_this_report_scope": 2360,
+      "matched_exact_target_rows_in_this_report_scope": 0
+    },
+    {
+      "nominal_gap_window": "2019-2023",
+      "bounded_report_country": "FR",
+      "country_months": 60,
+      "screened_nonempty_months": 60,
+      "reconciled_report_empty_months": 0,
+      "screened_rows_in_this_report_scope": 876,
+      "matched_exact_target_rows_in_this_report_scope": 0
+    },
+    {
+      "nominal_gap_window": "2019-2023",
+      "bounded_report_country": "IE",
+      "country_months": 60,
+      "screened_nonempty_months": 58,
+      "reconciled_report_empty_months": 2,
+      "screened_rows_in_this_report_scope": 480,
+      "matched_exact_target_rows_in_this_report_scope": 0
+    },
+    {
+      "nominal_gap_window": "2019-2023",
+      "bounded_report_country": "DE",
+      "country_months": 60,
+      "screened_nonempty_months": 60,
+      "reconciled_report_empty_months": 0,
+      "screened_rows_in_this_report_scope": 1752,
+      "matched_exact_target_rows_in_this_report_scope": 0
+    }
+  ],
+  "distinct_scoped_country_month_lookups": 360,
+  "scoped_nonempty_screened_lookups": 354,
+  "scoped_reconciled_report_empty_lookups": 6,
+  "new_canonical_refusal_records": 0,
+  "national_refusal_rate_or_shipment_denominator": null,
+  "limits": [
+    "Report empty is an executed scoped report finding, not absence of all national or company activity.",
+    "A nonempty scoped report screened with no target match and an empty report are separate outcomes.",
+    "Report countries, manufacturer identity contexts, and national source envelopes are distinct. Do not substitute or total the underlying report row counts as a national measure.",
+    "Date bounds are observed recorded refusal dates, not proof of uninterrupted coverage; the fixed 2024-present file is bounded through October 23, 2026.",
+    "Positive controls are prior witnesses outside the gap evaluation, not new records. No shipment or importer role inferred."
+  ]
+}
