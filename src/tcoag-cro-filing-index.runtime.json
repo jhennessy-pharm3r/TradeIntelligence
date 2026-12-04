@@ -1,0 +1,44 @@
+{
+  "capturedOnUtc": "2026-12-04",
+  "publisher": "Companies Registration Office (Ireland)",
+  "catalogueUrl": "https://opendata.cro.ie/dataset/financial-statements",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "companyNumber": "482053",
+  "companyNameAsFiled": "TCOAG IRELAND LIMITED",
+  "catalogueEvidence": {
+    "locator": "/result/resources",
+    "sha256": "8255b989bb7645e8636881eae9933018f44e69c879af368f102923e229d5c04a"
+  },
+  "filings": [
+    {
+      "yearLabel": "2022",
+      "resourceId": "508d4f8a-74a1-40c7-8b86-cdf0d54a4929",
+      "submissionNumber": "SR1988935",
+      "accountsTo": "2022-12-31",
+      "submissionEffective": "2023-09-29",
+      "submissionReceived": "2023-11-07",
+      "locator": "/result/records/0",
+      "sha256": "cea2c1c4d2c3b1d2002e3d03bf89117be3c414b92c875aa379ce12f1e4a5aed0"
+    },
+    {
+      "yearLabel": "2023",
+      "resourceId": "dd413039-f628-4931-9788-dfc38eaf6b99",
+      "submissionNumber": "SR4077403",
+      "accountsTo": "2023-12-31",
+      "submissionEffective": "2024-09-30",
+      "submissionReceived": "2024-11-25",
+      "locator": "/result/records/0",
+      "sha256": "8cc53a1027f18ee1649ce5ef90cd0784bf20d9046c52d8a8a18250b6225011ac"
+    },
+    {
+      "yearLabel": "2024",
+      "resourceId": "4dc79788-845b-4373-aaf9-77be6feb049b",
+      "submissionNumber": "SR6906339",
+      "accountsTo": "2024-12-31",
+      "submissionEffective": "2025-09-30",
+      "submissionReceived": "2025-10-10",
+      "locator": "/result/records/0",
+      "sha256": "67d1e87b847231987da85437a1aed2dfc2932708f16ac58377171c3b95257050"
+    }
+  ]
+}

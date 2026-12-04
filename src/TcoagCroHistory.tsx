@@ -1,5 +1,6 @@
+import {Fragment} from 'react';
 import type {Claim,Route,Source} from './model';
-import {tcoagCroHistory} from './tcoag-cro-history';
+import {tcoagCroOrganizationEvidence} from './tcoag-cro-history';
 import bray from '../lanes/c02-ie-bray/runtime.json' with {type:'json'};
 
 function DateValue({date,asShown}:{date:string;asShown?:string}){
@@ -36,10 +37,42 @@ function BrayAddressEvidence(){
   </section>;
 }
 
+type FilingIndex=NonNullable<NonNullable<ReturnType<typeof tcoagCroOrganizationEvidence>>['filing']>;
+function CroAnnualFilingIndex({filing}:{filing:FilingIndex}){
+  const {filings,catalogueEvidence}=filing;
+  return <section aria-labelledby="tcoag-cro-filing-title">
+    <h5 id="tcoag-cro-filing-title">Annual filing index</h5>
+    <p>Financial statement submission index for <strong>{filing.companyNameAsFiled}</strong>, CRO <strong>{filing.companyNumber}</strong>. These are the exact matches in the three selected CRO year-labelled resources, not the underlying statements or a complete filing history.</p>
+    <div className="catalogue-reader-grid">
+      {filings.map(entry=><article className="catalogue-reader-panel" key={entry.submissionNumber} aria-label={'CRO filing '+entry.submissionNumber}>
+        <p><strong>{entry.submissionNumber}</strong> · CRO resource year {entry.yearLabel}</p>
+        <dl>
+          <dt>Accounts to</dt><dd><DateValue date={entry.accountsTo}/></dd>
+          <dt>Submission effective date (CRO field)</dt><dd><DateValue date={entry.submissionEffective}/></dd>
+          <dt>Received by CRO</dt><dd><DateValue date={entry.submissionReceived}/></dd>
+        </dl>
+      </article>)}
+    </div>
+    <p>These are separate source fields shown as calendar dates. Submission effective does not date a change of ownership or operations. Receipt does not mean signature, approval, or publication. These entries establish no operating site or trade activity.</p>
+    <details>
+      <summary>Audit the annual filing index</summary>
+      <dl>
+        <dt>Originals captured</dt><dd><DateValue date={filing.capturedOnUtc}/> UTC</dd>
+        <dt>Resource catalogue locator and SHA-256</dt><dd><code>{catalogueEvidence.locator}</code> · <code>{catalogueEvidence.sha256}</code></dd>
+        {filings.map(entry=><Fragment key={entry.submissionNumber}>
+          <dt>{entry.submissionNumber} source locator and SHA-256</dt>
+          <dd>Resource <code>{entry.resourceId}</code> · <code>{entry.locator}</code> · <code>{entry.sha256}</code></dd>
+        </Fragment>)}
+      </dl>
+    </details>
+    <p><strong>Filing index metadata only:</strong> Contains Irish Public Sector Data from {filing.publisher}, licensed under <a href={filing.licenceUrl} target="_blank" rel="noreferrer">CC BY 4.0 (new tab)</a>. <a href={filing.catalogueUrl} target="_blank" rel="noreferrer">Open the official CRO filing catalogue (new tab)</a>.</p>
+  </section>;
+}
+
 export function TcoagCroHistory({route,claim,source}:{route:Route;claim:Claim;source:Source}){
-  const approved=tcoagCroHistory(route,claim,source);
+  const approved=tcoagCroOrganizationEvidence(route,claim,source);
   if(!approved)return null;
-  const {notice,register,publisher,retrievedOn}=approved;
+  const {notice,register,publisher,retrievedOn}=approved.history;
   return <><section className="catalogue-reader" aria-labelledby="tcoag-cro-title">
     <h4 id="tcoag-cro-title">Irish CRO: company name history</h4>
     <p>Supporting source evidence from {publisher} for company number <strong>{notice.companyNumberAsShown}</strong>. This is a historical name registration, not a new company or transaction finding.</p>
@@ -80,5 +113,6 @@ export function TcoagCroHistory({route,claim,source}:{route:Route;claim:Claim;so
       <p><a href={register.catalogueUrl} target="_blank" rel="noreferrer">Open the CRO Company Records catalogue (new tab)</a></p>
     </details>
     <p><strong>Register metadata only:</strong> {register.attribution} <a href={register.licenceUrl} target="_blank" rel="noreferrer">Read CC BY 4.0 (new tab)</a>. This licence is not asserted for the Gazette.</p>
+    {approved.filing&&<CroAnnualFilingIndex filing={approved.filing}/>}
   </section>{claim.id===bray.subjectClaimId&&notice.companyNumberAsShown===bray.companyNumber&&<BrayAddressEvidence/>}</>;
 }
