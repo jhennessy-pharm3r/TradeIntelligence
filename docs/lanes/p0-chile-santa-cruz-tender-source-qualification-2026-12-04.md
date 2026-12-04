@@ -1,0 +1,9 @@
+# ChileCompra lead: Hospital de Santa Cruz requested Stago cuvettes
+
+Checked December 4, 2026. **Source qualification only; not published app evidence.**
+
+- [Mercado Público tender 2107-99-LE25](https://www.mercadopublico.cl/Procurement/Modules/RFB/DetailsAcquisition.aspx?qs=SvcTCXIAf6e9PAYadM3gXA%3D%3D), issued by Servicio de Salud Hospital de Santa Cruz, displays publication on July 19, 2025 at 17:55:51 without a time-zone offset. The buyer's item 12 requests **Stago STA Satellite Cuvettes**. Item 11 is a separately named STA Compact Max item; the generic class code is not a product identifier.
+- The item does not print REF 39430, and is not a fourth exact-REF catalogue or insert finding. Preserve the notice ID and item number at the buyer-request grain. Do not infer a vendor, award, actual purchase, delivery, shipment, authorization, formulation, or relationship to an operating facility from this row.
+- The official page and indexed result support discovery, not a pinned original-byte replay. Bounded raw retrieval returned HTTP 403. No source-file rehosting, supplier attachments, personal data, prices, or terms are retained.
+
+[ChileCompra's open-data guidance](https://www.chilecompra.cl/datos-abiertos/) covers published tender metadata and identifies structures available in reusable formats. [Law 19.886, Article 20](https://www.bcn.cl/leychile/Navegar?idNorma=213004&idParte=8649169&idVersion=2024-12-12) describes the publishing duty for public procurement information. This is not a blanket rights claim over third-party attachments or every platform artifact. Next source gate: reconcile the authority-provided OCDS notice for the exact tender and row, verify allowed reuse at that grain, then consider permitting buyer/notice/item/date metadata only. Do not merge this lead with Australian or Vietnamese product evidence.
