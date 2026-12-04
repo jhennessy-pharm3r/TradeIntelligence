@@ -1,4 +1,4 @@
-import {RetiredMarketView,isRetiredMarketRoute} from './RetiredMarketView';
+import {RetiredMarketView,retiredScope,retiredTitle} from './RetiredMarketView';
 import {MdallCanonicalDetail} from './MdallCanonicalDetail';
 import React, {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
@@ -6,11 +6,6 @@ import {flushSync} from 'react-dom';
 import {parseRoute,routeHref,selectClaims,validateRelease,summarizeEvidence,catalogueFileClaims,topics, type Route,type Release,type Topic} from './model';
 import './style.css';
 import {ApplicationShell,PageHeading,sections} from './ApplicationShell';
-import {TariffCatalogue} from './market/TariffCatalogue';
-import {TradeReferenceEntry,TradeReferenceSwitch} from './TradeReference';
-import {Ft900MarketContext} from './Ft900MarketContext';
-import {EurostatEquipmentContext} from './analytics/EurostatEquipmentContext';
-import {CimtEquipmentContext} from './analytics/CimtEquipmentContext';
 import {GermanyRefusalReport} from './GermanyRefusalReport';
 import {ShipmentReceiptCalendar} from './ShipmentReceiptCalendar';
 import {archiveCoverageMetric} from './archive-coverage-metrics';
@@ -79,8 +74,8 @@ declare const __RELEASE_CONTENT_SHA256__: string;
 function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,React.ReactNode>>}){
   const {route,setRoute,searchText,setDraft,searchInput}=useEvidenceSearchRoute(()=>parseRoute(location.hash));
   const dashboardHash=useAnalyticalHash();
-  const marketMode=isRetiredMarketRoute(dashboardHash);
-  const tariffMode=dashboardHash.split('?')[0]==='#/tariffs';
+  const retired=retiredScope(dashboardHash);
+  const marketMode=retired!==null;
   const requestedWorkspace=parsePublicWorkspace(dashboardHash);
   const publicWorkspace=requestedWorkspace&&workspacePanels[requestedWorkspace]!=null?requestedWorkspace:null;
   const enabledWorkspaces=Object.keys(workspacePanels).filter(isPublicWorkspace);
@@ -137,7 +132,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
   const filtering=!!(route.q||route.jurisdiction);
   const workspaceRequested=atlasIsAvailable(route.page)&&readAtlasWorkspace(dashboardHash).workspace;
   const atlasWorkspace=workspaceRequested&&!route.record;
-  useEffect(()=>{document.title=(tariffMode?'Tariff reference intelligence':marketMode?'Market view retired':publicWorkspace?publicWorkspaces[publicWorkspace].title:atlasWorkspace?'Geographic workspace':sections[route.page])+' · Pharm3r Trade Intelligence';},[publicWorkspace,atlasWorkspace,route.page,marketMode,tariffMode]);
+  useEffect(()=>{document.title=(retired?retiredTitle(retired):publicWorkspace?publicWorkspaces[publicWorkspace].title:atlasWorkspace?'Geographic workspace':sections[route.page])+' · Pharm3r Trade Intelligence';},[publicWorkspace,atlasWorkspace,route.page,retired]);
   const previousWorkspace=useRef({page:route.page,record:route.record,active:atlasWorkspace});
   const workspaceTitle=useRef<HTMLHeadingElement>(null);
   const workspaceEntry=useRef<HTMLAnchorElement>(null);
@@ -168,9 +163,9 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
   const affiliation=detail?.roleProfile?.affiliationClaimId?release?.claims.find(c=>c.id===detail.roleProfile?.affiliationClaimId):undefined;
   const site=detail?.facilityClaimId?release?.claims.find(c=>c.id===detail.facilityClaimId):undefined;
   const jurisdictions=evidenceJurisdictionOptions(release?.claims.map(c=>c.jurisdiction)??[],route.page,route.jurisdiction);
-  const shellPage=tariffMode?'tariffs':marketMode?'market':publicWorkspace??route.page;
-  const shellTitle=tariffMode?'Tariff reference intelligence':marketMode?'Market view retired':publicWorkspace?publicWorkspaces[publicWorkspace].title:atlasWorkspace?'Geographic workspace':sections[route.page];
-  const sectionHref=(page:Route['page'])=>marketMode||tariffMode||publicWorkspace?'#/'+page:layoutLink(page);
+  const shellPage=marketMode?'market':publicWorkspace??route.page;
+  const shellTitle=retired?retiredTitle(retired):publicWorkspace?publicWorkspaces[publicWorkspace].title:atlasWorkspace?'Geographic workspace':sections[route.page];
+  const sectionHref=(page:Route['page'])=>marketMode||publicWorkspace?'#/'+page:layoutLink(page);
   const publishedFilters=<form className="filters" role="search" autoComplete="off" onSubmit={e=>{e.preventDefault();const input=searchInput.current;if(input)go({q:input.value.trim().slice(0,160)},true);}}>
               <label>Search published evidence<input ref={searchInput} value={searchText} autoComplete="off" maxLength={160} onChange={e=>setDraft(e.currentTarget.value)} placeholder="Product, applicant or record ID"/></label><button type="submit">Search</button>
               <label>Evidence jurisdiction<select value={route.jurisdiction} onChange={e=>go({jurisdiction:e.target.value})}><option value="">{route.page==='products'?'All evidence jurisdictions':'All in this release'}</option>
@@ -192,8 +187,8 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
     {!route.record&&!atlasWorkspace&&(route.page==='products'||route.page==='regulation'||route.page==='evidence')&&<PublicWorkspaceLinks page={route.page} enabled={enabledWorkspaces}/>}
     {release&&atlasIsAvailable(route.page)&&!route.record&&!atlasWorkspace&&<a ref={workspaceEntry} className="atlas-view-link" href={writeAtlasWorkspace(dashboardHash,{workspace:true})}>Open geographic workspace</a>}
   </PageHeading>;
-  return <ApplicationShell active={shellPage} sectionHref={sectionHref} contextTitle={shellTitle} scopeTitle={publicWorkspace?'Public research':undefined} subPage={!publicWorkspace&&!marketMode&&!tariffMode&&atlasWorkspace} researchWorkspaces={enabledWorkspaces} mainRef={mainNode} onMainClickCapture={onFindingLink}>
-          {tariffMode?<TariffCatalogue hash={dashboardHash}/>:marketMode?<RetiredMarketView/>:publicWorkspace?<PublicWorkspacePanel workspace={publicWorkspace} title={publicWorkspaceTitle} peerEnabled={enabledWorkspaces.length>1}>{workspacePanels[publicWorkspace]}</PublicWorkspacePanel>:<>
+  return <ApplicationShell active={shellPage} sectionHref={sectionHref} contextTitle={shellTitle} scopeTitle={publicWorkspace?'Public research':undefined} subPage={!publicWorkspace&&!marketMode&&atlasWorkspace} researchWorkspaces={enabledWorkspaces} mainRef={mainNode} onMainClickCapture={onFindingLink}>
+          {retired?<RetiredMarketView scope={retired}/>:publicWorkspace?<PublicWorkspacePanel workspace={publicWorkspace} title={publicWorkspaceTitle} peerEnabled={enabledWorkspaces.length>1}>{workspacePanels[publicWorkspace]}</PublicWorkspacePanel>:<>
           {atlasWorkspace?<div className="atlas-workspace-intro">{heading}</div>:heading}
           {problem&&<div className="notice" role="alert"><strong>The evidence release could not be loaded.</strong> No records are shown until it passes validation. <button onClick={()=>retry(attempt+1)}>Try again</button></div>}
           {!problem&&!release&&<p role="status">Loading the documented public release…</p>}
@@ -261,7 +256,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
             {route.page==='regulation'&&!route.record&&<CaLicenceReference route={route}/>}
             {route.page==='regulation'&&<FdaRoleScreen/>}
             {route.page==='trade'&&<GermanyRefusalReport/>}
-            {route.page==='trade'&&<TradeReferenceEntry returnHref={routeHref(route)}/>}
+            {route.page==='trade'&&<section className="evidence-panel" aria-label="Stago tariff assessment"><h2>Tariff classification needs product evidence</h2><p>No Stago product has a verified customs classification or applied duty in this release. FDA product codes and reported manufacturer locations are not HTS codes or customs origin. A product-specific assessment needs an exact product, composition or function, customs origin, destination, date and applicable legal provision.</p><a href="#/regulatory-sources">Review official regulatory and customs source coverage</a></section>}
             {route.page==='evidence'&&<><EvidenceGlossary route={route}/><PartnerLeadEvidence route={route}/></>}
             {route.page==='products'&&!route.record&&<PublicProcurementEvidence route={route}/>}
             {route.page==='products'&&!route.record&&<FdaDeNovoEvidence route={route}/>}
@@ -294,9 +289,6 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
             {route.record&&!detail&&!facilityRecord&&<div role="status" className="notice">This evidence record is unavailable in the current view. <a href={layoutLink(route.page)}>Clear record selection</a></div>}
             </section>
 
-            {route.page==='trade'&&<Ft900MarketContext route={route}/>}
-            {route.page==='trade'&&<EurostatEquipmentContext route={route}/>}
-            {route.page==='trade'&&<CimtEquipmentContext route={route}/>}
             {route.page==='evidence'&&!filtering&&!route.record&&<SdsIndexCoverage/>}
             {route.page==='evidence'&&<section className="ledger" aria-labelledby="source-coverage"><div className="ledger-title"><div><p className="kicker">SOURCE REGISTER</p><h2 id="source-coverage">Public sources in view</h2></div><span>{visibleMetrics.sources} {visibleMetrics.sources===1?'source':'sources'}</span></div>{sourceRecords.length?<ul className="records">{sourceRecords.map(s=>{
               const records=recordsBySource.get(s.id)!;
@@ -308,5 +300,5 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
           </>}
   </ApplicationShell>;
 }
-createRoot(document.getElementById('root')!).render(<TradeReferenceSwitch><App workspacePanels={{'regulatory-sources':<RegulatorySourceRegister/>,
-  'material-assessment':<MaterialAssessmentWorkspace/>}}/></TradeReferenceSwitch>);
+createRoot(document.getElementById('root')!).render(<App workspacePanels={{'regulatory-sources':<RegulatorySourceRegister/>,
+  'material-assessment':<MaterialAssessmentWorkspace/>}}/>);

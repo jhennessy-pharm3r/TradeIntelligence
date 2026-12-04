@@ -1,0 +1,14 @@
+import {expect,test} from '@playwright/test';
+
+for(const width of [320,1440])test('retained tariff reader keeps responsive layout without Market import at '+width,async({page},info)=>{
+ await page.setViewportSize({width,height:900});
+ await page.goto('/#/tariffs');
+ const scope=page.locator('.tariff-catalogue');
+ await expect(scope.getByRole('heading',{name:'Tariff reference intelligence',exact:true})).toBeVisible();
+ await expect(scope.locator('.market-kpis')).toHaveCSS('display','grid');
+ await expect(scope.locator('.market-filters')).toHaveCSS('display','flex');
+ await expect(scope.locator('.market-table-scroll')).toHaveCSS('overflow-x','auto');
+ await expect(scope.locator('.market-table-scroll')).toHaveCSS('max-height','580px');
+ expect(await scope.locator('.market-kpis').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(width===320?2:4);
+ await page.screenshot({path:info.outputPath('retained-tariff-'+width+'.png')});
+});

@@ -23,13 +23,12 @@ function scopedLabel(id:AtlasLayerId,rows:AtlasRow[]){
   if(id==='market-register')return exactRows(rows,'register source group','register source groups');
   if(id==='reported-market-role')return exactRows(rows,'regulatory notice','regulatory notices');
   if(id==='refusal-jurisdiction')return exactRows(rows,'FDA refusal line','FDA refusal lines');
-  if(id==='national-context')return exactRows(rows,'national aggregate series','national aggregate series');
   return '';
 }
 
 const paints:Record<AtlasLayerId,string>={
   'filed-address':'#70a6a3','mapped-business-address':'#bd674c','market-register':'#6385a9','reported-market-role':'#a58ab1','refusal-jurisdiction':'#ce8c70',
-  'national-context':'#baac79','operating-site':noColor,'manufacturing-site':noColor,'research-site':noColor,'logistics-site':noColor,
+  'operating-site':noColor,'manufacturing-site':noColor,'research-site':noColor,'logistics-site':noColor,
   'external-partner':noColor,'company-trade':noColor,'company-export':noColor,'upstream-reported':noColor,'hazard':noColor,
 };
 const matches=(row:AtlasRow,query:string)=>!query||[row.label,row.country??'',geographyName(row.country),row.id,row.publisher,...(row.searchAliases??[])].some(x=>x.toLowerCase().includes(query));

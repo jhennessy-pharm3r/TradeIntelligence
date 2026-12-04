@@ -38,7 +38,12 @@ test('regional projection admits only bounded noninteractive Natural Earth refer
 
 test('role rules admit only the three exact administrative point IDs and no unassessed geographic layers',()=>{
   const layers=selectAtlasCohort(release,base,'',sha(releaseBytes));
-  assert.equal(layers.length,15);
+  const retained=['filed-address','mapped-business-address','market-register','reported-market-role','refusal-jurisdiction',
+    'operating-site','manufacturing-site','research-site','logistics-site','external-partner','company-trade','company-export',
+    'upstream-reported','hazard'];
+  assert.deepEqual(atlasLayerIds,retained);
+  assert.deepEqual(layers.map(layer=>layer.id),retained);
+  assert.equal(Object.hasOwn(atlasLayerRules,'national-context'),false);
   assert.equal(new Set(Object.values(atlasLayerRules).map(r=>r.role)).size,atlasLayerIds.length);
   assert.deepEqual(layers.flatMap(l=>l.rows).filter(r=>r.point).map(r=>r.id).sort(),
     ['fda-facility-3001573851','fda-facility-3003943960','fr-sirene-30515140900136']);

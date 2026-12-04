@@ -8,7 +8,7 @@ test('C00 accounts for tracked data inputs, 19 route roots, and generated public
   assert.equal(r.publicProjections.length,1);
   assert.equal(r.retiredPublicProjections.length,5);
   assert.equal(r.publicProjections[0].path,'public/data/release.json');
-  for(const path of ['src/market/MarketIntelligence.tsx','src/market/MarketRegistry.tsx','src/market/MarketSourceArchiveNote.tsx'])assert.ok(!r.runtimeReachable.includes(path),path+' is offline research only');
+  for(const path of ['src/market/MarketIntelligence.tsx','src/market/MarketRegistry.tsx','src/market/MarketSourceArchiveNote.tsx','src/market/TariffCatalogue.tsx','src/TradeReference.tsx','src/market/tariff-reference-data.json','lanes/k/usitc-reference.json.gz','src/Ft900MarketContext.tsx','src/ft900-jan-sep-2025.runtime.json','src/ft900-q4-2025.runtime.json','lanes/k-i-ft900-2026-vintage-cohort/runtime.json','src/analytics/EurostatEquipmentContext.tsx','src/analytics/eurostat-equipment.runtime.json','src/analytics/CimtEquipmentContext.tsx','src/analytics/cimt-equipment.runtime.json'])assert.ok(!r.runtimeReachable.includes(path),path+' is offline research only');
   assert.ok(r.publicProjections.every(x=>x.producerTracked&&x.consumerFilesTracked));
   assert.ok(r.runtimeReachable.includes('src/main.tsx'));
   assert.ok(r.runtimeReachable.includes('src/stago-history/runtime.json'));

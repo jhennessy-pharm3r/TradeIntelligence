@@ -2,12 +2,8 @@ import {facilityArchive,selectFacilityEvidence} from '../fda-facility-evidence.t
 import {productRegisterCoverage} from '../product-register-coverage.ts';
 import {routeHref,selectClaims,type Release,type Route} from '../model.ts';
 import {mappedAddressAtlasRows,type AtlasPoint} from './mapped-address-atlas.ts';
-import {ft900ContextScope} from '../ft900-context-scope.ts';
-import issues2026 from '../../lanes/k-i-ft900-2026-vintage-cohort/runtime.json' with {type:'json'};
-import q4Issues from '../ft900-q4-2025.runtime.json' with {type:'json'};
-import janSep2025Issues from '../ft900-jan-sep-2025.runtime.json' with {type:'json'};
 
-export const atlasLayerIds=['filed-address','mapped-business-address','market-register','reported-market-role','refusal-jurisdiction','national-context',
+export const atlasLayerIds=['filed-address','mapped-business-address','market-register','reported-market-role','refusal-jurisdiction',
   'operating-site','manufacturing-site','research-site','logistics-site','external-partner','company-trade','company-export','upstream-reported','hazard'] as const;
 export type AtlasLayerId=typeof atlasLayerIds[number];
 type GeographyRole='filed-address'|'administrative-point'|'registration'|'reported-role'|'reporting'|'aggregate'|'operating'|'manufacturing'|'research'|'logistics'|'external-role'|'observed-import'|'observed-export'|'upstream'|'facility-exposure';
@@ -19,7 +15,6 @@ export const atlasLayerRules={
   'market-register':{role:'registration',geometry:'country',criterion:'Exact issuer, record type, register jurisdiction and source date; not current sales or authorization.'},
   'reported-market-role':{role:'reported-role',geometry:'country',criterion:'Exact source and as-reported role within its regulatory jurisdiction; no verified independent commercial affiliation inferred.'},
   'refusal-jurisdiction':{role:'reporting',geometry:'country',criterion:'An exact original FDA refusal line identifies a reporting jurisdiction, not an origin, destination or shipment.'},
-  'national-context':{role:'aggregate',geometry:'country',criterion:'Issuer, period, measure unit and national scope; no values assigned to Stago or endpoints inferred.'},
   'operating-site':{role:'operating',geometry:'none',criterion:'Exact physical location plus evidence of actual operations with a dated scope and precision, not an administrative address or a discovery lead.'},
   'manufacturing-site':{role:'manufacturing',geometry:'none',criterion:'Exact physical location with dated, site-specific manufacturing activity from an eligible source.'},
   'research-site':{role:'research',geometry:'none',criterion:'Exact physical location and dated, site-specific research or development activity; an organization or brand name alone does not qualify.'},
@@ -45,7 +40,6 @@ export const atlasPages=['overview','organization','trade'] as const;
 const regions=new Intl.DisplayNames(['en'],{type:'region'});
 export const geographyName=(code:string|null)=>code?regions.of(code)??code:'Unassigned';
 export const defaultAtlasLayer=(page:Route['page']):AtlasLayerId=>page==='trade'?'refusal-jurisdiction':'filed-address';
-const ftLatest=issues2026.at(-1)!;
 const us='US';
 
 export function selectAtlasCohort(release:Release,route:Route,country:string,releaseHash=''):AtlasLayer[]{
@@ -86,17 +80,6 @@ export function selectAtlasCohort(release:Release,route:Route,country:string,rel
       limit:'No origin, destination, shipment, importer, route or refusal rate established.',
       locator:claim.locator,href:routeHref({...as('trade',us),record:claim.id})}];
   });
-  const ftScope=ft900ContextScope(as('trade'));
-  const context:AtlasRow[] = ftScope==='visible'?[{
-    id:'ft900-national-issues',label:'National medical equipment import context',country:us,role:'National statistic geography',
-    grain:'One issue series; one fixed publication per saved vintage',publisher:ftLatest.publishers.join(' and '),
-    date:ftLatest.releaseDate,dateLabel:'Latest saved issue publication date',
-    limit:'National end-use statistics only, not company imports, origins, destination markets or routes.',
-    locator:'FT900 Exhibit '+ftLatest.pdf.exhibit+', Part '+ftLatest.pdf.part+' · preserved as-issued issues',
-    href:routeHref(as('trade',us)),
-    measure:{matching:issues2026.length+q4Issues.length+janSep2025Issues.length,
-      reviewed:issues2026.length+q4Issues.length+janSep2025Issues.length,unit:'as-issued national publications'},
-  }]:[];
   const layer=(id:AtlasLayerId,label:string,note:string,state:AtlasLayer['state'],candidates:AtlasRow[]=[]):AtlasLayer=>{
     const rule=atlasLayerRules[id];
     const rows=state!=='available'||rule.geometry==='none'?[]:candidates.filter(row=>
@@ -115,8 +98,6 @@ export function selectAtlasCohort(release:Release,route:Route,country:string,rel
       allowed('SA')?'available':'outside-filter',sa),
     layer('refusal-jurisdiction','FDA refusal reporting','The United States is the reporting jurisdiction, not an origin, destination or location of the manufacturer.',
       allowed(us)?'available':'outside-filter',refusals),
-    layer('national-context','National trade context','As-issued, national aggregate publications; no company values or routes. Independent national statistics do not support a company search.',
-      ftScope==='visible'?'available':'outside-filter',context),
     layer('operating-site','Verified operating sites','No eligible operating-site coordinates admitted. A public address does not prove occupancy or onsite activity.','not-assessed'),
     layer('manufacturing-site','Verified manufacturing sites','No manufacturing location qualifies for point display in this release.','not-assessed'),
     layer('research-site','Verified R&D sites','No research or development location qualifies for point display in this release.','not-assessed'),

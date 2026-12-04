@@ -391,7 +391,7 @@
           "expected": 149
         }
       ],
-      "publicationScope": "active-runtime"
+      "publicationScope": "retired-research"
     },
     {
       "id": "usitc-historical-reference",
@@ -425,7 +425,7 @@
           "expected": 470
         }
       ],
-      "publicationScope": "active-runtime"
+      "publicationScope": "retired-research"
     },
     {
       "id": "census-ft900-issues",
@@ -441,16 +441,13 @@
       "dateSemantics": "as-issued release date separate from statistical period and revision markers",
       "filterSemantics": "US national series context only; never a company shipment or simple additive panel.",
       "unknownPolicy": "missing-value-is-not-zero",
-      "selectedSecondaryComponents": [
-        "src/atlas/geographic-atlas-model.ts"
-      ],
+      "selectedSecondaryComponents": [],
       "inputs": [
         {
           "path": "src/ft900-jan-sep-2025.runtime.json",
           "kind": "tracked-projection",
           "directConsumers": [
-            "src/Ft900MarketContext.tsx",
-            "src/atlas/geographic-atlas-model.ts"
+            "src/Ft900MarketContext.tsx"
           ],
           "projectionSha256": "f491b0cea7cd9814a16eb64c02d7e3e3a8ee7871009b09b3b8ce33e62a4e5cc0"
         },
@@ -458,8 +455,7 @@
           "path": "src/ft900-q4-2025.runtime.json",
           "kind": "tracked-projection",
           "directConsumers": [
-            "src/Ft900MarketContext.tsx",
-            "src/atlas/geographic-atlas-model.ts"
+            "src/Ft900MarketContext.tsx"
           ],
           "projectionSha256": "e5024f4d1c866159a4b89f149862f76df37150db0db4a115dc1f3f1eec706961"
         },
@@ -467,8 +463,7 @@
           "path": "lanes/k-i-ft900-2026-vintage-cohort/runtime.json",
           "kind": "tracked-projection",
           "directConsumers": [
-            "src/Ft900MarketContext.tsx",
-            "src/atlas/geographic-atlas-model.ts"
+            "src/Ft900MarketContext.tsx"
           ],
           "projectionSha256": "d7b47b7a49d295559362d5decb2e3417967a5eeca27a9abe0af7fe73c4272a27"
         }
@@ -481,7 +476,7 @@
           "expected": 21
         }
       ],
-      "publicationScope": "active-runtime"
+      "publicationScope": "retired-research"
     },
     {
       "id": "eurostat-equipment",
@@ -519,7 +514,7 @@
           "expected": 10
         }
       ],
-      "publicationScope": "active-runtime"
+      "publicationScope": "retired-research"
     },
     {
       "id": "cimt-equipment",
@@ -560,7 +555,7 @@
           "expected": 95
         }
       ],
-      "publicationScope": "active-runtime"
+      "publicationScope": "retired-research"
     }
   ]
 }
