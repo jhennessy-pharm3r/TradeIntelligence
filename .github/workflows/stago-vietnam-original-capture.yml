@@ -1,0 +1,47 @@
+name: P0 Vietnam original declaration verification
+on:
+  push:
+    branches: [pharm3r/p0-vietnam-historical-portfolio-20261204]
+    paths: ['.github/workflows/stago-vietnam-original-capture.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Acquire bounded original and verify literal reference locators
+        run: |
+          python - <<'PY'
+          import hashlib,json,pathlib,re,subprocess,urllib.request
+          seed=json.loads(pathlib.Path('docs/audits/stago-vietnam-authorization-seed-2026-12-04.json').read_text())
+          report={'source':seed['source']['url'],'status':'unavailable','rows':len(seed['rows'])}
+          try:
+              req=urllib.request.Request(report['source'],headers={'User-Agent':'Pharm3r evidence verification'})
+              with urllib.request.urlopen(req,timeout=30) as response:
+                  data=response.read(20000001)
+              if len(data)>20000000 or not data.startswith(b'%PDF-'): raise ValueError('invalid or oversized PDF')
+              report.update(sha256=hashlib.sha256(data).hexdigest(),bytes=len(data),status='original_acquired')
+              pathlib.Path('/tmp/stago-vn.pdf').write_bytes(data)
+              raw=subprocess.check_output(['pdftotext','-layout','/tmp/stago-vn.pdf','-'],timeout=40).decode('utf-8')
+              pages=raw.split('\f')
+              rows=[]
+              for row in seed['rows']:
+                  ref=row['stagoRef']
+                  if ref is None: continue
+                  hits=[i+1 for i,p in enumerate(pages) if re.search(r'(?<![0-9])'+re.escape(ref)+r'(?![0-9])',p)]
+                  rows.append({'printedPage':row['page'],'row':row['row'],'physicalPages':hits,'expectedPhysicalPage':row['page']+2})
+              report.update(referenceRows=len(rows),exactExpectedPage=sum(x['expectedPhysicalPage'] in x['physicalPages'] for x in rows),missing=sum(not x['physicalPages'] for x in rows),locators=rows)
+          except Exception as exc:
+              report['errorType']=type(exc).__name__
+          finally:
+              pathlib.Path('/tmp/stago-vn-receipt.json').write_text(json.dumps(report,indent=2)+'\n')
+          if report['status']!='original_acquired' or report.get('missing',1): raise SystemExit('Original source or literal witnesses unavailable; retain hold')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vietnam-original-minimized-receipt
+          path: /tmp/stago-vn-receipt.json
+          if-no-files-found: error
