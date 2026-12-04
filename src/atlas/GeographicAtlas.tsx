@@ -44,8 +44,8 @@ const activatePublicFrenchSource=(e:MouseEvent<HTMLAnchorElement>)=>{
   if(openAtlasFrenchSource(e.currentTarget.href))e.preventDefault();
 };
 
-type Props={release:Release;route:Route;country:string;onCountryChange:(country:string)=>void;workspaceScope?:ReactNode};
-export function GeographicAtlas({release,route,country,onCountryChange,workspaceScope}:Props){
+type Props={release:Release;route:Route;country:string;onCountryChange:(country:string)=>void;scopeEvidenceHref?:(href:string)=>string;workspaceScope?:ReactNode};
+export function GeographicAtlas({release,route,country,onCountryChange,scopeEvidenceHref,workspaceScope}:Props){
   const id=useId();
   const field=useRef<HTMLInputElement>(null);
   const publicField=useRef<HTMLInputElement>(null);
@@ -209,7 +209,7 @@ export function GeographicAtlas({release,route,country,onCountryChange,workspace
                 <td><strong className="atlas-row-name" id={id+'atlas-record-'+row.id}>{row.label}</strong>
                   {row.point&&<p className="atlas-locate"><button type="button" aria-pressed={row.id===selectedPoint?.id}
                     ref={row.id===selectedPoint?.id?selectedLocateButton:undefined} onClick={()=>selectPoint(row.id===selectedPoint?.id?'':row.id)}>Locate mapped business address</button></p>}
-                  <a href={publicFrench||href} rel={publicFrench?'noreferrer':undefined}
+                  <a href={publicFrench||(scopeEvidenceHref?.(href)??href)} rel={publicFrench?'noreferrer':undefined}
                     data-atlas-public-source-opener={publicFrench?row.id:undefined}
                     ref={publicFrench?node=>{if(node)franceOpeners.current.set(row.id,node);else franceOpeners.current.delete(row.id);}:undefined}
                     onClick={publicFrench?activatePublicFrenchSource:undefined}
