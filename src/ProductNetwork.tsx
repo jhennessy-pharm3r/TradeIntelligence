@@ -4,6 +4,7 @@ import {networkGroups,nodeGroup,networkScope,networkNeighbors,dossierHref,relati
 import {routeHref,type Release,type Route} from './model';
 import {useAnalyticalHash} from './analytics/AnalyticalTable';
 import {evidenceJurisdictionOptions} from './evidence-jurisdiction-options';
+import {ProductRecordNeighborhood} from './ProductRecordNeighborhood';
 import './product-network.css';
 
 const number=(n:number)=>n.toLocaleString('en-US');
@@ -137,6 +138,10 @@ function NetworkBrowser({release,route,heading,hash}:{release:Release;route:Netw
         &&link.href===readerHref(restored.hash)&&link.getClientRects().length>0);
     if(links.length===1)links[0].focus();
   },[hash,node?.id]);
+  const selectRelated=(n:EvidenceNode,keyboard:boolean)=>{
+    if(keyboard)focusOnSelection.current=n.id;
+    choose(nodeGroup[n.kind],n.id);
+  };
   const recordLinks=(n:EvidenceNode)=>{
     const link=(kind:ReaderKind,to:string,label:string,linkText:string)=><a href={readerHref(to)} rel="noreferrer"
       data-network-reader={kind} data-network-node={n.id}
@@ -178,10 +183,11 @@ function NetworkBrowser({release,route,heading,hash}:{release:Release;route:Netw
       <div className="pn-kicker">Selected evidence record</div><h4 ref={selectedHeading} tabIndex={-1}>{node.label}</h4>
       <dl className="pn-fields"><div><dt>Record type</dt><dd>{nodeLabels[node.kind]}</dd></div><div><dt>Identifier</dt><dd>{node.identifier}</dd></div><div><dt>Source jurisdiction</dt><dd>{node.jurisdiction??'Not assigned'}</dd></div>{node.asFiledParty&&<div><dt>Reported party</dt><dd>{node.asFiledParty}</dd></div>}{node.date&&<div><dt>Source event date</dt><dd>{node.date}</dd></div>}</dl>
       <p className="pn-locator">Source: {node.locator}</p>{recordLinks(node)}
+      <ProductRecordNeighborhood selected={node} connections={related} jurisdiction={route.jurisdiction} onSelect={selectRelated}/>
       <h5>Why these records are connected ({number(related.length)})</h5>
       {related.length?<ul className="pn-connections">{related.map(({edge,node:other})=>{
         const [meaning,limit]=relationshipMeaning[edge.kind];
-        return <li key={edge.kind+':'+other.id}><button className="pn-textbutton" type="button" onClick={e=>{if(e.detail===0)focusOnSelection.current=other.id;choose(nodeGroup[other.kind],other.id);}}>{other.label} · {other.identifier}</button><p><b>{linkLabels[edge.kind]}:</b> {meaning}</p><p className="pn-limit">Limit: {limit}</p>{recordLinks(other)}</li>;
+        return <li key={edge.kind+':'+other.id}><button className="pn-textbutton" type="button" onClick={e=>selectRelated(other,e.detail===0)}>{other.label} · {other.identifier}</button><p><b>{linkLabels[edge.kind]}:</b> {meaning}</p><p className="pn-limit">Limit: {limit}</p>{recordLinks(other)}</li>;
       })}</ul>:<p>No directly connected records in this selection. This is not evidence of absence or noncompliance.</p>}
     </div>:<p className="pn-note">No admitted records match the selected scope. Change the filters to explore other evidence.</p>}
     <footer className="pn-footer">Product 360 connections are evidence relationships, not a regulatory determination. For historical reagent composition and jurisdiction-specific source research, open Regulatory exposure.</footer>

@@ -1,0 +1,26 @@
+.prn-neighborhood{margin:14px 0;border:1px solid #b8cfca;border-radius:8px;background:#f4f9f7;min-width:0}
+.prn-neighborhood>summary{cursor:pointer;padding:10px 12px;overflow-wrap:anywhere;color:#153630;font-size:13px}
+.prn-neighborhood>summary:focus-visible{outline:2px solid #197e72;outline-offset:3px;border-radius:6px}
+.prn-neighborhood>summary span{margin-inline-start:5px;color:#536d67;font-size:11px;white-space:normal}
+.pn-workspace .prn-neighborhood>p{margin:0 12px 10px;font-size:12px;line-height:1.5}
+.prn-tree{display:grid;gap:8px;margin:0 12px 10px;align-items:start}
+.prn-center{display:grid;gap:4px;border:1px solid #88b4a8;border-radius:6px;background:#e3f1ec;color:#153630;padding:8px 10px;min-width:0;overflow-wrap:anywhere}
+.prn-center small{font-weight:650;color:#3f645b}
+.prn-center span,.prn-branches button span{color:#45635b;font-size:11px}
+.prn-center strong,.prn-branches button strong{font-size:12px;line-height:1.35}
+.prn-branches{list-style:none;margin:0;padding:0 0 0 14px;min-width:0;display:grid;gap:7px;position:relative}
+.prn-branches::before{content:"";position:absolute;inset:0 auto 12px 4px;border-left:1px solid #88b4a8}
+.prn-branches li{padding:6px 8px;border:1px solid #d0e2de;border-radius:6px;background:#fff;min-width:0;position:relative;overflow-wrap:anywhere}
+.prn-branches li::before{content:"";position:absolute;top:19px;left:-11px;width:10px;border-top:1px solid #88b4a8}
+.prn-branches button{width:100%;min-width:0;display:grid;gap:3px;text-align:left;cursor:pointer;color:#11645b;background:#fff;border:1px solid #b0cbc4;border-radius:4px;padding:6px 7px;overflow-wrap:anywhere}
+.prn-branches button:hover{background:#edf5f2}
+.prn-neighborhood .prn-branches p{font-size:11px;line-height:1.4;margin:5px 0 0}
+.prn-count{color:#45635b}
+@media(min-width:950px){
+ .prn-tree{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0}
+ .prn-branches{padding-left:23px}
+ .prn-branches::before{left:9px}
+ .prn-branches li::before{left:-15px;width:14px}
+ .prn-center{position:relative}
+ .prn-center::after{content:"";position:absolute;width:10px;right:-11px;top:19px;border-top:1px solid #88b4a8}
+}

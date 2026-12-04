@@ -1,0 +1,5 @@
+# Explore a record's direct evidence connections
+
+The existing Product 360 evidence network still summarizes record categories. An expandable view now shows individually labeled records connected directly to the selected record within the current verified evidence scope. Each connection says what the evidence supports. The preview shows at most six entries, gives the full direct-record and link counts, and leaves the complete existing list and its exact evidence links below. Keyboard selection moves to the selected existing inspector; the exact original source links and browser Back remain as before.
+
+This is not a relationship inferred through other nodes, a material determination, a shipment route, or a new dataset. Unknown/conflicting filters still reveal no graph. Independently reviewed ordinary administrative tests at 320px and 1440px verified direct source navigation, keyboard and native history, accessibility-equivalent list, and one 6-of-10 preview without dropping any of the ten complete list entries. Production manifest remains six assets; canonical evidence unchanged. This is an early D3 increment, not a complete worldwide graph or publication.
