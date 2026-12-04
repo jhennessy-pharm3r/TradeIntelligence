@@ -1,0 +1,28 @@
+name: P0 Stago brand original catalogue capture
+on:
+  push:
+    branches:
+      - dot/p0-group-brand-catalogue-source-capture-20261204
+    paths:
+      - '.github/workflows/stago-brand-catalogue-source-capture.yml'
+      - 'scripts/replay-stago-group-brand-catalogues.py'
+      - 'scripts/test-stago-group-brand-catalogues.py'
+      - 'docs/audits/stago-group-brand-catalogue-seed-2026-12-04.json'
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact structural identifier fixtures
+        run: python3 scripts/test-stago-group-brand-catalogues.py
+      - name: Retrieve bounded original public catalogue sources
+        run: python3 scripts/replay-stago-group-brand-catalogues.py /tmp/stago-brand-catalogue-receipt.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stago-brand-catalogue-original-source-receipt
+          path: /tmp/stago-brand-catalogue-receipt.json
+          if-no-files-found: warn

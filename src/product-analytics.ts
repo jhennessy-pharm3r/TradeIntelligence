@@ -5,6 +5,7 @@ import {italyProductRegister as italy} from './product-register-coverage.ts';
 import {tfdaInstrumentEvidence} from './tfda-instrument-evidence.ts';
 import {udiRegister,type RegisterRow} from './udi-equipment-register.ts';
 import {fdaHistoricalEvidence} from './fda-historical-decisions.ts';
+import {selectRecoveredApplications} from './stago-application-gap.ts';
 import {selectFdaDeNovoEvidence} from './fda-denovo-evidence.ts';
 import reviews from '../lanes/e-i-fda-instrument-docs/runtime.json' with {type:'json'};
 import sds from './sds-coverage-public.json' with {type:'json'};
@@ -126,6 +127,13 @@ function supportingProductObservations(route:Route,udiRows:readonly RegisterRow[
         evidenceJurisdiction:'US',eventDate:r.decisionDate,eventDateRole:'FDA decision',publisher:historical.publisher,
         captureDate:historical.capturedOn,locator:'FDA archive logical record '+r.archiveRecordNumber,
         detailHref:supportingHref('US',r.kNumber)});
+    }
+    for(const {row:r,archive} of selectRecoveredApplications(selectRoute(route,'US'))){
+      results.push({...base,id:'supporting-510k:'+r.application,kind:'supporting-decision',title:r.deviceName,
+        sourceIdentifier:r.application,identityContext:r.productCode,asFiledParty:r.applicant,asFiledRole:'FDA applicant as filed',
+        evidenceJurisdiction:'US',eventDate:r.decisionDate,eventDateRole:'FDA decision',publisher:'U.S. Food and Drug Administration',
+        captureDate:archive.capturedOn,locator:archive.member+', logical record '+r.recordNumber,
+        detailHref:supportingHref('US',r.application)});
     }
     const denovo=selectFdaDeNovoEvidence(selectRoute(route,'US'));
     if(denovo){const d=denovo.decision;
