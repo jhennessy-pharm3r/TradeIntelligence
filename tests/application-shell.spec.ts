@@ -85,6 +85,22 @@ for(const width of [320,390,768,1440,1920])test('shared application shell and al
   }
 });
 
+test('320px native picker reserves enough width for larger system text',async({page},info)=>{
+  await page.setViewportSize({width:320,height:900});
+  await page.goto('/#/market');
+  const rail=page.locator('.app-shell .rail');
+  const picker=rail.getByRole('combobox',{name:'Go to section',exact:true});
+  await expect(picker.locator('option:checked')).toHaveText('Global market intelligence');
+  // Model wider native font metrics without replacing the browser's arrow,
+  // padding, intrinsic sizing or keyboard behavior with a custom control.
+  await page.addStyleTag({content:'.frame.app-shell .rail .section-picker{font-size:11px}.frame.app-shell .rail .section-picker select{font-size:14px}'});
+  const {visible,intrinsic}=await picker.evaluate(pickerWidths);
+  expect(intrinsic).toBeGreaterThanOrEqual(228);
+  expect(visible+1,'native picker width with larger system text').toBeGreaterThanOrEqual(intrinsic);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await rail.screenshot({path:info.outputPath('picker-320-larger-system-text.png')});
+});
+
 test('narrow native picker supports arrow keys and keeps the current rail link revealed through Back',async({page})=>{
   await page.setViewportSize({width:320,height:900});
   await page.goto('/#/products');
