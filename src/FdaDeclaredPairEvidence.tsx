@@ -66,7 +66,7 @@ export function FdaDeclaredPairEvidence({record,route}:{record:FacilityEvidenceR
     {additional&&<details>
       <summary>Read additional FDA registration reporting</summary>
       <p>Weekly FDA registration and listing files packaged on <time dateTime={additional.packagingDate}>{additional.packagingDate}</time> and checked on <time dateTime={additional.reviewedOn}>{additional.reviewedOn}</time> UTC. The packaging date is not a role effective date.</p>
-      <p>Counts cover only the exact pairs below. They do not include the separate Gennevilliers observation. The two reporting directions can name the same FDA file key, so their report counts should not be added.</p>
+      <p>Counts cover only the exact pairs below. They do not include the separate Gennevilliers observation. The same FDA file key may appear in both reports, so do not add the two report row counts. “Only” compares the two weekly files for this pair. A zero in an “only” row does not mean no reports were filed.</p>
       {additional.visible.map(({manufacturer,counts})=>{
         const other=additional.isImporter?manufacturer:additional.importer;
         const otherId='fda-facility-'+other.fei;
@@ -75,13 +75,13 @@ export function FdaDeclaredPairEvidence({record,route}:{record:FacilityEvidenceR
           <h5>{manufacturer.name} · FEI {manufacturer.fei}</h5>
           <p>Reported importer: {additional.importer.name} · FEI {additional.importer.fei}.</p>
           <dl>
-            <dt>Manufacturer reports</dt><dd>{counts.manufacturerReportRows}</dd>
-            <dt>Importer reports</dt><dd>{counts.importerReportRows}</dd>
+            <dt>Manufacturer report rows</dt><dd>{counts.manufacturerReportRows}</dd>
+            <dt>Importer report rows</dt><dd>{counts.importerReportRows}</dd>
             <dt>Distinct FDA file keys for this pair</dt><dd>{counts.distinctPairFileIds}</dd>
-            <dt>Reported in both directions</dt><dd>{counts.bothReportingDirections}</dd>
-            <dt>Manufacturer report only</dt><dd>{counts.manufacturerReportOnly}</dd>
-            <dt>Importer report only</dt><dd>{counts.importerReportOnly}</dd>
-            <dt>Matched to a manufacturer registration listing</dt><dd>{counts.exactManufacturerListingCompanions}</dd>
+            <dt>File keys reported in both directions</dt><dd>{counts.bothReportingDirections}</dd>
+            <dt>File keys in the manufacturer report only</dt><dd>{counts.manufacturerReportOnly}</dd>
+            <dt>File keys in the importer report only</dt><dd>{counts.importerReportOnly}</dd>
+            <dt>File keys with an exact manufacturer listing match</dt><dd>{counts.exactManufacturerListingCompanions} of {counts.distinctPairFileIds}</dd>
           </dl>
           <p><a href={routeHref({...route,record:otherId,q:inSearch?route.q:''})}>Open companion FDA facility record for FEI {other.fei}</a>{!inSearch&&<span> (outside your current search; clears search only)</span>}</p>
         </div>;

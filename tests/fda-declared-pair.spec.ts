@@ -91,7 +91,7 @@ test('additional FDA reports follow only exact filed identities and remain disti
   await extra.getByText('Read additional FDA registration reporting',{exact:true}).press('Space');
   await expect(extra.getByRole('heading')).toHaveCount(1);
   await expect(extra.getByRole('heading')).toHaveText(/TCOAG IRELAND LIMITED · FEI 3008386529/);
-  await expect(extra.locator('dd')).toHaveText(['28','56','56','28','0','28','28']);
+  await expect(extra.locator('dd')).toHaveText(['28','56','56','28','0','28','28 of 56']);
   await expect(extra).toContainText('not a role effective date');
   await expect(extra).toContainText('do not establish product identity');
   await expect(extra).toContainText('searched 7 verified registration keys in both reporting roles');
@@ -114,5 +114,37 @@ test('additional FDA reports follow only exact filed identities and remain disti
   await page.goBack();
   await expect(page).toHaveURL(/record=fda-facility-3008386529$/);
   await expect(known.getByText('Read the archived FDA role observation',{exact:true})).toHaveCount(0);
+  expect(outbound).toEqual([]);
+});
+
+
+for(const width of [320,1440])test('FDA registration report counts and listing denominator have distinct labels '+width,async({page,context})=>{
+  await page.setViewportSize({width,height:900});
+  const outbound:string[]=[];
+  await context.route('**/*',r=>{
+    if(new URL(r.request().url()).hostname==='127.0.0.1')return r.continue();
+    outbound.push(r.request().url());return r.abort();
+  });
+  const region=page.getByRole('region',{name:'FDA-reported manufacturer and importer'});
+  const open=async(fei:string)=>{
+    await page.goto('/#/organization?country=US&record=fda-facility-'+fei);
+    await region.getByText('Read additional FDA registration reporting',{exact:true}).press('Space');
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  };
+  const exactTerm=(name:string)=>region.locator('dt').filter({hasText:new RegExp('^'+name+'$')}).locator('xpath=following-sibling::dd[1]');
+  await open('3003565434');
+  await expect(exactTerm('Manufacturer report rows')).toHaveText('113');
+  await expect(exactTerm('Importer report rows')).toHaveText('69');
+  await expect(exactTerm('Distinct FDA file keys for this pair')).toHaveText('124');
+  await expect(exactTerm('File keys with an exact manufacturer listing match')).toHaveText('114 of 124');
+  await expect(region).toContainText('do not add the two report row counts');
+  await open('3003943960');
+  await expect(exactTerm('Manufacturer report rows')).toHaveText('4');
+  await expect(exactTerm('File keys reported in both directions')).toHaveText('4');
+  await expect(exactTerm('File keys in the manufacturer report only')).toHaveText('0');
+  await expect(exactTerm('File keys in the importer report only')).toHaveText('7');
+  await expect(exactTerm('File keys with an exact manufacturer listing match')).toHaveText('4 of 11');
+  await expect(region).toContainText('A zero in an “only” row does not mean no reports were filed.');
+  await expect(region).toContainText('do not establish product identity, current roles, ownership, trading partners, customs importer-of-record status or shipments');
   expect(outbound).toEqual([]);
 });
