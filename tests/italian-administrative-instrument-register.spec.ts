@@ -71,6 +71,8 @@ for(const width of [320,1440])test(`Italy weekly change note is offline and scop
   const note=section.getByRole('note').filter({hasText:'Weekly archive check'});
   const allNotes=page.getByRole('note').filter({hasText:'Weekly archive check'});
   const search=page.getByRole('search').getByLabel('Search published evidence');
+  // The entry confirms the release has loaded; an absent note alone does not.
+  await expect(entry).toBeVisible();
   await expect(allNotes).toHaveCount(0);
   await context.setOffline(true);
   await entry.press('Enter');
