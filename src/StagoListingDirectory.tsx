@@ -1,8 +1,10 @@
+import {useLayoutEffect,useRef} from 'react';
 import {AnalyticalTable,type AnalyticalColumn} from './analytics/AnalyticalTable';
 import type {Release,Route} from './model';
 import data from './stago-listing-directory.runtime.json' with {type:'json'};
 import {selectListingDirectory} from './stago-listing-directory';
 import {listingCoverageBoundaryFor} from './stago-listing-coverage-boundary';
+import {consumeDirectoryReturnFocus,subscribeDirectoryReturnFocus} from './stago-listing-directory-bridge';
 
 declare const __RELEASE_CONTENT_SHA256__: string;
 const cols:AnalyticalColumn[]=[{key:'label',label:'Proprietary name as filed',primary:true},{key:'establishment',label:'Registration establishment'},{key:'fei',label:'Reported FEI'},{key:'country',label:'Filed facility country'},{key:'code',label:'FDA product code'},{key:'application',label:'Reported application'},{key:'registration',label:'Registration number',defaultVisible:false},{key:'created',label:'Source creation dates',defaultVisible:false},{key:'roles',label:'Reported registration roles',defaultVisible:false},{key:'source_rows',label:'Pinned listing source row ordinals',defaultVisible:false},{key:'index_row',label:'Pinned product-index row ordinal',defaultVisible:false},{key:'occurrences',label:'Expanded observations',defaultVisible:false}];
@@ -21,12 +23,25 @@ const originalAudit={
 } as const;
 const facets=[{key:'fei',label:'Reported establishment FEI'},{key:'country',label:'Filed facility country'},{key:'code',label:'FDA code'}];
 export function StagoListingDirectory({release,route}:{release:Release;route:Route}){
+ const panel=useRef<HTMLElement>(null);
+ useLayoutEffect(()=>{
+  const focus=()=>{
+   if(!panel.current)return;
+   const directoryId=consumeDirectoryReturnFocus();
+   if(!directoryId)return;
+   const matches=panel.current.querySelectorAll<HTMLAnchorElement>('a[data-finding-opener="listing-directory:'+directoryId+'"]');
+   if(matches.length===1)matches[0].focus();
+  };
+  // The verified hash signal may arrive before or after this view mounts.
+  focus();
+  return subscribeDirectoryReturnFocus(focus);
+ },[route]);
  const rows=selectListingDirectory(route);if(!rows)return null;const c=data.counts;
  const sameAuditedCohort=data.upstream.commit===originalAudit.upstreamCommit
   && data.upstream.sourceDate===originalAudit.sourceExportDate
   && c.distinctCombinations===originalAudit.reviewedCombinationKeys;
  const coverage=sameAuditedCohort?listingCoverageBoundaryFor(release.releaseId,__RELEASE_CONTENT_SHA256__,originalAudit):undefined;
- return <section className="ledger" aria-labelledby="stago-registration-directory-title"><p className="kicker">REVIEWED UPSTREAM · FDA EXPORT</p><h2 id="stago-registration-directory-title">FDA registration and listing directory</h2>
+ return <section ref={panel} className="ledger" aria-labelledby="stago-registration-directory-title"><p className="kicker">REVIEWED UPSTREAM · FDA EXPORT</p><h2 id="stago-registration-directory-title">FDA registration and listing directory</h2>
  <p>Find reported device labels by facility FEI, FDA product code or application. The pinned source export contains <strong>{c.listingSourceRows} listing rows</strong>, {c.expandedObservations} exploded name/code observations and <strong>{c.distinctCombinations} distinct reported combinations</strong> across {c.reportedFeis} FEIs. Those fixed source counts are not summed or interpreted as unique products.</p>
  <p>FDA is the evidence jurisdiction; the filed facility country is a separate table filter. A name with verified filing evidence opens the exact archived FDA name record. Other linked names still open the independently checked facility address only. Neither link establishes a commercial product-to-site relationship, present authorization, manufacturing, import, material or ownership facts.</p>
  <AnalyticalTable id="stago-registration-directory" title="Reviewed upstream registration combinations" rows={rows} columns={cols} facets={facets} scope={{cohort:'supporting',grain:'One distinct FEI, exact proprietary name, FDA code and reported application combination',releaseId:release.releaseId,context:{evidenceTier:'reviewed-upstream',sourceCommit:data.upstream.commit,sourceExportDate:data.upstream.sourceDate,evidenceJurisdiction:'US'},limit:data.scope}}/>

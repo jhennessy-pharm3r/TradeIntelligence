@@ -6,7 +6,7 @@ import data from '../src/stago-listing-directory.runtime.json' with {type:'json'
 import ledger from '../docs/parity/stago-registration-listing-reconciliation.json' with {type:'json'};
 import receipt from '../lanes/c04-ordinary-listing-proof-bridge/receipt.json' with {type:'json'};
 import proof from '../src/stago-listing-directory-bridge.runtime.json' with {type:'json'};
-import {analyticalExport} from '../src/analytics/analytical-table.ts';
+import {analyticalExport,analyticalSelection,parseAnalysisView} from '../src/analytics/analytical-table.ts';
 import {facilityArchive,selectedFacilityEvidence,selectFacilityEvidence} from '../src/fda-facility-evidence.ts';
 import {selectFdaListingEvidence} from '../src/fda-listing-evidence.ts';
 import {directoryFilingName,fdaFilingNameParam,readDirectoryFilingTarget} from '../src/stago-listing-directory-bridge.ts';
@@ -44,6 +44,13 @@ test('FDA filing link projection matches both pinned cohorts and is limited to t
   assert.equal(selected.label.id,row.proprietaryNameId);
   assert.deepEqual([selected.row.listingRecord,selected.row.codeRecord,selected.label.archiveRecord],row.archiveLocators);
   assert.equal(selected.label.text,data.rows.find(x=>x.id===row.existingDirectoryId).label);
+  const returnHref='#/products?country=US&at-stago-registration-directory-search='+row.existingDirectoryId;
+  assert.equal(selected.directoryId,row.existingDirectoryId);
+  assert.equal(selected.directoryHref,returnHref);
+  const columns=[{key:'label',label:'Proprietary name as filed',primary:true}];
+  const view=parseAnalysisView(returnHref,'stago-registration-directory',columns,[]);
+  const reverse=analyticalSelection(selectListingDirectory(parseRoute(returnHref)),columns,view);
+  assert.deepEqual(reverse.filtered.map(x=>[x.id,x.detail.href]),[[row.existingDirectoryId,href]]);
  }
  const ids=new Set(receipt.ordinaryAuditLinks.map(x=>x.existingDirectoryId));
  const verified=new Set(selectFacilityEvidence({page:'organization',q:'',jurisdiction:'US',record:''}).filter(x=>x.kind==='facility').map(x=>x.fei));
@@ -65,7 +72,9 @@ test('FDA filing targets fail closed on duplicate or out-of-scope selectors, mis
  const exact=base+'&'+fdaFilingNameParam+'='+nameId;
  const scoped=parseRoute(exact), record=selectedFacilityEvidence(scoped), evidence=selectFdaListingEvidence(record,facilityArchive.sha256);
  assert.ok(readDirectoryFilingTarget(exact,scoped,record,evidence));
- assert.ok(readDirectoryFilingTarget(exact+'&at-stago-registration-directory-page=2',scoped,record,evidence));
+ const tainted=readDirectoryFilingTarget(exact+'&at-stago-registration-directory-page=2&at-stago-registration-directory-search=arbitrary',scoped,record,evidence);
+ assert.ok(tainted);
+ assert.equal(tainted.directoryHref,readDirectoryFilingTarget(exact,scoped,record,evidence).directoryHref);
  const cross=receipt.ordinaryAuditLinks.find(x=>x.fei==='3001573851').proprietaryNameId;
  for(const forged of [
   base,base+'&'+fdaFilingNameParam+'='+cross,base+'&'+fdaFilingNameParam+'=9999999999',
