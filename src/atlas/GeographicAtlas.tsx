@@ -3,6 +3,7 @@ import type {Release,Route} from '../model';
 import {AtlasRenderer} from './AtlasRenderer';
 import {eligibleLocalContext,localContext,type PlaceContext} from './local-place-context';
 import {AtlasLayerGuide} from './AtlasLayerGuide';
+import {addressCoverageLabels,classifyAtlasAddresses} from './atlas-address-coverage';
 import {atlasPages,geographyName,selectAtlasCohort,type AtlasLayerId,type AtlasRow} from './geographic-atlas-model';
 import {atlasEvidenceHref,atlasFrenchSourceUrl,atlasWorkspacePermalink,openAtlasFrenchSource,takeAtlasFrenchSourceReturn,trackAtlasFrenchOrigin,readAtlasLocation,readAtlasRegional,readAtlasWorkspace,readLocalAtlasContext,writeAtlasLocation,writeAtlasRegional,writeAtlasWorkspace,writeLocalAtlasContext,type AtlasLocation} from './atlas-location';
 import {frenchAuthorityCatalogue,frenchAuthorityTerms} from './fr-ban-address-atlas';
@@ -73,6 +74,9 @@ export function GeographicAtlas({release,route,country,onCountryChange,scopeEvid
   const layer=layers.find(l=>l.id===activeLayer);
   const query=search.trim().toLowerCase();
   const displayed=useMemo(()=>layer?.inCountry.filter(row=>matches(row,query))??[],[layer,query]);
+  const addressCoverage=useMemo(()=>activeLayer==='filed-address'&&displayed.length
+    ?classifyAtlasAddresses(displayed,layers.find(l=>l.id==='mapped-business-address')?.inCountry??[])
+    :undefined,[activeLayer,displayed,layers]);
   // Opening the evidence table or drafting a search does not change country options.
   const {keys,mapped}=useMemo(()=>{
     const searched=layer?.rows.filter(row=>matches(row,query))??[];
@@ -194,12 +198,16 @@ export function GeographicAtlas({release,route,country,onCountryChange,scopeEvid
               !displayed.length?'No matching rows in this reviewed layer. Not evidence of absence.':
               `${scopedLabel(layer.id,displayed)} · ${country?geographyName(country):'all applicable countries'}`}
           </div>
+          {addressCoverage&&<p className="atlas-scope"><strong>Address coverage in these FDA rows:</strong>{' '}
+            {addressCoverage.count.civic} with a separate civic point · {addressCoverage.count.filed} filed only · {addressCoverage.count.unresolved} unresolved.
+            {' '}None of these categories verifies an operating site.</p>}
           {displayed.length>0&&<div className="atlas-table-wrap">
             <table className="atlas-table">
               <caption>Geography, role and source evidence</caption>
               <thead><tr><th scope="col">Geography</th><th scope="col">Evidence record</th></tr></thead>
               <tbody>{displayed.map(row=>{
                 const href=atlasEvidenceHref(row.href,country,hash,layer.id);
+                const addressStatus=addressCoverage?.status.get(row.id);
                 const publicFrench=layer.id==='mapped-business-address'?atlasFrenchSourceUrl(window.location.href,href):'';
                 return <tr key={row.id} tabIndex={row.id===selectedPoint?.id?-1:undefined}
                 ref={row.id===selectedPoint?.id?focusedRow:undefined} className={row.id===selectedPoint?.id?'atlas-selected-row':undefined}>
@@ -215,6 +223,7 @@ export function GeographicAtlas({release,route,country,onCountryChange,scopeEvid
                     onClick={publicFrench?activatePublicFrenchSource:undefined}
                     data-finding-opener={publicFrench?undefined:'atlas:'+layer.id+':'+row.id}
                     aria-label={'Read atlas evidence for '+row.id} aria-describedby={id+'atlas-record-'+row.id}>Read atlas evidence <span aria-hidden="true">↗</span></a>
+                  {addressStatus&&<small>{addressCoverageLabels[addressStatus]}</small>}
                   {row.measure&&<small>{row.measure.matching} of {row.measure.reviewed} reviewed {row.measure.unit}</small>}
                   <details>
                     <summary>Source and scope</summary>

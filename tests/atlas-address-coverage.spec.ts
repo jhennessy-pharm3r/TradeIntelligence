@@ -1,0 +1,62 @@
+import {test,expect} from '@playwright/test';
+
+for(const width of [320,1440])test(`FDA address confidence stays separate from operating sites and follows Atlas filters at ${width}px`,async({page,context},testInfo)=>{
+  await page.setViewportSize({width,height:900});
+  const outside:string[]=[];
+  await context.route('**/*',route=>{
+    if(new URL(route.request().url()).hostname==='127.0.0.1')return route.continue();
+    outside.push(route.request().url());return route.abort();
+  });
+  await page.goto('/#/organization?org-view=facilities&country=US&at-atlas-view=workspace');
+  const atlas=page.getByRole('region',{name:'Global evidence atlas',exact:true});
+  const map=atlas.getByRole('region',{name:'FDA filed addresses · map',exact:true});
+  const table=atlas.getByRole('table',{name:'Geography, role and source evidence'});
+  const labels=atlas.getByText('Address coverage in these FDA rows:',{exact:true}).locator('..');
+  const countries=atlas.getByRole('group',{name:'Atlas country selection'});
+  const search=atlas.getByLabel('Search atlas evidence');
+  const layer=atlas.getByLabel('Evidence layer',{exact:true});
+  const markers=atlas.locator('[data-atlas-address]');
+  const row=(id:string)=>table.getByRole('row').filter({has:page.getByRole('link',{name:'Read atlas evidence for fda-facility-'+id,exact:true})});
+  await expect(map.locator('svg path')).toHaveCount(177);
+  await expect(labels).toContainText('2 with a separate civic point · 5 filed only · 2 unresolved');
+  await expect(labels).toContainText('None of these categories verifies an operating site.');
+  await expect(markers).toHaveCount(0);
+  await expect(table.locator('tbody tr')).toHaveCount(9);
+  await expect(row('3001573851')).toContainText('Civic point matched to this filed address');
+  await expect(row('3003943960')).toContainText('Civic point matched to this filed address');
+  await expect(row('2245451')).toContainText('Filed address only; no civic point admitted in this release');
+  await expect(row('3002806856')).toContainText('No filed address admitted in this snapshot');
+  await context.setOffline(true);
+
+  await countries.getByRole('button',{name:'Germany',exact:true}).press('Enter');
+  await expect(labels).toContainText('1 with a separate civic point · 0 filed only · 0 unresolved');
+  await expect(table.locator('tbody tr')).toHaveCount(1);
+  await labels.screenshot({path:testInfo.outputPath(`coverage-${width}.png`)});
+  await page.screenshot({path:testInfo.outputPath('atlas-address-coverage-'+width+'.png')});
+  const opener=row('3003943960').getByRole('link');
+  const before=page.url();
+  await opener.press('Enter');
+  await expect(page).toHaveURL(/record=fda-facility-3003943960/);
+  await page.goBack();
+  await expect(page).toHaveURL(before);
+  await expect(opener).toBeFocused();
+  await expect(labels).toContainText('1 with a separate civic point');
+  await layer.selectOption('mapped-business-address');
+  await expect(markers).toHaveCount(1);
+  await expect(markers.first()).toHaveAttribute('data-atlas-address','fda-facility-3003943960');
+  await expect(labels).toHaveCount(0);
+  await layer.selectOption('operating-site');
+  await expect(markers).toHaveCount(0);
+  await expect(table).toHaveCount(0);
+  await expect(atlas.getByRole('status')).toContainText('Not assessed.');
+
+  await layer.selectOption('filed-address');
+  await countries.getByRole('button',{name:'All countries',exact:true}).press('Enter');
+  await search.fill('3002806856');
+  await search.press('Enter');
+  await expect(labels).toContainText('0 with a separate civic point · 0 filed only · 1 unresolved');
+  await expect(table.locator('tbody tr')).toHaveCount(1);
+  await expect(markers).toHaveCount(0);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  expect(outside).toEqual([]);
+});
