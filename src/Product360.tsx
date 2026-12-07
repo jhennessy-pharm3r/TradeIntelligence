@@ -7,6 +7,7 @@ import type {ProductObservation} from './product-analytics';
 import {useAnalyticalHash} from './analytics/AnalyticalTable';
 import {portfolioIndex,productPortfolioHref,searchPortfolio,type PortfolioGroup} from './product-portfolio';
 import {SubsequentCodeSource} from './SubsequentCodeSource';
+import {dossierHref,relationshipMeaning} from './product-network';
 import {hasInvestigationParameters,preserveInvestigationScope} from './stago-investigation-scope';
 import './product-portfolio.css';
 
@@ -116,8 +117,15 @@ export function Product360({release,route,preview=[],cohortId,cohortTitle,regist
               node.href?<a className="portfolio-source" href={node.href}>Open source record or register</a>:<p>{node.kind==='reported-ref'?'A separate catalogue record is not verified for this labeler-reported REF. Open a linked device record below to see the number as filed.':node.kind==='listing-ref'?'This reference token was written in the FDA listing label. Open its listing below; a manufacturer catalogue identity is not established.':'No exact source record is available in this dossier.'}</p>}
             {related.length?<ul className="portfolio-connections">{related.map(({node:target,relation,evidence})=>{
               const opener=node.kind==='listing-ref'&&target.kind==='listing'&&relation==='listing-reported-ref'?node.id+':'+target.id:undefined;
+              const [meaning,limit]=relationshipMeaning[relation];
+              const base=target.identifier.toLowerCase()!==node.identifier.toLowerCase()?dossierHref(target,route):null;
+              // A malformed investigation must never broaden into an unscoped dossier.
+              const relatedDossier=base?preserveInvestigationScope(hash,base):null;
               return <li key={relation+':'+target.id}>
                 <strong>{linkLabels[relation]}</strong><span>{target.label} ({target.identifier})</span>
+                <p className="portfolio-relation-meaning">{meaning}</p>
+                <p className="portfolio-relation-limit"><strong>What this does not establish:</strong> {limit}</p>
+                {relatedDossier&&<a href={relatedDossier} aria-label={'View related dossier: '+nodeLabels[target.kind]+' '+target.identifier}>View related dossier</a>}
                 {target.href?<a href={target.href} data-product-listing-opener={opener}
                   onClick={opener?(event:MouseEvent<HTMLAnchorElement>)=>follow(event,opener):undefined}>Open {nodeLabels[target.kind]}</a>:<span>No separate source record verified</span>}
                 {evidence&&<><small>{evidence.summary} Source: {evidence.locator}.</small><SubsequentCodeSource evidence={evidence}/></>}
