@@ -1,5 +1,10 @@
 # Next phase status — operational resume tracker
 
+## December 7 — Quantra exact-lot supporting reader in verification
+
+- [Source audit #506](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/506) is merged, with Japan's corrected MHLW Class II recall and a separate manufacturer notice hosted by Swissmedic both printing REF KT-0010 and lot 3000000028. Only the Japanese notice reports a dispatch quantity of 64. Neither evidence pair proves Swiss distribution, a shared shipment, an importer, or a U.S. recall.
+- [Product 360 and Regulatory Exposure reader #507](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/507) is in review. The local build and 561 model tests passed (2 optional skips), with the 122 canonical findings unchanged. Exact hosted review, integration, and release checks remain required. The current public demo is still the verified Brno and Ivančice release below.
+
 ## December 7 — Brno and Ivančice procurement evidence verified live
 
 - [Source audit #504](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/504) and [reader #505](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/505) show [Brno's analyzer contract and amendment](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/products?q=32310252&country=CZ) as one case (CZK 396,165 excluding VAT shown once) and the separate [Ivančice supplies order](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/organization?q=40467873&country=CZ) (CZK 224,000 excluding VAT). Neither record establishes payment, delivery, or imports. The shared evidence dataset and the 122 published findings are unchanged.
