@@ -1,5 +1,8 @@
-import {useId,useRef,type MouseEventHandler,type ReactNode,type Ref} from 'react';
-import {geographyName} from './atlas/geographic-atlas-model';
+import {useId,useMemo,useRef,type MouseEventHandler,type ReactNode,type Ref} from 'react';
+import {AtlasMap} from './atlas/AtlasMap';
+import {readAtlasLocation,readAtlasWorkspace,writeAtlasWorkspace} from './atlas/atlas-location';
+import {frenchAuthorityCatalogue,frenchAuthorityTerms} from './atlas/fr-ban-address-atlas';
+import {geographyName,selectAtlasCohort} from './atlas/geographic-atlas-model';
 import {carryAnalysisParams} from './analytics/AnalyticalTable';
 import {dashboardRouteHref} from './dashboard-route';
 import {getDashboardScope} from './enterprise-dashboard';
@@ -13,21 +16,75 @@ import {useAnalyticalHash} from './analytics/AnalyticalTable';
 import {productRegisterCoverage} from './product-register-coverage';
 import './stago-client-overview.css';
 
+declare const __RELEASE_CONTENT_SHA256__:string;
+const previewColor='#578f8c';
+const noLocalPlaces:[]=[];
+
+function OverviewAtlasPreview({release,route,geography,atlasHref}:{release:Release;route:Route;geography:string;atlasHref:string}){
+  const id=useId();
+  const {layer:layerId,search}=readAtlasLocation(atlasHref,route.page);
+  const atlas=useMemo(()=>{
+    const layer=selectAtlasCohort(release,route,geography,__RELEASE_CONTENT_SHA256__).find(item=>item.id===layerId);
+    const query=search.trim().toLowerCase();
+    const rows=layer?.inCountry.filter(row=>!query||[row.label,row.country??'',geographyName(row.country),row.id,row.publisher,...(row.searchAliases??[])].some(value=>value.toLowerCase().includes(query)))??[];
+    const countries=new Set(rows.flatMap(row=>row.country?[row.country]:[]));
+    const points=rows.flatMap(row=>row.point?[row.point]:[]);
+    return {layer,rows,countries,points};
+  },[release,route,geography,layerId,search]);
+  const {layer,rows,countries,points}=atlas;
+  if(!layer)return null;
+  const mapped=rows.filter(row=>row.country!==null).length;
+  const countText=layer.id==='filed-address'?`${mapped} filed address ${mapped===1?'row':'rows'}`
+    :layer.id==='mapped-business-address'?`${mapped} mapped business ${mapped===1?'address':'addresses'}`
+    :layer.id==='market-register'?`${mapped} register source ${mapped===1?'group':'groups'}`
+    :layer.id==='reported-market-role'?`${mapped} regulatory ${mapped===1?'notice':'notices'}`
+    :`${mapped} FDA refusal ${mapped===1?'line':'lines'}`;
+  const unassigned=rows.length-mapped;
+  const summary=layer.state==='not-assessed'?'Not assessed. No eligible rows to map.'
+    :layer.state==='outside-filter'?'This layer does not apply to the current evidence filters.'
+    :mapped===0&&unassigned===0?'No matching rows in this layer; not evidence of absence.'
+    :countText+(unassigned?` · ${unassigned} unassigned ${unassigned===1?'FEI':'FEIs'}`:'');
+  const shapeKey=layer.rule.geometry==='administrative-point'?'Address point':layer.rule.geometry==='country'?'Country named in source':'Basemap context only';
+  const chosenAddress=readAtlasWorkspace(atlasHref).address;
+  const openCountry=(country:string)=>{
+    const [base,query]=writeAtlasWorkspace(atlasHref,{address:''}).split('?',2);
+    const params=new URLSearchParams(query);
+    params.set('geo',country);
+    window.location.hash=base+'?'+params.toString();
+  };
+
+  return <div className="sco-atlas-preview">
+    <div className="sco-atlas-context"><h3 id={id+'layer'}>{layer.label}<span className="sco-atlas-sr"> · map</span></h3><p id={id+'summary'}>{summary}</p></div>
+    <AtlasMap countries={countries} country={geography} color={previewColor}
+      expanded={false} workspace={false} regional={false} localPlaces={noLocalPlaces} points={points}
+      address={points.some(point=>point.id===chosenAddress)?chosenAddress:''}
+      labelledBy={id+'layer'} describedBy={id+'summary'}
+      onSelect={openCountry} onAddressSelect={address=>{window.location.hash=writeAtlasWorkspace(atlasHref,{address});}}/>
+    <div className="sco-atlas-legend">
+      <span className={layer.rule.geometry==='administrative-point'?'sco-atlas-point':layer.rule.geometry==='country'?'sco-atlas-country':undefined}>{shapeKey}</span>
+      <span>Natural Earth · Leaflet</span>
+    </div>
+    {countries.has('FR')&&layer.rule.geometry==='country'&&<p className="sco-atlas-caveat">France’s outline includes French Guiana; the colour does not document evidence there.</p>}
+    {points.length>0&&<p className="sco-atlas-caveat">{countries.has('FR')&&<><a href={frenchAuthorityCatalogue} target="_blank" rel="noreferrer">Base Adresse Nationale (IGN/ANCT and publishing communes)</a> · <a href={frenchAuthorityTerms} target="_blank" rel="noreferrer">Open Licence 2.0</a>. </>}{countries.has('DE')&&<>GeoBasis NRW / Bezirksregierung Köln · <a href="https://www.opengeodata.nrw.de/produkte/geobasis/lk/akt/gebref_txt/" target="_blank" rel="noreferrer">DL-DE Zero 2.0</a>. </>}Points show the filed address, not site activity.</p>}
+  </div>;
+}
+
 type Props={
   release:Release;route:Route;visible:Claim[];geography:string;
-  atlas:ReactNode;networkHref:string;atlasHref:string;investigationGraph?:Product360Graph;
+  // The route shell still supplies the full workspace element. The summary never mounts it.
+  atlas?:ReactNode;networkHref:string;atlasHref:string;investigationGraph?:Product360Graph;
   onNetworkEntry?:MouseEventHandler<HTMLAnchorElement>;atlasEntryRef?:Ref<HTMLAnchorElement>;children?:ReactNode;
 };
 const smallMetric={
-  organization:['FDA establishment IDs','Filed addresses, not verified sites'],
-  products:['Catalogue references','References, not unique products'],
-  trade:['FDA archive counts','Records, not shipments'],
+  organization:['FDA establishment IDs','Filed address per ID, not a site'],
+  products:['Catalogue references','Distinct references, not products'],
+  trade:['FDA archive records','Archive rows, not shipments'],
   partners:['External roles','A role is not company independence'],
   regulation:['Rules that apply','No company assessment'],
   evidence:['Public sources','Not total group coverage'],
 } as const;
 
-export function StagoClientOverview({release,route,visible,geography,atlas,networkHref,atlasHref,onNetworkEntry,atlasEntryRef,children,investigationGraph}:Props){
+export function StagoClientOverview({release,route,visible,geography,networkHref,atlasHref,onNetworkEntry,atlasEntryRef,children,investigationGraph}:Props){
   const id=useId(),method=useRef<HTMLDetailsElement>(null);
   const showLimits=()=>{
     const panel=method.current;if(!panel)return;
@@ -61,15 +118,15 @@ export function StagoClientOverview({release,route,visible,geography,atlas,netwo
     <div className="sco-split sco-visuals">
       <section className="sco-card sco-network" aria-labelledby={id+'network'}>
         <div className="sco-card-head"><div><p className="sco-eyebrow">Connections</p><h2 id={id+'network'}>Global relationship network</h2>
-          <p>Select a group to explore its documented connections.</p></div>
+          <p>Choose a record type, then follow the evidence behind a connection.</p></div>
           <a className="sco-action" href={networkHref} onClick={onNetworkEntry}>Explore the network</a></div>
-        <div className="sco-visual-body" role="region" aria-label="Network diagram and record controls"><ProductNetwork release={release} route={route} overview investigationGraph={investigationGraph}/></div>
+        <div className="sco-visual-body" role="region" aria-label="Network diagram and record controls" tabIndex={0}><ProductNetwork release={release} route={route} overview investigationGraph={investigationGraph}/></div>
       </section>
       <section className="sco-card sco-geography" aria-labelledby={id+'atlas'}>
         <div className="sco-card-head"><div><p className="sco-eyebrow">Geography</p><h2 id={id+'atlas'}>Global evidence map</h2>
-          <p><strong>{geography?geographyName(geography):'All countries'}</strong> · documented locations and reporting context.</p></div>
+          <p><strong>{geography?geographyName(geography):'All countries'}</strong> · <span className="sco-atlas-scope-wide">record geography, not operations or shipments.</span><span className="sco-atlas-scope-short">not sites or shipments.</span></p></div>
           <a className="sco-action" href={atlasHref} ref={atlasEntryRef}>{atlasEntryRef?'Open geographic workspace':'Explore the atlas'}</a></div>
-        <div className="sco-visual-body" role="region" aria-label="Evidence map and country controls">{atlas}</div>
+        <div className="sco-visual-body">{investigationGraph&&<p className="notice"><strong>Separate location context.</strong> Company, product and material selections do not filter these map locations. A shared place does not establish a product, material or trade connection.</p>}<OverviewAtlasPreview release={release} route={route} geography={geography} atlasHref={atlasHref}/></div>
       </section>
     </div>
 

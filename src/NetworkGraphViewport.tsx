@@ -3,7 +3,7 @@ import {createPortal} from 'react-dom';
 import './network-graph-viewport.css';
 
 type Pan={left:number;top:number};
-type Props={enabled:boolean;hash:string;canvas:RefObject<HTMLDivElement|null>;onBrowse:()=>void;children:(browse:()=>void)=>ReactNode};
+type Props={enabled:boolean;hash:string;canvas:RefObject<HTMLDivElement|null>;onBrowse:()=>void;children:(browse:()=>void,launch?:ReactNode)=>ReactNode};
 type Destination='opener'|'table'|'navigation';
 
 export function NetworkGraphViewport(props:Props){
@@ -60,7 +60,6 @@ function ModalGraphViewport({hash,canvas,onBrowse,children}:Props){
 
   return <div className="network-graph-viewport">
     <div ref={inline}/>
-    <div className="network-graph-launch"><button ref={opener} aria-haspopup="dialog" type="button" onClick={open}>Open full-screen graph</button></div>
     {failed&&<p className="pn-note" role="status">Full-screen view is unavailable here. Use Expand canvas to make the graph larger.</p>}
     <dialog ref={dialog} className="network-graph-dialog" aria-labelledby={title} onClose={()=>{if(!dialog.current?.open)restoreInline(null,'opener');}}
       onCancel={event=>{event.preventDefault();close('opener');}}>
@@ -69,6 +68,7 @@ function ModalGraphViewport({hash,canvas,onBrowse,children}:Props){
       </header>
       <div ref={inside}/>
     </dialog>
-    {createPortal(children(browse),host)}
+    {createPortal(children(browse,<div className="network-graph-launch"><button ref={opener} aria-haspopup="dialog" type="button"
+      onClick={open} aria-label="Open full-screen graph">Full screen</button></div>),host)}
   </div>;
 }

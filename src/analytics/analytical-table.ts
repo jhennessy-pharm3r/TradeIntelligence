@@ -1,5 +1,6 @@
 import {hashRouteCarryParams,isHistoricalParam} from '../stago-history/params.ts';
 import {isSourceCoverageGapId} from './source-coverage-gaps.ts';
+import {carryEvidenceRepositoryScope} from './evidence-repository-scope.ts';
 import {csvCell} from '../evidence-export.ts';
 
 export type AnalyticalValue = string | number | boolean | null;
@@ -77,7 +78,9 @@ export function analysisViewHref(hash:string,id:string,view:AnalyticalView,colum
   if(view.page>1)p.set(key+'page',String(view.page));
   if(view.pageSize!==25)p.set(key+'size',String(view.pageSize));
   if(view.visible.join(',')!==defaultColumns(columns).join(','))p.set(key+'columns',view.visible.join(','));
-  return request+(p.size?'?'+p.toString():'');
+  const target=request+(p.size?'?'+p.toString():'');
+  // Table controls cannot silently remove a malformed Evidence scope.
+  return carryEvidenceRepositoryScope(target,hash);
 }
 
 // Inside-app drill-through carries only the current table namespace. Exported links are sanitized separately.

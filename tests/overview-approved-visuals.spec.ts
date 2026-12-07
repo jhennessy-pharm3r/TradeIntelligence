@@ -13,8 +13,7 @@ for(const width of [320,1440]){
     await expect(map.locator('svg path').first()).toBeAttached();
     await expect(graph.getByRole('button',{name:'Show record details',exact:true})).toHaveAttribute('aria-expanded','false');
     await expect(graph.locator('.pn-browser,.pn-detail')).toHaveCount(0);
-    await expect(atlas.getByRole('button',{name:'Show map records',exact:true})).toHaveAttribute('aria-expanded','false');
-    await expect(atlas.getByRole('table',{name:'Geography, role and source evidence'})).toHaveCount(0);
+    await expect(atlas.getByRole('table')).toHaveCount(0);
     for(const panel of [graph,atlas]){
       expect(await panel.locator('.sco-visual-body').evaluate(e=>({overflow:getComputedStyle(e).overflowY,maxHeight:getComputedStyle(e).maxHeight}))).toEqual({overflow:'visible',maxHeight:'none'});
     }
@@ -50,9 +49,7 @@ for(const width of [320,1440]){
     await expect(graph.getByRole('button',{name:'Hide record details',exact:true})).toHaveAttribute('aria-expanded','true');
     await graph.getByRole('button',{name:'Hide record details',exact:true}).press('Enter');
     await expect(graph.locator('.pn-browser,.pn-detail')).toHaveCount(0);
-    await atlas.getByRole('button',{name:'Show map records',exact:true}).press('Enter');
-    await expect(atlas.getByRole('table',{name:'Geography, role and source evidence'}).locator('tbody tr')).toHaveCount(9);
-    await atlas.getByRole('button',{name:'Hide map records',exact:true}).press('Enter');
-    await expect(atlas.getByRole('table',{name:'Geography, role and source evidence'})).toHaveCount(0);
+    await graph.getByRole('button',{name:'Show record details',exact:true}).press('Enter');
+    await expect(graph.getByRole('heading',{name:'FDA applications',exact:true})).toBeVisible();
   });
 }

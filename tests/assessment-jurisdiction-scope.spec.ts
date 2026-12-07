@@ -45,6 +45,7 @@ for(const width of [320,1440])test('assessment jurisdiction is separate, source-
   await bovine.press('Enter');
   await expect(page).toHaveURL(/geo=FR&assessment-jurisdiction=CA&at-rex-material=historical-anti-xa-factor$/);
   const component=overview.getByRole('region',{name:'Bovine factor Xa · STA Liquid Anti-Xa',exact:true});
+  await expect(component.getByRole('heading',{name:'Bovine factor Xa · STA Liquid Anti-Xa',exact:true})).toBeFocused();
   const sourceLink=component.getByRole('link',{name:'Read FDA review K111822 · PDF page 2',exact:true});
   await sourceLink.press('Enter');
   await expect(overview.getByRole('region',{name:'FDA review K111822 · PDF page 2',exact:true})).toBeVisible();
