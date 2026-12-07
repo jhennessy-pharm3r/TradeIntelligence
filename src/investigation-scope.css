@@ -1,0 +1,35 @@
+.frame.app-shell .app-filter-band .investigation-filters {
+  border:0;min-width:0;margin:0;padding:0;flex:1 1 460px;
+}
+.investigation-filters legend {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;margin:-1px}
+.investigation-filter-inputs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:5px 8px;min-width:0}
+.frame.app-shell .app-filter-band .investigation-filter-inputs label {display:grid;gap:2px;min-width:0;grid-column:auto}
+.frame.app-shell .app-filter-band .investigation-filter-inputs select {width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
+.investigation-reset {grid-column:1/-1;font-size:.78rem}
+.investigation-summary h2 {font-size:1rem;margin:0 0 .45rem}
+.investigation-summary ul {margin:.35rem 0;padding-inline-start:1.1rem}
+.investigation-summary p {margin:.45rem 0 0}
+@media(max-width:640px) {
+  .frame.app-shell .app-filter-band .investigation-filters {grid-column:1/-1}
+  .investigation-filter-inputs {gap:4px}
+}
+
+@media(max-width:520px){
+  .frame.app-shell .app-filter-band .filters:has(>.app-clear-evidence) > label:nth-of-type(2){grid-column:1;grid-row:2}
+  .frame.app-shell .app-filter-band .filters > .app-clear-evidence{grid-column:2;grid-row:2;align-self:end;display:inline-grid;place-items:center;min-height:40px;font-size:.75rem;white-space:nowrap}
+}
+
+.atlas-workspace-investigation{margin:12px 0;padding:9px 12px;border:1px solid #d4e0e7;border-radius:8px;background:#fff}
+.atlas-workspace-investigation .investigation-filters{border:0;margin:0;padding:0;min-width:0}
+.atlas-workspace-investigation>p{margin:0 0 8px;font-size:.8rem}
+
+/* Keep real scope controls above the fold on the narrow primary workspaces.
+   Compact controls retain native labels, keyboard behavior and >=32px height. */
+@media(max-width:520px){
+  .frame.app-shell .app-filter-band:has(.investigation-filters){padding-block:4px}
+  .frame.app-shell .app-filter-band .filters:has(.investigation-filters){gap:3px 5px}
+  .frame.app-shell .app-filter-band .filters:has(.investigation-filters) label{font-size:10px;line-height:1.15;gap:1px}
+  .frame.app-shell .app-filter-band .filters:has(.investigation-filters) :is(input,select,button,.app-clear-evidence){min-height:32px;height:32px;padding-block:3px}
+  .frame.app-shell .app-filter-band .filters:has(.investigation-filters) select{padding-inline:4px}
+  .frame.app-shell .app-filter-band .investigation-filter-inputs{gap:3px}
+}

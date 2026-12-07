@@ -10,6 +10,9 @@ import {Bars} from './EnterpriseDashboard';
 import {ExecutiveCoverage} from './ExecutiveCoverage';
 import {parseRoute,type Claim,type Release,type Route} from './model';
 import {ProductNetwork} from './ProductNetwork';
+import type {Product360Graph} from './product-360';
+import {preserveInvestigationScope} from './stago-investigation-scope';
+import {useAnalyticalHash} from './analytics/AnalyticalTable';
 import {productRegisterCoverage} from './product-register-coverage';
 import './stago-client-overview.css';
 
@@ -69,7 +72,7 @@ function OverviewAtlasPreview({release,route,geography,atlasHref}:{release:Relea
 type Props={
   release:Release;route:Route;visible:Claim[];geography:string;
   // The route shell still supplies the full workspace element. The summary never mounts it.
-  atlas?:ReactNode;networkHref:string;atlasHref:string;
+  atlas?:ReactNode;networkHref:string;atlasHref:string;investigationGraph?:Product360Graph;
   onNetworkEntry?:MouseEventHandler<HTMLAnchorElement>;atlasEntryRef?:Ref<HTMLAnchorElement>;children?:ReactNode;
 };
 const smallMetric={
@@ -81,20 +84,23 @@ const smallMetric={
   evidence:['Public sources','Not total group coverage'],
 } as const;
 
-export function StagoClientOverview({release,route,visible,geography,networkHref,atlasHref,onNetworkEntry,atlasEntryRef,children}:Props){
+export function StagoClientOverview({release,route,visible,geography,networkHref,atlasHref,onNetworkEntry,atlasEntryRef,children,investigationGraph}:Props){
   const id=useId(),method=useRef<HTMLDetailsElement>(null);
   const showLimits=()=>{
     const panel=method.current;if(!panel)return;
     panel.open=true;panel.scrollIntoView({block:'start'});
     panel.querySelector('summary')?.focus({preventScroll:true});
   };
-  const model=getDashboardScope(release,route,visible);
-  const link=(href:string)=>carryAnalysisParams(dashboardRouteHref(parseRoute(href),geography),href);
+  const model=getDashboardScope(release,route,visible),hash=useAnalyticalHash();
+  const link=(href:string)=>{
+    const target=carryAnalysisParams(dashboardRouteHref(parseRoute(href),geography),href);
+    return investigationGraph?preserveInvestigationScope(hash,target)??hash:target;
+  };
   const registers=productRegisterCoverage({...route,page:'products',record:''}).filter(row=>row.inView>0);
   const catalogue=model.decisionMetrics?.find(metric=>metric.topic==='products');
   if(route.page!=='overview'||route.record)return null;
   return <section className="stago-client-overview" aria-label="Evidence monitor">
-    <section className="sco-metrics" aria-label="Executive decision KPIs">
+    {!investigationGraph&&<section className="sco-metrics" aria-label="Executive decision KPIs">
       <div className="sco-metric-caption"><div><h2>Stago at a glance</h2><p>{model.summary} <span className="sco-summary-limit">Counts describe the records in view, not the full company footprint.</span></p></div>
         <div className="sco-metric-tools"><p className="sco-asof">Evidence through <time dateTime={release.asOf}>{release.asOf}</time></p>
         <button className="sco-limit-link" type="button" onClick={showLimits}>Source notes</button></div></div>
@@ -107,24 +113,24 @@ export function StagoClientOverview({release,route,visible,geography,networkHref
           <span aria-hidden="true" className="sco-short-copy sco-short-note">{metric.topic==='trade'&&metric.value===null?'No shipment volume':smallMetric[metric.topic][1]}</span>
         </a>
       </li>)}</ul>
-    </section>
+    </section>}
 
     <div className="sco-split sco-visuals">
       <section className="sco-card sco-network" aria-labelledby={id+'network'}>
         <div className="sco-card-head"><div><p className="sco-eyebrow">Connections</p><h2 id={id+'network'}>Global relationship network</h2>
           <p>Choose a record type, then follow the evidence behind a connection.</p></div>
           <a className="sco-action" href={networkHref} onClick={onNetworkEntry}>Explore the network</a></div>
-        <div className="sco-visual-body" role="region" aria-label="Network diagram and record controls" tabIndex={0}><ProductNetwork release={release} route={route} overview/></div>
+        <div className="sco-visual-body" role="region" aria-label="Network diagram and record controls" tabIndex={0}><ProductNetwork release={release} route={route} overview investigationGraph={investigationGraph}/></div>
       </section>
       <section className="sco-card sco-geography" aria-labelledby={id+'atlas'}>
         <div className="sco-card-head"><div><p className="sco-eyebrow">Geography</p><h2 id={id+'atlas'}>Global evidence map</h2>
           <p><strong>{geography?geographyName(geography):'All countries'}</strong> · <span className="sco-atlas-scope-wide">record geography, not operations or shipments.</span><span className="sco-atlas-scope-short">not sites or shipments.</span></p></div>
           <a className="sco-action" href={atlasHref} ref={atlasEntryRef}>{atlasEntryRef?'Open geographic workspace':'Explore the atlas'}</a></div>
-        <div className="sco-visual-body"><OverviewAtlasPreview release={release} route={route} geography={geography} atlasHref={atlasHref}/></div>
+        <div className="sco-visual-body">{investigationGraph&&<p className="notice"><strong>Separate location context.</strong> Company, product and material selections do not filter these map locations. A shared place does not establish a product, material or trade connection.</p>}<OverviewAtlasPreview release={release} route={route} geography={geography} atlasHref={atlasHref}/></div>
       </section>
     </div>
 
-    <div className="sco-split">
+    {!investigationGraph&&<><div className="sco-split">
       <section className="sco-card sco-priorities" aria-labelledby={id+'priorities'}>
         <div className="sco-card-head"><div><p className="sco-eyebrow">Next steps</p><h2 id={id+'priorities'}>Priority investigations</h2>
           <p>Find the missing evidence before drawing a company or regulatory conclusion.</p></div></div>
@@ -155,7 +161,7 @@ export function StagoClientOverview({release,route,visible,geography,networkHref
         <p>Supporting source cohorts and unmeasured values are not included in published findings or their exports.</p>
       </details>
     </div>
-    <ExecutiveCoverage release={release} route={route} visible={visible}/>
+    <ExecutiveCoverage release={release} route={route} visible={visible}/></>}
     {children}
   </section>;
 }

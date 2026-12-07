@@ -1,5 +1,5 @@
 import {useMemo,useState,type MouseEvent} from 'react';
-import {buildProduct360,linkLabels,nodeLabels,selectProduct360} from './product-360';
+import {buildProduct360,linkLabels,nodeLabels,selectProduct360,type Product360Graph} from './product-360';
 import type {Release,Route} from './model';
 import {useProductListingFocus} from './product-listing-focus';
 import {useProductPreviewFocus} from './product-preview-focus';
@@ -7,6 +7,7 @@ import type {ProductObservation} from './product-analytics';
 import {useAnalyticalHash} from './analytics/AnalyticalTable';
 import {portfolioIndex,productPortfolioHref,searchPortfolio,type PortfolioGroup} from './product-portfolio';
 import {SubsequentCodeSource} from './SubsequentCodeSource';
+import {hasInvestigationParameters,preserveInvestigationScope} from './stago-investigation-scope';
 import './product-portfolio.css';
 
 const pageSize=8;
@@ -37,7 +38,8 @@ function PortfolioBranch({group,route,hash,defaultOpen}:{group:PortfolioGroup;ro
     <summary>{group.label}</summary>
     <ul>
       {entries.map(({node,editionLabels})=>{
-        const anchor=productPortfolioHref(route,hash,node.identifier);
+        const base=productPortfolioHref(route,hash,node.identifier);
+        const anchor=hasInvestigationParameters(hash)?preserveInvestigationScope(hash,base)??hash:base;
         return <li key={node.id}><a className="portfolio-leaf" href={anchor}
           aria-current={current===node.identifier.toLowerCase()?'location':undefined}>
           <strong>{node.identifier}</strong>
@@ -51,8 +53,8 @@ function PortfolioBranch({group,route,hash,defaultOpen}:{group:PortfolioGroup;ro
   </details>;
 }
 
-export function Product360({release,route,preview,cohortId,cohortTitle,registerTarget}:{release:Release;route:Route;preview:readonly PreviewItem[];cohortId?:string;cohortTitle?:string;registerTarget:string}){
-  const graph=useMemo(()=>buildProduct360(release),[release]);
+export function Product360({release,route,preview=[],cohortId,cohortTitle,registerTarget='findings',investigationGraph}:{release:Release;route:Route;preview?:readonly PreviewItem[];cohortId?:string;cohortTitle?:string;registerTarget?:string;investigationGraph?:Product360Graph}){
+  const graph=useMemo(()=>investigationGraph??buildProduct360(release),[release,investigationGraph]);
   const dossiers=useMemo(()=>selectProduct360(graph,route),[graph,route.page,route.q,route.jurisdiction,route.record]);
   const browse=useMemo(()=>portfolioIndex(graph,route.jurisdiction),[graph,route.jurisdiction]);
   const [query,setQuery]=useState('');
@@ -73,7 +75,7 @@ export function Product360({release,route,preview,cohortId,cohortTitle,registerT
         {query&&<p className="portfolio-local-scope">This search narrows the tree only. Open a record to apply its exact identifier to this workspace.</p>}
         {results.length?results.map(group=><PortfolioBranch key={route.jurisdiction+':'+group.kind+':'+query}
           group={group} route={route} hash={hash} defaultOpen={!!query.trim()||group.entries.some(({node})=>node.identifier.toLowerCase()===route.q.trim().toLowerCase())}/>):
-          <p role="status">No tree entries match this search in the selected jurisdiction.</p>}
+          <p role="status">No tree entries match this search and selection.</p>}
       </nav>;
   const dossierPanel=<div className="portfolio-dossier">
         {!dossiers.length? <section ref={quick.preview} className="portfolio-preview" aria-labelledby="portfolio-preview-title">
@@ -82,12 +84,13 @@ export function Product360({release,route,preview,cohortId,cohortTitle,registerT
           {reviewed.length>0?<><p>{cohortTitle} · {reviewed[0].record.cohort==='canonical'?'Published evidence':'Supporting observations'}. Each row is one reviewed source record, not one unique product.</p>
             <ul className="portfolio-preview-list">{reviewed.map(({record,sourceHref})=>{
               const dossier=record.cohort==='canonical'&&selectProduct360(graph,{...route,q:record.sourceIdentifier}).length>0;
-              const next=productPortfolioHref(route,hash,record.sourceIdentifier);
+              const base=productPortfolioHref(route,hash,record.sourceIdentifier);
+              const next=hasInvestigationParameters(hash)?preserveInvestigationScope(hash,base)??hash:base;
               return <li key={record.id}><div><strong>{record.title}</strong><small>{record.sourceIdentifier}{record.identityContext?' · '+record.identityContext:''}</small></div>
                 {dossier?<a href={next} data-product-preview-opener={record.id} onClick={e=>quick.follow(e,record.id)} aria-label={'View dossier for '+record.sourceIdentifier+(record.identityContext?' · '+record.identityContext:'')}>View dossier</a>
                   :<a href={sourceHref} aria-label={'Open evidence for '+record.sourceIdentifier}>View source</a>}</li>;
             })}</ul></>:
-            !search&&<p>No reviewed rows can be previewed with these filters. This is not evidence of absence.</p>}
+            !search&&<p>{investigationGraph?'Choose an exact record in the product tree, or review the matching findings below. No inferred product or material links are included.':'No reviewed rows can be previewed with these filters. This is not evidence of absence.'}</p>}
           {!search&&<p>Enter an exact catalogue REF, device identifier, or application number to open its dossier.</p>}
           <a href={'#'+registerTarget} onClick={event=>{
             const heading=document.getElementById(registerTarget);if(!heading)return;

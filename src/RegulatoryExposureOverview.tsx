@@ -1,4 +1,4 @@
-import {useId,useLayoutEffect,useMemo,useRef,useState} from 'react';
+import {useId,useLayoutEffect,useMemo,useRef,useState,type ReactNode} from 'react';
 import type {Release} from './model';
 import {regulatorySourceRows} from './regulatory-source-register-data';
 import {coverage,jurisdictions,sourceReceiptUrl,type SourceRow} from './regulatory-source-register';
@@ -7,6 +7,7 @@ import {materialRegisterHrefForRef} from './material-evidence';
 import {useAnalyticalHash} from './analytics/AnalyticalTable';
 import {publicWorkspaceUrl} from './public-workspaces';
 import {reagentRoles,reagentRows,type ReagentEvidenceRow} from './material-assessment/fda-reagent-evidence';
+import {assessmentJurisdictionOptions,readAssessmentJurisdiction,resetAssessmentJurisdictionHref,selectAssessmentJurisdictionHref} from './assessment-jurisdiction-scope';
 import './regulatory-exposure-overview.css';
 
 type Panel='materials'|'sources'|'gaps'|'assessments'|'updates';
@@ -33,6 +34,7 @@ const readMaterialSelection=(hash:string)=>{
   if(historicalFamily.some(row=>historicalKey(row)===ids[0]))return {id:ids[0],source:views.length===1};
   return {id:!views.length&&/^\d{5}-(plastic|steel)$/.test(ids[0])?ids[0]:'',source:false};
 };
+const assessmentOptions=assessmentJurisdictionOptions();
 const familyLabel=(id:string)=>regulatoryFamilies.find(f=>f[0]===id)?.[1]??'Other source context';
 const desc=(row:SourceRow)=>sourceFamilies(row).map(familyLabel).join(' · ')||'Other source context';
 function SourceList({rows}:{rows:readonly SourceRow[]}){
@@ -46,17 +48,34 @@ function SourceList({rows}:{rows:readonly SourceRow[]}){
     <a href={r.source} target="_blank" rel="noreferrer">Official source (new tab)</a>{' · '}<a href={sourceReceiptUrl(r.receipt)} target="_blank" rel="noreferrer">Project review receipt (new tab)</a>
   </details>)}</div>;
 }
-export function RegulatoryExposureOverview({release}:{release:Release}){
-  const id=useId(),panelHeading=useRef<HTMLHeadingElement>(null);
+export function RegulatoryExposureOverview({release,relatedWorkspaces,scopedMaterials}:{release:Release;relatedWorkspaces?:ReactNode;scopedMaterials?:ReactNode}){
+  const id=useId(),panelHeading=useRef<HTMLHeadingElement>(null),assessmentLeadsHeading=useRef<HTMLHeadingElement>(null);
   const materialHeading=useRef<HTMLHeadingElement>(null),sourceOpener=useRef<HTMLAnchorElement>(null);
   const currentHash=useAnalyticalHash(),{id:materialId,source:sourceView}=readMaterialSelection(currentHash);
+  const assessmentScope=readAssessmentJurisdiction(currentHash);
+  const assessmentCode=assessmentScope?.status==='exact'?assessmentScope.jurisdiction:'';
+  const assessmentLabel=assessmentCode?jurisdictions[assessmentCode]:'';
+  const assessmentLeads=useMemo(()=>assessmentCode?filterExposureSources(regulatorySourceRows,assessmentCode,'','',false):[],[assessmentCode]);
+  const blockedAssessment=assessmentScope?.status==='blocked';
+  const resetAssessment=blockedAssessment?resetAssessmentJurisdictionHref(currentHash):null;
+  const setAssessmentJurisdiction=(value:string)=>{
+    // Read the actual URL so a change cannot revive a stale prior selection.
+    const current=window.location.hash;
+    const target=value?selectAssessmentJurisdictionHref(current,value):resetAssessmentJurisdictionHref(current);
+    if(target&&current!==target)window.location.hash=target;
+  };
   const previousSource=useRef<{materialId:string;sourceView:boolean}|null>(null);
+  const requestedMaterial=useRef<string|null>(null);
   useLayoutEffect(()=>{
     const previous=previousSource.current;
     previousSource.current={materialId,sourceView};
-    if(sourceView&&!previous?.sourceView)materialHeading.current?.focus();
+    if(requestedMaterial.current===currentHash&&materialId&&!sourceView){
+      requestedMaterial.current=null;materialHeading.current?.focus();
+    }else if(sourceView&&!previous?.sourceView)materialHeading.current?.focus();
     else if(previous?.sourceView&&previous.materialId===materialId&&!sourceView)sourceOpener.current?.focus();
-  },[materialId,sourceView]);
+    // Do not leave a delayed focus task that can steal the next keyboard action.
+    if(requestedMaterial.current!==null&&requestedMaterial.current!==currentHash)requestedMaterial.current=null;
+  },[currentHash,materialId,sourceView]);
   const [panel,setPanel]=useState<Panel>('gaps'),[jurisdiction,setJurisdiction]=useState(''),[family,setFamily]=useState(''),[status,setStatus]=useState('gap'),[priority,setPriority]=useState(false);
   const summary=useMemo(()=>exposureSummary(release,regulatorySourceRows),[release]);
   const selectedMaterial=summary.hardware.find(row=>row.id===materialId);
@@ -66,12 +85,13 @@ export function RegulatoryExposureOverview({release}:{release:Release}){
     if(!summary.hardware.some(row=>row.id===key)&&!historicalFamily.some(row=>historicalKey(row)===key))return;
     const hash=materialHref(window.location.hash,key);
     if(!hash)return;
+    if(hash===window.location.hash){materialHeading.current?.focus();return;}
+    requestedMaterial.current=hash;
     const url=new URL(window.location.href);
     url.hash=hash;
     const oldURL=window.location.href;
     window.history.replaceState(window.history.state,'',url);
     window.dispatchEvent(new HashChangeEvent('hashchange',{oldURL,newURL:url.href}));
-    requestAnimationFrame(()=>materialHeading.current?.focus());
   };
   const scoped=useMemo(()=>filterExposureSources(regulatorySourceRows,jurisdiction,family,status,priority),[jurisdiction,family,status,priority]);
   const downloadQueue=(format:'json'|'csv')=>{
@@ -101,7 +121,7 @@ export function RegulatoryExposureOverview({release}:{release:Release}){
   const title=panel==='materials'?'Documented material evidence':panel==='assessments'?'Assessment readiness':panel==='updates'?'Latest recorded source reviews':panel==='gaps'?'Priority investigations and source gaps':'Regulatory source slices';
   return <section className="rex" aria-labelledby={id+'title'}>
     <h2 className="rex-sr-only" id={id+'title'}>Regulatory exposure overview</h2>
-    <div className="rex-material-first">
+    {scopedMaterials??<div className="rex-material-first">
       <section className="rex-work-card" aria-labelledby={id+'materials-register'}>
         <header><h3 id={id+'materials-register'}>Material investigation register</h3>
           <p>Compare historical reagent observations with indexed evidence for {summary.refs} exact accessory references. Neither shows a current formulation.</p>
@@ -164,11 +184,36 @@ export function RegulatoryExposureOverview({release}:{release:Release}){
           <p className="rex-scope-note">Source jurisdiction below filters official records, not the material observations above or the jurisdiction of an assessment.</p>
         </div>
       </section>
-    </div>
+    </div>}
+    {relatedWorkspaces}
     <div className="rex-heading rex-work-intro">
       <p>Trace documented material roles to supporting evidence and the next information needed.</p>
       <a className="rex-primary" rel="noreferrer" href={publicWorkspaceUrl(window.location.href,'material-assessment')}>Open assessment workspace</a></div>
-    <div className="rex-metrics">{metrics.map(m=><button type="button" key={m.label} onClick={m.action}><strong>{m.value}</strong><span>{m.label}</span><small>{m.note}</small></button>)}</div>
+    {!!assessmentScope&&<section className="rex-assessment-scope" aria-label="Assessment jurisdiction research">
+      <label><span id={id+'assessment-label'}>Assessment jurisdiction (research only)</span>
+        <select value={assessmentCode} disabled={blockedAssessment} aria-labelledby={id+'assessment-label'} aria-describedby={id+'assessment-limits'}
+          onChange={e=>setAssessmentJurisdiction(e.currentTarget.value)}>
+          <option value="">No assessment jurisdiction selected</option>
+          {assessmentOptions.map(option=><option key={option.code} value={option.code}>{option.label}</option>)}
+        </select>
+      </label>
+      <div>
+        <p id={id+'assessment-limits'} aria-live="polite"><strong>Applicability not assessed.</strong>{assessmentLabel?
+          ' '+assessmentLabel+' · '+assessmentLeads.length+' reviewed public source '+(assessmentLeads.length===1?'lead.':'leads.'):
+          ' This is a research location, not a finding about the company or a source filter.'}</p>
+        {!!assessmentLabel&&assessmentLeads.length>0&&<button className="rex-textbutton" type="button"
+          onClick={()=>assessmentLeadsHeading.current?.focus()}>Review {assessmentLabel} research leads</button>}
+        {blockedAssessment&&<p role="alert">The assessment jurisdiction in this address is invalid or conflicting. No assessment research leads are shown.
+          {resetAssessment&&<> <a href={resetAssessment}>Reset assessment jurisdiction</a>.</>}</p>}
+      </div>
+    </section>}
+    {!!assessmentLabel&&<section className="rex-card rex-assessment-leads" aria-labelledby={id+'assessment-leads'}>
+      <h3 id={id+'assessment-leads'} ref={assessmentLeadsHeading} tabIndex={-1}>Research leads for {assessmentLabel}</h3>
+      <p><strong>Applicability not assessed.</strong> These publisher records are research starting points. No record here establishes a Stago-specific requirement, approval or noncompliance.</p>
+      <SourceList rows={assessmentLeads}/>
+    </section>}
+    {scopedMaterials?<p className="rex-scope-note">Regulatory source coverage below is separate research context. It is not narrowed by the company, product or material selection and does not establish a requirement.</p>:
+      <div className="rex-metrics">{metrics.map(m=><button type="button" key={m.label} onClick={m.action}><strong>{m.value}</strong><span>{m.label}</span><small>{m.note}</small></button>)}</div>}
     <div className="rex-grid"><div className="rex-card"><div className="rex-heading"><div><h3>Coverage across regulatory families</h3><p>Source slices only · families can overlap. The matrix follows source jurisdiction; family, coverage and P0 filters narrow the investigation list below. Dashboard KPIs describe all reviewed jurisdictions.</p></div>
       <label><span id={id+'source-jurisdiction-label'}>Source jurisdiction</span><select aria-labelledby={id+'source-jurisdiction-label'} value={jurisdiction} onChange={e=>setJurisdiction(e.target.value)}><option value="">All reviewed jurisdictions</option>{[...new Set(regulatorySourceRows.map(r=>r.jurisdiction))].sort().map(j=><option key={j} value={j}>{jurisdictions[j]}</option>)}</select></label></div>
       <div className="rex-family-list">{matrix.map(row=><button type="button" key={row.id} onClick={()=>open('sources',{family:row.id})} aria-label={row.label+': '+row.rows.length+' source slices'}>
