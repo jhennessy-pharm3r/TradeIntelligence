@@ -1,4 +1,5 @@
-import {routeHref,selectClaims,type Release,type Route,type Source,type Topic} from './model.ts';
+import {evidenceRecordDate,type EvidenceRepositoryReceipt} from './analytics/evidence-repository-scope.ts';
+import {routeHref,selectClaims,type Claim,type Release,type Route,type Source,type Topic} from './model.ts';
 
 export const EVIDENCE_EXPORT_FIELDS=[
   'release_id','claim_id','topic','reported_grain','jurisdiction',
@@ -15,13 +16,13 @@ export type EvidenceExportRow={
 };
 
 // Call only on the validated release in app state. Use the same selection and release order as the visible findings.
-export function evidenceExportRows(release:Release,route:Route):EvidenceExportRow[]{
+export function evidenceExportRows(release:Release,route:Route,selected?:readonly Claim[]):EvidenceExportRow[]{
   if(route.page!=='evidence')return [];
   const sources=new Map(release.sources.map(source=>[source.id,source]));
-  return selectClaims(release,route).map(claim=>{
+  return (selected??selectClaims(release,route)).map(claim=>{
     const source=sources.get(claim.sourceId);
     if(!source)throw Error('Evidence record has no validated source');
-    const documentedDate=claim.date??claim.corporateProfile?.date??null;
+    const documentedDate=evidenceRecordDate(claim);
     const precision=documentedDate===null?null:documentedDate.length===4?'year':documentedDate.length===7?'month':'day';
     return {
       release_id:release.releaseId,claim_id:claim.id,topic:claim.topic,reported_grain:claim.grain,
@@ -47,7 +48,7 @@ export function evidenceExportCsv(rows:readonly EvidenceExportRow[]){
   return '\ufeff'+[header,...rows.map(row=>EVIDENCE_EXPORT_FIELDS.map(field=>csvCell(row[field])).join(','))].join('\r\n')+'\r\n';
 }
 
-export function evidenceExportJson(releaseId:string,rows:readonly EvidenceExportRow[]){
+export function evidenceExportJson(releaseId:string,rows:readonly EvidenceExportRow[],repositoryFilters?:EvidenceRepositoryReceipt){
   const selected=rows.map(row=>Object.fromEntries(EVIDENCE_EXPORT_FIELDS.map(field=>[field,row[field]])));
-  return JSON.stringify({schema_version:'1',release_id:releaseId,row_count:selected.length,rows:selected},null,2)+'\n';
+  return JSON.stringify({schema_version:'1',release_id:releaseId,row_count:selected.length,...(repositoryFilters?{repository_filters:repositoryFilters}:{}),rows:selected},null,2)+'\n';
 }

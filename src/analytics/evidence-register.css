@@ -41,3 +41,16 @@
 .frame.app-shell .workspace dl.evidence-coverage-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 .frame.app-shell .workspace dl.evidence-coverage-cards>div:last-child{grid-column:1/-1}
 @media(max-width:540px){.frame.app-shell .workspace dl.evidence-coverage-cards{grid-template-columns:minmax(0,1fr)}}
+
+.evidence-repository-scope fieldset{min-width:0;margin:0;padding:.65rem;border:1px solid #d8e3e8;border-radius:.45rem}
+.evidence-repository-scope legend{font-size:.86rem;font-weight:700;padding:0 .25rem}
+.evidence-repository-scope-fields{display:flex;align-items:end;gap:.55rem;flex-wrap:wrap}
+.evidence-repository-scope-fields label{display:grid;gap:.2rem;min-width:0;font-size:.8rem;font-weight:650}
+.evidence-repository-scope-fields :is(input,select,button){max-width:100%;min-height:36px}
+.evidence-repository-scope-fields button{padding:.4rem .65rem;border:1px solid #a8c0ba;border-radius:.4rem;background:#f5f9f8;color:#194b48;font-weight:650}
+.evidence-repository-scope-fields button[type=submit]{background:#194b48;color:#fff}
+.evidence-repository-scope p{margin:.45rem 0 0;font-size:.8rem;color:#3e5a68}
+@media(max-width:460px){
+  .evidence-repository-scope-fields label{flex:1 1 min(100%,7rem)}
+  .evidence-repository-scope-fields label:has(select){flex-basis:100%}
+}

@@ -51,6 +51,8 @@ import {useEvidenceSearchRoute} from './route-search';
 import {evidenceJurisdictionOptions} from './evidence-jurisdiction-options';
 import {EnterpriseDashboard} from './EnterpriseDashboard';
 import {CanonicalFindingRegister,EvidenceLibraryRegister} from './analytics/EvidenceLibraryRegister';
+import {EvidenceRepositoryScopeControls} from './analytics/EvidenceRepositoryScopeControls';
+import {carryEvidenceRepositoryScope,filterEvidenceRepositoryClaims,hasEvidenceRepositoryScope,readEvidenceRepositoryScope} from './analytics/evidence-repository-scope';
 import {carryAnalysisParams} from './analytics/analytical-table';
 import {useAnalyticalHash} from './analytics/AnalyticalTable';
 import {OrganizationAnalytics} from './OrganizationAnalytics';
@@ -139,12 +141,22 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
     if(scope?.status==='blocked')return;
     const target={...parseAppRoute(current),record:'',...next};
     const hash=scope?globalNetworkHref(target,scope.geography):
-      keepFacilitiesWorkspace(dashboardScopeHref(target,current),readsFacilitiesWorkspace(current));
+      carryEvidenceRepositoryScope(keepFacilitiesWorkspace(dashboardScopeHref(target,current),readsFacilitiesWorkspace(current)),current);
     if(location.hash!==hash)location.hash=hash;
     // Commit now so a following edit cannot land on the previous route.
     flushSync(()=>{if(submitted)setDraft(null);setRoute(target);});
   };
-  const visible=release?selectClaims(release,route):[];
+  // Native history can update location before the two React subscriptions
+  // agree. Bind the cohort and its own links to the same actual URL snapshot.
+  const evidenceHash=route.page==='evidence'?location.hash:dashboardHash;
+  const repositoryScope=route.page==='evidence'?readEvidenceRepositoryScope(evidenceHash):null;
+  const pageScope=parseRoute(evidenceHash);
+  const repoReady=pageScope.page===route.page&&pageScope.q===route.q&&
+    pageScope.jurisdiction===route.jurisdiction&&pageScope.record===route.record;
+  const pageClaims=release?selectClaims(release,route):[];
+  const visible=release&&route.page==='evidence'
+    ?filterEvidenceRepositoryClaims(pageClaims,release.sources,repoReady?repositoryScope:null):pageClaims;
+  const evidenceNarrowed=route.page==='evidence'&&(!repositoryScope||hasEvidenceRepositoryScope(repositoryScope));
   const scopedReport=release?.tradeCoverage.scopedRefusalReport;
   const visibleMetrics=summarizeEvidence(visible);
   const executiveAnswers=route.page==='overview'?executiveQuestionCohorts(visible,route):null;
@@ -156,7 +168,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
   const sourceRecords=release?.sources.filter(s=>recordsBySource.has(s.id))??[];
   const detail=route.record?visible.find(x=>x.id===route.record):undefined;
   const facilityRecord=selectedFacilityEvidence(route);
-  const {mainNode,detailNode,findingsHeading,onFindingLink,rememberFindingOpener}=useFindingFocus(route,detail?.id,!!release,!!facilityRecord);
+  const {mainNode,detailNode,findingsHeading,onFindingLink,rememberFindingOpener}=useFindingFocus(route,detail?.id,!!release&&(route.page!=='evidence'||repoReady),!!facilityRecord);
   useEffect(()=>{
     const sync=(event:HashChangeEvent)=>{rememberFindingOpener(event);flushSync(()=>{setRoute(parseAppRoute(location.hash));setGeography(appGeography(location.hash));});};
     window.addEventListener('hashchange',sync);
@@ -188,7 +200,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
   },[atlasWorkspace,route.page,route.record]);
 
   const layoutLink=(page:Route['page'],record='')=>workspaceRequested&&route.record&&!record&&page===route.page?
-    dashboardScopeHref({...route,page,record},dashboardHash):dashboardRouteHref({...route,page,record},geography);
+    dashboardScopeHref({...route,page,record},dashboardHash):carryEvidenceRepositoryScope(dashboardRouteHref({...route,page,record},geography),evidenceHash);
   const selectGeography=(value:string)=>{
     const href=keepFacilitiesWorkspace(carryAnalysisParams(dashboardRouteHref(parseRoute(location.hash),value),location.hash),readsFacilitiesWorkspace(location.hash));
     if(href!==location.hash)location.hash=href;
@@ -238,7 +250,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
                 show?.click();
                 requestAnimationFrame(()=>country?.focus());
               }}>Map geography: {geography?countryName(geography):'All countries'}</button>}
-              {filtering&&<a href={networkWorkspace?globalNetworkHref({q:'',jurisdiction:''},geography):keepFacilitiesWorkspace(dashboardScopeHref({...route,q:'',jurisdiction:'',record:''},dashboardHash),facilitiesWorkspace)} onClick={e=>{
+              {filtering&&<a href={networkWorkspace?globalNetworkHref({q:'',jurisdiction:''},geography):carryEvidenceRepositoryScope(keepFacilitiesWorkspace(dashboardScopeHref({...route,q:'',jurisdiction:'',record:''},dashboardHash),facilitiesWorkspace),dashboardHash)} onClick={e=>{
                 if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
                 e.preventDefault();
                 // Commit the cleared state before a following action can follow a stale scoped link.
@@ -256,7 +268,19 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
     {!facilitiesWorkspace&&!route.record&&!atlasWorkspace&&(route.page==='overview'||route.page==='organization')&&<a className="atlas-view-link" href={facilityEntryHref}>Browse facilities &amp; operations</a>}
     {release&&route.page!=='overview'&&atlasIsAvailable(route.page)&&!route.record&&!atlasWorkspace&&<a ref={workspaceEntry} className="atlas-view-link" href={atlasEntryHref}>Open geographic workspace</a>}
   </PageHeading>;
-  return <ApplicationShell active={shellPage} sectionHref={sectionHref} contextTitle={shellTitle} scopeTitle={publicWorkspace?'Public research':undefined} filters={!retired&&!publicWorkspace&&!blockedNetwork&&release?publishedFilters:undefined} researchWorkspaces={enabledWorkspaces} mainRef={mainNode} onMainClickCapture={onFindingLink} onNetworkEntry={planNetworkFocus}>
+  const onMainClickCapture:React.MouseEventHandler<HTMLElement>=event=>{
+    if(route.page==='evidence'&&evidenceHash!==location.hash&&event.button===0&&
+      !event.metaKey&&!event.ctrlKey&&!event.altKey&&!event.shiftKey&&event.target instanceof Element){
+      const anchor=event.target.closest('a[href]');
+      if(anchor instanceof HTMLAnchorElement&&(!anchor.target||anchor.target==='_self')&&
+        anchor.origin===location.origin&&anchor.pathname===location.pathname&&anchor.search===location.search&&
+        /^#\/?evidence(?:\?|$)/.test(anchor.hash)){
+        event.preventDefault();event.stopPropagation();return;
+      }
+    }
+    onFindingLink(event);
+  };
+  return <ApplicationShell active={shellPage} sectionHref={sectionHref} contextTitle={shellTitle} scopeTitle={publicWorkspace?'Public research':undefined} filters={!retired&&!publicWorkspace&&!blockedNetwork&&release?publishedFilters:undefined} researchWorkspaces={enabledWorkspaces} mainRef={mainNode} onMainClickCapture={onMainClickCapture} onNetworkEntry={planNetworkFocus}>
           {retired?<RetiredMarketView scope={retired}/>:publicWorkspace?<PublicWorkspacePanel workspace={publicWorkspace} title={publicWorkspaceTitle} peerEnabled={enabledWorkspaces.length>1}>{workspacePanels[publicWorkspace]}</PublicWorkspacePanel>:<>
           {networkWorkspace?<PageHeading compact kicker="STAGO PUBLIC INTELLIGENCE" title="Global knowledge graph" titleRef={networkTitle} focusable
             description="See how published Stago product, facility and source records are connected. Search by an exact identifier or name and open the evidence behind a link."/>:
@@ -288,14 +312,15 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
                 <a data-metric-id="published-refusal-lines" href={layoutLink('trade')}><strong>{visibleMetrics.refusalLines}</strong><span>FDA refusal lines</span><small>Not shipment or rate data</small></a>
               </div>
             </section>}
-            {route.page==='evidence'&&<EvidenceLibraryRegister release={release} route={route} visible={visible}/>}
+            {route.page==='evidence'&&<EvidenceLibraryRegister release={release} route={route} visible={visible} selectedHash={evidenceHash}/>}
             {route.page==='products'&&<ProductAnalytics release={release} route={route}/>}
             {route.page!=='overview'&&<EnterpriseDashboard release={release} route={route} visible={visible} geography={geography}
               atlas={atlas}
               analysis={route.page==='organization'?<OrganizationAnalytics release={release} route={route} visible={visible} hrefFor={target=>dashboardRouteHref(target,geography)}/>:route.page==='products'?<><StagoListingDirectory release={release} route={route}/><MaterialEvidence release={release} route={route}/></>:undefined}
               table={route.page==='trade'?<DashboardTradeRegister release={release} route={route} geography={geography}/>:
                 route.page==='evidence'?undefined:<CanonicalFindingRegister release={release} route={route} visible={visible} geography={geography}/>}/> }
-            {route.page==='evidence'&&<EvidenceExport release={release} route={route}/>}
+            {route.page==='evidence'&&!!route.record&&repoReady&&!repositoryScope&&<EvidenceRepositoryScopeControls scope={null}/>}
+            {route.page==='evidence'&&<EvidenceExport release={release} route={route} visible={visible} hash={evidenceHash}/>}
             {executiveAnswers&&<section aria-label="Executive questions" className="questions">
               {topics.map((topic,i)=>{
                 const answer=executiveAnswers[topic];
@@ -341,7 +366,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
             {route.page==='products'&&!route.record&&<FdaDeNovoEvidence route={route}/>}
             {route.page==='products'&&!route.record&&<FdaHistoricalDecisionEvidence route={route}/>}
             <section className="ledger" aria-labelledby="findings"><div className="ledger-title"><div><p className="kicker">TRACEABLE FINDINGS</p><h2 id="findings" ref={findingsHeading} tabIndex={-1}>{route.page==='evidence'?'Public evidence records':'Findings you can verify'}</h2></div><span aria-live="polite">{visible.length} {visible.length===1?'record':'records'} in view</span></div>
-            {visible.length?<ul className="records">{visible.map(c=><li key={c.id}><a data-finding-opener={'finding:'+c.id} href={layoutLink(route.page,c.id)} aria-current={c.id===route.record?'true':undefined}><div><small>{c.grain} · {c.catalogueScope?catalogueLabel(c.catalogueScope):(c.jurisdiction||'No specific jurisdiction asserted')}</small><strong>{c.title}</strong></div><span>{c.originalId} ↗</span></a></li>)}</ul>:<p className="empty">{filtering?(route.page==='products'?'No standalone product records match these filters.':'No published records match these filters.'):'No evidence for this topic has been published in the pilot.'} This is not evidence of absence.</p>}
+            {visible.length?<ul className="records">{visible.map(c=><li key={c.id}><a data-finding-opener={'finding:'+c.id} href={layoutLink(route.page,c.id)} aria-current={c.id===route.record?'true':undefined}><div><small>{c.grain} · {c.catalogueScope?catalogueLabel(c.catalogueScope):(c.jurisdiction||'No specific jurisdiction asserted')}</small><strong>{c.title}</strong></div><span>{c.originalId} ↗</span></a></li>)}</ul>:<p className="empty">{(filtering||evidenceNarrowed)?(route.page==='products'?'No standalone product records match these filters.':'No published records match these filters.'):'No evidence for this topic has been published in the pilot.'} This is not evidence of absence.</p>}
             {detail&&source&&<article key={detail.id} ref={detailNode} tabIndex={-1} className="detail" aria-labelledby="detail-title"><a className="close" href={carryAnalysisParams(layoutLink(route.page),location.hash)}>Close detail</a><p className="kicker">{detail.grain==='FDA refusal line'?'REPORTED MANUFACTURER FEI':'SOURCE RECORD'} · {detail.originalId}</p><h3 id="detail-title">{detail.title}</h3>{detail.catalogueScope?<CatalogueSourceReader claim={detail} scope={detail.catalogueScope} source={source} editionRows={catalogueFileClaims(release,source.id)} renderLink={relatedLink}/>:<><p>{detail.finding}</p><p><strong>What it does not show:</strong> {detail.limit}</p><dl>{!detail.roleProfile&&!detail.corporateProfile&&!detail.marketEvidence&&!detail.decisionScope&&!detail.insertScope&&!detail.mdallScope&&<><dt>{detail.udiScope?'Device publication date':'Record date'}</dt><dd>{detail.date??'No exact date reported'}</dd></>}{detail.corporateProfile&&<><dt>Corporate category</dt><dd>{corporateKinds[detail.corporateProfile.kind]}</dd><dt>Documented date</dt><dd>{detail.corporateProfile.date??'Not stated'}</dd>{detail.corporateProfile.through&&<><dt>Through</dt><dd>{detail.corporateProfile.through}</dd></>}</>}<dt>Evidence jurisdiction</dt><dd>{detail.jurisdiction?countryName(detail.jurisdiction):'Not asserted'}</dd><dt>Publisher</dt><dd>{source.publisher}</dd><dt>Source location</dt><dd>{detail.locator}</dd><dt>Reviewed / retrieved</dt><dd>{source.retrievedAt}</dd><dt>Source access</dt><dd>{source.accessMethod==='official-index'?'Official indexed record; direct-file download not verified':source.accessMethod==='original-bytes'?'Original bytes checked and hashed':'First-party record; no original byte hash in this release'}</dd></dl><a href={source.url} target="_blank" rel="noreferrer">Open original source (new tab)</a></>}{detail.marketEvidence&&<MarketEvidenceDetails claim={detail} source={source}/>}
             {detail.grain==='FDA refusal line'&&<RefusalChargeEvidence claim={detail} source={source}/>}
             {detail.insertScope&&<VnEquipmentInsert claim={detail}/>}
