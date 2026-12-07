@@ -16,7 +16,7 @@ export function EvidenceRepositoryScopeControls({scope}:{scope:EvidenceRepositor
   };
   if(!scope)return <div className="notice" role="alert">
     <p>This Evidence link has invalid or conflicting filters. No published records or downloads are shown.</p>
-    <a href="#/evidence">Reset this Evidence link to show all published records</a>
+    <a data-evidence-repository-reset="explicit" href="#/evidence">Reset this Evidence link to show all published records</a>
   </div>;
   return <form className="evidence-repository-scope" aria-label="Published repository filters" aria-describedby={description}
     onSubmit={event=>{event.preventDefault();apply(draft);}}>
