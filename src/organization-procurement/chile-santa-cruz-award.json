@@ -1,0 +1,20 @@
+{
+  "tender": "2107-99-LE25",
+  "ocid": "ocds-70d2nz-2107-99-LE25",
+  "id": "77632565",
+  "date": "2025-08-08",
+  "timestamp": "2025-08-08T14:38:59Z",
+  "buyer": "Hospital de Santa Cruz",
+  "buyerId": "CL-MP-3102",
+  "seller": "Tecnigen S.A.",
+  "sellerId": "CL-MP-39668",
+  "tenderSource": "https://apis.mercadopublico.cl/OCDS/data/tender/2107-99-LE25",
+  "awardSource": "https://apis.mercadopublico.cl/OCDS/data/award/2107-99-LE25",
+  "notice": "https://www.mercadopublico.cl/Procurement/Modules/RFB/DetailsAcquisition.aspx?qs=SvcTCXIAf6e9PAYadM3gXA%3D%3D",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "awardRelease": "2610f2eb-9562901",
+  "lines": [
+    {"id":"42947652","displayItem":11,"title":"STA Compact Max cuvettes","awardWording":"CUBETAS STA COMPACT MAX","rolls":15,"unitClp":465441},
+    {"id":"42947653","displayItem":12,"title":"STA Satellite Cuvettes","awardWording":"CUBETAS STAGO STA SATELLITE CUVETTES","rolls":4,"unitClp":569074}
+  ]
+}

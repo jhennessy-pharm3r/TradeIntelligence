@@ -16,6 +16,7 @@ import {MhraPardGuidance} from './MhraPardGuidance';
 import {CaLicenceReference} from './CaLicenceReference';
 import {ProductPassports} from './ProductPassports';
 import {ProductRegisterCoverage} from './ProductRegisterCoverage';
+import {ChileStagoAward} from './ChileStagoAward';
 import {EvidenceExport} from './EvidenceExport';
 import {catalogueLabel} from './catalogue-policy';
 import {CatalogueSourceReader} from './CatalogueSourceReader';
@@ -298,7 +299,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
               <label>Search published evidence<input ref={searchInput} value={searchText} autoComplete="off" maxLength={160} onChange={e=>setDraft(e.currentTarget.value)} placeholder="Product, applicant or record ID"/></label><button type="submit">Search</button>
               <label>Evidence jurisdiction<select value={route.jurisdiction} onChange={e=>go({jurisdiction:e.target.value})}><option value="">{route.page==='products'||networkWorkspace?'All evidence jurisdictions':'All in this release'}</option>
                 {jurisdictions.published.map(c=><option key={c} value={c}>{countryName(c)}</option>)}
-                {!!jurisdictions.supporting.length&&<optgroup label="Supporting product records">{jurisdictions.supporting.map(c=><option key={c} value={c}>{countryName(c)}</option>)}</optgroup>}
+                {!!jurisdictions.supporting.length&&<optgroup label={route.page==='organization'?'Supporting organization records':'Supporting product records'}>{jurisdictions.supporting.map(c=><option key={c} value={c}>{countryName(c)}</option>)}</optgroup>}
                 {jurisdictions.retained&&<option value={jurisdictions.retained}>{countryName(jurisdictions.retained)}</option>}</select></label>
               {atlasWorkspace&&<button type="button" className="atlas-filter-shortcut" onClick={()=>{
                 const panel=document.getElementById('dashboard-atlas');
@@ -423,6 +424,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
             {route.page==='organization'&&!route.record&&<OrganizationCandidateRoster route={route}/>}
             {route.page==='organization'&&!route.record&&<OrganizationStructure claims={visible} route={route} renderLink={relatedLink}/>}
             {route.page==='organization'&&(!route.record||facilityRecord)&&<FdaFacilityEvidence route={route} record={facilityRecord} closeHref={workspaceRequested?dashboardScopeHref({...route,record:''},dashboardHash):undefined}/>}
+            {!activeInvestigation&&<ChileStagoAward route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {route.page==='products'&&!route.record&&<ProductRegisterCoverage route={route}/>}
             {route.page==='products'&&!route.record&&<ProductPassports release={release} route={route} renderLink={relatedLink}/>}
             {route.page==='regulation'&&!route.record&&<EofInvimaLotNotices route={route}/>}

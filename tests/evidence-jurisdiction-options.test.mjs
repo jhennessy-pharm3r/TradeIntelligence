@@ -5,12 +5,12 @@ import {evidenceJurisdictionOptions} from '../src/evidence-jurisdiction-options.
 test('Products suggests only integrated supporting readers, never duplicating published jurisdictions',()=>{
   const input=['US',null,'US','CA','VN'];
   assert.deepEqual(evidenceJurisdictionOptions(input,'products','TW'),
-    {published:['CA','US','VN'],supporting:['BR','IT','NZ','TW'],retained:null});
+    {published:['CA','US','VN'],supporting:['BR','CL','IT','NZ','TW'],retained:null});
   assert.deepEqual(input,['US',null,'US','CA','VN']);
 });
 
 test('other views preserve active deep-link selection but cannot suggest a Products-only country',()=>{
-  for(const page of ['overview','organization','trade','partners','regulation','evidence']){
+  for(const page of ['overview','trade','partners','regulation','evidence']){
     assert.deepEqual(evidenceJurisdictionOptions(['US',null],page,''),
       {published:['US'],supporting:[],retained:null});
     assert.deepEqual(evidenceJurisdictionOptions(['US'],page,'TW'),
@@ -20,4 +20,10 @@ test('other views preserve active deep-link selection but cannot suggest a Produ
   assert.equal(evidenceJurisdictionOptions(['US'],'products','NZ').retained,null);
   assert.ok(evidenceJurisdictionOptions(['US'],'products','NZ').supporting.includes('NZ'));
   assert.equal(evidenceJurisdictionOptions(['US'],'products','US').retained,null);
+});
+
+test('Chile appears only in the two actual reader routes and does not duplicate a published option',()=>{
+  assert.deepEqual(evidenceJurisdictionOptions(['US'],'organization','CL'),{published:['US'],supporting:['CL'],retained:null});
+  assert.deepEqual(evidenceJurisdictionOptions(['US','CL'],'organization','CL'),{published:['CL','US'],supporting:[],retained:null});
+  assert.equal(evidenceJurisdictionOptions(['US'],'trade','CL').retained,'CL');
 });
