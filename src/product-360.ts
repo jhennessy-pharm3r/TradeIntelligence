@@ -39,13 +39,19 @@ export function buildProduct360(release:Release):Product360Graph{
   const edgeIds=new Set<string>();
   const put=(n:EvidenceNode)=>{if(nodes.has(n.id))throw Error('duplicate Product 360 node: '+n.id);nodes.set(n.id,n);};
   const ensure=(n:EvidenceNode)=>{if(!nodes.has(n.id))put(n);};
+  const rememberEdge=(id:string,edge:EvidenceEdge)=>{
+    // These arrays belong to this build. Append instead of copying the full
+    // neighbor list for each new edge, especially at a shared FDA establishment.
+    const neighbors=adjacency.get(id);
+    if(neighbors)neighbors.push(edge);else adjacency.set(id,[edge]);
+  };
   const link=(from:string,to:string,kind:LinkKind,evidence?:SubsequentCodeLinkEvidence)=>{
     if(from===to||!nodes.has(from)||!nodes.has(to))throw Error('invalid Product 360 edge');
     const key=from+'|'+kind+'|'+to;
     if(edgeIds.has(key))return;
     edgeIds.add(key);
     const e:EvidenceEdge={from,to,kind,...(evidence?{evidence}:{})};edges.push(e);
-    for(const id of [from,to])adjacency.set(id,[...(adjacency.get(id)??[]),e]);
+    rememberEdge(from,e);rememberEdge(to,e);
   };
   const sources=new Map(release.sources.map(s=>[s.id,s]));
   // The existing Products selector owns catalogue admission as well as other product grains.

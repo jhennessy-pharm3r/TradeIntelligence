@@ -23,6 +23,25 @@ test('Product 360 preserves distinct source grains and reversible exact relation
  }
  assert([...g.nodes.values()].filter(n=>n.kind==='reported-ref').every(n=>!n.id.startsWith('catalogue-ref:')));
 });
+test('adjacency matches edge order and shared edge identity without leaking across builds',()=>{
+ const g=buildProduct360(release);
+ const separate=buildProduct360(release);
+ const expected=new Map();
+ for(const edge of g.edges){
+   for(const id of [edge.from,edge.to]){
+     if(!expected.has(id))expected.set(id,[]);
+     expected.get(id).push(edge);
+   }
+ }
+ assert.deepEqual([...g.adjacency.keys()],[...expected.keys()]);
+ for(const [id,edges] of expected){
+   const actual=g.adjacency.get(id);
+   assert.equal(actual.length,edges.length);
+   assert(edges.every((edge,i)=>edge===actual[i]),id);
+   assert.notEqual(actual,separate.adjacency.get(id),id);
+ }
+ assert(Math.max(...[...expected.values()].map(edges=>edges.length))>100);
+});
 test('exact application, REF and FEI scopes do not infer cross-market or commercial equivalence',()=>{
  const g=buildProduct360(release);
  const [app]=selectProduct360(g,{...route,q:'K000528',jurisdiction:'US'});
