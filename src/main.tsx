@@ -19,6 +19,7 @@ import {ProductRegisterCoverage} from './ProductRegisterCoverage';
 import {ChileStagoAward} from './ChileStagoAward';
 import {KyjovServiceOrder} from './KyjovServiceOrder';
 import {CzechProcurementCases} from './CzechProcurementCases';
+import {CagliariStagoAward} from './CagliariStagoAward';
 import {QuantraQplusLot} from './QuantraQplusLot';
 import {AntiXaRecallComparison} from './AntiXaRecallComparison';
 import {EvidenceExport} from './EvidenceExport';
@@ -436,6 +437,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
             {!activeInvestigation&&<ChileStagoAward route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {!activeInvestigation&&<KyjovServiceOrder route={route}/>}
             {!activeInvestigation&&<CzechProcurementCases route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
+            {!activeInvestigation&&<CagliariStagoAward route={route}/>}
             {route.page==='products'&&!route.record&&<ProductRegisterCoverage route={route}/>}
             {route.page==='products'&&!route.record&&<ProductPassports release={release} route={route} renderLink={relatedLink}/>}
             {route.page==='regulation'&&!route.record&&<EofInvimaLotNotices route={route}/>}
