@@ -3,6 +3,7 @@ import {buildProduct360,linkLabels,nodeLabels,selectProduct360,type Product360Gr
 import type {Release,Route} from './model';
 import {useProductListingFocus} from './product-listing-focus';
 import {useProductPreviewFocus} from './product-preview-focus';
+import {useRelatedDossierFocus} from './product-related-dossier-focus';
 import type {ProductObservation} from './product-analytics';
 import {useAnalyticalHash} from './analytics/AnalyticalTable';
 import {portfolioIndex,productPortfolioHref,searchPortfolio,type PortfolioGroup} from './product-portfolio';
@@ -63,6 +64,7 @@ export function Product360({release,route,preview=[],cohortId,cohortTitle,regist
   const hash=useAnalyticalHash();
   const {panel,follow}=useProductListingFocus(route);
   const quick=useProductPreviewFocus(hash,route,!!dossiers.length);
+  const followRelated=useRelatedDossierFocus(hash,route,!!dossiers.length,panel,quick.title);
   if(route.page!=='products'||route.record)return null;
   const search=!!route.q.trim();
   const reviewed=safePreviewLink(hash,route,cohortId)?preview:[];
@@ -125,7 +127,9 @@ export function Product360({release,route,preview=[],cohortId,cohortTitle,regist
                 <strong>{linkLabels[relation]}</strong><span>{target.label} ({target.identifier})</span>
                 <p className="portfolio-relation-meaning">{meaning}</p>
                 <p className="portfolio-relation-limit"><strong>What this does not establish:</strong> {limit}</p>
-                {relatedDossier&&<a href={relatedDossier} aria-label={'View related dossier: '+nodeLabels[target.kind]+' '+target.identifier}>View related dossier</a>}
+                {relatedDossier&&<a href={relatedDossier} data-product-related-opener={node.id+'|'+relation+'|'+target.id}
+                  onClick={event=>followRelated(event,node.id+'|'+relation+'|'+target.id)}
+                  aria-label={'View related dossier: '+nodeLabels[target.kind]+' '+target.identifier}>View related dossier</a>}
                 {target.href?<a href={target.href} data-product-listing-opener={opener}
                   onClick={opener?(event:MouseEvent<HTMLAnchorElement>)=>follow(event,opener):undefined}>Open {nodeLabels[target.kind]}</a>:<span>No separate source record verified</span>}
                 {evidence&&<><small>{evidence.summary} Source: {evidence.locator}.</small><SubsequentCodeSource evidence={evidence}/></>}
