@@ -1,6 +1,8 @@
 import type {FacilityEvidenceRecord} from './fda-facility-evidence';
 import {historicalRecallEvidenceForFacility,recallEvidenceForFacility} from './fda-recall-evidence';
 import {enforcementReportsForRecall} from './fda-enforcement-evidence';
+import {routeHref} from './model';
+import {antiXaComparisonRoute,antiXaSources} from './anti-xa-recall-comparison';
 
 export function FdaRecallEvidence({record}:{record:FacilityEvidenceRecord}){
   const evidence=recallEvidenceForFacility(record);
@@ -14,6 +16,7 @@ export function FdaRecallEvidence({record}:{record:FacilityEvidenceRecord}){
     <p>Firm initiation and FDA posting are different dates. These records do not establish current recall status, approval, an exact commercial REF or UDI, causality, or trade activity.</p>
     {evidence.groups.map(group=><details key={group.id}>
       <summary>FDA event {group.id} · {group.records.length} product {group.records.length===1?'record':'records'}</summary>
+      {group.id===antiXaSources.us.id&&<p><a href={routeHref(antiXaComparisonRoute())}>Compare this event with Health Canada RA-77769</a>. This does not add an FDA product record or event.</p>}
       <ul aria-label={'Product recall records for event '+group.id}>
         {group.records.map(r=>{
           const report=reports?.get(r.recallNumber);

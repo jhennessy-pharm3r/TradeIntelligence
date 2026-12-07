@@ -1,0 +1,27 @@
+import type {Release,Route} from './model';
+import {antiXaComparisonRoute,antiXaRecallComparison,antiXaSources} from './anti-xa-recall-comparison';
+
+export function AntiXaRecallComparison({route,release,href}:{route:Route;release:Release;href:(target:Route)=>string}){
+  const c=antiXaRecallComparison(route,release);
+  if(!c)return null;
+  const {ca,us}=antiXaSources;
+  return <section className="ledger" aria-labelledby="anti-xa-comparison-title">
+    <p className="kicker">PRODUCT SAFETY · SUPPORTING EVIDENCE</p>
+    <h2 id="anti-xa-comparison-title">STA Liquid Anti-Xa recall records</h2>
+    <p>{c.showCa&&c.showUs?'Health Canada and the FDA describe actions that started on the same day, but the product lists are not identical.':c.showCa?'This view shows only the Health Canada record.':'This view shows only the product records under the selected FDA event.'} These are not shipment records, and this comparison does not confirm current recall status. Published counts and downloads are unchanged.</p>
+    {c.showCa&&<p><a href={ca.url} target="_blank" rel="noreferrer">Health Canada {ca.id} (new tab)</a> · Type II · started {ca.start} · published {ca.posted} · updated {ca.updated}. Each Canadian row says all lots.</p>}
+    {c.showUs&&<p><a href={us.url} target="_blank" rel="noreferrer">FDA event {us.id}, exact query (new tab)</a> · firm started {c.usInitiated} · FDA posted {c.usPosted}.</p>}
+    <ul>{c.rows.map(r=><li key={r.ref}><article className="catalogue-reader">
+      <h3>{r.name} {r.match==='device-id'?'· model':r.match==='direct'?'· REF':'·'} {r.ref}</h3>
+      {c.showCa&&c.showUs&&r.match==='direct'&&<p>Both sources print this catalogue number.</p>}
+      {c.showUs&&r.match==='device-id'&&c.identity&&<p>The FDA recall lists device ID {c.identity.deviceId}. <a href={c.identity.url} target="_blank" rel="noreferrer">AccessGUDID (new tab)</a> identifies model 58104 and leaves the catalogue-number field blank.</p>}
+      {c.showCa&&c.showUs&&r.match==='canada'&&<p>Listed by Health Canada. This model is not named in the four reviewed FDA records for event 97287. That does not rule out other U.S. actions or distribution.</p>}
+      {r.us&&<a href={r.us.url} target="_blank" rel="noreferrer">Open FDA recall {r.us.recallNumber} (new tab)</a>}
+    </article></li>)}</ul>
+    <details className="catalogue-reader"><summary>Source verification</summary>
+      {c.showCa&&<p>Health Canada affected-product table · original HTML SHA-256 <code>{ca.sha256}</code></p>}
+      {c.showUs&&<p>FDA exact-event query · data updated {us.vintage} · original JSON SHA-256 <code>{us.sha256}</code></p>}
+    </details>
+    {route.page==='products'&&<p><a href={href({...antiXaComparisonRoute(route.jurisdiction),q:route.q})}>Open these recall records in Regulatory Exposure</a></p>}
+  </section>;
+}
