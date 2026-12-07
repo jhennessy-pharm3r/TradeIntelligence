@@ -1,5 +1,10 @@
 # Next phase status — operational resume tracker
 
+## December 7 — Product 360 graph performance change merged; not live
+
+- [PR #497](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/497) was independently reviewed with no findings and passed its exact hosted branch and pull request Quality checks. Merged main commit `a2a55803ba20019e381c9d6ae0d118d44c38a976` preserves the exact 661-node, 768-edge evidence graph and removes redundant adjacency list copies. No evidence data, map or scope changes.
+- Public Pages still serves the verified mobile Overview release below. Publish the graph change only after exact current main Quality, a hash-matched stage and independent served-HTTPS verification. Do not promote unreviewed preview evidence.
+
 ## December 7 — Mobile Overview live; BioCytex and UDI source audits merged
 
 - [PR #496](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/496) is live on the [public demo](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/overview). Six mobile KPI labels are shorter; metrics, accessible labels and desktop hierarchy are unchanged. Exact main source `25ac3a9655e1f5f4ca1c5ee2ec55c1d8f85e8b6e`; [Quality 47888956989](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47888956989), [stage 47890793917](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47890793917), and [Pages 47891211470](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47891211470) succeeded, including the hosted browser map check. Public root and all six manifest assets matched the independent nine-file staged ZIP byte for byte. Manifest SHA-256 `3be848821899bbe2cf6d8695ef528f8fbbc8d7f885bc5425fb84d3af79e3833d`; released evidence JSON unchanged at `ce78d4e9a1db6e8b9040de3550693e6165c41e178059b5b5f9d94bc148d990d9`.
