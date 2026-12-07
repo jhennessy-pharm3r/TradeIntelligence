@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "reviewLedger": {
+    "path": "docs/audits/biocytex-document-context-review-2026-12-07.json",
+    "gitBlob": "4fec45be6b5db493e05c6ee9b88949689a8a33c3"
+  },
+  "budgetSeconds": 150,
+  "documents": [
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/T%C3%A9l%C3%A9chargements/EN_Package%20Insert_CP051-2023-05.pdf",
+      "refs": [
+        "CP051"
+      ],
+      "expectedSha256": "c99e07399002a54580e9a4be3be24b07ed2d8c61553dc216333339e3b8f52adb",
+      "expectedPages": 2,
+      "previousContextReview": true
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/T%C3%A9l%C3%A9chargements/NoticeEN-MV-TF%20Activity-7503-2023-11.pdf",
+      "refs": [
+        "7503"
+      ],
+      "expectedSha256": "f4e646c12ea82ac8a3e446612420eab9af08a41bdd90515d894e81a7f40ce1bd",
+      "expectedPages": 3,
+      "previousContextReview": true
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD105-FITC_5100-F100T_20060601.pdf",
+      "refs": [
+        "5100-F100T"
+      ],
+      "expectedSha256": "daf6a9e3d39a3c1862444bf6d3b44a926d0a3ea807bb90ed7db03a840cbff962",
+      "expectedPages": 1,
+      "previousContextReview": false
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD105-PE_5100-PE100T_20050901.pdf",
+      "refs": [
+        "5100-PE100T",
+        "5100-P"
+      ],
+      "expectedSha256": "35e4ec67d2bf88f1c2c80dce259e8129f194c13444bba57e649258d9aae13d02",
+      "expectedPages": 1,
+      "previousContextReview": false
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD105_5100-P_20050901.pdf",
+      "refs": [
+        "5100-P"
+      ],
+      "expectedSha256": "3ed69d6c37390bb243b323d436c5316f1c310688b9193b36d1b0397bd80d625f",
+      "expectedPages": 1,
+      "previousContextReview": false
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23CY-QUANT%23VASP%23P2Y12_7502_20171201.pdf",
+      "refs": [
+        "7502"
+      ],
+      "expectedSha256": "8e527444186768fd19b4528668d2b03fbb24a4205c732896fe3f09e5b35ecf19",
+      "expectedPages": 3,
+      "previousContextReview": true
+    }
+  ]
+}
