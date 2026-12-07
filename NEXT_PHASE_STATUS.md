@@ -1,5 +1,10 @@
 # Next phase status — operational resume tracker
 
+## December 7 — Anti-Xa recall comparison in verification
+
+- [Reader and source audit #508](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/508) compares Health Canada RA-77769 with FDA event 97287. Three catalogue numbers match as printed, and existing AccessGUDID evidence links STA Satellite model 58104 to the DI the FDA prints. STA Satellite Max 59004 is named by Canada, not by the four reviewed FDA records. This is a limited comparison, not shipment evidence or a claim about other U.S. events.
+- Local model tests, validation, and production build passed; canonical findings and exports are unchanged. Exact hosted checks and independent review are pending. The verified public demo is still the Quantra release below.
+
 ## December 7 — Quantra QPlus lot reader verified live
 
 - [Source audit #506](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/506) and [reader #507](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/507) put the two verified notices in [Product 360](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/products?q=KT-0010) and Regulatory Exposure. Exact catalogue reference KT-0010 and lot 3000000028 match. Japan alone reports 64 cartridges dispatched. The Swissmedic-hosted manufacturer notice does not establish a Swiss quantity or distribution, a route, importer, or U.S. recall. The 122 canonical findings and exports are unchanged.
