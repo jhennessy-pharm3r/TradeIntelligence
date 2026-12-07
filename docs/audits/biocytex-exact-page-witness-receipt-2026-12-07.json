@@ -1,0 +1,358 @@
+{
+  "scope": "Exact original-byte and controlled term page witnesses only; all observations held, no semantic role, identity, rights, or runtime admission.",
+  "reviewLedger": {
+    "path": "docs/audits/biocytex-document-context-review-2026-12-07.json",
+    "gitBlob": "4fec45be6b5db493e05c6ee9b88949689a8a33c3"
+  },
+  "status": "complete",
+  "rows": [
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/T%C3%A9l%C3%A9chargements/EN_Package%20Insert_CP051-2023-05.pdf",
+      "refs": [
+        "CP051"
+      ],
+      "expectedSha256": "c99e07399002a54580e9a4be3be24b07ed2d8c61553dc216333339e3b8f52adb",
+      "expectedPages": 2,
+      "previousContextReview": true,
+      "status": "held_exact_original_page_witnesses",
+      "attemptedAtUtc": "2026-12-07T13:27:00.291Z",
+      "finalUrl": "https://www.biocytex.com/sites/stago_biocytex/files/T%C3%A9l%C3%A9chargements/EN_Package%20Insert_CP051-2023-05.pdf",
+      "retrievedAtUtc": "2026-12-07T13:27:00.894Z",
+      "observedSha256": "c99e07399002a54580e9a4be3be24b07ed2d8c61553dc216333339e3b8f52adb",
+      "bytes": 73408,
+      "pageCount": 2,
+      "textPages": 2,
+      "referenceWitnesses": [
+        {
+          "ref": "CP051",
+          "tokenPages": [
+            1
+          ],
+          "labelCandidatePages": []
+        }
+      ],
+      "termPageCandidates": {
+        "antibody": [
+          1,
+          2
+        ],
+        "mouse": [
+          1
+        ],
+        "human": [
+          1
+        ],
+        "fluorescein": [
+          1,
+          2
+        ],
+        "paraformaldehyde": [
+          1
+        ],
+        "heparin": [
+          1
+        ],
+        "edta": [
+          1
+        ]
+      },
+      "headingPageCandidates": {
+        "reagent-or-component": [
+          1
+        ],
+        "sample-or-specimen": [
+          1
+        ],
+        "principle-or-use": [
+          1
+        ],
+        "warning-or-safety": [
+          1
+        ]
+      }
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/T%C3%A9l%C3%A9chargements/NoticeEN-MV-TF%20Activity-7503-2023-11.pdf",
+      "refs": [
+        "7503"
+      ],
+      "expectedSha256": "f4e646c12ea82ac8a3e446612420eab9af08a41bdd90515d894e81a7f40ce1bd",
+      "expectedPages": 3,
+      "previousContextReview": true,
+      "status": "held_exact_original_page_witnesses",
+      "attemptedAtUtc": "2026-12-07T13:27:01.698Z",
+      "finalUrl": "https://www.biocytex.com/sites/stago_biocytex/files/T%C3%A9l%C3%A9chargements/NoticeEN-MV-TF%20Activity-7503-2023-11.pdf",
+      "retrievedAtUtc": "2026-12-07T13:27:02.272Z",
+      "observedSha256": "f4e646c12ea82ac8a3e446612420eab9af08a41bdd90515d894e81a7f40ce1bd",
+      "bytes": 137132,
+      "pageCount": 3,
+      "textPages": 3,
+      "referenceWitnesses": [
+        {
+          "ref": "7503",
+          "tokenPages": [
+            1
+          ],
+          "labelCandidatePages": []
+        }
+      ],
+      "termPageCandidates": {
+        "antibody": [
+          1,
+          3
+        ],
+        "human": [
+          3
+        ],
+        "factor-vii": [
+          1
+        ],
+        "factor-x": [
+          1
+        ],
+        "factor-xa": [
+          1,
+          2
+        ],
+        "tissue-factor": [
+          1,
+          3
+        ]
+      },
+      "headingPageCandidates": {
+        "sample-or-specimen": [
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD105-FITC_5100-F100T_20060601.pdf",
+      "refs": [
+        "5100-F100T"
+      ],
+      "expectedSha256": "daf6a9e3d39a3c1862444bf6d3b44a926d0a3ea807bb90ed7db03a840cbff962",
+      "expectedPages": 1,
+      "previousContextReview": false,
+      "status": "held_exact_original_page_witnesses",
+      "attemptedAtUtc": "2026-12-07T13:27:03.071Z",
+      "finalUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD105-FITC_5100-F100T_20060601.pdf",
+      "retrievedAtUtc": "2026-12-07T13:27:03.610Z",
+      "observedSha256": "daf6a9e3d39a3c1862444bf6d3b44a926d0a3ea807bb90ed7db03a840cbff962",
+      "bytes": 67884,
+      "pageCount": 1,
+      "textPages": 1,
+      "referenceWitnesses": [
+        {
+          "ref": "5100-F100T",
+          "tokenPages": [
+            1
+          ],
+          "labelCandidatePages": []
+        }
+      ],
+      "termPageCandidates": {
+        "antibody": [
+          1
+        ],
+        "mouse": [
+          1
+        ],
+        "human": [
+          1
+        ],
+        "albumin": [
+          1
+        ],
+        "fluorescein": [
+          1
+        ],
+        "azide": [
+          1
+        ]
+      },
+      "headingPageCandidates": {}
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD105-PE_5100-PE100T_20050901.pdf",
+      "refs": [
+        "5100-PE100T",
+        "5100-P"
+      ],
+      "expectedSha256": "35e4ec67d2bf88f1c2c80dce259e8129f194c13444bba57e649258d9aae13d02",
+      "expectedPages": 1,
+      "previousContextReview": false,
+      "status": "held_exact_original_page_witnesses",
+      "attemptedAtUtc": "2026-12-07T13:27:04.386Z",
+      "finalUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD105-PE_5100-PE100T_20050901.pdf",
+      "retrievedAtUtc": "2026-12-07T13:27:04.927Z",
+      "observedSha256": "35e4ec67d2bf88f1c2c80dce259e8129f194c13444bba57e649258d9aae13d02",
+      "bytes": 68018,
+      "pageCount": 1,
+      "textPages": 1,
+      "referenceWitnesses": [
+        {
+          "ref": "5100-PE100T",
+          "tokenPages": [
+            1
+          ],
+          "labelCandidatePages": []
+        },
+        {
+          "ref": "5100-P",
+          "tokenPages": [],
+          "labelCandidatePages": []
+        }
+      ],
+      "termPageCandidates": {
+        "antibody": [
+          1
+        ],
+        "mouse": [
+          1
+        ],
+        "human": [
+          1
+        ],
+        "albumin": [
+          1
+        ],
+        "phycoerythrin": [
+          1
+        ],
+        "azide": [
+          1
+        ]
+      },
+      "headingPageCandidates": {}
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD105_5100-P_20050901.pdf",
+      "refs": [
+        "5100-P"
+      ],
+      "expectedSha256": "3ed69d6c37390bb243b323d436c5316f1c310688b9193b36d1b0397bd80d625f",
+      "expectedPages": 1,
+      "previousContextReview": false,
+      "status": "held_exact_original_page_witnesses",
+      "attemptedAtUtc": "2026-12-07T13:27:05.705Z",
+      "finalUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD105_5100-P_20050901.pdf",
+      "retrievedAtUtc": "2026-12-07T13:27:06.183Z",
+      "observedSha256": "3ed69d6c37390bb243b323d436c5316f1c310688b9193b36d1b0397bd80d625f",
+      "bytes": 69042,
+      "pageCount": 1,
+      "textPages": 1,
+      "referenceWitnesses": [
+        {
+          "ref": "5100-P",
+          "tokenPages": [
+            1
+          ],
+          "labelCandidatePages": []
+        }
+      ],
+      "termPageCandidates": {
+        "antibody": [
+          1
+        ],
+        "mouse": [
+          1
+        ],
+        "human": [
+          1
+        ],
+        "albumin": [
+          1
+        ],
+        "azide": [
+          1
+        ]
+      },
+      "headingPageCandidates": {}
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23CY-QUANT%23VASP%23P2Y12_7502_20171201.pdf",
+      "refs": [
+        "7502"
+      ],
+      "expectedSha256": "8e527444186768fd19b4528668d2b03fbb24a4205c732896fe3f09e5b35ecf19",
+      "expectedPages": 3,
+      "previousContextReview": true,
+      "status": "held_exact_original_page_witnesses",
+      "attemptedAtUtc": "2026-12-07T13:27:06.960Z",
+      "finalUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23CY-QUANT%23VASP%23P2Y12_7502_20171201.pdf",
+      "retrievedAtUtc": "2026-12-07T13:27:07.502Z",
+      "observedSha256": "8e527444186768fd19b4528668d2b03fbb24a4205c732896fe3f09e5b35ecf19",
+      "bytes": 134930,
+      "pageCount": 3,
+      "textPages": 3,
+      "referenceWitnesses": [
+        {
+          "ref": "7502",
+          "tokenPages": [
+            1
+          ],
+          "labelCandidatePages": []
+        }
+      ],
+      "termPageCandidates": {
+        "antibody": [
+          1
+        ],
+        "mouse": [
+          1
+        ],
+        "human": [
+          1
+        ],
+        "pge1": [
+          1,
+          2,
+          3
+        ],
+        "adp": [
+          1,
+          2,
+          3
+        ],
+        "isothiazolinone": [
+          1
+        ],
+        "peroxidase": [
+          1,
+          2
+        ],
+        "tmb": [
+          1
+        ],
+        "vasp": [
+          1,
+          3
+        ],
+        "p2y12": [
+          1,
+          3
+        ]
+      },
+      "headingPageCandidates": {
+        "reagent-or-component": [
+          1,
+          2
+        ],
+        "sample-or-specimen": [
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "requested": 6,
+    "exactOriginalPageWitnesses": 6,
+    "changedOriginal": 0,
+    "unattempted": 0,
+    "termPageCandidates": 52,
+    "runtimeAdmissions": 0
+  },
+  "stopReason": "cohort_attempted"
+}
