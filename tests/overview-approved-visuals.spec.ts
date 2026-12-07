@@ -39,6 +39,28 @@ for(const width of [320,1440]){
       const cards=page.getByRole('region',{name:'Executive decision KPIs'});
       await expect(cards.getByRole('link')).toHaveCount(6);
       await expect(cards.getByRole('link',{name:/^FDA establishment IDs.*Where is the group documented/})).toBeVisible();
+      const visibleLabels=cards.locator('.sco-metric-label.sco-short-copy');
+      await expect(visibleLabels).toHaveText(['FDA IDs','Catalogue refs','FDA records','External roles','Rules that apply','Public sources']);
+      const splitOrOverflowingWords=await cards.locator('.sco-metric-label.sco-short-copy,.sco-short-note,.sco-unmeasured').evaluateAll(elements=>{
+        const issues:string[]=[];
+        for(const el of elements){
+          const box=el.getBoundingClientRect();
+          if(!box.width||!box.height)continue;
+          const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+          while(walker.nextNode()){
+            const node=walker.currentNode;
+            for(const word of (node.textContent??'').matchAll(/\S+/g)){
+              const range=document.createRange();
+              range.setStart(node,word.index!);range.setEnd(node,word.index!+word[0].length);
+              const rects=[...range.getClientRects()].filter(r=>r.width>0);
+              if(rects.length!==1||rects.some(r=>r.left<box.left-1||r.right>box.right+1))
+                issues.push(word[0]);
+            }
+          }
+        }
+        return issues;
+      });
+      expect(splitOrOverflowingWords).toEqual([]);
     }
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
     await page.screenshot({path:info.outputPath(`overview-evidence-${width}.png`)});
