@@ -1,0 +1,488 @@
+{
+  "scope": "Original document access and exact token/label locator candidates only; no product, material, status, commercial variant, legal, or rights admission.",
+  "sourcePin": {
+    "path": "docs/audits/biocytex-full-detail-document-crosswalk-2026-12-04.json",
+    "gitBlob": "5187636d2688e226345ba45cdf6089a9c585459d"
+  },
+  "kitReceiptPin": {
+    "path": "docs/audits/biocytex-kit-detail-original-receipt-2026-12-04.json",
+    "gitBlob": "b709fdccdd1ea286af3ead44420b3436f666d983"
+  },
+  "startedAtUtc": "2026-12-04T17:30:59.744Z",
+  "status": "complete",
+  "rows": [
+    {
+      "requestedUrl": "https://www.biocytex.com/sites/stago_biocytex/files/T%C3%A9l%C3%A9chargements/CPB0158%20-%20Notice%20CP010%20%28ENG%29%20-%202025-05.pdf",
+      "refs": [
+        "CP010"
+      ],
+      "status": "original_pdf_parsed",
+      "attemptedAtUtc": "2026-12-04T17:31:00.495Z",
+      "finalUrl": "https://www.biocytex.com/sites/stago_biocytex/files/T%C3%A9l%C3%A9chargements/CPB0158%20-%20Notice%20CP010%20%28ENG%29%20-%202025-05.pdf",
+      "retrievedAtUtc": "2026-12-04T17:31:01.232Z",
+      "sha256": "c7901424906dec71d21b02257ac2d6be9e91e75d08c6a46657c0f73af132f2f6",
+      "bytes": 75565,
+      "pageCount": 2,
+      "textPages": 2,
+      "referenceWitnesses": [
+        {
+          "ref": "CP010",
+          "tokenPages": [
+            1
+          ],
+          "labelCandidatePages": []
+        }
+      ]
+    },
+    {
+      "requestedUrl": "https://www.biocytex.com/sites/stago_biocytex/files/T%C3%A9l%C3%A9chargements/Datasheet_CP068-CRP-A-Datasheet-v2026-05_0.pdf",
+      "refs": [
+        "CP068"
+      ],
+      "status": "original_pdf_parsed",
+      "attemptedAtUtc": "2026-12-04T17:31:02.010Z",
+      "finalUrl": "https://www.biocytex.com/sites/stago_biocytex/files/T%C3%A9l%C3%A9chargements/Datasheet_CP068-CRP-A-Datasheet-v2026-05_0.pdf",
+      "retrievedAtUtc": "2026-12-04T17:31:02.505Z",
+      "sha256": "5dce3a1bd1c7b77205e62a7c5e8c8e5ad8421266dc6db0ec9816d03911bb93c9",
+      "bytes": 38323,
+      "pageCount": 1,
+      "textPages": 1,
+      "referenceWitnesses": [
+        {
+          "ref": "CP068",
+          "tokenPages": [
+            1
+          ],
+          "labelCandidatePages": []
+        }
+      ]
+    },
+    {
+      "requestedUrl": "https://www.biocytex.com/sites/stago_biocytex/files/T%C3%A9l%C3%A9chargements/EN_Package%20Insert_CP051-2023-05.pdf",
+      "refs": [
+        "CP051"
+      ],
+      "status": "original_pdf_parsed",
+      "attemptedAtUtc": "2026-12-04T17:31:03.277Z",
+      "finalUrl": "https://www.biocytex.com/sites/stago_biocytex/files/T%C3%A9l%C3%A9chargements/EN_Package%20Insert_CP051-2023-05.pdf",
+      "retrievedAtUtc": "2026-12-04T17:31:03.887Z",
+      "sha256": "c99e07399002a54580e9a4be3be24b07ed2d8c61553dc216333339e3b8f52adb",
+      "bytes": 73408,
+      "pageCount": 2,
+      "textPages": 2,
+      "referenceWitnesses": [
+        {
+          "ref": "CP051",
+          "tokenPages": [
+            1
+          ],
+          "labelCandidatePages": []
+        }
+      ]
+    },
+    {
+      "requestedUrl": "https://www.biocytex.com/sites/stago_biocytex/files/T%C3%A9l%C3%A9chargements/NoticeEN-MV-TF%20Activity-7503-2023-11.pdf",
+      "refs": [
+        "7503"
+      ],
+      "status": "original_pdf_parsed",
+      "attemptedAtUtc": "2026-12-04T17:31:04.666Z",
+      "finalUrl": "https://www.biocytex.com/sites/stago_biocytex/files/T%C3%A9l%C3%A9chargements/NoticeEN-MV-TF%20Activity-7503-2023-11.pdf",
+      "retrievedAtUtc": "2026-12-04T17:31:05.427Z",
+      "sha256": "f4e646c12ea82ac8a3e446612420eab9af08a41bdd90515d894e81a7f40ce1bd",
+      "bytes": 137132,
+      "pageCount": 3,
+      "textPages": 3,
+      "referenceWitnesses": [
+        {
+          "ref": "7503",
+          "tokenPages": [
+            1
+          ],
+          "labelCandidatePages": []
+        }
+      ]
+    },
+    {
+      "requestedUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Package%23insert%23PLATELET%23Calibrator_7011_20100901.pdf",
+      "refs": [
+        "7011"
+      ],
+      "status": "original_pdf_parsed",
+      "attemptedAtUtc": "2026-12-04T17:31:06.207Z",
+      "finalUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Package%23insert%23PLATELET%23Calibrator_7011_20100901.pdf",
+      "retrievedAtUtc": "2026-12-04T17:31:06.945Z",
+      "sha256": "e3ae94887d50b9f160232142622459647968569492fe0420d095193cd08c9196",
+      "bytes": 154283,
+      "pageCount": 2,
+      "textPages": 2,
+      "referenceWitnesses": [
+        {
+          "ref": "7011",
+          "tokenPages": [
+            1
+          ],
+          "labelCandidatePages": []
+        }
+      ]
+    },
+    {
+      "requestedUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Package%23insert%23PLT%23Gp%23Receptors_7004_20100501.pdf",
+      "refs": [
+        "7004"
+      ],
+      "status": "original_pdf_parsed",
+      "attemptedAtUtc": "2026-12-04T17:31:07.738Z",
+      "finalUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Package%23insert%23PLT%23Gp%23Receptors_7004_20100501.pdf",
+      "retrievedAtUtc": "2026-12-04T17:31:08.633Z",
+      "sha256": "e60c0c95aee2dbb331d166df78310f67b3ef2dac95161f80cfd2185a8b77cc28",
+      "bytes": 207034,
+      "pageCount": 3,
+      "textPages": 3,
+      "referenceWitnesses": [
+        {
+          "ref": "7004",
+          "tokenPages": [
+            1
+          ],
+          "labelCandidatePages": []
+        }
+      ]
+    },
+    {
+      "requestedUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Package%23insert%23RAT%23IgG%23Calibrator_CP011_20100701.pdf",
+      "refs": [
+        "CP011"
+      ],
+      "status": "original_pdf_parsed",
+      "attemptedAtUtc": "2026-12-04T17:31:09.481Z",
+      "finalUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Package%23insert%23RAT%23IgG%23Calibrator_CP011_20100701.pdf",
+      "retrievedAtUtc": "2026-12-04T17:31:10.222Z",
+      "sha256": "8d17e1c4f52cef91c14dda6ba8915395495c73fd906f64674589481f2056cf01",
+      "bytes": 113888,
+      "pageCount": 3,
+      "textPages": 3,
+      "referenceWitnesses": [
+        {
+          "ref": "CP011",
+          "tokenPages": [
+            1
+          ],
+          "labelCandidatePages": []
+        }
+      ]
+    },
+    {
+      "requestedUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23CY-QUANT%23ELISA%23sCD146_7501_20150401.pdf",
+      "refs": [
+        "7501"
+      ],
+      "status": "original_pdf_parsed",
+      "attemptedAtUtc": "2026-12-04T17:31:11.002Z",
+      "finalUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23CY-QUANT%23ELISA%23sCD146_7501_20150401.pdf",
+      "retrievedAtUtc": "2026-12-04T17:31:11.619Z",
+      "sha256": "9d76108d3cca2415b1c5520177441f49093c567ac0e8b9d18b8189a235ab2d10",
+      "bytes": 82224,
+      "pageCount": 2,
+      "textPages": 2,
+      "referenceWitnesses": [
+        {
+          "ref": "7501",
+          "tokenPages": [
+            1
+          ],
+          "labelCandidatePages": []
+        }
+      ]
+    },
+    {
+      "requestedUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23CY-QUANT%23VASP%23P2Y12_7502_20171201.pdf",
+      "refs": [
+        "7502"
+      ],
+      "status": "original_pdf_parsed",
+      "attemptedAtUtc": "2026-12-04T17:31:12.400Z",
+      "finalUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23CY-QUANT%23VASP%23P2Y12_7502_20171201.pdf",
+      "retrievedAtUtc": "2026-12-04T17:31:13.113Z",
+      "sha256": "8e527444186768fd19b4528668d2b03fbb24a4205c732896fe3f09e5b35ecf19",
+      "bytes": 134930,
+      "pageCount": 3,
+      "textPages": 3,
+      "referenceWitnesses": [
+        {
+          "ref": "7502",
+          "tokenPages": [
+            1
+          ],
+          "labelCandidatePages": []
+        }
+      ]
+    },
+    {
+      "requestedUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23HUMAN%23IgG%23Calibrator_CP010_20160301.pdf",
+      "refs": [
+        "CP010"
+      ],
+      "status": "original_pdf_parsed",
+      "attemptedAtUtc": "2026-12-04T17:31:13.899Z",
+      "finalUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23HUMAN%23IgG%23Calibrator_CP010_20160301.pdf",
+      "retrievedAtUtc": "2026-12-04T17:31:14.565Z",
+      "sha256": "f879664d94692f152f6a0e851a9db87a51c366c58cb483b3c5a400587088d566",
+      "bytes": 69621,
+      "pageCount": 2,
+      "textPages": 2,
+      "referenceWitnesses": [
+        {
+          "ref": "CP010",
+          "tokenPages": [
+            1
+          ],
+          "labelCandidatePages": []
+        }
+      ]
+    },
+    {
+      "requestedUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23MP-Count%23Beads%20_7804_20160401.pdf",
+      "refs": [
+        "7804"
+      ],
+      "status": "original_pdf_parsed",
+      "attemptedAtUtc": "2026-12-04T17:31:15.339Z",
+      "finalUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23MP-Count%23Beads%20_7804_20160401.pdf",
+      "retrievedAtUtc": "2026-12-04T17:31:16.120Z",
+      "sha256": "62746fc6dc3f38732250ab8a576363f6bc5ad6cd5b7cde39d241a1ca52bb0168",
+      "bytes": 202093,
+      "pageCount": 2,
+      "textPages": 2,
+      "referenceWitnesses": [
+        {
+          "ref": "7804",
+          "tokenPages": [
+            1
+          ],
+          "labelCandidatePages": []
+        }
+      ]
+    },
+    {
+      "requestedUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23Megamix-Plus%23FSC_7802_20170401.pdf",
+      "refs": [
+        "7802"
+      ],
+      "status": "original_pdf_parsed",
+      "attemptedAtUtc": "2026-12-04T17:31:16.973Z",
+      "finalUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23Megamix-Plus%23FSC_7802_20170401.pdf",
+      "retrievedAtUtc": "2026-12-04T17:31:17.903Z",
+      "sha256": "73b3c00990cca9eab2872554b73a359aea81cef6549d3bdea833e71af467f3b3",
+      "bytes": 429616,
+      "pageCount": 4,
+      "textPages": 4,
+      "referenceWitnesses": [
+        {
+          "ref": "7802",
+          "tokenPages": [
+            1
+          ],
+          "labelCandidatePages": []
+        }
+      ]
+    },
+    {
+      "requestedUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23Megamix-Plus%23SSC_7803_20170401.pdf",
+      "refs": [
+        "7803"
+      ],
+      "status": "original_pdf_parsed",
+      "attemptedAtUtc": "2026-12-04T17:31:18.684Z",
+      "finalUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23Megamix-Plus%23SSC_7803_20170401.pdf",
+      "retrievedAtUtc": "2026-12-04T17:31:19.613Z",
+      "sha256": "fb79557a2074fd4cb97d9723b1b2ccf8e084d0bce1b34fa2f635f45767a04ebe",
+      "bytes": 469662,
+      "pageCount": 4,
+      "textPages": 4,
+      "referenceWitnesses": [
+        {
+          "ref": "7803",
+          "tokenPages": [
+            1
+          ],
+          "labelCandidatePages": []
+        }
+      ]
+    },
+    {
+      "requestedUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23Megamix_7801_20161001.pdf",
+      "refs": [
+        "7801"
+      ],
+      "status": "original_pdf_parsed",
+      "attemptedAtUtc": "2026-12-04T17:31:20.395Z",
+      "finalUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23Megamix_7801_20161001.pdf",
+      "retrievedAtUtc": "2026-12-04T17:31:21.123Z",
+      "sha256": "e1f04eed373a2e077d570b57569f7ec864d30e198346cb882aef744285a75dd8",
+      "bytes": 131044,
+      "pageCount": 2,
+      "textPages": 2,
+      "referenceWitnesses": [
+        {
+          "ref": "7801",
+          "tokenPages": [
+            1
+          ],
+          "labelCandidatePages": []
+        }
+      ]
+    },
+    {
+      "requestedUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23PLATELET%23Calibrator_7011_20180201.pdf",
+      "refs": [
+        "7011"
+      ],
+      "status": "original_pdf_parsed",
+      "attemptedAtUtc": "2026-12-04T17:31:21.899Z",
+      "finalUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23PLATELET%23Calibrator_7011_20180201.pdf",
+      "retrievedAtUtc": "2026-12-04T17:31:22.645Z",
+      "sha256": "7ea4c11d522c673f04e052da5cc33f84d1a86c51ebac5e32b02fa9549dcfc05f",
+      "bytes": 125850,
+      "pageCount": 2,
+      "textPages": 2,
+      "referenceWitnesses": [
+        {
+          "ref": "7011",
+          "tokenPages": [
+            1
+          ],
+          "labelCandidatePages": []
+        }
+      ]
+    },
+    {
+      "requestedUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23PLATELET%23Gp%23Screen_7008_20170401.pdf",
+      "refs": [
+        "7008"
+      ],
+      "status": "original_pdf_parsed",
+      "attemptedAtUtc": "2026-12-04T17:31:23.431Z",
+      "finalUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23PLATELET%23Gp%23Screen_7008_20170401.pdf",
+      "retrievedAtUtc": "2026-12-04T17:31:24.182Z",
+      "sha256": "03ff65b0f00f326a436bf383ca6d895c7a9f5d344bb2acb6f860700f5a3b02e5",
+      "bytes": 128780,
+      "pageCount": 2,
+      "textPages": 2,
+      "referenceWitnesses": [
+        {
+          "ref": "7008",
+          "tokenPages": [
+            1
+          ],
+          "labelCandidatePages": []
+        }
+      ]
+    },
+    {
+      "requestedUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23PLT%23Gp%23Receptors_7004_20181201.pdf",
+      "refs": [
+        "7004"
+      ],
+      "status": "original_pdf_parsed",
+      "attemptedAtUtc": "2026-12-04T17:31:24.967Z",
+      "finalUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23PLT%23Gp%23Receptors_7004_20181201.pdf",
+      "retrievedAtUtc": "2026-12-04T17:31:25.827Z",
+      "sha256": "322fe4efecf020875d446f9acb6b087b59144c3b64cefa2bf0d4f2b2afcfdc50",
+      "bytes": 193980,
+      "pageCount": 3,
+      "textPages": 3,
+      "referenceWitnesses": [
+        {
+          "ref": "7004",
+          "tokenPages": [
+            1
+          ],
+          "labelCandidatePages": []
+        }
+      ]
+    },
+    {
+      "requestedUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23PLT%23VASP%23P2Y12_7014_20150301.pdf",
+      "refs": [
+        "7014"
+      ],
+      "status": "original_pdf_parsed",
+      "attemptedAtUtc": "2026-12-04T17:31:26.617Z",
+      "finalUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23PLT%23VASP%23P2Y12_7014_20150301.pdf",
+      "retrievedAtUtc": "2026-12-04T17:31:27.304Z",
+      "sha256": "8e404d36793c42c7718c3133c68fc35e5e4e3f20295ca407f1262d29c99f2f27",
+      "bytes": 179463,
+      "pageCount": 3,
+      "textPages": 3,
+      "referenceWitnesses": [
+        {
+          "ref": "7014",
+          "tokenPages": [
+            1
+          ],
+          "labelCandidatePages": []
+        }
+      ]
+    },
+    {
+      "requestedUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23REDQUANT%23PNH_7301_20181201.pdf",
+      "refs": [
+        "7301"
+      ],
+      "status": "original_pdf_parsed",
+      "attemptedAtUtc": "2026-12-04T17:31:28.086Z",
+      "finalUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23REDQUANT%23PNH_7301_20181201.pdf",
+      "retrievedAtUtc": "2026-12-04T17:31:28.815Z",
+      "sha256": "fb7df7bc52264a40a6e070f949a7e919e75cd4453e5026180811e6f2bf0b0c04",
+      "bytes": 152563,
+      "pageCount": 3,
+      "textPages": 3,
+      "referenceWitnesses": [
+        {
+          "ref": "7301",
+          "tokenPages": [
+            1
+          ],
+          "labelCandidatePages": []
+        }
+      ]
+    },
+    {
+      "requestedUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package_insert_HUMAN_IgG_Calibrator_CP010_20160301.pdf",
+      "refs": [
+        "CP010"
+      ],
+      "status": "original_pdf_parsed",
+      "attemptedAtUtc": "2026-12-04T17:31:29.600Z",
+      "finalUrl": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package_insert_HUMAN_IgG_Calibrator_CP010_20160301.pdf",
+      "retrievedAtUtc": "2026-12-04T17:31:30.184Z",
+      "sha256": "f879664d94692f152f6a0e851a9db87a51c366c58cb483b3c5a400587088d566",
+      "bytes": 69621,
+      "pageCount": 2,
+      "textPages": 2,
+      "referenceWitnesses": [
+        {
+          "ref": "CP010",
+          "tokenPages": [
+            1
+          ],
+          "labelCandidatePages": []
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "requestedDocuments": 20,
+    "attempted": 20,
+    "originalPdfs": 20,
+    "parsedPdfs": 20,
+    "distinctOriginalHashes": 19,
+    "documentReferenceTokenPairs": 20,
+    "labelCandidatePairs": 0,
+    "unattempted": 0,
+    "runtimeAdmissions": 0
+  },
+  "finishedAtUtc": "2026-12-04T17:31:30.210Z",
+  "stopReason": "cohort_attempted"
+}

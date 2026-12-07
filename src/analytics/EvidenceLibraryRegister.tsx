@@ -2,7 +2,9 @@ import {useEffect,useId,useLayoutEffect,useMemo,useRef,type MouseEvent} from 're
 import {parseRoute,type Claim,type Release,type Route} from '../model';
 import {evidenceJurisdictionOptions} from '../evidence-jurisdiction-options';
 import {partnerLeadCoverageFor,partnerLeadReceiptHref} from '../partner-lead-evidence';
-import {AnalyticalTable,useAnalyticalHash,type AnalyticalColumn,type AnalyticalRow} from './AnalyticalTable';
+import {EvidenceRepositoryScopeControls} from './EvidenceRepositoryScopeControls';
+import {evidenceRepositoryReceipt,hasEvidenceRepositoryScope,readEvidenceRepositoryScope} from './evidence-repository-scope';
+import {AnalyticalTable,type AnalyticalColumn,type AnalyticalRow} from './AnalyticalTable';
 import {canonicalFindingRows,canonicalSourceRows,evidenceCoverageFacets,evidenceCoverageJourney,evidenceCoverageOwner,evidenceFindingColumns,evidenceFindingFacets,evidenceSourceColumns,evidenceSourceFacets,evidenceViewHref,evidenceViews,heldEvidenceRows,
   readEvidenceView,readSelectedLead,type EvidenceView} from './evidence-register';
 import {readSelectedCoverageGap,sourceCoverageGapLimit,sourceCoverageGapRows,sourceCoverageGaps} from './source-coverage-gaps';
@@ -26,24 +28,29 @@ const titles:Record<EvidenceView,string>={published:'Published findings',sources
 const noRows:readonly AnalyticalRow[]=[];
 const coverageOpenerKey='tradeEvidenceCoverageOpener';
 let coverageSequence=0;
-const publicContext=(route:Route)=>({page:route.page,evidenceJurisdiction:route.jurisdiction||null,pageSearchApplied:!!route.q});
+const publicContext=(route:Route,hash='')=>{
+  const filters=evidenceRepositoryReceipt(hash);
+  return {page:route.page,evidenceJurisdiction:route.jurisdiction||null,pageSearchApplied:!!route.q,
+    ...filters};
+};
 
-export function CanonicalFindingRegister({release,route,visible,geography,scopedRows}:Props&{scopedRows?:readonly AnalyticalRow[]}){
+export function CanonicalFindingRegister({release,route,visible,geography,scopedRows,exportHash}:Props&{scopedRows?:readonly AnalyticalRow[];exportHash?:string}){
   if(route.record)return null;
-  return <AnalyticalTable wideMobileSort={route.page==='organization'} id="published-evidence" title="Published findings" rows={scopedRows??canonicalFindingRows(release,route,visible,geography)}
+  return <AnalyticalTable wideMobileSort={route.page==='organization'} id="published-evidence" title="Published findings" exportHash={exportHash} rows={scopedRows??canonicalFindingRows(release,route,visible,geography)}
     columns={evidenceFindingColumns} facets={evidenceFindingFacets} scope={{cohort:'canonical',grain:'One row per published finding',
-      releaseId:release.releaseId,context:publicContext(route),
-      limit:'Page filters define the input. Table controls refine this view and its own export only; they do not change the legacy download or imply a product or entity count.'}}/>;
+      releaseId:release.releaseId,context:publicContext(route,exportHash),
+      limit:route.page==='evidence'?'Published evidence filters define the input. Table controls change only this table export, not the separate finding download.':
+        'Page filters define the input. Table controls refine this view and its own export only; they do not change the legacy download or imply a product or entity count.'}}/>;
 }
 
 const separatedNumber=(count:number)=>count.toLocaleString('en-US');
 
-function EvidenceCoverageOverview({release,visible,route,uid}:Props&{uid:string}){
+function EvidenceCoverageOverview({release,visible,route,uid,repositoryFiltered}:Props&{uid:string;repositoryFiltered:boolean}){
   const linkedSourceIds=new Set(visible.map(row=>row.sourceId));
   const sources=release.sources.filter(source=>linkedSourceIds.has(source.id));
   const originals=sources.filter(source=>source.accessMethod==='original-bytes').length;
   const assessed=sourceCoverageGaps.filter(gap=>gap.recordsAssessed!==null).length;
-  const scoped=!!(route.q||route.jurisdiction);
+  const scoped=repositoryFiltered||!!(route.q||route.jurisdiction);
   return <>
     <header className="evidence-workspace-title">
       <p>Stago Global Regulatory Intelligence</p>
@@ -53,7 +60,7 @@ function EvidenceCoverageOverview({release,visible,route,uid}:Props&{uid:string}
     <div className="evidence-coverage-layout">
       <section className="evidence-workspace-panel" aria-labelledby={uid+'-measured'}>
         <h3 id={uid+'-measured'}>Measured source coverage</h3>
-        <p>{scoped?'Published counts follow your evidence search and issuer jurisdiction.':'Published counts use the verified release.'} Table filters only refine the repository below.</p>
+        <p>{scoped?'Published counts follow your search, evidence jurisdiction, record dates and source access.':'Published counts use the verified release.'} Table filters only refine the repository below.</p>
         <dl className="evidence-coverage-cards">
           <div>
             <dt>Published findings</dt>
@@ -91,16 +98,17 @@ function EvidenceCoverageOverview({release,visible,route,uid}:Props&{uid:string}
   </>;
 }
 
-export function EvidenceLibraryRegister({release,route,visible}:Props){
-  const hash=useAnalyticalHash();
+export function EvidenceLibraryRegister({release,route,visible,selectedHash}:Props&{selectedHash:string}){
+  const hash=selectedHash;
   const uid=useId();
   const focus=useRef<HTMLElement>(null);
   const mode=readEvidenceView(hash);
+  const repositoryScope=readEvidenceRepositoryScope(hash);
   const jurisdictions=useMemo(()=>evidenceJurisdictionOptions(release.claims.map(c=>c.jurisdiction),'evidence','').published,[release]);
   const owner=evidenceCoverageOwner(hash,jurisdictions);
   const owningTable=mode==='published'||mode==='sources'?mode:owner;
-  const publishedRows=useMemo(()=>owningTable==='published'?canonicalFindingRows(release,route,visible):
-    owningTable==='sources'?canonicalSourceRows(release,route,visible):noRows,[owningTable,release,route,visible]);
+  const publishedRows=useMemo(()=>owningTable==='published'?canonicalFindingRows(release,route,visible,'',hash):
+    owningTable==='sources'?canonicalSourceRows(release,route,visible,hash):noRows,[owningTable,release,route,visible,hash]);
   const coverageJourney=useMemo(()=>{
     // A hash notification can arrive before the shared page scope updates.
     // Never derive a destination's applied facets from the previous page rows.
@@ -155,7 +163,7 @@ export function EvidenceLibraryRegister({release,route,visible}:Props){
   },[mode,activeDetailId]);
   if(route.page!=='evidence'||route.record)return null;
   return <section className="evidence-workspace" aria-labelledby={uid+'-workspace'}>
-    <EvidenceCoverageOverview release={release} route={route} visible={visible} uid={uid}/>
+    <EvidenceCoverageOverview release={release} route={route} visible={visible} uid={uid} repositoryFiltered={!repositoryScope||hasEvidenceRepositoryScope(repositoryScope)}/>
     <section className="evidence-analytics evidence-workspace-panel" aria-label="Evidence registers">
     <header className="evidence-repository-title">
       <h3>Evidence Repository</h3>
@@ -165,6 +173,7 @@ export function EvidenceLibraryRegister({release,route,visible}:Props){
       {evidenceViews.map(view=><a key={view} href={hrefFor(view)}
         aria-current={view===mode?'page':undefined}>{titles[view]}</a>)}
     </nav>
+    {(!repositoryScope||mode==='published'||mode==='sources')&&<EvidenceRepositoryScopeControls scope={repositoryScope}/>}
     {coverageJourney&&<aside className="evidence-coverage-journey" aria-label="Evidence and coverage shortcut">
       <p id={uid+'-coverage-journey'} aria-live="polite">{coverageJourney.action==='inspect'
         ?'See the sources included in this fixed review, what was checked, and what still needs evidence. Your applied evidence filters are kept for your return; they do not filter the review.'
@@ -174,11 +183,11 @@ export function EvidenceLibraryRegister({release,route,visible}:Props){
         ?'Check source coverage gaps'
         :coverageJourney.owner==='sources'?'Return to published source records':'Return to published findings'}</a>
     </aside>}
-    {mode==='published'&&<CanonicalFindingRegister release={release} route={route} visible={visible} scopedRows={publishedRows}/>}
-    {mode==='sources'&&<AnalyticalTable id="evidence-sources" title="Published source records" rows={publishedRows}
+    {mode==='published'&&repositoryScope&&<CanonicalFindingRegister release={release} route={route} visible={visible} scopedRows={publishedRows} exportHash={selectedHash}/>}
+    {mode==='sources'&&repositoryScope&&<AnalyticalTable id="evidence-sources" title="Published source records" exportHash={selectedHash} rows={publishedRows}
       columns={evidenceSourceColumns} facets={evidenceSourceFacets} scope={{cohort:'canonical',grain:'One row per source in the qualifying published findings',
-        releaseId:release.releaseId,context:publicContext(route),
-        limit:'Linked finding counts use the page scope before source-table filters. A source row opens one qualifying finding with in-app publisher, source location and provenance.'}}/>}
+        releaseId:release.releaseId,context:publicContext(route,hash),
+        limit:'Linked finding counts follow the published repository filters before source-table filters. A source row opens one qualifying finding with in-app publisher, source location and provenance.'}}/>}
     {mode==='held'&&!cohort&&<p className="analytical-empty">This fixed six-lead review cannot be filtered by evidence jurisdiction or page search. Clear those page filters to inspect its supporting observations; no count is inferred for your selection.</p>}
     {mode==='held'&&cohort&&<AnalyticalTable id="evidence-held" title="Held role leads" rows={heldEvidenceRows(route)} columns={heldColumns}
       scope={{cohort:'candidate',grain:'One row per reviewed role lead',releaseId:release.releaseId,

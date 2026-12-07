@@ -1,0 +1,35 @@
+name: P0 BioCytex kit original documents
+on:
+  workflow_dispatch:
+  push:
+    branches: [pharm3r/p0-biocytex-kit-original-documents-20261204]
+    paths: ['docs/audits/biocytex-kit-document-request-2026-12-04.json']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 scripts/test-biocytex-kit-documents.py
+      - run: |
+          if ! command -v pdfinfo || ! command -v pdftotext; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils; fi
+          python3 scripts/capture-biocytex-kit-documents.py --output original-evidence/biocytex-kit-document-receipt.json
+          python3 scripts/capture-biocytex-kit-documents.py --validate-receipt original-evidence/biocytex-kit-document-receipt.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: biocytex-kit-document-minimized-receipt
+          path: original-evidence/biocytex-kit-document-receipt.json
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: biocytex-kit-document-NONFINAL-checkpoint
+          path: original-evidence/biocytex-kit-document-receipt.json
+          if-no-files-found: warn
+          retention-days: 14

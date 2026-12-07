@@ -18,8 +18,13 @@ const overviewLayout:Record<NetworkGroup,readonly [number,number]>={
   catalogue:[150,38],udi:[246,55],international:[251,142],documents:[246,231],
   applications:[150,261],trade:[54,231],facilities:[49,142],listings:[54,55],materials:[150,145],
 };
-const center=(id:NetworkGroup,overview=false)=>{
-  if(overview){const [x,y]=overviewLayout[id];return {x,y};}
+const fullLayout:Record<NetworkGroup,readonly [number,number]>={
+  udi:[48,56],catalogue:[150,43],documents:[252,60],
+  listings:[48,146],applications:[150,153],materials:[252,155],
+  facilities:[48,244],trade:[150,250],international:[252,244],
+};
+const center=(id:NetworkGroup,overview=false,full=false)=>{
+  if(overview||full){const [x,y]=(overview?overviewLayout:fullLayout)[id];return {x,y};}
   const i=networkGroups.findIndex(g=>g[0]===id);
   return {x:50+100*(i%3),y:50+100*Math.floor(i/3)};
 };
@@ -112,28 +117,46 @@ function NetworkBrowser({release,route,heading,hash,fullCanvas,overview,investig
   const [offset,setOffset]=useState(0);
   const [selected,setSelected]=useState('');
   const [layer,setLayer]=useState<LinkKind|''>('');
+  const [materialPaths,setMaterialPaths]=useState(false);
   const [zoom,setZoom]=useState(100);
   const [expanded,setExpanded]=useState(false);
   const canvas=useRef<HTMLDivElement>(null);
   const browserTitle=useRef<HTMLHeadingElement>(null);
-  const layers=useMemo(()=>[...new Set(scope.edges.map(edge=>edge.kind))].sort(),[scope]);
+  const graphEdges=useMemo(()=>{
+    if(!fullCanvas||!materialPaths)return scope.edges;
+    // Preserve a decision-document link only if the exact review has a
+    // documented material observation in scope; groups do not imply paths.
+    const reviews=new Set(scope.edges.filter(edge=>edge.kind==='review-historical-material').map(edge=>edge.from));
+    return scope.edges.filter(edge=>edge.kind==='ref-indexed-material'||edge.kind==='review-historical-material'||
+      (edge.kind==='application-reviewed-document'&&reviews.has(edge.to)));
+  },[scope.edges,fullCanvas,materialPaths]);
+  const layers=useMemo(()=>[...new Set(graphEdges.map(edge=>edge.kind))].sort(),[graphEdges]);
   const visibleLayer=layers.includes(layer as LinkKind)?layer:'';
   const renderedGraph=useMemo(()=>{
-    if(!fullCanvas||!visibleLayer)return {connections:scope.connections,count:scope.edges.length};
+    if(!fullCanvas||(!materialPaths&&!visibleLayer))return {connections:scope.connections,count:scope.edges.length};
     const endpointGroups=new Map(scope.nodes.map(n=>[n.id,nodeGroup[n.kind]]));
     const byGroup=new Map<string,{from:NetworkGroup;to:NetworkGroup;count:number}>();
     let count=0;
-    for(const edge of scope.edges){
-      if(edge.kind!==visibleLayer)continue;
+    for(const edge of graphEdges){
+      if(visibleLayer&&edge.kind!==visibleLayer)continue;
       const [from,to]=[endpointGroups.get(edge.from)!,endpointGroups.get(edge.to)!].sort() as [NetworkGroup,NetworkGroup];
       const key=from+':'+to;
       const bundle=byGroup.get(key)??{from,to,count:0};
       bundle.count++;count++;byGroup.set(key,bundle);
     }
     return {connections:[...byGroup.values()],count};
-  },[scope,fullCanvas,visibleLayer]);
-  const resetCanvas=()=>{setLayer('');setZoom(100);setExpanded(false);canvas.current?.scrollTo({left:0,top:0});};
+  },[scope,fullCanvas,visibleLayer,materialPaths,graphEdges]);
+  const resetCanvas=()=>{setLayer('');setMaterialPaths(false);setZoom(100);setExpanded(false);canvas.current?.scrollTo({left:0,top:0});};
   const active=scope.buckets.get(group)!.length?group:networkGroups.find(([id])=>scope.buckets.get(id)!.length)?.[0]??group;
+  const preview=useMemo(()=>{
+    if(!fullCanvas)return null;
+    const byId=new Map(scope.nodes.map(n=>[n.id,n]));
+    const candidates=graphEdges.filter(edge=>
+      (!visibleLayer||edge.kind===visibleLayer)&&
+      (nodeGroup[byId.get(edge.from)!.kind]===active||nodeGroup[byId.get(edge.to)!.kind]===active));
+    const edge=candidates.find(edge=>edge.kind==='review-historical-material')??candidates[0];
+    return edge?{kind:edge.kind,from:byId.get(edge.from)!,to:byId.get(edge.to)!}:null;
+  },[active,fullCanvas,graphEdges,scope.nodes,visibleLayer]);
   const records=scope.buckets.get(active)!.filter(n=>[n.identifier,n.label,n.asFiledParty??''].some(s=>s.toLowerCase().includes(search.trim().toLowerCase())));
   const start=Math.min(offset,Math.max(0,Math.floor((records.length-1)/pageSize)*pageSize));
   const page=records.slice(start,start+pageSize);
@@ -180,30 +203,20 @@ function NetworkBrowser({release,route,heading,hash,fullCanvas,overview,investig
       {!n.href&&!dossier&&<span>No separate source record verified.</span>}</div>;
   };
   return <section ref={workspace} className={'pn-workspace'+(fullCanvas?' pn-full':'')} aria-label={fullCanvas?'Explore the Stago evidence network':undefined} aria-labelledby={fullCanvas?undefined:heading}>
-    <header className="pn-heading"><div><p className="pn-kicker">Connected product intelligence</p><h3 id={heading}>{fullCanvas?'Explore documented connections':'Explore the Stago evidence network'}</h3>
-      <p>{fullCanvas?(investigationGraph?'Pick a group to see the evidence behind its links. Exact source readers open in their own scope; Back restores this investigation.':'Pick a group to see the evidence behind its links.'):'Choose a record type, then a record, to see how it connects to other evidence. Follow the links to the full source details.'}</p></div>
-      {!fullCanvas&&!overview&&<a className="pn-primary" href={preserveInvestigationScope(hash,routeHref({page:'regulation',q:'',jurisdiction:'',record:''}))??hash}>Investigate regulatory exposure</a>}</header>
-    <div className="pn-summary" aria-live="polite"><strong>{number(scope.nodes.length)} evidence {scope.nodes.length===1?'node':'nodes'}</strong><span>{number(scope.edges.length)} documented {scope.edges.length===1?'link':'links'}</span><span>{route.jurisdiction?'Source jurisdiction: '+route.jurisdiction:'All source jurisdictions'}{route.q?' · search matches and direct neighbors':''}{investigationGraph?' · within the investigation selection':''}</span></div>
+    {!fullCanvas&&<><header className="pn-heading"><div><p className="pn-kicker">Connected product intelligence</p><h3 id={heading}>Explore the Stago evidence network</h3>
+      <p>Choose a record type, then a record, to see how it connects to other evidence. Follow the links to the full source details.</p></div>
+      {!overview&&<a className="pn-primary" href={preserveInvestigationScope(hash,routeHref({page:'regulation',q:'',jurisdiction:'',record:''}))??hash}>Investigate regulatory exposure</a>}</header>
+      <ScopeSummary nodes={scope.nodes.length} links={scope.edges.length} route={route} scoped={!!investigationGraph}/></>}
     {!fullCanvas&&!overview&&<p className="pn-note">These are source records and reference dossiers, not a count of unique products. Lines show existing documented connections only; a missing line is not proof that no relationship exists.</p>}
     <div className="pn-layout">
       <NetworkGraphViewport enabled={fullCanvas} hash={hash} canvas={canvas} onBrowse={()=>browserTitle.current?.focus()}>
-      {browse=><div className={'pn-map'+(overview?' pn-overview-map':'')}>
-        <div ref={canvas} className={fullCanvas?'pn-canvas-frame':undefined}
-          role={fullCanvas?'region':undefined} aria-label={fullCanvas?'Evidence group diagram':undefined} tabIndex={fullCanvas?0:undefined}>
-        <div className={fullCanvas?'pn-canvas-board'+(expanded?' pn-canvas-expanded':''):undefined} style={fullCanvas?{width:zoom+'%'}:undefined}>
-        <svg viewBox="0 0 300 300" preserveAspectRatio="none" className="pn-lines" aria-hidden="true" focusable="false">
-          {renderedGraph.connections.filter(e=>e.from!==e.to).map(e=>{
-            const a=center(e.from,overview),b=center(e.to,overview),highlight=e.from===active||e.to===active;
-            return <line key={e.from+':'+e.to} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={highlight?'#197e72':'#9db4b7'} strokeWidth={Math.min(3.5,0.7+Math.log10(e.count+1))} strokeOpacity={highlight?0.9:0.55}/>;
-          })}
-        </svg>
-        <div className="pn-clusters" aria-label="Evidence record types">{networkGroups.map(([id,label])=>{
-          const count=scope.buckets.get(id)!.length;
-          const position=overview?center(id,true):null;
-          return <button key={id} type="button" className={'pn-node pn-'+id} style={position?{left:position.x/3+'%',top:position.y/3+'%'}:undefined} aria-pressed={active===id} disabled={!count} onClick={()=>choose(id)}><strong>{number(count)}</strong><span>{label}</span></button>;
-        })}</div>
-        </div></div>
-        {fullCanvas&&<div className="pn-canvas-tools" aria-label="Graph controls">
+      {(browse,launch)=><div className={'pn-map'+(overview?' pn-overview-map':'')}>
+        {fullCanvas&&<div className="pn-canvas-tools" role="group" aria-label="Graph controls">
+          <div className="pn-graph-views" role="group" aria-label="Graph view">
+            <button type="button" aria-label="All connections" aria-pressed={!materialPaths} onClick={()=>{setMaterialPaths(false);setLayer('');}}>All connections</button>
+            <button type="button" aria-label="Material pathways" aria-pressed={materialPaths} onClick={()=>{setMaterialPaths(true);setLayer('');choose('materials');}}>Material pathways</button>
+          </div>
+          {launch}
           <div className="pn-layer-control"><label htmlFor={heading+'-layer'}>Connection layer</label>
             <select id={heading+'-layer'} value={visibleLayer} onChange={e=>setLayer(e.currentTarget.value as LinkKind|'')}>
               <option value="">All documented links</option>{layers.map(kind=><option key={kind} value={kind}>{linkLabels[kind]}</option>)}
@@ -213,16 +226,41 @@ function NetworkBrowser({release,route,heading,hash,fullCanvas,overview,investig
             <button type="button" aria-label="Zoom out knowledge graph" disabled={zoom===100} onClick={()=>setZoom(v=>v-25)}>−</button>
             <span aria-live="polite">{zoom}%</span>
             <button type="button" aria-label="Zoom in knowledge graph" disabled={zoom===175} onClick={()=>setZoom(v=>v+25)}>+</button>
-            <button type="button" aria-pressed={expanded} onClick={()=>setExpanded(v=>!v)}>{expanded?'Standard size':'Expand canvas'}</button>
-            <button type="button" onClick={resetCanvas}>Reset canvas</button>
           </div>
         </div>}
-        {fullCanvas?<div className="pn-canvas-legend">
-          <div><strong aria-live="polite">{number(renderedGraph.count)} documented links in this layer</strong><p>Thicker lines mean more links between groups. Links within a group appear in its record details. Zoom and use the scroll area or arrow keys to pan.</p></div>
-          <button type="button" onClick={browse}>Browse records in a table</button>
-        </div>:<p className="pn-note">{overview&&'These are source records and reference dossiers, not unique products. '}Lines join record categories only when a source-backed link exists. Thicker lines represent more links; internal links within a category remain in the record details.</p>}
+        <div ref={canvas} className={fullCanvas?'pn-canvas-frame':undefined}
+          role={fullCanvas?'region':undefined} aria-label={fullCanvas?'Evidence group diagram':undefined} tabIndex={fullCanvas?0:undefined}>
+        <div className={fullCanvas?'pn-canvas-board'+(expanded?' pn-canvas-expanded':''):undefined} style={fullCanvas?{width:zoom+'%'}:undefined}>
+        <svg viewBox="0 0 300 300" preserveAspectRatio="none" className="pn-lines" aria-hidden="true" focusable="false">
+          {renderedGraph.connections.filter(e=>e.from!==e.to).map(e=>{
+            const a=center(e.from,overview,fullCanvas),b=center(e.to,overview,fullCanvas),highlight=e.from===active||e.to===active;
+            return <line key={e.from+':'+e.to} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={fullCanvas?(highlight?'#2870a5':'#607a9a'):(highlight?'#197e72':'#9db4b7')} vectorEffect={fullCanvas?'non-scaling-stroke':undefined} strokeWidth={Math.min(3.5,0.7+Math.log10(e.count+1))} strokeOpacity={highlight?0.9:0.55}/>;
+          })}
+        </svg>
+        <div className="pn-clusters" aria-label="Evidence record types">{networkGroups.map(([id,label])=>{
+          const count=scope.buckets.get(id)!.length;
+          const position=overview||fullCanvas?center(id,overview,fullCanvas):null;
+          const linked=fullCanvas&&renderedGraph.connections.some(edge=>edge.from!==edge.to&&(edge.from===id||edge.to===id));
+          return <button key={id} type="button" className={'pn-node pn-'+id} style={position?{left:position.x/3+'%',top:position.y/3+'%'}:undefined} data-connected={fullCanvas?linked:undefined} aria-pressed={active===id} disabled={!count} onClick={()=>choose(id)}>{fullCanvas?<><span className="pn-node-marker" aria-hidden="true"/><span className="pn-node-copy">{label}<small>{number(count)} {count===1?'record':'records'}</small></span></>:<><strong>{number(count)}</strong><span>{label}</span></>}</button>;
+        })}</div>
+        </div></div>
+        {fullCanvas?<><aside className="pn-link-preview" aria-label="Example connection">
+          <div aria-live="polite"><strong>Example connection: {groupName(active)}</strong>
+            {preview?<><p><b>{preview.from.label}</b> <span aria-label="linked to">↔</span> <b>{preview.to.label}</b></p><p>{relationshipMeaning[preview.kind][0]} {relationshipMeaning[preview.kind][1]}</p></>:
+              <p>No documented connection for this group in the current layer and evidence scope.</p>}
+          </div>
+          {preview&&<button type="button" onClick={()=>{choose(active,nodeGroup[preview.from.kind]===active?preview.from.id:preview.to.id);browse();}}>Find this record in the table</button>}
+        </aside><div className="pn-canvas-legend">
+          <div><h3 id={heading}>Explore documented connections</h3><strong aria-live="polite">{number(renderedGraph.count)} documented links in this layer</strong><p>{materialPaths?'Material observations and linked source documents in this scope, not findings about current ingredients or regulatory requirements. ':'Thicker lines mean more links between groups. '}Dashed nodes have no links to other groups in this view. Zoom and use the scroll area or arrow keys to pan.</p></div>
+          <div className="pn-canvas-actions">
+            <button type="button" aria-pressed={expanded} onClick={()=>setExpanded(v=>!v)}>{expanded?'Standard size':'Expand canvas'}</button>
+            <button type="button" onClick={resetCanvas}>Reset canvas</button>
+            <button type="button" onClick={browse}>Browse records in a table</button>
+          </div>
+        </div></>:<p className="pn-note">{overview&&'These are source records and reference dossiers, not unique products. '}Lines join record categories only when a source-backed link exists. Thicker lines represent more links; internal links within a category remain in the record details.</p>}
       </div>}
       </NetworkGraphViewport>
+      {fullCanvas&&<ScopeSummary nodes={scope.nodes.length} links={scope.edges.length} route={route} scoped={!!investigationGraph}/>}
       <div className="pn-browser">
         <h4 ref={browserTitle} tabIndex={fullCanvas?-1:undefined}>{groupName(active)}</h4><p>{groupDescription(active)}</p>
         <label>Find within this record type<input type="search" value={search} onChange={e=>{setSearch(e.currentTarget.value);setOffset(0);setSelected('');}} placeholder="Name or identifier"/></label>
@@ -252,4 +290,8 @@ function NetworkBrowser({release,route,heading,hash,fullCanvas,overview,investig
       <a href={preserveInvestigationScope(hash,routeHref({page:'regulation',q:'',jurisdiction:'',record:''}))??hash}>Investigate regulatory exposure</a></aside>}
     <footer className="pn-footer">Product 360 connections are evidence relationships, not a regulatory determination. For historical reagent composition and jurisdiction-specific source research, open Regulatory exposure.</footer>
   </section>;
+}
+
+function ScopeSummary({nodes,links,route,scoped=false}:{nodes:number;links:number;route:NetworkFilters;scoped?:boolean}){
+  return <div className="pn-summary" aria-live="polite"><strong>{number(nodes)} evidence {nodes===1?'node':'nodes'}</strong><span>{number(links)} documented {links===1?'link':'links'}</span><span>{route.jurisdiction?'Source jurisdiction: '+route.jurisdiction:'All source jurisdictions'}{route.q?' · search matches and direct neighbors':''}{scoped?' · within the investigation selection':''}</span></div>;
 }

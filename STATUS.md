@@ -1,5 +1,9 @@
 # Current status — 2026-12-03 commercial integration
 
+## December 4, 20:53 UTC — BioCytex original kit receipt integrated (source only)
+
+[#488](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/488) merged at `4256b76515878d9a236850ac53ad3917b3740b33`; exact reviewed head `c99d2e9c4a1e0f5e8dd58c365bbbe8ab0511213d` and Quality 47394528497 passed. Independent artifact integrity and exact Git blob checks completed. 20 publisher original PDF URLs, 19 unique original fingerprints; no document rehosting, runtime product/material admission or public release claim. Post-merge main Quality [47423070484](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47423070484) (in_progress). [#491](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/491) separately captured all remaining 99 pinned URLs; exact receipt/CI/review pending integration. Active gates and limitations are recorded in [NEXT_PHASE_STATUS.md](NEXT_PHASE_STATUS.md).
+
 ## December 4, 17:56 UTC — Full-screen Network and compact reporting map verified live
 
 [Global Network](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/global-network) now offers a full-screen view of the same canvas. It retains the selected layer, zoom and pan; Escape returns keyboard focus and the table shortcut focuses existing records. The [historical FDA reporting map](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/trade) keeps its shared filter and controls in a shallower phone panel, with unchanged desktop frame. Independent actual Chromium at 320/1440 verified both behaviors and domestic no-arc classification. Reported origins are not shipments or operating sites; no data admissions or new product identities.

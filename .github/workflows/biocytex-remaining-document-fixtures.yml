@@ -1,0 +1,16 @@
+name: BioCytex remaining document fixtures
+on:
+  push:
+    branches: [pharm3r/p0-biocytex-remaining-original-documents-20261204]
+    paths: ['scripts/capture-biocytex-remaining-documents.py','scripts/test-biocytex-remaining-documents.py','.github/workflows/biocytex-remaining-document-fixtures.yml']
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 scripts/test-biocytex-kit-documents.py && python3 scripts/test-biocytex-remaining-documents.py

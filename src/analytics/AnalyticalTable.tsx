@@ -19,6 +19,7 @@ type Props = {
   facets?:readonly AnalyticalFacet[]; scope:AnalyticalScope;
   empty?:string;
   wideMobileSort?:boolean;
+  exportHash?:string;
 };
 const noFacets:readonly AnalyticalFacet[]=[];
 const scopeLabels={canonical:'Published evidence',supporting:'Supporting observations',candidate:'Unverified candidates',context:'Context only'};
@@ -29,7 +30,7 @@ function download(filename:string,bytes:string,type:string){
   window.setTimeout(()=>URL.revokeObjectURL(url),15_000);
 }
 
-export function AnalyticalTable({id,title,rows,columns,scope,facets=noFacets,empty,wideMobileSort}:Props){
+export function AnalyticalTable({id,title,rows,columns,scope,facets=noFacets,empty,wideMobileSort,exportHash}:Props){
   const uid=useId();
   const observedHash=useAnalyticalHash();
   const [pendingHash,setPendingHash]=useState('');
@@ -56,6 +57,8 @@ export function AnalyticalTable({id,title,rows,columns,scope,facets=noFacets,emp
   };
   const reset=()=>patch({search:'',filters:{},sort:null,page:1,pageSize:25,visible:defaultColumns(columns)});
   const exportRows=(format:'csv'|'json')=>{
+    // Evidence's page-wide selection must not export a stale table while a new hash is settling.
+    if(exportHash!==undefined&&(exportHash!==getHash()||hash!==getHash()))return;
     const data=analyticalExport(id,scope,view,shown,selection.filtered);
     const filename=id+'-'+scope.cohort+'-'+scope.releaseId+'.'+format;
     download(filename,format==='csv'?analyticalCsv(data):JSON.stringify(data,null,2)+'\n',

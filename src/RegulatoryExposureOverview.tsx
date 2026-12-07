@@ -65,12 +65,17 @@ export function RegulatoryExposureOverview({release,relatedWorkspaces,scopedMate
     if(target&&current!==target)window.location.hash=target;
   };
   const previousSource=useRef<{materialId:string;sourceView:boolean}|null>(null);
+  const requestedMaterial=useRef<string|null>(null);
   useLayoutEffect(()=>{
     const previous=previousSource.current;
     previousSource.current={materialId,sourceView};
-    if(sourceView&&!previous?.sourceView)materialHeading.current?.focus();
+    if(requestedMaterial.current===currentHash&&materialId&&!sourceView){
+      requestedMaterial.current=null;materialHeading.current?.focus();
+    }else if(sourceView&&!previous?.sourceView)materialHeading.current?.focus();
     else if(previous?.sourceView&&previous.materialId===materialId&&!sourceView)sourceOpener.current?.focus();
-  },[materialId,sourceView]);
+    // Do not leave a delayed focus task that can steal the next keyboard action.
+    if(requestedMaterial.current!==null&&requestedMaterial.current!==currentHash)requestedMaterial.current=null;
+  },[currentHash,materialId,sourceView]);
   const [panel,setPanel]=useState<Panel>('gaps'),[jurisdiction,setJurisdiction]=useState(''),[family,setFamily]=useState(''),[status,setStatus]=useState('gap'),[priority,setPriority]=useState(false);
   const summary=useMemo(()=>exposureSummary(release,regulatorySourceRows),[release]);
   const selectedMaterial=summary.hardware.find(row=>row.id===materialId);
@@ -80,12 +85,13 @@ export function RegulatoryExposureOverview({release,relatedWorkspaces,scopedMate
     if(!summary.hardware.some(row=>row.id===key)&&!historicalFamily.some(row=>historicalKey(row)===key))return;
     const hash=materialHref(window.location.hash,key);
     if(!hash)return;
+    if(hash===window.location.hash){materialHeading.current?.focus();return;}
+    requestedMaterial.current=hash;
     const url=new URL(window.location.href);
     url.hash=hash;
     const oldURL=window.location.href;
     window.history.replaceState(window.history.state,'',url);
     window.dispatchEvent(new HashChangeEvent('hashchange',{oldURL,newURL:url.href}));
-    requestAnimationFrame(()=>materialHeading.current?.focus());
   };
   const scoped=useMemo(()=>filterExposureSources(regulatorySourceRows,jurisdiction,family,status,priority),[jurisdiction,family,status,priority]);
   const downloadQueue=(format:'json'|'csv')=>{

@@ -1,0 +1,40 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import request from '../docs/audits/biocytex-kit-document-request-2026-12-04.json' with {type:'json'};
+import pin from '../docs/audits/biocytex-kit-document-original-receipt-pin-2026-12-04.json' with {type:'json'};
+const raw=readFileSync(new URL('../docs/audits/biocytex-kit-document-original-receipt-2026-12-04.json',import.meta.url));
+const receipt=JSON.parse(raw);
+test('exact bounded BioCytex document receipt preserves source pins, denominator and held scope',()=>{
+ assert.equal(raw.length,pin.receiptBytes);
+ assert.equal(createHash('sha256').update(raw).digest('hex'),pin.receiptSha256);
+ assert.equal(createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex'),pin.receiptGitBlob);
+ assert.deepEqual(receipt.sourcePin,request.crosswalk);
+ assert.deepEqual(receipt.kitReceiptPin,request.kitReceipt);
+ assert.deepEqual(receipt.rows.map(r=>({url:r.requestedUrl,refs:r.refs})),request.documents);
+ assert.equal(receipt.rows.length,20);
+ assert.equal(new Set(receipt.rows.flatMap(r=>r.refs)).size,16);
+ assert.equal(new Set(receipt.rows.map(r=>r.sha256)).size,19);
+ const groups=new Map();
+ let preceding=Date.parse(receipt.startedAtUtc);
+ for(const r of receipt.rows){
+  assert.equal(r.status,'original_pdf_parsed');
+  assert.equal(r.requestedUrl,r.finalUrl);
+  const u=new URL(r.finalUrl);assert.equal(u.origin,'https://www.biocytex.com');
+  assert(!u.search&&!u.hash);
+  assert.match(r.sha256,/^[0-9a-f]{64}$/);assert(r.bytes>0&&r.bytes<=12*1024*1024);
+  assert(Date.parse(r.attemptedAtUtc)>=preceding);
+  assert(Date.parse(r.retrievedAtUtc)>=Date.parse(r.attemptedAtUtc));
+  preceding=Date.parse(r.retrievedAtUtc);
+  assert(preceding<=Date.parse(receipt.finishedAtUtc));
+  assert(r.pageCount>=1&&r.pageCount<=80);assert.equal(r.textPages,r.pageCount);
+  assert.deepEqual(r.referenceWitnesses,r.refs.map(ref=>({ref,tokenPages:[1],labelCandidatePages:[]})));
+  groups.set(r.sha256,[...(groups.get(r.sha256)??[]),r]);
+ }
+ const duplicate=[...groups.values()].filter(v=>v.length>1);
+ assert.equal(duplicate.length,1);assert.equal(duplicate[0].length,2);
+ assert(duplicate[0].every(r=>r.refs.length===1&&r.refs[0]==='CP010'));
+ assert.equal(duplicate[0][0].bytes,duplicate[0][1].bytes);
+ assert.deepEqual(receipt.summary,{requestedDocuments:20,attempted:20,originalPdfs:20,parsedPdfs:20,distinctOriginalHashes:19,documentReferenceTokenPairs:20,labelCandidatePairs:0,unattempted:0,runtimeAdmissions:0});
+});

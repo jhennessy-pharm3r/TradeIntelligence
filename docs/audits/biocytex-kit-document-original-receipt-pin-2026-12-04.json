@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "acquisitionCommit": "c18d978f5241bd489dc9279a45dcad10d6444412",
+  "run": 47387777512,
+  "artifact": 15868437370,
+  "zipBytes": 2750,
+  "zipSha256": "3f152aaace3c05f6061ec5e1c7ead1bd9abdd261e3075ea46a704a2ebb8767a8",
+  "zipCrc": "passed",
+  "receiptMember": "biocytex-kit-document-receipt.json",
+  "receiptBytes": 17282,
+  "receiptSha256": "7ec4ee1851c29fb31b8729ac741a11ff19af0d0d05ade97cf3564f838bb995d3",
+  "receiptGitBlob": "8d30f001c3c80af686c599901875838307003a48",
+  "scope": "20 original PDF responses and extracted reference token locators; 16 distinct kit reference strings, 19 distinct original digests, 0 strict label witnesses, 0 admitted records."
+}
