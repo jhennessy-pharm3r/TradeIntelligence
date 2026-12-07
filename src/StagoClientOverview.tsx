@@ -75,13 +75,15 @@ type Props={
   atlas?:ReactNode;networkHref:string;atlasHref:string;investigationGraph?:Product360Graph;
   onNetworkEntry?:MouseEventHandler<HTMLAnchorElement>;atlasEntryRef?:Ref<HTMLAnchorElement>;children?:ReactNode;
 };
+// Keep the full evidence-grain label available to assistive technology while
+// avoiding broken words in the three narrow mobile KPI columns.
 const smallMetric={
-  organization:['FDA establishment IDs','Filed address per ID, not a site'],
-  products:['Catalogue references','Distinct references, not products'],
-  trade:['FDA archive records','Archive rows, not shipments'],
-  partners:['External roles','A role is not company independence'],
-  regulation:['Rules that apply','No company assessment'],
-  evidence:['Public sources','Not total group coverage'],
+  organization:['FDA establishment IDs','FDA IDs','Filed IDs, not sites'],
+  products:['Catalogue references','Catalogue refs','Refs, not products'],
+  trade:['FDA archive records','FDA records','Rows, not shipments'],
+  partners:['External roles','External roles','Roles, not firms'],
+  regulation:['Rules that apply','Rules that apply','No firm assessment'],
+  evidence:['Public sources','Public sources','Not full coverage'],
 } as const;
 
 export function StagoClientOverview({release,route,visible,geography,networkHref,atlasHref,onNetworkEntry,atlasEntryRef,children,investigationGraph}:Props){
@@ -106,11 +108,11 @@ export function StagoClientOverview({release,route,visible,geography,networkHref
         <button className="sco-limit-link" type="button" onClick={showLimits}>Source notes</button></div></div>
       <ul>{model.decisionMetrics?.map(metric=><li key={metric.topic}>
         <a href={link(metric.href)}>
-          <span className="sco-metric-label sco-short-copy">{smallMetric[metric.topic][0]}</span><span className="sco-metric-label sco-full-copy">{metric.label}</span>
+          <span className="sco-metric-label sco-short-copy" aria-hidden="true">{smallMetric[metric.topic][1]}</span><span className="sco-mobile-a11y">{smallMetric[metric.topic][0]}</span><span className="sco-metric-label sco-full-copy">{metric.label}</span>
           <strong className={metric.value===null?'sco-unmeasured':undefined}>{metric.value===null?metric.status:metric.value.toLocaleString('en-US')}{metric.unit&&<> <small className="sco-full-copy">{metric.unit}</small></>}</strong>
           {metric.topic==='trade'&&metric.value!==null&&<span className="sco-trade-brief" aria-hidden="true">Upstream FDA records. Company shipments, ownership and refusal rates are not measured.</span>}
           <span className={'sco-metric-note'+(metric.topic==='trade'&&metric.value!==null?' sco-trade-full':'')}>{metric.note}</span>
-          <span aria-hidden="true" className="sco-short-copy sco-short-note">{metric.topic==='trade'&&metric.value===null?'No shipment volume':smallMetric[metric.topic][1]}</span>
+          <span aria-hidden="true" className="sco-short-copy sco-short-note">{metric.topic==='trade'&&metric.value===null?'No shipment volume':smallMetric[metric.topic][2]}</span>
         </a>
       </li>)}</ul>
     </section>}
