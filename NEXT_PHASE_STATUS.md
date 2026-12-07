@@ -3,7 +3,7 @@
 ## December 7 — Anti-Xa recall comparison in verification
 
 - [Reader and source audit #508](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/508) compares Health Canada RA-77769 with FDA event 97287. Three catalogue numbers match as printed, and existing AccessGUDID evidence links STA Satellite model 58104 to the DI the FDA prints. STA Satellite Max 59004 is named by Canada, not by the four reviewed FDA records. This is a limited comparison, not shipment evidence or a claim about other U.S. events.
-- Local model tests, validation, and production build passed; canonical findings and exports are unchanged. Exact hosted checks and independent review are pending. The verified public demo is still the Quantra release below.
+- Local model tests, validation, and production build passed; canonical findings and exports are unchanged. Exact independent review and PR Quality passed (676 Chromium and 13 targeted Firefox checks). The separate push run passed all Chromium checks, but one hosted Firefox map check could not initialize WebGL; one same-head rerun is pending. No reader deployment has been requested. The verified public demo is still the Quantra release below.
 
 ## December 7 — Quantra QPlus lot reader verified live
 
