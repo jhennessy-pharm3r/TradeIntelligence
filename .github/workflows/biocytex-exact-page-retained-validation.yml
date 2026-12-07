@@ -1,0 +1,27 @@
+name: P0 BioCytex retained receipt validation
+on:
+  push:
+    branches: [pharm3r/p0-biocytex-exact-page-witness-20261207]
+    paths:
+      - 'scripts/capture-biocytex-exact-page-witnesses.py'
+      - 'scripts/test-biocytex-exact-page-witnesses.py'
+      - 'docs/audits/biocytex-exact-page-witness-receipt-2026-12-07.json'
+      - '.github/workflows/biocytex-exact-page-retained-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 scripts/test-biocytex-exact-page-witnesses.py
+      - name: Verify the exact retained receipt without publisher retrieval
+        run: |
+          receipt=docs/audits/biocytex-exact-page-witness-receipt-2026-12-07.json
+          test "$(git hash-object "$receipt")" = 2c369979a93fc5f5f0787273217cadbc15d92253
+          echo '7577f2fe19fc1c9bdb153b5bb14206c340d91d09ba21d2e77f98f46a76bd4d12  docs/audits/biocytex-exact-page-witness-receipt-2026-12-07.json' | sha256sum -c -
+          python3 scripts/capture-biocytex-exact-page-witnesses.py --validate-receipt "$receipt"
