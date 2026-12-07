@@ -162,3 +162,15 @@
 .sco-network .pn-preview-disclosure{display:flex;align-items:center;flex-wrap:wrap;gap:7px 10px;font-size:.76rem;color:var(--sco-quiet)}
 .sco-network .pn-preview-disclosure button{border:1px solid #98bdbb;border-radius:6px;background:#fff;color:var(--sco-teal);font:650 .78rem/1.3 system-ui,sans-serif;min-height:32px;padding:5px 8px;cursor:pointer}
 .sco-network .pn-preview-disclosure button:focus-visible{outline:2px solid #197e72;outline-offset:2px}
+
+/* Keep the narrow Overview in document flow without sacrificing the graph's
+   node separation, map height, text size or disclosure target. */
+@media(max-width:520px){
+  .stago-client-overview{gap:8px}
+  .sco-visuals{gap:7px}
+  .sco-network .pn-workspace{padding-bottom:3px}
+  .sco-network .sco-visual-body{padding-bottom:6px}
+  .sco-network .pn-layout{gap:5px}
+  .sco-network .pn-preview-disclosure{row-gap:3px}
+  .sco-visuals .sco-card-head{row-gap:4px}
+}
