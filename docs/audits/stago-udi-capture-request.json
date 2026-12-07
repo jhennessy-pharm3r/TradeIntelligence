@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "priorRun": 47341107024,
+  "priorArtifact": 15845806245,
+  "priorReceiptSha256": "db01d6377f3e7b746f6732f5698e45b3c6e646bfa1036e9c93701d006ae0b35f",
+  "scope": "four corrected FDA cohorts and prior 29 unresolved NLM pairs only",
+  "maxSeconds": 720
+}

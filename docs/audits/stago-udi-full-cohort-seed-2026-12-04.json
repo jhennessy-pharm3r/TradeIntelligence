@@ -1,0 +1,2833 @@
+{
+  "schemaVersion": 1,
+  "scope": "Public upstream FDA UDI discovery cohort, not original verification, ownership, SKU equivalence or publication admission.",
+  "source": {
+    "repository": "jhennessy-pharm3r/ImportDemo",
+    "commit": "ea81fd570c6f4cadd8531dc827f17dcda5f76f5b",
+    "path": "data/stago/udi/catalogue.json",
+    "blob": "898478a0bdc1f3be8e65032d0774d90b9d8de1d4"
+  },
+  "rows": [
+    {
+      "ordinal": 1,
+      "di": "03607450009477",
+      "key": "39140ace-225f-4e9b-8de2-d3862f13b489",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "Asserachrom® D-Di",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "DAP"
+      ],
+      "submissions": [
+        {
+          "number": "K862156",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 2,
+      "di": "03607450009460",
+      "key": "5199663b-2f49-4dee-bb82-d3e77271f4f4",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "Asserachrom® Free Protein S",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGP"
+      ],
+      "submissions": [
+        {
+          "number": "K954017",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 3,
+      "di": "03607450006155",
+      "key": "d4083466-71fd-4fa1-a935-30d3f6d83f55",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "Asserachrom® HPIA",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "LCO"
+      ],
+      "submissions": [
+        {
+          "number": "K003767",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 4,
+      "di": "03607450009439",
+      "key": "c6dbf1e9-1ccb-4752-a67d-f76ed0e6246d",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "Asserachrom® IX:Ag",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGP"
+      ],
+      "submissions": [
+        {
+          "number": "K854312",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 5,
+      "di": "03607450009514",
+      "key": "97c1b734-598d-4861-99e6-f7f9d00a949c",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "Asserachrom® PF4",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "LCO"
+      ],
+      "submissions": [
+        {
+          "number": "K862774",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 6,
+      "di": "03607450009446",
+      "key": "5c1ffa99-efd9-42b1-a9b9-326c946cc53a",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "Asserachrom® Protein C",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "JLA"
+      ],
+      "submissions": [
+        {
+          "number": "K854016",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 7,
+      "di": "03607450009453",
+      "key": "789aaab5-3edd-45c9-8b39-aa6bb5fe58d3",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "Asserachrom® Total Protein S",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGP"
+      ],
+      "submissions": [
+        {
+          "number": "K954040",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 8,
+      "di": "03607450009422",
+      "key": "1d77c000-9df4-4b82-9fb4-31efe6d2adb5",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "Asserachrom® VWF:Ag",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGP"
+      ],
+      "submissions": [
+        {
+          "number": "K860371",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 9,
+      "di": "13607450005551",
+      "key": "55c476b0-5e83-4abd-ae41-355cfe276860",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "Asserachrom® Washing Solution",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "PPM"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 10,
+      "di": "03607450009484",
+      "key": "23b2719b-ee10-431c-8e3c-295cd54ded07",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "Asserachrom® tPA",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGP"
+      ],
+      "submissions": [
+        {
+          "number": "K971519",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 11,
+      "di": "03607450009507",
+      "key": "f7e23908-2b3f-44b5-80d1-f8695b5b8f12",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "Asserachrom® ß-TG",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "JBX"
+      ],
+      "submissions": [
+        {
+          "number": "K862775",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 12,
+      "di": "03607450000047",
+      "key": "25671578-699e-491f-8bb0-0eddaa3688eb",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "Coag.One server license",
+      "model": null,
+      "ref": "86765",
+      "codes": [
+        "JQP"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 13,
+      "di": "03607450867657",
+      "key": "9426bea3-7492-48c8-9f9d-a37a78e03b49",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "Coag.One server license",
+      "model": null,
+      "ref": "86765",
+      "codes": [
+        "JQP"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 14,
+      "di": "03607450004540",
+      "key": "865fa80d-738e-44e3-aa31-a29f1d0d54b3",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "D-Di Test®",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GHH"
+      ],
+      "submissions": [
+        {
+          "number": "K890399",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 15,
+      "di": "03607450008579",
+      "key": "feeba9b6-6d76-4ca5-a0d3-32e2704b307e",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "F.S. Test",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "JBN"
+      ],
+      "submissions": [
+        {
+          "number": "K854015",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 16,
+      "di": "03607450008876",
+      "key": "64ec3bc5-95be-4507-bb2f-e60bf9a39b7c",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "F.S. Test Unit",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "JBN"
+      ],
+      "submissions": [
+        {
+          "number": "K854015",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 17,
+      "di": "03607450005400",
+      "key": "9a7cfab7-6d31-400f-9727-812fd9b2cd0e",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "FDP Plasma",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "DAP"
+      ],
+      "submissions": [
+        {
+          "number": "K920943",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 18,
+      "di": "13607450005513",
+      "key": "952fad65-75f7-4a1b-a38f-78a818d29bef",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "FDP Plasma (Buffer)",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "DAP"
+      ],
+      "submissions": [
+        {
+          "number": "K920943",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 19,
+      "di": "13607450005414",
+      "key": "bb46e4b9-e0a8-42fb-ab55-064d1a518f86",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "FDP Plasma (Latex)",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "DAP"
+      ],
+      "submissions": [
+        {
+          "number": "K920943",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 20,
+      "di": "03607450005684",
+      "key": "70ffee28-964a-41c0-902a-0dbced1cf277",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "Liatest® AT III",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "JBQ"
+      ],
+      "submissions": [
+        {
+          "number": "K905110",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 21,
+      "di": "03607450005707",
+      "key": "0c697ebe-5af5-467a-8ad3-70a9d9b101aa",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "Liatest® Protein S",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGP"
+      ],
+      "submissions": [
+        {
+          "number": "K912468",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 22,
+      "di": "13607450005995",
+      "key": "7da0872e-e1aa-4f8e-9114-785dbeb433b9",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "PTT-LA",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGW"
+      ],
+      "submissions": [
+        {
+          "number": "K921684",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 23,
+      "di": "13607450012627",
+      "key": "c9ab7d86-c7c2-4d93-b2d0-ac0f4dd8adf4",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "PTT-LA",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGW"
+      ],
+      "submissions": [
+        {
+          "number": "K921684",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 24,
+      "di": "13607450011392",
+      "key": "8566e378-783f-44fd-90b7-a01cac6128f8",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "Pool Norm",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGN"
+      ],
+      "submissions": [
+        {
+          "number": "K142132",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 25,
+      "di": "03607450582307",
+      "key": "9f0d0195-cd64-41d6-b391-425a3da26565",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "ST art®",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GKP"
+      ],
+      "submissions": [
+        {
+          "number": "K904297",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 26,
+      "di": "03607450871111",
+      "key": "aa92c69b-52aa-48df-a33b-7fd4db4000b3",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA Coag Expert®",
+      "model": null,
+      "ref": "87111",
+      "codes": [
+        "JQP"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 27,
+      "di": "03607450000030",
+      "key": "57e84874-be8c-49d2-95c0-5a167427e574",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA Coag Expert®",
+      "model": null,
+      "ref": "87111",
+      "codes": [
+        "JQP"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 28,
+      "di": "03607450589900",
+      "key": "e3cceeea-2c45-4ce7-9b7b-feb99bb9ca4b",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA Compact Max®",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "JPA"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 29,
+      "di": "03607450589894",
+      "key": "475d4cc6-524d-44c8-9970-0592ae27b50e",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA Compact Max® (with cap piercing option)",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "JPA"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 30,
+      "di": "03607450590265",
+      "key": "d6ff690a-4515-4d03-93c8-3e084dcccd9f",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA R Max®",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "JPA"
+      ],
+      "submissions": [
+        {
+          "number": "K082675",
+          "supplement": "000"
+        },
+        {
+          "number": "K093001",
+          "supplement": "000"
+        },
+        {
+          "number": "K151867",
+          "supplement": "000"
+        },
+        {
+          "number": "K212183",
+          "supplement": "000"
+        },
+        {
+          "number": "K983460",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 31,
+      "di": "03607450590135",
+      "key": "c16c4828-7b0c-4239-8162-085c94c8c963",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA R Max®",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "JPA"
+      ],
+      "submissions": [
+        {
+          "number": "K082675",
+          "supplement": "000"
+        },
+        {
+          "number": "K093001",
+          "supplement": "000"
+        },
+        {
+          "number": "K151867",
+          "supplement": "000"
+        },
+        {
+          "number": "K983460",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 32,
+      "di": "03607450590104",
+      "key": "dcdcf756-fcf4-436d-9c2a-bf5031712dae",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA R Max® (with cap piercing option)",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "JPA"
+      ],
+      "submissions": [
+        {
+          "number": "K082675",
+          "supplement": "000"
+        },
+        {
+          "number": "K093001",
+          "supplement": "000"
+        },
+        {
+          "number": "K151867",
+          "supplement": "000"
+        },
+        {
+          "number": "K983460",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 33,
+      "di": "03607450590272",
+      "key": "88533a1f-4c25-42b9-b2f0-8723bafad02a",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA R Max® (with cap piercing option)",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "JPA"
+      ],
+      "submissions": [
+        {
+          "number": "K082675",
+          "supplement": "000"
+        },
+        {
+          "number": "K093001",
+          "supplement": "000"
+        },
+        {
+          "number": "K151867",
+          "supplement": "000"
+        },
+        {
+          "number": "K212183",
+          "supplement": "000"
+        },
+        {
+          "number": "K983460",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 34,
+      "di": "03607450581041",
+      "key": "9449a7e5-6de9-4029-899b-c844c0166d14",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA Satellite®",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "JPA"
+      ],
+      "submissions": [
+        {
+          "number": "K082248",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 35,
+      "di": "03607450589788",
+      "key": "791154e7-f8f0-4a55-b811-bdbdeb55dc75",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA-R Evolution® Expert Series",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "JPA"
+      ],
+      "submissions": [
+        {
+          "number": "K082675",
+          "supplement": "000"
+        },
+        {
+          "number": "K093001",
+          "supplement": "000"
+        },
+        {
+          "number": "K983460",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 36,
+      "di": "03607450589795",
+      "key": "6ad693b0-3c1d-479b-9a04-83076b7d6643",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA-R Evolution® Expert Series (with cap piercing option)",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "JPA"
+      ],
+      "submissions": [
+        {
+          "number": "K082675",
+          "supplement": "000"
+        },
+        {
+          "number": "K093001",
+          "supplement": "000"
+        },
+        {
+          "number": "K983460",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 37,
+      "di": "03607450005974",
+      "key": "f6506396-9774-44f5-aa4b-9e0d7bb7a939",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - C.K. Prest® 5",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGW"
+      ],
+      "submissions": [
+        {
+          "number": "K792048",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 38,
+      "di": "13607450003670",
+      "key": "3d05f1a1-b855-4a23-b46f-6178acb0342a",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - CaCl2 0.025 M",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "PPM"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 39,
+      "di": "13607450003106",
+      "key": "7536ef24-da28-443b-908a-b3cf2811da01",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Cephascreen® 10",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GFO"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 40,
+      "di": "13607450003083",
+      "key": "939a0232-8e0b-4629-aa52-4f23c5423406",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Cephascreen® 4",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GFO"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 41,
+      "di": "03607450009736",
+      "key": "2a3559b2-6225-4a8b-be2d-cd56be9e9ad4",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Cleaner Solution",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "PPM"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 42,
+      "di": "03607450006773",
+      "key": "fa17e64d-f6c9-4519-b38a-f54675cef873",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Coag Control (N + ABN) PLUS",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGN"
+      ],
+      "submissions": [
+        {
+          "number": "K120014",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 43,
+      "di": "03607450006766",
+      "key": "f0cb3144-2fe2-48c6-b3ed-ee9f59800cc9",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Coag Control N + ABN",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGC",
+        "GGN"
+      ],
+      "submissions": [
+        {
+          "number": "K922174",
+          "supplement": "000"
+        },
+        {
+          "number": "K930923",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 44,
+      "di": "03607450002010",
+      "key": "d0124fce-8877-4b3c-8542-88d0247ed27c",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Control LA 1 + 2",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGC",
+        "GGN"
+      ],
+      "submissions": [
+        {
+          "number": "K061803",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 45,
+      "di": "13607450007456",
+      "key": "b230e0c4-cfe0-4bbf-bcb5-09f29a200692",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Deficient II",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GJS",
+        "GJT"
+      ],
+      "submissions": [
+        {
+          "number": "K934606",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 46,
+      "di": "13607450007241",
+      "key": "0ab32606-d066-491f-9fdf-34a1dc80f689",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Deficient IX",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GJT"
+      ],
+      "submissions": [
+        {
+          "number": "K933432",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 47,
+      "di": "13607450007449",
+      "key": "c874db4c-8bcd-47a0-ad46-c283b66fe4f2",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Deficient V",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GJS",
+        "GJT"
+      ],
+      "submissions": [
+        {
+          "number": "K934605",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 48,
+      "di": "13607450007432",
+      "key": "f2ffb126-bf0a-46a2-b82b-3f756b560eb5",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Deficient VII",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GJT"
+      ],
+      "submissions": [
+        {
+          "number": "K933440",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 49,
+      "di": "13607450007258",
+      "key": "bc9d59f8-1db2-41ee-b982-ecf6802851bf",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Deficient VIII",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGP"
+      ],
+      "submissions": [
+        {
+          "number": "K892859",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 50,
+      "di": "13607450007388",
+      "key": "a9ff3dd2-e03a-46a6-9fb8-3050ac566298",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Deficient X",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GJT"
+      ],
+      "submissions": [
+        {
+          "number": "K933441",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 51,
+      "di": "13607450007234",
+      "key": "0b680dc5-3ef1-4766-b0ca-7f150801d139",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Deficient XI",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GJT"
+      ],
+      "submissions": [
+        {
+          "number": "K933444",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 52,
+      "di": "13607450007227",
+      "key": "270dc1d1-898a-430d-a488-34bb0ed5f787",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Deficient XII",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GJT"
+      ],
+      "submissions": [
+        {
+          "number": "K933438",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 53,
+      "di": "13607450009757",
+      "key": "a773679a-852b-47a4-bb0e-b437e5f2c4b3",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Desorb U",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "PPM"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 54,
+      "di": "13607450006749",
+      "key": "4c3d6a53-9441-42bb-869a-e2dfefae36d2",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Fibrinogen 5",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "KQJ"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 55,
+      "di": "03607450006827",
+      "key": "b5baadd6-f8cf-4d5a-bfa3-5d945ad5545c",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - HBPM/LMWH Control",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "KFF"
+      ],
+      "submissions": [
+        {
+          "number": "K943519",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 56,
+      "di": "03607450006841",
+      "key": "a0b9d341-18c4-467e-9318-9e12bd26092e",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Hepanorm® H",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "KFF"
+      ],
+      "submissions": [
+        {
+          "number": "K854762",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 57,
+      "di": "03607450006810",
+      "key": "f2fce88b-a680-467e-82e9-d534d62ced9a",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Hepanorm® HBPM/LMWH",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "KFF"
+      ],
+      "submissions": [
+        {
+          "number": "K943514",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 58,
+      "di": "03607450006834",
+      "key": "c2b5d890-4619-49f4-8616-9cac93ab04e6",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Heparin Control",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "KFF"
+      ],
+      "submissions": [
+        {
+          "number": "K943520",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 59,
+      "di": "03607450005264",
+      "key": "bd77f638-fe1e-4a0b-b581-2cfdcdb8c6b5",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Liatest® Control N + P",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGN"
+      ],
+      "submissions": [
+        {
+          "number": "K964716",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 60,
+      "di": "03607450005158",
+      "key": "29f88cc1-4480-4bce-917b-dfbcab117a9a",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Liatest® D-Di",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "DAP"
+      ],
+      "submissions": [
+        {
+          "number": "K141144",
+          "supplement": "000"
+        },
+        {
+          "number": "K162227",
+          "supplement": "000"
+        },
+        {
+          "number": "K964728",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 61,
+      "di": "03607450005165",
+      "key": "1dcf770e-7c57-407a-8ab1-80e91e82fc32",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Liatest® Free Protein S 6",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGP"
+      ],
+      "submissions": [
+        {
+          "number": "K010963",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 62,
+      "di": "03607450005189",
+      "key": "7b49f809-0b5a-44b9-8518-5cb07042956c",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Liatest® VWF:Ag",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GJT"
+      ],
+      "submissions": [
+        {
+          "number": "K962675",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 63,
+      "di": "03607450011784",
+      "key": "5b40b061-8172-42ed-9506-c21a2fefcc00",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Liquid Anti-Xa 4",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "KFF"
+      ],
+      "submissions": [
+        {
+          "number": "K111822",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 64,
+      "di": "03607450011791",
+      "key": "05a46ced-8a37-4c16-a040-509895323e5d",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Liquid Anti-Xa 8",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "KFF"
+      ],
+      "submissions": [
+        {
+          "number": "K111822",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 65,
+      "di": "03607450003482",
+      "key": "871750fa-e99c-43dd-9fec-50a54bf04217",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Multi Hep Calibrator",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "JIS"
+      ],
+      "submissions": [
+        {
+          "number": "K111822",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 66,
+      "di": "03607450006667",
+      "key": "c08eacdf-a8e1-4be5-ade5-333893dae636",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Néoplastine® CI 10",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GJS"
+      ],
+      "submissions": [
+        {
+          "number": "K922565",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 67,
+      "di": "03607450006056",
+      "key": "85d21373-d939-4394-ab2e-7fdb8955c93d",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Néoplastine® CI 5",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GJS"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 68,
+      "di": "03607450006674",
+      "key": "b91bbf9c-a8ef-45cc-84c5-95612901a75a",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Néoplastine® CI Plus 10",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GJS"
+      ],
+      "submissions": [
+        {
+          "number": "K922040",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 69,
+      "di": "03607450006063",
+      "key": "b6d47916-0ef5-49b3-8886-a969c5cfc84d",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Néoplastine® CI Plus 5",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GJS"
+      ],
+      "submissions": [
+        {
+          "number": "K922040",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 70,
+      "di": "13607450003601",
+      "key": "4fac62d1-68fd-4a60-86cf-703ab643b410",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Owren-Koller",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "PPM"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 71,
+      "di": "13607450005957",
+      "key": "64df2e51-c20e-4659-b35b-696df6652eda",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - PTT A 5",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGW"
+      ],
+      "submissions": [
+        {
+          "number": "K861190",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 72,
+      "di": "03607450006865",
+      "key": "6e3ca3ee-99a6-408d-8c4e-f57d28f34ae3",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Quality HBPM/LMWH",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGN"
+      ],
+      "submissions": [
+        {
+          "number": "K010324",
+          "supplement": "000"
+        },
+        {
+          "number": "K111822",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 73,
+      "di": "03607450003819",
+      "key": "73390d5a-dcaa-48ee-99e9-079ec250852e",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Quality HNF/UFH",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGN"
+      ],
+      "submissions": [
+        {
+          "number": "K111822",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 74,
+      "di": "13607450006145",
+      "key": "445c18c7-8d06-4fb8-9eaa-f70106e63c85",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Reptilase®",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "JCO"
+      ],
+      "submissions": [
+        {
+          "number": "K840210",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 75,
+      "di": "03607450005967",
+      "key": "2a131912-afa4-4c51-93eb-abb4ab98e553",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Stachrom® AT III 3",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "JBQ"
+      ],
+      "submissions": [
+        {
+          "number": "K832592",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 76,
+      "di": "03607450006599",
+      "key": "05d6e8ed-da41-4ef1-b463-0427f49507e9",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Stachrom® Antiplasmin",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGP"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 77,
+      "di": "03607450006582",
+      "key": "41324679-3415-45a3-b70e-b38eb65ee925",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Stachrom® Plasminogen",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "DDX"
+      ],
+      "submissions": [
+        {
+          "number": "K832591",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 78,
+      "di": "03607450006711",
+      "key": "ad253f0e-929d-4f26-87ea-502fa0198023",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Stachrom® Protein C",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGP"
+      ],
+      "submissions": [
+        {
+          "number": "K931906",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 79,
+      "di": "03607450007473",
+      "key": "89fe67a2-7a7b-4d30-9aac-23bab715cc4d",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Staclot® Protein C 1",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGP"
+      ],
+      "submissions": [
+        {
+          "number": "K861079",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 80,
+      "di": "03607450007374",
+      "key": "cab53647-ec06-4940-b688-afbfc190b75b",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Staclot® Protein C 3",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGP"
+      ],
+      "submissions": [
+        {
+          "number": "K861079",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 81,
+      "di": "03607450007466",
+      "key": "acbd10d7-8723-45fc-b45c-1ccc6d96ef14",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Staclot® Protein S",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGP"
+      ],
+      "submissions": [
+        {
+          "number": "K913424",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 82,
+      "di": "13607450003342",
+      "key": "d6615e15-65b3-43db-82ed-c51bda9bc156",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Staclot® dRVV Confirm",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GIR"
+      ],
+      "submissions": [
+        {
+          "number": "K061805",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 83,
+      "di": "13607450003397",
+      "key": "12bb32f5-e5b1-4239-a08e-e52b5199b3b0",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Staclot® dRVV Screen 2",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GIR"
+      ],
+      "submissions": [
+        {
+          "number": "K061805",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 84,
+      "di": "13607450003335",
+      "key": "7297f4fe-3bfd-4f43-8bc2-97b4c30c07a3",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Staclot® dRVV Screen 5",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GIR"
+      ],
+      "submissions": [
+        {
+          "number": "K061805",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 85,
+      "di": "03607450006780",
+      "key": "fbca1416-d24d-4211-bff6-c9c6342f42bd",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - System Control N + P",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGN",
+        "GGC"
+      ],
+      "submissions": [
+        {
+          "number": "K943518",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 86,
+      "di": "13607450006695",
+      "key": "3a87e705-b045-44c7-ba62-a3db6efb685e",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Thrombin 10",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GJA"
+      ],
+      "submissions": [
+        {
+          "number": "K884384",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 87,
+      "di": "13607450006114",
+      "key": "9dac5ebf-b38c-4939-a08b-9307a3542c9e",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Thrombin 2",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GJA"
+      ],
+      "submissions": [
+        {
+          "number": "K884384",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 88,
+      "di": "13607450006756",
+      "key": "bae28d89-361e-4253-932f-0c5364fe1e1c",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - Unicalibrator",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GIZ"
+      ],
+      "submissions": [
+        {
+          "number": "K922021",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 89,
+      "di": "13607450005209",
+      "key": "559416d7-8aa6-41d4-b2b0-1717e0f63ef3",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "STA® - VWF:Ag Calibrator",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GJT"
+      ],
+      "submissions": [
+        {
+          "number": "K962671",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 90,
+      "di": "03607450009064",
+      "key": "1d68cd7c-84a9-43bf-8114-9d229aec163d",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "Stachrom® Heparin",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "KFF"
+      ],
+      "submissions": [
+        {
+          "number": "K925433",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 91,
+      "di": "03607450006001",
+      "key": "749d93d2-e16b-436a-9fae-20ee1c3b7574",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "Staclot® LA",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GFO"
+      ],
+      "submissions": [
+        {
+          "number": "K923731",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 92,
+      "di": "03607450005943",
+      "key": "13adf12e-38ea-4e89-8ba1-07565ac6d212",
+      "labeler": "DIAGNOSTICA STAGO",
+      "brand": "Staclot® LA 20",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GFO"
+      ],
+      "submissions": [
+        {
+          "number": "K923731",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 93,
+      "di": "00864608000226",
+      "key": "77f6612c-44d3-46f6-ab85-f40823ee9921",
+      "labeler": "DSRV Inc",
+      "brand": "ExpertCor Routine",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "OHQ"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 94,
+      "di": "10850003761180",
+      "key": "40e1a072-6851-4fc0-ace9-f7c7e9f8eba5",
+      "labeler": "HEMOSONICS, LLC",
+      "brand": "QStat Cartridge",
+      "model": null,
+      "ref": null,
+      "codes": [],
+      "submissions": [
+        {
+          "number": "K213917",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 95,
+      "di": "00850003761336",
+      "key": "ddfb91f4-a23c-4113-8209-48392d3ceea3",
+      "labeler": "HEMOSONICS, LLC",
+      "brand": "Qstat Control Level 1",
+      "model": null,
+      "ref": null,
+      "codes": [],
+      "submissions": [
+        {
+          "number": "K213917",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 96,
+      "di": "00850003761398",
+      "key": "a64d3033-7e9d-4d80-8717-7b03d685b686",
+      "labeler": "HEMOSONICS, LLC",
+      "brand": "Qstat Control Level 2",
+      "model": null,
+      "ref": null,
+      "codes": [],
+      "submissions": [
+        {
+          "number": "K213917",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 97,
+      "di": "10850003761081",
+      "key": "407f9670-f280-4a69-bf41-1489c6894d74",
+      "labeler": "HEMOSONICS, LLC",
+      "brand": "Quantra QPlus System",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "QFR"
+      ],
+      "submissions": [
+        {
+          "number": "DEN180017",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 98,
+      "di": "10850003761043",
+      "key": "bac07a52-1b4e-45d4-9a95-b787faafe5ae",
+      "labeler": "HEMOSONICS, LLC",
+      "brand": "Quantra QPlus System",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "QFR"
+      ],
+      "submissions": [
+        {
+          "number": "DEN180017",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 99,
+      "di": "00850003761039",
+      "key": "5f0f1bbe-1ce6-4c9a-a6c7-ee33cf69ab80",
+      "labeler": "HEMOSONICS, LLC",
+      "brand": "Quantra QPlus System",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "QFR"
+      ],
+      "submissions": [
+        {
+          "number": "DEN180017",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 100,
+      "di": "00850003761107",
+      "key": "1dbed37e-118f-4610-8af3-060cf7af7255",
+      "labeler": "HEMOSONICS, LLC",
+      "brand": "Quantra QPlus System",
+      "model": null,
+      "ref": "KT-0039",
+      "codes": [
+        "QFR"
+      ],
+      "submissions": [
+        {
+          "number": "DEN180017",
+          "supplement": "000"
+        },
+        {
+          "number": "K201513",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 101,
+      "di": "10850003761074",
+      "key": "a4ad56e4-cd5e-4b3c-9c56-874586a9a67f",
+      "labeler": "HEMOSONICS, LLC",
+      "brand": "Quantra QPlus System",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "QFR"
+      ],
+      "submissions": [
+        {
+          "number": "DEN180017",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 102,
+      "di": "10850003761067",
+      "key": "8d8f45f9-4b32-4c7b-874e-0bdb49f79dff",
+      "labeler": "HEMOSONICS, LLC",
+      "brand": "Quantra QPlus System",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "QFR"
+      ],
+      "submissions": [
+        {
+          "number": "DEN180017",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 103,
+      "di": "00850003761275",
+      "key": "4012d8f1-8464-4f1e-9b21-5f75f4abe9ed",
+      "labeler": "HEMOSONICS, LLC",
+      "brand": "Quantra QPlus System",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "QFR"
+      ],
+      "submissions": [
+        {
+          "number": "DEN180017",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 104,
+      "di": "00850003761213",
+      "key": "bb0f3e7b-032d-4222-af72-bc6f6a5e9799",
+      "labeler": "HEMOSONICS, LLC",
+      "brand": "Quantra QPlus System",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "QFR"
+      ],
+      "submissions": [
+        {
+          "number": "DEN180017",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 105,
+      "di": "15391521420067",
+      "key": "475ad550-5158-41c4-9b96-22fe11fc583d",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "Adenosine Diphosphate (ADP)",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GHR"
+      ],
+      "submissions": [
+        {
+          "number": "K910286",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 106,
+      "di": "15391521421729",
+      "key": "e220d16e-97d5-4c1c-8c7d-02106698fe6a",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "DT Fluid",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "PPM"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 107,
+      "di": "15391521421309",
+      "key": "5c70a58b-4146-4647-b33f-85dd8c5fcd49",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "DT Wash",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "PPM"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 108,
+      "di": "05391521421081",
+      "key": "615eaf5a-e567-46db-9cb0-291253395b04",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "Destiny MAX Analyzer",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "JPA"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 109,
+      "di": "05391521421029",
+      "key": "9ab81f03-ba11-49cd-9896-013c2f2459d4",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "Destiny Plus",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "JPA"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 110,
+      "di": "15391521421125",
+      "key": "c253d447-9861-4eee-9b6c-c2e4c6c74a95",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "Destiny System Fluid",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "JPA"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 111,
+      "di": "05391521421005",
+      "key": "0115ba91-3a29-426a-b0be-d4059fb16af3",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "KC® 1 Delta",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "JPA"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 112,
+      "di": "05391521421012",
+      "key": "7e1a7306-3a70-4a60-9f41-9f8a4f404c27",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "KC® 4 Delta",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "JPA"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 113,
+      "di": "05391521420091",
+      "key": "54694612-fcb8-4a52-b7cd-daa107bf9466",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "Lyophilized Platelets",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGP"
+      ],
+      "submissions": [
+        {
+          "number": "K920981",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 114,
+      "di": "15391521420081",
+      "key": "8de9b9b3-ee7d-42e7-a30c-e715bbbbd630",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "Ristocetin (7.5 mg/vial)",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GHR"
+      ],
+      "submissions": [
+        {
+          "number": "K900792",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 115,
+      "di": "05391521420077",
+      "key": "9d49b9ed-f7d1-4ca7-8824-33c6ddc9b919",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "Ristocetin Cofactor Assay",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGP"
+      ],
+      "submissions": [
+        {
+          "number": "K920981",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 116,
+      "di": "15391521420722",
+      "key": "adf0b922-2843-4318-a199-6227a94a24de",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCAL™ Fibrinogen",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "KQJ"
+      ],
+      "submissions": [
+        {
+          "number": "K971858",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 117,
+      "di": "15391521420708",
+      "key": "a899f094-fe9d-4017-98b8-c2072d9ab2bd",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCAL™ Reference Plasma",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "JPA",
+        "GGN"
+      ],
+      "submissions": [
+        {
+          "number": "K881348",
+          "supplement": "000"
+        },
+        {
+          "number": "K930849",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 118,
+      "di": "15391521420630",
+      "key": "7bc2de39-fe52-49bd-b0be-9487b900cedd",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCHECK Level 1",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "OHQ"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 119,
+      "di": "15391521420647",
+      "key": "62cbacdd-6944-4c1e-9ed4-767bffb95e40",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCHECK Level 2",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "OHQ"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 120,
+      "di": "15391521420654",
+      "key": "d991bf4c-91ef-42d5-b6ab-07e4fd49b961",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCHECK Level 3",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "OHQ"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 121,
+      "di": "15391521421101",
+      "key": "f3b677ef-27d8-42a9-8c0b-0b1e97a1d226",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCHECK™ Abnormal control",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGC"
+      ],
+      "submissions": [
+        {
+          "number": "K904073",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 122,
+      "di": "15391521420777",
+      "key": "b046f221-2431-4822-88a1-b31abd468c8e",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCHECK™ D-Dimer 1",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GIZ"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 123,
+      "di": "15391521420784",
+      "key": "e7b8273d-5810-4126-b8d6-1dccc2181ed1",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCHECK™ D-Dimer 2",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "DAP"
+      ],
+      "submissions": [
+        {
+          "number": "K013544",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 124,
+      "di": "15391521420791",
+      "key": "bc502d92-bc90-48b5-b5f4-c025ef0ee068",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCHECK™ D-Dimer 3",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "DAP"
+      ],
+      "submissions": [
+        {
+          "number": "K013545",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 125,
+      "di": "15391521420661",
+      "key": "64e491d6-eeaa-497c-b4c6-c2ba2ea3cea0",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCHECK™ Lupus Positive Control",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGC"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 126,
+      "di": "05391521420534",
+      "key": "7485e036-7216-4f61-a07e-2ec95a7c2602",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCHROM™ Antithrombin IIa",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "JBQ"
+      ],
+      "submissions": [
+        {
+          "number": "K935308",
+          "supplement": "000"
+        },
+        {
+          "number": "K972144",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 127,
+      "di": "05391521420541",
+      "key": "2552a8d0-2f0f-4d10-955d-9c0b572095cc",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCHROM™ Antithrombin Xa",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "JBQ"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 128,
+      "di": "05391521420565",
+      "key": "0da7438f-0345-4372-9b68-5a5dbbc38983",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCHROM™ Factor VIII:C",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGP"
+      ],
+      "submissions": [
+        {
+          "number": "K934584",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 129,
+      "di": "15391521420487",
+      "key": "8ec3b5d1-d925-4164-bf8b-0bf31e17435c",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCLOT Lupus Confirm",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GIR"
+      ],
+      "submissions": [
+        {
+          "number": "K000528",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 130,
+      "di": "15391521420470",
+      "key": "36fd54f2-23cb-43ec-b72a-ee6ec7550efa",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCLOT Lupus Screen",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GIR"
+      ],
+      "submissions": [
+        {
+          "number": "K000527",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 131,
+      "di": "05391521420251",
+      "key": "de5c95ac-62ef-4d37-90b1-46968db848e1",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCLOT™  PT Excel S 20 mL",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GJS"
+      ],
+      "submissions": [
+        {
+          "number": "K882214",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 132,
+      "di": "15391521420340",
+      "key": "35f08d78-e57c-4912-949d-6efd84446312",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCLOT™ Automated aPTT 3 mL",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GFO"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 133,
+      "di": "15391521420333",
+      "key": "fee47adf-ff39-4d82-a462-728e47463a27",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCLOT™ Automated aPTT 6 mL",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GFO"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 134,
+      "di": "15391521420517",
+      "key": "ab243d05-2425-4d31-9b6a-30c6a04b424c",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCLOT™ Calcium Chloride 0.025M",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GFO"
+      ],
+      "submissions": [
+        {
+          "number": "K895255",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 135,
+      "di": "15391521420371",
+      "key": "ec42f90b-6268-440c-a008-782c41fe8e4a",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCLOT™ Factor II",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GJT"
+      ],
+      "submissions": [
+        {
+          "number": "K900133",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 136,
+      "di": "15391521420418",
+      "key": "4045b7d6-001c-4889-aef1-3d308b7d7e90",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCLOT™ Factor IX",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GJT"
+      ],
+      "submissions": [
+        {
+          "number": "K893524",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 137,
+      "di": "15391521420388",
+      "key": "88994cb4-343d-4e48-81f6-d161f36b1fc2",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCLOT™ Factor V",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GJT"
+      ],
+      "submissions": [
+        {
+          "number": "K893533",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 138,
+      "di": "15391521420395",
+      "key": "9818c200-7df7-4210-b9aa-281dd4bd62a0",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCLOT™ Factor VII",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GJT"
+      ],
+      "submissions": [
+        {
+          "number": "K893535",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 139,
+      "di": "15391521420401",
+      "key": "cf1caa00-5dcb-4560-8ac7-8db085c0aa16",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCLOT™ Factor VIII",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GJT"
+      ],
+      "submissions": [
+        {
+          "number": "K893525",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 140,
+      "di": "15391521420425",
+      "key": "4822a7b0-b901-4225-a099-d449cc1fa721",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCLOT™ Factor X",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GJT"
+      ],
+      "submissions": [
+        {
+          "number": "K893523",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 141,
+      "di": "15391521420432",
+      "key": "c2f18bec-3a6b-4141-964e-8f6aaa146f37",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCLOT™ Factor XI",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GJT"
+      ],
+      "submissions": [
+        {
+          "number": "K893536",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 142,
+      "di": "15391521420449",
+      "key": "af9545df-a999-46a3-88f1-be86f6e09da0",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCLOT™ Factor XII",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GJT"
+      ],
+      "submissions": [
+        {
+          "number": "K893534",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 143,
+      "di": "15391521420364",
+      "key": "eec1497e-442c-4b6f-b4e5-7743895dba24",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCLOT™ Fibrinogen 6 mL",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "KQJ"
+      ],
+      "submissions": [
+        {
+          "number": "K971858",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 144,
+      "di": "05391521420350",
+      "key": "3fa1f190-a7bd-45b4-a091-11df463efb60",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCLOT™ Fibrinogen Kit",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "KQJ"
+      ],
+      "submissions": [
+        {
+          "number": "K971858",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 145,
+      "di": "15391521420500",
+      "key": "06e72a9e-07a3-4819-9ded-a905f2cd1304",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCLOT™ Imidazole Buffer",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "KQJ"
+      ],
+      "submissions": [
+        {
+          "number": "K971858",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 146,
+      "di": "05391521420282",
+      "key": "d11f6a2f-0f49-4971-8426-69403810c20d",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCLOT™ PT Excel 6 mL",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GJS"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 147,
+      "di": "05391521420268",
+      "key": "f0eb7225-9164-4046-8553-d90437437f95",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCLOT™ PT Excel S 6 mL",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GJS"
+      ],
+      "submissions": [
+        {
+          "number": "K882214",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 148,
+      "di": "15391521420234",
+      "key": "a580954d-6994-4ef8-a954-86b314f715aa",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCLOT™ PT HTF 20 mL",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GJS"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 149,
+      "di": "15391521420241",
+      "key": "f7e2669e-46b5-4e1e-8a70-79f08c220236",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCLOT™ PT HTF 6 mL",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GJS"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 150,
+      "di": "05391521420466",
+      "key": "c23e5097-fcc7-48fd-bd07-9c230bedc980",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCLOT™ Protein S",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGP"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 151,
+      "di": "15391521420814",
+      "key": "8706beb0-e0f5-4f7d-bb13-4473547521d6",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCLOT™ Thrombin Time 1ml",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "KQJ"
+      ],
+      "submissions": [
+        {
+          "number": "K896052",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 152,
+      "di": "15391521420821",
+      "key": "d7b0ee80-39ca-4053-8ec7-5fb82c4025b1",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCLOT™ Thrombin Time 4ml",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "KQJ"
+      ],
+      "submissions": [
+        {
+          "number": "K896052",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 153,
+      "di": "15391521420319",
+      "key": "65693c18-181c-4d7e-b4cd-7e836092006a",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCLOT™ aPTT HS 10 mL",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GIT"
+      ],
+      "submissions": [
+        {
+          "number": "K881999",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 154,
+      "di": "15391521420326",
+      "key": "454fc12d-56ae-4dc5-89f6-07bc3fa537a8",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCLOT™ aPTT HS 3 mL",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GIT"
+      ],
+      "submissions": [
+        {
+          "number": "K881999",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 155,
+      "di": "05391521420299",
+      "key": "6b6bad37-2a36-4844-bb47-2bc5595102a6",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCLOT™ aPTT S 10 mL",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GFO"
+      ],
+      "submissions": [
+        {
+          "number": "K921396",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 156,
+      "di": "05391521420305",
+      "key": "f97b7f08-ba93-4be6-9b20-7b3b479efd8d",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniCLOT™ aPTT S 3 mL",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GFO"
+      ],
+      "submissions": [
+        {
+          "number": "K921396",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 157,
+      "di": "05391521420572",
+      "key": "115df50d-f455-4b5b-870c-c9f331e2086f",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniLIA™ D-Dimer",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "DAP"
+      ],
+      "submissions": [
+        {
+          "number": "K003267",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 158,
+      "di": "15391521420760",
+      "key": "76a5e0ff-ef84-4a6a-a279-24d75d25dfd4",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniLIA™ D-Dimer Saline",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GHH"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 159,
+      "di": "05391521420909",
+      "key": "2b5138d2-7471-4043-a3c3-10db26dca0bf",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniLIZE™ PAI-1 Activity",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGP"
+      ],
+      "submissions": [
+        {
+          "number": "K963106",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 160,
+      "di": "05391521420916",
+      "key": "3eeb2443-c0dc-4135-b722-6032da664731",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniLIZE™ PAI-1 Antigen",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "GGP"
+      ],
+      "submissions": [
+        {
+          "number": "K960438",
+          "supplement": "000"
+        }
+      ]
+    },
+    {
+      "ordinal": 161,
+      "di": "15391521421286",
+      "key": "b493f84a-cbb1-46a0-9fbc-b9297e2b90c1",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniLIZE™ Stabilyte tubes",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "KDT"
+      ],
+      "submissions": []
+    },
+    {
+      "ordinal": 162,
+      "di": "05391521420718",
+      "key": "8fcb7169-fc26-49d1-b357-35fd963eed3d",
+      "labeler": "TCOAG IRELAND LIMITED",
+      "brand": "TriniVerical™",
+      "model": null,
+      "ref": null,
+      "codes": [
+        "DDF"
+      ],
+      "submissions": []
+    }
+  ]
+}
