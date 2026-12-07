@@ -108,7 +108,7 @@
   .sco-network .pn-overview-map .pn-node{width:27%;min-height:62px;gap:3px;padding:4px 2px}
   .sco-network .pn-overview-map .pn-node span{font-size:.62rem}
 }
-.sco-short-copy{display:none}
+.sco-short-copy,.sco-mobile-a11y{display:none}
 @media(max-width:520px){
   .frame.app-shell .workspace .app-page-heading--compact:has(~.stago-client-overview) h1{font-size:1.4rem}
   .sco-metric-caption{margin-bottom:6px;gap:4px 8px}
@@ -173,4 +173,11 @@
   .sco-network .pn-layout{gap:5px}
   .sco-network .pn-preview-disclosure{row-gap:3px}
   .sco-visuals .sco-card-head{row-gap:4px}
+}
+
+/* At narrow widths, preserve the readable word boundaries and full accessible
+   evidence-grain labels without widening the three-column layout. */
+@media(max-width:520px){
+  .sco-metrics .sco-mobile-a11y{display:block;position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .sco-metrics :is(.sco-metric-label.sco-short-copy,.sco-short-note,.sco-unmeasured){min-width:0;overflow-wrap:normal;word-break:normal;hyphens:none}
 }
