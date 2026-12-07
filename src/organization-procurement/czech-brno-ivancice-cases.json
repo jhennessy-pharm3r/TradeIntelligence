@@ -1,0 +1,28 @@
+[
+  {
+    "key": "brno",
+    "hospital": "Fakultní nemocnice Brno",
+    "hospitalId": "65269705",
+    "counterparty": "BIOMEDICA ČS, s.r.o.",
+    "counterpartyId": "46342907",
+    "model": "STA Satellite Max",
+    "filedCzkExcludingVat": 396165,
+    "contractReference": "VP/3585/2023",
+    "filings": [
+      {"version":"26668715","native":"24915535","parent":null,"concluded":"2023-11-23","published":"2023-11-29T13:07:12+01:00","role":"Original filing"},
+      {"version":"32310252","native":"30254180","parent":"24915535","concluded":"2025-02-27","published":"2025-02-27T13:30:51+01:00","role":"Linked amendment"}
+    ]
+  },
+  {
+    "key": "ivancice",
+    "hospital": "Nemocnice Ivančice",
+    "hospitalId": "00225827",
+    "counterparty": "BIOMEDICA ČS, s.r.o.",
+    "counterpartyId": "46342907",
+    "model": "STA Compact Max",
+    "filedCzkExcludingVat": 224000,
+    "filings": [
+      {"version":"40467873","native":"38066673","parent":null,"concluded":"2026-11-23","published":"2026-11-24T10:15:04+01:00","role":"Supplies order"}
+    ]
+  }
+]
