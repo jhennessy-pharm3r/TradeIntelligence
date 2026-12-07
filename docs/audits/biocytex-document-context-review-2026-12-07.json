@@ -1,0 +1,1484 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-07",
+  "scope": "Original document edition-specific source context; candidate observations only, no rights approval, regulatory applicability, current composition, supply, identity equivalence or runtime admission. Web page views were not independently byte-matched to the earlier original response fingerprints.",
+  "sourcePins": [
+    {
+      "path": "docs/audits/biocytex-kit-document-original-receipt-2026-12-04.json",
+      "gitBlob": "8d30f001c3c80af686c599901875838307003a48"
+    },
+    {
+      "path": "docs/audits/biocytex-remaining-document-original-receipt-2026-12-04.json",
+      "gitBlob": "370a7001600f6c4decfe1b46eff478ffbc4d1809"
+    },
+    {
+      "path": "docs/audits/biocytex-full-detail-document-crosswalk-2026-12-04.json",
+      "gitBlob": "5187636d2688e226345ba45cdf6089a9c585459d"
+    }
+  ],
+  "summary": {
+    "publisherUrls": 119,
+    "distinctOriginalFingerprints": 117,
+    "visuallyReviewed": 2,
+    "textOnlyReviewed": 1,
+    "unreviewed": 116,
+    "observations": 20,
+    "suppliedComponentCandidates": 15,
+    "runtimeAdmissions": 0
+  },
+  "rows": [
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/T%C3%A9l%C3%A9chargements/CPB0158%20-%20Notice%20CP010%20%28ENG%29%20-%202025-05.pdf",
+      "refs": [
+        "CP010"
+      ],
+      "originalFingerprint": "c7901424906dec71d21b02257ac2d6be9e91e75d08c6a46657c0f73af132f2f6",
+      "originalPages": 2,
+      "originalRetrievedAtUtc": "2026-12-04T17:31:01.232Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/T%C3%A9l%C3%A9chargements/Datasheet_CP068-CRP-A-Datasheet-v2026-05_0.pdf",
+      "refs": [
+        "CP068"
+      ],
+      "originalFingerprint": "5dce3a1bd1c7b77205e62a7c5e8c8e5ad8421266dc6db0ec9816d03911bb93c9",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T17:31:02.505Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/T%C3%A9l%C3%A9chargements/EN_Package%20Insert_CP051-2023-05.pdf",
+      "refs": [
+        "CP051"
+      ],
+      "originalFingerprint": "c99e07399002a54580e9a4be3be24b07ed2d8c61553dc216333339e3b8f52adb",
+      "originalPages": 2,
+      "originalRetrievedAtUtc": "2026-12-04T17:31:03.887Z",
+      "reviewDisposition": "held-context-candidate",
+      "review": {
+        "ref": "CP051",
+        "reviewMethod": "first-page-visual-and-text",
+        "productName": "Mouse IgG Calibrator",
+        "edition": "2023-05",
+        "editionBasis": "publisher document filename",
+        "useLabel": "RUO; not diagnostic use (as printed)",
+        "identityLocator": {
+          "page": 1,
+          "section": "Product title and reference box"
+        },
+        "observations": [
+          {
+            "component": "R2",
+            "material": "Mouse immunoglobulin G (IgG)",
+            "role": "supplied-component",
+            "locator": {
+              "page": 1,
+              "section": "2 Reagents"
+            },
+            "species": "mouse (coating protein); bead substrate not specified"
+          },
+          {
+            "component": "R3",
+            "material": "FITC-labelled polyclonal anti-mouse IgG antibody",
+            "role": "supplied-component",
+            "locator": {
+              "page": 1,
+              "section": "2 Reagents"
+            },
+            "species": "mouse is the antibody target; production host not stated"
+          },
+          {
+            "component": "R6",
+            "material": "Paraformaldehyde",
+            "role": "supplied-component",
+            "sourceConcentration": "2%",
+            "locator": {
+              "page": 1,
+              "section": "5 Warning"
+            },
+            "species": null
+          },
+          {
+            "component": "sample",
+            "material": "Heparin",
+            "role": "sample-anticoagulant-not-kit-constituent",
+            "locator": {
+              "page": 1,
+              "section": "4 Specimen collection and treatment"
+            },
+            "species": null
+          },
+          {
+            "component": "sample",
+            "material": "EDTA",
+            "role": "sample-anticoagulant-not-kit-constituent",
+            "locator": {
+              "page": 1,
+              "section": "4 Specimen collection and treatment"
+            },
+            "species": null
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/T%C3%A9l%C3%A9chargements/NoticeEN-MV-TF%20Activity-7503-2023-11.pdf",
+      "refs": [
+        "7503"
+      ],
+      "originalFingerprint": "f4e646c12ea82ac8a3e446612420eab9af08a41bdd90515d894e81a7f40ce1bd",
+      "originalPages": 3,
+      "originalRetrievedAtUtc": "2026-12-04T17:31:05.427Z",
+      "reviewDisposition": "held-context-candidate",
+      "review": {
+        "ref": "7503",
+        "reviewMethod": "first-page-extracted-text-only",
+        "productName": "CY-QUANT MV-TF Activity",
+        "edition": "2023-11",
+        "editionBasis": "page 3 version marking visually inspected",
+        "useLabel": "RUO as stated in extracted text",
+        "identityLocator": {
+          "page": 1,
+          "section": "Product title and reference"
+        },
+        "observations": [
+          {
+            "component": "R2a",
+            "material": "Non-blocking monoclonal control antibody",
+            "role": "supplied-component",
+            "locator": {
+              "page": 1,
+              "section": "3 Reagents provided"
+            },
+            "species": "not stated"
+          },
+          {
+            "component": "R2b",
+            "material": "Tissue-factor-blocking monoclonal antibody",
+            "role": "supplied-component",
+            "locator": {
+              "page": 1,
+              "section": "3 Reagents provided"
+            },
+            "species": "not stated"
+          },
+          {
+            "component": "R3",
+            "material": "Coagulation factor VII",
+            "role": "supplied-component",
+            "locator": {
+              "page": 1,
+              "section": "3 Reagents provided"
+            },
+            "species": "not stated"
+          },
+          {
+            "component": "R3",
+            "material": "Coagulation factor X",
+            "role": "supplied-component",
+            "locator": {
+              "page": 1,
+              "section": "3 Reagents provided"
+            },
+            "species": "not stated"
+          },
+          {
+            "component": "R6",
+            "material": "Chromogenic factor Xa substrate (identity not stated)",
+            "role": "supplied-component",
+            "locator": {
+              "page": 1,
+              "section": "3 Reagents provided"
+            },
+            "species": null
+          },
+          {
+            "component": "sample",
+            "material": "Microvesicle-associated tissue factor activity",
+            "role": "measured-analyte-not-kit-constituent",
+            "locator": {
+              "page": 1,
+              "section": "2 Principle"
+            },
+            "species": null
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Flyer%23GpVI-PE_5131-PE100T_20130701.pdf",
+      "refs": [
+        "5131-P",
+        "5131-PE100T"
+      ],
+      "originalFingerprint": "80d250838d8dfa93b3165563b7edfb88f71d1f8a8d743aae5e911da370fe43d0",
+      "originalPages": 2,
+      "originalRetrievedAtUtc": "2026-12-04T18:12:09.601Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Flyer%23GpVI_5131-P_20130701.pdf",
+      "refs": [
+        "5131-P"
+      ],
+      "originalFingerprint": "80d250838d8dfa93b3165563b7edfb88f71d1f8a8d743aae5e911da370fe43d0",
+      "originalPages": 2,
+      "originalRetrievedAtUtc": "2026-12-04T18:12:11.075Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD105-FITC_5100-F100T_20060601.pdf",
+      "refs": [
+        "5100-F100T"
+      ],
+      "originalFingerprint": "daf6a9e3d39a3c1862444bf6d3b44a926d0a3ea807bb90ed7db03a840cbff962",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:19.926Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD105-PE_5100-PE100T_20050901.pdf",
+      "refs": [
+        "5100-PE100T",
+        "5100-P"
+      ],
+      "originalFingerprint": "35e4ec67d2bf88f1c2c80dce259e8129f194c13444bba57e649258d9aae13d02",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:21.155Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD105_5100-P_20050901.pdf",
+      "refs": [
+        "5100-P"
+      ],
+      "originalFingerprint": "3ed69d6c37390bb243b323d436c5316f1c310688b9193b36d1b0397bd80d625f",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:22.426Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD10_5110-P_20050901.pdf",
+      "refs": [
+        "5110-P"
+      ],
+      "originalFingerprint": "e6fd4520a2bcb475b86b3cc38b875cf18cb1a67aff14ff453443766ef4ae39d4",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:23.661Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD146%23Clone%23COM2F6_5020-P100T_20050501.pdf",
+      "refs": [
+        "5020-P100T"
+      ],
+      "originalFingerprint": "1674c6415ec8f299f71a43ee109e602020c53dd4776b6e53ac302482fff67863",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:24.966Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD146%23Clone%23COM3D9_5010-P100T_20050701.pdf",
+      "refs": [
+        "5010-P100T"
+      ],
+      "originalFingerprint": "326e5a623bf65c3e4d25715b50d63ce43ca654383254aa6fde90fc33c4a4eb2b",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:26.209Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD146%23Clone%23COM5G6_5030-P100T_20050701.pdf",
+      "refs": [
+        "5030-P100T"
+      ],
+      "originalFingerprint": "972a993d4a84f879eb7e43cca8512763f19f7a536d88aa47cedee7621857b108",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:27.443Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD146%23Clone%23COM7A4_5040-P_20141101.pdf",
+      "refs": [
+        "5040-P"
+      ],
+      "originalFingerprint": "6b4ff4ef97f3ddf81c6f16e426715771bbf4c27a901270b1c3c6a36f7a0419af",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:28.576Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD146%23Clone%23S-Endo1_5050-P_20141101.pdf",
+      "refs": [
+        "5050-P"
+      ],
+      "originalFingerprint": "b76fca3da3138f886a1e9c85f2e4d6d1faa248ec820db2d5d277976ef5a1cad4",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:29.652Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD146-Biotin%23Clone%23COM7A4_5040-B100T_20050701.pdf",
+      "refs": [
+        "5040-B100T"
+      ],
+      "originalFingerprint": "ce5faed84aaecea753053b3b0a980a4322c68ff00374cfc6b2ec3ab22bfc04ce",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:30.893Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD146-Biotin%23Clone%23S-Endo1_5050-B100T_20050701.pdf",
+      "refs": [
+        "5050-B100T"
+      ],
+      "originalFingerprint": "074588151a2b14c57cd0fb948abc0447f496cd74d1435d466bf7527e0e963acd",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:32.214Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD146-FITC%23Clone%23COM7A4_5040-F100T_20050701.pdf",
+      "refs": [
+        "5040-F100T"
+      ],
+      "originalFingerprint": "ae1973cd67eb5f3db0e6fe41240b252f09547ae8538481a3e837f935a6afebc1",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:33.479Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD146-FITC%23Clone%23S-Endo1_5050-F100T_20050601.pdf",
+      "refs": [
+        "5050-F100T"
+      ],
+      "originalFingerprint": "549859e86406aa164ddcdd92672c57049ad5ac47f4c1f86724f3687408a762cb",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:34.778Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD146-PE%23Clone%23S-Endo1_5050-PE100T_20030801.pdf",
+      "refs": [
+        "5050-P",
+        "5050-PE100T"
+      ],
+      "originalFingerprint": "e12265ad2af463514d6aed3f49fd5ea8559b3dfb1d0b1c3040221a918f62740b",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:35.836Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD16-PE_5130-PE100T_20051001.pdf",
+      "refs": [
+        "5130-PE100T",
+        "5130-P"
+      ],
+      "originalFingerprint": "b1885b8126a5bff70e70b3d38dd2b7fdab332051894a2290717550974b34235c",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:37.091Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD16_5130-P_20051001.pdf",
+      "refs": [
+        "5130-P"
+      ],
+      "originalFingerprint": "e8497d6f61926d9a670eee730f559a1c1907dfb19583fce2de4e70b1d2ffc999",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:38.409Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD2_5102-P_20050901.pdf",
+      "refs": [
+        "5102-P"
+      ],
+      "originalFingerprint": "e6d5e5b9bcf3e31e839455bdaeba0cfff3173cc3893ccecb8951c2e3fc1fdf0b",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:39.716Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD31-PE_5116-PE100T_20050801.pdf",
+      "refs": [
+        "5116-PE100T",
+        "5116-P"
+      ],
+      "originalFingerprint": "557e858ae44d14dd59d87b1eaab021cf88cfb19a2e74d1785baea37db0815880",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:41.037Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD31_5116-P_20050801.pdf",
+      "refs": [
+        "5116-P"
+      ],
+      "originalFingerprint": "cb78879b83620fa32bb6d9f1dcacaf54979ebce243ab85ed13e22c9d129ef7dd",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:42.332Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD32_5115-P_20050901.pdf",
+      "refs": [
+        "5115-P"
+      ],
+      "originalFingerprint": "91cf4f3920553566c98509068ae1bba9e26f2ae2a3191ad6bad3567b17cac5b1",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:43.579Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD36-FITC_5114-F100T_20050801.pdf",
+      "refs": [
+        "5114-F100T"
+      ],
+      "originalFingerprint": "401eaa39dc3f29a2eee68842f6821948fca738ca606e70f729a1daf13c710217",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:44.866Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD36-PE_5114-PE100T_20050801.pdf",
+      "refs": [
+        "5114-P",
+        "5114-PE100T"
+      ],
+      "originalFingerprint": "c71b8ce66e8c359ab83861b4bbcbad8d23a4d74ef53aa034fc361cb24c299b85",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:46.094Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD36_5114-P_20050501.pdf",
+      "refs": [
+        "5114-P"
+      ],
+      "originalFingerprint": "d25bcb4439756e8021ea1950c03a1872dd52d948d10116864a74daa02ef5703e",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:47.335Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD4-FITC_5104-F100T_20060901.pdf",
+      "refs": [
+        "5104-F100T"
+      ],
+      "originalFingerprint": "84cfafd6ebdf6281dce63ddab555020293bafc35609e773414b43dca5170066d",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:48.581Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD4-PE_5104-PE100T_20020801.pdf",
+      "refs": [
+        "5104-PE100T",
+        "5104-P"
+      ],
+      "originalFingerprint": "62b49f0e2825f344bc782a1c65655a05356e27afff95bbbca55683e0989e5c91",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:49.699Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD41-FITC_5112-F100T_20040201.pdf",
+      "refs": [
+        "5112-F100T"
+      ],
+      "originalFingerprint": "1cb81e649889cca38ba982c1adeb6b08a2048a160394834698398e616e40937f",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:50.768Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD41-PE_5112-PE100T_20050801.pdf",
+      "refs": [
+        "5112-PE100T",
+        "5112-P"
+      ],
+      "originalFingerprint": "61dbfd1ac72a85321233c8734ea3c83ae5084506c3996885fa7e5c7287ccceeb",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:51.994Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD41_5112-P_20040201.pdf",
+      "refs": [
+        "5112-P"
+      ],
+      "originalFingerprint": "4716b3686cc328e15777fe8ca718fad32d91ec2b0b495c0d2e517c5a98d2c47d",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:53.062Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD42b-FITC_5113-F100T_20050301.pdf",
+      "refs": [
+        "5113-F100T"
+      ],
+      "originalFingerprint": "1793608ff5edefccd7f76ecae3bcb650cf845855fe82d26275e16eabee7a94a8",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:54.128Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD42b-PE_5113-PE100T_20050301.pdf",
+      "refs": [
+        "5113-PE100T",
+        "5113-P"
+      ],
+      "originalFingerprint": "e426e5a30d0e51b29eba987af69712bd01645a9dbaeb9b4d83e2bb55e4c4f925",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:55.198Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD42b_5113-P_20050301.pdf",
+      "refs": [
+        "5113-P"
+      ],
+      "originalFingerprint": "b1f964cbfc29d52a8a52aa9f0a37ef2b63c9e99ce63e230702b1e602c37125a4",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:56.266Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD45-FITC_5450-F100T_20060601.pdf",
+      "refs": [
+        "5450-F100T"
+      ],
+      "originalFingerprint": "3e7fb4f4d0d5b8b41b0ce360ee1f9d6a381f28813a427de929c95f94b04e9939",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:57.499Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD45-PE_5450-PE100T_20020801.pdf",
+      "refs": [
+        "5450-PE100T",
+        "5450-P"
+      ],
+      "originalFingerprint": "e25dab65c0cc7f949c62e8cd1db8c53ae24ba655389169c910bcc38a4671614d",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:58.564Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD45_5450-P_20060401.pdf",
+      "refs": [
+        "5450-P"
+      ],
+      "originalFingerprint": "e6f5878f33d1eb21d56e00412cb5e4cab782da8de14e58372208781a8b828e72",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:10:59.795Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD4_5104-P_20060401.pdf",
+      "refs": [
+        "5104-P"
+      ],
+      "originalFingerprint": "3b6e8f6eb19290dd64a4569eb8394bbd7edce1055ba615cf7f65581ec6c19f47",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:01.034Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD5-PE_5106-PE100T_20050901.pdf",
+      "refs": [
+        "5106-PE100T",
+        "5106-P"
+      ],
+      "originalFingerprint": "62af8eac4e70a99c5fd1937e81a4fc93f8a7d20b9fede50f15c0e80b483e4652",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:02.273Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD50-FITC_5125-F100T_20050801.pdf",
+      "refs": [
+        "5125-F100T"
+      ],
+      "originalFingerprint": "9f069555ce74b31cd0b4442d815a4cfe73993ac5e996bc995c84423713db03d8",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:03.569Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD50-PE_5125-PE100T_20050801.pdf",
+      "refs": [
+        "5125-P",
+        "5125-PE100T"
+      ],
+      "originalFingerprint": "6bb1e7f17a9660ba5e51cf35a68c0f968149fb15093d5e428b5b4997f0130f86",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:04.870Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD50_5125-P_20050801.pdf",
+      "refs": [
+        "5125-P"
+      ],
+      "originalFingerprint": "85b3956ca1c29250286f87ccf78d75f13a0882e9f5fbccb9a9d8bbd674947893",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:06.099Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD59-PE_5590-PE100T_20051001.pdf",
+      "refs": [
+        "5590-PE100T",
+        "5590-P"
+      ],
+      "originalFingerprint": "62810bf730f1a92c7795b3ada83b78aae48b45f860d5b9307ab673f641eb9863",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:07.352Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD5_5106-P_20050901.pdf",
+      "refs": [
+        "5106-P"
+      ],
+      "originalFingerprint": "1c63225d2f474b1d938aa978ce5ea381339fbc81465eb2cec066682432c68ad7",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:08.586Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD61%23Clone%234F8_5101-P_20071001.pdf",
+      "refs": [
+        "5101-P"
+      ],
+      "originalFingerprint": "07ceb4b721ca06db2ee67cec99d64c3d138145c86e52f4b8a7a23276d77666b4",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:09.851Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD62P-FITC_5111-F100T_20050301.pdf",
+      "refs": [
+        "5111-F100T"
+      ],
+      "originalFingerprint": "0fc129d7f4a3d994dee09413aed4f7833d87fccae3e746af64e4b9ac074eba48",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:10.910Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD62P-PE_5111-PE100T_20050301.pdf",
+      "refs": [
+        "5111-P",
+        "5111-PE100T"
+      ],
+      "originalFingerprint": "7c45649f07f0fc7fa225aaf83cc53d02cda161b784a55a12fcb897d5df7fd33d",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:12.035Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD62P_5111-P_20050301.pdf",
+      "refs": [
+        "5111-P"
+      ],
+      "originalFingerprint": "3669ae1592bad60fad390ec750678a7879082577f9d98f578b4d22cfba36453e",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:13.105Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23CD8-PE_5105-PE100T_20021101.pdf",
+      "refs": [
+        "5105-PE100T",
+        "5105-P"
+      ],
+      "originalFingerprint": "197d721295369b066639b63554919850573793c6c8692c78911c0810565a4f84",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:14.160Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Ceramide_6040-P50T_20040301.pdf",
+      "refs": [
+        "6040-P50T"
+      ],
+      "originalFingerprint": "103c2322d2b4e9461c23e4785d3fa4ee0a8950dd4ad5135a38bbacf13e694412",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:15.226Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Fibrinogen-FITC_5009-F100T_20061201.pdf",
+      "refs": [
+        "5009-F100T"
+      ],
+      "originalFingerprint": "0ba4a95ffb31bd3727f0b6d8e8a977e7317fd6dd516fad36efd8aeb5eccaf7e7",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:16.480Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23GpVI-PE_5131-PE100T_20130701.pdf",
+      "refs": [
+        "5131-P",
+        "5131-PE100T"
+      ],
+      "originalFingerprint": "7f25b5c5cec30a2ed52150795ae5ea1094dfda29269407300235b3bb57657968",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:17.716Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23GpVI_5131-P_20130701.pdf",
+      "refs": [
+        "5131-P"
+      ],
+      "originalFingerprint": "2f0afe2146242d7f14e70394f837309479bbdd4649df9025bda3a06d7a0213f2",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:18.950Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Isotypic%23Control%23IgG1-FITC_5108-F100T_20050301.pdf",
+      "refs": [
+        "5108-F100T"
+      ],
+      "originalFingerprint": "9b189030b5e17fcdbdfadee589de8a04461408d52c34cb5adc8af0c70c25a1f7",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:20.071Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Isotypic%23Control%23IgG1-PE_5108-PE100T_20030801.pdf",
+      "refs": [
+        "5108-PE100T",
+        "5108-P"
+      ],
+      "originalFingerprint": "a8865810397c48e278e7fb35a7445357d8056a783fb6a37eb8d329e0a287ff57",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:21.125Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Isotypic%23Control%23IgG1_5108-P_20050301.pdf",
+      "refs": [
+        "5108-P"
+      ],
+      "originalFingerprint": "0bedc375b931ec30864459ac1a0a9f8def9557bb4a1fdcd6d68bbeaca28cf436",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:22.197Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Isotypic%23Control%23IgG2a-FITC_5127-F100T_20051101.pdf",
+      "refs": [
+        "5127-F100T"
+      ],
+      "originalFingerprint": "93287ec697511ccb7a9ced99a8ec4c0ba2be779a4ce16bcc2e1ff31e5d5bd211",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:23.671Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Isotypic%23Control%23IgG2a-PE_5127-PE100T_20051101.pdf",
+      "refs": [
+        "5127-PE100T",
+        "5127-P"
+      ],
+      "originalFingerprint": "7fdc091912b578f930a7f07606abaa1033e6f3df0f1a5debedb58fc0e065e78f",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:24.927Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Isotypic%23Control%23IgG2a_5127-P_20050501.pdf",
+      "refs": [
+        "5127-P"
+      ],
+      "originalFingerprint": "6aed1fa721610185bffe933c6be979099b95c221607589c3b5cbebfc5f186537",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:26.212Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Isotypic%23Control%23IgG2b-FITC_5117-F100T_20051101.pdf",
+      "refs": [
+        "5117-F100T"
+      ],
+      "originalFingerprint": "121dfe9c4d931d5e0e9b60ed91b8b2b427b59bafd52e46c4fa70dbc7e4f1689e",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:27.473Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Isotypic%23Control%23IgG2b-PE_5114-PE100T_20051101.pdf",
+      "refs": [
+        "5114-P",
+        "5114-PE100T"
+      ],
+      "originalFingerprint": "8c6e03450aaa214b6aee616838cc7b147088f6785a9ad54a88229d6f9097da23",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:28.779Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/antibodies/EN_Package%23insert%23Isotypic%23Control%23IgG2b_5117-P_20051101.pdf",
+      "refs": [
+        "5117-P"
+      ],
+      "originalFingerprint": "0cb0afe944a1888c906bef0bbbd0c8eda4a9b09f144f78767d2ee4836de719f8",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:30.011Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/DE_Package%23insert%23PLT%23Gp%23Receptors_7004_20100501.pdf",
+      "refs": [
+        "7004"
+      ],
+      "originalFingerprint": "05cb7cb76074951c226b30ee1df13adfe1948c085aa60cbb36c7a22c85711bcd",
+      "originalPages": 3,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:31.433Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/DE_package%23insert%23CY-QUANT%23VASP%23P2Y12_7502_20171201.pdf",
+      "refs": [
+        "7502"
+      ],
+      "originalFingerprint": "d614b937ba199d405b75421785944eef9e3ce6f9f98fe411f4076836fc762c99",
+      "originalPages": 3,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:32.772Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/DE_package%23insert%23PLT%23Gp%23Receptors_7004_20181201.pdf",
+      "refs": [
+        "7004"
+      ],
+      "originalFingerprint": "191f661d8166dd7a38e28822cfd76ca030d4d3f2b208ac2ee1893da781be9e68",
+      "originalPages": 3,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:34.108Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/DE_package%23insert%23PLT%23VASP%23P2Y12_7014_20180301.pdf",
+      "refs": [
+        "7014"
+      ],
+      "originalFingerprint": "3c6afdd562e92ff7165292e7c0c524db417f1dc7ceccb4a54262b659fbf6fac0",
+      "originalPages": 3,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:35.635Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/DE_package%23insert%23REDQUANT%23PNH_7301_20181201.pdf",
+      "refs": [
+        "7301"
+      ],
+      "originalFingerprint": "af0a4748ac3a79d9d14cdbef8ab69b37f260ce6f94f4c90575a3a1e167c1c83f",
+      "originalPages": 4,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:37.019Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_APPENDIX%23PLATELET%23Calibrator_7011_20100901.pdf",
+      "refs": [
+        "7011"
+      ],
+      "originalFingerprint": "be00a68af79eaaf8527926fe12485d93ae49248ca555f19a9697a91e8674669d",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:12:12.417Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Flyer%23CY-QUANT%23VASP%23P2Y12_7502_20130901.pdf",
+      "refs": [
+        "7502"
+      ],
+      "originalFingerprint": "104becaa78720602992e70809ca661bd6253b7eb6214f1f50c6e61d96ed13dfe",
+      "originalPages": 2,
+      "originalRetrievedAtUtc": "2026-12-04T18:12:13.973Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Flyer%23Megamix_7801_20100608.pdf",
+      "refs": [
+        "7801"
+      ],
+      "originalFingerprint": "65aa015197282efe570c5728738ec8f2db819cdcc620b8183351b5d2a20dfbf3",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:12:15.174Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Flyer%23PLT%23Gp%23Receptors_7004_20100608.pdf",
+      "refs": [
+        "7004"
+      ],
+      "originalFingerprint": "b0494befd650433b9e0b811d47af7519b85ef22c8e35b419ac7dcb7b10bd2b62",
+      "originalPages": 2,
+      "originalRetrievedAtUtc": "2026-12-04T18:12:16.683Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Flyer%23PLT%23VASP%23P2Y12_7014_20100608.pdf",
+      "refs": [
+        "7014"
+      ],
+      "originalFingerprint": "4008169246f233b1d9c479348b90321b009ba48c1feb154803b5a34785a52bad",
+      "originalPages": 2,
+      "originalRetrievedAtUtc": "2026-12-04T18:12:18.184Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Flyer%23REDQUANT%23PNH_7301_20100608.pdf",
+      "refs": [
+        "7301"
+      ],
+      "originalFingerprint": "c527cbe621cfb993ca4ec7d5bf3719c8634f8d6b67609f5a6b8bff9e714f02d4",
+      "originalPages": 2,
+      "originalRetrievedAtUtc": "2026-12-04T18:12:19.697Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Package%23insert%23PLATELET%23Calibrator_7011_20100901.pdf",
+      "refs": [
+        "7011"
+      ],
+      "originalFingerprint": "e3ae94887d50b9f160232142622459647968569492fe0420d095193cd08c9196",
+      "originalPages": 2,
+      "originalRetrievedAtUtc": "2026-12-04T17:31:06.945Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Package%23insert%23PLT%23Gp%23Receptors_7004_20100501.pdf",
+      "refs": [
+        "7004"
+      ],
+      "originalFingerprint": "e60c0c95aee2dbb331d166df78310f67b3ef2dac95161f80cfd2185a8b77cc28",
+      "originalPages": 3,
+      "originalRetrievedAtUtc": "2026-12-04T17:31:08.633Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Package%23insert%23RAT%23IgG%23Calibrator_CP011_20100701.pdf",
+      "refs": [
+        "CP011"
+      ],
+      "originalFingerprint": "8d17e1c4f52cef91c14dda6ba8915395495c73fd906f64674589481f2056cf01",
+      "originalPages": 3,
+      "originalRetrievedAtUtc": "2026-12-04T17:31:10.222Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Poster%23HUMAN%23IgG%23Calibrator%23CD33_CP010_20100101.pdf",
+      "refs": [
+        "CP010"
+      ],
+      "originalFingerprint": "c1b55079ae094fb6dc8639d872c40f6884a91c304563843bca2854a6cd6d95ba",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:12:21.365Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Poster%23Human%23IgG%23Calibrator%23ASH2011_CP010_20111201.pdf",
+      "refs": [
+        "CP010"
+      ],
+      "originalFingerprint": "8ab77988290bb1273894f775622473e3b45e5a703378fa85a53e7c44ea884f9e",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:12:22.917Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Poster%23Megamix%23CYTO2011%23329_7801_20100608.pdf",
+      "refs": [
+        "7801"
+      ],
+      "originalFingerprint": "ff3afc6d28c83eb0cd88ff1311192429f35baccc6a740d9082c9f9e65a6889a7",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:12:24.577Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_Poster%23Megamix%23CYTO2011%23330_7801_20100608.pdf",
+      "refs": [
+        "7801"
+      ],
+      "originalFingerprint": "098ff6a031bd9151a38bbd48e209fb1b79a15073fcbea3af32432ee0a7361e91",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:12:26.088Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23CY-QUANT%23ELISA%23sCD146_7501_20150401.pdf",
+      "refs": [
+        "7501"
+      ],
+      "originalFingerprint": "9d76108d3cca2415b1c5520177441f49093c567ac0e8b9d18b8189a235ab2d10",
+      "originalPages": 2,
+      "originalRetrievedAtUtc": "2026-12-04T17:31:11.619Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23CY-QUANT%23VASP%23P2Y12_7502_20171201.pdf",
+      "refs": [
+        "7502"
+      ],
+      "originalFingerprint": "8e527444186768fd19b4528668d2b03fbb24a4205c732896fe3f09e5b35ecf19",
+      "originalPages": 3,
+      "originalRetrievedAtUtc": "2026-12-04T17:31:13.113Z",
+      "reviewDisposition": "held-context-candidate",
+      "review": {
+        "ref": "7502",
+        "reviewMethod": "first-page-visual-and-text",
+        "productName": "CY-QUANT VASP/P2Y12",
+        "edition": "2017-12",
+        "editionBasis": "publisher document filename",
+        "useLabel": "IVD and CE markings in this edition; no current status inference",
+        "identityLocator": {
+          "page": 1,
+          "section": "Product title and reference box"
+        },
+        "observations": [
+          {
+            "component": "R1",
+            "material": "Mouse anti-human VASP monoclonal antibody",
+            "role": "supplied-component",
+            "locator": {
+              "page": 1,
+              "section": "3 Reagents"
+            },
+            "species": "mouse antibody; human target"
+          },
+          {
+            "component": "R2a",
+            "material": "Prostaglandin E1 (PGE1)",
+            "role": "supplied-component",
+            "locator": {
+              "page": 1,
+              "section": "3 Reagents"
+            },
+            "species": null
+          },
+          {
+            "component": "R2b",
+            "material": "Prostaglandin E1 (PGE1)",
+            "role": "supplied-component",
+            "locator": {
+              "page": 1,
+              "section": "3 Reagents"
+            },
+            "species": null
+          },
+          {
+            "component": "R2b",
+            "material": "Adenosine diphosphate (ADP)",
+            "role": "supplied-component",
+            "locator": {
+              "page": 1,
+              "section": "3 Reagents"
+            },
+            "species": null
+          },
+          {
+            "component": "R3",
+            "material": "5-chloro-2-methyl-4-isothiazol-3-one and 2-methyl-4-isothiazol-3-one mixture",
+            "role": "supplied-component",
+            "sourceRatio": "3:1 (mixture ratio, not kit concentration)",
+            "locator": {
+              "page": 1,
+              "section": "5 Warning"
+            },
+            "species": null
+          },
+          {
+            "component": "R6",
+            "material": "Peroxidase-conjugated mouse anti-human phosphorylated VASP monoclonal antibody",
+            "role": "supplied-component",
+            "locator": {
+              "page": 1,
+              "section": "3 Reagents"
+            },
+            "species": "mouse antibody; human target; peroxidase origin not stated"
+          },
+          {
+            "component": "R7",
+            "material": "Tetramethylbenzidine (TMB)",
+            "role": "supplied-component",
+            "locator": {
+              "page": 1,
+              "section": "3 Reagents"
+            },
+            "species": null
+          },
+          {
+            "component": "sample",
+            "material": "Phosphorylated VASP",
+            "role": "measured-analyte-not-kit-constituent",
+            "locator": {
+              "page": 1,
+              "section": "1 Introduction; 2 Test principle"
+            },
+            "species": "human sample"
+          },
+          {
+            "component": "test target",
+            "material": "P2Y12 receptor antagonists",
+            "role": "measured-drug-effect-not-kit-constituent",
+            "locator": {
+              "page": 1,
+              "section": "1 Introduction"
+            },
+            "species": null
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23HUMAN%23IgG%23Calibrator_CP010_20160301.pdf",
+      "refs": [
+        "CP010"
+      ],
+      "originalFingerprint": "f879664d94692f152f6a0e851a9db87a51c366c58cb483b3c5a400587088d566",
+      "originalPages": 2,
+      "originalRetrievedAtUtc": "2026-12-04T17:31:14.565Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23MP-Count%23Beads%20_7804_20160401.pdf",
+      "refs": [
+        "7804"
+      ],
+      "originalFingerprint": "62746fc6dc3f38732250ab8a576363f6bc5ad6cd5b7cde39d241a1ca52bb0168",
+      "originalPages": 2,
+      "originalRetrievedAtUtc": "2026-12-04T17:31:16.120Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23Megamix-Plus%23FSC_7802_20170401.pdf",
+      "refs": [
+        "7802"
+      ],
+      "originalFingerprint": "73b3c00990cca9eab2872554b73a359aea81cef6549d3bdea833e71af467f3b3",
+      "originalPages": 4,
+      "originalRetrievedAtUtc": "2026-12-04T17:31:17.903Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23Megamix-Plus%23SSC_7803_20170401.pdf",
+      "refs": [
+        "7803"
+      ],
+      "originalFingerprint": "fb79557a2074fd4cb97d9723b1b2ccf8e084d0bce1b34fa2f635f45767a04ebe",
+      "originalPages": 4,
+      "originalRetrievedAtUtc": "2026-12-04T17:31:19.613Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23Megamix_7801_20161001.pdf",
+      "refs": [
+        "7801"
+      ],
+      "originalFingerprint": "e1f04eed373a2e077d570b57569f7ec864d30e198346cb882aef744285a75dd8",
+      "originalPages": 2,
+      "originalRetrievedAtUtc": "2026-12-04T17:31:21.123Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23PLATELET%23Calibrator_7011_20180201.pdf",
+      "refs": [
+        "7011"
+      ],
+      "originalFingerprint": "7ea4c11d522c673f04e052da5cc33f84d1a86c51ebac5e32b02fa9549dcfc05f",
+      "originalPages": 2,
+      "originalRetrievedAtUtc": "2026-12-04T17:31:22.645Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23PLATELET%23Gp%23Screen_7008_20170401.pdf",
+      "refs": [
+        "7008"
+      ],
+      "originalFingerprint": "03ff65b0f00f326a436bf383ca6d895c7a9f5d344bb2acb6f860700f5a3b02e5",
+      "originalPages": 2,
+      "originalRetrievedAtUtc": "2026-12-04T17:31:24.182Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23PLT%23Gp%23Receptors_7004_20181201.pdf",
+      "refs": [
+        "7004"
+      ],
+      "originalFingerprint": "322fe4efecf020875d446f9acb6b087b59144c3b64cefa2bf0d4f2b2afcfdc50",
+      "originalPages": 3,
+      "originalRetrievedAtUtc": "2026-12-04T17:31:25.827Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23PLT%23VASP%23P2Y12_7014_20150301.pdf",
+      "refs": [
+        "7014"
+      ],
+      "originalFingerprint": "8e404d36793c42c7718c3133c68fc35e5e4e3f20295ca407f1262d29c99f2f27",
+      "originalPages": 3,
+      "originalRetrievedAtUtc": "2026-12-04T17:31:27.304Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package%23insert%23REDQUANT%23PNH_7301_20181201.pdf",
+      "refs": [
+        "7301"
+      ],
+      "originalFingerprint": "fb7df7bc52264a40a6e070f949a7e919e75cd4453e5026180811e6f2bf0b0c04",
+      "originalPages": 3,
+      "originalRetrievedAtUtc": "2026-12-04T17:31:28.815Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/EN_package_insert_HUMAN_IgG_Calibrator_CP010_20160301.pdf",
+      "refs": [
+        "CP010"
+      ],
+      "originalFingerprint": "f879664d94692f152f6a0e851a9db87a51c366c58cb483b3c5a400587088d566",
+      "originalPages": 2,
+      "originalRetrievedAtUtc": "2026-12-04T17:31:30.184Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/ES_package%23insert%23CY-QUANT%23VASP%23P2Y12_7502_20171201.pdf",
+      "refs": [
+        "7502"
+      ],
+      "originalFingerprint": "a07fe990747259a1ca2a152705b3a6224c080b21f0943d2da97dc2e95c58d8d3",
+      "originalPages": 3,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:38.360Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/ES_package%23insert%23PLT%23VASP%23P2Y12_7014_20180301.pdf",
+      "refs": [
+        "7014"
+      ],
+      "originalFingerprint": "49ac30862a7de2e13a8236f6544765a2830acc1b9dbefc4caefa405077105f3f",
+      "originalPages": 3,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:39.870Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/ES_package%23insert%23REDQUANT%23PNH_7301_20181201.pdf",
+      "refs": [
+        "7301"
+      ],
+      "originalFingerprint": "7c51c33724140704e1d9e2eeed02be9fd460d06c377c0cc6f33ecff71377b2f4",
+      "originalPages": 3,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:41.255Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_APPENDIX%23PLATELET%23Calibrator_7011_20100901.pdf",
+      "refs": [
+        "7011"
+      ],
+      "originalFingerprint": "fd2a29fcef7d52217b03ea49a7212ec6f5567dac902845a2dd66d3bb134d5145",
+      "originalPages": 1,
+      "originalRetrievedAtUtc": "2026-12-04T18:12:27.428Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_Npackage%23insert%23PLT%23Gp%23Receptors_7004_20181201.pdf",
+      "refs": [
+        "7004"
+      ],
+      "originalFingerprint": "56b9b103576cbfe703b5f7b6ea86c1aa912c01bb272987e0baec0be503ed2a32",
+      "originalPages": 3,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:42.645Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_Package%23insert%23PLATELET%23Calibrator_7011_20100901.pdf",
+      "refs": [
+        "7011"
+      ],
+      "originalFingerprint": "bb23310ac9820b8233eb6964c02c35fe6a9b7fd9cc2c188a9f8b1e7f4a6e2ac7",
+      "originalPages": 2,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:44.005Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_Package%23insert%23PLT%23Gp%23Receptors_7004_20100501.pdf",
+      "refs": [
+        "7004"
+      ],
+      "originalFingerprint": "b379fd7241dcd3fabed43bdc20adbd858b1be8f5afd226ae0e99cdaaf1e5ae9a",
+      "originalPages": 3,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:45.402Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_package%23insert%23CY-QUANT%23ELISA%23sCD146_7501_20150401.pdf",
+      "refs": [
+        "7501"
+      ],
+      "originalFingerprint": "5098f7f1ad41118069218da47a4aadd1e9a8851b078ae698bdb8b59e0fa0dfd3",
+      "originalPages": 2,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:46.670Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_package%23insert%23CY-QUANT%23VASP%23P2Y12_7502_20171201.pdf",
+      "refs": [
+        "7502"
+      ],
+      "originalFingerprint": "4224b8b2ac30268881695fd41f8380b8706f6ebf87d617a5ae6b44903c8b6174",
+      "originalPages": 3,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:48.010Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_package%23insert%23MP-Count%23Beads%20_7804_20160401.pdf",
+      "refs": [
+        "7804"
+      ],
+      "originalFingerprint": "0898c8a8daf73231de94bda75d587f17586d10a50624428de78401c52a48d38a",
+      "originalPages": 2,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:49.432Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_package%23insert%23Megamix-Plus%23FSC_7802_20170401.pdf",
+      "refs": [
+        "7802"
+      ],
+      "originalFingerprint": "a5e856acafe1319aedaf73f215314479bff2df3310a47e2512bef7c7bacf7e0a",
+      "originalPages": 4,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:51.038Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_package%23insert%23Megamix-Plus%23SSC_7803_20170401.pdf",
+      "refs": [
+        "7803"
+      ],
+      "originalFingerprint": "f157b85d29350bd7b4f05ea2e16de8020f95bbac1d7a12b5d4292aad05688058",
+      "originalPages": 4,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:52.661Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_package%23insert%23Megamix_7801_20161001.pdf",
+      "refs": [
+        "7801"
+      ],
+      "originalFingerprint": "bc6f04913510947ec44c511ab65212fd3d7115dde534cbccd171034dd02e83bb",
+      "originalPages": 2,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:53.989Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_package%23insert%23PLATELET%23Calibrator_7011_20180201.pdf",
+      "refs": [
+        "7011"
+      ],
+      "originalFingerprint": "dc28abf57fcf4db7216c9fc04560c0bfb69cd9898067dc17490bf68dd6b26339",
+      "originalPages": 2,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:55.346Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_package%23insert%23PLATELET%23Gp%23Screen_7008_20170401.pdf",
+      "refs": [
+        "7008"
+      ],
+      "originalFingerprint": "1d8ec009a7777323106e6e2a02aead2aef16d19a11cfce2e96946873a04e7831",
+      "originalPages": 2,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:56.716Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_package%23insert%23PLT%23VASP%23P2Y12_7014_20180301.pdf",
+      "refs": [
+        "7014"
+      ],
+      "originalFingerprint": "533090b77d6c5af458f7a804d2094f5236b2a3ef48c1955cccde019deb557921",
+      "originalPages": 3,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:58.148Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/FR_package%23insert%23REDQUANT%23PNH_7301_20181201.pdf",
+      "refs": [
+        "7301"
+      ],
+      "originalFingerprint": "769260eba7b17abe7e31b62686c31f42d504e155aef197c5c88f6d8ab086ecd9",
+      "originalPages": 3,
+      "originalRetrievedAtUtc": "2026-12-04T18:11:59.512Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/IT_package%23insert%23CY-QUANT%23VASP%23P2Y12_7502_20171201.pdf",
+      "refs": [
+        "7502"
+      ],
+      "originalFingerprint": "c3a52cf5e977860a1bc45c804fd33966169ba5fb8bc06e1193f720494b24380d",
+      "originalPages": 3,
+      "originalRetrievedAtUtc": "2026-12-04T18:12:00.854Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/IT_package%23insert%23PLT%23VASP%23P2Y12_7014_20180301.pdf",
+      "refs": [
+        "7014"
+      ],
+      "originalFingerprint": "c618da40ec2e7ef0b2502fa93f058817ce66c1debccfbde7c6af03cb630fd088",
+      "originalPages": 3,
+      "originalRetrievedAtUtc": "2026-12-04T18:12:02.394Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/IT_package%23insert%23REDQUANT%23PNH_7301_20181201.pdf",
+      "refs": [
+        "7301"
+      ],
+      "originalFingerprint": "b343e792cc6e06ff85b0824f678c82f12bd35a835d4b99cee47dae82135516cb",
+      "originalPages": 3,
+      "originalRetrievedAtUtc": "2026-12-04T18:12:03.800Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/PT_package%23insert%23CY-QUANT%23VASP%23P2Y12_7502_20171201.pdf",
+      "refs": [
+        "7502"
+      ],
+      "originalFingerprint": "ac814b6a43be9b876adf74c640f9ba6f4866e893b177a14551ce8e2e7c432959",
+      "originalPages": 3,
+      "originalRetrievedAtUtc": "2026-12-04T18:12:05.204Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/PT_package%23insert%23PLT%23VASP%23P2Y12_7014_20180301.pdf",
+      "refs": [
+        "7014"
+      ],
+      "originalFingerprint": "dd28e3c15bfcd58f1eaae421ce831634261a6d7b7312b9a94f45d037e9807dd8",
+      "originalPages": 3,
+      "originalRetrievedAtUtc": "2026-12-04T18:12:06.709Z",
+      "reviewDisposition": "held-context-unreviewed"
+    },
+    {
+      "url": "https://www.biocytex.com/sites/stago_biocytex/files/products/kits/PT_package%23insert%23REDQUANT%23PNH_7301_20181201.pdf",
+      "refs": [
+        "7301"
+      ],
+      "originalFingerprint": "fe2bdd21c75bc252973b4df0f3072b9f2597b5a96a57069c7a7dcc4099f533c5",
+      "originalPages": 3,
+      "originalRetrievedAtUtc": "2026-12-04T18:12:08.179Z",
+      "reviewDisposition": "held-context-unreviewed"
+    }
+  ]
+}
