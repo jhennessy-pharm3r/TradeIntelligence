@@ -1,0 +1,27 @@
+name: P0 BioCytex kit retained receipt validation
+on:
+  push:
+    branches: [pharm3r/p0-biocytex-kit-page-witnesses-20261207]
+    paths:
+      - 'scripts/capture-biocytex-kit-page-witnesses.py'
+      - 'scripts/test-biocytex-kit-page-witnesses.py'
+      - 'docs/audits/biocytex-kit-page-witness-receipt-2026-12-07.json'
+      - '.github/workflows/biocytex-kit-retained-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 scripts/test-biocytex-exact-page-witnesses.py && python3 scripts/test-biocytex-kit-page-witnesses.py
+      - name: Verify exact retained receipt without additional publisher retrieval
+        run: |
+          receipt=docs/audits/biocytex-kit-page-witness-receipt-2026-12-07.json
+          test "$(git hash-object "$receipt")" = aa0242cc4978fdc8a6c494796dfbf02c6d94a166
+          echo 'd7396d12999d32cbb35516d416a57ca926af6de64f6c6f21c85a96652a053e06  docs/audits/biocytex-kit-page-witness-receipt-2026-12-07.json' | sha256sum -c -
+          python3 scripts/capture-biocytex-kit-page-witnesses.py --validate-receipt "$receipt"
