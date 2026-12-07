@@ -1,9 +1,9 @@
 # Next phase status — operational resume tracker
 
-## December 7 — Quantra exact-lot supporting reader in verification
+## December 7 — Quantra QPlus lot reader verified live
 
-- [Source audit #506](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/506) is merged, with Japan's corrected MHLW Class II recall and a separate manufacturer notice hosted by Swissmedic both printing REF KT-0010 and lot 3000000028. Only the Japanese notice reports a dispatch quantity of 64. Neither evidence pair proves Swiss distribution, a shared shipment, an importer, or a U.S. recall.
-- [Product 360 and Regulatory Exposure reader #507](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/507) is in review. The local build and 561 model tests passed (2 optional skips), with the 122 canonical findings unchanged. Exact hosted review, integration, and release checks remain required. The current public demo is still the verified Brno and Ivančice release below.
+- [Source audit #506](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/506) and [reader #507](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/507) put the two verified notices in [Product 360](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/products?q=KT-0010) and Regulatory Exposure. Exact catalogue reference KT-0010 and lot 3000000028 match. Japan alone reports 64 cartridges dispatched. The Swissmedic-hosted manufacturer notice does not establish a Swiss quantity or distribution, a route, importer, or U.S. recall. The 122 canonical findings and exports are unchanged.
+- Exact source `d2d2fb5d961f8e18d226e4517d3f77bd80501e6e` cleared [Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47939580025), [stage](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47941000702), and [Pages](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47941306922). Public HTTPS root and all six assets matched the staged manifest `57cbf9dc16e4b7081d17ceab08e99b5fe393d06d91de5899585d60e9efa68268`. Live checks confirmed exact search and country scope, Regulatory Exposure drill-through, Back navigation, and four map views without unexpected requests. Public demo only, not a final client release.
 
 ## December 7 — Brno and Ivančice procurement evidence verified live
 
