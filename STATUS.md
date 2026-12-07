@@ -1,5 +1,10 @@
 # Current status — 2026-12-03 commercial integration
 
+## December 7 — Brno and Ivančice procurement evidence verified live
+
+- [Source audit #504](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/504) and [reader #505](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/505) show [Brno's analyzer contract and amendment](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/products?q=32310252&country=CZ) as one case (CZK 396,165 excluding VAT shown once) and the separate [Ivančice supplies order](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/organization?q=40467873&country=CZ) (CZK 224,000 excluding VAT). Neither record establishes payment, delivery, or imports. The shared evidence dataset and the 122 published findings are unchanged.
+- Exact source `21db99a1831dcca1f236508f3500c66403de0c0f` cleared [Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47932154619), [staging](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47933693309), and [Pages](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47934207549). The public HTTPS page and all six release assets matched stage manifest `935c30421582f602f0e829b4ffb93062a3f9f0bc63c686996af9db3b2a39371f`. Live browser checks confirmed exact-ID links and Back navigation; four live map views rendered with no unexpected requests. This is a public demo update, not final client release.
+
 ## December 7 — Kyjov service-order reader and Evidence keyboard reset verified live
 
 - [Source audit #501](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/501) and [reader #502](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/502) identify one recorded Czech service order for repair and safety check of a STA-Compact Max 3. The exact source links work in [Organization](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/organization?q=31455056&country=CZ) and [Product 360](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/products?q=31455056&country=CZ). The filed amount is CZK 84,269.95 excluding VAT, not evidence of payment, completed work, analyzer sale or import.
