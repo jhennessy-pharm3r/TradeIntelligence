@@ -337,6 +337,9 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
       if(anchor instanceof HTMLAnchorElement&&(!anchor.target||anchor.target==='_self')&&
         anchor.origin===location.origin&&anchor.pathname===location.pathname&&anchor.search===location.search&&
         /^#\/?evidence(?:\?|$)/.test(anchor.hash)){
+        // Only the visible, user-activated repository recovery control may reset
+        // while the hash has changed but the rendered Evidence scope is still stale.
+        if(anchor.dataset.evidenceRepositoryReset==='explicit'&&anchor.hash==='#/evidence')return;
         event.preventDefault();event.stopPropagation();return;
       }
     }

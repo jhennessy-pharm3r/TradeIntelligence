@@ -94,6 +94,25 @@ test('bad date/access fragments remain blocked through Evidence navigation until
 });
 
 
+test('explicit Evidence reset works during a hash transition without opening stale table links',async({page})=>{
+  await page.goto('/#/evidence?at-evidence-window-access=unlisted');
+  const repository=page.getByRole('region',{name:'Evidence registers',exact:true});
+  const alert=repository.getByRole('alert');
+  await expect(alert).toContainText('No published records or downloads are shown.');
+  const reset=alert.getByRole('link',{name:'Reset this Evidence link to show all published records',exact:true});
+  await expect(reset).toHaveAttribute('href','#/evidence');
+  // Deterministically model the interval before a native hashchange updates React.
+  const pending='/#/evidence?at-view=coverage&at-evidence-window-invalid=1';
+  await page.evaluate(next=>history.replaceState(history.state,'',next),pending);
+  await expect(page).toHaveURL(pending);
+  await repository.getByRole('link',{name:'Published source records',exact:true}).press('Enter');
+  await expect(page).toHaveURL(pending);
+  await expect(page.getByRole('region',{name:'Download evidence in view',exact:true}).getByRole('button',{name:'Download JSON'})).toBeDisabled();
+  await reset.press('Enter');
+  await expect(page).toHaveURL('/#/evidence');
+  await expect(repository.getByRole('region',{name:'Published findings',exact:true}).locator('output strong')).toHaveText('122');
+});
+
 test('legacy Evidence links and fixed table controls preserve the fail-closed window until reset',async({page})=>{
   const repo=page.getByRole('region',{name:'Evidence registers',exact:true});
   await page.goto('/#evidence?country=US&at-evidence-window-from=2025-01-01');
