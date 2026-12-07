@@ -2,6 +2,7 @@
 No raw PDF/text, screenshots, inferred material roles, or runtime admission.
 """
 import argparse
+import datetime
 import hashlib
 import importlib.util
 import json
@@ -111,62 +112,107 @@ def summarize(rows):
             "termPageCandidates": sum(sum(len(v) for v in r.get("termPageCandidates", {}).values()) for r in rows),
             "runtimeAdmissions": 0}
 
+def timestamp(value):
+    if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z", value):
+        raise ValueError("invalid UTC receipt timestamp")
+    return datetime.datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+def require_keys(value, keys, label):
+    if not isinstance(value, dict) or set(value) != set(keys):
+        raise ValueError("unexpected " + label + " fields")
+
 def validate(report, q):
+    require_keys(report, {"scope", "reviewLedger", "status", "rows", "summary", "stopReason"}, "report")
     if report["scope"] != SCOPE or report["reviewLedger"] != q["reviewLedger"] or report["status"] != "complete":
         raise ValueError("receipt scope or state")
     if report["stopReason"] not in ("cohort_attempted", "budget", "publisher_rate_limit"):
         raise ValueError("stop reason")
     expected = q["documents"]
     rows = report["rows"]
-    if len(rows) != len(expected):
+    if not isinstance(rows, list) or len(rows) != len(expected):
         raise ValueError("denominator")
     unattempted = False
     rate_limited = False
+    previous_attempt = None
+    fields = {"pageCount", "textPages", "referenceWitnesses", "termPageCandidates", "headingPageCandidates"}
+    provenance = {"retrievedAtUtc", "finalUrl", "observedSha256", "bytes"}
+    acquired = {"held_original_changed", "held_page_count_mismatch", "held_exact_original_page_witnesses", "held_parse_failed"}
     for r, target in zip(rows, expected):
-        if any(r.get(k) != v for k, v in target.items()):
+        if not isinstance(r, dict) or any(type(r.get(k)) is not type(v) or r[k] != v for k, v in target.items()):
             raise ValueError("row identity")
         status = r["status"]
-        allowed_status = {"held_unattempted", "held_original_unavailable", "held_original_changed",
-                          "held_page_count_mismatch", "held_exact_original_page_witnesses", "held_parse_failed"}
-        if status not in allowed_status:
+        if status not in acquired | {"held_unattempted", "held_original_unavailable"}:
             raise ValueError("invalid row status")
+        required = set(target) | {"status"}
+        optional = set()
         if status == "held_unattempted":
             unattempted = True
-            if "attemptedAtUtc" in r: raise ValueError("unattempted with timestamp")
-        elif unattempted or rate_limited or not r.get("attemptedAtUtc"):
-            raise ValueError("attempt ordering")
-        if r.get("httpStatus") == 429:
-            rate_limited = True
-        fields = {"pageCount", "textPages", "referenceWitnesses", "termPageCandidates", "headingPageCandidates"}
+        else:
+            if unattempted or rate_limited:
+                raise ValueError("attempt ordering")
+            required.add("attemptedAtUtc")
+            attempted = timestamp(r.get("attemptedAtUtc"))
+            if previous_attempt is not None and attempted < previous_attempt:
+                raise ValueError("attempt timestamp ordering")
+            previous_attempt = attempted
+        if status in acquired:
+            required |= provenance
+            if not m.allowed(r.get("finalUrl")) or timestamp(r.get("retrievedAtUtc")) < attempted:
+                raise ValueError("invalid retrieval provenance")
+            if type(r.get("bytes")) is not int or not 0 < r["bytes"] <= m.MAX_BYTES:
+                raise ValueError("invalid original length")
+            digest = r.get("observedSha256")
+            if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
+                raise ValueError("invalid original fingerprint")
+            if (digest != target["expectedSha256"]) != (status == "held_original_changed"):
+                raise ValueError("original fingerprint contradicts disposition")
         if status == "held_exact_original_page_witnesses":
-            if r["observedSha256"] != target["expectedSha256"] or r["pageCount"] != target["expectedPages"] or not 0 <= r["textPages"] <= r["pageCount"]:
+            required |= fields
+            if (type(r.get("pageCount")) is not int or r["pageCount"] != target["expectedPages"]
+                    or type(r.get("textPages")) is not int or not 0 <= r["textPages"] <= r["pageCount"]):
                 raise ValueError("exact original/page count")
-            if [w["ref"] for w in r["referenceWitnesses"]] != target["refs"]:
+            witnesses = r.get("referenceWitnesses")
+            if not isinstance(witnesses, list) or len(witnesses) != len(target["refs"]):
                 raise ValueError("reference scope")
-            for w in r["referenceWitnesses"]:
+            page_sets = []
+            for w, ref in zip(witnesses, target["refs"]):
+                require_keys(w, {"ref", "tokenPages", "labelCandidatePages"}, "reference witness")
+                if w["ref"] != ref:
+                    raise ValueError("reference scope")
+                page_sets.extend((w["tokenPages"], w["labelCandidatePages"]))
+            for name, vocab in (("termPageCandidates", TERMS), ("headingPageCandidates", SECTIONS)):
+                candidates = r.get(name)
+                if not isinstance(candidates, dict) or not set(candidates) <= set(vocab):
+                    raise ValueError("non-vocabulary output")
+                if any(not isinstance(pages, list) or not pages for pages in candidates.values()):
+                    raise ValueError("empty or malformed candidate")
+                page_sets.extend(candidates.values())
+            for pages in page_sets:
+                if (not isinstance(pages, list) or any(type(p) is not int or not 1 <= p <= r["pageCount"] for p in pages)
+                        or pages != sorted(set(pages))):
+                    raise ValueError("invalid page locator")
+            for w in witnesses:
                 if not set(w["labelCandidatePages"]) <= set(w["tokenPages"]):
                     raise ValueError("label witness without token")
-            for name, vocab in (("termPageCandidates", TERMS), ("headingPageCandidates", SECTIONS)):
-                if not set(r[name]) <= set(vocab):
-                    raise ValueError("non-vocabulary output")
-            page_sets = [v for w in r["referenceWitnesses"] for v in (w["tokenPages"], w["labelCandidatePages"])]
-            page_sets += list(r["termPageCandidates"].values()) + list(r["headingPageCandidates"].values())
-            for pages in page_sets:
-                if pages != sorted(set(pages)) or any(type(p) is not int or not 1 <= p <= r["pageCount"] for p in pages):
-                    raise ValueError("invalid page locator")
-        elif fields.intersection(r):
-            raise ValueError("unverified row has page witnesses")
-        if status == "held_original_changed" and (r["observedSha256"] == target["expectedSha256"] or not re.fullmatch(r"[0-9a-f]{64}", r["observedSha256"])):
-            raise ValueError("invalid changed digest")
-        if set(r) - (set(target) | fields | {"status", "attemptedAtUtc", "retrievedAtUtc", "finalUrl", "observedSha256", "bytes", "errorType", "httpStatus"}):
-            raise ValueError("unexpected output field")
-        if "finalUrl" in r and not m.allowed(r["finalUrl"]):
-            raise ValueError("unexpected source")
+        if status in {"held_original_unavailable", "held_parse_failed"}:
+            optional.add("errorType")
+            if "errorType" in r and (not isinstance(r["errorType"], str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,63}", r["errorType"])):
+                raise ValueError("invalid error type")
+        if status == "held_original_unavailable":
+            optional.add("httpStatus")
+            if "httpStatus" in r:
+                if type(r["httpStatus"]) is not int or not 400 <= r["httpStatus"] <= 599 or r.get("errorType") != "HTTPError":
+                    raise ValueError("invalid HTTP failure")
+                rate_limited = r["httpStatus"] == 429
+        if not required <= set(r) or not set(r) <= required | optional:
+            raise ValueError("unexpected or missing state-specific row fields")
     if rate_limited != (report["stopReason"] == "publisher_rate_limit") or (unattempted and report["stopReason"] == "cohort_attempted"):
         raise ValueError("inconsistent stopping state")
-    if report["summary"] != summarize(rows):
+    summary = summarize(rows)
+    require_keys(report["summary"], summary, "summary")
+    if any(type(report["summary"][k]) is not int or report["summary"][k] != v for k, v in summary.items()):
         raise ValueError("summary mismatch")
-    return report["summary"]
+    return summary
 
 def run(q, output):
     report = {"scope": SCOPE, "reviewLedger": q["reviewLedger"], "status": "in_progress",
@@ -187,7 +233,7 @@ def run(q, output):
         save()
         try:
             final, data, captured = m.retrieve(row["url"], deadline)
-            row.update(finalUrl=final, retrievedAtUtc=captured)
+            row.update(finalUrl=final, retrievedAtUtc=captured, observedSha256=hashlib.sha256(data).hexdigest(), bytes=len(data))
             row["status"] = "held_parse_failed"
             row.update(inspect_matched(data, row, deadline))
         except m.BudgetStop:
