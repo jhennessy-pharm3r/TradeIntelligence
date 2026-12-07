@@ -1,3 +1,4 @@
+import copy
 import hashlib
 import importlib.util
 import pathlib
@@ -51,6 +52,81 @@ class Tests(unittest.TestCase):
                   "stopReason": "budget", "rows": rows, "summary": w.summarize(rows)}
         self.assertEqual(w.validate(report, q)["runtimeAdmissions"], 0)
         rows[0]["termPageCandidates"] = {"antibody": [1]}
+        with self.assertRaises(ValueError):
+            w.validate(report, q)
+
+
+    def exact_receipt_fixture(self):
+        q = w.request()
+        rows = [{**r, "status": "held_unattempted"} for r in q["documents"]]
+        target = rows[0]
+        target.update(status="held_exact_original_page_witnesses",
+                      attemptedAtUtc="2026-12-07T13:00:00.000Z",
+                      retrievedAtUtc="2026-12-07T13:00:01.000Z",
+                      finalUrl=target["url"], observedSha256=target["expectedSha256"], bytes=123,
+                      pageCount=target["expectedPages"], textPages=1,
+                      referenceWitnesses=[{"ref": ref, "tokenPages": [1], "labelCandidatePages": []}
+                                          for ref in target["refs"]],
+                      termPageCandidates={"antibody": [1]}, headingPageCandidates={})
+        report = {"scope": w.SCOPE, "reviewLedger": q["reviewLedger"], "status": "complete",
+                  "stopReason": "budget", "rows": rows, "summary": w.summarize(rows)}
+        self.assertEqual(w.validate(report, q)["exactOriginalPageWitnesses"], 1)
+        return report, q
+
+    def test_nested_output_allowlists(self):
+        report, q = self.exact_receipt_fixture()
+        for mutate in (
+            lambda x: x.update(rawText="protected text"),
+            lambda x: x["summary"].update(rawText="protected text"),
+            lambda x: x["rows"][0]["referenceWitnesses"][0].update(rawText="protected text"),
+            lambda x: x["rows"][0]["referenceWitnesses"][0].update(role="supplied-component"),
+            lambda x: x["rows"][0]["termPageCandidates"].update(rawText=[1]),
+        ):
+            bad = copy.deepcopy(report)
+            mutate(bad)
+            with self.assertRaises(ValueError):
+                w.validate(bad, q)
+
+    def test_acquired_provenance_required_and_consistent(self):
+        report, q = self.exact_receipt_fixture()
+        for field in ("finalUrl", "retrievedAtUtc", "bytes", "observedSha256"):
+            bad = copy.deepcopy(report)
+            del bad["rows"][0][field]
+            with self.assertRaises(ValueError):
+                w.validate(bad, q)
+        for field, value in (("bytes", -1), ("bytes", True), ("observedSha256", "not a digest"),
+                             ("retrievedAtUtc", "2026-12-07T12:59:59.999Z"),
+                             ("finalUrl", "https://example.org/file.pdf")):
+            bad = copy.deepcopy(report)
+            bad["rows"][0][field] = value
+            with self.assertRaises(ValueError):
+                w.validate(bad, q)
+
+    def test_unavailable_and_unattempted_cannot_claim_provenance(self):
+        q = w.request()
+        rows = [{**r, "status": "held_unattempted"} for r in q["documents"]]
+        rows[0].update(status="held_original_unavailable", attemptedAtUtc="2026-12-07T13:00:00.000Z",
+                       errorType="HTTPError", httpStatus=404)
+        report = {"scope": w.SCOPE, "reviewLedger": q["reviewLedger"], "status": "complete",
+                  "stopReason": "budget", "rows": rows, "summary": w.summarize(rows)}
+        self.assertEqual(w.validate(report, q)["runtimeAdmissions"], 0)
+        for index in (0, 1):
+            for field, value in (("bytes", -1), ("observedSha256", "not a digest"),
+                                 ("finalUrl", rows[index]["url"]), ("retrievedAtUtc", "2026-12-07T13:00:01.000Z")):
+                bad = copy.deepcopy(report)
+                bad["rows"][index][field] = value
+                with self.assertRaises(ValueError):
+                    w.validate(bad, q)
+
+    def test_parse_failure_retains_original_provenance(self):
+        report, q = self.exact_receipt_fixture()
+        row = report["rows"][0]
+        for field in ("pageCount", "textPages", "referenceWitnesses", "termPageCandidates", "headingPageCandidates"):
+            del row[field]
+        row.update(status="held_parse_failed", errorType="CalledProcessError")
+        report["summary"] = w.summarize(report["rows"])
+        self.assertEqual(w.validate(report, q)["exactOriginalPageWitnesses"], 0)
+        del row["bytes"]
         with self.assertRaises(ValueError):
             w.validate(report, q)
 
