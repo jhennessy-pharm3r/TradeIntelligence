@@ -11,6 +11,12 @@ for(const width of [320,1440]){
     await expect(graph.locator('.pn-lines line').first()).toBeAttached();
     const map=atlas.getByRole('region',{name:'FDA filed addresses · map',exact:true});
     await expect(map.locator('svg path').first()).toBeAttached();
+    await expect(graph.getByRole('button',{name:'Show record details',exact:true})).toHaveAttribute('aria-expanded','false');
+    await expect(graph.locator('.pn-browser,.pn-detail')).toHaveCount(0);
+    await expect(atlas.getByRole('table')).toHaveCount(0);
+    for(const panel of [graph,atlas]){
+      expect(await panel.locator('.sco-visual-body').evaluate(e=>({overflow:getComputedStyle(e).overflowY,maxHeight:getComputedStyle(e).maxHeight}))).toEqual({overflow:'visible',maxHeight:'none'});
+    }
     const geometry=await types.evaluate(root=>{
       const box=root.getBoundingClientRect();
       const nodes=[...root.querySelectorAll('button')].map(node=>({material:node.classList.contains('pn-materials'),rect:node.getBoundingClientRect().toJSON()}));
@@ -39,6 +45,11 @@ for(const width of [320,1440]){
     const filings=types.getByRole('button',{name:/FDA applications/});
     await filings.press('Enter');
     await expect(filings).toHaveAttribute('aria-pressed','true');
+    await expect(graph.getByRole('heading',{name:'FDA applications',exact:true})).toBeVisible();
+    await expect(graph.getByRole('button',{name:'Hide record details',exact:true})).toHaveAttribute('aria-expanded','true');
+    await graph.getByRole('button',{name:'Hide record details',exact:true}).press('Enter');
+    await expect(graph.locator('.pn-browser,.pn-detail')).toHaveCount(0);
+    await graph.getByRole('button',{name:'Show record details',exact:true}).press('Enter');
     await expect(graph.getByRole('heading',{name:'FDA applications',exact:true})).toBeVisible();
   });
 }

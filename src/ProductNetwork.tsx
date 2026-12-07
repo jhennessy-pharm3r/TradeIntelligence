@@ -112,6 +112,8 @@ export function ProductNetwork({release,route,overview=false,investigationGraph}
 function NetworkBrowser({release,route,heading,hash,fullCanvas,overview,investigationGraph}:{release:Release;route:NetworkFilters;heading:string;hash:string;fullCanvas:boolean;overview:boolean;investigationGraph?:Product360Graph}){
   const graph=useMemo(()=>investigationGraph??buildProduct360(release),[release,investigationGraph]);
   const scope=useMemo(()=>networkScope(graph,route),[graph,route.q,route.jurisdiction]);
+  const [overviewRecords,setOverviewRecords]=useState(()=>!!route.q||!!investigationGraph||returningReader?.href===location.href);
+  const showRecords=!overview||overviewRecords||!!route.q||!!investigationGraph;
   const [group,setGroup]=useState<NetworkGroup>('materials');
   const [search,setSearch]=useState('');
   const [offset,setOffset]=useState(0);
@@ -170,7 +172,7 @@ function NetworkBrowser({release,route,heading,hash,fullCanvas,overview,investig
       selectedHeading.current?.focus();
     }
   },[node?.id]);
-  const choose=(next:NetworkGroup,id='')=>{setGroup(next);setSelected(id);setSearch('');const index=scope.buckets.get(next)!.findIndex(n=>n.id===id);setOffset(Math.max(0,Math.floor(index/pageSize)*pageSize));};
+  const choose=(next:NetworkGroup,id='')=>{if(overview)setOverviewRecords(true);setGroup(next);setSelected(id);setSearch('');const index=scope.buckets.get(next)!.findIndex(n=>n.id===id);setOffset(Math.max(0,Math.floor(index/pageSize)*pageSize));};
   const workspace=useRef<HTMLElement>(null);
   const returnFocus=useRef<ReaderOpener|null>(null);
   useLayoutEffect(()=>{
@@ -191,7 +193,7 @@ function NetworkBrowser({release,route,heading,hash,fullCanvas,overview,investig
       .filter(link=>link.dataset.networkReader===restored.kind&&link.dataset.networkNode===restored.id
         &&link.href===readerHref(restored.hash)&&link.getClientRects().length>0);
     if(links.length===1)links[0].focus();
-  },[hash,node?.id]);
+  },[hash,node?.id,showRecords]);
   const recordLinks=(n:EvidenceNode)=>{
     const link=(kind:ReaderKind,to:string,label:string,linkText:string)=><a href={readerHref(to)} rel="noreferrer"
       data-network-reader={kind} data-network-node={n.id}
@@ -261,7 +263,8 @@ function NetworkBrowser({release,route,heading,hash,fullCanvas,overview,investig
       </div>}
       </NetworkGraphViewport>
       {fullCanvas&&<ScopeSummary nodes={scope.nodes.length} links={scope.edges.length} route={route} scoped={!!investigationGraph}/>}
-      <div className="pn-browser">
+      {overview&&!route.q&&!investigationGraph&&<div className="pn-preview-disclosure"><button type="button" aria-expanded={showRecords} aria-controls={showRecords?heading+'-overview-records':undefined} onClick={()=>setOverviewRecords(v=>!v)}>{showRecords?'Hide record details':'Show record details'}</button><span>Choose a group to explore its source records.</span></div>}
+      {showRecords&&<div className="pn-browser" id={overview?heading+'-overview-records':undefined}>
         <h4 ref={browserTitle} tabIndex={fullCanvas?-1:undefined}>{groupName(active)}</h4><p>{groupDescription(active)}</p>
         <label>Find within this record type<input type="search" value={search} onChange={e=>{setSearch(e.currentTarget.value);setOffset(0);setSelected('');}} placeholder="Name or identifier"/></label>
         <div className="pn-page"><span>{records.length?number(start+1)+'–'+number(start+page.length)+' of '+number(records.length):'No matching records'}</span><div><button type="button" disabled={!start} onClick={()=>{setOffset(Math.max(0,start-pageSize));setSelected('')}}>Previous</button><button type="button" disabled={start+pageSize>=records.length} onClick={()=>{setOffset(start+pageSize);setSelected('')}}>Next</button></div></div>
@@ -271,9 +274,9 @@ function NetworkBrowser({release,route,heading,hash,fullCanvas,overview,investig
               aria-label={n.label+' · '+nodeLabels[n.kind]+' · '+n.identifier}>{n.label}</button></td>
             <td>{nodeLabels[n.kind]}<br/><strong>{n.identifier}</strong></td></tr>)}</tbody>
         </table>:<ul className="pn-records">{page.map(n=><li key={n.id}><button type="button" aria-pressed={node?.id===n.id} onClick={()=>setSelected(n.id)}><b>{n.label}</b><small>{nodeLabels[n.kind]} · {n.identifier}</small></button></li>)}</ul>}
-      </div>
+      </div>}
     </div>
-    {node?<div className="pn-detail" aria-live="polite">
+    {showRecords&&node?<div className="pn-detail" aria-live="polite">
       <div className="pn-kicker">Selected evidence record</div><h4 ref={selectedHeading} tabIndex={-1}>{node.label}</h4>
       <dl className="pn-fields"><div><dt>Record type</dt><dd>{nodeLabels[node.kind]}</dd></div><div><dt>Identifier</dt><dd>{node.identifier}</dd></div><div><dt>Source jurisdiction</dt><dd>{node.jurisdiction??'Not assigned'}</dd></div>{node.asFiledParty&&<div><dt>Reported party</dt><dd>{node.asFiledParty}</dd></div>}{node.date&&<div><dt>Source event date</dt><dd>{node.date}</dd></div>}</dl>
       <p className="pn-locator">Source: {node.locator}</p>{recordLinks(node)}
@@ -283,12 +286,12 @@ function NetworkBrowser({release,route,heading,hash,fullCanvas,overview,investig
         const [meaning,limit]=relationshipMeaning[edge.kind];
         return <li key={edge.kind+':'+other.id}><button className="pn-textbutton" type="button" onClick={e=>{if(e.detail===0)focusOnSelection.current=other.id;choose(nodeGroup[other.kind],other.id);}}>{other.label} · {other.identifier}</button><p><b>{linkLabels[edge.kind]}:</b> {meaning}</p>{edge.evidence&&<><p className="pn-locator">{edge.evidence.summary} Source: {edge.evidence.locator}.</p><SubsequentCodeSource evidence={edge.evidence}/></>}<p className="pn-limit">Limit: {limit}</p>{recordLinks(other)}</li>;
       })}</ul>:<p>No directly connected records in this selection. This is not evidence of absence or noncompliance.</p>}
-    </div>:<p className="pn-note">No admitted records match the selected scope. Change the filters to explore other evidence.</p>}
+    </div>:!node?<p className="pn-note">No admitted records match the selected scope. Change the filters to explore other evidence.</p>:null}
     {overview&&investigationGraph&&<p className="pn-note"><a href={preserveInvestigationScope(hash,routeHref({page:'regulation',q:'',jurisdiction:'',record:''}))??hash}>Investigate regulatory exposure</a></p>}
     {fullCanvas&&<aside className="pn-evidence" aria-label="Evidence and scope"><strong>What this graph includes</strong>
       <p>Counts describe source records and reference dossiers, not unique products. Lines show documented evidence, not ownership, shipment routes or regulatory applicability. No line means no verified link in this view, not that a relationship does not exist. The connection layer changes lines only; it does not hide source records.</p>
       <a href={preserveInvestigationScope(hash,routeHref({page:'regulation',q:'',jurisdiction:'',record:''}))??hash}>Investigate regulatory exposure</a></aside>}
-    <footer className="pn-footer">Product 360 connections are evidence relationships, not a regulatory determination. For historical reagent composition and jurisdiction-specific source research, open Regulatory exposure.</footer>
+    {(!overview||showRecords)&&<footer className="pn-footer">Product 360 connections are evidence relationships, not a regulatory determination. For historical reagent composition and jurisdiction-specific source research, open Regulatory exposure.</footer>}
   </section>;
 }
 
