@@ -2,13 +2,15 @@ import type {Route} from './model.ts';
 
 // Only jurisdictions with actual supporting readers. This list
 // does not imply market presence or change the published release.
-const supportingProductJurisdictions = ['BR','CA','CL','CZ','IT','NZ','TW'] as const;
+const supportingProductJurisdictions = ['BR','CA','CH','CL','CZ','IT','JP','NZ','TW'] as const;
+const supportingRegulationJurisdictions = ['CH','JP'] as const;
 const supportingOrganizationJurisdictions = ['CL','CZ'] as const;
 
 export function evidenceJurisdictionOptions(publishedCodes: readonly (string|null)[], page: Route['page'], selected: string) {
   const published = [...new Set(publishedCodes.filter((code): code is string => !!code))].sort();
   const candidates = page === 'products' ? supportingProductJurisdictions
-    : page === 'organization' ? supportingOrganizationJurisdictions : [];
+    : page === 'organization' ? supportingOrganizationJurisdictions
+    : page === 'regulation' ? supportingRegulationJurisdictions : [];
   const supporting = candidates.filter(code => !published.includes(code));
   const retained = selected && !published.includes(selected)
     && !supporting.some(code => code === selected) ? selected : null;

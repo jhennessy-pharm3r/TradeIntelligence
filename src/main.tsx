@@ -19,6 +19,7 @@ import {ProductRegisterCoverage} from './ProductRegisterCoverage';
 import {ChileStagoAward} from './ChileStagoAward';
 import {KyjovServiceOrder} from './KyjovServiceOrder';
 import {CzechProcurementCases} from './CzechProcurementCases';
+import {QuantraQplusLot} from './QuantraQplusLot';
 import {EvidenceExport} from './EvidenceExport';
 import {catalogueLabel} from './catalogue-policy';
 import {CatalogueSourceReader} from './CatalogueSourceReader';
@@ -301,7 +302,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
               <label>Search published evidence<input ref={searchInput} value={searchText} autoComplete="off" maxLength={160} onChange={e=>setDraft(e.currentTarget.value)} placeholder="Product, applicant or record ID"/></label><button type="submit">Search</button>
               <label>Evidence jurisdiction<select value={route.jurisdiction} onChange={e=>go({jurisdiction:e.target.value})}><option value="">{route.page==='products'||networkWorkspace?'All evidence jurisdictions':'All in this release'}</option>
                 {jurisdictions.published.map(c=><option key={c} value={c}>{countryName(c)}</option>)}
-                {!!jurisdictions.supporting.length&&<optgroup label={route.page==='organization'?'Supporting organization records':'Supporting product records'}>{jurisdictions.supporting.map(c=><option key={c} value={c}>{countryName(c)}</option>)}</optgroup>}
+                {!!jurisdictions.supporting.length&&<optgroup label={route.page==='organization'?'Supporting organization records':route.page==='regulation'?'Supporting product safety records':'Supporting product records'}>{jurisdictions.supporting.map(c=><option key={c} value={c}>{countryName(c)}</option>)}</optgroup>}
                 {jurisdictions.retained&&<option value={jurisdictions.retained}>{countryName(jurisdictions.retained)}</option>}</select></label>
               {atlasWorkspace&&<button type="button" className="atlas-filter-shortcut" onClick={()=>{
                 const panel=document.getElementById('dashboard-atlas');
@@ -373,6 +374,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
               {!route.record||facilityRecord?<FdaFacilityEvidence route={route} record={facilityRecord} hrefFor={facilityHrefFor} standalone/>:<p role="status" className="notice">This facility record is unavailable in the current evidence scope. <a href={facilityHrefFor({...route,record:''})}>Clear record selection</a></p>}
             </>:<>
 
+            {!activeInvestigation&&<QuantraQplusLot route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {route.page==='regulation'&&!route.record&&<RegulatoryExposureOverview release={release}
               scopedMaterials={activeInvestigation?<InvestigationMaterialEvidence release={release} scope={activeInvestigation} keepHref={keepInvestigation}/>:undefined}
               relatedWorkspaces={<PublicWorkspaceLinks page="regulation" enabled={enabledWorkspaces}/>}/>}
@@ -443,7 +445,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
             {route.page==='trade'&&<section className="evidence-panel" aria-label="Stago tariff assessment"><h2>Tariff classification needs product evidence</h2><p>No Stago product has a verified customs classification or applied duty in this release. FDA product codes and reported manufacturer locations are not HTS codes or customs origin. A product-specific assessment needs an exact product, composition or function, customs origin, destination, date and applicable legal provision.</p><a href="#/regulatory-sources">Review official regulatory and customs source coverage</a></section>}
             {route.page==='evidence'&&<><EvidenceGlossary route={route}/><PartnerLeadEvidence route={route}/></>}
             {route.page==='products'&&!route.record&&<PublicProcurementEvidence route={route}/>}
-            {route.page==='products'&&!route.record&&<FdaDeNovoEvidence route={route}/>}
+            {route.page==='products'&&!route.record&&<FdaDeNovoEvidence route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {route.page==='products'&&!route.record&&<FdaHistoricalDecisionEvidence route={route}/>}
             </>}
             <section className="ledger" aria-labelledby="findings"><div className="ledger-title"><div><p className="kicker">TRACEABLE FINDINGS</p><h2 id="findings" ref={findingsHeading} tabIndex={-1}>{route.page==='evidence'?'Public evidence records':'Findings you can verify'}</h2></div><span aria-live="polite">{visible.length} {visible.length===1?'record':'records'} in view</span></div>

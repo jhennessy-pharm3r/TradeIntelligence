@@ -1,7 +1,8 @@
 import type {Route} from './model';
 import {selectFdaDeNovoEvidence} from './fda-denovo-evidence';
+import {qplusLotRoute} from './quantra-qplus-lot';
 
-export function FdaDeNovoEvidence({route}:{route:Route}){
+export function FdaDeNovoEvidence({route,href}:{route:Route;href:(target:Route)=>string}){
   const row=selectFdaDeNovoEvidence(route);
   if(!row)return null;
   const d=row.decision;
@@ -21,6 +22,7 @@ export function FdaDeNovoEvidence({route}:{route:Route}){
         <dt>Publisher</dt><dd>{row.publisher}</dd>
       </dl>
       <p>This records what the FDA decided on that date. It does not establish current approval or availability, safety, a catalogue or device-identifier match, ownership, partner roles, site, or shipment activity.</p>
+      <p><a href={href(qplusLotRoute())}>Compare separate Japan and Switzerland QPlus lot notices</a>. Those notices do not establish that this FDA decision identifies the lot.</p>
       <details>
         <summary>Audit the original FDA detail</summary>
         <dl>
