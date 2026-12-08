@@ -1,6 +1,6 @@
-# Brazil: four historical Stago notifications omitted from the pinned holder snapshot
+# Brazil: four historical Stago decisions omitted from the pinned holder snapshot
 
-This is a separate historical decision lane, not an expansion of the 73-ID Stago Brasil holder snapshot introduced in the equipment and other-registration readers. The four IDs below are absent from both the 11 instrument IDs and the 62 other IDs in that snapshot. Their absence is not evidence that the products were never notified or sold. These decisions do not establish current product availability, shipments, lots, safety incidents, or an exhaustive history. No runtime, exports or portfolio totals changed.
+This is a separate historical decision lane, not an expansion of the 73-ID Stago Brasil holder snapshot introduced in the equipment and other-registration readers. The four IDs below are absent from both the 11 instrument IDs and the 62 other IDs in that snapshot. Their absence is not evidence that the products were never entered in the register or sold. These decisions do not establish current product availability, shipments, lots, safety incidents, or an exhaustive history. No runtime, exports or portfolio totals changed.
 
 ## Two different decision grounds
 
@@ -9,7 +9,7 @@ This is a separate historical decision lane, not an expansion of the 73-ID Stago
 | 81457600033 | STA - Desorb U | Stago Brasil, CNPJ 22.260.124/0002-20 | RE 1.203, March 27, 2025; effective at publication March 31. Process 25351.617821/2022-44. |
 | 81457600034 | STA® - Cleaner Solution | Same | Same decision and date; process 25351.042902/2023-69. |
 | 81457600054 | DT Wash | Same | Same decision and date; process 25351.568022/2023-18. |
-| 81457600031 | STA Workcell Max | Same | RE 3.537, September 11, 2025; effective at publication September 15. Process 25351.008621/2022-04; company-requested petition category 8416, expedition 1190597250. The published decision does not give the reason for the company's request. |
+| 81457600031 | STA Workcell Max | Same | RE 3.537, September 11, 2025; effective at publication September 15. Process 25351.008621/2022-04; company-requested petition category 8416, expedition 1190597250. The category covers cancellation of a registration or a notification. The row does not establish which original regime applied or why the company requested cancellation. |
 
 The March resolution cites RDC 830/2023, Art. 2, §4, item X, for the three maintenance/cleaning products. Anvisa separately explains that the change removed the notification requirement for products exclusively intended for technical servicing or maintenance of IVD instruments and that this batch of cancellations was not due to quality problems. This does not extend to unrelated cleaners or constitute a present-day import or labeling determination. Do not treat the Workcell decision as part of that rule change, a recall, a global discontinuation, or evidence that an installed analyzer was withdrawn.
 
