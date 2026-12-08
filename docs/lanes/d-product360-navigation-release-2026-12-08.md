@@ -1,0 +1,6 @@
+# Product 360 dossier navigation verified live
+
+[Open the reviewed FDA application dossier](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/products?q=K000528&country=US&stago-product=application%3AK000528). [Update #552](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/552) explains the documented relationship between linked FDA dossiers and lets the reader move between the application and listing without losing the selected Product 360 scope. A matched application number and primary FDA product code are not proof of ownership, SKU equivalence or present authorization. No data observations or counts changed.
+
+- Exact source `a25618b7abf17f0a28ada1d9cc7026ab59b960cb`; [main Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48065911507), [stage](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48068476245) and [Pages](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48069033640) succeeded.
+- Public HTTPS root and all six checked assets matched the staged manifest `c7988105d3ed19745de4498d455430adee8689c60fc4bee088687f78c8b193eb`. At widths 320 and 1440 pixels the exact served bytes passed two-hop navigation, keyboard focus, Back and Forward, scope preservation and Canada/UK trade regressions without unintended requests. Four live vector Atlas views passed. Public demo only.
