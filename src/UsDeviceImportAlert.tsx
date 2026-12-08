@@ -3,7 +3,7 @@ import alert from './us-device-import-alert.runtime.json';
 const publicationDate = new Intl.DateTimeFormat('en-US',{dateStyle:'long',timeZone:'UTC'}).format(new Date(alert.published));
 
 export function UsDeviceImportAlert(){
-  return <details className="rex-source-record" data-testid="us-device-import-alert">
+  return <details className="rex-source-notice" data-testid="us-device-import-alert">
     <summary><span><strong>U.S. FDA import alert {alert.number} was revised</strong><small>Published {publicationDate} · Regulatory context only</small></span></summary>
     <dl>
       <dt>What changed</dt><dd>{alert.changed} This is separate from delaying, denying, limiting or refusing a foreign facility inspection.</dd>
