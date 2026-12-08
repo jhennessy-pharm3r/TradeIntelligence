@@ -1,0 +1,126 @@
+{
+  "capture_utc": "2026-12-08",
+  "scope": "supporting source audit only; no runtime or export admission",
+  "projection_sha256": "972e6a2f0ea495e8d8f161d8114f58d6aa1510a25b9fdbaeec5c534057f73fc8",
+  "sources": [
+    {
+      "file": "tw-fps.pdf",
+      "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f639063437586009261&type=1",
+      "bytes": 153708,
+      "sha256": "0e406289bb9ce25afa78501ca7fc1f174f5107664cf9076c5c0134d7a86f8c2a",
+      "anchors": {
+        "1": [
+          "115 年 02 月 10 日",
+          "021395",
+          "00527 273427, 273636 03607450005271",
+          "共 17 個",
+          "115 年 2 月 3 日",
+          "Vk_20260123_13"
+        ]
+      }
+    },
+    {
+      "file": "tw-fps-alt.pdf",
+      "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f639063438649697529",
+      "bytes": 153708,
+      "sha256": "0e406289bb9ce25afa78501ca7fc1f174f5107664cf9076c5c0134d7a86f8c2a",
+      "anchors": {
+        "1": [
+          "021395",
+          "00527 273427, 273636 03607450005271",
+          "共 17 個"
+        ]
+      }
+    },
+    {
+      "file": "ch-fps.pdf",
+      "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20260123_13/documents/0",
+      "bytes": 710524,
+      "sha256": "53d5dbe5accec260ce21177027addd72b004752d5e3136ad63792e5c83d9483f",
+      "anchors": {
+        "1": [
+          "RIS-25-0064",
+          "(01)03607450005271(11)250430(17)260531(10)273427(241)00527",
+          "(01)03607450005271(11)250604(17)260630(10)273636(241)00527"
+        ]
+      }
+    },
+    {
+      "file": "tw-vwf.pdf",
+      "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f636694262566191149&type=1",
+      "bytes": 62658,
+      "sha256": "44f756c5d51fa6412cafbc580c1e724696f0b1316fd665654a7c0c4d98eba1a5",
+      "anchors": {
+        "1": [
+          "023340",
+          "00239 114710(RE)",
+          "共 2 盒",
+          "年 5 月 18 日全數完成回收"
+        ]
+      }
+    },
+    {
+      "file": "co-vwf.pdf",
+      "url": "https://www.invima.gov.co/alertas-sanitarias/11553/pdf",
+      "bytes": 143443,
+      "sha256": "6390397d53944516afdf081fda668adda16991b445ff4e26a6f6f60c64dda934",
+      "anchors": {
+        "1": [
+          "RDR1705-6",
+          "00239",
+          "114710(RE)",
+          "INVIMA 2012RD-0002300",
+          "ANNAR DIAGNOSTICA IMPORT"
+        ]
+      }
+    }
+  ],
+  "observations": [
+    {
+      "notice": "50338",
+      "official_notice": "https://www.fda.gov.tw/tc/siteListContent.aspx?id=50338&sid=4275",
+      "published": "2026-02-10",
+      "ref": "00527",
+      "lots": [
+        "273427",
+        "273636"
+      ],
+      "count": 17,
+      "unit": "affected units in aggregate",
+      "action": "barcode correction; completion as reported 2026-02-03",
+      "permit": "衛署醫器輸字第021395號",
+      "register_rows": [
+        77209,
+        77210
+      ],
+      "tudid_row": 634214,
+      "tudid_basic_di": "03607450005271"
+    },
+    {
+      "notice": "23666",
+      "official_notice": "https://www.fda.gov.tw/tc/siteListContent.aspx?id=23666&sid=4275",
+      "published": "2017-06-05",
+      "ref": "00239",
+      "lots": [
+        "114710(RE)"
+      ],
+      "count": 2,
+      "unit": "boxes",
+      "action": "recovery completed 2017-05-18 as reported",
+      "permit": "衛署醫器輸字第023340號",
+      "register_rows": [
+        91817,
+        91818
+      ],
+      "tudid_row": 662714,
+      "tudid_basic_di": "03607450002393",
+      "di_provenance": "later UDI register; not printed in 2017 notice"
+    }
+  ],
+  "held": [
+    {
+      "url": "https://archive.ansm.sante.fr/content/download/104865/1328315/version/1/file/rlp-170505-stago.pdf",
+      "result": "Official archive response is maintenance HTML, not original PDF"
+    }
+  ]
+}
