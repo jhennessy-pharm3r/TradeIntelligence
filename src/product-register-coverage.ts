@@ -33,7 +33,7 @@ const registers:Definition[]=[
     limit:'Reported roles and dated rows do not establish current authorization, affiliation or trade.',
     project:route=>{
       const v=brazilEquipmentEvidence(route);
-      return v&&{count:v.rows.length,publisher:v.publisher,stamps:[{label:'Latest reviewed CSV capture (UTC)',value:v.tcoagSnapshot.retrievedOnUtc},
+      return v&&{count:v.rows.length,publisher:v.publisher,stamps:[{label:'Latest reviewed CSV capture (UTC)',value:v.holderSnapshot.retrievedOnUtc},
         {label:'Earlier reviewed CSV capture (UTC)',value:v.csvRetrievedUtc.slice(0,10)}]};
     }
   },

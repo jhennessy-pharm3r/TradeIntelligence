@@ -5,7 +5,7 @@ for(const fixture of [
   {width:320,q:'1/2294393',country:'IT',label:'Italy',entry:'View Italy Ministry of Health instrument register records',
    reader:'Italy Ministry of Health instrument register records',count:'1 of 10 reviewed type-and-identifier records matches this search.',locators:['1/2294393'],notThis:''},
   {width:1440,q:'STA Compact Max',country:'BR',label:'Brazil',entry:'View Brazil supporting equipment evidence',
-   reader:'Brazil supporting equipment evidence',count:'2 of 7 reviewed registration rows match this search.',locators:['80102511327','81457600070'],notThis:'81457600063'},
+   reader:'Brazil supporting equipment evidence',count:'2 of 12 reviewed registration rows match this search.',locators:['80102511327','81457600070'],notThis:'81457600063'},
 ]){
   test(`unified regulator coverage preserves exact filtering and native history at ${fixture.width}px`,async({page,context},info)=>{
     const outbound:string[]=[];
@@ -19,7 +19,7 @@ for(const fixture of [
     const cards=nav.getByRole('list',{name:'Reviewed source registers'});
     const listItems=cards.locator(':scope > li');
     await expect(listItems).toHaveCount(4);
-    for(const grain of ['12 reviewed licence–device records','7 reviewed registration rows','10 reviewed type-and-identifier records','6 reviewed licence IDs']){
+    for(const grain of ['12 reviewed licence–device records','12 reviewed registration rows','10 reviewed type-and-identifier records','6 reviewed licence IDs']){
       await expect(cards.getByText(new RegExp(grain))).toBeVisible();
     }
     await expect(nav).toContainText('Canada shows source records for the same published licence–device pairs, not additional findings.');
@@ -105,14 +105,14 @@ for(const width of [1200,320]){
     expect(center.height).toBeGreaterThanOrEqual(24);
     await page.mouse.click(center.x,center.y);
     await expect(page).toHaveURL('#/products?country=BR');
-    await expect(page.getByRole('region',{name:'Reviewed Anvisa registration rows',exact:true}).getByRole('article')).toHaveCount(7);
+    await expect(page.getByRole('region',{name:'Reviewed Anvisa registration rows',exact:true}).getByRole('article')).toHaveCount(12);
     await page.goBack();
     await expect(entry).toBeFocused();
   });
 }
 
 for(const [country,id,title,cohort,count] of [
-  ['BR','brazil','Brazil · ANVISA','supporting',7],
+  ['BR','brazil','Brazil · ANVISA','supporting',12],
   ['IT','italy','Italy · Ministry of Health','supporting',10],
   ['TW','taiwan','Taiwan · FDA','supporting',6],
   ['CA','canada','Canada · MDALL','canonical',12],

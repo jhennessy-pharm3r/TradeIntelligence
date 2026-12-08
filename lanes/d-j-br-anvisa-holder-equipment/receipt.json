@@ -1,0 +1,137 @@
+{
+  "sourcePins": {
+    "TA_PRODUTO_SAUDE_SITE.csv": {
+      "url": "https://dados.anvisa.gov.br/dados/TA_PRODUTO_SAUDE_SITE.csv",
+      "bytes": 27975388,
+      "sha256": "4e943f2e210bfdba9b49ba143898fc93219b6cfdbae3dd733e46862b319290ed"
+    },
+    "dictionary.pdf": {
+      "url": "https://dados.anvisa.gov.br/dados/Documenta%C3%A7%C3%A3o_e_Dicion%C3%A1rio_de_Dados_Produto_para_Sa%C3%BAde_V1.0.pdf",
+      "bytes": 596704,
+      "sha256": "89d44b62029f14efc2b30e3bf5fc28c3a25a83695a701ecb861975ef6fa62afc"
+    }
+  },
+  "retrievedOnUtc": "2026-12-08",
+  "csvHttpLastModifiedUtc": "2026-12-08T15:38:27Z",
+  "refresh": {
+    "asShown": "12/07/2026 19:00:01",
+    "isoLocalWithoutZone": "2026-12-07T19:00:01",
+    "timeZone": null
+  },
+  "scope": {
+    "parsedRows": 117212,
+    "quarantinedLines": [
+      49820
+    ],
+    "exactHolderRows": 83,
+    "distinctExactHolderRegistrationNumbers": 73,
+    "repeatedExactHolderRegistrationNumbers": 10,
+    "equipmentRecords": 11,
+    "previouslyShownEquipmentRecords": 6,
+    "selectedNewEquipmentRecords": 5,
+    "canonicalClaimsAdded": 0
+  },
+  "equipmentIdentityWitness": [
+    {
+      "registrationNumberAsShown": "81457600074",
+      "physicalLineIncludingHeader": 17929
+    },
+    {
+      "registrationNumberAsShown": "81457600075",
+      "physicalLineIncludingHeader": 39420
+    },
+    {
+      "registrationNumberAsShown": "81457600076",
+      "physicalLineIncludingHeader": 39421
+    },
+    {
+      "registrationNumberAsShown": "81457600003",
+      "physicalLineIncludingHeader": 46635
+    },
+    {
+      "registrationNumberAsShown": "81457600004",
+      "physicalLineIncludingHeader": 67707
+    },
+    {
+      "registrationNumberAsShown": "81457600005",
+      "physicalLineIncludingHeader": 67708
+    },
+    {
+      "registrationNumberAsShown": "81457600006",
+      "physicalLineIncludingHeader": 67709
+    },
+    {
+      "registrationNumberAsShown": "81457600063",
+      "physicalLineIncludingHeader": 77415
+    },
+    {
+      "registrationNumberAsShown": "81457600070",
+      "physicalLineIncludingHeader": 80399
+    },
+    {
+      "registrationNumberAsShown": "81457600058",
+      "physicalLineIncludingHeader": 105895
+    },
+    {
+      "registrationNumberAsShown": "81457600059",
+      "physicalLineIncludingHeader": 114354
+    }
+  ],
+  "registrationRows": [
+    {
+      "registrationNumberAsShown": "81457600074",
+      "physicalLineIncludingHeader": 17929,
+      "commercialLabelAsShown": "STart Max®",
+      "technicalLabelAsShown": "Instrumento para hemostasia",
+      "registrationHolderAsShown": "STAGO BRASIL COMERCIO, IMPORTAÇÃO E EXPORTAÇÃO DE PRODUTOS DIAGNOSTICOS LTDA",
+      "legalManufacturerAsShown": "DIAGNOSTICA STAGO S.A.S",
+      "legalManufacturerCountryAsShown": "FRANÇA",
+      "registrationPublicationDateAsShown": "09/06/2025",
+      "registrationPublicationDate": "2025-06-09"
+    },
+    {
+      "registrationNumberAsShown": "81457600075",
+      "physicalLineIncludingHeader": 39420,
+      "commercialLabelAsShown": "SthemO 201",
+      "technicalLabelAsShown": "Instrumento para hemostasia",
+      "registrationHolderAsShown": "STAGO BRASIL COMERCIO, IMPORTAÇÃO E EXPORTAÇÃO DE PRODUTOS DIAGNOSTICOS LTDA",
+      "legalManufacturerAsShown": "DIAGNOSTICA STAGO S.A.S",
+      "legalManufacturerCountryAsShown": "FRANÇA",
+      "registrationPublicationDateAsShown": "01/12/2025",
+      "registrationPublicationDate": "2025-12-01"
+    },
+    {
+      "registrationNumberAsShown": "81457600076",
+      "physicalLineIncludingHeader": 39421,
+      "commercialLabelAsShown": "SthemO 301",
+      "technicalLabelAsShown": "Instrumento para hemostasia",
+      "registrationHolderAsShown": "STAGO BRASIL COMERCIO, IMPORTAÇÃO E EXPORTAÇÃO DE PRODUTOS DIAGNOSTICOS LTDA",
+      "legalManufacturerAsShown": "DIAGNOSTICA STAGO S.A.S",
+      "legalManufacturerCountryAsShown": "FRANÇA",
+      "registrationPublicationDateAsShown": "01/12/2025",
+      "registrationPublicationDate": "2025-12-01"
+    },
+    {
+      "registrationNumberAsShown": "81457600003",
+      "physicalLineIncludingHeader": 46635,
+      "commercialLabelAsShown": "FAMILIA STA SATELLITE MAX",
+      "technicalLabelAsShown": "Instrumento para hemostasia",
+      "registrationHolderAsShown": "STAGO BRASIL COMERCIO, IMPORTAÇÃO E EXPORTAÇÃO DE PRODUTOS DIAGNOSTICOS LTDA",
+      "legalManufacturerAsShown": "DIAGNOSTICA STAGO S.A.S.",
+      "legalManufacturerCountryAsShown": "FRANÇA",
+      "registrationPublicationDateAsShown": "26/08/2019",
+      "registrationPublicationDate": "2019-08-26"
+    },
+    {
+      "registrationNumberAsShown": "81457600058",
+      "physicalLineIncludingHeader": 105895,
+      "commercialLabelAsShown": "INSTRUMENTO DE AGREGAÇÃO PLAQUETÁRIA - THROMBO-AGGREGOMETER",
+      "technicalLabelAsShown": "Instrumento para hemostasia",
+      "registrationHolderAsShown": "STAGO BRASIL COMERCIO, IMPORTAÇÃO E EXPORTAÇÃO DE PRODUTOS DIAGNOSTICOS LTDA",
+      "legalManufacturerAsShown": "SD INNOVATION SAS",
+      "legalManufacturerCountryAsShown": "FRANÇA",
+      "registrationPublicationDateAsShown": "20/11/2023",
+      "registrationPublicationDate": "2023-11-20"
+    }
+  ]
+}

@@ -69,7 +69,7 @@ test('Brazil source rows and exact controls remain separate at 320px without out
     await search.getByRole('button',{name:'Search',exact:true}).click();
   };
   await query('');
-  await expect(rows.getByRole('article')).toHaveCount(7);
+  await expect(rows.getByRole('article')).toHaveCount(12);
   await expect(controls.getByRole('listitem')).toHaveCount(2);
   await query('81457600063');
   await expect(rows.getByRole('article')).toHaveCount(1);
