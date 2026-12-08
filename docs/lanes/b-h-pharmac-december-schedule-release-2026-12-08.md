@@ -1,0 +1,5 @@
+# December 8, 2026: New Zealand schedule scope in Product 360
+
+[New Zealand listing evidence](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/products?q=Pharmac&country=NZ) now explains what the December schedules cover. The two original workbooks had no literal Stago matches in the supplier, brand, device-name and additional information fields checked. Pharmac's current list covers only its own categories; Health NZ manages diagnostic and laboratory equipment, point-of-care testing and laboratory consumables. The result does not show a delisting or establish that Stago products are absent. The two historical listing notices remain separate and unchanged.
+
+[Original-source audit](b-h-pharmac-december-2026-scope.md) · [Product 360 update](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/528). No new purchase, authorization or shipment records are implied. All six served files match the staged build. The source link and country filter worked on the live site, and the staged route passed desktop and mobile checks. This is a public demo update.
