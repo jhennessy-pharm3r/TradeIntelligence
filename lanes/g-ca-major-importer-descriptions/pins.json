@@ -1,0 +1,522 @@
+{
+  "2012-hs10description.csv": {
+    "year": 2012,
+    "kind": "hs10description",
+    "dataset": "62499fc7-2160-42e0-8d0b-7efd298f0a0f",
+    "resource": "9b82fd80-d1e2-4be4-bd1b-13c814c2bd89",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs10description.csv",
+    "captures": [
+      [
+        200,
+        5568353,
+        "f2e75c9789dda1482d69cb2a33f005c7c9332d93d4d70f5087dbcf32ceb78d80"
+      ],
+      [
+        200,
+        5568353,
+        "f2e75c9789dda1482d69cb2a33f005c7c9332d93d4d70f5087dbcf32ceb78d80"
+      ]
+    ],
+    "paired": true
+  },
+  "2012-hs6description.csv": {
+    "year": 2012,
+    "kind": "hs6description",
+    "dataset": "62499fc7-2160-42e0-8d0b-7efd298f0a0f",
+    "resource": "f89e29de-d5cc-42fa-a943-baf2dcb82366",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs6description.csv",
+    "captures": [
+      [
+        200,
+        634013,
+        "9551c6cbaa51446e768ea8cb2cb2d32b58b4685221b012a82ad61dc8a97f37a2"
+      ],
+      [
+        200,
+        634013,
+        "9551c6cbaa51446e768ea8cb2cb2d32b58b4685221b012a82ad61dc8a97f37a2"
+      ]
+    ],
+    "paired": true
+  },
+  "2013-hs10description.csv": {
+    "year": 2013,
+    "kind": "hs10description",
+    "dataset": "2a9639e7-adee-47ae-a3cf-c3c9b526da79",
+    "resource": "df90d7a2-eb2b-48c3-a315-7c6c666cc8db",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs10description2013.csv",
+    "captures": [
+      [
+        200,
+        5568353,
+        "f2e75c9789dda1482d69cb2a33f005c7c9332d93d4d70f5087dbcf32ceb78d80"
+      ],
+      [
+        200,
+        5568353,
+        "f2e75c9789dda1482d69cb2a33f005c7c9332d93d4d70f5087dbcf32ceb78d80"
+      ]
+    ],
+    "paired": true
+  },
+  "2013-hs6description.csv": {
+    "year": 2013,
+    "kind": "hs6description",
+    "dataset": "2a9639e7-adee-47ae-a3cf-c3c9b526da79",
+    "resource": "db011556-dada-4199-aeda-7c4ca7df2b9b",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs6description2013.csv",
+    "captures": [
+      [
+        200,
+        657485,
+        "43bd8857d62fa9fce6ec17755c413527948e6515d0e2c0f1c026dfdab91bb910"
+      ],
+      [
+        200,
+        657485,
+        "43bd8857d62fa9fce6ec17755c413527948e6515d0e2c0f1c026dfdab91bb910"
+      ]
+    ],
+    "paired": true
+  },
+  "2014-hs10description.csv": {
+    "year": 2014,
+    "kind": "hs10description",
+    "dataset": "59a3fbac-5c1b-4d6a-ba68-a597b4292fef",
+    "resource": "c3b10e43-686d-4d3d-b6bf-88ae1b9eef16",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs10description2014.csv",
+    "captures": [
+      [
+        200,
+        5568353,
+        "f2e75c9789dda1482d69cb2a33f005c7c9332d93d4d70f5087dbcf32ceb78d80"
+      ],
+      [
+        200,
+        5568353,
+        "f2e75c9789dda1482d69cb2a33f005c7c9332d93d4d70f5087dbcf32ceb78d80"
+      ]
+    ],
+    "paired": true
+  },
+  "2014-hs6description.csv": {
+    "year": 2014,
+    "kind": "hs6description",
+    "dataset": "59a3fbac-5c1b-4d6a-ba68-a597b4292fef",
+    "resource": "42190493-83e4-40d4-987e-a5f08464217e",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs6description2014.csv",
+    "captures": [
+      [
+        200,
+        657597,
+        "eea9488749496c29431467ec6ee392c8841f845170631189727832fb16cd5a9a"
+      ],
+      [
+        200,
+        657597,
+        "eea9488749496c29431467ec6ee392c8841f845170631189727832fb16cd5a9a"
+      ]
+    ],
+    "paired": true
+  },
+  "2015-hs10description.csv": {
+    "year": 2015,
+    "kind": "hs10description",
+    "dataset": "eb3ed541-db9c-4d2d-896f-58d5e48045f4",
+    "resource": "c55e5b22-8b50-493d-b4ac-76d1c6457a16",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs10description2015.csv",
+    "captures": [
+      [
+        200,
+        1670218,
+        "51d4702d9a76eb297c8f1e386927acc718385890b90dfc9ec570b88f58722e0a"
+      ],
+      [
+        200,
+        1670218,
+        "51d4702d9a76eb297c8f1e386927acc718385890b90dfc9ec570b88f58722e0a"
+      ]
+    ],
+    "paired": true
+  },
+  "2015-hs6description.csv": {
+    "year": 2015,
+    "kind": "hs6description",
+    "dataset": "eb3ed541-db9c-4d2d-896f-58d5e48045f4",
+    "resource": "3a7b11d2-73e4-4764-aeb9-157dfa192ed4",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs6description2015.csv",
+    "captures": [
+      [
+        200,
+        657484,
+        "6e4acbdef5c8f4e5cb2d6549a5b816208ab42b98cab45dc09d527da096258ab9"
+      ],
+      [
+        200,
+        657484,
+        "6e4acbdef5c8f4e5cb2d6549a5b816208ab42b98cab45dc09d527da096258ab9"
+      ]
+    ],
+    "paired": true
+  },
+  "2016-hs10description.csv": {
+    "year": 2016,
+    "kind": "hs10description",
+    "dataset": "9d81bb46-de89-41be-b7a4-b76c08f96cff",
+    "resource": "c3d5f582-3119-494d-8ff2-d2509123817c",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs10description2016.csv",
+    "captures": [
+      [
+        200,
+        1670218,
+        "51d4702d9a76eb297c8f1e386927acc718385890b90dfc9ec570b88f58722e0a"
+      ],
+      [
+        200,
+        1670218,
+        "51d4702d9a76eb297c8f1e386927acc718385890b90dfc9ec570b88f58722e0a"
+      ]
+    ],
+    "paired": true
+  },
+  "2016-hs6description.csv": {
+    "year": 2016,
+    "kind": "hs6description",
+    "dataset": "9d81bb46-de89-41be-b7a4-b76c08f96cff",
+    "resource": "7c515ae6-2d82-465b-9471-bf37560d9675",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs6description2016.csv",
+    "captures": [
+      [
+        200,
+        657485,
+        "43bd8857d62fa9fce6ec17755c413527948e6515d0e2c0f1c026dfdab91bb910"
+      ],
+      [
+        200,
+        657485,
+        "43bd8857d62fa9fce6ec17755c413527948e6515d0e2c0f1c026dfdab91bb910"
+      ]
+    ],
+    "paired": true
+  },
+  "2017-hs10description.csv": {
+    "year": 2017,
+    "kind": "hs10description",
+    "dataset": "084cc8af-144a-4fd8-a781-39feec551b6b",
+    "resource": "250c2231-7e98-43b8-befe-743695bfae83",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs10description2017.csv",
+    "captures": [
+      [
+        200,
+        1638800,
+        "e60470f1f25979141e36b30dbc8cd470924301a5ebe0e58c333589e38944c4a8"
+      ],
+      [
+        200,
+        1638800,
+        "e60470f1f25979141e36b30dbc8cd470924301a5ebe0e58c333589e38944c4a8"
+      ]
+    ],
+    "paired": true
+  },
+  "2017-hs6description.csv": {
+    "year": 2017,
+    "kind": "hs6description",
+    "dataset": "084cc8af-144a-4fd8-a781-39feec551b6b",
+    "resource": "87c5b104-4cc4-4699-8093-e3871e2facf4",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs6description2017.csv",
+    "captures": [
+      [
+        200,
+        611547,
+        "545531b84d50b107a1e095e57cf7431e21c7578887237c6fe92acfa43cf86efa"
+      ],
+      [
+        200,
+        611547,
+        "545531b84d50b107a1e095e57cf7431e21c7578887237c6fe92acfa43cf86efa"
+      ]
+    ],
+    "paired": true
+  },
+  "2018-hs10description.xlsx": {
+    "year": 2018,
+    "kind": "hs10description",
+    "dataset": "557ccb8d-d035-420d-bfd7-47dfbe0cd18b",
+    "resource": "10cba037-946a-4655-9b3c-a85efcee2ab2",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs10description2018.xlsx",
+    "captures": [
+      [
+        200,
+        641222,
+        "0fbe5e81af02844fd9426c6cd8f37575bd334106510f85126e685d8feda2d4d0"
+      ],
+      [
+        200,
+        641222,
+        "0fbe5e81af02844fd9426c6cd8f37575bd334106510f85126e685d8feda2d4d0"
+      ]
+    ],
+    "paired": true
+  },
+  "2018-hs6description.xlsx": {
+    "year": 2018,
+    "kind": "hs6description",
+    "dataset": "557ccb8d-d035-420d-bfd7-47dfbe0cd18b",
+    "resource": "8703c972-1bbb-4b96-a9d6-1fe9d5c5a3e2",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs6description2018.xlsx",
+    "captures": [
+      [
+        200,
+        326516,
+        "f24efa8f5c19555d5360f13d0129f8619c63b091aa24398f5a0035e05ddfd6da"
+      ],
+      [
+        200,
+        326516,
+        "f24efa8f5c19555d5360f13d0129f8619c63b091aa24398f5a0035e05ddfd6da"
+      ]
+    ],
+    "paired": true
+  },
+  "2019-hs10description.csv": {
+    "year": 2019,
+    "kind": "hs10description",
+    "dataset": "53f8ab93-ab62-486a-b563-1381224fcbc7",
+    "resource": "1d12079c-ae9b-49f1-bd65-56a5dc984673",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs10description2019.csv",
+    "captures": [
+      [
+        200,
+        1541455,
+        "f61536c9975e9ffcaca63a5ba8e841a5fdc01fc6e01166bcb52c56523aebd4eb"
+      ],
+      [
+        200,
+        1541455,
+        "f61536c9975e9ffcaca63a5ba8e841a5fdc01fc6e01166bcb52c56523aebd4eb"
+      ]
+    ],
+    "paired": true
+  },
+  "2019-hs6description.csv": {
+    "year": 2019,
+    "kind": "hs6description",
+    "dataset": "53f8ab93-ab62-486a-b563-1381224fcbc7",
+    "resource": "275dcb82-8bc3-4e43-8fa2-101de40e5f71",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs6description2019.csv",
+    "captures": [
+      [
+        200,
+        701389,
+        "9b1ca374a4d27cd1ec66e1fb9010a782e89fbdca39ace978f48b84689fafc066"
+      ],
+      [
+        200,
+        701389,
+        "9b1ca374a4d27cd1ec66e1fb9010a782e89fbdca39ace978f48b84689fafc066"
+      ]
+    ],
+    "paired": true
+  },
+  "2020-hs10description.csv": {
+    "year": 2020,
+    "kind": "hs10description",
+    "dataset": "5822951a-aee0-46a4-a0b5-d0ca57f722e8",
+    "resource": "b7f8285f-8402-4b14-acec-2536d4dc491c",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs10description2020.csv",
+    "captures": [
+      [
+        200,
+        1517860,
+        "4e8b56b82feade32c101f8af78e1b655690f9fbebf8567b958d1a87264427242"
+      ],
+      [
+        200,
+        1517860,
+        "4e8b56b82feade32c101f8af78e1b655690f9fbebf8567b958d1a87264427242"
+      ]
+    ],
+    "paired": true
+  },
+  "2020-hs6description.csv": {
+    "year": 2020,
+    "kind": "hs6description",
+    "dataset": "5822951a-aee0-46a4-a0b5-d0ca57f722e8",
+    "resource": "7172d802-007d-4249-a37a-50b7630dae7a",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs6description2020.csv",
+    "captures": [
+      [
+        200,
+        690094,
+        "36e1c2c47a6f282e624dfe3a9b8ebe48527f195a04ea10f9816ba574e32759ac"
+      ],
+      [
+        200,
+        690094,
+        "36e1c2c47a6f282e624dfe3a9b8ebe48527f195a04ea10f9816ba574e32759ac"
+      ]
+    ],
+    "paired": true
+  },
+  "2021-hs10description.csv": {
+    "year": 2021,
+    "kind": "hs10description",
+    "dataset": "144f24d9-b00a-429c-b074-c076a991a44e",
+    "resource": "cfcffb6a-adb9-42ae-9308-ca52a8d29888",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs10description2021.csv",
+    "captures": [
+      [
+        200,
+        1541455,
+        "f61536c9975e9ffcaca63a5ba8e841a5fdc01fc6e01166bcb52c56523aebd4eb"
+      ],
+      [
+        200,
+        1541455,
+        "f61536c9975e9ffcaca63a5ba8e841a5fdc01fc6e01166bcb52c56523aebd4eb"
+      ]
+    ],
+    "paired": true
+  },
+  "2021-hs6description.csv": {
+    "year": 2021,
+    "kind": "hs6description",
+    "dataset": "144f24d9-b00a-429c-b074-c076a991a44e",
+    "resource": "ade22569-0012-49e2-aa1a-4108e285f221",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs6description2021.csv",
+    "captures": [
+      [
+        200,
+        701389,
+        "9b1ca374a4d27cd1ec66e1fb9010a782e89fbdca39ace978f48b84689fafc066"
+      ],
+      [
+        200,
+        701389,
+        "9b1ca374a4d27cd1ec66e1fb9010a782e89fbdca39ace978f48b84689fafc066"
+      ]
+    ],
+    "paired": true
+  },
+  "2022-hs10description.csv": {
+    "year": 2022,
+    "kind": "hs10description",
+    "dataset": "2e7c5a58-986f-402c-9dec-a45e0dadf8dd",
+    "resource": "227f18b7-a68e-4896-9043-94f62a3498a0",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs10description2022.csv",
+    "captures": [
+      [
+        200,
+        1593301,
+        "a30200945915a0faedb238a2c178fff5381ca4243e9ab907942969e0eee894ae"
+      ],
+      [
+        200,
+        1593301,
+        "a30200945915a0faedb238a2c178fff5381ca4243e9ab907942969e0eee894ae"
+      ]
+    ],
+    "paired": true
+  },
+  "2022-hs6description.csv": {
+    "year": 2022,
+    "kind": "hs6description",
+    "dataset": "2e7c5a58-986f-402c-9dec-a45e0dadf8dd",
+    "resource": "db68a9b1-daa2-47a9-a920-51387b278f8c",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs6description2022.csv",
+    "captures": [
+      [
+        200,
+        750534,
+        "a70f568c05b6b0a4d41cf22a98a20ae3a6c4e19e1a5d22e044d74bf8078e5816"
+      ],
+      [
+        200,
+        750534,
+        "a70f568c05b6b0a4d41cf22a98a20ae3a6c4e19e1a5d22e044d74bf8078e5816"
+      ]
+    ],
+    "paired": true
+  },
+  "2023-hs10description.xlsx": {
+    "year": 2023,
+    "kind": "hs10description",
+    "dataset": "873cfcb0-1c9b-4a48-a366-076697069bb9",
+    "resource": "4e92c7a1-ea9c-4b83-8306-6eb1827348b5",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs10description2023.xlsx",
+    "captures": [
+      [
+        200,
+        654950,
+        "da1bf2f4c025a0f230409135bf8451fe45d58d565c0011fa8ad9c91bf3fa02aa"
+      ],
+      [
+        200,
+        654950,
+        "da1bf2f4c025a0f230409135bf8451fe45d58d565c0011fa8ad9c91bf3fa02aa"
+      ]
+    ],
+    "paired": true
+  },
+  "2023-hs6description.xlsx": {
+    "year": 2023,
+    "kind": "hs6description",
+    "dataset": "873cfcb0-1c9b-4a48-a366-076697069bb9",
+    "resource": "1aed64b3-a376-48d7-91de-9f1304235eae",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs6description2023_0.xlsx",
+    "captures": [
+      [
+        200,
+        285924,
+        "afdc4300d1473811252680230ddc3293cfda529665287cb95824676ae51f7522"
+      ],
+      [
+        200,
+        285924,
+        "afdc4300d1473811252680230ddc3293cfda529665287cb95824676ae51f7522"
+      ]
+    ],
+    "paired": true
+  },
+  "2024-hs10description.xls": {
+    "year": 2024,
+    "kind": "hs10description",
+    "dataset": "e5eae1d4-687c-4db2-9273-a8d2d711144c",
+    "resource": "32f3a665-71d7-44a5-b1e0-aa6911147a96",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs10description2024.xls",
+    "captures": [
+      [
+        200,
+        661561,
+        "95c17157ab804887bf05ec6c8eaa121f3757e2a0660f06b95b8bfbfb36de9d4a"
+      ],
+      [
+        200,
+        661561,
+        "95c17157ab804887bf05ec6c8eaa121f3757e2a0660f06b95b8bfbfb36de9d4a"
+      ]
+    ],
+    "paired": true
+  },
+  "2024-hs6description.xls": {
+    "year": 2024,
+    "kind": "hs6description",
+    "dataset": "e5eae1d4-687c-4db2-9273-a8d2d711144c",
+    "resource": "d4d20014-3a14-45eb-b148-801bd7f341b2",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs6description2024.xls",
+    "captures": [
+      [
+        200,
+        350929,
+        "b1eeeef1be641a52b3c90a00972c5ab6666e115fa687cf5d773400599e11834a"
+      ],
+      [
+        200,
+        350929,
+        "b1eeeef1be641a52b3c90a00972c5ab6666e115fa687cf5d773400599e11834a"
+      ]
+    ],
+    "paired": true
+  }
+}
