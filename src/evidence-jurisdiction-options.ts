@@ -1,8 +1,12 @@
 import type {Route} from './model.ts';
+import {quantraLabEvidence} from './quantra-laboratory-evidence.ts';
 
 // Only jurisdictions with actual supporting readers. This list
 // does not imply market presence or change the published release.
-const supportingProductJurisdictions = ['AR','BR','CA','CH','CL','CZ','IT','JP','NZ','TW'] as const;
+const supportingProductJurisdictions = [...new Set([
+  'AR','BR','CA','CH','CL','CZ','IT','JP','NZ','TW',
+  ...quantraLabEvidence.map(row => row.country),
+])].sort();
 const supportingRegulationJurisdictions = ['CH','JP'] as const;
 const supportingOrganizationJurisdictions = ['AR','CL','CZ','IT'] as const;
 
