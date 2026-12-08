@@ -1,0 +1,32 @@
+{
+  "capturedOn": "2026-12-08",
+  "summary": {
+    "registerUniverse": 105262,
+    "tudidUniverse": 691565,
+    "registerRows": 119,
+    "licenceKeys": 60,
+    "cancelled": 15,
+    "cancellationBlank": 45,
+    "blankAndDateNotPast": 41,
+    "udiPairs": 84,
+    "linkedLicenceKeys": 44,
+    "unlinkedLicenceKeys": 16
+  },
+  "sources": [
+    {
+      "file": "register.zip",
+      "member": "68_2.csv",
+      "bytes": 16416178,
+      "sha256": "b93304d5180f14cb9040d5c6e37494b19ded4a71483b8595f8ffa62968e556a9",
+      "member_sha256": "8d0eff9a9bcc1adc83f6d731696d3cc2534c20712a4eb624c178587162af103c"
+    },
+    {
+      "file": "tudid.zip",
+      "member": "197_2.csv",
+      "bytes": 13355293,
+      "sha256": "cff6f1d17bec2f83f70b33d52f555baea5a308beae2f4e47b255e06a9bc897e1",
+      "member_sha256": "018a0034c1a112b1f101d48806fc262765af611ef2a965b0fca07bcf5e2409df"
+    }
+  ],
+  "projectionSha256": "972e6a2f0ea495e8d8f161d8114f58d6aa1510a25b9fdbaeec5c534057f73fc8"
+}
