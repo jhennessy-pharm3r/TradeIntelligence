@@ -1,0 +1,9 @@
+# STA Liquid Anti-Xa: two manufacturer notices and a separate Brazil lead
+
+Stago notices hosted by [Romania’s device authority](https://www.anm.ro/_/COMUNICARI%20PRIVIND%20SIGURANTA/589.pdf#page=1) and [Swissmedic](https://fsca.swissmedic.ch/mep/api/publications/Vk_20250704_12/documents/0#page=1) show the same manufacturer reference, RIS-25-0006, with letter dates July 1 and July 9, 2025. They list the same two reagent order codes and four analyzer UDI identifiers. Letter dates are not publication or effective dates. These notices do not add FDA events.
+
+[FDA event 97287](https://api.fda.gov/device/recall.json?search=res_event_number%3A%2297287%22&limit=20) matches both STA Satellite UDI identifiers in record 215095. The two STA Satellite Max UDI identifiers were not found in the four FDA records. [Health Canada RA-77769](https://recalls-rappels.canada.ca/en/alert-recall/sta-liquid-anti-xa) still lists five affected model or reference fields, including STA Satellite Max 59004. The Canadian model number is not substituted for a UDI. The recheck has a different body hash and is not represented as raw-byte equality.
+
+[Anvisa bulletin 159, PDF page 5](https://www.gov.br/anvisa/pt-br/centraisdeconteudo/publicacoes/sistema-nacional-de-vigilancia-sanitaria/informes-de-monitoramento-de-emergencias/informe-ndeg-159-se-36-1.pdf/@@display-file/file#page=5) independently lists Alert 4976 and registrations 81457600003 and 81457600000. The bulletin does not print the manufacturer’s action number. The municipal URL returned HTML rather than a detailed-alert PDF, so the search-index extract is not admitted as proof of a shared action code.
+
+[Source receipt](../../lanes/d-j-anti-xa-recall-witnesses/receipt.json). No raw files, instructions, shipments, current clearance, or canonical, app, export or FDA counting changes.
