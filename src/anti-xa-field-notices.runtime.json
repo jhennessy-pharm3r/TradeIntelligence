@@ -1,0 +1,10 @@
+{
+  "manufacturerAction": "RIS-25-0006",
+  "notices": [
+    {"authority": "Romania’s device authority", "documentDate": "2025-07-01", "url": "https://www.anm.ro/_/COMUNICARI%20PRIVIND%20SIGURANTA/589.pdf#page=1"},
+    {"authority": "Swissmedic", "documentDate": "2025-07-09", "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20250704_12/documents/0#page=1"}
+  ],
+  "fdaEvent": "97287",
+  "satelliteUdisInFdaRow": ["03607450581041", "03607450581027"],
+  "satelliteMaxUdisNotInFdaEvent": ["03607450590043", "03607450580303"]
+}
