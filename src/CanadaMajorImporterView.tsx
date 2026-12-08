@@ -68,7 +68,7 @@ export function CanadaMajorImporterView({releaseId,country,query}:{releaseId:str
     {byCity&&<p className="history-boundary">The reviewed city reports list no exact Stago Canada matches, even though some country and product reports print a city for the company. This is not evidence of no imports or operations.</p>}
     {!valid&&<p role="status">This link contains an unrecognized or conflicting report filter. Choose a report and data year.</p>}
     {gaps.map(c=><p className="history-boundary" key={c.resource} role="status"><strong>{c.year} original unavailable.</strong> ISED returned an empty <a href={c.sourceUrl}>source file</a>. Results for this report are unknown, not zero.</p>)}
-    {valid&&!unreviewed&&<AnalyticalTable id="trade-ca-cid" title={variantLabels[view]} rows={matches}
+    {valid&&!unreviewed&&<AnalyticalTable id="trade-ca-cid" title={variantLabels[view]} rows={matches} exportHash={hash}
       columns={byCountry||byCity?columns.filter(c=>c.key!=='code'&&(hasOrigin||c.key!=='origin')).map(c=>c.key==='company'?{...c,primary:true}:c):
         columns.filter(c=>hasOrigin||c.key!=='origin')}
       facets={hasOrigin?[{key:'origin',label:'Reported origin group'}]:[]}

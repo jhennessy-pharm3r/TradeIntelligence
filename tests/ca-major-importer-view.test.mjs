@@ -72,3 +72,23 @@ test('Trade dashboard edits keep the selected Canadian report and do not clear c
   assert.equal(query.has('at-ca-cid-other'),false);
   assert.equal(dashboardScopeHref({...parseRoute(selected),page:'products'},selected),'#/products?country=CA');
 });
+
+import {analysisViewHref,analyticalFacets,parseAnalysisView,carryAnalysisParams} from '../src/analytics/analytical-table.ts';
+test('table controls preserve complete Canadian report scope after a literal question mark',()=>{
+  const columns=[{key:'code',label:'Code',primary:true}];
+  const facetRows=[{id:'one',cells:{origin:'France'}}];
+  const facets=analyticalFacets(facetRows,[{key:'origin',label:'Reported origin'}]);
+  const id='trade-ca-cid';
+  const hash='#/trade?country=CA&x=?&at-ca-cid-report=national-10&at-ca-cid-year=2015&at-trade-ca-cid-f-origin=%22France%22';
+  const current=parseAnalysisView(hash,id,columns,facets);
+  assert.deepEqual(current.filters,{origin:'"France"'});
+  const sorted=analysisViewHref(hash,id,{...current,sort:{key:'code',direction:'desc'},page:2},columns);
+  const after=new URLSearchParams(sorted.slice(sorted.indexOf('?')+1));
+  assert.equal(after.get('x'),'?');
+  assert.equal(after.get('at-ca-cid-report'),'national-10');
+  assert.equal(after.get('at-ca-cid-year'),'2015');
+  assert.equal(after.get('at-trade-ca-cid-page'),'2');
+  const conflict=hash+'&at-ca-cid-year=2022';
+  const retained=carryAnalysisParams('#/trade?country=CA',conflict);
+  assert.deepEqual(new URLSearchParams(retained.slice(retained.indexOf('?')+1)).getAll('at-ca-cid-year'),['2015','2022']);
+});
