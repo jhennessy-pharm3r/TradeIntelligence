@@ -26,7 +26,7 @@ import {BulovkaServiceOrders} from './BulovkaServiceOrders';
 import {ArgentinaTcoagProcurement} from './ArgentinaTcoagProcurement';
 import {TarrantQuantraPricing} from './TarrantQuantraPricing';
 import {CagliariStagoAward} from './CagliariStagoAward';
-import {QuantraQplusLot} from './QuantraQplusLot';
+import {QuantraProductEvidence} from './QuantraQplusLot';
 import {AntiXaRecallComparison} from './AntiXaRecallComparison';
 import {TcoagFilingComparison} from './TcoagFilingComparison';
 import {EvidenceExport} from './EvidenceExport';
@@ -398,7 +398,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
 
             {hasEvidenceSearch&&procurementReaders}
             {canadaLicenceView?.hasQuery&&<CanadaLicenceCohort route={route} result={canadaLicenceView}/>}
-            {!activeInvestigation&&<QuantraQplusLot route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
+            {!activeInvestigation&&<QuantraProductEvidence route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {!activeInvestigation&&<AntiXaRecallComparison route={route} release={release} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {!activeInvestigation&&<TcoagFilingComparison route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {route.page==='regulation'&&!route.record&&<RegulatoryExposureOverview release={release}

@@ -1,0 +1,33 @@
+import {expect,test} from '@playwright/test';
+for(const width of [320,1440])test('Quantra supporting records stay distinct and auditable at '+width,async({page,context})=>{
+ const outbound:string[]=[], errors:string[]=[];
+ await page.setViewportSize({width,height:900});
+ page.on('pageerror',e=>errors.push(e.message));
+ await context.route('**/*',r=>{
+  if(new URL(r.request().url()).origin==='http://127.0.0.1:4173')return r.continue();
+  outbound.push(r.request().url());return r.abort();
+ });
+ const panel=page.getByRole('region',{name:'Quantra laboratory and study evidence',exact:true});
+ await page.goto('/#/products?q=Quantra');
+ await expect(panel.getByRole('article')).toHaveCount(5);
+ await page.goto('/#/products?country=FR&q=Quantra');
+ await expect(panel.getByRole('article')).toHaveCount(3);
+ const villejuif=panel.getByRole('article',{name:'Villejuif · Gustave Roussy laboratory'});
+ const summary=villejuif.getByText('Dates and sources: Villejuif · Gustave Roussy laboratory',{exact:true});
+ await summary.press('Enter');
+ await expect(summary).toBeFocused();
+ await expect(villejuif.getByRole('link',{name:'Cofrac 8-4000 · site-sorted scope, page 19'})).toHaveAttribute('href','https://tools.cofrac.fr/annexes/pdet0/8-4000_pds.pdf#page=19');
+ await page.goto('/#/products?country=EE&q=KT-0010');
+ await expect(panel.getByRole('article')).toHaveCount(1);
+ await expect(panel).toContainText('The accreditation annex does not name the analyzer or cartridges.');
+ await page.goto('/#/products?country=GB&q=NCT04274699');
+ await expect(panel.getByRole('article')).toHaveCount(1);
+ await expect(panel).toContainText('withdrawn with zero participants');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ await page.goto('/#/products?country=US&q=Quantra');
+ await expect(panel).toHaveCount(0);
+ await page.goBack();
+ await expect(panel).toBeVisible();
+ expect(outbound).toEqual([]);
+ expect(errors).toEqual([]);
+});
