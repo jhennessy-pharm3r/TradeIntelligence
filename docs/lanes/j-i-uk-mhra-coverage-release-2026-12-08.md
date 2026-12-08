@@ -1,0 +1,6 @@
+# MHRA public register coverage explanation verified live
+
+[Open the UK MHRA role reader](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/regulation?country=GB) and expand **What the MHRA register covers**. [Update #556](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/556) adds a source-linked explanation of Great Britain versus Northern Ireland registration, the public register's omission of IVD performance-evaluation registrations, and the difference between public name visibility and product approval. The four observed profiles and their counts are unchanged.
+
+- Exact source `59ab87cc277ac3e381c59cb279e0a9faad8a3250`; [main Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48073321890), [stage](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48075486949), and [Pages](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48076053909) succeeded.
+- Public HTTPS root and all six assets matched the reviewed manifest `f534e69e69bfbaae0568cbc0e207f74863fc0a6715f18f5a4dd791d66cd9f192`. Tested keyboard opening, exact dated guidance, source links and existing profile filters at 320 and 1440 pixels. The Product 360, Canada/UK Trade and four live Atlas views passed. Public demo only.
