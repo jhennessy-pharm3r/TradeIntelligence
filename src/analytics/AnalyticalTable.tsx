@@ -49,7 +49,23 @@ export function AnalyticalTable({id,title,rows,columns,scope,facets=noFacets,emp
     const current=window.location.hash;
     const prior=parseAnalysisView(current,id,columns,available);
     const next=analysisViewHref(current,id,{...prior,...update},columns);
-    if(next!==current){window.location.hash=next;setPendingHash(next);}
+    if(next===current)return;
+    if(exportHash!==undefined){
+      // Published Evidence tables share the app's committed hash. Change
+      // the history entry and notify every reader in the same input event,
+      // before an immediately selected row can see a stale parent scope.
+      const oldURL=location.href;
+      try{
+        history.pushState(null,'',next);
+      }catch{
+        window.location.hash=next;setPendingHash(next);
+        return;
+      }
+      window.dispatchEvent(new HashChangeEvent('hashchange',{oldURL,newURL:location.href}));
+      return;
+    }
+    window.location.hash=next;
+    setPendingHash(next);
   };
   const toggleSort=(key:string)=>{
     const old=view.sort;
