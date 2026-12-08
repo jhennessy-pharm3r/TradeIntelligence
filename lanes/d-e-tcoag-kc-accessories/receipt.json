@@ -1,0 +1,84 @@
+{
+  "retrievedOnUtc": "2026-12-08",
+  "publisher": "Tcoag",
+  "relationshipType": "publisher-listed instrument accessory",
+  "instrumentEvidence": [
+    {
+      "instrument": "KC1 Delta",
+      "existingOrderCodeKey": "Tcoag-publisher-order-code|Z05100",
+      "publisherPackCount": 1000,
+      "laterCataloguePackaging": "separate part Z01000, not included",
+      "manufacturerPage": {
+        "url": "https://www.tcoag.com/instruments/kc1/",
+        "locator": "Consumables, Z05100 row",
+        "bytes": 24063,
+        "sha256": "cfd0ad36d21fd6ea7a42d1e0ed13ed4f3a39558186b340bf44274fe1df77cd75"
+      }
+    },
+    {
+      "instrument": "KC4 Delta",
+      "existingOrderCodeKey": "Tcoag-publisher-order-code|Z05111",
+      "publisherPackCount": 2000,
+      "laterCataloguePackaging": "balls packed separately in a dispenser",
+      "manufacturerPage": {
+        "url": "https://www.tcoag.com/instruments/kc4/",
+        "locator": "Consumables, Z05111 row",
+        "bytes": 24327,
+        "sha256": "1a2900f728e40985064e6cce5a96e81b57fd1a12a0a9263dae6275f651cfc8d3"
+      }
+    }
+  ],
+  "catalogueWitnesses": [
+    {
+      "url": "https://www.tcoag.com/fileadmin/user_upload/PDF/Reagents/70901_Tcoag_Haemostasis_Catalogue_2013_EN_bd_V11-DEF.pdf#page=21",
+      "physicalPdfPage": 21,
+      "printedPage": 19,
+      "metadataDate": "2013-10-24",
+      "metadataDateType": "PDF creation metadata",
+      "bytes": 680529,
+      "sha256": "7d774db1a8ad834b398bd3da00237d154df5ff71fe7e401068de527a0a7642b4"
+    },
+    {
+      "url": "https://www.tcoag.com/fileadmin/user_upload/Images/Reagents/Tcoag_Catalogue_Coagulation_EN_HD_181214_V6-DEF-ss.pdf#page=23",
+      "physicalPdfPage": 23,
+      "printedPage": 21,
+      "metadataDate": "2014-12-18",
+      "metadataDateType": "PDF creation metadata",
+      "bytes": 7984672,
+      "sha256": "63832542c2126611e5be165ecc59892035953d6b2ad345cfebcf833e4f58098f"
+    },
+    {
+      "url": "https://www.tcoag.com/fileadmin/user_upload/PDF/Reagents/21-10079_Catalogue_TCoag_EN.pdf#page=27",
+      "physicalPdfPage": 27,
+      "printedPage": 25,
+      "metadataDate": "2022-07-20",
+      "metadataDateType": "PDF creation metadata",
+      "bytes": 7800788,
+      "sha256": "4aa6953adca3bde9db7c45c07f4362c30ce97c7d52a042d95229d799b791ed95"
+    },
+    {
+      "url": "https://www.tcoag.com/fileadmin/user_upload/PDF/Reagents/Catalogue_TCoag_2024-Web.pdf#page=27",
+      "physicalPdfPage": 27,
+      "printedPage": 25,
+      "metadataDate": "2024-01-16",
+      "metadataDateType": "PDF modification metadata",
+      "priorReceiptEdition": "en-2024"
+    },
+    {
+      "url": "https://www.tcoag.com/fileadmin/user_upload/PDF/Reagents/Catalogue_TCoag_ES_Web_2024.pdf#page=27",
+      "physicalPdfPage": 27,
+      "printedPage": 25,
+      "metadataDate": "2024-01-16",
+      "metadataDateType": "PDF modification metadata",
+      "priorReceiptEdition": "es-2024"
+    }
+  ],
+  "excludedEvidence": "Non-rendered HTML template comments are not publisher-visible compatibility claims.",
+  "scope": {
+    "uniqueExistingAccessoryCodes": 2,
+    "manufacturerListedInstrumentRelationships": 2,
+    "canonicalRecordsAdded": 0,
+    "runtimeRecordsAdded": 0,
+    "regulatoryRecordsAdded": 0
+  }
+}
