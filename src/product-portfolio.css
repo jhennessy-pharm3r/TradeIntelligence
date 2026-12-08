@@ -46,3 +46,8 @@
 .portfolio-preview-list a{min-height:2rem;display:flex;align-items:center;font-size:.84rem;font-weight:650;white-space:nowrap}
 .portfolio-preview>a{font-size:.86rem;font-weight:650}
 @media(min-width:771px){.portfolio-layout-front .portfolio-dossier{grid-column:2;grid-row:1}.portfolio-layout-front .portfolio-tree{grid-column:1;grid-row:1}}
+
+/* Compact connection explanations share the Network's evidence meaning, not a second relationship model. */
+.product-portfolio .portfolio-connections p{margin:.12rem 0;line-height:1.42}
+.product-portfolio .portfolio-relation-limit{color:var(--dash-muted,#526b70);font-size:.84rem}
+.portfolio-connections a[data-product-related-opener]{justify-self:start;min-height:1.65rem;line-height:1.4}
