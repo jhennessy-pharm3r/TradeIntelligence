@@ -1,0 +1,41 @@
+{
+  "id": "1303250",
+  "buyer": "Tarrant County Hospital District",
+  "buyerAlias": "JPS Health Network",
+  "counterparty": "HemoSonics, LLC",
+  "productLine": "Quantra",
+  "decision": "board-approved",
+  "approved": "2025-05-08",
+  "committeeAgenda": "2025-04-24",
+  "amountUsd": 1578475,
+  "termYears": 3,
+  "sources": [
+    {
+      "role": "committee-agenda",
+      "url": "https://www.jpshealthnet.org/sites/default/files/2025-04/Finance-Planning-Investment-meeting-agenda-April-24-2025.pdf#page=1",
+      "page": 1,
+      "date": "2025-04-24",
+      "locator": "Item V.D",
+      "bytes": 176038,
+      "sha256": "ad1ecad99daef0661d7cc2d1ba679cf7340f94c9cc4479e1f63b3d2377b5ba15"
+    },
+    {
+      "role": "board-agenda",
+      "url": "https://www.jpshealthnet.org/sites/default/files/2025-05/Board-of-Managers-meeting-agenda-May-8-2025.pdf#page=2",
+      "page": 2,
+      "date": "2025-05-08",
+      "locator": "Item XI, Finance, C",
+      "bytes": 228955,
+      "sha256": "f0ae8ebd506b6b1636a69cae52a6385f3bcf4a7faa4669debb5b1cf08886eb70"
+    },
+    {
+      "role": "board-minutes",
+      "url": "https://www.jpshealthnet.org/sites/default/files/2025-08/Board-of-Managers-meeting-minutes-May-8-2025.pdf#page=3",
+      "page": 3,
+      "date": "2025-05-08",
+      "locator": "Item XI, Finance, C",
+      "bytes": 210142,
+      "sha256": "ff366d127b73a201c6e3434bb448b004d4d0633676d284e5545d65048aa78479"
+    }
+  ]
+}
