@@ -12,7 +12,8 @@ function AuditLink({name,url,sha256,page}:{name:string;url:string;sha256:string;
 export function EofInvimaLotNotices({route}:{route:Route}){
   const view=scopedLotNotices(route);
   if(!view)return null;
-  const {greece:g,colombia:c,sharedPrintedLot}=view;
+  const {greece:g,colombia:c,swiss,sharedPrintedLot}=view;
+  const regions=[g?'Greece':null,c?'Colombia':null,swiss?'Switzerland':null].filter(Boolean) as string[];
   return <section className="ledger lot-notices" aria-labelledby="lot-notices-title">
     <p className="kicker">SUPPORTING SOURCE EVIDENCE</p>
     <h2 id="lot-notices-title">Public regulatory notices</h2>
@@ -22,8 +23,8 @@ export function EofInvimaLotNotices({route}:{route:Route}){
         href={routeHref({...route,jurisdiction:code})}>{label}</a>)}
     </nav>
     <div aria-live="polite">
-      {!g&&!c?<p className="empty">No reviewed notices match this search and jurisdiction. This is not a check of other notices.</p>:
-        <p>{g&&c?'Showing the reviewed notices from Greece and Colombia.':g?'Showing the reviewed notice from Greece.':'Showing the reviewed notice from Colombia.'} Originals checked on <DateValue date={view.retrievedOn}/>. These notices do not establish current status, shipments, or company affiliations.</p>}
+      {!regions.length?<p className="empty">No reviewed notices match this search and jurisdiction. This is not a check of other notices.</p>:
+        <p>Showing reviewed notices from {new Intl.ListFormat('en',{style:'long',type:'conjunction'}).format(regions)}. {(!swiss||g||c)&&<>Greek and Colombian originals were checked on <DateValue date={view.retrievedOn}/>. </>}{swiss&&<>The Swiss original was checked on <DateValue date={swiss.checkedUtcDate}/>. </>}These notices do not establish current status, shipments, or company affiliations.</p>}
     </div>
     {sharedPrintedLot&&<p className="catalogue-reader-limit"><strong>Same printed lot: {sharedPrintedLot}.</strong> The notices are different issuer actions with related, not identical, printed product labels. A shared lot string does not establish a single event or the same catalogue reference or variant.</p>}
     <div className="catalogue-reader-grid">
@@ -42,6 +43,18 @@ export function EofInvimaLotNotices({route}:{route:Route}){
           <AuditLink name="the EOF decision PDF" {...g.pdf} page={g.pdf.physicalPage}/>
           <AuditLink name="the EOF posting" {...g.posting}/>
         </ul></details>
+      </article>}
+      {swiss&&<article className="catalogue-reader" aria-labelledby="swiss-vwf-rco-title">
+        <h3 id="swiss-vwf-rco-title">Switzerland · STA VWF:RCo safety notice</h3>
+        <dl>
+          <dt>Publisher</dt><dd>{swiss.publisher} hosts the manufacturer's letter</dd>
+          <dt>Manufacturer action</dt><dd>{swiss.manufacturerAction}</dd>
+          <dt>Manufacturer letter date</dt><dd><DateValue date={swiss.manufacturerLetterDate}/> · not a publication or effective date</dd>
+          <dt>Catalogue reference (REF)</dt><dd>{swiss.reference}</dd>
+          <dt>Lots and expiry dates as printed</dt><dd><ul>{swiss.lots.map(l=><li key={l.number}>{l.number} · <DateValue date={l.expiryAsPrinted}/></li>)}</ul></dd>
+        </dl>
+        <p>The manufacturer revised instructions after a test result issue. This does not establish a product withdrawal, current recall status, or shipments.</p>
+        <details><summary>Audit the Swiss original</summary><ul><AuditLink name="the Swissmedic-hosted letter" url={swiss.url} sha256={swiss.sha256} page={1}/></ul></details>
       </article>}
       {c&&<article className="catalogue-reader" aria-labelledby="invima-lot-title">
         <h3 id="invima-lot-title">Colombia · INVIMA {c.actionType} {c.id}</h3>

@@ -1,0 +1,30 @@
+{
+  "checkedUtcDate": "2026-12-08",
+  "manufacturerAction": "RC-18-0003",
+  "product": "STA VWF:RCo",
+  "reference": "01191",
+  "manufacturerLetterDate": "2019-01-28",
+  "actionType": "manufacturer field safety notice changing instructions for use",
+  "lots": [
+    {
+      "number": "202469",
+      "expiryAsPrinted": "2018-08-31"
+    },
+    {
+      "number": "202470",
+      "expiryAsPrinted": "2019-03-31"
+    },
+    {
+      "number": "202473",
+      "expiryAsPrinted": "2019-09-30"
+    },
+    {
+      "number": "202474",
+      "expiryAsPrinted": "2020-03-31"
+    }
+  ],
+  "publisher": "Swissmedic",
+  "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20190129_02/documents/1",
+  "sha256": "ad0026ba6da90be28894bf3e4a044216dfa78481f6c03fa9f0d5c764c816c26c",
+  "jurisdiction": "CH"
+}
