@@ -11,7 +11,7 @@ const all={page:'products',jurisdiction:'',q:'',record:''};
 
 test('four actual source projections, distinct grains and no summed count',()=>{
  const cards=productRegisterCoverage(all);
- assert.deepEqual(cards.map(x=>[x.jurisdiction,x.reviewed,x.inView]),[['CA',12,12],['BR',3,3],['IT',10,10],['TW',6,6]]);
+ assert.deepEqual(cards.map(x=>[x.jurisdiction,x.reviewed,x.inView]),[['CA',12,12],['BR',7,7],['IT',10,10],['TW',6,6]]);
  assert.equal(new Set(cards.map(c=>c.grain)).size,4);
  assert(cards.every(c=>c.source&&c.dataset&&!('globalTotal' in c)));
  assert.deepEqual(cards.find(c=>c.jurisdiction==='IT').stamps.map(s=>s.label),['Source report date','Original captured (UTC)']);
