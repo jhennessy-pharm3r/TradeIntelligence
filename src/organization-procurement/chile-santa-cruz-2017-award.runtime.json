@@ -1,0 +1,22 @@
+{
+  "tender": "2107-173-LE17",
+  "ocid": "ocds-70d2nz-2107-173-LE17",
+  "release": "4971aefe-8158856",
+  "buyerId": "CL-MP-3102",
+  "buyerAsFiled": "Hospital de Santa Cruz",
+  "award": {
+    "id": "8158856",
+    "date": "2017-06-15T09:59:49Z",
+    "currency": "CLP",
+    "amount": 12127880,
+    "supplierCount": 6
+  },
+  "line": {
+    "id": "35838841",
+    "quantity": 2,
+    "unitPrice": 365631,
+    "description": "Cubetas Sta Satellite 6x220"
+  },
+  "source": "https://apis.mercadopublico.cl/OCDS/data/award/2107-173-LE17",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/"
+}
