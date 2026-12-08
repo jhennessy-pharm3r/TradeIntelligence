@@ -1,0 +1,233 @@
+{
+  "importers_2024_h1.zip": {
+    "title": "Importer details: January to June 2024 (ZIP, 25.5 MB)",
+    "url": "https://www.uktradeinfo.com/media/sipge5lz/importers_jan-jun24archive.zip",
+    "year": 2024,
+    "role": "import",
+    "half": "h1",
+    "bytes": 26731672,
+    "sha256": "91f5439d569be82650af1421c51fdbf391f71d00ae8027222b8aeb2b3fe8b41e",
+    "httpStatus": 200,
+    "status": "paired"
+  },
+  "importers_2024_h2.zip": {
+    "title": "Importer details: July to December 2024 (ZIP, 25.9 MB)",
+    "url": "https://www.uktradeinfo.com/media/b0yh3qpu/importers_jul-dec24archive.zip",
+    "year": 2024,
+    "role": "import",
+    "half": "h2",
+    "bytes": 27110755,
+    "sha256": "0d043bdc28b769a674254e95df463df17b12f337c9a561b11fa5a075ec8baf5a",
+    "httpStatus": 200,
+    "status": "paired"
+  },
+  "importers_2023_h1.zip": {
+    "title": "Importer details: January to June 2023 (ZIP, 25.6 MB)",
+    "url": "https://www.uktradeinfo.com/media/bu4pxiwz/importers_jan-jun2023archive.zip",
+    "year": 2023,
+    "role": "import",
+    "half": "h1",
+    "bytes": 26864280,
+    "sha256": "e997c7b96c19bdb7a67c3c0b0e286b4931ff9bc1c074997fcc5deb58430d1a13",
+    "httpStatus": 200,
+    "status": "paired"
+  },
+  "importers_2023_h2.zip": {
+    "title": "Importer details: July to December 2023 (ZIP, 25.6 MB)",
+    "url": "https://www.uktradeinfo.com/media/rccbhxoq/importers_jul-dec2023archive.zip",
+    "year": 2023,
+    "role": "import",
+    "half": "h2",
+    "bytes": 26861660,
+    "sha256": "95d982d5f7531cd306d4e76b485a2d67345a9b725db5ffedcd9496965752f585",
+    "httpStatus": 200,
+    "status": "paired"
+  },
+  "importers_2022_h1.zip": {
+    "title": "Importer details: January to June 2022 (ZIP, 25.7 MB)",
+    "url": "https://www.uktradeinfo.com/media/0dgl0uxs/importers_jan-jun22archive.zip",
+    "year": 2022,
+    "role": "import",
+    "half": "h1",
+    "bytes": 26976756,
+    "sha256": "474aa20b70ac06b447b209019528bc4f3ab3153854f28fef71943af50932565a",
+    "httpStatus": 200,
+    "status": "paired"
+  },
+  "importers_2022_h2.zip": {
+    "title": "Importer details: July to December 2022 (ZIP, 25.5 MB)",
+    "url": "https://www.uktradeinfo.com/media/xwtltkn4/importers_jul-dec22archive.zip",
+    "year": 2022,
+    "role": "import",
+    "half": "h2",
+    "bytes": 26768316,
+    "sha256": "6a3a64d32c510abc4e8a75c2c9a674e0856eed6582adf9071e2cfccc001ec3f2",
+    "httpStatus": 200,
+    "status": "paired"
+  },
+  "importers_2021_all.zip": {
+    "title": "Importer details: 2021 (ZIP, 26.2 MB)",
+    "url": "https://www.uktradeinfo.com/media/eh0n3xza/importers_2021archive.zip",
+    "year": 2021,
+    "role": "import",
+    "half": "all",
+    "bytes": 27459942,
+    "sha256": "196948904896f6c0fadf85eefe2892cc360f40d7c6117066595a0511e4e8777c",
+    "httpStatus": 200,
+    "status": "paired"
+  },
+  "importers_2020_all.zip": {
+    "title": "Importer details: 2020 (ZIP, 23.6 MB)",
+    "url": "https://www.uktradeinfo.com/media/udlfqsq5/importers_2020archive.zip",
+    "year": 2020,
+    "role": "import",
+    "half": "all",
+    "bytes": 24784030,
+    "sha256": "b11c247aa530300a7fa29e9d1b2ea473ee236f670f06e546d8a206c6ab3e7d71",
+    "httpStatus": 200,
+    "status": "paired"
+  },
+  "importers_2019_all.zip": {
+    "title": "Importer details: 2019 (ZIP, 24.7 MB)",
+    "url": "https://www.uktradeinfo.com/media/q3payz2t/importers_2019archive.zip",
+    "year": 2019,
+    "role": "import",
+    "half": "all",
+    "bytes": 25928622,
+    "sha256": "62480e27fc2543ba9df1f683f2fd769f891e9761dd65aca619f66ae575c89cb0",
+    "httpStatus": 200,
+    "status": "paired"
+  },
+  "importers_2018_all.zip": {
+    "title": "Importer details: 2018 (ZIP, 23.5 MB)",
+    "url": "https://www.uktradeinfo.com/media/bu2c1tch/importers_2018archive.zip",
+    "year": 2018,
+    "role": "import",
+    "half": "all",
+    "bytes": 24591412,
+    "sha256": "54f2955b0ee1313127a942a8e5dc2c74ccde9f4ec0a14ff96c216c13d247ed59",
+    "httpStatus": 200,
+    "status": "paired"
+  },
+  "importers_2017_all.zip": {
+    "title": "Importer details: 2017 (ZIP, 23.2 MB)",
+    "url": "https://www.uktradeinfo.com/media/keyjbp5b/importers_2017archive.zip",
+    "year": 2017,
+    "role": "import",
+    "half": "all",
+    "bytes": 24369958,
+    "sha256": "68ddf4e5479a25e3782338a047d0ac34dae98e5e9bc4b3f14d883699af550bd5",
+    "httpStatus": 200,
+    "status": "paired"
+  },
+  "importers_2016_all.zip": {
+    "title": "Importer details: 2016 (ZIP, 23.5 MB)",
+    "url": "https://www.uktradeinfo.com/media/sp2lkkto/importers_2016archive.zip",
+    "year": 2016,
+    "role": "import",
+    "half": "all",
+    "bytes": 24670186,
+    "sha256": "0cb68dcd86ffc82f32eb744b3b7f178925ad16fd38e305ce6c2f83441767bb90",
+    "httpStatus": 200,
+    "status": "paired"
+  },
+  "exporters_2024_all.zip": {
+    "title": "Exporter details: 2024 (ZIP, 27 MB)",
+    "url": "https://www.uktradeinfo.com/media/fo1jkkec/exporters_2024archive.zip",
+    "year": 2024,
+    "role": "export",
+    "half": "all",
+    "bytes": 28315223,
+    "sha256": "ad94bdad07cdd0d61de6674fca4466582f12a9fb7eb75ef4cd11d28fc3fee338",
+    "httpStatus": 200,
+    "status": "paired"
+  },
+  "exporters_2023_all.zip": {
+    "title": "Exporter details: 2023 (ZIP, 27.7 MB)",
+    "url": "https://www.uktradeinfo.com/media/mmljfepm/exporters_2023archive.zip",
+    "year": 2023,
+    "role": "export",
+    "half": "all",
+    "bytes": 29008679,
+    "sha256": "000a6b7915a1bda5d19c058c3b9176490b96a69279fda0c7685bff3f952c455c",
+    "httpStatus": 200,
+    "status": "paired"
+  },
+  "exporters_2022_all.zip": {
+    "title": "Exporter details: 2022 (ZIP, 28.2 MB)",
+    "url": "https://www.uktradeinfo.com/media/be2ndgxp/exporters_2022archive.zip",
+    "year": 2022,
+    "role": "export",
+    "half": "all",
+    "bytes": 29531265,
+    "sha256": "15ec2d0c19032ed9a5910caef469a8f09597fd81c83e7e92a9d702c6bd5afb22",
+    "httpStatus": 200,
+    "status": "paired"
+  },
+  "exporters_2021_all.zip": {
+    "title": "Exporter details: 2021 (ZIP, 27.6 MB)",
+    "url": "https://www.uktradeinfo.com/media/dtahkxbm/exporters2021_archive.zip",
+    "year": 2021,
+    "role": "export",
+    "half": "all",
+    "bytes": 28961767,
+    "sha256": "dcb7b2f18a4cb797cebb90d0589395bfd36f2495eb116624dc1623c887f34116",
+    "httpStatus": 200,
+    "status": "paired"
+  },
+  "exporters_2020_all.zip": {
+    "title": "Exporter details: 2020 (ZIP, 15.3 MB)",
+    "url": "https://www.uktradeinfo.com/media/frlj1hex/exporters_2020archive.zip",
+    "year": 2020,
+    "role": "export",
+    "half": "all",
+    "bytes": 15997539,
+    "sha256": "5bcd352ef70f8b72ed764c00ca793f55f1a3573e2e6f856d58f819d852cc9695",
+    "httpStatus": 200,
+    "status": "paired"
+  },
+  "exporters_2019_all.zip": {
+    "title": "Exporter details: 2019 (ZIP, 16.4 MB)",
+    "url": "https://www.uktradeinfo.com/media/w50iyhof/exporters_2019archive.zip",
+    "year": 2019,
+    "role": "export",
+    "half": "all",
+    "bytes": 17220383,
+    "sha256": "5a2d200ea29719e580602ab92bdbb65f2a71b90c857330607ab888e10252a116",
+    "httpStatus": 200,
+    "status": "paired"
+  },
+  "exporters_2018_all.zip": {
+    "title": "Exporter details: 2018 (ZIP, 16.1 MB)",
+    "url": "https://www.uktradeinfo.com/media/a3td5nwn/exporters_2018archive.zip",
+    "year": 2018,
+    "role": "export",
+    "half": "all",
+    "bytes": 16869275,
+    "sha256": "4b0526b9b784470148a3082602b2bed86962d448cf68a6b7232d40d14e07cfdb",
+    "httpStatus": 200,
+    "status": "paired"
+  },
+  "exporters_2017_all.zip": {
+    "title": "Exporter details: 2017 (ZIP, 15.9 MB)",
+    "url": "https://www.uktradeinfo.com/media/a0ibq0fl/exporters_2017archive.zip",
+    "year": 2017,
+    "role": "export",
+    "half": "all",
+    "bytes": 16679500,
+    "sha256": "ca45b28c09e5d06681d48ad7d0368ed9494b78a88e688ae6d2760d7b2572a9a3",
+    "httpStatus": 200,
+    "status": "paired"
+  },
+  "exporters_2016_all.zip": {
+    "title": "Exporter details: 2016 (ZIP, 15.7 MB)",
+    "url": "https://www.uktradeinfo.com/media/4wrnvz2l/exporters_2016archive.zip",
+    "year": 2016,
+    "role": "export",
+    "half": "all",
+    "bytes": 16507463,
+    "sha256": "1839ba0ed7df42f58c271684f0b870942c8786e32af861c1955046201b45eb8b",
+    "httpStatus": 200,
+    "status": "paired"
+  }
+}
