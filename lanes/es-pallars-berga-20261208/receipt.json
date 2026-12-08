@@ -1,0 +1,275 @@
+{
+  "checked_on": "2026-12-08",
+  "captures": 2,
+  "runtime_admitted": false,
+  "pallars_ref_rows": [
+    [
+      "01163",
+      16360,
+      1276080,
+      1544057
+    ],
+    [
+      "00308",
+      13530,
+      1055340,
+      1276961
+    ],
+    [
+      "00673",
+      780,
+      70200,
+      84942
+    ],
+    [
+      "00662",
+      2400,
+      1068000,
+      1292280
+    ]
+  ],
+  "sources": [
+    {
+      "file": "pallars-contract.pdf",
+      "url": "https://contractaciopublica.cat/portal-api/descarrega-document-antic/95673844/1b99345d1aa4271e9f3d50e654b3762b",
+      "bytes": 185410,
+      "sha256": "5df77febae7e296295dc4d7febc8f0a3036254246ad905253339c85a3bc10bed",
+      "locators": {
+        "1": [
+          "HCPL-SU-O-21-0443",
+          "13 de setembre de 2021",
+          "11 de gener de 2021",
+          "B86141009",
+          "14/01/2022"
+        ],
+        "2": [
+          "1/02/2022",
+          "31/03/2024",
+          "34.696,20",
+          "41.982,40"
+        ],
+        "4": [
+          "01163",
+          "00308",
+          "00673",
+          "00662"
+        ]
+      }
+    },
+    {
+      "file": "pallars-tender.pdf",
+      "url": "https://contractaciopublica.cat/portal-api/descarrega-document-antic/90770502/d778282da9af60d41c14b2704972a450",
+      "bytes": 76389,
+      "sha256": "9c3c359c88a324c593f74cab7d97bf0592f825617c5069a2d23579577565850a",
+      "locators": {
+        "1": [
+          "HCPL-SU-O-21-0443",
+          "Hospital Comarcal del Pallars"
+        ]
+      }
+    },
+    {
+      "file": "berga-award.pdf",
+      "url": "https://contractaciopublica.cat/portal-api/descarrega-document/301225768/88F895B0739FF33F399A250C8D6947C0",
+      "bytes": 253989,
+      "sha256": "b4e311375b27cf06d86b6e62fc7dc27ec27292134ef4fce40ef99906c601acd4",
+      "locators": {
+        "1": [
+          "SCC-23-2024",
+          "21 de març de 2025"
+        ],
+        "2": [
+          "B-86141009",
+          "64.407,60",
+          "77.933,20"
+        ]
+      }
+    },
+    {
+      "file": "berga-tender.pdf",
+      "url": "https://contractaciopublica.cat/portal-api/descarrega-document/301033223/859D0413F1A02B7EE50351C745D62FB3",
+      "bytes": 426132,
+      "sha256": "e0d00f81221b35ecb29ea481764bba0cc7a3e5da7e732b23b9a584f19b34e3a4",
+      "locators": {
+        "3": [
+          "Lot 3: Coagulació",
+          "78.045"
+        ]
+      }
+    },
+    {
+      "file": "stago-dated-reference-list.pdf",
+      "url": "https://ifu.stago.com/fileadmin/user_upload/10-Stago_Corporate/IFU___SDS/LIST1_FDS_MSDS_EUROPE_EN_20211124.pdf",
+      "bytes": 547193,
+      "sha256": "61d37f8fef01b167c082731213b70c1a631e5f2a53b14abb896bdb3398f0283e",
+      "locators": {
+        "1": [
+          "01163",
+          "NéoPTimal",
+          "00308",
+          "Cephascreen",
+          "00673",
+          "Liquid Fib"
+        ]
+      }
+    },
+    {
+      "file": "es-ddi-plus.pdf",
+      "url": "https://alertasps.aemps.es/alertasps/documentos/113961",
+      "bytes": 627848,
+      "sha256": "7e769dfae322ae95e648afa2dcb3b27a661a823e103b6240dfc8d1ceec325608",
+      "locators": {
+        "1": [
+          "2026-065",
+          "00662",
+          "STA Liatest D-Di Plus",
+          "Diagnostica Stago S.L.U."
+        ]
+      }
+    },
+    {
+      "file": "berga-contract-1.pdf",
+      "url": "https://contractaciopublica.cat/portal-api/descarrega-document/301324967/EE82886517022B218EE13ABBDAEDCDF6",
+      "bytes": 244739,
+      "sha256": "257e9e603dac1a8e8aeedf00de4a96f5f1a56b829fb83a4cd33f9cd8343779bf",
+      "locators": {
+        "1": [
+          "SCC-23-2024",
+          "LOT 3"
+        ],
+        "2": [
+          "10 d’abril",
+          "64.407,60",
+          "tres (3) anys",
+          "dos (2) anys"
+        ]
+      }
+    },
+    {
+      "file": "pallars-301894261-1.pdf",
+      "url": "https://contractaciopublica.cat/portal-api/descarrega-document/301894261/D1ED833D96E7EE1EA34DCA4351849102",
+      "bytes": 492190,
+      "sha256": "c2ac75c80181f91354eac6e02b7811ffabf601c1d60c8f27dfc60e97fa5d42be",
+      "locators": {
+        "1": [
+          "01/02/2024 a 31/01/2025",
+          "17.348,10",
+          "20.991,26"
+        ]
+      }
+    },
+    {
+      "file": "pallars-301894262-1.pdf",
+      "url": "https://contractaciopublica.cat/portal-api/descarrega-document/301894262/9A814B8ACFB3E76FA6EE103E94BE2A36",
+      "bytes": 195700,
+      "sha256": "614543a0eebe9536e666a652ec1c04855b8ba177900c2315f0c87e56891dbd70",
+      "locators": {
+        "1": [
+          "27/02/2024",
+          "17.348,10",
+          "20.991,26"
+        ],
+        "2": [
+          "20.991,20",
+          "20.991,26"
+        ]
+      }
+    },
+    {
+      "file": "pallars-301894267-1.pdf",
+      "url": "https://contractaciopublica.cat/portal-api/descarrega-document/301894267/37DCEAA70BCC9854758197E675C075AC",
+      "bytes": 671744,
+      "sha256": "7622b418c25514d1975e90686460fe464d8b34c2d1160e3281beabb53ee228bf",
+      "locators": {
+        "2": [
+          "2 de febrer de 2026",
+          "1 d’octubre de 2026",
+          "11.565,40",
+          "13.994,13"
+        ]
+      }
+    },
+    {
+      "file": "pallars-301894268-1.pdf",
+      "url": "https://contractaciopublica.cat/portal-api/descarrega-document/301894268/F2A1C05BDF5B8E5B6CEB30EEB58DE2B4",
+      "bytes": 308208,
+      "sha256": "22a7d87b1b2df7ed07cb4ba4502b8bc9a645e0bda1b0623c767ecd753c9be530",
+      "locators": {
+        "2": [
+          "10 de febrer de 2025",
+          "17.348,10",
+          "11.565,40",
+          "13.994,13",
+          "1 de febrer de 2026"
+        ],
+        "3": [
+          "2.2.2026 a 1.10.2026",
+          "00662"
+        ]
+      }
+    }
+  ],
+  "registers": [
+    {
+      "file": "ybgg-dgi6-1.json",
+      "url": "https://analisi.transparenciacatalunya.cat/resource/ybgg-dgi6.json?%24where=upper%28codi_expedient%29+in+%28%27HCPL-SU-O-21-0443%27%2C%27SCC-23-2024%27%29&%24limit=100",
+      "bytes": 28488,
+      "sha256": "34be623953299f409f3173349684106b0d15b7c388d6bb8c357a1df59900a13d"
+    },
+    {
+      "file": "hb6v-jcbf-1.json",
+      "url": "https://analisi.transparenciacatalunya.cat/resource/hb6v-jcbf.json?%24where=upper%28codi_expedient%29+in+%28%27HCPL-SU-O-21-0443%27%2C%27SCC-23-2024%27%29&%24limit=100",
+      "bytes": 11451,
+      "sha256": "7c6e76d067ee404986f0f5442551c02030abbc9abfce2f8dfb28bc0af4e8cc4d"
+    },
+    {
+      "file": "8idu-wkjv-1.json",
+      "url": "https://analisi.transparenciacatalunya.cat/resource/8idu-wkjv.json?%24where=upper%28codi_expedient%29+in+%28%27HCPL-SU-O-21-0443%27%2C%27SCC-23-2024%27%29&%24limit=100",
+      "bytes": 1207,
+      "sha256": "f62e9b964b45f83ac9a20907fa38a08f8abf41588840ca313541133b4df8d22f"
+    },
+    {
+      "file": "pallars-execution-index-1.json",
+      "url": "https://contractaciopublica.cat/portal-api/documents-publicacio/json/300654648",
+      "bytes": 13228,
+      "sha256": "faf93741dd32b130c77f5744d53d28c9aa2e113108dbd5525b0fc92f3e6ea3e6"
+    }
+  ],
+  "reconciled": {
+    "pallars_award": "2022-01-11",
+    "pallars_award_published": "2022-01-12",
+    "pallars_contract_signed": "2022-01-14",
+    "pallars_printed_award": "2021-01-11",
+    "pallars_extensions": [
+      {
+        "start": "2024-02-01",
+        "end": "2025-01-31",
+        "net_cents": 1734810,
+        "basis": "original_resolution_and_signed_copy",
+        "printed_gross_cents": 2099126,
+        "annex_gross_cents": 2099120
+      },
+      {
+        "start": "2025-02-01",
+        "end": "2026-01-31",
+        "net_cents": 1734810,
+        "basis": "public_contract_register_and_later_signed_copy",
+        "printed_gross_cents": 2099126
+      },
+      {
+        "start": "2026-02-02",
+        "end": "2026-10-01",
+        "net_cents": 1156540,
+        "basis": "original_resolution_and_execution_register",
+        "signed_start": "2026-02-01",
+        "operative_gross_cents": 1399413
+      }
+    ],
+    "berga_award": "2025-04-10",
+    "berga_formalized_local": "2025-05-22",
+    "berga_published": "2025-05-23",
+    "berga_lot": 3,
+    "berga_base_years": 3,
+    "berga_optional_years": 2
+  }
+}
