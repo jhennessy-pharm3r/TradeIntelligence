@@ -1,0 +1,108 @@
+{
+  "capture_date_utc": "2026-12-08",
+  "repeat_count": 2,
+  "runtime_admission": false,
+  "sources": [
+    {
+      "file": "100105.pdf",
+      "url": "https://www.boe.es/borme/dias/2011/03/04/pdfs/BORME-A-2011-44-28.pdf",
+      "bytes": 550222,
+      "sha256": "1b62ba9a6c1be374fbf2f20ec4c9c310222ddd3d5db20d76a157e93d79495568",
+      "notices": [
+        {
+          "number": 100105,
+          "pdf_page": 11,
+          "printed_page": 12162,
+          "company": "COLMAN BUSINESS SL",
+          "sheet": "H M 514067",
+          "entry": 1,
+          "recorded_as_printed": "22.02.11",
+          "facts": [
+            "9.02.11",
+            "GOLDEN LAW SL"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "181067.pdf",
+      "url": "https://www.boe.es/borme/dias/2011/04/26/pdfs/BORME-A-2011-79-28.pdf",
+      "bytes": 556334,
+      "sha256": "14d2c0971f5a307bdfe0b4c8ce90ad5b4bcb6b4fffe45aca0ba729d946ef24eb",
+      "notices": [
+        {
+          "number": 181067,
+          "pdf_page": 9,
+          "continues_on_pdf_page": 10,
+          "continues_on_printed_page": 21720,
+          "printed_page": 21719,
+          "company": "COLMAN BUSINESS SL",
+          "sheet": "H M 514067",
+          "entry": 2,
+          "recorded_as_printed": "12.04.11",
+          "facts": [
+            "STAGO INTERNATIONAL SAS",
+            "Cambio de domicilio social",
+            "Cambio de objeto social"
+          ]
+        },
+        {
+          "number": 181068,
+          "pdf_page": 10,
+          "printed_page": 21720,
+          "company": "COLMAN BUSINESS SL",
+          "sheet": "H M 514067",
+          "entry": 3,
+          "recorded_as_printed": "12.04.11",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "file": "277733.pdf",
+      "url": "https://www.boe.es/borme/dias/2011/06/30/pdfs/BORME-A-2011-124-28.pdf",
+      "bytes": 482173,
+      "sha256": "697815de9beb4759be45fde27d12cd75017b53834374e29bb3564457b68ca30d",
+      "notices": [
+        {
+          "number": 277733,
+          "pdf_page": 32,
+          "printed_page": 33154,
+          "company": "COLMAN BUSINESS SL",
+          "sheet": "H M 514067",
+          "entry": 4,
+          "recorded_as_printed": "20.06.11",
+          "facts": [
+            "Cambio de denominación social. DIAGNOSTICA STAGO SL.",
+            "Consejo de administración"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "207832.pdf",
+      "url": "https://www.boe.es/borme/dias/2025/05/09/pdfs/BORME-A-2025-87-08.pdf",
+      "bytes": 1223550,
+      "sha256": "5cc3b33aa37e3491b356e50ba1d9e9fc42a2eaa1fc1993d7086b992761f45e8a",
+      "notices": [
+        {
+          "number": 207832,
+          "pdf_page": 49,
+          "printed_page": 21548,
+          "company": "DIAGNOSTICA STAGO SL",
+          "sheet": "H B 414823",
+          "entry": 50,
+          "recorded_as_printed": "2.05.25",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "file": "rights.html",
+      "url": "https://www.boe.es/informacion/aviso_legal/index.php?lang=es",
+      "bytes": 36293,
+      "sha256": "744fcb66dc62e4d438e4b406d3e2efd829f74b855f8a685d1f6bf90e31429989",
+      "notices": []
+    }
+  ]
+}
