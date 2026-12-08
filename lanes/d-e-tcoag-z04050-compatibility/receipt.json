@@ -1,0 +1,73 @@
+{
+  "existingOrderCodeKey": "Tcoag-publisher-order-code|Z04050",
+  "publisher": "Tcoag",
+  "publishedDesignation": "Destiny Cuvette Trays",
+  "publisherPackCount": 100,
+  "retrievedOnUtc": "2026-12-08",
+  "relationshipType": "publisher-listed instrument accessory",
+  "instrumentEvidence": [
+    {
+      "instrument": "Destiny Plus",
+      "url": "https://www.tcoag.com/instruments/destiny-plus/",
+      "bytes": 25901,
+      "sha256": "0c148d592cadabf7991a5acff6fd1660d8ab1b99bfa651989b204f66c6070ba3",
+      "locator": "Accessories table, Z04050 row"
+    },
+    {
+      "instrument": "Destiny Max",
+      "url": "https://www.tcoag.com/instruments/destiny-max/",
+      "bytes": 25271,
+      "sha256": "833cdaaf8b558476005263eb816293ad56bec92179dbfd4ac8d7a51d7573f28f",
+      "locator": "Accessories table, Z04050 row"
+    },
+    {
+      "instrument": "DT 100",
+      "url": "https://www.tcoag.com/products/analysers/dt-100-by-tcoag/",
+      "bytes": 23455,
+      "sha256": "be9f3c3afe159193d52d697f230973ee8a53b10bc5128988e31b3a557ac2b239",
+      "locator": "Accessories table, Z04050 row"
+    }
+  ],
+  "catalogueCorroboration": {
+    "onlyInstrument": "DT 100",
+    "language": "es",
+    "url": "https://www.tcoag.com/fileadmin/user_upload/PDF/Reagents/Catalogue_TCoag_ES_Web_2024.pdf#page=25",
+    "physicalPdfPage": 25,
+    "printedPage": 23,
+    "bytes": 7891594,
+    "sha256": "9f2a650a5aa1a8345edd48d40baee1ed46b57c2abd4744e30a7840a3566d4a75",
+    "locator": "Sistema DT 100, Consumibles, Z04050 row"
+  },
+  "exactOpenFdaUdi": {
+    "resource": "https://api.fda.gov/device/udi.json",
+    "filters": [
+      {
+        "field": "catalog_number",
+        "value": "Z04050",
+        "http": 404,
+        "error": "NOT_FOUND"
+      },
+      {
+        "field": "version_or_model_number",
+        "value": "Z04050",
+        "http": 404,
+        "error": "NOT_FOUND"
+      }
+    ],
+    "positiveControl": {
+      "field": "version_or_model_number",
+      "value": "H01000P",
+      "http": 200,
+      "count": 1
+    },
+    "limitation": "Only the two queried fields returned no matching published UDI rows; this is not an authorization or coverage finding."
+  },
+  "scope": {
+    "uniqueExistingAccessory": 1,
+    "manufacturerListedInstrumentRelationships": 3,
+    "canonicalRecordsAdded": 0,
+    "runtimeRecordsAdded": 0,
+    "regulatoryAuthorizationsAdded": 0,
+    "procurementOrShipmentRowsAdded": 0
+  }
+}
