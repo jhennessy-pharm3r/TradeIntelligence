@@ -10,9 +10,10 @@ test('Products jurisdiction filter opens the Canada source companion and other s
   const filter=page.getByLabel('Evidence jurisdiction');
   await page.goto('/#/products?q=STA');
   const choices=filter.locator('optgroup[label="Supporting product records"] option');
-  await expect(choices).toHaveText(['Argentina','Brazil','Switzerland','Chile','Czechia','Estonia','United Kingdom','Italy','Japan','Netherlands','New Zealand','Taiwan']);
+  await expect(choices).toHaveText(['Argentina','Brazil','Switzerland','Chile','Colombia','Czechia','Estonia','United Kingdom','Italy','Japan','Netherlands','New Zealand','Romania','Taiwan']);
   await expect(filter.locator('option[value=AR]')).toHaveCount(1);
   await expect(filter.locator('option[value=CA]')).toHaveCount(1);
+  await expect(filter.locator('option[value=IE]')).toHaveCount(1);
   for(const [code,region] of [
     ['BR','Brazil supporting equipment evidence'],['CA','Canada equipment source companions'],
     ['IT','Italy Ministry of Health instrument register records'],
