@@ -16,6 +16,8 @@ import {MhraPardGuidance} from './MhraPardGuidance';
 import {CaLicenceReference} from './CaLicenceReference';
 import {ProductPassports} from './ProductPassports';
 import {ProductRegisterCoverage} from './ProductRegisterCoverage';
+import {CanadaLicenceCohort} from './CanadaLicenceCohort';
+import {selectCanadaLicenceCohort} from './canada-mdall-licence-cohort';
 import {ChileStagoAward} from './ChileStagoAward';
 import {KyjovServiceOrder} from './KyjovServiceOrder';
 import {CzechProcurementCases} from './CzechProcurementCases';
@@ -356,6 +358,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
   // Keep general browsing in the existing order. Exact evidence searches should
   // reach the matching supporting record before the summaries and maps.
   const hasEvidenceSearch=route.q.trim().length>0;
+  const canadaLicenceView=activeInvestigation?undefined:selectCanadaLicenceCohort(route);
   const procurementReaders=!activeInvestigation&&<>
     <ChileStagoAward route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>
     <KyjovServiceOrder route={route}/>
@@ -393,6 +396,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
             </>:<>
 
             {hasEvidenceSearch&&procurementReaders}
+            {canadaLicenceView?.hasQuery&&<CanadaLicenceCohort route={route} result={canadaLicenceView}/>}
             {!activeInvestigation&&<QuantraQplusLot route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {!activeInvestigation&&<AntiXaRecallComparison route={route} release={release} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {!activeInvestigation&&<TcoagFilingComparison route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
@@ -453,7 +457,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
             {route.page==='organization'&&!route.record&&<OrganizationStructure claims={visible} route={route} renderLink={relatedLink}/>}
             {route.page==='organization'&&(!route.record||facilityRecord)&&<FdaFacilityEvidence route={route} record={facilityRecord} closeHref={workspaceRequested?dashboardScopeHref({...route,record:''},dashboardHash):undefined}/>}
             {!hasEvidenceSearch&&procurementReaders}
-            {route.page==='products'&&!route.record&&<ProductRegisterCoverage route={route}/>}
+            {route.page==='products'&&!route.record&&<ProductRegisterCoverage route={route} canadaBrowse={canadaLicenceView?.hasQuery?undefined:canadaLicenceView}/>}
             {route.page==='products'&&!route.record&&<ProductPassports release={release} route={route} renderLink={relatedLink}/>}
             {route.page==='regulation'&&!route.record&&<EofInvimaLotNotices route={route}/>}
             {route.page==='regulation'&&!route.record&&<FdaRegistrationReference route={route}/>}
