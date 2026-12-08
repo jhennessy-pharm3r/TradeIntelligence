@@ -1,5 +1,7 @@
 import {useEffect,useLayoutEffect,useRef,type MouseEvent,type RefObject} from 'react';
 import {routeHref,type Route} from './model';
+import {EsColmanLineage} from './EsColmanLineage';
+import {selectMadridColman} from './es-colman-lineage';
 import {esBorme2016Evidence,esBormeAppointmentEvidence,esBormeEvidence,esBormeMode,esBormeNoticeQuery} from './es-borme-registered-office';
 
 type NoticeDrill={sheetRoute:string;noticeRoute:string;noticeNumber:string;visitedNotice:boolean};
@@ -13,6 +15,7 @@ export function EsBormeRegisteredOffice({route,onNoticeNavigate}:{route:Route;on
   const view=esBormeEvidence(route);
   const appointments=esBormeAppointmentEvidence(route);
   const corporateHistory=esBorme2016Evidence(route);
+  const madridHistory=selectMadridColman(route);
   const currentRoute=routeHref(route);
   const exactNumber=appointments?.exactNotice?appointments.notices[0].noticeNumber:undefined;
   const sheetView=appointments?.key==='full-sheet';
@@ -46,12 +49,12 @@ export function EsBormeRegisteredOffice({route,onNoticeNavigate}:{route:Route;on
   return <section className="ledger" aria-labelledby="es-borme-title">
     <p className="kicker">SUPPORTING SOURCE EVIDENCE · NOT IN PUBLISHED COUNTS</p>
     <h2 id="es-borme-title">Spain historical registered-office evidence</h2>
-    {entry?<p>Read the historical Barcelona registry correction and, separately, selected corporate notices.</p>:
+    {entry?<p>Read the historical Barcelona registry correction and the separate Madrid and Barcelona corporate notices.</p>:
       <p>Search matches selected displayed registry fields literally. This source is separate from published findings, totals, maps and exports.</p>}
     <p><a href={routeHref({...route,jurisdiction:entry?'ES':'',record:''})}>
       {entry?'View Spain registered-office evidence':'Return to all evidence jurisdictions'}
     </a></p>
-    {!entry&&!view&&!appointments&&!corporateHistory.length&&<p className="empty">No selected Spanish registry evidence matches this search. This does not establish that other records are absent.</p>}
+    {!entry&&!view&&!appointments&&!corporateHistory.length&&!madridHistory.length&&<p className="empty">No selected Spanish registry evidence matches this search. This does not establish that other records are absent.</p>}
     {!entry&&view&&<article className="catalogue-reader" aria-labelledby="es-borme-company">
         <h3 id="es-borme-company">{view.historicalObservation.legalNameAsFiled}</h3>
         <dl>
@@ -95,6 +98,7 @@ export function EsBormeRegisteredOffice({route,onNoticeNavigate}:{route:Route;on
       </section>)}
       <p>Historical registry facts, not evidence of an importer, shipment, product, or authorization. Adapted facts, not an official gazette reproduction. <a href="https://www.boe.es" target="_blank" rel="noreferrer">Basado en datos de la Agencia Estatal Boletín Oficial del Estado</a>.</p>
     </section>}
+    {!entry&&<EsColmanLineage route={route}/>}
     {appointments&&<EsBormeAppointments key={appointments.key} view={appointments} route={route}
       disclosure={disclosure} noticeLinks={noticeLinks} remember={remember}/>}
   </section>;

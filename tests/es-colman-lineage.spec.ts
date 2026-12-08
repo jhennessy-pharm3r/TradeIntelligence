@@ -1,0 +1,27 @@
+import {expect,test} from '@playwright/test';
+for(const width of [320,1440])test('Madrid name and shareholder filings isolate notice scope at '+width,async({page,baseURL})=>{
+ await page.setViewportSize({width,height:900});
+ const offsite:string[]=[];
+ await page.route('**/*',r=>{if(new URL(r.request().url()).origin===new URL(baseURL!).origin)return r.continue();offsite.push(r.request().url());return r.abort()});
+ const c=page.getByRole('region',{name:'Madrid 2011: from Colman Business SL to Diagnostica Stago SL'});
+ await page.goto('/#/organization?country=ES');
+ await expect(c.getByRole('article')).toHaveCount(3);
+ await c.getByText('Five later Madrid representative appointments',{exact:true}).press('Enter');
+ await expect(c.getByRole('link',{name:/notice 384895, page 11/})).toHaveAttribute('href',/BORME-A-2011-183-28\.pdf#page=11$/);
+ await expect(c.getByRole('article')).toHaveCount(3);
+ await page.goto('/#/organization?country=ES&q=181067');
+ await expect(c.getByRole('article')).toHaveCount(1);
+ await expect(c).toContainText('Stago International SAS');
+ await expect(c).toContainText('2011-04-12');
+ await expect(c).toContainText('2011-04-26');
+ await c.getByText('Audit Madrid notice 181067',{exact:true}).press('Enter');
+ await expect(c.getByRole('link',{name:/official gazette notice 181067/})).toHaveAttribute('href',/BORME-A-2011-79-28\.pdf#page=9$/);
+ await c.getByRole('link',{name:'View all three Madrid filings',exact:true}).press('Enter');
+ await expect(c.getByRole('article')).toHaveCount(3);
+ await page.goBack();
+ await expect(c.getByRole('article')).toHaveCount(1);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ await page.goto('/#/organization?country=ES&q=H+B+414823');
+ await expect(c).toHaveCount(0);
+ expect(offsite).toEqual([]);
+});
