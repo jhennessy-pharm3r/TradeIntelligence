@@ -23,14 +23,14 @@ test('other views preserve active deep-link selection but cannot suggest a Produ
 });
 
 test('Chile appears only in the two actual reader routes and does not duplicate a published option',()=>{
-  assert.deepEqual(evidenceJurisdictionOptions(['US'],'organization','CL'),{published:['US'],supporting:['AR','CL','CZ','FR','IT'],retained:null});
-  assert.deepEqual(evidenceJurisdictionOptions(['US','CL'],'organization','CL'),{published:['CL','US'],supporting:['AR','CZ','FR','IT'],retained:null});
+  assert.deepEqual(evidenceJurisdictionOptions(['US'],'organization','CL'),{published:['US'],supporting:['AR','CL','CZ','ES','FR','IT'],retained:null});
+  assert.deepEqual(evidenceJurisdictionOptions(['US','CL'],'organization','CL'),{published:['CL','US'],supporting:['AR','CZ','ES','FR','IT'],retained:null});
   assert.equal(evidenceJurisdictionOptions(['US'],'trade','CL').retained,'CL');
 });
 
 test('Czechia is a supporting jurisdiction only where the exact order reader is available',()=>{
   for(const page of ['products','organization'])assert.ok(evidenceJurisdictionOptions(['US'],page,'CZ').supporting.includes('CZ'));
-  assert.deepEqual(evidenceJurisdictionOptions(['CZ','US'],'organization','CZ'),{published:['CZ','US'],supporting:['AR','CL','FR','IT'],retained:null});
+  assert.deepEqual(evidenceJurisdictionOptions(['CZ','US'],'organization','CZ'),{published:['CZ','US'],supporting:['AR','CL','ES','FR','IT'],retained:null});
   assert.equal(evidenceJurisdictionOptions(['US'],'trade','CZ').retained,'CZ');
 });
 
