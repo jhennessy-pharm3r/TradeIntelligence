@@ -1,0 +1,134 @@
+{
+  "checkedUtcDate": "2026-12-08",
+  "publisher": "Dirección de Compras y Contratación Pública",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "cases": [
+    {
+      "tender": "2107-173-LE17",
+      "ocid": "ocds-70d2nz-2107-173-LE17",
+      "release": "4971aefe-8158856",
+      "buyerId": "CL-MP-3102",
+      "buyerAsFiled": "Hospital de Santa Cruz",
+      "tenderReleaseCount": 1,
+      "award": {
+        "id": "8158856",
+        "date": "2017-06-15T09:59:49Z",
+        "status": "active",
+        "currency": "CLP",
+        "amount": 12127880,
+        "supplierIds": [
+          "CL-MP-13793",
+          "CL-MP-24151",
+          "CL-MP-39668",
+          "CL-MP-45405",
+          "CL-MP-49943",
+          "CL-MP-7023"
+        ],
+        "awardLineCount": 22
+      },
+      "selectedLine": {
+        "id": "35838841",
+        "quantity": 2,
+        "unit": "Caja",
+        "unitPrice": 365631,
+        "description": "Cubetas Sta Satellite 6x220",
+        "soleSupplierAtAward": false,
+        "exactStagoReferenceVerified": false
+      },
+      "holds": [
+        "The indexed award act associates this line with Tecnigen and REF 39430. Direct act retrieval was denied; no line-level seller or exact REF admitted.",
+        "Separate 2025 Santa Cruz award 77632565 is not this award and supplies no missing reference."
+      ],
+      "originals": {
+        "tender.json": {
+          "url": "https://apis.mercadopublico.cl/OCDS/data/tender/2107-173-LE17",
+          "bytes": 26521,
+          "sha256": "bd806bcb0421091b9bb6a5507fca6f131788bb3d2737997b48e19495cec5a96d"
+        },
+        "tender.canonical.json": {
+          "url": "https://api.mercadopublico.cl/APISOCDS/OCDS/tender/2107-173-LE17",
+          "bytes": 26521,
+          "sha256": "bd806bcb0421091b9bb6a5507fca6f131788bb3d2737997b48e19495cec5a96d"
+        },
+        "award.json": {
+          "url": "https://apis.mercadopublico.cl/OCDS/data/award/2107-173-LE17",
+          "bytes": 27231,
+          "sha256": "abb5e214bb247e00f6feeaa86e6e4290acbf883328a34637a0e6f48861c04c96"
+        },
+        "award.canonical.json": {
+          "url": "https://api.mercadopublico.cl/APISOCDS/OCDS/award/2107-173-LE17",
+          "bytes": 27237,
+          "sha256": "91f953f626c04b5c5925aafe13b924e393e0f89a46cc2238cf43e6f0e1d4c49e"
+        },
+        "contract.json": {
+          "url": "https://apis.mercadopublico.cl/OCDS/data/contract/2107-173-LE17",
+          "bytes": 67,
+          "sha256": "16d0b2963f9c0ede10cc0b8f84643a37de89b51cfb459bafa54797f2ce18f585",
+          "httpStatus": 200,
+          "applicationStatus": 404
+        }
+      }
+    },
+    {
+      "tender": "898-115-LR22",
+      "ocid": "ocds-70d2nz-898-115-LR22",
+      "release": "1d42561a-9018017",
+      "buyerId": "CL-MP-1894",
+      "buyerAsFiled": "SERVICIO DE SALUD VALPARAISO SAN ANTONIO",
+      "tenderReleaseCount": 4,
+      "award": {
+        "id": "9018017",
+        "date": "2022-09-20T15:53:09Z",
+        "status": "active",
+        "currency": "CLP",
+        "amount": 684722230,
+        "supplierIds": [
+          "CL-MP-39668"
+        ],
+        "awardLineCount": 1
+      },
+      "selectedLine": {
+        "id": "40268287",
+        "quantity": 1,
+        "unit": "Unidad",
+        "unitPrice": 684722230,
+        "description": "SUMINISTRO DE DETERMINACIONES DE COAGULACIÓN Y VHS, CON EQUIPOS EN COMODATO PARA EL HOSPITAL CLAUDIO VICUÑA",
+        "soleSupplierAtAward": true,
+        "exactStagoReferenceVerified": false
+      },
+      "holds": [
+        "The indexed 2025 order 898-3796-SE25 cites this tender; direct order retrieval was denied. Its receipt status, date and lines were not independently verified.",
+        "The original award describes a bundle including equipment on loan, not a named Stago SKU, order receipt or shipment."
+      ],
+      "originals": {
+        "tender.json": {
+          "url": "https://apis.mercadopublico.cl/OCDS/data/tender/898-115-LR22",
+          "bytes": 14692,
+          "sha256": "45402b053da4b2cc996d19886e3e5a8ec75c65f4a15c0559e8eaeecd6ac759dc"
+        },
+        "tender.canonical.json": {
+          "url": "https://api.mercadopublico.cl/APISOCDS/OCDS/tender/898-115-LR22",
+          "bytes": 14692,
+          "sha256": "45402b053da4b2cc996d19886e3e5a8ec75c65f4a15c0559e8eaeecd6ac759dc"
+        },
+        "award.json": {
+          "url": "https://apis.mercadopublico.cl/OCDS/data/award/898-115-LR22",
+          "bytes": 5425,
+          "sha256": "67e05ae3f0e8b31b4e33385a2413ce2a9a37e4bb2cd02d286eedf75ca42f83bf"
+        },
+        "award.canonical.json": {
+          "url": "https://api.mercadopublico.cl/APISOCDS/OCDS/award/898-115-LR22",
+          "bytes": 5409,
+          "sha256": "dce7dddba3ceab020367e5f8dcf04a33a8c1fd7ce239aaca06ead75db9458dce"
+        },
+        "contract.json": {
+          "url": "https://apis.mercadopublico.cl/OCDS/data/contract/898-115-LR22",
+          "bytes": 67,
+          "sha256": "16d0b2963f9c0ede10cc0b8f84643a37de89b51cfb459bafa54797f2ce18f585",
+          "httpStatus": 200,
+          "applicationStatus": 404
+        }
+      }
+    }
+  ]
+}
