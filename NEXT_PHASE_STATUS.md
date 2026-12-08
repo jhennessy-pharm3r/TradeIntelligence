@@ -1,14 +1,14 @@
 # Next phase status — operational resume tracker
 
+## December 8 UTC — Cagliari hospital award reader verified live
+
+- [Source audit and reader #509](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/509) is live in [Organization](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/organization?q=BA2917C74B&country=IT). SardegnaCAT names Stago Italia as winner for Lot 1, CIG BA2917C74B. The award is €79,280 excluding VAT over four years; €750,000 excluding VAT is the tender figure, not the award or a payment. The July 17 decision and September 23 outcome posting are separate. No model, delivery, installation, shipment or continuing trading relationship is inferred. Published findings and exports are unchanged.
+- Exact source `c26e8c8f3e82f1b4756c6e37d72930788277b582` passed [integrated Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47949468578), [stage](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47950797587), and [Pages](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47951116377). The public HTTPS root and all six assets matched staged manifest `a041390142d71624f6987bf88d2ccb5ae9932019c13019667a55d85edbfc740c`. Live checks confirmed the exact Italy case, distinct values and dates, source link, Back, and exclusion for France and unrelated ST GENESIA; four map views rendered with no unexpected requests. Public demo only.
+
 ## December 7 — Canada–FDA Anti-Xa recall comparison verified live
 
 - [Source audit and reader #508](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/508) is live in [Product 360](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/products?q=RA-77769) and Regulatory Exposure. Health Canada names five products in RA-77769; FDA 97287 has four product records. Three catalogue numbers match directly; an existing AccessGUDID device identifier resolves STA Satellite 58104. Canada alone lists STA Satellite Max 59004 in this comparison, not a finding about FDA records outside the event. No shipment, current recall status, or new published finding is inferred. Existing FDA event counts, 122 canonical findings and exports are unchanged.
 - Exact source `385108ed8ed3f1a4483bb5fa63dc56407e763182` passed [integrated Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47946853679), [stage](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47948444272), and [Pages](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47948797701). Public HTTPS root and six assets matched the staged manifest `128fa5ed337a313dfd7a38b207cd10f4fdde2316b574de946d0cea32c7c3f720`. Live checks confirmed country scoping, regulator dates, existing FDA facility drill-through and counts, Back and four positive map views without unexpected requests. This is a public demo update, not a final client release.
-
-## December 7 — Cagliari award reader in verification
-
-- [Reader and source audit #509](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/509) verifies the original SardegnaCAT award outcome for CIG BA2917C74B. Stago Italia is named as the winning party. The published four-year award was €79,280 excluding VAT; €750,000 is the tender amount, not payment or award. July 17 decision and September 23 outcome posting are distinct. No analyzer model, delivery, installation, importer or shipment is inferred.
-- Local validation, independent review and both exact hosted checks passed; this reader is next for integrated release verification and is not live.
 
 ## December 7 — Quantra QPlus lot reader verified live
 
