@@ -1,0 +1,95 @@
+{
+  "checkedUtcDate": "2026-12-08",
+  "manufacturerAction": "RC-18-0003",
+  "product": "STA VWF:RCo",
+  "reference": "01191",
+  "manufacturerLetterDate": "2019-01-28",
+  "actionType": "manufacturer field safety notice changing instructions for use",
+  "lots": [
+    {
+      "number": "202469",
+      "expiryAsPrinted": "2018-08-31"
+    },
+    {
+      "number": "202470",
+      "expiryAsPrinted": "2019-03-31"
+    },
+    {
+      "number": "202473",
+      "expiryAsPrinted": "2019-09-30"
+    },
+    {
+      "number": "202474",
+      "expiryAsPrinted": "2020-03-31"
+    }
+  ],
+  "verifiedOriginal": {
+    "publisher": "Swissmedic",
+    "authorityFile": "Vk_20190129_02",
+    "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20190129_02/documents/1",
+    "bytes": 150148,
+    "sha256": "ad0026ba6da90be28894bf3e4a044216dfa78481f6c03fa9f0d5c764c816c26c",
+    "pages": 2,
+    "locator": "PDF page 1: document date, manufacturer action, exact product reference and listed lots; pages 1\u20132: manufacturer notice scope"
+  },
+  "holds": {
+    "poland": "Search-index-only; original URL served HTML rather than the PDF. No publisher date, lot coverage, named receiver or cross-country relationship admitted.",
+    "fda": "The tested public endpoints do not establish a matching FDA record or absence of U.S. distribution. No FDA records or counting changes."
+  },
+  "publicFdaChecks": [
+    {
+      "search": "name-and-firm",
+      "url": "https://api.fda.gov/device/recall.json?search=recalling_firm%3Astago+AND+%28product_description%3A%22VWF%22+OR+product_description%3A%22ristocetin%22%29&limit=100",
+      "httpStatus": 404,
+      "bodySHA256": "57b1e7534d003e4246182162fd2469cdf038de39405056f44fc006715e5496da",
+      "lastUpdated": null,
+      "returned": null,
+      "matchedStago": 0
+    },
+    {
+      "search": "exact-lots",
+      "url": "https://api.fda.gov/device/recall.json?search=recalling_firm%3Astago+AND+%28code_info%3A%22202469%22+OR+code_info%3A%22202470%22+OR+code_info%3A%22202473%22+OR+code_info%3A%22202474%22%29&limit=100",
+      "httpStatus": 404,
+      "bodySHA256": "57b1e7534d003e4246182162fd2469cdf038de39405056f44fc006715e5496da",
+      "lastUpdated": null,
+      "returned": null,
+      "matchedStago": 0
+    },
+    {
+      "search": "allfirm-lots",
+      "url": "https://api.fda.gov/device/recall.json?search=code_info%3A%22202469%22+OR+code_info%3A%22202470%22+OR+code_info%3A%22202473%22+OR+code_info%3A%22202474%22&limit=100",
+      "httpStatus": 200,
+      "bodySHA256": "0d40823929dfc91df69dbe74f5cbe7da5b10c6c418c0dc0fdd90f63cd0e63f3c",
+      "lastUpdated": "2026-12-05",
+      "returned": 9,
+      "matchedStago": 0
+    },
+    {
+      "search": "name-and-firm",
+      "url": "https://api.fda.gov/device/enforcement.json?search=recalling_firm%3Astago+AND+%28product_description%3A%22VWF%22+OR+product_description%3A%22ristocetin%22%29&limit=100",
+      "httpStatus": 404,
+      "bodySHA256": "57b1e7534d003e4246182162fd2469cdf038de39405056f44fc006715e5496da",
+      "lastUpdated": null,
+      "returned": null,
+      "matchedStago": 0
+    },
+    {
+      "search": "exact-lots",
+      "url": "https://api.fda.gov/device/enforcement.json?search=recalling_firm%3Astago+AND+%28code_info%3A%22202469%22+OR+code_info%3A%22202470%22+OR+code_info%3A%22202473%22+OR+code_info%3A%22202474%22%29&limit=100",
+      "httpStatus": 404,
+      "bodySHA256": "57b1e7534d003e4246182162fd2469cdf038de39405056f44fc006715e5496da",
+      "lastUpdated": null,
+      "returned": null,
+      "matchedStago": 0
+    },
+    {
+      "search": "allfirm-lots",
+      "url": "https://api.fda.gov/device/enforcement.json?search=code_info%3A%22202469%22+OR+code_info%3A%22202470%22+OR+code_info%3A%22202473%22+OR+code_info%3A%22202474%22&limit=100",
+      "httpStatus": 200,
+      "bodySHA256": "8a613bd01c93e710b19801e67e04fdb1550e66aee2672d9c5787a2d81e2c9b9c",
+      "lastUpdated": "2026-12-02",
+      "returned": 1,
+      "matchedStago": 0
+    }
+  ]
+}
