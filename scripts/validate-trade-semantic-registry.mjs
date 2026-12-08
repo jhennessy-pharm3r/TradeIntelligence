@@ -51,6 +51,7 @@ const expectedMetricOperation={
   'uk.hmrc_import_months_reviewed':['uk-hmrc-named-trader','count-reviewed-uk-import-months'],
   'uk.hmrc_export_months_reviewed':['uk-hmrc-named-trader','count-reviewed-uk-export-months'],
   'uk.hmrc_partial_archive_months':['uk-hmrc-named-trader','count-partial-uk-direction-months'],
+  'uk.hmrc_exact_month_labels':['uk-hmrc-named-trader','count-exact-uk-month-category-labels'],
   ...Object.fromEntries(Object.values(canadaCidOperations).map(([id,op])=>[id,['ca-cid-major-importer-listings',op]])),
   'canada.cid_usable_report_cells':['ca-cid-major-importer-listings','count-available-year-grain'],
   'canada.cid_exact_annual_labels':['ca-cid-major-importer-listings','count-available-exact-dictionary-labels'],
@@ -164,7 +165,7 @@ export function validateBindings(doc,{directory=root,inventory=buildRuntimeInven
       assert(text(metric.unit)&&int(metric.expected),'Invalid metric receipt '+metric.id);
     }
   }
-  assert.equal(paths.size,25,'Reviewed input scope changed');
+  assert.equal(paths.size,26,'Reviewed input scope changed');
   same(sorted(datasetIds),sorted(Object.keys(expectedDatasets)));
   same(sorted(metricIds),sorted(Object.keys(expectedMetricOperation)));
   assert.equal(retiredInputs,12,'Retired projection scope changed');
@@ -174,7 +175,13 @@ export function validateBindings(doc,{directory=root,inventory=buildRuntimeInven
 export function measure(documents){
   const docs=id=>documents.get(id).map(x=>x.document),one=id=>docs(id)[0];
   const output={};
-  const hmrc=one('uk-hmrc-named-trader');
+  const [hmrc,hmrcControl]=docs('uk-hmrc-named-trader');
+  const hmrcWanted=new Set(hmrc.flatMap(c=>c.rows.map(([code])=>c.month+':'+code)));
+  const hmrcLabels=hmrcControl.months.flatMap(([m,,,v])=>v.map(([code,id,line])=>[m+':'+code,id,line]));
+  assert.equal(distinct(hmrcLabels,r=>r[0],'UK same-month category label'),hmrcWanted.size);
+  assert(hmrcLabels.every(([k,id,line])=>hmrcWanted.has(k)&&text(hmrcControl.labels[id])&&int(line)&&line>=2),
+    'Unknown UK category label or wrong-month sighting was promoted');
+  output['uk.hmrc_exact_month_labels']=hmrcLabels.length;
   const ukMonthKey=c=>JSON.stringify([c.role,c.month]);
   assert.equal(distinct(hmrc,ukMonthKey,'UK trader direction/month'),258);
   same(hmrc.filter(c=>c.partial).map(c=>[c.role,c.month]),[['import','201712']]);

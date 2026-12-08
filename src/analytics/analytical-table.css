@@ -60,3 +60,9 @@
   .analytical-toolbar>.analytical-sort-wide-mobile {width:100%}
   .analytical-sort-wide-mobile select {width:100%;padding-inline:.15rem}
 }
+
+@media(max-width:690px){
+  /* UK source locator options have long labels; keep the menu inside the card. */
+  .uk-hmrc-reader .analytical-columns {width:100%}
+  .uk-hmrc-reader .analytical-columns fieldset {position:static;min-width:0;width:100%}
+}
