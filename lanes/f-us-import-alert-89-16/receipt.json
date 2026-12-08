@@ -1,0 +1,68 @@
+{
+  "alertNumber": "89-16",
+  "publisher": "U.S. Food and Drug Administration",
+  "publicationDate": "2026-12-07",
+  "retrievalDate": "2026-12-08",
+  "source": {
+    "url": "https://www.accessdata.fda.gov/cms_Ia/importalert_601.html",
+    "locator": "Reason for Alert; Guidance; Red List",
+    "httpStatus": 200,
+    "bytes": 58744,
+    "sha256": "98e5124c18d191811319f2814e39e06e317dc8726f159e20fe38a0da7a59a9d1"
+  },
+  "type": "Detention without physical examination",
+  "grounds": [
+    {
+      "label": "Foreign facility inspection",
+      "description": "Delaying, denying, limiting or refusing an FDA foreign facility inspection.",
+      "provisions": [
+        "501(j)",
+        "801(a)(3)"
+      ]
+    },
+    {
+      "label": "Mandatory records request",
+      "description": "Refusing to provide records requested by FDA under section 704(a)(4). FDA added this ground to the alert in the December 7 revision.",
+      "provisions": [
+        "704(a)(4)",
+        "801(a)(1)",
+        "520(f)"
+      ]
+    }
+  ],
+  "screen": {
+    "rosterPath": "lanes/b-c-h-organization-eligibility/ledger.json",
+    "rosterSha256": "edb4f614b92b1af2381e5e04476019a1b3b32757d3c16ff5b5abaa2b1463a0ad",
+    "rosterObservations": 19,
+    "distinctNormalizedFiledNames": 13,
+    "normalize": "NFKD lowercased ASCII letters and digits, exact full-name equality only",
+    "redListFirmHeadings": [
+      {
+        "countryAsFiled": "CHINA",
+        "firmAsFiled": "Intop Tech Co Ltd 2005 Dragon Bearl"
+      },
+      {
+        "countryAsFiled": "CHINA",
+        "firmAsFiled": "NINGBO BELLAVIE ELECTRIC APPLIANCE CO.,LTD"
+      },
+      {
+        "countryAsFiled": "CHINA",
+        "firmAsFiled": "Shanghai Realov Electronic Technology Co Ltd"
+      },
+      {
+        "countryAsFiled": "INDIA",
+        "firmAsFiled": "Sewa Medicals Ltd"
+      },
+      {
+        "countryAsFiled": "KOREA (THE REPUBLIC OF)",
+        "firmAsFiled": "Dongkuk Trading Company, Ltd."
+      },
+      {
+        "countryAsFiled": "TAIWAN",
+        "firmAsFiled": "Morris Engineering Works Ltd."
+      }
+    ],
+    "exactMatches": []
+  },
+  "scope": "One FDA alert and one filed-name comparison. Not a complete affiliate or alerts search, company assessment, clearance, refusal record or shipment."
+}

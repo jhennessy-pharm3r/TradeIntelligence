@@ -8,6 +8,7 @@ import {useAnalyticalHash} from './analytics/AnalyticalTable';
 import {publicWorkspaceUrl} from './public-workspaces';
 import {reagentRoles,reagentRows,type ReagentEvidenceRow} from './material-assessment/fda-reagent-evidence';
 import {assessmentJurisdictionOptions,readAssessmentJurisdiction,resetAssessmentJurisdictionHref,selectAssessmentJurisdictionHref} from './assessment-jurisdiction-scope';
+import {UsDeviceImportAlert} from './UsDeviceImportAlert';
 import './regulatory-exposure-overview.css';
 
 type Panel='materials'|'sources'|'gaps'|'assessments'|'updates';
@@ -246,7 +247,7 @@ export function RegulatoryExposureOverview({release,relatedWorkspaces,scopedMate
         <button type="button" onClick={()=>open('sources')}>Review source records in this scope</button>
         <h4>Inputs required before evaluating applicability</h4><div className="rex-material-list">{['Exact product/variant and original component evidence','Substance identifier, composition and origin where relevant','Documented intended use and activity','Actual jurisdiction and assessment date','Verified legal provision, conditions, exclusions and effective interval','Qualified specialist review where required'].map(x=><div key={x}><strong>{x}</strong><span>Missing or not verified at the required assessment grain</span></div>)}</div>
         <a href={publicWorkspaceUrl(window.location.href,'material-assessment')} rel="noreferrer">Investigate Stago material evidence</a></>}
-      {panel==='updates'&&<><p>No legal-change event or effective-date transition is established by these source metadata dates. The latest recorded reviews are a separate research activity measure. This list follows the source jurisdiction, not family, coverage or P0 filters.</p><p role="status">{latest.length} recent source reviews in {jurisdiction?jurisdictions[jurisdiction as keyof typeof jurisdictions]:'all reviewed jurisdictions'}.</p><SourceList rows={latest}/></>}
+      {panel==='updates'&&<><p>Dates in the source review list are review dates, not legal effective dates. This panel follows the source jurisdiction, not family, coverage or P0 filters.</p>{(!jurisdiction||jurisdiction==='US')&&<UsDeviceImportAlert/>}<p role="status">{latest.length} recent source reviews in {jurisdiction?jurisdictions[jurisdiction as keyof typeof jurisdictions]:'all reviewed jurisdictions'}.</p><SourceList rows={latest}/></>}
     </div>
   </section>;
 }
