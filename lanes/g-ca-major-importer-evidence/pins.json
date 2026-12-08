@@ -1,0 +1,162 @@
+{
+  "2020-hs6description.csv": {
+    "year": 2020,
+    "kind": "hs6description",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs6description2020.csv",
+    "resource": "7172d802-007d-4249-a37a-50b7630dae7a",
+    "bytes": 690094,
+    "sha256": "36e1c2c47a6f282e624dfe3a9b8ebe48527f195a04ea10f9816ba574e32759ac"
+  },
+  "2020-majorimportersbyhs10.csv": {
+    "year": 2020,
+    "kind": "majorimportersbyhs10",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs102020.csv",
+    "resource": "33cda367-cd9e-4e34-8851-2e1eaa10d1c1",
+    "bytes": 18912797,
+    "sha256": "a747d99f170e576e64907f2a00026bb4d6f8d21d464e8466808b848a122bea8a"
+  },
+  "2020-majorimportersbyhs6bycountry.csv": {
+    "year": 2020,
+    "kind": "majorimportersbyhs6bycountry",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs6bycountry2020.csv",
+    "resource": "9e2245af-ef6c-40fb-90c7-98d0a17d4193",
+    "bytes": 37579037,
+    "sha256": "f0c568f5c50a0726e598af1b738df4b95f22964153daea719a902a61a197ed2a"
+  },
+  "2021-hs6description.csv": {
+    "year": 2021,
+    "kind": "hs6description",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs6description2021.csv",
+    "resource": "ade22569-0012-49e2-aa1a-4108e285f221",
+    "bytes": 701389,
+    "sha256": "9b1ca374a4d27cd1ec66e1fb9010a782e89fbdca39ace978f48b84689fafc066"
+  },
+  "2021-majorimportersbyhs10.csv": {
+    "year": 2021,
+    "kind": "majorimportersbyhs10",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs102021.csv",
+    "resource": "957d5d28-6d90-4ae7-8df7-a17118a6b1e7",
+    "bytes": 23709054,
+    "sha256": "b4cc0ecb4950b4b146290a1fa1e0cbabb2b67533afed011f34d140ea6f2556d6"
+  },
+  "2021-majorimportersbyhs6bycountry.csv": {
+    "year": 2021,
+    "kind": "majorimportersbyhs6bycountry",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs6bycountry2021.csv",
+    "resource": "55fd1dcd-e1ca-4bfe-8e9c-82f9ed70450e",
+    "bytes": 44328073,
+    "sha256": "9a4d7d7fe33824426ae8fb28c5c1f9a75bfcf5e6e006ed84cd99916d9953f0b2"
+  },
+  "2022-hs6description.csv": {
+    "year": 2022,
+    "kind": "hs6description",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs6description2022.csv",
+    "resource": "db68a9b1-daa2-47a9-a920-51387b278f8c",
+    "bytes": 750534,
+    "sha256": "a70f568c05b6b0a4d41cf22a98a20ae3a6c4e19e1a5d22e044d74bf8078e5816"
+  },
+  "2022-majorimportersbyhs10.csv": {
+    "year": 2022,
+    "kind": "majorimportersbyhs10",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs102022.csv",
+    "resource": "ca61ffd4-242f-44fd-85a8-03c79a8b417e",
+    "bytes": 25493661,
+    "sha256": "869b126cbf353024b3d36a1a6b5e1e9792392776b66826cebec51508f07deb2b"
+  },
+  "2022-majorimportersbyhs6bycountry.csv": {
+    "year": 2022,
+    "kind": "majorimportersbyhs6bycountry",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs6bycountry2022.csv",
+    "resource": "b8476770-79f4-49ee-84a9-fd8119842ae9",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "2023-hs6description.xlsx": {
+    "year": 2023,
+    "kind": "hs6description",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs6description2023_0.xlsx",
+    "resource": "1aed64b3-a376-48d7-91de-9f1304235eae",
+    "bytes": 285924,
+    "sha256": "afdc4300d1473811252680230ddc3293cfda529665287cb95824676ae51f7522"
+  },
+  "2023-majorimportersbyhs10.xlsx": {
+    "year": 2023,
+    "kind": "majorimportersbyhs10",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs102023.xlsx",
+    "resource": "90c1419c-1db7-4824-9b7a-cdd47f3dd908",
+    "bytes": 14254204,
+    "sha256": "b98c783933380ed7cf1435043aa2548755cc071a2825be953020effe1547c435"
+  },
+  "2023-majorimportersbyhs6bycountry.xlsx": {
+    "year": 2023,
+    "kind": "majorimportersbyhs6bycountry",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs6bycountry2023_0.xlsx",
+    "resource": "4a3f109f-299f-469f-affa-10391c856b54",
+    "bytes": 23271765,
+    "sha256": "e32c754a28c19e87b1444ce08239e70f2dd465267db97e8843fcae25035fc028"
+  },
+  "2024-hs6description.xls": {
+    "year": 2024,
+    "kind": "hs6description",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs6description2024.xls",
+    "resource": "d4d20014-3a14-45eb-b148-801bd7f341b2",
+    "bytes": 350929,
+    "sha256": "b1eeeef1be641a52b3c90a00972c5ab6666e115fa687cf5d773400599e11834a"
+  },
+  "2024-majorimportersbyhs10.xls": {
+    "year": 2024,
+    "kind": "majorimportersbyhs10",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs102024.xls",
+    "resource": "4f0b5dd6-473f-497c-9a33-677d57239479",
+    "bytes": 13757415,
+    "sha256": "e6203c43f639e6aa2ad2a9c997b0f6e2fa8ff32777f3a1b0da949fb63513d57d"
+  },
+  "2024-majorimportersbyhs6bycountry.xls": {
+    "year": 2024,
+    "kind": "majorimportersbyhs6bycountry",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs6bycountry2024.xls",
+    "resource": "cf89f5a6-07af-4a2a-a089-74022b3267cb",
+    "bytes": 22664154,
+    "sha256": "628a3c77a0e309059d6b71488a3f282f9ffd53b101d3c69f48c56e31bda2ee76"
+  },
+  "hs6-2020.csv": {
+    "year": 2020,
+    "kind": "majorimportersbyhs6",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs62020.csv",
+    "resource": "f254cc81-1561-4867-a09e-18d70b4e0cb4",
+    "bytes": 12830697,
+    "sha256": "8143b039ada06f5e8ae808f64b869a52b683a481fff66ebf28dc6fcbaeb5db91"
+  },
+  "hs6-2021.csv": {
+    "year": 2021,
+    "kind": "majorimportersbyhs6",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs62021.csv",
+    "resource": "8e6de357-4fae-409d-b069-e5938a218ed4",
+    "bytes": 17200994,
+    "sha256": "cb9feb81fdb17640c157bb618139d24a39d7120501e1231866a4cb3b1bd6d553"
+  },
+  "hs6-2022.csv": {
+    "year": 2022,
+    "kind": "majorimportersbyhs6",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs62022.csv",
+    "resource": "a5671bce-0855-437e-a745-e437d9a633ba",
+    "bytes": 18455021,
+    "sha256": "5f28d73707f299e9e9b1c4cbcc46f8b296cc69cfc5843d46b72b6f773588e664"
+  },
+  "hs6-2023.xlsx": {
+    "year": 2023,
+    "kind": "majorimportersbyhs6",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs62023.xlsx",
+    "resource": "69cad69a-57de-4d55-a3b4-e148db7271e7",
+    "bytes": 11139714,
+    "sha256": "56da7d2bde9f8693b7ca8f592c809f860f68fe3d6e78c40fa9e86c95522cb0c9"
+  },
+  "hs6-2024.xls": {
+    "year": 2024,
+    "kind": "majorimportersbyhs6",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs62024.xls",
+    "resource": "25d60926-226d-4c22-9787-6520602c5ece",
+    "bytes": 10555668,
+    "sha256": "d148f9346dac0a278011076b879c8afee15c697830a2acb360e7bff65b896548"
+  }
+}
