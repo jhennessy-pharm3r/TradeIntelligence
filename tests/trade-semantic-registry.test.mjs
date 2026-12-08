@@ -8,10 +8,16 @@ const fixture=readRegistry();
 const fresh=()=>structuredClone(fixture);
 const dataset=(doc,id)=>doc.datasets.find(d=>d.id===id);
 
-test('Trade semantic registry checks 17 tracked projections and 15 actual metrics without network',()=>{
+test('Trade semantic registry checks 18 tracked projections and 21 actual metrics without network',()=>{
   const r=validateTradeRegistry(fresh(),{inventory});
-  assert.deepEqual([r.datasets,r.declaredInputs,r.checkedProjectionDigests,r.generatedPendingLocalBuild,r.checkedMetricReceipts],[12,22,17,5,15]);
+  assert.deepEqual([r.datasets,r.declaredInputs,r.checkedProjectionDigests,r.generatedPendingLocalBuild,r.checkedMetricReceipts],[13,23,18,5,21]);
   assert.equal(r.metrics['historical.exact_occurrences'],13239);
+  assert.equal(r.metrics['canada.cid_national_hs6'],35);
+  assert.equal(r.metrics['canada.cid_national_hs10'],37);
+  assert.equal(r.metrics['canada.cid_hs6_reported_origin'],61);
+  assert.equal(r.metrics['canada.cid_usable_report_cells'],63);
+  assert.equal(r.metrics['canada.cid_by_country'],19);
+  assert.equal(r.metrics['canada.cid_by_city'],0);
   assert.equal(r.metrics['coverage.publisher_months'],131);
   assert.equal(r.metrics['coverage.older_pinned_listed_months'],130);
   assert.equal(r.metrics['coverage.pinned_whole_zip_months'],128);
@@ -55,6 +61,9 @@ test('wrong recorded source bytes or actual metric counts fail closed',()=>{
 
 test('historical totals cannot use group counts; coverage and CIMT hold unknowns as null',()=>{
   const {documents}=validateBindings(fresh(),{inventory});
+  const unavailableCanadian=structuredClone(documents);
+  unavailableCanadian.get('ca-cid-major-importer-listings')[0].document.find(c=>c.year===2015&&c.grain==='HS6').available=true;
+  assert.throws(()=>measure(unavailableCanadian),/Expected values/);
   const changed=structuredClone(documents);
   changed.get('stago-fda-archive-history')[0].document.rows[0][5]++;
   assert.throws(()=>measure(changed),/Expected values/);
@@ -74,7 +83,7 @@ test('optional no-network historical build fixture verification binds retired ma
 },()=>{
   const opts={inventory,generatedDir:process.env.TRADE_REGISTRY_BUILT_DIR};
   const r=validateTradeRegistry(fresh(),opts);
-  assert.deepEqual([r.checkedProjectionDigests,r.generatedPendingLocalBuild,r.checkedMetricReceipts],[22,0,18]);
+  assert.deepEqual([r.checkedProjectionDigests,r.generatedPendingLocalBuild,r.checkedMetricReceipts],[23,0,24]);
   assert.equal(r.metrics['market.line_occurrences'],291602);
   assert.equal(r.metrics['registry.ndc_products'],30433);
   const wrong=fresh();

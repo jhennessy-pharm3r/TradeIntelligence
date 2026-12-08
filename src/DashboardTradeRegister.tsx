@@ -1,3 +1,5 @@
+import {CanadaMajorImporterView} from './CanadaMajorImporterView';
+import {canadaImporterRouteScope} from './ca-major-importer-scope';
 import {StagoHistoricalTrade} from './stago-history/StagoHistoricalTrade';
 import {AnalyticalTable,useAnalyticalHash,type AnalyticalColumn} from './analytics/AnalyticalTable';
 import {dashboardRouteHref} from './dashboard-route';
@@ -16,15 +18,15 @@ const columns:AnalyticalColumn[]=[
 
 export function DashboardTradeRegister({release,route,geography}:{release:Release;route:Route;geography:string}){
   const hash=useAnalyticalHash();
-  // Refusal details do not use archive filters. Keep the sibling reader's
+  // Refusal details do not use the supporting readership filters. Keep their
   // allowlisted fields on this same-page drill-through so closing cannot
-  // broaden its export. Preserve conflicting duplicates for fail-closed parsing.
-  const archiveScope=historicalRouteScope(hash).toString();
+  // broaden the scoped exports. Preserve conflicting duplicates for fail-closed parsing.
+  const supportingScope=new URLSearchParams([...historicalRouteScope(hash),...canadaImporterRouteScope(hash)]).toString();
   const rows=tradeRefusalRows(release,route).map(row=>{
     const detail=dashboardRouteHref(parseRoute(row.detail.href),geography);
-    return {...row,detail:{...row.detail,href:detail+(archiveScope?(detail.includes('?')?'&':'?')+archiveScope:'')}};
+    return {...row,detail:{...row.detail,href:detail+(supportingScope?(detail.includes('?')?'&':'?') +supportingScope:'')}};
   });
-  return <><StagoHistoricalTrade/><AnalyticalTable id="trade-fda-refusals" title="Published FDA refusal records" rows={rows} columns={columns}
+  return <><CanadaMajorImporterView releaseId={release.releaseId} country={route.jurisdiction} query={route.q}/><StagoHistoricalTrade/><AnalyticalTable id="trade-fda-refusals" title="Published FDA refusal records" rows={rows} columns={columns}
     empty="No FDA refusal line matches this evidence view. This is not evidence of absence."
     scope={{cohort:'canonical',grain:'One row per exact original-byte FDA refusal line',
       releaseId:release.releaseId,context:{evidenceJurisdiction:route.jurisdiction||null,pageSearchApplied:!!route.q},
