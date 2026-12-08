@@ -1,0 +1,929 @@
+{
+  "exactHolder": "STAGO BRASIL COMERCIO, IMPORTAÇÃO E EXPORTAÇÃO DE PRODUTOS DIAGNOSTICOS LTDA",
+  "scope": {
+    "groups": 62,
+    "sourceRows": 72,
+    "instrumentIdsExcluded": 11,
+    "canonicalClaimsAdded": 0
+  },
+  "registrations": [
+    {
+      "key": "81457600000",
+      "technical": "Instrumento para análise de bioquímica geral, hormônios, drogas ou proteínas",
+      "label": "ANALISADOR QUÍMICO",
+      "publicationPrinted": "01/10/2018",
+      "publication": "2018-10-01",
+      "sourceRows": [
+        {
+          "line": 98480,
+          "legalManufacturer": "DIAGNOSTICA STAGO S.A.S",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600001",
+      "technical": "TAMPÕES, DILUENTES E DEMAIS SOLUÇÕES PARA ANÁLISE LABORATORIAL",
+      "label": "TriniCLOT Imidazole Buffer",
+      "publicationPrinted": "11/07/2019",
+      "publication": "2019-07-11",
+      "sourceRows": [
+        {
+          "line": 67703,
+          "legalManufacturer": "STAGO BRASIL COMERCIO, IMPORTAÇÃO E EXPORTAÇÃO DE PRODUTOS DIAGNOSTICOS LTDA",
+          "reportedCountry": "BRASIL"
+        },
+        {
+          "line": 67704,
+          "legalManufacturer": "TCOAG IRELAND LIMITED",
+          "reportedCountry": "IRLANDA"
+        }
+      ]
+    },
+    {
+      "key": "81457600002",
+      "technical": "TAMPÕES, DILUENTES E DEMAIS SOLUÇÕES PARA ANÁLISE LABORATORIAL",
+      "label": "TriniCLOT Calcium Chloride 0,025M",
+      "publicationPrinted": "11/07/2019",
+      "publication": "2019-07-11",
+      "sourceRows": [
+        {
+          "line": 67706,
+          "legalManufacturer": "TCOAG IRELAND LIMITED",
+          "reportedCountry": "IRLANDA"
+        }
+      ]
+    },
+    {
+      "key": "81457600007",
+      "technical": "ANTICOAGULANTE LÚPICO (AL OU LA)",
+      "label": "TriniCHECK Lupus Positive Control",
+      "publicationPrinted": "14/10/2019",
+      "publication": "2019-10-14",
+      "sourceRows": [
+        {
+          "line": 70429,
+          "legalManufacturer": "TCOAG IRELAND LIMITED",
+          "reportedCountry": "IRLANDA"
+        }
+      ]
+    },
+    {
+      "key": "81457600008",
+      "technical": "FATOR V DE COAGULAÇÃO",
+      "label": "TriniCLOT Factor V",
+      "publicationPrinted": "14/10/2019",
+      "publication": "2019-10-14",
+      "sourceRows": [
+        {
+          "line": 73223,
+          "legalManufacturer": "TCOAG IRELAND LIMITED",
+          "reportedCountry": "IRLANDA"
+        }
+      ]
+    },
+    {
+      "key": "81457600009",
+      "technical": "FATOR VII DE COAGULAÇÃO",
+      "label": "TriniCLOT Factor VII",
+      "publicationPrinted": "14/10/2019",
+      "publication": "2019-10-14",
+      "sourceRows": [
+        {
+          "line": 73224,
+          "legalManufacturer": "TCOAG IRELAND LIMITED",
+          "reportedCountry": "IRLANDA"
+        }
+      ]
+    },
+    {
+      "key": "81457600010",
+      "technical": "FATOR II DE COAGULAÇÃO",
+      "label": "TriniCLOT Fator II",
+      "publicationPrinted": "23/12/2019",
+      "publication": "2019-12-23",
+      "sourceRows": [
+        {
+          "line": 70424,
+          "legalManufacturer": "TCOAG IRELAND LIMITED",
+          "reportedCountry": "IRLANDA"
+        }
+      ]
+    },
+    {
+      "key": "81457600011",
+      "technical": "FATOR X DE COAGULAÇÃO",
+      "label": "TriniCLOT Factor X",
+      "publicationPrinted": "23/12/2019",
+      "publication": "2019-12-23",
+      "sourceRows": [
+        {
+          "line": 70426,
+          "legalManufacturer": "TCOAG IRELAND LIMITED",
+          "reportedCountry": "IRLANDA"
+        }
+      ]
+    },
+    {
+      "key": "81457600012",
+      "technical": "FATOR IX DE COAGULAÇÃO",
+      "label": "TriniCLOT Factor IX",
+      "publicationPrinted": "20/01/2020",
+      "publication": "2020-01-20",
+      "sourceRows": [
+        {
+          "line": 70418,
+          "legalManufacturer": "TCOAG IRELAND LIMITED",
+          "reportedCountry": "IRLANDA"
+        }
+      ]
+    },
+    {
+      "key": "81457600013",
+      "technical": "FATOR VIII DE COAGULAÇÃO",
+      "label": "TriniCLOT Factor VIII",
+      "publicationPrinted": "20/01/2020",
+      "publication": "2020-01-20",
+      "sourceRows": [
+        {
+          "line": 70421,
+          "legalManufacturer": "TCOAG IRELAND LIMITED",
+          "reportedCountry": "IRLANDA"
+        }
+      ]
+    },
+    {
+      "key": "81457600014",
+      "technical": "D-DÍMERO",
+      "label": "TriniCHECK D-Dimer 1",
+      "publicationPrinted": "03/02/2020",
+      "publication": "2020-02-03",
+      "sourceRows": [
+        {
+          "line": 83573,
+          "legalManufacturer": null,
+          "reportedCountry": null
+        },
+        {
+          "line": 83574,
+          "legalManufacturer": "TCOAG IRELAND LIMITED",
+          "reportedCountry": "IRLANDA"
+        }
+      ]
+    },
+    {
+      "key": "81457600015",
+      "technical": "D-DÍMERO",
+      "label": "FAMILIA TriniCHECK D-Dimer",
+      "publicationPrinted": "03/02/2020",
+      "publication": "2020-02-03",
+      "sourceRows": [
+        {
+          "line": 73226,
+          "legalManufacturer": "TCOAG IRELAND LIMITED",
+          "reportedCountry": "IRLANDA"
+        },
+        {
+          "line": 73227,
+          "legalManufacturer": null,
+          "reportedCountry": null
+        }
+      ]
+    },
+    {
+      "key": "81457600016",
+      "technical": "TEMPO DE PROTROMBINA (TP)",
+      "label": "TriniCLOT PT Excel S",
+      "publicationPrinted": "03/02/2020",
+      "publication": "2020-02-03",
+      "sourceRows": [
+        {
+          "line": 73228,
+          "legalManufacturer": null,
+          "reportedCountry": null
+        },
+        {
+          "line": 73229,
+          "legalManufacturer": "TCOAG IRELAND LIMITED",
+          "reportedCountry": "IRLANDA"
+        }
+      ]
+    },
+    {
+      "key": "81457600017",
+      "technical": "TEMPO DE TROMBOPLASTINA PARCIAL ATIVADA (TTPA)",
+      "label": "TriniCLOT aPTT HS",
+      "publicationPrinted": "03/02/2020",
+      "publication": "2020-02-03",
+      "sourceRows": [
+        {
+          "line": 73230,
+          "legalManufacturer": null,
+          "reportedCountry": null
+        },
+        {
+          "line": 73231,
+          "legalManufacturer": "TCOAG IRELAND LIMITED",
+          "reportedCountry": "IRLANDA"
+        }
+      ]
+    },
+    {
+      "key": "81457600018",
+      "technical": "TEMPO DE TROMBOPLASTINA PARCIAL ATIVADA (TTPA)",
+      "label": "TriniCLOT aPTT S",
+      "publicationPrinted": "03/02/2020",
+      "publication": "2020-02-03",
+      "sourceRows": [
+        {
+          "line": 73232,
+          "legalManufacturer": null,
+          "reportedCountry": null
+        },
+        {
+          "line": 73233,
+          "legalManufacturer": "TCOAG IRELAND LIMITED",
+          "reportedCountry": "IRLANDA"
+        }
+      ]
+    },
+    {
+      "key": "81457600019",
+      "technical": "TEMPO DE PROTROMBINA (TP)",
+      "label": "TriniCLOT PT Excel",
+      "publicationPrinted": "03/02/2020",
+      "publication": "2020-02-03",
+      "sourceRows": [
+        {
+          "line": 73234,
+          "legalManufacturer": "TCOAG IRELAND LIMITED",
+          "reportedCountry": "IRLANDA"
+        },
+        {
+          "line": 73235,
+          "legalManufacturer": null,
+          "reportedCountry": null
+        }
+      ]
+    },
+    {
+      "key": "81457600020",
+      "technical": "FATOR XI DE COAGULAÇÃO",
+      "label": "TrinCLOT Factor XI",
+      "publicationPrinted": "03/02/2020",
+      "publication": "2020-02-03",
+      "sourceRows": [
+        {
+          "line": 70420,
+          "legalManufacturer": "TCOAG IRELAND LIMITED",
+          "reportedCountry": "IRLANDA"
+        }
+      ]
+    },
+    {
+      "key": "81457600021",
+      "technical": "FATOR XII DE COAGULAÇÃO",
+      "label": "TrinCLOT Factor XII",
+      "publicationPrinted": "03/02/2020",
+      "publication": "2020-02-03",
+      "sourceRows": [
+        {
+          "line": 70416,
+          "legalManufacturer": "TCOAG IRELAND LIMITED",
+          "reportedCountry": "IRLANDA"
+        }
+      ]
+    },
+    {
+      "key": "81457600022",
+      "technical": "TEMPO DE TROMBINA (TT)",
+      "label": "TriniCLOT Thrombin Time",
+      "publicationPrinted": "03/02/2020",
+      "publication": "2020-02-03",
+      "sourceRows": [
+        {
+          "line": 70419,
+          "legalManufacturer": "TCOAG IRELAND LIMITED",
+          "reportedCountry": "IRLANDA"
+        }
+      ]
+    },
+    {
+      "key": "81457600023",
+      "technical": "ANTITROMBINA",
+      "label": "TriniCHROM Antithrombin IIa",
+      "publicationPrinted": "15/06/2020",
+      "publication": "2020-06-15",
+      "sourceRows": [
+        {
+          "line": 70417,
+          "legalManufacturer": "TCOAG IRELAND LIMITED",
+          "reportedCountry": "IRLANDA"
+        }
+      ]
+    },
+    {
+      "key": "81457600024",
+      "technical": "PRODUTO PARA AVALIAÇÃO DA HEMOSTASIA",
+      "label": "TriniCHECK Abnormal Control",
+      "publicationPrinted": "15/06/2020",
+      "publication": "2020-06-15",
+      "sourceRows": [
+        {
+          "line": 70422,
+          "legalManufacturer": "TCOAG IRELAND LIMITED",
+          "reportedCountry": "IRLANDA"
+        }
+      ]
+    },
+    {
+      "key": "81457600025",
+      "technical": "FIBRINOGÊNIO",
+      "label": "TriniCLOT Fibrinogen Kit",
+      "publicationPrinted": "15/06/2020",
+      "publication": "2020-06-15",
+      "sourceRows": [
+        {
+          "line": 70427,
+          "legalManufacturer": "TCOAG IRELAND LIMITED",
+          "reportedCountry": "IRLANDA"
+        }
+      ]
+    },
+    {
+      "key": "81457600026",
+      "technical": "ANTICOAGULANTE LÚPICO (AL OU LA)",
+      "label": "TriniCLOT Lupus Screen",
+      "publicationPrinted": "15/06/2020",
+      "publication": "2020-06-15",
+      "sourceRows": [
+        {
+          "line": 70428,
+          "legalManufacturer": "TCOAG IRELAND LIMITED",
+          "reportedCountry": "IRLANDA"
+        }
+      ]
+    },
+    {
+      "key": "81457600027",
+      "technical": "ANTICOAGULANTE LÚPICO (AL OU LA)",
+      "label": "TriniCLOT Lupus Confirm",
+      "publicationPrinted": "15/06/2020",
+      "publication": "2020-06-15",
+      "sourceRows": [
+        {
+          "line": 70430,
+          "legalManufacturer": "TCOAG IRELAND LIMITED",
+          "reportedCountry": "IRLANDA"
+        }
+      ]
+    },
+    {
+      "key": "81457600028",
+      "technical": "D-DÍMERO",
+      "label": "TRINILIA D-DIMER",
+      "publicationPrinted": "11/01/2021",
+      "publication": "2021-01-11",
+      "sourceRows": [
+        {
+          "line": 99093,
+          "legalManufacturer": null,
+          "reportedCountry": null
+        },
+        {
+          "line": 99094,
+          "legalManufacturer": "TCOAG IRELAND LIMITED",
+          "reportedCountry": "IRLANDA"
+        }
+      ]
+    },
+    {
+      "key": "81457600029",
+      "technical": "TEMPO DE TROMBOPLASTINA PARCIAL ATIVADA (TTPA)",
+      "label": "FAMÍLIA TRINICHECK ABNORMAL CONTROLS",
+      "publicationPrinted": "18/01/2021",
+      "publication": "2021-01-18",
+      "sourceRows": [
+        {
+          "line": 101506,
+          "legalManufacturer": null,
+          "reportedCountry": null
+        },
+        {
+          "line": 101507,
+          "legalManufacturer": "TCOAG IRELAND LIMITED",
+          "reportedCountry": "IRLANDA"
+        }
+      ]
+    },
+    {
+      "key": "81457600030",
+      "technical": "TEMPO DE TROMBOPLASTINA PARCIAL ATIVADA (TTPA)",
+      "label": "TRINICAL REFERENCE PLASMA",
+      "publicationPrinted": "25/01/2021",
+      "publication": "2021-01-25",
+      "sourceRows": [
+        {
+          "line": 101509,
+          "legalManufacturer": "TCOAG IRELAND LIMITED",
+          "reportedCountry": "IRLANDA"
+        },
+        {
+          "line": 101510,
+          "legalManufacturer": null,
+          "reportedCountry": null
+        }
+      ]
+    },
+    {
+      "key": "81457600032",
+      "technical": "TAMPÕES, DILUENTES E DEMAIS SOLUÇÕES PARA ANÁLISE LABORATORIAL",
+      "label": "STA®  Owren-Koller",
+      "publicationPrinted": "16/01/2023",
+      "publication": "2023-01-16",
+      "sourceRows": [
+        {
+          "line": 97503,
+          "legalManufacturer": "DIAGNOSTICA STAGO S.A.S",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600035",
+      "technical": "ANTICOAGULANTE LÚPICO (AL OU LA)",
+      "label": "STA - Staclot dRVV Confirm",
+      "publicationPrinted": "27/03/2023",
+      "publication": "2023-03-27",
+      "sourceRows": [
+        {
+          "line": 29019,
+          "legalManufacturer": "DIAGNOSTICA STAGO S.A.S",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600036",
+      "technical": "ANTICOAGULANTE LÚPICO (AL OU LA)",
+      "label": "STA - Staclot dRVV Screen",
+      "publicationPrinted": "27/03/2023",
+      "publication": "2023-03-27",
+      "sourceRows": [
+        {
+          "line": 29023,
+          "legalManufacturer": "DIAGNOSTICA STAGO S.A.S",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600037",
+      "technical": "FATOR IX DE COAGULAÇÃO",
+      "label": "STA - Deficient IX",
+      "publicationPrinted": "27/03/2023",
+      "publication": "2023-03-27",
+      "sourceRows": [
+        {
+          "line": 29133,
+          "legalManufacturer": "DIAGNOSTICA STAGO S.A.S",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600038",
+      "technical": "FATOR VIII DE COAGULAÇÃO",
+      "label": "STA® - Deficient VIII",
+      "publicationPrinted": "17/04/2023",
+      "publication": "2023-04-17",
+      "sourceRows": [
+        {
+          "line": 37667,
+          "legalManufacturer": "DIAGNOSTICA STAGO S.A.S",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600039",
+      "technical": "PROTEÍNA C",
+      "label": "STA  Stachrom Protein C",
+      "publicationPrinted": "17/04/2023",
+      "publication": "2023-04-17",
+      "sourceRows": [
+        {
+          "line": 38556,
+          "legalManufacturer": "DIAGNOSTICA STAGO S.A.S",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600040",
+      "technical": "FATOR IIA DE COAGULAÇÃO",
+      "label": "Família STA® - ECA II",
+      "publicationPrinted": "17/04/2023",
+      "publication": "2023-04-17",
+      "sourceRows": [
+        {
+          "line": 38561,
+          "legalManufacturer": "DIAGNOSTICA STAGO S.A.S",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600041",
+      "technical": "FATOR IX DE COAGULAÇÃO",
+      "label": "STA® - ImmunoDef IX",
+      "publicationPrinted": "02/05/2023",
+      "publication": "2023-05-02",
+      "sourceRows": [
+        {
+          "line": 40294,
+          "legalManufacturer": "DIAGNOSTICA STAGO S.A.S",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600042",
+      "technical": "FATOR XI DE COAGULAÇÃO",
+      "label": "STA® - ImmunoDef XI",
+      "publicationPrinted": "02/05/2023",
+      "publication": "2023-05-02",
+      "sourceRows": [
+        {
+          "line": 40319,
+          "legalManufacturer": "DIAGNOSTICA STAGO S.A.S",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600043",
+      "technical": "FATOR X DE COAGULAÇÃO",
+      "label": "STA® - Deficient X",
+      "publicationPrinted": "02/05/2023",
+      "publication": "2023-05-02",
+      "sourceRows": [
+        {
+          "line": 40382,
+          "legalManufacturer": "DIAGNOSTICA STAGO S.A.S",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600044",
+      "technical": "HEPARINA",
+      "label": "Família STA® - Edoxaban",
+      "publicationPrinted": "02/05/2023",
+      "publication": "2023-05-02",
+      "sourceRows": [
+        {
+          "line": 40847,
+          "legalManufacturer": "DIAGNOSTICA STAGO S.A.S",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600045",
+      "technical": "FATOR V DE COAGULAÇÃO",
+      "label": "STA® - Deficient V",
+      "publicationPrinted": "02/05/2023",
+      "publication": "2023-05-02",
+      "sourceRows": [
+        {
+          "line": 41043,
+          "legalManufacturer": "DIAGNOSTICA STAGO S.A.S",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600046",
+      "technical": "PROTEÍNA S LIVRE",
+      "label": "STA - Liatest Free Protein S",
+      "publicationPrinted": "02/05/2023",
+      "publication": "2023-05-02",
+      "sourceRows": [
+        {
+          "line": 41044,
+          "legalManufacturer": "DIAGNOSTICA STAGO S.A.S",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600047",
+      "technical": "FATOR VIII DE COAGULAÇÃO",
+      "label": "STA® - ImmunoDef VIII",
+      "publicationPrinted": "02/05/2023",
+      "publication": "2023-05-02",
+      "sourceRows": [
+        {
+          "line": 44329,
+          "legalManufacturer": "DIAGNOSTICA STAGO S.A.S",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600048",
+      "technical": "ANTI-FATOR Xa",
+      "label": "STA® Liquid Anti-Xa",
+      "publicationPrinted": "26/06/2023",
+      "publication": "2023-06-26",
+      "sourceRows": [
+        {
+          "line": 61978,
+          "legalManufacturer": "DIAGNOSTICA STAGO S.A.S",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600049",
+      "technical": "PARÂMETROS COMBINADOS NO MESMO PRODUTO - CLASSE II",
+      "label": "STA® Quality HNF/UFH",
+      "publicationPrinted": "26/06/2023",
+      "publication": "2023-06-26",
+      "sourceRows": [
+        {
+          "line": 62366,
+          "legalManufacturer": "DIAGNOSTICA STAGO S.A.S",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600050",
+      "technical": "TEMPO DE TROMBINA (TT)",
+      "label": "STA® - Thrombin",
+      "publicationPrinted": "14/08/2023",
+      "publication": "2023-08-14",
+      "sourceRows": [
+        {
+          "line": 76143,
+          "legalManufacturer": "DIAGNOSTICA STAGO S.A.S",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600051",
+      "technical": "ANTI-FATOR Xa",
+      "label": "Família STA® - Apixaban",
+      "publicationPrinted": "14/08/2023",
+      "publication": "2023-08-14",
+      "sourceRows": [
+        {
+          "line": 78811,
+          "legalManufacturer": "DIAGNOSTICA STAGO S.A.S",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600052",
+      "technical": "PARÂMETROS COMBINADOS NO MESMO PRODUTO - CLASSE II",
+      "label": "STA  Multi Hep Calibrator",
+      "publicationPrinted": "25/09/2023",
+      "publication": "2023-09-25",
+      "sourceRows": [
+        {
+          "line": 91587,
+          "legalManufacturer": "DIAGNOSTICA STAGO S.A.S",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600053",
+      "technical": "PARÂMETROS COMBINADOS NO MESMO PRODUTO - CLASSE II",
+      "label": "STA  Quality HBPM/LMWH",
+      "publicationPrinted": "25/09/2023",
+      "publication": "2023-09-25",
+      "sourceRows": [
+        {
+          "line": 91614,
+          "legalManufacturer": "DIAGNOSTICA STAGO S.A.S",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600055",
+      "technical": "FIBRINOGÊNIO",
+      "label": "STA  Liquid FIB",
+      "publicationPrinted": "25/09/2023",
+      "publication": "2023-09-25",
+      "sourceRows": [
+        {
+          "line": 92246,
+          "legalManufacturer": "DIAGNOSTICA STAGO S.A.S",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600056",
+      "technical": "PROTEÍNA C",
+      "label": "STA  Staclot Protein C",
+      "publicationPrinted": "25/09/2023",
+      "publication": "2023-09-25",
+      "sourceRows": [
+        {
+          "line": 92259,
+          "legalManufacturer": "DIAGNOSTICA STAGO S.A.S",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600057",
+      "technical": "TAMPÕES, DILUENTES E DEMAIS SOLUÇÕES PARA ANÁLISE LABORATORIAL",
+      "label": "TriniCLOT Owrens Buffer",
+      "publicationPrinted": "13/11/2023",
+      "publication": "2023-11-13",
+      "sourceRows": [
+        {
+          "line": 103666,
+          "legalManufacturer": "TCOAG IRELAND LTD",
+          "reportedCountry": "IRLANDA"
+        }
+      ]
+    },
+    {
+      "key": "81457600060",
+      "technical": "ANTICOAGULANTE LÚPICO (AL OU LA)",
+      "label": "STA CONTROL LA 1+2",
+      "publicationPrinted": "23/09/2024",
+      "publication": "2024-09-23",
+      "sourceRows": [
+        {
+          "line": 69754,
+          "legalManufacturer": "DIAGNOSTICA STAGO S.A.S",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600061",
+      "technical": "REAGENTE / SISTEMA PARA AGREGAÇÃO PLAQUETÁRIA",
+      "label": "EPINEFRINA  REAGENTES DE AGREGAÇÃO PLAQUETÁRIA",
+      "publicationPrinted": "23/09/2024",
+      "publication": "2024-09-23",
+      "sourceRows": [
+        {
+          "line": 69757,
+          "legalManufacturer": "DIAGNOSTICA STAGO S.A.S",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600062",
+      "technical": "ANTI-FATOR Xa",
+      "label": "Família STA® - Fondaparinux",
+      "publicationPrinted": "23/12/2024",
+      "publication": "2024-12-23",
+      "sourceRows": [
+        {
+          "line": 72144,
+          "legalManufacturer": "DIAGNOSTICA STAGO S.A.S",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600064",
+      "technical": "REAGENTE / SISTEMA PARA AGREGAÇÃO PLAQUETÁRIA",
+      "label": "ADP - REAGENTES DE AGREGAÇÃO PLAQUETÁRIA",
+      "publicationPrinted": "17/02/2025",
+      "publication": "2025-02-17",
+      "sourceRows": [
+        {
+          "line": 80368,
+          "legalManufacturer": "DIAGNOSTICA STAGO SAS",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600065",
+      "technical": "REAGENTE / SISTEMA PARA AGREGAÇÃO PLAQUETÁRIA",
+      "label": "COLÁGENO - REAGENTES DE AGREGAÇÃO PLAQUETÁRIA",
+      "publicationPrinted": "17/02/2025",
+      "publication": "2025-02-17",
+      "sourceRows": [
+        {
+          "line": 80389,
+          "legalManufacturer": "DIAGNOSTICA STAGO SAS",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600066",
+      "technical": "REAGENTE / SISTEMA PARA AGREGAÇÃO PLAQUETÁRIA",
+      "label": "ÁCIDO ARAQUIDÔNICO - REAGENTES DE AGREGAÇÃO PLAQUETÁRIA",
+      "publicationPrinted": "17/02/2025",
+      "publication": "2025-02-17",
+      "sourceRows": [
+        {
+          "line": 80401,
+          "legalManufacturer": "DIAGNOSTICA STAGO SAS",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600067",
+      "technical": "REAGENTE / SISTEMA PARA AGREGAÇÃO PLAQUETÁRIA",
+      "label": "TRAP-6 - REAGENTES DE AGREGAÇÃO PLAQUETÁRIA",
+      "publicationPrinted": "17/02/2025",
+      "publication": "2025-02-17",
+      "sourceRows": [
+        {
+          "line": 80403,
+          "legalManufacturer": "DIAGNOSTICA STAGO SAS",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600068",
+      "technical": "PROTEÍNA S",
+      "label": "STA STACLOT® PROTEIN S",
+      "publicationPrinted": "17/02/2025",
+      "publication": "2025-02-17",
+      "sourceRows": [
+        {
+          "line": 80383,
+          "legalManufacturer": "DIAGNOSTICA STAGO S.A.S",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600069",
+      "technical": "PLASMINOGÊNIO",
+      "label": "STA STACHROM® PLASMINOGEN",
+      "publicationPrinted": "17/02/2025",
+      "publication": "2025-02-17",
+      "sourceRows": [
+        {
+          "line": 80393,
+          "legalManufacturer": "DIAGNOSTICA STAGO S.A.S",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600071",
+      "technical": "PRODUTO PARA AVALIAÇÃO DA HEMOSTASIA",
+      "label": "FAMILIA STA® RIVAROXABAN",
+      "publicationPrinted": "05/03/2025",
+      "publication": "2025-03-05",
+      "sourceRows": [
+        {
+          "line": 1637,
+          "legalManufacturer": "DIAGNOSTICA STAGO S.A.S",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600072",
+      "technical": "FATOR VON WILLEBRAND DE COAGULAÇÃO",
+      "label": "FAMÍLIA STA LIATEST VWF:Ag",
+      "publicationPrinted": "07/04/2025",
+      "publication": "2025-04-07",
+      "sourceRows": [
+        {
+          "line": 6744,
+          "legalManufacturer": "DIAGNOSTICA STAGO S.A.S",
+          "reportedCountry": "FRANÇA"
+        }
+      ]
+    },
+    {
+      "key": "81457600073",
+      "technical": "FATOR VON WILLEBRAND DE COAGULAÇÃO",
+      "label": "RISTOCETIN",
+      "publicationPrinted": "09/06/2025",
+      "publication": "2025-06-09",
+      "sourceRows": [
+        {
+          "line": 16249,
+          "legalManufacturer": "TCOAG IRELAND LTD",
+          "reportedCountry": "IRLANDA"
+        }
+      ]
+    }
+  ]
+}

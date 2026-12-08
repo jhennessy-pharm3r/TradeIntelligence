@@ -22,6 +22,7 @@ import {selectCanadaLicenceCohort} from './canada-mdall-licence-cohort';
 import {ChileStagoAward} from './ChileStagoAward';
 import {KyjovServiceOrder} from './KyjovServiceOrder';
 import {CzechProcurementCases} from './CzechProcurementCases';
+import {SpainCoagulationContracts} from './SpainCoagulationContracts';
 import {BulovkaServiceOrders} from './BulovkaServiceOrders';
 import {ArgentinaTcoagProcurement} from './ArgentinaTcoagProcurement';
 import {TarrantQuantraPricing} from './TarrantQuantraPricing';
@@ -369,6 +370,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
     <ArgentinaTcoagProcurement route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>
     <TarrantQuantraPricing route={route}/>
     <CagliariStagoAward route={route}/>
+    <SpainCoagulationContracts route={route}/>
   </>;
   return <ApplicationShell active={shellPage} sectionHref={sectionHref} contextTitle={shellTitle} scopeTitle={publicWorkspace?'Public research':undefined} filters={!retired&&!publicWorkspace&&!blockedNetwork&&!blockedInvestigation&&release?publishedFilters:undefined} researchWorkspaces={enabledWorkspaces} mainRef={mainNode} onMainClickCapture={onMainClickCapture} onNetworkEntry={planNetworkFocus}>
           {retired?<RetiredMarketView scope={retired}/>:publicWorkspace?<PublicWorkspacePanel workspace={publicWorkspace} title={publicWorkspaceTitle} peerEnabled={enabledWorkspaces.length>1}>{workspacePanels[publicWorkspace]}</PublicWorkspacePanel>:<>

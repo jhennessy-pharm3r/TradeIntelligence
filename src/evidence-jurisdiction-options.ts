@@ -11,7 +11,7 @@ const supportingProductJurisdictions = [...new Set([
   ...freeProteinSJurisdictions,
 ])].sort();
 const supportingRegulationJurisdictions = [...new Set(['JP',...freeProteinSJurisdictions])].sort();
-const supportingOrganizationJurisdictions = [...new Set(['AR','CL','CZ','IT',
+const supportingOrganizationJurisdictions = [...new Set(['AR','CL','CZ','ES','IT',
   ...sthemoContextRecords.map(row=>row.country),
 ])].sort();
 
