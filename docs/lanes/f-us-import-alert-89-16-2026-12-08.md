@@ -1,0 +1,5 @@
+# U.S. import alert 89-16: scope and Stago name check
+
+The [FDA’s December 7, 2026 revision](https://www.accessdata.fda.gov/cms_Ia/importalert_601.html) adds refusal to provide records requested under section 704(a)(4), separate from delaying, denying, limiting or refusing a foreign facility inspection. FDA can detain covered entries from listed firms without physically examining them. Listing under an alert is not a published refusal for a particular entry.
+
+The [original-byte receipt](../../lanes/f-us-import-alert-89-16/receipt.json) records the exact revision and six firm headings from the Red List. None matched the 13 distinct normalized filed names from 19 observations in the pinned Stago organization ledger. This was an exact-name check against one alert. It did not check every affiliate, alias, facility or other alert, assess applicability, or establish that any entry was cleared. The Regulatory Exposure Source updates card presents the same receipt, separate from assessment and shipment counts.
