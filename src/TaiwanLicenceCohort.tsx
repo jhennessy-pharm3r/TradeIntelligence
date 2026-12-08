@@ -24,7 +24,7 @@ export function TaiwanLicenceCohort({route}:{route:Route}){
   {records.length>0?<p role="status">Showing {Math.min(limit,records.length)} of {records.length} {route.q?'matching':'reviewed'} {records.length===1?'licence':'licences'}.</p>:<p role="status">No selected licence matches this search. This does not establish absence from the register.</p>}
   {records.slice(0,limit).map((record,i)=><details className="catalogue-reader" key={record.licence} open={records.length===1||undefined}>
    <summary ref={i===focusStart.current?nextSummary:undefined}>{record.rows[0].product} · {record.licence}</summary>
-   <p><a href={routeHref({...route,q:'Taiwan snapshot '+record.licence})}>Link to this licence</a></p>
+   <p><a href={routeHref({...route,q:record.licence,twRegister:'snapshot'})}>Link to this licence</a></p>
    <p>One licence with {record.rows.length} filed {record.rows.length===1?'row':'rows'}; multiple rows do not mean multiple licences or sites.</p>
    <dl>
    {record.rows.map(row=><div key={row.ordinal}>

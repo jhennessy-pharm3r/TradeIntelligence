@@ -1,13 +1,12 @@
-import {useState} from 'react';
 import {TaiwanLicenceCohort} from './TaiwanLicenceCohort';
 import {routeHref,type Route} from './model';
 import {tfdaInstrumentEvidence,tfdaInstrumentMode} from './tfda-instrument-evidence';
 import './tfda-instrument-evidence.css';
 
 export function TfdaInstrumentEvidence({route}:{route:Route}){
-  const [snapshotChoice,setSnapshotChoice]=useState<{query:string;show:boolean}>();
-  const directSnapshot=/^taiwan snapshot(?: |$)/i.test(route.q.trim());
-  const snapshot=directSnapshot&&snapshotChoice?.query!==route.q?true:(snapshotChoice?.show??false);
+  const query=route.q.trim().replace(/^taiwan snapshot(?: |$)/i,'');
+  const snapshot=route.twRegister==='snapshot'||query!==route.q.trim();
+  const switchHref=routeHref({...route,q:query,twRegister:snapshot?undefined:'snapshot'});
   const mode=tfdaInstrumentMode(route);
   if(mode==='none')return null;
   const view=tfdaInstrumentEvidence(route);
@@ -18,8 +17,8 @@ export function TfdaInstrumentEvidence({route}:{route:Route}){
     {mode==='entry'?<p>Read six administrative equipment records from the Taiwan FDA. They are separate from published findings.</p>:
       <p>These are supporting records for the Taiwan FDA evidence jurisdiction. Search by printed name or the full licence ID, including the prefix. Numeric suffixes are not unique. These records are separate from published totals and downloads.</p>}
     <p><a href={routeHref(changing)}>{mode==='entry'?'View Taiwan FDA instrument records':'Return to all evidence jurisdictions'}</a></p>
-    {view&&<p><button type="button" aria-pressed={snapshot} onClick={()=>setSnapshotChoice({query:route.q,show:!snapshot})}>{snapshot?'Return to six archived instrument licences':'Browse 60 licences in the newer Taiwan snapshot'}</button></p>}
-    {view&&snapshot&&<TaiwanLicenceCohort key={route.q} route={route}/>}
+    {view&&<p><a href={switchHref}>{snapshot?'Return to six archived instrument licences':'Browse 60 licences in the newer Taiwan snapshot'}</a></p>}
+    {view&&snapshot&&<TaiwanLicenceCohort key={query} route={{...route,q:query}}/>}
     {view&&!snapshot&&<>
       <dl>
         <dt>Source</dt><dd>{view.publisher}, {view.datasetTitle} (dataset {view.datasetId})</dd>

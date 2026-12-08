@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {parseRoute,routeHref} from '../src/model.ts';
 import {selectTaiwanLicenceCohort as find,taiwanLicenceReceipt} from '../src/taiwan-licence-cohort.ts';
 import old from '../lanes/d-j-tfda-instruments/runtime.json' with {type:'json'};
 
@@ -26,4 +27,13 @@ test('Search distinguishes exact full licence, UDI/model and numeric suffix',()=
  assert.deepEqual(find('029598'),[]);
  assert.deepEqual(find('衛部醫器輸壹字第024009號'),[]);
  assert.equal(find('Taiwan snapshot').length,60);
+});
+
+test('Taiwan snapshot view is scoped, shareable and does not rewrite the ordinary query',()=>{
+ const start='#/products?q=00662&country=TW&tw-register=snapshot';
+ assert.equal(routeHref(parseRoute(start)),start);
+ assert.equal(parseRoute(start).q,'00662');
+ for(const hash of [start.replace('TW','CA'),start+'&record=product-id',start+'&tw-register=snapshot',start.replace('/products','/trade')]){
+  assert.equal(parseRoute(hash).twRegister,undefined);
+ }
 });

@@ -24,3 +24,12 @@ test('different committed queries replace the draft atomically on search, clear,
   const clear=parseRoute('#/products');
   assert.deepEqual(restoreSearchRoute(back,clear),{route:clear,draft:null});
 });
+
+test('Taiwan Product 360 reader-only navigation restores the scoped reader without dropping the draft',()=>{
+ const before={route:{page:'products',q:'00662',jurisdiction:'TW',record:''},draft:'03607450006629'};
+ const snapshot={...before.route,twRegister:'snapshot'};
+ const on=restoreSearchRoute(before,snapshot);
+ assert.equal(on.route.twRegister,'snapshot');
+ assert.equal(on.draft,before.draft);
+ assert.equal(restoreSearchRoute(on,before.route).route.twRegister,undefined);
+});
