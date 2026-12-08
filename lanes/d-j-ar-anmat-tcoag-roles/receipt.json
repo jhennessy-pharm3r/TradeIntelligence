@@ -1,0 +1,56 @@
+{
+  "scope": "source-only historical regulator decisions",
+  "retrievedOnUtc": "2026-12-08",
+  "publisher": "Administración Nacional de Medicamentos, Alimentos y Tecnología Médica (ANMAT)",
+  "decisions": [
+    {
+      "id": "6765/2010",
+      "decisionDate": "2010-11-01",
+      "source": "https://boletin.anmat.gob.ar/noviembre_2010/Dispo_6765-10.pdf",
+      "sha256": "91b6d9d603542bdbc8377f34d3d2e9242d614e2b3d8ca42290eda5abf3587e00",
+      "bytes": 152073,
+      "pages": 5,
+      "decisionPage": 1,
+      "annexPages": [
+        3,
+        4,
+        5
+      ],
+      "applicantAsFiled": "MEDICA TEC S.R.L.",
+      "newLaboratoryAsFiled": "TCOAG IRELAND LIMITED",
+      "countryAsFiled": "Ireland",
+      "scopeAsReviewed": "Change of producing laboratory for the in vitro diagnostic products specified in Annex I",
+      "isAnalyzerRegistration": false,
+      "alternateArchivedCopy": {
+        "url": "https://boletin.anmat.gob.ar/noviembre_2010/Dispo_6754-10.pdf",
+        "sha256": "567cec7578208f2a802ff3de8a63176e04e19be61f968c30cae12f10bbbf28dc",
+        "bytes": 148845,
+        "note": "Mismatched archive filename; printed disposition 6765 matches the primary copy."
+      }
+    },
+    {
+      "id": "1170/2017",
+      "decisionDate": "2017-02-06",
+      "source": "https://boletin.anmat.gob.ar/febrero_2017/Dispo_1170-17.pdf",
+      "sha256": "8cf2a8624ce6ffdbb7583caa9626098c6162050f99e4c9196fbc4d4cfc423639",
+      "bytes": 96221,
+      "pages": 3,
+      "certificatePage": 3,
+      "certificateIdAsFiled": "026/17",
+      "establishmentIdAsFiled": "118",
+      "partyAsFiled": "MEDICA TEC S.R.L.",
+      "certificateStatedDate": "2017-01-26",
+      "certificateStatedExpiry": "2019-01-26",
+      "scopeAsReviewed": "The annex lists import and conditioning activities for in vitro diagnostic products in its recorded classes",
+      "isAnalyzerRegistration": false
+    }
+  ],
+  "boundaries": {
+    "analyzerPurchaseOrShipmentVerified": false,
+    "arAnalyzerRegistrationPM11892Verified": false,
+    "identityInferredFromEstablishmentPrefix": false,
+    "currentImporterAuthorizationAsserted": false,
+    "operatingSiteAsserted": false,
+    "runtimeFindingsAdmitted": 0
+  }
+}
