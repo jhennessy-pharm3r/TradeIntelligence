@@ -1,0 +1,9 @@
+# STA VWF:RCo: exact catalogue number versus similar FDA listing
+
+[Stago's Global English 2024 catalogue, physical PDF page 51 (printed page 49)](https://www.stago.com/sites/default/files/2024-06/Stago-catalogue-2024-English-version.pdf#page=51) places **01191*** on the same table row as **STA-VWF:Rco**. The attached asterisk refers to a country-availability caveat; the catalogue number is 01191. The original matches the earlier [catalogue capture](../audits/stago-global-en-2024-original-receipt-2026-12-04.json) byte for byte. The rendered table confirms the row that the prior extraction had marked as an unclassified body token. It does not establish availability in any given country.
+
+The [Swissmedic-hosted 2019 manufacturer notice](https://fsca.swissmedic.ch/mep/api/publications/Vk_20190129_02/documents/1#page=1) independently names the reagent and exact catalogue number. Only the manufacturer notice supplies the four listed lots; the 2024 catalogue cannot extend that lot scope.
+
+The [FDA registration-and-listing query](https://api.fda.gov/device/registrationlisting.json?search=registration.fei_number%3A2245451+AND+products.product_code%3AGGP&limit=10) reconfirms the named-family record already represented as `registration-index-0246`. It reports a repack/relabel role at FEI 2245451 and a product-code creation date of January 4, 2017. The selected source row does not show REF 01191, a 510(k) number or a PMA number. The U.S. row is therefore not an exact REF/lot match, new app record, authorization or shipment. The separately indexed Vietnam candidate is not promoted.
+
+[Verification receipt](../../lanes/d-j-vwf-rco-identity-boundary/receipt.json). Only factual identifiers and locators are recorded. No catalogue text blocks, visual, formulation or original files are redistributed.
