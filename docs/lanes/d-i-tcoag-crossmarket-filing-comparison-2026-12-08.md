@@ -1,0 +1,18 @@
+# Tcoag equipment: compare filings without assuming shared product identity
+
+The comparison brings together existing Brazil, U.S. and Canadian evidence at a **reviewed name-family context**, not a manufacturer, facility, shipment or catalogue/SKU join. Under an explicit evidence jurisdiction only that jurisdiction's source records appear; the other reviewed sources are accessible through labelled links. It does not modify the published claims, their denominators, exports or geographical features.
+
+| Reviewed comparison | Brazil | U.S. label | Canada |
+|---|---|---|---|
+| Destiny Plus | Anvisa 81457600004, Stago Brasil holder, Tcoag Ireland filed manufacturer | AccessGUDID DI 05391521421029, model H01000P, Tcoag Ireland labeler; separate FDA filing roles and historic decision | Licence 63771 / device 240324, AMAX Destiny Plus, Tcoag Ireland on the parent record |
+| KC1 Delta | Anvisa 81457600006 | AccessGUDID DI 05391521421005, model G05000, separate named FDA filing | No Canadian record selected for this comparison |
+| KC4 Delta | Anvisa 81457600005 | AccessGUDID DI 05391521421012, model N04000, separate named FDA filing | No Canadian record selected for this comparison |
+| DT 100 | Anvisa 81457600059 | No U.S. record selected for this comparison | No Canadian record selected for this comparison |
+
+The four Brazil source rows are from the [reviewed Anvisa receipt](d-j-br-anvisa-tcoag-equipment-receipt.md). The three exact U.S. original DI responses were re-retrieved on December 8 UTC; byte SHA-256 still matches the pinned [AccessGUDID source receipt](d-i-accessgudid-tcoag-equipment.md), and the labeler/model/catalogue fields are unchanged. The current-published U.S. establishment listing source is the existing [FDA directory](d05-stago-registration-listing-directory.md); roles are shown from their individual named filings only. Blank catalogue numbers on those label records are not filled from a historical submission.
+
+For Destiny Plus, the signed [FDA letter, page 3](https://www.accessdata.fda.gov/cdrh_docs/pdf2/K021162.pdf#page=3) is dated August 30, 2002 and names Sigma Diagnostics and AMAX Destiny Coagulation Analyzer. Original five-page SHA-256 is `abc745ccb33802698b31d7d32b46be3f183dab7887b29235a660c28010053ee5`. Visually check the handwritten K021162 and separate catalogue A9474 on the cover; do not adopt machine OCR errors or merge that catalogue field with later model H01000P. The FDA index receipt date and signed letter's received date differ and are not used to calculate review duration. A later Stago complaint-file listing references the application; it is not evidence of original applicant identity or current clearance ownership.
+
+The Health Canada [exact device](https://health-products.canada.ca/api/medical-devices/device/?id=240324&lang=en&type=json) and [parent licence](https://health-products.canada.ca/api/medical-devices/licence/?id=63771&lang=en&type=json) both show the end date September 6, 2019. On December 8 UTC, SHA-256 respectively `5bd45c4f38c6adda0111d6b2cf3a4fb1830842ac73f3bec38fdf4fe03e5161d4` and `42a4dc3e48ec88438997bd1832c6d9180addd2db0950ac3c713f696094163e2c`. The parent refresh date changed from December 1 to December 4 compared with the prior receipt, not the device or licence end date. The independently rechecked exact company response 131868 retains Tcoag Ireland Limited. No licence transfer or identical configuration across countries is established. No contact, address, instructions, scan or raw source response is reproduced.
+
+Two unit scenarios check these source boundaries and exact field roles. Browser tests cover the full comparison, scoped drill-through, Back, and excluding a nonmatching jurisdiction at desktop and 320 px.

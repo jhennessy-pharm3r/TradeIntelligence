@@ -24,6 +24,7 @@ import {TarrantQuantraPricing} from './TarrantQuantraPricing';
 import {CagliariStagoAward} from './CagliariStagoAward';
 import {QuantraQplusLot} from './QuantraQplusLot';
 import {AntiXaRecallComparison} from './AntiXaRecallComparison';
+import {TcoagFilingComparison} from './TcoagFilingComparison';
 import {EvidenceExport} from './EvidenceExport';
 import {catalogueLabel} from './catalogue-policy';
 import {CatalogueSourceReader} from './CatalogueSourceReader';
@@ -392,6 +393,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
             {hasEvidenceSearch&&procurementReaders}
             {!activeInvestigation&&<QuantraQplusLot route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {!activeInvestigation&&<AntiXaRecallComparison route={route} release={release} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
+            {!activeInvestigation&&<TcoagFilingComparison route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {route.page==='regulation'&&!route.record&&<RegulatoryExposureOverview release={release}
               scopedMaterials={activeInvestigation?<InvestigationMaterialEvidence release={release} scope={activeInvestigation} keepHref={keepInvestigation}/>:undefined}
               relatedWorkspaces={<PublicWorkspaceLinks page="regulation" enabled={enabledWorkspaces}/>}/>}
