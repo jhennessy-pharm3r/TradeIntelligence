@@ -1,6 +1,7 @@
 import {useLayoutEffect,useRef,type MouseEvent} from 'react';
 import {routeHref,type Route} from './model';
 import {italyProductRegister,productRegisterCoverage,type RegisterJurisdiction} from './product-register-coverage';
+import {CanadaLicenceCohort} from './CanadaLicenceCohort';
 import {CanadaEquipmentEvidence} from './CanadaEquipmentEvidence';
 import {BrazilEquipmentEvidence} from './BrazilEquipmentEvidence';
 import {TfdaInstrumentEvidence} from './TfdaInstrumentEvidence';
@@ -64,7 +65,7 @@ export function ProductRegisterCoverage({route}:{route:Route}){
     </section>
     {selected&&<div key={selected} ref={reader} role="group" aria-label="Selected supporting register" tabIndex={-1}
       className="product-register-target">
-      {selected==='CA'&&<CanadaEquipmentEvidence route={route}/>}
+      {selected==='CA'&&<><CanadaLicenceCohort route={route}/><CanadaEquipmentEvidence route={route}/></>}
       {selected==='BR'&&<BrazilEquipmentEvidence route={route}/>}
       {selected==='TW'&&<TfdaInstrumentEvidence route={route}/>}
       {selected==='IT'&&<AdministrativeInstrumentRegister route={route} register={italyProductRegister} coverageNote={
