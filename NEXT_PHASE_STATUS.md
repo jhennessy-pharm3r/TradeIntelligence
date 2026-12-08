@@ -1,5 +1,10 @@
 # Next phase status — operational resume tracker
 
+## December 8 UTC — Procurement search order in verification; Australian records held
+
+- [Exact procurement result order #510](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/510) moves matching supporting records before analytics and maps after a search, retaining the existing layout for country browsing. Local checks and build passed with the published dataset unchanged. Exact hosted and independent review gates still apply; this layout change is not live.
+- Original access was independently verified for four Australian therapeutic-goods summaries and two exact current/historical company-register pages. No new Australian record was admitted: original access does not confer reuse permission. The [TGA's copyright terms](https://www.tga.gov.au/about-us/using-our-website/copyright) restrict reproduction and commercial use, and a licence covering the exact Australian business-register material was not established. Retain the existing holds and do not reproduce the files or add registered-site, trade or product-scope claims from this check.
+
 ## December 8 UTC — Cagliari hospital award reader verified live
 
 - [Source audit and reader #509](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/509) is live in [Organization](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/organization?q=BA2917C74B&country=IT). SardegnaCAT names Stago Italia as winner for Lot 1, CIG BA2917C74B. The award is €79,280 excluding VAT over four years; €750,000 excluding VAT is the tender figure, not the award or a payment. The July 17 decision and September 23 outcome posting are separate. No model, delivery, installation, shipment or continuing trading relationship is inferred. Published findings and exports are unchanged.
