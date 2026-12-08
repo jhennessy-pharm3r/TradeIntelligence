@@ -12,7 +12,7 @@ for(const width of [320,1440])test('Spain 2016 records do not imply a current of
  await expect(history.getByRole('region')).toHaveCount(1);
  await expect(sole).toContainText('not give an acquisition closing date');
  await sole.getByText('Audit notice 63914',{exact:true}).press('Enter');
- await expect(sole.getByRole('link',{name:'Open official gazette notice 63914 (new tab)'})).toHaveAttribute('href',/08\.pdf#page=18$/);
+ await expect(sole.getByRole('link',{name:'Open official gazette notice 63914 (new tab)'})).toHaveAttribute('href','https://www.boe.es/borme/dias/2016/02/12/pdfs/BORME-A-2016-29-08.pdf#page=18');
  await page.goto('/#/organization?q=BORME+notice+63914&country=CA');
  await expect(history).toHaveCount(0);
 });
