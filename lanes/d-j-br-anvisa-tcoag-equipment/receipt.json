@@ -1,0 +1,78 @@
+{
+  "publisher": "Agência Nacional de Vigilância Sanitária (Anvisa) — Produtos para Saúde Registrados no Brasil",
+  "sourcePins": {
+    "TA_PRODUTO_SAUDE_SITE.csv": {
+      "url": "https://dados.anvisa.gov.br/dados/TA_PRODUTO_SAUDE_SITE.csv",
+      "bytes": 27913532,
+      "sha256": "a5ad6d1662c8d3b98272fc73b410ba71c9568b3feb55b9125d254d274a641ff6"
+    },
+    "dictionary.pdf": {
+      "url": "https://dados.anvisa.gov.br/dados/Documenta%C3%A7%C3%A3o_e_Dicion%C3%A1rio_de_Dados_Produto_para_Sa%C3%BAde_V1.0.pdf",
+      "bytes": 596704,
+      "sha256": "89d44b62029f14efc2b30e3bf5fc28c3a25a83695a701ecb861975ef6fa62afc"
+    }
+  },
+  "retrievedOnUtc": "2026-12-08",
+  "csvHttpLastModifiedUtc": "2026-12-07T18:02:18Z",
+  "refresh": {
+    "asShown": "12/06/2026 19:00:01",
+    "isoLocalWithoutZone": "2026-12-06T19:00:01",
+    "timeZone": null
+  },
+  "scope": {
+    "physicalDataLines": 116955,
+    "parsedRows": 116954,
+    "quarantinedLines": [
+      49563
+    ],
+    "selectedRegistrationRows": 4,
+    "currentAuthorizationAssessed": false,
+    "canonicalClaimsAdded": 0
+  },
+  "registrationRows": [
+    {
+      "registrationNumberAsShown": "81457600004",
+      "physicalLineIncludingHeader": 67451,
+      "commercialLabelAsShown": "DESTINY PLUS",
+      "technicalLabelAsShown": "Instrumento para hemostasia",
+      "registrationHolderAsShown": "STAGO BRASIL COMERCIO, IMPORTAÇÃO E EXPORTAÇÃO DE PRODUTOS DIAGNOSTICOS LTDA",
+      "legalManufacturerAsShown": "TCOAG IRELAND LIMITED",
+      "legalManufacturerCountryAsShown": "IRLANDA",
+      "registrationPublicationDateAsShown": "23/09/2019",
+      "registrationPublicationDate": "2019-09-23"
+    },
+    {
+      "registrationNumberAsShown": "81457600005",
+      "physicalLineIncludingHeader": 67452,
+      "commercialLabelAsShown": "KC4 DELTA",
+      "technicalLabelAsShown": "Instrumento para hemostasia",
+      "registrationHolderAsShown": "STAGO BRASIL COMERCIO, IMPORTAÇÃO E EXPORTAÇÃO DE PRODUTOS DIAGNOSTICOS LTDA",
+      "legalManufacturerAsShown": "TCOAG IRELAND LIMITED",
+      "legalManufacturerCountryAsShown": "IRLANDA",
+      "registrationPublicationDateAsShown": "23/09/2019",
+      "registrationPublicationDate": "2019-09-23"
+    },
+    {
+      "registrationNumberAsShown": "81457600006",
+      "physicalLineIncludingHeader": 67453,
+      "commercialLabelAsShown": "KC1 Delta",
+      "technicalLabelAsShown": "Instrumento para hemostasia",
+      "registrationHolderAsShown": "STAGO BRASIL COMERCIO, IMPORTAÇÃO E EXPORTAÇÃO DE PRODUTOS DIAGNOSTICOS LTDA",
+      "legalManufacturerAsShown": "TCOAG IRELAND LIMITED",
+      "legalManufacturerCountryAsShown": "IRLANDA",
+      "registrationPublicationDateAsShown": "30/09/2019",
+      "registrationPublicationDate": "2019-09-30"
+    },
+    {
+      "registrationNumberAsShown": "81457600059",
+      "physicalLineIncludingHeader": 114096,
+      "commercialLabelAsShown": "INSTRUMENTO DE HEMOSTASIA - DT 100",
+      "technicalLabelAsShown": "Instrumento para hemostasia",
+      "registrationHolderAsShown": "STAGO BRASIL COMERCIO, IMPORTAÇÃO E EXPORTAÇÃO DE PRODUTOS DIAGNOSTICOS LTDA",
+      "legalManufacturerAsShown": "TCOAG IRELAND LTD",
+      "legalManufacturerCountryAsShown": "IRLANDA",
+      "registrationPublicationDateAsShown": "15/01/2024",
+      "registrationPublicationDate": "2024-01-15"
+    }
+  ]
+}
