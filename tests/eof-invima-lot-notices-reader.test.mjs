@@ -32,7 +32,9 @@ test('runtime allowlist carries only the two independently checked notice rows a
       posting:pin(c.webLocator.file),
     },
   });
-  assert.deepEqual(view('regulation'),{...runtime,sharedPrintedLot:'272955'});
+  const {swiss,...historicalPair}=view('regulation');
+  assert.deepEqual(historicalPair,{...runtime,sharedPrintedLot:'272955'});
+  assert.equal(swiss.jurisdiction,'CH');
   assert.ok(!Object.hasOwn(runtime.greece,'ref'));
   assert.equal(runtime.colombia.ref,'00597');
 });
