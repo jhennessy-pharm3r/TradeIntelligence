@@ -4,19 +4,29 @@
   "publisher": "Administración Nacional de Medicamentos, Alimentos y Tecnología Médica (ANMAT)",
   "decisions": [
     {
-      "id": "6754/2010",
+      "id": "6765/2010",
       "decisionDate": "2010-11-01",
-      "source": "https://boletin.anmat.gob.ar/noviembre_2010/Dispo_6754-10.pdf",
-      "sha256": "567cec7578208f2a802ff3de8a63176e04e19be61f968c30cae12f10bbbf28dc",
-      "bytes": 148845,
+      "source": "https://boletin.anmat.gob.ar/noviembre_2010/Dispo_6765-10.pdf",
+      "sha256": "91b6d9d603542bdbc8377f34d3d2e9242d614e2b3d8ca42290eda5abf3587e00",
+      "bytes": 152073,
       "pages": 5,
       "decisionPage": 1,
-      "annexPages": [3, 4, 5],
+      "annexPages": [
+        3,
+        4,
+        5
+      ],
       "applicantAsFiled": "MEDICA TEC S.R.L.",
       "newLaboratoryAsFiled": "TCOAG IRELAND LIMITED",
       "countryAsFiled": "Ireland",
       "scopeAsReviewed": "Change of producing laboratory for the in vitro diagnostic products specified in Annex I",
-      "isAnalyzerRegistration": false
+      "isAnalyzerRegistration": false,
+      "alternateArchivedCopy": {
+        "url": "https://boletin.anmat.gob.ar/noviembre_2010/Dispo_6754-10.pdf",
+        "sha256": "567cec7578208f2a802ff3de8a63176e04e19be61f968c30cae12f10bbbf28dc",
+        "bytes": 148845,
+        "note": "Mismatched archive filename; printed disposition 6765 matches the primary copy."
+      }
     },
     {
       "id": "1170/2017",
