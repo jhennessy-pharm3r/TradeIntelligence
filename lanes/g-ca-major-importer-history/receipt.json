@@ -1,0 +1,883 @@
+{
+  "capturedUtc": "2026-12-08",
+  "publisher": "Innovation, Science and Economic Development Canada",
+  "scope": "Three separate historical major-importer listing grains; no shipment inference",
+  "cohorts": [
+    {
+      "year": 2012,
+      "grain": "HS10",
+      "source": "hs10-2012.csv",
+      "resource": "2c6af118-f487-4f1d-a716-0865b4667406",
+      "availability": "parsed",
+      "facts": {
+        "rowsScanned": 177852,
+        "rowsMissingCompany": 0,
+        "matches": [
+          {
+            "row": 147666,
+            "code": "9027300090",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Toronto",
+            "filedProvince": "Ontario"
+          },
+          {
+            "row": 147667,
+            "code": "9027900000",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Toronto",
+            "filedProvince": "Ontario"
+          }
+        ],
+        "encodingOrWorksheet": "cp1252"
+      }
+    },
+    {
+      "year": 2012,
+      "grain": "HS6",
+      "source": "hs6-2012.csv",
+      "resource": "92c2d527-04dc-40cb-ab52-8e668515addf",
+      "availability": "parsed",
+      "facts": {
+        "rowsScanned": 116823,
+        "rowsMissingCompany": 0,
+        "matches": [
+          {
+            "row": 22420,
+            "code": "392690",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Toronto",
+            "filedProvince": "Ontario"
+          },
+          {
+            "row": 106800,
+            "code": "902730",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Toronto",
+            "filedProvince": "Ontario"
+          },
+          {
+            "row": 107091,
+            "code": "902790",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Toronto",
+            "filedProvince": "Ontario"
+          }
+        ],
+        "encodingOrWorksheet": "cp1252"
+      }
+    },
+    {
+      "year": 2012,
+      "grain": "HS6 by reported origin",
+      "source": "country-2012.csv",
+      "resource": "bdfcc4ee-94bb-4f51-98ea-15506d68ea69",
+      "availability": "parsed",
+      "facts": {
+        "rowsScanned": 215401,
+        "rowsMissingCompany": 0,
+        "matches": [
+          {
+            "row": 23865,
+            "code": "382000",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Toronto",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          },
+          {
+            "row": 23942,
+            "code": "382200",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Toronto",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          },
+          {
+            "row": 32531,
+            "code": "392690",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Toronto",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          },
+          {
+            "row": 195375,
+            "code": "902730",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Toronto",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          },
+          {
+            "row": 195732,
+            "code": "902780",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Toronto",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          },
+          {
+            "row": 196058,
+            "code": "902790",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Toronto",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          }
+        ],
+        "encodingOrWorksheet": "cp1252"
+      }
+    },
+    {
+      "year": 2013,
+      "grain": "HS10",
+      "source": "hs10-2013.csv",
+      "resource": "9240e08b-17a2-4580-9a0b-268546126bb6",
+      "availability": "parsed",
+      "facts": {
+        "rowsScanned": 176387,
+        "rowsMissingCompany": 0,
+        "matches": [
+          {
+            "row": 158291,
+            "code": "9027300090",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Toronto",
+            "filedProvince": "Ontario"
+          },
+          {
+            "row": 158881,
+            "code": "9027900000",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Toronto",
+            "filedProvince": "Ontario"
+          }
+        ],
+        "encodingOrWorksheet": "cp1252"
+      }
+    },
+    {
+      "year": 2013,
+      "grain": "HS6",
+      "source": "hs6-2013.csv",
+      "resource": "bce4f8b6-65e6-4aa1-9798-1dbcfef10531",
+      "availability": "parsed",
+      "facts": {
+        "rowsScanned": 116067,
+        "rowsMissingCompany": 0,
+        "matches": [
+          {
+            "row": 105101,
+            "code": "902730",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Toronto",
+            "filedProvince": "Ontario"
+          },
+          {
+            "row": 105375,
+            "code": "902790",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Toronto",
+            "filedProvince": "Ontario"
+          }
+        ],
+        "encodingOrWorksheet": "cp1252"
+      }
+    },
+    {
+      "year": 2013,
+      "grain": "HS6 by reported origin",
+      "source": "country-2013.csv",
+      "resource": "18d0ef85-1963-46b9-bd8b-733086fbc848",
+      "availability": "parsed",
+      "facts": {
+        "rowsScanned": 241495,
+        "rowsMissingCompany": 0,
+        "matches": [
+          {
+            "row": 28125,
+            "code": "382200",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Toronto",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          },
+          {
+            "row": 38111,
+            "code": "392690",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Toronto",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          },
+          {
+            "row": 219924,
+            "code": "902790",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Toronto",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          }
+        ],
+        "encodingOrWorksheet": "cp1252"
+      }
+    },
+    {
+      "year": 2014,
+      "grain": "HS10",
+      "source": "hs10-2014.csv",
+      "resource": "ccaef5ec-cf58-4ddc-be00-6ebfe1b88df1",
+      "availability": "parsed",
+      "facts": {
+        "rowsScanned": 182668,
+        "rowsMissingCompany": 0,
+        "matches": [
+          {
+            "row": 163139,
+            "code": "9027300090",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "North York",
+            "filedProvince": "Ontario"
+          },
+          {
+            "row": 163869,
+            "code": "9027900000",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "North York",
+            "filedProvince": "Ontario"
+          }
+        ],
+        "encodingOrWorksheet": "cp1252"
+      }
+    },
+    {
+      "year": 2014,
+      "grain": "HS6",
+      "source": "hs6-2014.csv",
+      "resource": "7b4d05a5-4a64-4d31-bd7d-681b5aca66d1",
+      "availability": "parsed",
+      "facts": {
+        "rowsScanned": 117155,
+        "rowsMissingCompany": 0,
+        "matches": [
+          {
+            "row": 21688,
+            "code": "392690",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "North York",
+            "filedProvince": "Ontario"
+          },
+          {
+            "row": 105278,
+            "code": "902730",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "North York",
+            "filedProvince": "Ontario"
+          },
+          {
+            "row": 105614,
+            "code": "902790",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "North York",
+            "filedProvince": "Ontario"
+          }
+        ],
+        "encodingOrWorksheet": "cp1252"
+      }
+    },
+    {
+      "year": 2014,
+      "grain": "HS6 by reported origin",
+      "source": "country-2014.csv",
+      "resource": "3002d401-ffff-4504-a06b-a64500cfc3cf",
+      "availability": "parsed",
+      "facts": {
+        "rowsScanned": 224438,
+        "rowsMissingCompany": 0,
+        "matches": [
+          {
+            "row": 24844,
+            "code": "382200",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "North York",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          },
+          {
+            "row": 33472,
+            "code": "392690",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "North York",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          },
+          {
+            "row": 203940,
+            "code": "902730",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "North York",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          },
+          {
+            "row": 204709,
+            "code": "902790",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "North York",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          }
+        ],
+        "encodingOrWorksheet": "cp1252"
+      }
+    },
+    {
+      "year": 2015,
+      "grain": "HS10",
+      "source": "hs10-2015.csv",
+      "resource": "1efb232e-1d09-410c-a4d1-c9601cb661de",
+      "availability": "parsed",
+      "facts": {
+        "rowsScanned": 163311,
+        "rowsMissingCompany": 0,
+        "matches": [
+          {
+            "row": 146459,
+            "code": "9027300090",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Toronto",
+            "filedProvince": "Ontario"
+          },
+          {
+            "row": 147136,
+            "code": "9027900000",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Toronto",
+            "filedProvince": "Ontario"
+          }
+        ],
+        "encodingOrWorksheet": "cp1252"
+      }
+    },
+    {
+      "year": 2015,
+      "grain": "HS6",
+      "source": "hs6-2015.csv",
+      "resource": "27430003-4c46-49ea-843d-953d92f533ae",
+      "availability": "publisher-returned-empty-body",
+      "facts": null
+    },
+    {
+      "year": 2015,
+      "grain": "HS6 by reported origin",
+      "source": "country-2015.csv",
+      "resource": "c9b42989-ed80-438f-84dd-06b936d3aa7a",
+      "availability": "parsed",
+      "facts": {
+        "rowsScanned": 219619,
+        "rowsMissingCompany": 0,
+        "matches": [
+          {
+            "row": 25749,
+            "code": "382200",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Toronto",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          },
+          {
+            "row": 34651,
+            "code": "392690",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Toronto",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          },
+          {
+            "row": 199203,
+            "code": "902790",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Toronto",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          },
+          {
+            "row": 199296,
+            "code": "902790",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Toronto",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "Taiwan"
+          }
+        ],
+        "encodingOrWorksheet": "cp1252"
+      }
+    },
+    {
+      "year": 2016,
+      "grain": "HS10",
+      "source": "hs10-2016.csv",
+      "resource": "be600761-0abf-4356-9096-759de390e349",
+      "availability": "parsed",
+      "facts": {
+        "rowsScanned": 163514,
+        "rowsMissingCompany": 0,
+        "matches": [
+          {
+            "row": 147096,
+            "code": "9027300090",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario"
+          },
+          {
+            "row": 147782,
+            "code": "9027900000",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario"
+          }
+        ],
+        "encodingOrWorksheet": "cp1252"
+      }
+    },
+    {
+      "year": 2016,
+      "grain": "HS6",
+      "source": "hs6-2016.csv",
+      "resource": "8d99c5c3-b106-4f49-ad02-c5ca66e6388e",
+      "availability": "parsed",
+      "facts": {
+        "rowsScanned": 108900,
+        "rowsMissingCompany": 0,
+        "matches": [
+          {
+            "row": 21614,
+            "code": "392690",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario"
+          },
+          {
+            "row": 98852,
+            "code": "902730",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario"
+          },
+          {
+            "row": 99196,
+            "code": "902790",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario"
+          }
+        ],
+        "encodingOrWorksheet": "cp1252"
+      }
+    },
+    {
+      "year": 2016,
+      "grain": "HS6 by reported origin",
+      "source": "country-2016.csv",
+      "resource": "c72fa542-dc6e-4d62-a5b0-f88cc8385e3b",
+      "availability": "parsed",
+      "facts": {
+        "rowsScanned": 220687,
+        "rowsMissingCompany": 0,
+        "matches": [
+          {
+            "row": 26413,
+            "code": "382200",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          },
+          {
+            "row": 35473,
+            "code": "392690",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          },
+          {
+            "row": 200880,
+            "code": "902790",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          },
+          {
+            "row": 204720,
+            "code": "903300",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          }
+        ],
+        "encodingOrWorksheet": "cp1252"
+      }
+    },
+    {
+      "year": 2017,
+      "grain": "HS10",
+      "source": "hs10-2017.csv",
+      "resource": "98e45d42-27ec-4cbf-9f68-550d3e9d8a19",
+      "availability": "parsed",
+      "facts": {
+        "rowsScanned": 242932,
+        "rowsMissingCompany": 0,
+        "matches": [
+          {
+            "row": 221842,
+            "code": "9027300090",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario"
+          },
+          {
+            "row": 222604,
+            "code": "9027900000",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario"
+          }
+        ],
+        "encodingOrWorksheet": "cp1252"
+      }
+    },
+    {
+      "year": 2017,
+      "grain": "HS6",
+      "source": "hs6-2017.csv",
+      "resource": "3706265b-62ac-4ec6-87d3-cc83606cd8b7",
+      "availability": "parsed",
+      "facts": {
+        "rowsScanned": 171275,
+        "rowsMissingCompany": 0,
+        "matches": [
+          {
+            "row": 23939,
+            "code": "382200",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario"
+          },
+          {
+            "row": 32625,
+            "code": "392690",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario"
+          },
+          {
+            "row": 158166,
+            "code": "902730",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario"
+          },
+          {
+            "row": 158625,
+            "code": "902790",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario"
+          }
+        ],
+        "encodingOrWorksheet": "cp1252"
+      }
+    },
+    {
+      "year": 2017,
+      "grain": "HS6 by reported origin",
+      "source": "country-2017.csv",
+      "resource": "bbf9f706-f471-4bc6-b395-cdb2c246b735",
+      "availability": "parsed",
+      "facts": {
+        "rowsScanned": 355173,
+        "rowsMissingCompany": 0,
+        "matches": [
+          {
+            "row": 40047,
+            "code": "382200",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          },
+          {
+            "row": 54177,
+            "code": "392690",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          },
+          {
+            "row": 324990,
+            "code": "902730",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          },
+          {
+            "row": 326092,
+            "code": "902790",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          }
+        ],
+        "encodingOrWorksheet": "cp1252"
+      }
+    },
+    {
+      "year": 2018,
+      "grain": "HS10",
+      "source": "hs10-2018.xlsx",
+      "resource": "314ee404-f81e-4a3e-9aeb-2ddd478f23c6",
+      "availability": "parsed",
+      "facts": {
+        "rowsScanned": 243624,
+        "rowsMissingCompany": 0,
+        "matches": [
+          {
+            "row": 222868,
+            "code": "9027300090",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario"
+          },
+          {
+            "row": 223653,
+            "code": "9027900000",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario"
+          }
+        ],
+        "encodingOrWorksheet": "MajorImportersbyHS102018"
+      }
+    },
+    {
+      "year": 2018,
+      "grain": "HS6",
+      "source": "hs6-2018.xlsx",
+      "resource": "9c93cfaf-886c-4932-8fff-4b6a44be06f9",
+      "availability": "parsed",
+      "facts": {
+        "rowsScanned": 170607,
+        "rowsMissingCompany": 0,
+        "matches": [
+          {
+            "row": 24746,
+            "code": "382200",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario"
+          },
+          {
+            "row": 33198,
+            "code": "392690",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario"
+          },
+          {
+            "row": 157764,
+            "code": "902730",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario"
+          },
+          {
+            "row": 158237,
+            "code": "902790",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario"
+          }
+        ],
+        "encodingOrWorksheet": "MajorImportersbyHS62018"
+      }
+    },
+    {
+      "year": 2018,
+      "grain": "HS6 by reported origin",
+      "source": "country-2018.xlsx",
+      "resource": "a6f120ef-c8f0-4a9e-817e-17b3a51880d1",
+      "availability": "parsed",
+      "facts": {
+        "rowsScanned": 375465,
+        "rowsMissingCompany": 0,
+        "matches": [
+          {
+            "row": 43554,
+            "code": "382200",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          },
+          {
+            "row": 43663,
+            "code": "382200",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "Netherlands"
+          },
+          {
+            "row": 58104,
+            "code": "392690",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          },
+          {
+            "row": 343616,
+            "code": "902730",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          },
+          {
+            "row": 344760,
+            "code": "902790",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          },
+          {
+            "row": 350818,
+            "code": "903300",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          }
+        ],
+        "encodingOrWorksheet": "ImportersbyHS6byCountry2018"
+      }
+    },
+    {
+      "year": 2019,
+      "grain": "HS10",
+      "source": "hs10-2019.csv",
+      "resource": "8b44c2a3-00d9-43c4-b41f-40aba81ab24e",
+      "availability": "parsed",
+      "facts": {
+        "rowsScanned": 242270,
+        "rowsMissingCompany": 0,
+        "matches": [
+          {
+            "row": 221606,
+            "code": "9027300090",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario"
+          },
+          {
+            "row": 222270,
+            "code": "9027900000",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario"
+          }
+        ],
+        "encodingOrWorksheet": "cp1252"
+      }
+    },
+    {
+      "year": 2019,
+      "grain": "HS6",
+      "source": "hs6-2019.csv",
+      "resource": "e3b05417-b02e-4132-9f34-6ed916779b29",
+      "availability": "parsed",
+      "facts": {
+        "rowsScanned": 172301,
+        "rowsMissingCompany": 0,
+        "matches": [
+          {
+            "row": 25689,
+            "code": "382200",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario"
+          },
+          {
+            "row": 159848,
+            "code": "902730",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario"
+          },
+          {
+            "row": 160356,
+            "code": "902790",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario"
+          }
+        ],
+        "encodingOrWorksheet": "cp1252"
+      }
+    },
+    {
+      "year": 2019,
+      "grain": "HS6 by reported origin",
+      "source": "country-2019.csv",
+      "resource": "1ee13ca9-8be6-4ff1-9a48-bd40ae711bc1",
+      "availability": "parsed",
+      "facts": {
+        "rowsScanned": 388942,
+        "rowsMissingCompany": 0,
+        "matches": [
+          {
+            "row": 59556,
+            "code": "392690",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          },
+          {
+            "row": 269858,
+            "code": "847170",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          },
+          {
+            "row": 357565,
+            "code": "902730",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          },
+          {
+            "row": 358723,
+            "code": "902790",
+            "filedCompany": "STAGO CANADA LTD./STAGO CANADA LTEE",
+            "filedCity": "Mississauga",
+            "filedProvince": "Ontario",
+            "reportedOriginBucket": "France (incl. Monaco, French Antilles)"
+          }
+        ],
+        "encodingOrWorksheet": "cp1252"
+      }
+    }
+  ]
+}

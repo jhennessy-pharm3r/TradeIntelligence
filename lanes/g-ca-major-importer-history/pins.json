@@ -1,0 +1,214 @@
+{
+  "hs6-2013.csv": {
+    "year": 2013,
+    "resource": "bce4f8b6-65e6-4aa1-9798-1dbcfef10531",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs62013.csv",
+    "bytes": 10167715,
+    "sha256": "81c98ffa559e01600af389ca353e7927880eebb0078b26c32db3a722666827ee",
+    "status": "paired"
+  },
+  "hs6-2014.csv": {
+    "year": 2014,
+    "resource": "7b4d05a5-4a64-4d31-bd7d-681b5aca66d1",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs62014.csv",
+    "bytes": 10318975,
+    "sha256": "5f34d53b53f82f24fcd2a5135a6e9f4fc3b34bfadffbc3fd7217ee3f42698f3a",
+    "status": "paired"
+  },
+  "hs6-2016.csv": {
+    "year": 2016,
+    "resource": "8d99c5c3-b106-4f49-ad02-c5ca66e6388e",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs62016.csv",
+    "bytes": 9560337,
+    "sha256": "8d4446129a0bc8338cde878f150c03b44630f62117025afc1ebdff10a8a14cab",
+    "status": "paired"
+  },
+  "hs6-2017.csv": {
+    "year": 2017,
+    "resource": "3706265b-62ac-4ec6-87d3-cc83606cd8b7",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs62017.csv",
+    "bytes": 13113101,
+    "sha256": "e0e822e9ca6456ed9964e8ae52671997c53ea2576206fb1eafc6ae7a5439e8b3",
+    "status": "paired"
+  },
+  "hs6-2012.csv": {
+    "year": 2012,
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimporterbyhs6.csv",
+    "resource": "92c2d527-04dc-40cb-ab52-8e668515addf",
+    "status": "paired",
+    "bytes": 8878430,
+    "sha256": "0a4d6cf78436a580bd5b59fb9d13099f265f9b6237dcfa39034719f9fcd84252"
+  },
+  "hs6-2019.csv": {
+    "year": 2019,
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs62019.csv",
+    "resource": "e3b05417-b02e-4132-9f34-6ed916779b29",
+    "status": "paired",
+    "bytes": 13194459,
+    "sha256": "1b2e47a9f6f337b4a5609f42f65d8839e947bc648241caa5d22d1c7663ea5e11"
+  },
+  "hs6-2018.xlsx": {
+    "year": 2018,
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs62018.xlsx",
+    "resource": "9c93cfaf-886c-4932-8fff-4b6a44be06f9",
+    "status": "paired",
+    "bytes": 7580263,
+    "sha256": "fdbcbda59f67c384ec05fce8ff36735e5359f53ebca266bec8c1f72d92a2ddba"
+  },
+  "hs6-2015.csv": {
+    "year": 2015,
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs62015.csv",
+    "resource": "27430003-4c46-49ea-843d-953d92f533ae",
+    "status": "paired-empty",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "hs10-2015.csv": {
+    "file": "hs10-2015.csv",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs102015.csv",
+    "resource": "1efb232e-1d09-410c-a4d1-c9601cb661de",
+    "bytes": 15021599,
+    "sha256": "1ea8694b7efb39852a40a41f4876e662a3fc6352e66dab34656eb5c9627dc25e",
+    "available": true,
+    "year": 2015,
+    "grain": "HS10",
+    "status": "paired"
+  },
+  "country-2015.csv": {
+    "file": "country-2015.csv",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs6bycountry2015.csv",
+    "resource": "c9b42989-ed80-438f-84dd-06b936d3aa7a",
+    "bytes": 25463266,
+    "sha256": "84a3ffc78f2e69e534658ca6ce8e8ab943d72c6a245815fbd37efd37f2f28e73",
+    "available": true,
+    "year": 2015,
+    "grain": "HS6 by reported origin",
+    "status": "paired"
+  },
+  "hs10-2012.csv": {
+    "year": 2012,
+    "grain": "HS10",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimporterbyhs10.csv",
+    "resource": "2c6af118-f487-4f1d-a716-0865b4667406",
+    "bytes": 14314010,
+    "sha256": "c64cb2124b945f35f6a248484edf5fe7b6f7d2477e7d25dc3ca4496e7c5cb1b0",
+    "status": "paired"
+  },
+  "country-2012.csv": {
+    "year": 2012,
+    "grain": "HS6 by reported origin",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimporterbyhs6bycountry.csv",
+    "resource": "bdfcc4ee-94bb-4f51-98ea-15506d68ea69",
+    "bytes": 21556601,
+    "sha256": "e4a58c5959836248c3e2ca4e5cef2d644d6951ceb6d92edc88153ab2cc72dc04",
+    "status": "paired"
+  },
+  "hs10-2013.csv": {
+    "year": 2013,
+    "grain": "HS10",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs102013.csv",
+    "resource": "9240e08b-17a2-4580-9a0b-268546126bb6",
+    "bytes": 16170962,
+    "sha256": "52e41d9b97940f4c9d99dcac48fd32d010401e6262da466f58daab3dea5106a6",
+    "status": "paired"
+  },
+  "country-2013.csv": {
+    "year": 2013,
+    "grain": "HS6 by reported origin",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs6bycountry2013.csv",
+    "resource": "18d0ef85-1963-46b9-bd8b-733086fbc848",
+    "bytes": 27955616,
+    "sha256": "bc3bf70f6e3be9fa6f073312347365fb75d0857bdd316b7f51c082e7dfca890d",
+    "status": "paired"
+  },
+  "hs10-2014.csv": {
+    "year": 2014,
+    "grain": "HS10",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs102014.csv",
+    "resource": "ccaef5ec-cf58-4ddc-be00-6ebfe1b88df1",
+    "bytes": 16835391,
+    "sha256": "15f092534b3263897b0184f087af1be71a1a4a0828647777edd6f4b51972faa7",
+    "status": "paired"
+  },
+  "country-2014.csv": {
+    "year": 2014,
+    "grain": "HS6 by reported origin",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimporterbyhs6bycountry2014.csv",
+    "resource": "3002d401-ffff-4504-a06b-a64500cfc3cf",
+    "bytes": 22575833,
+    "sha256": "c2df127a5a1f7a893eeec865079a0a5a1d6575c7c59f57b459ef4ebd41458402",
+    "status": "paired"
+  },
+  "hs10-2016.csv": {
+    "year": 2016,
+    "grain": "HS10",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs102016.csv",
+    "resource": "be600761-0abf-4356-9096-759de390e349",
+    "bytes": 15034127,
+    "sha256": "87923d51a0ad7e2d8d04d2ab30c7816abb7565c54030aa1f7c7eea380ce44164",
+    "status": "paired"
+  },
+  "country-2016.csv": {
+    "year": 2016,
+    "grain": "HS6 by reported origin",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs6bycountry2016.csv",
+    "resource": "c72fa542-dc6e-4d62-a5b0-f88cc8385e3b",
+    "bytes": 25550764,
+    "sha256": "2698d2d9f6bda02e75b4a8e8798c82f960d9e371cca4663eff57955267058e96",
+    "status": "paired"
+  },
+  "hs10-2017.csv": {
+    "year": 2017,
+    "grain": "HS10",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs102017.csv",
+    "resource": "98e45d42-27ec-4cbf-9f68-550d3e9d8a19",
+    "bytes": 19595778,
+    "sha256": "85e40dbabd4fcaa445cf9f556b71a801de9133ea046b873ea37617fc414daf3f",
+    "status": "paired"
+  },
+  "country-2017.csv": {
+    "year": 2017,
+    "grain": "HS6 by reported origin",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs6bycountry2017.csv",
+    "resource": "bbf9f706-f471-4bc6-b395-cdb2c246b735",
+    "bytes": 36018995,
+    "sha256": "8a906fcff215f3a498ed7e8e30b875844bf3a0b28b2ae32450cf2dd3c5f591b2",
+    "status": "paired"
+  },
+  "hs10-2018.xlsx": {
+    "year": 2018,
+    "grain": "HS10",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs102018.xlsx",
+    "resource": "314ee404-f81e-4a3e-9aeb-2ddd478f23c6",
+    "bytes": 10690289,
+    "sha256": "5c7aa7e6b4d1cc8b01d3edd22684510e672f89b826e22dac9d61eab999279ef3",
+    "status": "paired"
+  },
+  "country-2018.xlsx": {
+    "year": 2018,
+    "grain": "HS6 by reported origin",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs6bycountry2018.xlsx",
+    "resource": "a6f120ef-c8f0-4a9e-817e-17b3a51880d1",
+    "bytes": 18551675,
+    "sha256": "9397be71fd93032d93eb60bd17e3922580970e3f42c46dbc309685b687cd4744",
+    "status": "paired"
+  },
+  "hs10-2019.csv": {
+    "year": 2019,
+    "grain": "HS10",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs102019.csv",
+    "resource": "8b44c2a3-00d9-43c4-b41f-40aba81ab24e",
+    "bytes": 19524144,
+    "sha256": "93a0c12e470fa682353d2f1c0576722dd6c17e22cdd18c8e70f2bc7a5bb41bfd",
+    "status": "paired"
+  },
+  "country-2019.csv": {
+    "year": 2019,
+    "grain": "HS6 by reported origin",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs6bycountry2019.csv",
+    "resource": "1ee13ca9-8be6-4ff1-9a48-bd40ae711bc1",
+    "bytes": 39342899,
+    "sha256": "c62b6a629aabd7c6b176928001f13401bea65d3b43fa01688765cf76627287be",
+    "status": "paired"
+  }
+}
