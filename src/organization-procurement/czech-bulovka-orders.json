@@ -1,0 +1,38 @@
+{
+  "buyer": "Fakultní nemocnice Bulovka",
+  "buyerId": "00064211",
+  "counterparty": "BIOMEDICA ČS, s.r.o.",
+  "counterpartyId": "46342907",
+  "filings": [
+    {
+      "version": "32393704",
+      "native": "30334268",
+      "reference": "75/25/060085",
+      "model": "STA-R MAX Cap Piercing",
+      "order": "repair",
+      "filedCzkExcludingVat": 102765.88,
+      "concluded": "2025-03-05",
+      "published": "2025-03-06T08:36:09+01:00"
+    },
+    {
+      "version": "32657176",
+      "native": "30585260",
+      "reference": "75/25/060106",
+      "model": "STA-R Max 3 CP",
+      "order": "repair",
+      "filedCzkExcludingVat": 122795.09,
+      "concluded": "2025-03-25",
+      "published": "2025-03-26T14:06:23+01:00"
+    },
+    {
+      "version": "33705648",
+      "native": "31585768",
+      "reference": "75/25/060200",
+      "model": "STA-R Max 3 CP",
+      "order": "service",
+      "filedCzkExcludingVat": 68804.0,
+      "concluded": "2025-06-10",
+      "published": "2025-06-16T15:16:45+02:00"
+    }
+  ]
+}

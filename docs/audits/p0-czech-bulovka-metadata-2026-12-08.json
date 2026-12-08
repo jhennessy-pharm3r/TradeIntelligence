@@ -1,0 +1,47 @@
+{
+  "checked": "2026-12-08",
+  "files": [
+    {
+      "source": "https://smlouvy.gov.cz/stranka/otevrena-data",
+      "format": "html",
+      "bytes": 12384,
+      "sha256": "40cc531568d1c6388e5cce2ed00473ff0b41a7cdde52d14d525f3c376b9e5d12"
+    },
+    {
+      "source": "https://smlouvy.gov.cz/smlouva/32393704",
+      "format": "html",
+      "bytes": 10460,
+      "sha256": "9d51be9fd75aa7ba104c1986e9705a1949033561b7d4fb4b59fe827c267ec78f"
+    },
+    {
+      "source": "https://smlouvy.gov.cz/smlouva/32393704/xml/registr_smluv_smlouva_32393704.xml",
+      "format": "xml",
+      "bytes": 94072,
+      "sha256": "351f4f4fb3da20e17edb1dda8d527df56ebd58e153f49e21ff11eae08f146801"
+    },
+    {
+      "source": "https://smlouvy.gov.cz/smlouva/32657176",
+      "format": "html",
+      "bytes": 10442,
+      "sha256": "59e1e6d431261430e139db1a3e66e8a6d30d1b517fed633fa79d868eb57023c1"
+    },
+    {
+      "source": "https://smlouvy.gov.cz/smlouva/32657176/xml/registr_smluv_smlouva_32657176.xml",
+      "format": "xml",
+      "bytes": 93943,
+      "sha256": "ed85cc2fda0b3368a3f116cbc55d7eae6ceae73949b39941d94e399be129c681"
+    },
+    {
+      "source": "https://smlouvy.gov.cz/smlouva/33705648",
+      "format": "html",
+      "bytes": 10406,
+      "sha256": "990721aa2a9c89bcbff03171c6ca282acb1eca3480b03b7b8f3fde76ac2a561f"
+    },
+    {
+      "source": "https://smlouvy.gov.cz/smlouva/33705648/xml/registr_smluv_smlouva_33705648.xml",
+      "format": "xml",
+      "bytes": 94986,
+      "sha256": "955963b1da710763bff30bb01461d7c049f0d72959a784d9cab90bc2e74bdbae"
+    }
+  ]
+}
