@@ -1,0 +1,522 @@
+{
+  "2012-majorimporterbycity.csv": {
+    "year": 2012,
+    "kind": "majorimporterbycity",
+    "dataset": "62499fc7-2160-42e0-8d0b-7efd298f0a0f",
+    "resource": "8cbbb92a-ff73-4a26-8fa2-ad7612bf116f",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimporterbycity.csv",
+    "captures": [
+      [
+        200,
+        592149,
+        "f5a1dde92e0765a1983e5edb4b3ba2e136fc9f5353776fc2792ae3d8895ccde0"
+      ],
+      [
+        200,
+        592149,
+        "f5a1dde92e0765a1983e5edb4b3ba2e136fc9f5353776fc2792ae3d8895ccde0"
+      ]
+    ],
+    "paired": true
+  },
+  "2012-majorimporterbycountry.csv": {
+    "year": 2012,
+    "kind": "majorimporterbycountry",
+    "dataset": "62499fc7-2160-42e0-8d0b-7efd298f0a0f",
+    "resource": "79b7e160-7cab-48c9-b4ab-1c88b4ecabf3",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimporterbycountry.csv",
+    "captures": [
+      [
+        200,
+        1363702,
+        "c0ffdeea02cc22ec266a380d2a62ecb47e023d23f41cdbc7629c7edfb72a994c"
+      ],
+      [
+        200,
+        1363702,
+        "c0ffdeea02cc22ec266a380d2a62ecb47e023d23f41cdbc7629c7edfb72a994c"
+      ]
+    ],
+    "paired": true
+  },
+  "2013-majorimportersbycity.csv": {
+    "year": 2013,
+    "kind": "majorimportersbycity",
+    "dataset": "2a9639e7-adee-47ae-a3cf-c3c9b526da79",
+    "resource": "b284a30c-6090-447a-bc1b-7ff8ef283de9",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbycity2013.csv",
+    "captures": [
+      [
+        200,
+        732824,
+        "c6a815e33dd97266162dc7f8ed0683c43f44bed78a1dc2f0bec924c8927b1628"
+      ],
+      [
+        200,
+        732824,
+        "c6a815e33dd97266162dc7f8ed0683c43f44bed78a1dc2f0bec924c8927b1628"
+      ]
+    ],
+    "paired": true
+  },
+  "2013-majorimportersbycountry.csv": {
+    "year": 2013,
+    "kind": "majorimportersbycountry",
+    "dataset": "2a9639e7-adee-47ae-a3cf-c3c9b526da79",
+    "resource": "c26f846c-7fb2-4584-ba4e-e7295172843e",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbycountry2013.csv",
+    "captures": [
+      [
+        200,
+        1426528,
+        "e62e94eb83b2b062f12c8a3f73e46a36f62dbe1162f23bf1f9fa387973d66192"
+      ],
+      [
+        200,
+        1426528,
+        "e62e94eb83b2b062f12c8a3f73e46a36f62dbe1162f23bf1f9fa387973d66192"
+      ]
+    ],
+    "paired": true
+  },
+  "2014-majorimportersbycity.csv": {
+    "year": 2014,
+    "kind": "majorimportersbycity",
+    "dataset": "59a3fbac-5c1b-4d6a-ba68-a597b4292fef",
+    "resource": "356a3edd-e38d-4be8-aede-7302bc9eb287",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbycity2014.csv",
+    "captures": [
+      [
+        200,
+        667186,
+        "1c24d2af2bedea9b5acfb42a3eec9c14e58f06a85a287b07cc9a8bccbc6856fd"
+      ],
+      [
+        200,
+        667186,
+        "1c24d2af2bedea9b5acfb42a3eec9c14e58f06a85a287b07cc9a8bccbc6856fd"
+      ]
+    ],
+    "paired": true
+  },
+  "2014-majorimportersbycountry.csv": {
+    "year": 2014,
+    "kind": "majorimportersbycountry",
+    "dataset": "59a3fbac-5c1b-4d6a-ba68-a597b4292fef",
+    "resource": "4ecaad88-da14-42d9-9629-f1a9bff0ce13",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbycountry2014.csv",
+    "captures": [
+      [
+        200,
+        1481228,
+        "ec8ba67d51ceef2e3993d3cf9dc792d3fb319399237591841bee5a40c356c2ac"
+      ],
+      [
+        200,
+        1481228,
+        "ec8ba67d51ceef2e3993d3cf9dc792d3fb319399237591841bee5a40c356c2ac"
+      ]
+    ],
+    "paired": true
+  },
+  "2015-majorimportersbycity.csv": {
+    "year": 2015,
+    "kind": "majorimportersbycity",
+    "dataset": "eb3ed541-db9c-4d2d-896f-58d5e48045f4",
+    "resource": "a7c243f8-5720-41e7-b928-ebbb43acccf4",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbycity2015.csv",
+    "captures": [
+      [
+        200,
+        631491,
+        "eaabf9852af6d3bd692ee779398aea384e432d6e52c2e63730a21e4dc6e4955b"
+      ],
+      [
+        200,
+        631491,
+        "eaabf9852af6d3bd692ee779398aea384e432d6e52c2e63730a21e4dc6e4955b"
+      ]
+    ],
+    "paired": true
+  },
+  "2015-majorimportersbycountry.csv": {
+    "year": 2015,
+    "kind": "majorimportersbycountry",
+    "dataset": "eb3ed541-db9c-4d2d-896f-58d5e48045f4",
+    "resource": "6e1f13ed-a2de-4b73-b0b2-09ea4466abeb",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbycountry2015.csv",
+    "captures": [
+      [
+        200,
+        1406403,
+        "2b834e842036e7bfc34fb8487cd2493d0afaf75c8938bf1b55f41847b556e0f3"
+      ],
+      [
+        200,
+        1406403,
+        "2b834e842036e7bfc34fb8487cd2493d0afaf75c8938bf1b55f41847b556e0f3"
+      ]
+    ],
+    "paired": true
+  },
+  "2016-majorimportersbycity.csv": {
+    "year": 2016,
+    "kind": "majorimportersbycity",
+    "dataset": "9d81bb46-de89-41be-b7a4-b76c08f96cff",
+    "resource": "4690b016-9863-408c-9087-3c075c876b17",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbycity2016.csv",
+    "captures": [
+      [
+        200,
+        676370,
+        "87c4cf124bcfcd73228f096c387ae5c9bc8989515299214d70d4e6b0629ccb7d"
+      ],
+      [
+        200,
+        676370,
+        "87c4cf124bcfcd73228f096c387ae5c9bc8989515299214d70d4e6b0629ccb7d"
+      ]
+    ],
+    "paired": true
+  },
+  "2016-majorimportersbycountry.csv": {
+    "year": 2016,
+    "kind": "majorimportersbycountry",
+    "dataset": "9d81bb46-de89-41be-b7a4-b76c08f96cff",
+    "resource": "0240add6-266c-4e0e-8d91-bc45d13325c7",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbycountry2016.csv",
+    "captures": [
+      [
+        200,
+        1430916,
+        "44ca15460b45c67e5be21764f09ace42a5f0f555e0aedbdafe8ec56798ac2645"
+      ],
+      [
+        200,
+        1430916,
+        "44ca15460b45c67e5be21764f09ace42a5f0f555e0aedbdafe8ec56798ac2645"
+      ]
+    ],
+    "paired": true
+  },
+  "2017-majorimportersbycity.csv": {
+    "year": 2017,
+    "kind": "majorimportersbycity",
+    "dataset": "084cc8af-144a-4fd8-a781-39feec551b6b",
+    "resource": "18794023-cf87-451a-ad58-ff45be10df54",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbycity2017.csv",
+    "captures": [
+      [
+        200,
+        483204,
+        "2f26f01c19dd8664dc28df7971d4341967c95e2eaec4e2b2bfcb8a35a509e9fc"
+      ],
+      [
+        200,
+        483204,
+        "2f26f01c19dd8664dc28df7971d4341967c95e2eaec4e2b2bfcb8a35a509e9fc"
+      ]
+    ],
+    "paired": true
+  },
+  "2017-majorimportersbycountry.csv": {
+    "year": 2017,
+    "kind": "majorimportersbycountry",
+    "dataset": "084cc8af-144a-4fd8-a781-39feec551b6b",
+    "resource": "0fa2f1e5-a359-40ea-9e66-a3b4f2091613",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbycountry2017.csv",
+    "captures": [
+      [
+        200,
+        2275410,
+        "deb880974abb59c9106858ae6f3f4e46a9d3e7ee4e33c5515c3260b67bf4936c"
+      ],
+      [
+        200,
+        2275410,
+        "deb880974abb59c9106858ae6f3f4e46a9d3e7ee4e33c5515c3260b67bf4936c"
+      ]
+    ],
+    "paired": true
+  },
+  "2018-majorimportersbycity.xls": {
+    "year": 2018,
+    "kind": "majorimportersbycity",
+    "dataset": "557ccb8d-d035-420d-bfd7-47dfbe0cd18b",
+    "resource": "5eb005da-d1a6-412b-a8dc-dbf7706951ce",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbycity2018.xls",
+    "captures": [
+      [
+        200,
+        2466304,
+        "e911867fb4a35eab388d76ed494aa33746ccda1495a6688fcca6624be22835aa"
+      ],
+      [
+        200,
+        2466304,
+        "e911867fb4a35eab388d76ed494aa33746ccda1495a6688fcca6624be22835aa"
+      ]
+    ],
+    "paired": true
+  },
+  "2018-majorimportersbycountry.xls": {
+    "year": 2018,
+    "kind": "majorimportersbycountry",
+    "dataset": "557ccb8d-d035-420d-bfd7-47dfbe0cd18b",
+    "resource": "164a3704-1ef7-44ac-a9cf-ea48e4f555c8",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbycountry2018.xls",
+    "captures": [
+      [
+        200,
+        4190208,
+        "3616850627c91b15158da045b776f580f0ae0ce71995118fa7dc9de33a0b9bdb"
+      ],
+      [
+        200,
+        4190208,
+        "3616850627c91b15158da045b776f580f0ae0ce71995118fa7dc9de33a0b9bdb"
+      ]
+    ],
+    "paired": true
+  },
+  "2019-majorimportersbycity.csv": {
+    "year": 2019,
+    "kind": "majorimportersbycity",
+    "dataset": "53f8ab93-ab62-486a-b563-1381224fcbc7",
+    "resource": "f8e388b9-18a3-43b0-af45-2958251b109a",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbycity2019.csv",
+    "captures": [
+      [
+        200,
+        1198837,
+        "7bd1d1b317f3eb7d9e2d0a0827d7c8409b0309e215ab1ef44f45a339853f6931"
+      ],
+      [
+        200,
+        1198837,
+        "7bd1d1b317f3eb7d9e2d0a0827d7c8409b0309e215ab1ef44f45a339853f6931"
+      ]
+    ],
+    "paired": true
+  },
+  "2019-majorimportersbycountry.csv": {
+    "year": 2019,
+    "kind": "majorimportersbycountry",
+    "dataset": "53f8ab93-ab62-486a-b563-1381224fcbc7",
+    "resource": "28da3f8c-0ce9-4b08-a309-121251f50051",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbycountry2019.csv",
+    "captures": [
+      [
+        200,
+        2530687,
+        "143beb9316dba8748b9c7191ed2cd76dffde71437097a94e9e89196603977c4c"
+      ],
+      [
+        200,
+        2530687,
+        "143beb9316dba8748b9c7191ed2cd76dffde71437097a94e9e89196603977c4c"
+      ]
+    ],
+    "paired": true
+  },
+  "2020-majorimportersbycity.csv": {
+    "year": 2020,
+    "kind": "majorimportersbycity",
+    "dataset": "5822951a-aee0-46a4-a0b5-d0ca57f722e8",
+    "resource": "640128f5-30b4-46fd-8b4f-790c647b1f0f",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbycity2020.csv",
+    "captures": [
+      [
+        200,
+        1136646,
+        "075ce8c3430bf33539255b5b8e551ddaf270dce50bba5894c49b952b242ea9d5"
+      ],
+      [
+        200,
+        1136646,
+        "075ce8c3430bf33539255b5b8e551ddaf270dce50bba5894c49b952b242ea9d5"
+      ]
+    ],
+    "paired": true
+  },
+  "2020-majorimportersbycountry.csv": {
+    "year": 2020,
+    "kind": "majorimportersbycountry",
+    "dataset": "5822951a-aee0-46a4-a0b5-d0ca57f722e8",
+    "resource": "9b3a1da1-eac2-4e95-89e1-767e180a1714",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbycountry2020.csv",
+    "captures": [
+      [
+        200,
+        2223997,
+        "ffc589675dc7d7f56a720e5b75d2100b111f5f717218738eb3c103b9cda7dc95"
+      ],
+      [
+        200,
+        2223997,
+        "ffc589675dc7d7f56a720e5b75d2100b111f5f717218738eb3c103b9cda7dc95"
+      ]
+    ],
+    "paired": true
+  },
+  "2021-majorimportersbycity.csv": {
+    "year": 2021,
+    "kind": "majorimportersbycity",
+    "dataset": "144f24d9-b00a-429c-b074-c076a991a44e",
+    "resource": "c8334b57-afd9-42f2-b335-a2f5a69f5bb6",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbycity2021.csv",
+    "captures": [
+      [
+        200,
+        1247676,
+        "d6a301647b5dcaca7b9534bf8c792958004eef84076be47fd1500c1a0fafb4bc"
+      ],
+      [
+        200,
+        1247676,
+        "d6a301647b5dcaca7b9534bf8c792958004eef84076be47fd1500c1a0fafb4bc"
+      ]
+    ],
+    "paired": true
+  },
+  "2021-majorimportersbycountry.csv": {
+    "year": 2021,
+    "kind": "majorimportersbycountry",
+    "dataset": "144f24d9-b00a-429c-b074-c076a991a44e",
+    "resource": "61e15ca2-ea72-433c-a681-c6f5f1cd46a9",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbycountry2021.csv",
+    "captures": [
+      [
+        200,
+        2790624,
+        "e6f17f11ea69b5166166fe75686d0012c50424154ea6d2aeb62bcf4ab504cf7c"
+      ],
+      [
+        200,
+        2790624,
+        "e6f17f11ea69b5166166fe75686d0012c50424154ea6d2aeb62bcf4ab504cf7c"
+      ]
+    ],
+    "paired": true
+  },
+  "2022-majorimportersbycity.csv": {
+    "year": 2022,
+    "kind": "majorimportersbycity",
+    "dataset": "2e7c5a58-986f-402c-9dec-a45e0dadf8dd",
+    "resource": "9be07afa-e976-4420-9bbd-6712a507de24",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbycity2022.csv",
+    "captures": [
+      [
+        200,
+        1291401,
+        "56bf0ba6be1fcf3c6341c2902cf9eecfd4be5e45a7ca7e141c1bf0287e73c0c4"
+      ],
+      [
+        200,
+        1291401,
+        "56bf0ba6be1fcf3c6341c2902cf9eecfd4be5e45a7ca7e141c1bf0287e73c0c4"
+      ]
+    ],
+    "paired": true
+  },
+  "2022-majorimportersbycountry.csv": {
+    "year": 2022,
+    "kind": "majorimportersbycountry",
+    "dataset": "2e7c5a58-986f-402c-9dec-a45e0dadf8dd",
+    "resource": "147e5391-90c1-4a2b-b152-3ccd1beea503",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbycountry2022.csv",
+    "captures": [
+      [
+        200,
+        3138837,
+        "f249d478b5debb2a9d6e867cbf8dbafe54c9f4273b3c18a7adf716193e575f11"
+      ],
+      [
+        200,
+        3138837,
+        "f249d478b5debb2a9d6e867cbf8dbafe54c9f4273b3c18a7adf716193e575f11"
+      ]
+    ],
+    "paired": true
+  },
+  "2023-majorimportersbycity.xlsx": {
+    "year": 2023,
+    "kind": "majorimportersbycity",
+    "dataset": "873cfcb0-1c9b-4a48-a366-076697069bb9",
+    "resource": "ceb39bea-8f0b-4181-9ceb-6e6c94cd73fe",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbycity2023.xlsx",
+    "captures": [
+      [
+        200,
+        782260,
+        "ac41ab9a4b8a5c50b01e51a066ec34692a157c0033e4ac2d872502b48ef4f2f9"
+      ],
+      [
+        200,
+        782260,
+        "ac41ab9a4b8a5c50b01e51a066ec34692a157c0033e4ac2d872502b48ef4f2f9"
+      ]
+    ],
+    "paired": true
+  },
+  "2023-majorimportersbycountry.xlsx": {
+    "year": 2023,
+    "kind": "majorimportersbycountry",
+    "dataset": "873cfcb0-1c9b-4a48-a366-076697069bb9",
+    "resource": "5f4a0315-38a4-4717-a71b-31eae674a566",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbycountry2023.xlsx",
+    "captures": [
+      [
+        200,
+        1513573,
+        "4bc7b086b2faa4497ecb00279bab0506a8652afcc094cda059240dfb874e033c"
+      ],
+      [
+        200,
+        1513573,
+        "4bc7b086b2faa4497ecb00279bab0506a8652afcc094cda059240dfb874e033c"
+      ]
+    ],
+    "paired": true
+  },
+  "2024-majorimportersbycity.xls": {
+    "year": 2024,
+    "kind": "majorimportersbycity",
+    "dataset": "e5eae1d4-687c-4db2-9273-a8d2d711144c",
+    "resource": "fc3ebab5-7e0d-4fb2-8a34-ddccc3acd470",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbycity2024.xls",
+    "captures": [
+      [
+        200,
+        511261,
+        "e1a76733dac41d24092f04d90d1d7a62d678f58cb2d1f64a35be7fa57805bf25"
+      ],
+      [
+        200,
+        511261,
+        "e1a76733dac41d24092f04d90d1d7a62d678f58cb2d1f64a35be7fa57805bf25"
+      ]
+    ],
+    "paired": true
+  },
+  "2024-majorimportersbycountry.xls": {
+    "year": 2024,
+    "kind": "majorimportersbycountry",
+    "dataset": "e5eae1d4-687c-4db2-9273-a8d2d711144c",
+    "resource": "c69f29be-a445-42a8-b785-ac5c9c077a00",
+    "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbycountry2024.xls",
+    "captures": [
+      [
+        200,
+        1359055,
+        "9b6663bb4b709dd9b3c5e9d78bc42bfbf36e5edd2fff8fbed27efdcebff1c0f1"
+      ],
+      [
+        200,
+        1359055,
+        "9b6663bb4b709dd9b3c5e9d78bc42bfbf36e5edd2fff8fbed27efdcebff1c0f1"
+      ]
+    ],
+    "paired": true
+  }
+}

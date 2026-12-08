@@ -1,0 +1,433 @@
+[
+  {
+    "file": "2012-majorimporterbycity.csv",
+    "year": 2012,
+    "kind": "majorimporterbycity",
+    "worksheet": null,
+    "result": {
+      "totalReportedRows": 8186,
+      "exact": [],
+      "otherNameCandidates": {}
+    }
+  },
+  {
+    "file": "2012-majorimporterbycountry.csv",
+    "year": 2012,
+    "kind": "majorimporterbycountry",
+    "worksheet": null,
+    "result": {
+      "totalReportedRows": 14465,
+      "exact": [
+        {
+          "row": 2987,
+          "company": "STAGO CANADA LTD./STAGO CANADA LTEE",
+          "city": "Toronto",
+          "province": "Ontario",
+          "reportedCountryGroup": "France (incl. Monaco, French Antilles)"
+        }
+      ],
+      "otherNameCandidates": {}
+    }
+  },
+  {
+    "file": "2013-majorimportersbycity.csv",
+    "year": 2013,
+    "kind": "majorimportersbycity",
+    "worksheet": null,
+    "result": {
+      "totalReportedRows": 8994,
+      "exact": [],
+      "otherNameCandidates": {}
+    }
+  },
+  {
+    "file": "2013-majorimportersbycountry.csv",
+    "year": 2013,
+    "kind": "majorimportersbycountry",
+    "worksheet": null,
+    "result": {
+      "totalReportedRows": 13244,
+      "exact": [],
+      "otherNameCandidates": {}
+    }
+  },
+  {
+    "file": "2014-majorimportersbycity.csv",
+    "year": 2014,
+    "kind": "majorimportersbycity",
+    "worksheet": null,
+    "result": {
+      "totalReportedRows": 8089,
+      "exact": [],
+      "otherNameCandidates": {}
+    }
+  },
+  {
+    "file": "2014-majorimportersbycountry.csv",
+    "year": 2014,
+    "kind": "majorimportersbycountry",
+    "worksheet": null,
+    "result": {
+      "totalReportedRows": 13752,
+      "exact": [
+        {
+          "row": 3166,
+          "company": "STAGO CANADA LTD./STAGO CANADA LTEE",
+          "city": "North York",
+          "province": "Ontario",
+          "reportedCountryGroup": "France (incl. Monaco, French Antilles)"
+        }
+      ],
+      "otherNameCandidates": {}
+    }
+  },
+  {
+    "file": "2015-majorimportersbycity.csv",
+    "year": 2015,
+    "kind": "majorimportersbycity",
+    "worksheet": null,
+    "result": {
+      "totalReportedRows": 8753,
+      "exact": [],
+      "otherNameCandidates": {}
+    }
+  },
+  {
+    "file": "2015-majorimportersbycountry.csv",
+    "year": 2015,
+    "kind": "majorimportersbycountry",
+    "worksheet": null,
+    "result": {
+      "totalReportedRows": 13037,
+      "exact": [
+        {
+          "row": 3371,
+          "company": "STAGO CANADA LTD./STAGO CANADA LTEE",
+          "city": "Toronto",
+          "province": "Ontario",
+          "reportedCountryGroup": "France (incl. Monaco, French Antilles)"
+        }
+      ],
+      "otherNameCandidates": {}
+    }
+  },
+  {
+    "file": "2016-majorimportersbycity.csv",
+    "year": 2016,
+    "kind": "majorimportersbycity",
+    "worksheet": null,
+    "result": {
+      "totalReportedRows": 8267,
+      "exact": [],
+      "otherNameCandidates": {}
+    }
+  },
+  {
+    "file": "2016-majorimportersbycountry.csv",
+    "year": 2016,
+    "kind": "majorimportersbycountry",
+    "worksheet": null,
+    "result": {
+      "totalReportedRows": 13340,
+      "exact": [
+        {
+          "row": 3376,
+          "company": "STAGO CANADA LTD./STAGO CANADA LTEE",
+          "city": "Mississauga",
+          "province": "Ontario",
+          "reportedCountryGroup": "France (incl. Monaco, French Antilles)"
+        },
+        {
+          "row": 7558,
+          "company": "STAGO CANADA LTD./STAGO CANADA LTEE",
+          "city": "Mississauga",
+          "province": "Ontario",
+          "reportedCountryGroup": "Nauru"
+        }
+      ],
+      "otherNameCandidates": {}
+    }
+  },
+  {
+    "file": "2017-majorimportersbycity.csv",
+    "year": 2017,
+    "kind": "majorimportersbycity",
+    "worksheet": null,
+    "result": {
+      "totalReportedRows": 6641,
+      "exact": [],
+      "otherNameCandidates": {}
+    }
+  },
+  {
+    "file": "2017-majorimportersbycountry.csv",
+    "year": 2017,
+    "kind": "majorimportersbycountry",
+    "worksheet": null,
+    "result": {
+      "totalReportedRows": 24687,
+      "exact": [
+        {
+          "row": 10140,
+          "company": "STAGO CANADA LTD./STAGO CANADA LTEE",
+          "city": "Mississauga",
+          "province": "Ontario",
+          "reportedCountryGroup": "France (incl. Monaco, French Antilles)"
+        }
+      ],
+      "otherNameCandidates": {}
+    }
+  },
+  {
+    "file": "2018-majorimportersbycity.xls",
+    "year": 2018,
+    "kind": "majorimportersbycity",
+    "worksheet": "MajorImportersbycity2018",
+    "result": {
+      "totalReportedRows": 17307,
+      "exact": [],
+      "otherNameCandidates": {}
+    }
+  },
+  {
+    "file": "2018-majorimportersbycountry.xls",
+    "year": 2018,
+    "kind": "majorimportersbycountry",
+    "worksheet": "MajorImportersbycntry2018",
+    "result": {
+      "totalReportedRows": 26974,
+      "exact": [
+        {
+          "row": 10332,
+          "company": "STAGO CANADA LTD./STAGO CANADA LTEE",
+          "city": "Mississauga",
+          "province": "Ontario",
+          "reportedCountryGroup": "France (incl. Monaco, French Antilles)"
+        },
+        {
+          "row": 13916,
+          "company": "STAGO CANADA LTD./STAGO CANADA LTEE",
+          "city": "Mississauga",
+          "province": "Ontario",
+          "reportedCountryGroup": "Ireland"
+        }
+      ],
+      "otherNameCandidates": {}
+    }
+  },
+  {
+    "file": "2019-majorimportersbycity.csv",
+    "year": 2019,
+    "kind": "majorimportersbycity",
+    "worksheet": null,
+    "result": {
+      "totalReportedRows": 16721,
+      "exact": [],
+      "otherNameCandidates": {}
+    }
+  },
+  {
+    "file": "2019-majorimportersbycountry.csv",
+    "year": 2019,
+    "kind": "majorimportersbycountry",
+    "worksheet": null,
+    "result": {
+      "totalReportedRows": 27335,
+      "exact": [
+        {
+          "row": 13653,
+          "company": "STAGO CANADA LTD./STAGO CANADA LTEE",
+          "city": "Mississauga",
+          "province": "Ontario",
+          "reportedCountryGroup": "Ireland"
+        }
+      ],
+      "otherNameCandidates": {}
+    }
+  },
+  {
+    "file": "2020-majorimportersbycity.csv",
+    "year": 2020,
+    "kind": "majorimportersbycity",
+    "worksheet": null,
+    "result": {
+      "totalReportedRows": 16126,
+      "exact": [],
+      "otherNameCandidates": {}
+    }
+  },
+  {
+    "file": "2020-majorimportersbycountry.csv",
+    "year": 2020,
+    "kind": "majorimportersbycountry",
+    "worksheet": null,
+    "result": {
+      "totalReportedRows": 24033,
+      "exact": [
+        {
+          "row": 6346,
+          "company": "STAGO CANADA LTD./STAGO CANADA LTEE",
+          "city": "Mississauga",
+          "province": "Ontario",
+          "reportedCountryGroup": "France (incl. Monaco, French Antilles)"
+        },
+        {
+          "row": 9951,
+          "company": "STAGO CANADA LTD./STAGO CANADA LTEE",
+          "city": "Mississauga",
+          "province": "Ontario",
+          "reportedCountryGroup": "Ireland"
+        }
+      ],
+      "otherNameCandidates": {}
+    }
+  },
+  {
+    "file": "2021-majorimportersbycity.csv",
+    "year": 2021,
+    "kind": "majorimportersbycity",
+    "worksheet": null,
+    "result": {
+      "totalReportedRows": 17563,
+      "exact": [],
+      "otherNameCandidates": {}
+    }
+  },
+  {
+    "file": "2021-majorimportersbycountry.csv",
+    "year": 2021,
+    "kind": "majorimportersbycountry",
+    "worksheet": null,
+    "result": {
+      "totalReportedRows": 29778,
+      "exact": [
+        {
+          "row": 7286,
+          "company": "STAGO CANADA LTD./STAGO CANADA LTEE",
+          "city": "Mississauga",
+          "province": "Ontario",
+          "reportedCountryGroup": "France (incl. Monaco, French Antilles)"
+        },
+        {
+          "row": 11067,
+          "company": "STAGO CANADA LTD./STAGO CANADA LTEE",
+          "city": "Mississauga",
+          "province": "Ontario",
+          "reportedCountryGroup": "Ireland"
+        }
+      ],
+      "otherNameCandidates": {}
+    }
+  },
+  {
+    "file": "2022-majorimportersbycity.csv",
+    "year": 2022,
+    "kind": "majorimportersbycity",
+    "worksheet": null,
+    "result": {
+      "totalReportedRows": 18259,
+      "exact": [],
+      "otherNameCandidates": {}
+    }
+  },
+  {
+    "file": "2022-majorimportersbycountry.csv",
+    "year": 2022,
+    "kind": "majorimportersbycountry",
+    "worksheet": null,
+    "result": {
+      "totalReportedRows": 33389,
+      "exact": [
+        {
+          "row": 5855,
+          "company": "STAGO CANADA LTD./STAGO CANADA LTEE",
+          "city": "Mississauga",
+          "province": "Ontario",
+          "reportedCountryGroup": "France (incl. Monaco, French Antilles)"
+        },
+        {
+          "row": 25065,
+          "company": "STAGO CANADA LTD./STAGO CANADA LTEE",
+          "city": "Mississauga",
+          "province": "Ontario",
+          "reportedCountryGroup": "Switzerland"
+        }
+      ],
+      "otherNameCandidates": {}
+    }
+  },
+  {
+    "file": "2023-majorimportersbycity.xlsx",
+    "year": 2023,
+    "kind": "majorimportersbycity",
+    "worksheet": "CITY",
+    "result": {
+      "totalReportedRows": 17196,
+      "exact": [],
+      "otherNameCandidates": {}
+    }
+  },
+  {
+    "file": "2023-majorimportersbycountry.xlsx",
+    "year": 2023,
+    "kind": "majorimportersbycountry",
+    "worksheet": "COUNTRY",
+    "result": {
+      "totalReportedRows": 31537,
+      "exact": [
+        {
+          "row": 5917,
+          "company": "STAGO CANADA LTD./STAGO CANADA LTEE",
+          "city": "Mississauga",
+          "province": "Ontario",
+          "reportedCountryGroup": "France (incl. Monaco, French Antilles)"
+        },
+        {
+          "row": 23917,
+          "company": "STAGO CANADA LTD./STAGO CANADA LTEE",
+          "city": "Mississauga",
+          "province": "Ontario",
+          "reportedCountryGroup": "Switzerland"
+        }
+      ],
+      "otherNameCandidates": {}
+    }
+  },
+  {
+    "file": "2024-majorimportersbycity.xls",
+    "year": 2024,
+    "kind": "majorimportersbycity",
+    "worksheet": 1,
+    "result": {
+      "totalReportedRows": 15834,
+      "exact": [],
+      "otherNameCandidates": {}
+    }
+  },
+  {
+    "file": "2024-majorimportersbycountry.xls",
+    "year": 2024,
+    "kind": "majorimportersbycountry",
+    "worksheet": 1,
+    "result": {
+      "totalReportedRows": 31035,
+      "exact": [
+        {
+          "row": 6890,
+          "company": "STAGO CANADA LTD./STAGO CANADALTEE",
+          "city": "Mississauga",
+          "province": "Ontario",
+          "reportedCountryGroup": "France (incl. Monaco, French Antilles)"
+        },
+        {
+          "row": 23352,
+          "company": "STAGO CANADA LTD./STAGO CANADALTEE",
+          "city": "Mississauga",
+          "province": "Ontario",
+          "reportedCountryGroup": "Switzerland"
+        }
+      ],
+      "otherNameCandidates": {}
+    }
+  }
+]
