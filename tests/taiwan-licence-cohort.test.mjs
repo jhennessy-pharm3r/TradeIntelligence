@@ -1,0 +1,29 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {selectTaiwanLicenceCohort as find,taiwanLicenceReceipt} from '../src/taiwan-licence-cohort.ts';
+import old from '../lanes/d-j-tfda-instruments/runtime.json' with {type:'json'};
+
+test('Taiwan snapshot separates source rows, exact licences and licence–DI pairs',()=>{
+ const all=find(''); const s=taiwanLicenceReceipt.summary;
+ assert.equal(all.length,60);assert.equal(all.flatMap(g=>g.rows).length,119);
+ assert.equal(all.flatMap(g=>g.devices).length,84);
+ assert.equal(new Set(all.flatMap(g=>g.devices.map(x=>x.basicDi))).size,84);
+ assert.equal(all.filter(g=>g.devices.length).length,44);
+ assert.equal(all.filter(g=>!g.devices.length).length,16);
+ assert.equal(all.filter(g=>g.rows.every(x=>x.cancellation)).length,s.cancelled);
+ const archiveOverlap=all.filter(g=>old.records.some(r=>r.licenceIdAsFiled===g.licence));
+ assert.equal(archiveOverlap.length,6);
+ assert.equal(archiveOverlap.flatMap(g=>g.rows).length,12);
+ assert.equal(archiveOverlap.flatMap(g=>g.devices).length,15);
+});
+test('Search distinguishes exact full licence, UDI/model and numeric suffix',()=>{
+ for(const q of ['Taiwan snapshot 衛部醫器輸字第029598號','衛部醫器輸字第029598號','03607450006629','00662','QSD4951']){
+  const g=find(q).find(x=>x.licence==='衛部醫器輸字第029598號');
+  assert.ok(g,q);assert.deepEqual(g.rows.map(x=>x.ordinal),[66676,66677]);
+  assert.equal(g.rows.every(x=>x.applicantBusinessId==='86940208'),true);
+  assert.ok(g.devices.some(d=>d.model==='00662'&&d.basicDi==='03607450006629'&&d.ordinal===232103));
+ }
+ assert.deepEqual(find('029598'),[]);
+ assert.deepEqual(find('衛部醫器輸壹字第024009號'),[]);
+ assert.equal(find('Taiwan snapshot').length,60);
+});

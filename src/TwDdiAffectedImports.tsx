@@ -30,6 +30,7 @@ export function TwDdiAffectedImports({route}:{route:Route}){
    <p>Printed issue <time dateTime={permit.issued}>{permit.issued}</time>; printed expiry <time dateTime={permit.expiryAsPrinted}>{permit.expiryAsPrinted}</time>. The cancellation field is blank in the snapshot checked <time dateTime={permit.checkedOn}>{permit.checkedOn}</time>. This does not establish current authorization.</p>
    <ul>{permit.addresses.map(a=><li key={a.row}>{a.place}: register data row {a.row}; {a.qsd?'QSD '+a.qsd:'QSD field blank'}.</li>)}</ul>
    <p>Taiwan UDI data row {permit.basicDiOrdinal} ties this exact model and identifier to the licence. The two listed manufacturer addresses are not evidence of where any affected lot was made.</p>
+   <p><a href={href('products','Taiwan snapshot '+permit.licenceAsFiled)}>Read this exact licence in the Taiwan snapshot</a>.</p>
    <p><a href={permit.registerUrl} target="_blank" rel="noreferrer">Taiwan FDA licence dataset (new tab)</a>{' · '}
     <a href={permit.tudidUrl} target="_blank" rel="noreferrer">Taiwan UDI dataset (new tab)</a></p>
   </details>
