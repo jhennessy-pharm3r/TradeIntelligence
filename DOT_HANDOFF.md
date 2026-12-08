@@ -25,6 +25,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 ## Latest verified public demo
 
+[Spanish hospital contracts #574](docs/lanes/j-i-spain-hospital-contracts-release-2026-12-08.md) is verified live in [Spain Organization](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/organization?country=ES). Madrid's extension and Aranda's equipment rental are shown at their own grain.
+
 [Brazil registry expansion #570](docs/lanes/j-i-brazil-other-holder-register-release-2026-12-08.md) is live in [Brazil Product 360](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/products?country=BR). It shows 62 additional registration IDs apart from 11 instrument IDs, without inferring imports or current authorization.
 
 [Evidence keyboard fix #576](docs/lanes/j-i-evidence-keyboard-pagination-release-2026-12-08.md) is verified live. [sthemO context #569](docs/lanes/j-i-sthemo-awards-framework-release-2026-12-08.md) keeps the two Duke awards, French framework and Czech contract separate. See the [operational tracker](NEXT_PHASE_STATUS.md) for the release queue and limitations.
