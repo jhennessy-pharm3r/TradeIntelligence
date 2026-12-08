@@ -1,0 +1,50 @@
+{
+  "importers_h1_2025.zip": {
+    "url": "https://www.uktradeinfo.com/media/f4vkcxvc/importers_jan-jun25archive.zip",
+    "bytes": 26653255,
+    "sha256": "7fadfbb4294ea0ccb3b8c53bf8f0a1b2e212ec139bf701e87bfe78acbe72174f",
+    "repeatExact": true
+  },
+  "importers_h2_2025.zip": {
+    "url": "https://www.uktradeinfo.com/media/oowkbyeh/importers_jul-dec25archive.zip",
+    "bytes": 27733379,
+    "sha256": "a2062ffed9f425d229762b40cda4b9d36c96942f2639b467b7aad9df0c721f19",
+    "repeatExact": true
+  },
+  "exporters_2025.zip": {
+    "url": "https://www.uktradeinfo.com/media/4ttmeady/exporters_2025archive.zip",
+    "bytes": 27429005,
+    "sha256": "9380218b4f4ea374e1e5b9326f8e17140a861c6579e5fe45328064e4a84815e6",
+    "repeatExact": true
+  },
+  "importers2609.zip": {
+    "url": "https://www.uktradeinfo.com/media/abnk2thi/importers2609.zip",
+    "bytes": 4843147,
+    "sha256": "55fba02df1e66834948f766fb625881b1dbbf9d397af83a75d5bf5ee6c4e392a",
+    "repeatExact": true
+  },
+  "exporters2609.zip": {
+    "url": "https://www.uktradeinfo.com/media/r1ibub35/exporters2609.zip",
+    "bytes": 2332308,
+    "sha256": "935c39685eaf0c8ca137f3078c72f8eb2bb91f2dfcb153f397943dfa0952c390",
+    "repeatExact": true
+  },
+  "importers_h1_2026.zip": {
+    "url": "https://www.uktradeinfo.com/media/fwbfbam3/importers_jan-jun26archive.zip",
+    "bytes": 27529248,
+    "sha256": "1a6e1a6ffec8a01f0cf655fa52942affe9f584fc5841cbfff6401e03cf4cfc8a",
+    "repeatExact": true
+  },
+  "importers_h2_2026.zip": {
+    "url": "https://www.uktradeinfo.com/media/wdhnefkz/importers_jul-dec26archive.zip",
+    "bytes": 9237069,
+    "sha256": "3e7fe6dabe487eaa8c7e1ea17af4c8e043b92ed664fd82db2f257d374a1b5ad2",
+    "repeatExact": true
+  },
+  "exporters_2026.zip": {
+    "url": "https://www.uktradeinfo.com/media/fznhj521/exporters_2026archive.zip",
+    "bytes": 18078313,
+    "sha256": "581306820ca46bb6751c5ad1bdb82966bafb7090fa9578d5200eb4ae8460cd0a",
+    "repeatExact": true
+  }
+}
