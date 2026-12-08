@@ -43,7 +43,7 @@ test('Taiwan FDA supporting records stay separate and are searchable and readabl
   expect(outbound).toEqual([]);
 });
 
-test('bundled Taiwan FDA data is only six records and source provenance, not raw or scoped acquisition proof',()=>{
+test('bundled Taiwan FDA data excludes raw archive fields and unselected acquisition evidence',()=>{
   const js=readdirSync('dist',{recursive:true}).filter(p=>String(p).endsWith('.js'))
     .map(p=>readFileSync(join('dist',String(p)),'utf8')).join('\n');
   expect(js).toContain('衛署醫器輸字第024009號');

@@ -5,7 +5,8 @@ export type SearchNavigation={route:Route;draft:string|null};
 
 export function restoreSearchRoute(previous:SearchNavigation,next:Route):SearchNavigation{
   if(next.q===previous.route.q&&next.page===previous.route.page&&
-     next.jurisdiction===previous.route.jurisdiction&&next.record===previous.route.record)return previous;
+     next.jurisdiction===previous.route.jurisdiction&&next.record===previous.route.record&&
+     next.twRegister===previous.route.twRegister)return previous;
   // A draft can survive country, tab or record changes that keep the committed query.
   return {route:next,draft:next.q===previous.route.q?previous.draft:null};
 }

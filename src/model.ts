@@ -11,7 +11,7 @@ import {marketClaims,marketSources,marketClaimIds,sameProjection,type MarketEvid
 import {ownershipClaims,ownershipSources,ownershipSourceIds,ownershipClaimIds,ownershipPrefix} from './ownership-history.ts';
 export const topics = ['organization','products','trade','partners','regulation','evidence'] as const;
 export type Topic = typeof topics[number];
-export type Route = { page: 'overview' | Topic; q: string; jurisdiction: string; record: string };
+export type Route = { page: 'overview' | Topic; q: string; jurisdiction: string; record: string; twRegister?: 'snapshot' };
 export type Source = { id: string; title: string; publisher: string; url: string; retrievedAt: string; sha256: string | null; rights: 'link-only'; accessMethod: 'original-bytes' | 'first-party-record' | 'official-index' };
 export type Claim = { id: string; title: string; topic: Topic; jurisdiction: string | null; date: string | null; status: 'documented'; grain: string; finding: string; limit: string; sourceId: string; locator: string; originalId: string; relatedKey: string; facilityClaimId:string; catalogueScope?:CatalogueScope; roleProfile?:RoleProfile; corporateProfile?:CorporateProfile; marketEvidence?:MarketEvidence; udiScope?:UdiScope; decisionScope?:DecisionScope; insertScope?:InsertScope; mdallScope?:MdallScope };
 export type Coverage = { topic: Exclude<Topic,'evidence'>; status: 'pilot' | 'not_assessed'; scope: string };
@@ -136,13 +136,17 @@ export function parseRoute(hash: string): Route {
   const page = topics.includes(raw as Topic) ? raw as Topic : 'overview';
   const jurisdiction = p.get('country') || '';
   const record = p.get('record') || '';
-  return {page,q:(p.get('q')||'').trim().slice(0,160),jurisdiction:/^[A-Z]{2}$/.test(jurisdiction)?jurisdiction:'',record:slug(record)?record:''};
+  const tw=p.getAll('tw-register');
+  const route:Route={page,q:(p.get('q')||'').trim().slice(0,160),jurisdiction:/^[A-Z]{2}$/.test(jurisdiction)?jurisdiction:'',record:slug(record)?record:''};
+  if(route.page==='products'&&route.jurisdiction==='TW'&&!route.record&&tw.length===1&&tw[0]==='snapshot')route.twRegister='snapshot';
+  return route;
 }
 export function routeHref(r: Route): string {
   const p=new URLSearchParams();
   if(r.q.trim())p.set('q',r.q.trim());
   if(r.jurisdiction)p.set('country',r.jurisdiction);
   if(r.record)p.set('record',r.record);
+  if(r.page==='products'&&r.jurisdiction==='TW'&&!r.record&&r.twRegister==='snapshot')p.set('tw-register','snapshot');
   return '#/'+r.page+(p.size?'?'+p:'');
 }
 export function selectClaims(r: Release, route: Route): Claim[] {
