@@ -1,5 +1,6 @@
 import {routeHref,type Route} from './model';
 import {selectIkemSthemo} from './organization-procurement/czech-ikem-sthemo';
+import {SthemoFundingAndFramework} from './SthemoFundingAndFramework';
 import cases from './organization-procurement/czech-brno-ivancice-cases.json' with {type:'json'};
 
 const normalize=(v:string)=>v.trim().toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/\s+/g,' ');
@@ -54,5 +55,5 @@ function IkemSthemoPurchase({route}:{route:Route}){
 }
 
 export function CzechProcurementCases({route,href=routeHref}:{route:Route;href?:(r:Route)=>string}){
- return <><BrnoIvanciceProcurementCases route={route} href={href}/><IkemSthemoPurchase route={route}/></>;
+ return <><BrnoIvanciceProcurementCases route={route} href={href}/><IkemSthemoPurchase route={route}/><SthemoFundingAndFramework route={route}/></>;
 }

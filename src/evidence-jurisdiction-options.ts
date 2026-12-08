@@ -1,5 +1,6 @@
 import type {Route} from './model.ts';
 import {freeProteinSJurisdictions} from './free-protein-s-safety-evidence.ts';
+import {sthemoContextRecords} from './organization-procurement/sthemo-funding-and-framework.ts';
 import {quantraLabEvidence} from './quantra-laboratory-evidence.ts';
 
 // Only jurisdictions with actual supporting readers. This list
@@ -10,7 +11,9 @@ const supportingProductJurisdictions = [...new Set([
   ...freeProteinSJurisdictions,
 ])].sort();
 const supportingRegulationJurisdictions = [...new Set(['JP',...freeProteinSJurisdictions])].sort();
-const supportingOrganizationJurisdictions = ['AR','CL','CZ','ES','IT'] as const;
+const supportingOrganizationJurisdictions = [...new Set(['AR','CL','CZ','ES','IT',
+  ...sthemoContextRecords.map(row=>row.country),
+])].sort();
 
 export function evidenceJurisdictionOptions(publishedCodes: readonly (string|null)[], page: Route['page'], selected: string) {
   const published = [...new Set(publishedCodes.filter((code): code is string => !!code))].sort();

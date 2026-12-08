@@ -1,0 +1,10 @@
+# Additional Free Protein S safety notices: verified public demo release
+
+Verified December 8, 2026 UTC. [Product 360](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/products?q=Free%20Protein%20S) and [Regulatory Exposure](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/regulation?q=Free%20Protein%20S) now show two additional authority-hosted copies of the same manufacturer notice (Ireland and Romania) and a separately filed Colombian report. The Irish index and its attached PDF are distinct source surfaces, not two events. The Colombia report reverses the two references between its presentation and prose and does not establish local lots or an importer. The UK remains an index-only record. The original four exact FDA lot matches do not change. No new lot, canonical finding, shipment, route or market authorization is inferred.
+
+- [PR #568](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/568); exact source `ba53dba4c2bb588b8ff9df400b6a42516a4c2a0f`; [main Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48118525042) completed successfully.
+- [Staging](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48121383661), request `871ff768f3044b22611477da6bf69ee3bc0d832f`, ZIP 16194787731 SHA-256 `067f620c2ba2166527da3544600c93dbc1f4c75f5db2297f16c212f12b36efe7`.
+- [Pages and live Atlas](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48122197963), request `2d6938e2a6700464bb426652b33846e96bc8766b`. Served HTTPS root and six assets matched manifest `7ccf7e529f8aa13e96d713ce015846187275472405e7727a7b283af3e1945f0d`.
+- Independent Chromium checks at 320 and 1440 px verified the four original lots, Irish and Romanian country scope, the separately attributed Colombia reference conflict and original sources. Live vector witness 16196660660 SHA-256 `c169e9e0b10de9a206d3a1c8b9d9c5d569b84a35968756ef15f966c6913dcebd`; four rendered views, zero unexpected requests.
+
+Public demo only; final client release remains separate.

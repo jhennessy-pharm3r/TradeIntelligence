@@ -1,6 +1,13 @@
 import {test, expect} from '@playwright/test';
 for(const width of [320,1440])test('Spain links exact contracts without fabricating product or delivery records '+width,async({page})=>{
   await page.setViewportSize({width,height:900});
+  await page.goto('/#/organization');
+  const country=page.getByLabel('Evidence jurisdiction');
+  await expect(country.locator('option[value=ES]')).toHaveCount(1);
+  await country.selectOption('ES');
+  const all=page.getByRole('region',{name:'Spanish hospital coagulation contracts'});
+  await expect(all.getByRole('article')).toHaveCount(2);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   await page.goto('/#/organization?q=A%2FSUM-044924%2F2025L07&country=ES');
   const reader=page.getByRole('region',{name:'Spanish hospital coagulation contracts'});
   await expect(reader.getByRole('article')).toHaveCount(1);

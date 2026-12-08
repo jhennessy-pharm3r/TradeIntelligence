@@ -1,5 +1,20 @@
 # Current status — 2026-12-03 commercial integration
 
+## December 8 UTC — Verified demo releases and remaining evidence limits
+
+The [public Stago demo](https://jhennessy-pharm3r.github.io/TradeIntelligence/) has been checked on served HTTPS. This is not the final client release. The individual receipts below pin the deployed source, build manifest and verification runs.
+
+| Workspace update | What the sources establish | What remains unverified |
+| --- | --- | --- |
+| [Additional Free Protein S notices](docs/lanes/j-i-free-protein-s-related-notices-release-2026-12-08.md) | Ireland and Romania link to copies of the same notice; Colombia has a separate report with an internal reference conflict. The four exact FDA lot matches stay unchanged. | Colombian importer, local lots, and distribution. |
+| [Brazil equipment registrations](docs/lanes/j-i-brazil-holder-equipment-release-2026-12-08.md) | Five additions bring the supporting reader to 12 rows: 11 Stago Brasil hemostasis instrument registrations and one older VR Medical row. sthemO 201 and 301 have separate Anvisa numbers. | A universal REF mapping, current product authorization, imports or shipments. |
+| [Free Protein S lot comparison](docs/lanes/j-i-free-protein-s-comparison-release-2026-12-08.md) | Four FDA lots match the Dutch and Swiss notices exactly. The UK index remains separate. | UK lot coverage, market-by-market distribution, and shipment routes. |
+| [Japan Quantra cartridge notices](docs/lanes/j-i-japan-quantra-notifications-release-2026-12-08.md) | Separate Japanese QPlus and QStat notices retain exact cartridge references and original roles. | Purchase, shipment, or jurisdiction-wide authorization. |
+| [IKEM sthemO 301 contract](docs/lanes/j-i-ikem-sthemo-contract-release-2026-12-08.md) | The Czech contract identifies the sthemO 301 model. | Catalogue-number conflict resolution, delivery or installation. |
+| [Quantra laboratory and study evidence](docs/lanes/j-i-quantra-lab-study-release-2026-12-08.md) | French laboratory scopes, a Tallinn use source and the withdrawn Cambridge study are separately labelled. | Purchase, installation, commercial authority or a link between separate studies. |
+
+These supporting records do not change canonical portfolio, exposure, or trade counts. For future releases, use the six-asset manifest and verify the affected routes on the served site before reporting publication.
+
 ## December 8 UTC — Buenos Aires and Anvisa source evidence merged; Argentina reader in testing
 
 - [Buenos Aires source receipt #517](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/517) reconciles six original government-hosted PDF bodies. Five Illia hospital proceedings name one Destiny Plus serial; the Argerich supply award and equipment loan are separate. The 2024 Illia entry remains contents-only. The [Products and Organization reader #518](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/518) is in hosted release testing and is not in the public demo.
