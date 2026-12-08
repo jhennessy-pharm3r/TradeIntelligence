@@ -1,0 +1,11 @@
+# Canadian major-importer listings by city and by country, 2012–2024
+
+The [Canadian Importers Database](https://ised-isde.canada.ca/site/ised/en/research-and-business-intelligence/canadian-importers-database) publishes distinct named-company reports by city and by reported country of origin as well as the three product-category reports. These two original views have no HS fields. All 26 listed original reports (13 years across two views) were independently downloaded twice; each pair matched exactly, and every report parsed. See [publisher resource IDs and hashes](pins.json) and [exact row locators](receipt.json).
+
+- The all-category **country** lists contain 19 exact Stago Canada rows across four publisher groups: France (including Monaco and French Antilles), Ireland, Switzerland, and Nauru. The Nauru source is one 2016 listing; the file reports no category, seller, shipment, quantity or route. It is not corroborated by a product-category row. The broader 2022 France-group and Switzerland listings do not fill the unavailable 2022 by-origin product-category report.
+- The **city** lists contain no exact Stago Canada company row in the checked reports. This is a zero in the reviewed major-importer city lists, not a zero for import activity, shipments, Canadian operations or a particular city. Filed city in the country report is the publisher's company-location text, not a facility or shipment endpoint.
+- The country lists may include a broker or client; they do not establish the importer of record, a source company, a role or current trade. Do not add either view to the product-category counts, even for the same year, or join to products by country alone.
+
+Source: Innovation, Science and Economic Development Canada. Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). The reader retains only the normalized company matches, row locators and per-file audit counts. No new runtime record is part of this source receipt.
+
+To replay: python -B lanes/g-ca-major-importer-geography/replay-geography.py ORIGINALS. Keep both country groups and reported city fields exactly as printed; the 2018 binary spreadsheets and 2024 XLSB originals use separate read-only decoding paths.
