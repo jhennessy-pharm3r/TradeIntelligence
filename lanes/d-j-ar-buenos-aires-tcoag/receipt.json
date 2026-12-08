@@ -1,0 +1,178 @@
+{
+  "scope": "source-only-factual-observations",
+  "retrievedOnUtc": "2026-12-08",
+  "publisher": "Boletín Oficial de la Ciudad de Buenos Aires",
+  "sources": {
+    "20170908": {
+      "url": "https://documentosboletinoficial.buenosaires.gob.ar/publico/20170908.pdf#page=192",
+      "sha256": "ac149ab79c113e26121b5961afdfaf014e82440d53f724e598acde74b96b8b3f",
+      "bytes": 6451095,
+      "issue": "5208",
+      "pdfPages": [
+        192,
+        193
+      ]
+    },
+    "20190107": {
+      "url": "https://documentosboletinoficial.buenosaires.gob.ar/publico/20190107.pdf#page=231",
+      "sha256": "03fc45928fc457abe243df096508899f3702662e3cc36f833657747d38321d05",
+      "bytes": 5901987,
+      "issue": "5531",
+      "pdfPages": [
+        231,
+        232
+      ]
+    },
+    "20200429": {
+      "url": "https://documentosboletinoficial.buenosaires.gob.ar/publico/20200429.pdf#page=178",
+      "sha256": "0e8f704d7c96bc7c09571be5fbe9e91fb899e0773c936bfc69e429f55378944a",
+      "bytes": 3529047,
+      "issue": "5858",
+      "pdfPages": [
+        178,
+        179
+      ]
+    },
+    "20200820": {
+      "url": "https://documentosboletinoficial.buenosaires.gob.ar/publico/20200820.pdf#page=143",
+      "sha256": "2fa65de4a71c35110eec308ef0938aaa6f5aa2a812a97b38feee26bd532f2582",
+      "bytes": 3242517,
+      "issue": "5937",
+      "pdfPages": [
+        143,
+        144
+      ]
+    },
+    "ck_PE-DIS-MSGC-HQ-14-21-6057": {
+      "url": "https://documentosboletinoficial.buenosaires.gob.ar/publico/ck_PE-DIS-MSGC-HQ-14-21-6057.pdf#page=1",
+      "sha256": "6965636121d8a70c813419eb1b6c43cdffec0be976e96e5b4670792b0274867b",
+      "bytes": 40048,
+      "issue": "6057",
+      "pdfPages": [
+        1,
+        2
+      ]
+    },
+    "20200221": {
+      "url": "https://documentosboletinoficial.buenosaires.gob.ar/publico/20200221.pdf#page=207",
+      "sha256": "3f76fb52b185d2b45975dd67a5db48700cc2a5e7d9cac973dfb5c96bbb14d23d",
+      "bytes": 6210204,
+      "issue": "5807",
+      "pdfPages": [
+        207,
+        208,
+        209,
+        210
+      ]
+    }
+  },
+  "illia": {
+    "buyer": "Hospital Dr. Arturo Umberto Illia",
+    "supplier": "MEDICA TEC S.R.L.",
+    "model": "Tcoag Destiny Plus",
+    "normalizedDeviceKey": "PLUS15H11414",
+    "displaySerial": "PLUS-15H11414",
+    "corroboratingPrinterId": "U63877M5N411693",
+    "proceedings": [
+      {
+        "actId": "109/HQ/17",
+        "tenderId": "428-0918-LPU17",
+        "decisionDate": "2017-08-30",
+        "publicationDate": "2017-09-08",
+        "sourceKey": "20170908",
+        "recordType": "equipment-placement-and-return",
+        "serialAsFiled": "PLUS-15H11414",
+        "award": null
+      },
+      {
+        "actId": "49/HQ/18",
+        "tenderId": "428-1609-LPU18",
+        "decisionDate": "2018-12-27",
+        "publicationDate": "2019-01-07",
+        "sourceKey": "20190107",
+        "recordType": "reagent-award-citing-separate-placement-act",
+        "serialAsFiled": "PLUS 15H11414",
+        "award": {
+          "amountMinor": 78936200,
+          "currency": "ARS",
+          "lineCount": 8,
+          "referredEquipmentAct": "2018-159-HQ",
+          "referredEquipmentActDate": "2018-12-21"
+        }
+      },
+      {
+        "actId": "36/HQ/20",
+        "tenderId": "428-0115-LPU20",
+        "decisionDate": "2020-03-27",
+        "publicationDate": "2020-04-29",
+        "sourceKey": "20200429",
+        "recordType": "equipment-placement-and-return",
+        "serialAsFiled": "PLUS15H11414",
+        "award": null
+      },
+      {
+        "actId": "90/HQ/20",
+        "tenderId": "428-0799-LPU20",
+        "decisionDate": "2020-08-13",
+        "publicationDate": "2020-08-20",
+        "sourceKey": "20200820",
+        "recordType": "equipment-placement-and-return",
+        "serialAsFiled": "PLUS15H11414",
+        "award": null
+      },
+      {
+        "actId": "14/HQ/21",
+        "tenderId": "428-1337-LPU20",
+        "decisionDate": "2021-02-04",
+        "publicationDate": "2021-02-12",
+        "sourceKey": "ck_PE-DIS-MSGC-HQ-14-21-6057",
+        "recordType": "equipment-placement-and-return",
+        "serialAsFiled": "PLUS 15H11414",
+        "award": null
+      }
+    ],
+    "heldLead": {
+      "actId": "118/HQ/24",
+      "publicationDate": "2024-08-08",
+      "issue": "6930",
+      "contentsPdfPage": 21,
+      "listedActPrintedPage": 290,
+      "basis": "official-indexed-contents-only",
+      "url": "https://documentosboletinoficial.buenosaires.gob.ar/publico/20240808.pdf#page=21",
+      "bodyVerified": false
+    }
+  },
+  "argerich": {
+    "buyer": "Hospital General de Agudos Dr. Cosme Argerich",
+    "supplier": "MEDICA TEC SRL",
+    "actId": "57/HGACA/20",
+    "tenderId": "412-0002-LPU20",
+    "decisionDate": "2020-02-17",
+    "publicationDate": "2020-02-21",
+    "sourceKey": "20200221",
+    "supplyAward": {
+      "amountMinor": 1197455596,
+      "currency": "ARS",
+      "lineCount": 24
+    },
+    "loan": {
+      "dt100SerialAsFiled": "16H30202",
+      "destinyPlusNamed": true,
+      "destinyPlusSerial": null,
+      "reportedCertificate": "PM118-92",
+      "reportedCountryText": "Alemania",
+      "exactLoanUnitCount": null,
+      "modelProseAmbiguous": true
+    }
+  },
+  "boundaries": {
+    "runtimeFindingsAdmitted": 0,
+    "historicalContinuousUseVerified": false,
+    "deliveryOrImportRouteVerified": false,
+    "awardEqualsPayment": false,
+    "equipmentAwardValueReported": false,
+    "currentAuthorizationVerified": false,
+    "argerichMatchedToIlliaSerial": false,
+    "directTcoagSupplierRoleVerified": false
+  }
+}
