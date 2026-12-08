@@ -2,21 +2,6 @@
 
 The [standalone annual accounts filed at Luxembourg RCS **B199193**, deposit **L260148457**](https://gd.lu/rcsl/fr2ZBp#page=9), Note 3, PDF p. 9 / printed p. 10, report twelve **100.00%** holdings. The reporting date is 2025-12-31; the filing was registered 2026-06-11. The separate last-balance-sheet column is a date for the underlying company financial figures, not the parent filing, the ownership observation date, or when shares changed hands. Report each line as an ownership percentage **reported in the year-end 2025 accounts**, not a claim that it is unchanged today or that a particular acquisition closed in that year.
 
-| Undertaking as filed (line breaks normalized) | Registered-office jurisdiction in filing | Ownership as filed | Last balance sheet date shown |
-| --- | --- | --- | --- |
-| Stago BNL B.V. | Netherlands | 100.00% | 2024-12-31 |
-| Stago Deutschland GmbH | Germany | 100.00% | 2024-12-31 |
-| Stago Italia S.r.l.Unipersonale | Italy | 100.00% | 2025-12-31 |
-| Stago Portugal,Unipessoal Lda | Portugal | 100.00% | 2025-12-31 |
-| Stago CH S.A. | Switzerland | 100.00% | 2024-12-31 |
-| Diagnostica Stago,S.L.U. | Spain | 100.00% | 2024-12-31 |
-| TCOAG Ireland Limited | Ireland | 100.00% | 2024-12-31 |
-| Diagnostica Stago Hong Kong Limited | Hong Kong | 100.00% | 2024-12-31 |
-| Stago India Private Limited | India | 100.00% | 2024-12-31 |
-| Diagnostica Stago UK Limited | United Kingdom | 100.00% | 2024-12-31 |
-| Diagnostica Stago Pty Ltd | Australia | 100.00% | 2024-12-31 |
-| Stago Österreich GmbH | Austria | 100.00% | 2025-12-31 |
-
 These are twelve lines in one parent's standalone filing, not twelve newly created organizations, addresses or establishments. Preserve the page's 20%/general-partner reporting scope; it does not establish an exhaustive Stago group or include indirect interests by inference. The filing does not give local registry identifiers on these rows, so legal-entity merges across other datasets remain evidence-gated. No importer, manufacturing, registration, facility, shipment, exact product or commercial authorization inference.
 
 ## Spanish registry edge and registered-office record
@@ -34,3 +19,5 @@ These are twelve lines in one parent's standalone filing, not twelve newly creat
 | Spanish gazette BORME-A-2016-215-08 | `27e3a34367931406cf5ad9cc51873445be6ea802e1c5c08c0ab61911dd0344a2` |
 
 Each PDF re-fetched byte-for-byte on December 8, 2026 UTC. The Luxembourg ownership table is a scanned page; the rendered page was visually read rather than relying on OCR, which misread several dates and percentages. The [separate consolidated deposit L260360136](https://gd.lu/rcsl/81WdP6) is not merged into the standalone table. Basado en datos de la [Agencia Estatal Boletín Oficial del Estado](https://www.boe.es) for the Spanish register facts. Only names, dated relationships, locators and ownership percentages are recorded here, not a copy of the filing, financial figures, account contents, personal details, or user-facing republication rights. This source-only audit does not change runtime, canonical counts or exports.
+
+**Commercial reuse hold.** The [LBR legal notice](https://lbrcontent.public.lu/en/informations/legal.html) limits reproduction of site information by default to attributed non-commercial use. The [public filing guidance](https://guichet.public.lu/en/entreprises/gestion-juridique-comptabilite/registre-commerce/depots-publications/depot-comptes-annuels.html) confirms public consultation, not a commercial licence. The file is trace metadata, not a grant of reuse rights. Keep the detailed transcription out of the repository and public demo pending clearance or independently reusable evidence.
