@@ -19,6 +19,7 @@ import {ProductRegisterCoverage} from './ProductRegisterCoverage';
 import {ChileStagoAward} from './ChileStagoAward';
 import {KyjovServiceOrder} from './KyjovServiceOrder';
 import {CzechProcurementCases} from './CzechProcurementCases';
+import {BulovkaServiceOrders} from './BulovkaServiceOrders';
 import {CagliariStagoAward} from './CagliariStagoAward';
 import {QuantraQplusLot} from './QuantraQplusLot';
 import {AntiXaRecallComparison} from './AntiXaRecallComparison';
@@ -356,6 +357,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
     <ChileStagoAward route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>
     <KyjovServiceOrder route={route}/>
     <CzechProcurementCases route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>
+    <BulovkaServiceOrders route={route}/>
     <CagliariStagoAward route={route}/>
   </>;
   return <ApplicationShell active={shellPage} sectionHref={sectionHref} contextTitle={shellTitle} scopeTitle={publicWorkspace?'Public research':undefined} filters={!retired&&!publicWorkspace&&!blockedNetwork&&!blockedInvestigation&&release?publishedFilters:undefined} researchWorkspaces={enabledWorkspaces} mainRef={mainNode} onMainClickCapture={onMainClickCapture} onNetworkEntry={planNetworkFocus}>
