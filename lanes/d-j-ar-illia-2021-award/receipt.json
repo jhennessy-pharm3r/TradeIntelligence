@@ -1,0 +1,107 @@
+{
+  "procurement": {
+    "tender": "428-1337-LPU20",
+    "fileAsPrinted": "29024017/GCABA/HQ/20",
+    "hospital": "Hospital Dr. Arturo Umberto Illia",
+    "supplier": "MEDICA TEC S.R.L.",
+    "currency": "ARS",
+    "amountMinor": 133422400
+  },
+  "preliminary": {
+    "event": "Preadjudicación",
+    "actDate": "2021-01-20",
+    "publicationDate": "2021-01-26",
+    "issue": "6044",
+    "printedPages": [
+      208,
+      209
+    ],
+    "source": "https://documentosboletinoficial.buenosaires.gob.ar/publico/20210126.pdf#page=208",
+    "bytes": 3424743,
+    "pdfPages": 224,
+    "sha256": "2d30158a7e5a39c576575d014cbac4413343887f0ac9de682c350c5fdfbd6402",
+    "lines": [
+      [
+        1,
+        3500,
+        10256,
+        35896000
+      ],
+      [
+        2,
+        4800,
+        9890,
+        47472000
+      ],
+      [
+        3,
+        1000,
+        11389,
+        11389000
+      ],
+      [
+        4,
+        2000,
+        12947,
+        25894000
+      ],
+      [
+        5,
+        60,
+        38495,
+        2309700
+      ],
+      [
+        6,
+        60,
+        38495,
+        2309700
+      ],
+      [
+        7,
+        200,
+        20380,
+        4076000
+      ],
+      [
+        8,
+        200,
+        20380,
+        4076000
+      ]
+    ]
+  },
+  "award": {
+    "event": "Final award",
+    "act": "2/HQ/21",
+    "actDate": "2021-02-08",
+    "publicationDate": "2021-02-19",
+    "issue": "6062",
+    "printedPages": [
+      141,
+      142
+    ],
+    "operativePage": 142,
+    "article": 1,
+    "source": "https://documentosboletinoficial.buenosaires.gob.ar/publico/20210219.pdf#page=141",
+    "bytes": 3513616,
+    "pdfPages": 268,
+    "sha256": "93ae65701fcdd788b6625b0557de43de6f7f0067c38d2596d643dfc0abb92f57"
+  },
+  "equipment": {
+    "existingAct": "14/HQ/21",
+    "relatedActDate": "2021-02-04",
+    "existingAnalyzerSerial": "PLUS-15H11414",
+    "recitalPrintedIdentifier": "15H11414",
+    "status": "Same tender and earlier cited loan act; do not count an additional analyzer or price the loan."
+  },
+  "scope": {
+    "retrievedUtc": "2026-12-08",
+    "runtimeAdmission": false,
+    "awardCount": 1,
+    "confirmsOrderIssued": false,
+    "confirmsDelivery": false,
+    "confirmsPayment": false,
+    "confirmsShipment": false
+  }
+}

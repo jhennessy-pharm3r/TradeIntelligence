@@ -1,0 +1,8 @@
+# Buenos Aires: Illia's 2021 hemostasis supply award
+
+This [source receipt](../../lanes/d-j-ar-illia-2021-award/receipt.json) adds two original city gazette documents for **one tender**, `428-1337-LPU20`, file `29024017/GCABA/HQ/20`. The amounts are Argentine pesos. Original document hashes and byte lengths are in the receipt.
+
+- [Preliminary selection, issue 6044, pp. 208–209](https://documentosboletinoficial.buenosaires.gob.ar/publico/20210126.pdf#page=208): the January 20, 2021 record names MEDICA TEC S.R.L. and itemizes eight projected lines for ARS 1,334,224. Published January 26.
+- [Final award 2/HQ/21, issue 6062, pp. 141–142](https://documentosboletinoficial.buenosaires.gob.ar/publico/20210219.pdf#page=141): Article 1 on p. 142 awards those eight lines for the same ARS 1,334,224. Decided February 8 and published February 19. Its recitals cite February 4 equipment decision 14/HQ/21 by exact act and repeat the core serial `15H11414`. This corroborates the [existing Illia analyzer loan evidence](d-j-ar-buenos-aires-tcoag-2026-12-08.md), not another analyzer or award.
+
+All eight preliminary quantity × unit-price calculations and the aggregate reconcile to the award; no line-level product identity is inferred from the pricing notice. This is the price of supplies, not the loaned analyzer. The order was directed to be issued; no order issuance, delivery, payment or shipment is established. The 2018 Illia and 2020 Argerich awards are different tenders. Attributed factual projection only; no source PDF, signatures, or personal data redistributed. Source-only; no app or data-export changes.
