@@ -1,14 +1,20 @@
 # Next phase status — operational resume tracker
 
+## December 8 UTC — Three Bulovka repair and service orders verified live
+
+- [Bulovka #511](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/511) puts three exact Czech Register of Contracts filings in Organization and Product 360 supporting evidence. Open [one repair order](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/organization?q=32657176&country=CZ), search individual filing IDs, or look up the filed model to see its distinct orders. The source lists Bulovka and BIOMEDICA ČS, not Stago as a contracting party. Orders do not establish purchased devices, performed work, payments, installation or shipments. Published findings and exports remain unchanged.
+- Source `f186f0f5e431876e025a21b4a08d58ef873c6d72` passed [main Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47958101737), [stage](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47959695758) and [public Pages](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47959955194). Served HTTPS and all six assets matched manifest `e1a67dc6bd84bf01ab74b556a50c49f885738968347164ce40672bf070e0a6a3`. Each filing alone returned the amount and exact source ahead of the charts; the Max 3 CP product search showed two distinct orders and a wrong-country search hid the case. All four live vector maps rendered with no unexpected requests. Public demo only.
+
+## December 8 UTC — Tarrant County follow-up; Australian records held
+
+- [Tarrant County #512](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/512) covers one hospital board approval for Quantra pricing and service, not a signed contract, spending or installation. Both exact hosted checks and independent review cleared. It is separate from Bulovka and will have its own release checks; it is not part of this live demo update.
+
+- Original access was independently verified for four Australian therapeutic-goods summaries and two exact current/historical company-register pages. No new Australian record was admitted: original access does not confer reuse permission. The [TGA's copyright terms](https://www.tga.gov.au/about-us/using-our-website/copyright) restrict reproduction and commercial use, and a licence covering the exact Australian business-register material was not established. Retain the existing holds and do not reproduce the files or add registered-site, trade or product-scope claims from this check.
+
 ## December 8 UTC — Procurement searches show matching records first
 
 - The [procurement search update #510](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/510) is live in the public demo. An evidence search shows its matching procurement records above the analytics and map. Country-only browsing keeps the prior layout. Live checks covered [Cagliari search](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/organization?q=BA2917C74B&country=IT), Brno, Kyjov and Chile, plus a Czechia country browse and a wrong-country exclusion. Search, maps, published findings and exports use the same records as before.
 - Exact source `16954ac988576c5f59614286ab05cf0362fe85c3` passed [main Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47954309622), [staging](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47955653111) and [public Pages](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47955942746). The HTTPS root and all six assets matched independently verified manifest `65670790f336f4826eded56be42cd471ec92e8f57e0e1716f561f60d016600cd`; all four live vector witnesses rendered with no unexpected requests. Public demo only.
-
-## December 8 UTC — Bulovka follow-up in review; Australian records held
-
-- [Bulovka #511](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/511) is a separate draft adding three independently verified Czech repair or service order sources. The source metadata identifies two model labels and three filing IDs, not device count or a Stago contracting relationship. Local build and offline source checks passed; exact hosted browser tests and independent review remain release gates. This draft is not part of the current Pages release.
-- Original access was independently verified for four Australian therapeutic-goods summaries and two exact current/historical company-register pages. No new Australian record was admitted: original access does not confer reuse permission. The [TGA's copyright terms](https://www.tga.gov.au/about-us/using-our-website/copyright) restrict reproduction and commercial use, and a licence covering the exact Australian business-register material was not established. Retain the existing holds and do not reproduce the files or add registered-site, trade or product-scope claims from this check.
 
 ## December 8 UTC — Cagliari hospital award reader verified live
 

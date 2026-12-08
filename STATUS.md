@@ -1,5 +1,10 @@
 # Current status — 2026-12-03 commercial integration
 
+## December 8 UTC — Three Bulovka repair and service orders verified live
+
+- [Bulovka #511](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/511) puts three exact Czech Register of Contracts filings in Organization and Product 360 supporting evidence. Open [one repair order](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/organization?q=32657176&country=CZ), search individual filing IDs, or look up the filed model to see its distinct orders. The source lists Bulovka and BIOMEDICA ČS, not Stago as a contracting party. Orders do not establish purchased devices, performed work, payments, installation or shipments. Published findings and exports remain unchanged.
+- Source `f186f0f5e431876e025a21b4a08d58ef873c6d72` passed [main Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47958101737), [stage](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47959695758) and [public Pages](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47959955194). Served HTTPS and all six assets matched manifest `e1a67dc6bd84bf01ab74b556a50c49f885738968347164ce40672bf070e0a6a3`. Each filing alone returned the amount and exact source ahead of the charts; the Max 3 CP product search showed two distinct orders and a wrong-country search hid the case. All four live vector maps rendered with no unexpected requests. Public demo only.
+
 ## December 8 UTC — Procurement searches show matching records first
 
 - The [procurement search update #510](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/510) is live in the public demo. An evidence search shows its matching procurement records above the analytics and map. Country-only browsing keeps the prior layout. Live checks covered [Cagliari search](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/organization?q=BA2917C74B&country=IT), Brno, Kyjov and Chile, plus a Czechia country browse and a wrong-country exclusion. Search, maps, published findings and exports use the same records as before.
