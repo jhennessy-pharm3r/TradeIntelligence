@@ -1,0 +1,252 @@
+{
+  "capture_date_utc": "2026-12-08",
+  "repeat_count": 2,
+  "runtime_admission": false,
+  "sources": [
+    {
+      "file": "100105.pdf",
+      "url": "https://www.boe.es/borme/dias/2011/03/04/pdfs/BORME-A-2011-44-28.pdf",
+      "bytes": 550222,
+      "sha256": "1b62ba9a6c1be374fbf2f20ec4c9c310222ddd3d5db20d76a157e93d79495568",
+      "notices": [
+        {
+          "number": 100105,
+          "pdf_page": 11,
+          "printed_page": 12162,
+          "company": "COLMAN BUSINESS SL",
+          "sheet": "H M 514067",
+          "entry": 1,
+          "recorded_as_printed": "22.02.11",
+          "facts": [
+            "9.02.11",
+            "GOLDEN LAW SL"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "181067.pdf",
+      "url": "https://www.boe.es/borme/dias/2011/04/26/pdfs/BORME-A-2011-79-28.pdf",
+      "bytes": 556334,
+      "sha256": "14d2c0971f5a307bdfe0b4c8ce90ad5b4bcb6b4fffe45aca0ba729d946ef24eb",
+      "notices": [
+        {
+          "number": 181067,
+          "pdf_page": 9,
+          "continues_on_pdf_page": 10,
+          "continues_on_printed_page": 21720,
+          "printed_page": 21719,
+          "company": "COLMAN BUSINESS SL",
+          "sheet": "H M 514067",
+          "entry": 2,
+          "recorded_as_printed": "12.04.11",
+          "facts": [
+            "STAGO INTERNATIONAL SAS",
+            "Cambio de domicilio social",
+            "Cambio de objeto social"
+          ]
+        },
+        {
+          "number": 181068,
+          "pdf_page": 10,
+          "printed_page": 21720,
+          "company": "COLMAN BUSINESS SL",
+          "sheet": "H M 514067",
+          "entry": 3,
+          "recorded_as_printed": "12.04.11",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "file": "277733.pdf",
+      "url": "https://www.boe.es/borme/dias/2011/06/30/pdfs/BORME-A-2011-124-28.pdf",
+      "bytes": 482173,
+      "sha256": "697815de9beb4759be45fde27d12cd75017b53834374e29bb3564457b68ca30d",
+      "notices": [
+        {
+          "number": 277733,
+          "pdf_page": 32,
+          "printed_page": 33154,
+          "company": "COLMAN BUSINESS SL",
+          "sheet": "H M 514067",
+          "entry": 4,
+          "recorded_as_printed": "20.06.11",
+          "facts": [
+            "Cambio de denominación social. DIAGNOSTICA STAGO SL.",
+            "Consejo de administración"
+          ]
+        },
+        {
+          "number": 277734,
+          "pdf_page": 32,
+          "printed_page": 33154,
+          "company": "DIAGNOSTICA STAGO SL",
+          "sheet": "H M 514067",
+          "entry": 5,
+          "recorded_as_printed": "20.06.11",
+          "facts": [
+            "Nombramientos.",
+            "Apoderado:"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "207832.pdf",
+      "url": "https://www.boe.es/borme/dias/2025/05/09/pdfs/BORME-A-2025-87-08.pdf",
+      "bytes": 1223550,
+      "sha256": "5cc3b33aa37e3491b356e50ba1d9e9fc42a2eaa1fc1993d7086b992761f45e8a",
+      "notices": [
+        {
+          "number": 207832,
+          "pdf_page": 49,
+          "printed_page": 21548,
+          "company": "DIAGNOSTICA STAGO SL",
+          "sheet": "H B 414823",
+          "entry": 50,
+          "recorded_as_printed": "2.05.25",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "file": "rights.html",
+      "url": "https://www.boe.es/informacion/aviso_legal/index.php?lang=es",
+      "bytes": 36293,
+      "sha256": "744fcb66dc62e4d438e4b406d3e2efd829f74b855f8a685d1f6bf90e31429989",
+      "notices": []
+    },
+    {
+      "file": "300580.pdf",
+      "url": "https://www.boe.es/borme/dias/2011/07/18/pdfs/BORME-A-2011-136-28.pdf",
+      "bytes": 437754,
+      "sha256": "d952530b647ec08aff394d6d1ae570552af04397b04c92ba2941e19186fe3699",
+      "notices": [
+        {
+          "number": 300580,
+          "pdf_page": 20,
+          "printed_page": 36414,
+          "company": "DIAGNOSTICA STAGO SL",
+          "sheet": "H M 514067",
+          "entry": 6,
+          "recorded_as_printed": "7.07.11",
+          "facts": [
+            "Nombramientos.",
+            "Apoderado:"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "357432.pdf",
+      "url": "https://www.boe.es/borme/dias/2011/08/31/pdfs/BORME-A-2011-166-28.pdf",
+      "bytes": 345511,
+      "sha256": "221c72b1ca7a1eec7a6610e785b4bdc828b8d26bf02d8a8f7f7dcabafb7ac125",
+      "notices": [
+        {
+          "number": 357432,
+          "pdf_page": 3,
+          "printed_page": 45508,
+          "company": "DIAGNOSTICA STAGO SL",
+          "sheet": "H M 514067",
+          "entry": 7,
+          "recorded_as_printed": "10.08.11",
+          "facts": [
+            "Nombramientos.",
+            "Apo.Sol.:"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "375286.pdf",
+      "url": "https://www.boe.es/borme/dias/2011/09/19/pdfs/BORME-A-2011-178-28.pdf",
+      "bytes": 429435,
+      "sha256": "3d980b166fc884145d71f5c93a31757ce171574dd61fc99f33332ccbf61b354f",
+      "notices": [
+        {
+          "number": 375286,
+          "pdf_page": 7,
+          "printed_page": 49895,
+          "company": "DIAGNOSTICA STAGO SL",
+          "sheet": "H M 514067",
+          "entry": 8,
+          "recorded_as_printed": "5.09.11",
+          "facts": [
+            "Nombramientos.",
+            "Apoderado:"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "384895.pdf",
+      "url": "https://www.boe.es/borme/dias/2011/09/26/pdfs/BORME-A-2011-183-28.pdf",
+      "bytes": 441910,
+      "sha256": "cd903668404da17c09ae9a9221e535fb02c40eda120c884e8cbf61c1c704b3ec",
+      "notices": [
+        {
+          "number": 384895,
+          "pdf_page": 11,
+          "printed_page": 51930,
+          "company": "DIAGNOSTICA STAGO SL",
+          "sheet": "H M 514067",
+          "entry": 9,
+          "recorded_as_printed": "14.09.11",
+          "facts": [
+            "Nombramientos.",
+            "Apoderado:"
+          ]
+        }
+      ]
+    }
+  ],
+  "additional_madrid_representative_entries": [
+    {
+      "id": "277734",
+      "entry": 5,
+      "recorded": "2011-06-20",
+      "published": "2011-06-30",
+      "page": 32,
+      "printed": 33154,
+      "href": "https://www.boe.es/borme/dias/2011/06/30/pdfs/BORME-A-2011-124-28.pdf#page=32"
+    },
+    {
+      "id": "300580",
+      "entry": 6,
+      "recorded": "2011-07-07",
+      "published": "2011-07-18",
+      "page": 20,
+      "printed": 36414,
+      "href": "https://www.boe.es/borme/dias/2011/07/18/pdfs/BORME-A-2011-136-28.pdf#page=20"
+    },
+    {
+      "id": "357432",
+      "entry": 7,
+      "recorded": "2011-08-10",
+      "published": "2011-08-31",
+      "page": 3,
+      "printed": 45508,
+      "href": "https://www.boe.es/borme/dias/2011/08/31/pdfs/BORME-A-2011-166-28.pdf#page=3"
+    },
+    {
+      "id": "375286",
+      "entry": 8,
+      "recorded": "2011-09-05",
+      "published": "2011-09-19",
+      "page": 7,
+      "printed": 49895,
+      "href": "https://www.boe.es/borme/dias/2011/09/19/pdfs/BORME-A-2011-178-28.pdf#page=7"
+    },
+    {
+      "id": "384895",
+      "entry": 9,
+      "recorded": "2011-09-14",
+      "published": "2011-09-26",
+      "page": 11,
+      "printed": 51930,
+      "href": "https://www.boe.es/borme/dias/2011/09/26/pdfs/BORME-A-2011-183-28.pdf#page=11"
+    }
+  ]
+}
