@@ -1,6 +1,6 @@
 import {useLayoutEffect,useRef,useState} from 'react';
 import {routeHref,type Route} from './model';
-import {selectTaiwanLicenceCohort,taiwanLicenceReceipt} from './taiwan-licence-cohort';
+import {publishedTaiwanUdiPairs,selectTaiwanLicenceCohort,taiwanLicenceReceipt} from './taiwan-licence-cohort';
 
 const size=10;
 const dated=(s:string)=>s?<time dateTime={s.replaceAll('/','-')}>{s}</time>:'Not filled in';
@@ -18,7 +18,7 @@ export function TaiwanLicenceCohort({route}:{route:Route}){
  return <section aria-labelledby="tw-licence-cohort-title">
   <h3 id="tw-licence-cohort-title">Taiwan FDA: Stago licence and device snapshot</h3>
   <p>On <time dateTime={capturedOn}>{capturedOn}</time>, two exact Diagnostica Stago manufacturer names matched <strong>{summary.licenceKeys} licences</strong> across {summary.registerRows} register rows. The six licences in the older instrument archive are already included, not six more.</p>
-  <p>The separate Taiwan UDI snapshot matched <strong>{summary.udiPairs} licence–device identifier pairs</strong> across {summary.linkedLicenceKeys} licences. A missing match for the other {summary.unlinkedLicenceKeys} does not mean a device has no identifier.</p>
+  <p>The source audit matched {summary.udiPairs} licence–device identifier pairs. This reader shows <strong>{publishedTaiwanUdiPairs} reviewed pairs</strong> across {summary.linkedLicenceKeys} licences; two related supply references stay in the source audit. No exact link in this snapshot for the other {summary.unlinkedLicenceKeys} licences does not mean they have no device identifier.</p>
   <p>The register shows cancellation for {summary.cancelled} licences. Of the {summary.cancellationBlank} with no cancellation value, {summary.blankAndDateNotPast} print an expiry on or after the snapshot date and {summary.cancellationBlank-summary.blankAndDateNotPast} print an earlier expiry. These are recorded fields, not a determination of current authorization. These records do not prove stock, imports, or actual manufacturing locations.</p>
   <p>Search by printed licence ID with its full prefix, product name, exact model or device identifier. This is a dated sample of the two named manufacturers, not a full group portfolio.</p>
   {records.length>0?<p role="status">Showing {Math.min(limit,records.length)} of {records.length} {route.q?'matching':'reviewed'} {records.length===1?'licence':'licences'}.</p>:<p role="status">No selected licence matches this search. This does not establish absence from the register.</p>}

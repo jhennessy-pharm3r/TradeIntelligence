@@ -11,6 +11,7 @@ for(const width of [320,1440]) test('Taiwan Product 360 snapshot and older reade
  await page.getByRole('link',{name:'Browse 60 licences in the newer Taiwan snapshot'}).press('Enter');
  await expect(archive).toHaveCount(0);
  await expect(snapshot.getByRole('status')).toHaveText('Showing 10 of 60 reviewed licences.');
+ await expect(snapshot).toContainText('82 reviewed pairs');
  await expect(snapshot).toContainText('41 print an expiry on or after the snapshot date and 4 print an earlier expiry');
  await snapshot.getByRole('button',{name:'Show 10 more licences'}).press('Enter');
  await expect(snapshot.getByRole('status')).toHaveText('Showing 20 of 60 reviewed licences.');

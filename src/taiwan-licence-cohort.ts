@@ -1,9 +1,10 @@
-import capture from '../lanes/tw-stago-licence-tudid-20261208/source-projection.json' with {type:'json'};
+import capture from './tw-licence-runtime.json' with {type:'json'};
 import receipt from '../lanes/tw-stago-licence-tudid-20261208/receipt.json' with {type:'json'};
 
 type RegisterRow=typeof capture.registry[number];
 type DeviceRow=typeof capture.products[number];
 export const taiwanLicenceReceipt=receipt;
+export const publishedTaiwanUdiPairs=capture.products.length;
 
 function groupByLicence<T extends {licence:string}>(rows:readonly T[]){
  const by=new Map<string,T[]>();
