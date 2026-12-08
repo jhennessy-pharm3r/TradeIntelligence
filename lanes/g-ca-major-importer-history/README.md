@@ -24,4 +24,6 @@ Source: Innovation, Science and Economic Development Canada, Canadian Importers 
 python -B lanes/g-ca-major-importer-history/replay-history.py ORIGINALS --check
 ```
 
+A [supplementary name screen](alternate-name-screen.md) rejects the Québec company AGRO-BIO CONTROLE INC as a match for the French Stago subsidiary. It admits no additional Stago listings.
+
 Source-only. This does not change application exports, findings, maps or shipment counts.

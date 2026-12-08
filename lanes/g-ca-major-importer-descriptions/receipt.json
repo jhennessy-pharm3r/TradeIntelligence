@@ -1,0 +1,810 @@
+[
+  {
+    "year": 2012,
+    "width": 10,
+    "file": "2012-hs10description.csv",
+    "resource": "9b82fd80-d1e2-4be4-bd1b-13c814c2bd89",
+    "worksheet": null,
+    "publisherRows": 39391,
+    "labels": [
+      {
+        "code": "9027300090",
+        "filedEnglishDescription": "Spectrometers and spectrographs using optical radiations (UV,visible,IR),nes",
+        "originalRow": 37596
+      },
+      {
+        "code": "9027900000",
+        "filedEnglishDescription": "Microto; Pts app f phys/chem anlys,meas/chk visc/poro/etc or qty heat/snd/light",
+        "originalRow": 37652
+      }
+    ],
+    "availability": "parsed",
+    "unmatched": []
+  },
+  {
+    "year": 2012,
+    "width": 6,
+    "file": "2012-hs6description.csv",
+    "resource": "f89e29de-d5cc-42fa-a943-baf2dcb82366",
+    "worksheet": null,
+    "publisherRows": 5120,
+    "labels": [
+      {
+        "code": "382000",
+        "filedEnglishDescription": "Anti-Freezing Preparations and prepared De-Icing Fluids",
+        "originalRow": 1745
+      },
+      {
+        "code": "382200",
+        "filedEnglishDescription": "Composite Diagnostic or Laboratory Reagents, nes (excl. Those From Blood, antisera and Microbes)",
+        "originalRow": 1747
+      },
+      {
+        "code": "392690",
+        "filedEnglishDescription": "Articles of Plastics, nes & art of other  Materials of Hds 39.01 To 39.14, nes",
+        "originalRow": 1902
+      },
+      {
+        "code": "902730",
+        "filedEnglishDescription": "Spectrometers, Spectrophotometers and Spectrographs using Optical Radiations (Uv, Visible, Ir)",
+        "originalRow": 4878
+      },
+      {
+        "code": "902780",
+        "filedEnglishDescription": "Instruments and Apparatus for Physical  or Chemical analysis, nes",
+        "originalRow": 4880
+      },
+      {
+        "code": "902790",
+        "filedEnglishDescription": "Microtomes; Parts and accessories of instruments and Apparatus for Physical or Chemical analysis",
+        "originalRow": 4881
+      }
+    ],
+    "availability": "parsed",
+    "unmatched": []
+  },
+  {
+    "year": 2013,
+    "width": 10,
+    "file": "2013-hs10description.csv",
+    "resource": "df90d7a2-eb2b-48c3-a315-7c6c666cc8db",
+    "worksheet": null,
+    "publisherRows": 39391,
+    "labels": [
+      {
+        "code": "9027300090",
+        "filedEnglishDescription": "Spectrometers and spectrographs using optical radiations (UV,visible,IR),nes",
+        "originalRow": 37596
+      },
+      {
+        "code": "9027900000",
+        "filedEnglishDescription": "Microto; Pts app f phys/chem anlys,meas/chk visc/poro/etc or qty heat/snd/light",
+        "originalRow": 37652
+      }
+    ],
+    "availability": "parsed",
+    "unmatched": []
+  },
+  {
+    "year": 2013,
+    "width": 6,
+    "file": "2013-hs6description.csv",
+    "resource": "db011556-dada-4199-aeda-7c4ca7df2b9b",
+    "worksheet": null,
+    "publisherRows": 5121,
+    "labels": [
+      {
+        "code": "382200",
+        "filedEnglishDescription": "Composite Diagnostic Or Laboratory Reagents, Nes (Excl Those From Blood, Antisera And Microbes)",
+        "originalRow": 1744
+      },
+      {
+        "code": "392690",
+        "filedEnglishDescription": "Articles Of Plastics, Nes & Art Of Other  Materials Of Hds 39.01 To 39.14, Nes",
+        "originalRow": 1902
+      },
+      {
+        "code": "902730",
+        "filedEnglishDescription": "Spectrometers, Spectrophotometers And Spectrographs Using Optical Radiations (Uv, Visible, Ir)",
+        "originalRow": 4880
+      },
+      {
+        "code": "902790",
+        "filedEnglishDescription": "Microtomes; Parts And Accessories Of Instruments And Apparatus For Physical Or Chemical Analysis",
+        "originalRow": 4883
+      }
+    ],
+    "availability": "parsed",
+    "unmatched": []
+  },
+  {
+    "year": 2014,
+    "width": 10,
+    "file": "2014-hs10description.csv",
+    "resource": "c3b10e43-686d-4d3d-b6bf-88ae1b9eef16",
+    "worksheet": null,
+    "publisherRows": 39391,
+    "labels": [
+      {
+        "code": "9027300090",
+        "filedEnglishDescription": "Spectrometers and spectrographs using optical radiations (UV,visible,IR),nes",
+        "originalRow": 37596
+      },
+      {
+        "code": "9027900000",
+        "filedEnglishDescription": "Microto; Pts app f phys/chem anlys,meas/chk visc/poro/etc or qty heat/snd/light",
+        "originalRow": 37652
+      }
+    ],
+    "availability": "parsed",
+    "unmatched": []
+  },
+  {
+    "year": 2014,
+    "width": 6,
+    "file": "2014-hs6description.csv",
+    "resource": "42190493-83e4-40d4-987e-a5f08464217e",
+    "worksheet": null,
+    "publisherRows": 5120,
+    "labels": [
+      {
+        "code": "382200",
+        "filedEnglishDescription": "Composite Diagnostic Or Laboratory Reagents, Nes (Excl Those From Blood, Antisera And Microbes)",
+        "originalRow": 1747
+      },
+      {
+        "code": "392690",
+        "filedEnglishDescription": "Articles Of Plastics, Nes & Art Of Other  Materials Of Hds 39.01 To 39.14, Nes",
+        "originalRow": 1904
+      },
+      {
+        "code": "902730",
+        "filedEnglishDescription": "Spectrometers, Spectrophotometers And Spectrographs Using Optical Radiations (Uv, Visible, Ir)",
+        "originalRow": 4880
+      },
+      {
+        "code": "902790",
+        "filedEnglishDescription": "Microtomes; Parts And Accessories Of Instruments And Apparatus For Physical Or Chemical Analysis",
+        "originalRow": 4883
+      }
+    ],
+    "availability": "parsed",
+    "unmatched": []
+  },
+  {
+    "year": 2015,
+    "width": 10,
+    "file": "2015-hs10description.csv",
+    "resource": "c55e5b22-8b50-493d-b4ac-76d1c6457a16",
+    "worksheet": null,
+    "publisherRows": 12515,
+    "labels": [
+      {
+        "code": "9027300090",
+        "filedEnglishDescription": "Spectrometers and spectrographs using optical radiations (",
+        "originalRow": 11841
+      },
+      {
+        "code": "9027900000",
+        "filedEnglishDescription": "Microto; pts app f phys/chem anlys,meas/chk visc/poro/etc",
+        "originalRow": 11862
+      }
+    ],
+    "availability": "parsed",
+    "unmatched": []
+  },
+  {
+    "year": 2015,
+    "width": 6,
+    "file": "2015-hs6description.csv",
+    "resource": "3a7b11d2-73e4-4764-aeb9-157dfa192ed4",
+    "worksheet": null,
+    "publisherRows": 5121,
+    "labels": [
+      {
+        "code": "382200",
+        "filedEnglishDescription": "Composite Diagnostic Or Laboratory Reagents, Nes (Excl Those From Blood, Antisera And Microbes)",
+        "originalRow": 1744
+      },
+      {
+        "code": "392690",
+        "filedEnglishDescription": "Articles Of Plastics, Nes & Art Of Other  Materials Of Hds 39.01 To 39.14, Nes",
+        "originalRow": 1902
+      },
+      {
+        "code": "902790",
+        "filedEnglishDescription": "Microtomes; Parts And Accessories Of Instruments And Apparatus For Physical Or Chemical Analysis",
+        "originalRow": 4883
+      }
+    ],
+    "availability": "parsed",
+    "unmatched": []
+  },
+  {
+    "year": 2016,
+    "width": 10,
+    "file": "2016-hs10description.csv",
+    "resource": "c3d5f582-3119-494d-8ff2-d2509123817c",
+    "worksheet": null,
+    "publisherRows": 12515,
+    "labels": [
+      {
+        "code": "9027300090",
+        "filedEnglishDescription": "Spectrometers and spectrographs using optical radiations (",
+        "originalRow": 11841
+      },
+      {
+        "code": "9027900000",
+        "filedEnglishDescription": "Microto; pts app f phys/chem anlys,meas/chk visc/poro/etc",
+        "originalRow": 11862
+      }
+    ],
+    "availability": "parsed",
+    "unmatched": []
+  },
+  {
+    "year": 2016,
+    "width": 6,
+    "file": "2016-hs6description.csv",
+    "resource": "7c515ae6-2d82-465b-9471-bf37560d9675",
+    "worksheet": null,
+    "publisherRows": 5121,
+    "labels": [
+      {
+        "code": "382200",
+        "filedEnglishDescription": "Composite Diagnostic Or Laboratory Reagents, Nes (Excl Those From Blood, Antisera And Microbes)",
+        "originalRow": 1744
+      },
+      {
+        "code": "392690",
+        "filedEnglishDescription": "Articles Of Plastics, Nes & Art Of Other  Materials Of Hds 39.01 To 39.14, Nes",
+        "originalRow": 1902
+      },
+      {
+        "code": "902730",
+        "filedEnglishDescription": "Spectrometers, Spectrophotometers And Spectrographs Using Optical Radiations (Uv, Visible, Ir)",
+        "originalRow": 4880
+      },
+      {
+        "code": "902790",
+        "filedEnglishDescription": "Microtomes; Parts And Accessories Of Instruments And Apparatus For Physical Or Chemical Analysis",
+        "originalRow": 4883
+      },
+      {
+        "code": "903300",
+        "filedEnglishDescription": "Parts And Accessories For Machines, Appliances, Instruments Or Apparatus Nes",
+        "originalRow": 4913
+      }
+    ],
+    "availability": "parsed",
+    "unmatched": []
+  },
+  {
+    "year": 2017,
+    "width": 10,
+    "file": "2017-hs10description.csv",
+    "resource": "250c2231-7e98-43b8-befe-743695bfae83",
+    "worksheet": null,
+    "publisherRows": 12515,
+    "labels": [
+      {
+        "code": "9027300090",
+        "filedEnglishDescription": "Spectrometers and spectrographs using optical radiations (",
+        "originalRow": 11841
+      },
+      {
+        "code": "9027900000",
+        "filedEnglishDescription": "Microto; pts app f phys/chem anlys,meas/chk visc/poro/etc",
+        "originalRow": 11862
+      }
+    ],
+    "availability": "parsed",
+    "unmatched": []
+  },
+  {
+    "year": 2017,
+    "width": 6,
+    "file": "2017-hs6description.csv",
+    "resource": "87c5b104-4cc4-4699-8093-e3871e2facf4",
+    "worksheet": null,
+    "publisherRows": 4886,
+    "labels": [
+      {
+        "code": "382200",
+        "filedEnglishDescription": "Composite Diagnostic or Laboratory Reagents, Nes (Excl Those from Blood, Antisera and Microbes)",
+        "originalRow": 1509
+      },
+      {
+        "code": "392690",
+        "filedEnglishDescription": "Articles of Plastics, Nes & Art of Other  Materials of Hds 39.01 To 39.14, Nes",
+        "originalRow": 1667
+      },
+      {
+        "code": "902730",
+        "filedEnglishDescription": "Spectrometers, Spectrophotometers and Spectrographs Using Optical Radiations (Uv, Visible, Ir)",
+        "originalRow": 4645
+      },
+      {
+        "code": "902790",
+        "filedEnglishDescription": "Microtomes; Parts and Accessories of Instruments and Apparatus For Physical or Chemical Analysis",
+        "originalRow": 4648
+      }
+    ],
+    "availability": "parsed",
+    "unmatched": []
+  },
+  {
+    "year": 2018,
+    "width": 10,
+    "file": "2018-hs10description.xlsx",
+    "resource": "10cba037-946a-4655-9b3c-a85efcee2ab2",
+    "worksheet": "HS10_DESCRIPTION2018",
+    "publisherRows": 10667,
+    "labels": [
+      {
+        "code": "9027300090",
+        "filedEnglishDescription": "Spectrometers and spectrographs using optical radiations (UV, visible, IR)",
+        "originalRow": 9997
+      },
+      {
+        "code": "9027900000",
+        "filedEnglishDescription": "Microtomes; parts & accessories of inst & app for physical/chemical analysis,nes",
+        "originalRow": 10010
+      }
+    ],
+    "availability": "parsed",
+    "unmatched": []
+  },
+  {
+    "year": 2018,
+    "width": 6,
+    "file": "2018-hs6description.xlsx",
+    "resource": "8703c972-1bbb-4b96-a9d6-1fe9d5c5a3e2",
+    "worksheet": "HS6_DESCRIPTION2018",
+    "publisherRows": 5328,
+    "labels": [
+      {
+        "code": "382200",
+        "filedEnglishDescription": "Composite diagnostic or laboratory reagents, nes,o/t those of No 30.02 or 30.06",
+        "originalRow": 1883
+      },
+      {
+        "code": "392690",
+        "filedEnglishDescription": "Articles of plastics, nes and articles of other materials of Nos 39.01 to 39.14",
+        "originalRow": 2050
+      },
+      {
+        "code": "902730",
+        "filedEnglishDescription": "Spectrometers, spectrophotometers and spectrographs using optical radiations",
+        "originalRow": 5070
+      },
+      {
+        "code": "902790",
+        "filedEnglishDescription": "Microtomes; parts & accessories of inst & app for physical/chemical analysis,nes",
+        "originalRow": 5073
+      },
+      {
+        "code": "903300",
+        "filedEnglishDescription": "Parts & accessories,f mach/appliances/instruments/apparatus of Chapter 90, nes",
+        "originalRow": 5103
+      }
+    ],
+    "availability": "parsed",
+    "unmatched": []
+  },
+  {
+    "year": 2019,
+    "width": 10,
+    "file": "2019-hs10description.csv",
+    "resource": "1d12079c-ae9b-49f1-bd65-56a5dc984673",
+    "worksheet": null,
+    "publisherRows": 10667,
+    "labels": [
+      {
+        "code": "9027300090",
+        "filedEnglishDescription": "Spectrometers and spectrographs using optical radiations (UV, visible, IR)",
+        "originalRow": 9997
+      },
+      {
+        "code": "9027900000",
+        "filedEnglishDescription": "Microtomes; parts & accessories of inst & app for physical/chemical analysis,nes",
+        "originalRow": 10010
+      }
+    ],
+    "availability": "parsed",
+    "unmatched": []
+  },
+  {
+    "year": 2019,
+    "width": 6,
+    "file": "2019-hs6description.csv",
+    "resource": "275dcb82-8bc3-4e43-8fa2-101de40e5f71",
+    "worksheet": null,
+    "publisherRows": 5328,
+    "labels": [
+      {
+        "code": "382200",
+        "filedEnglishDescription": "Composite diagnostic or laboratory reagents, nes,o/t those of No 30.02 or 30.06",
+        "originalRow": 1883
+      },
+      {
+        "code": "392690",
+        "filedEnglishDescription": "Articles of plastics, nes and articles of other materials of Nos 39.01 to 39.14",
+        "originalRow": 2050
+      },
+      {
+        "code": "847170",
+        "filedEnglishDescription": "Storage units",
+        "originalRow": 4464
+      },
+      {
+        "code": "902730",
+        "filedEnglishDescription": "Spectrometers, spectrophotometers and spectrographs using optical radiations",
+        "originalRow": 5070
+      },
+      {
+        "code": "902790",
+        "filedEnglishDescription": "Microtomes; parts & accessories of inst & app for physical/chemical analysis,nes",
+        "originalRow": 5073
+      }
+    ],
+    "availability": "parsed",
+    "unmatched": []
+  },
+  {
+    "year": 2020,
+    "width": 10,
+    "file": "2020-hs10description.csv",
+    "resource": "b7f8285f-8402-4b14-acec-2536d4dc491c",
+    "worksheet": null,
+    "publisherRows": 10667,
+    "labels": [
+      {
+        "code": "9027300090",
+        "filedEnglishDescription": "Spectrometers and spectrographs using optical radiations (UV, visible, IR)",
+        "originalRow": 9997
+      },
+      {
+        "code": "9027500090",
+        "filedEnglishDescription": "Inst & apparatus,using optical radiations (UV,visible,IR),o/t thermal/chem,nes",
+        "originalRow": 10000
+      },
+      {
+        "code": "9027900000",
+        "filedEnglishDescription": "Microtomes; parts & accessories of inst & app for physical/chemical analysis,nes",
+        "originalRow": 10010
+      },
+      {
+        "code": "9033000000",
+        "filedEnglishDescription": "Parts & accessories,f mach/appliances/instruments/apparatus of Chapter 90, nes",
+        "originalRow": 10060
+      }
+    ],
+    "availability": "parsed",
+    "unmatched": [
+      "9027800090"
+    ]
+  },
+  {
+    "year": 2020,
+    "width": 6,
+    "file": "2020-hs6description.csv",
+    "resource": "7172d802-007d-4249-a37a-50b7630dae7a",
+    "worksheet": null,
+    "publisherRows": 5328,
+    "labels": [
+      {
+        "code": "392690",
+        "filedEnglishDescription": "Articles of plastics, nes and articles of other materials of Nos 39.01 to 39.14",
+        "originalRow": 2050
+      },
+      {
+        "code": "902730",
+        "filedEnglishDescription": "Spectrometers, spectrophotometers and spectrographs using optical radiations",
+        "originalRow": 5070
+      },
+      {
+        "code": "902750",
+        "filedEnglishDescription": "Instruments and apparatus, using optical radiations (UV, visible, IR), nes",
+        "originalRow": 5071
+      },
+      {
+        "code": "902780",
+        "filedEnglishDescription": "Instruments and apparatus for physical or chemical analysis, nes",
+        "originalRow": 5072
+      },
+      {
+        "code": "902790",
+        "filedEnglishDescription": "Microtomes; parts & accessories of inst & app for physical/chemical analysis,nes",
+        "originalRow": 5073
+      },
+      {
+        "code": "903300",
+        "filedEnglishDescription": "Parts & accessories,f mach/appliances/instruments/apparatus of Chapter 90, nes",
+        "originalRow": 5103
+      }
+    ],
+    "availability": "parsed",
+    "unmatched": []
+  },
+  {
+    "year": 2021,
+    "width": 10,
+    "file": "2021-hs10description.csv",
+    "resource": "cfcffb6a-adb9-42ae-9308-ca52a8d29888",
+    "worksheet": null,
+    "publisherRows": 10667,
+    "labels": [
+      {
+        "code": "9027500090",
+        "filedEnglishDescription": "Inst & apparatus,using optical radiations (UV,visible,IR),o/t thermal/chem,nes",
+        "originalRow": 10000
+      },
+      {
+        "code": "9027900000",
+        "filedEnglishDescription": "Microtomes; parts & accessories of inst & app for physical/chemical analysis,nes",
+        "originalRow": 10010
+      },
+      {
+        "code": "9033000000",
+        "filedEnglishDescription": "Parts & accessories,f mach/appliances/instruments/apparatus of Chapter 90, nes",
+        "originalRow": 10060
+      }
+    ],
+    "availability": "parsed",
+    "unmatched": [
+      "9027800090"
+    ]
+  },
+  {
+    "year": 2021,
+    "width": 6,
+    "file": "2021-hs6description.csv",
+    "resource": "ade22569-0012-49e2-aa1a-4108e285f221",
+    "worksheet": null,
+    "publisherRows": 5328,
+    "labels": [
+      {
+        "code": "382200",
+        "filedEnglishDescription": "Composite diagnostic or laboratory reagents, nes,o/t those of No 30.02 or 30.06",
+        "originalRow": 1883
+      },
+      {
+        "code": "392690",
+        "filedEnglishDescription": "Articles of plastics, nes and articles of other materials of Nos 39.01 to 39.14",
+        "originalRow": 2050
+      },
+      {
+        "code": "902730",
+        "filedEnglishDescription": "Spectrometers, spectrophotometers and spectrographs using optical radiations",
+        "originalRow": 5070
+      },
+      {
+        "code": "902780",
+        "filedEnglishDescription": "Instruments and apparatus for physical or chemical analysis, nes",
+        "originalRow": 5072
+      },
+      {
+        "code": "902790",
+        "filedEnglishDescription": "Microtomes; parts & accessories of inst & app for physical/chemical analysis,nes",
+        "originalRow": 5073
+      },
+      {
+        "code": "903300",
+        "filedEnglishDescription": "Parts & accessories,f mach/appliances/instruments/apparatus of Chapter 90, nes",
+        "originalRow": 5103
+      }
+    ],
+    "availability": "parsed",
+    "unmatched": []
+  },
+  {
+    "year": 2022,
+    "width": 10,
+    "file": "2022-hs10description.csv",
+    "resource": "227f18b7-a68e-4896-9043-94f62a3498a0",
+    "worksheet": null,
+    "publisherRows": 10852,
+    "labels": [
+      {
+        "code": "8501100029",
+        "filedEnglishDescription": "Electric motors, AC/DC, of an output 18.65 W or more but less than 37.5 W, nes",
+        "originalRow": 8955
+      },
+      {
+        "code": "9027500090",
+        "filedEnglishDescription": "Inst & apparatus,using optical radiations (UV,visible,IR),o/t thermal/chem,nes",
+        "originalRow": 10175
+      },
+      {
+        "code": "9027900000",
+        "filedEnglishDescription": "Microtomes; parts & accessories of inst & app for physical/chemical analysis,nes",
+        "originalRow": 10180
+      },
+      {
+        "code": "9033000000",
+        "filedEnglishDescription": "Parts & accessories,for mach/appliances/instruments/apparatus of Chapter 90, nes",
+        "originalRow": 10229
+      }
+    ],
+    "availability": "parsed",
+    "unmatched": []
+  },
+  {
+    "year": 2022,
+    "width": 6,
+    "file": "2022-hs6description.csv",
+    "resource": "db68a9b1-daa2-47a9-a920-51387b278f8c",
+    "worksheet": null,
+    "publisherRows": 5570,
+    "labels": [
+      {
+        "code": "902790",
+        "filedEnglishDescription": "Microtomes; parts & accessories of inst & app for physical/chemical analysis,nes",
+        "originalRow": 5284
+      },
+      {
+        "code": "903300",
+        "filedEnglishDescription": "Parts & accessories,for mach/appliances/instruments/apparatus of Chapter 90, nes",
+        "originalRow": 5314
+      }
+    ],
+    "availability": "parsed",
+    "unmatched": []
+  },
+  {
+    "year": 2023,
+    "width": 10,
+    "file": "2023-hs10description.xlsx",
+    "resource": "4e92c7a1-ea9c-4b83-8306-6eb1827348b5",
+    "worksheet": "HS10_DESCRIPTION",
+    "publisherRows": 10852,
+    "labels": [
+      {
+        "code": "4202110000",
+        "filedEnglishDescription": "Trunks,suit-cases,similar ctnr with outer surface of leather/composition leather",
+        "originalRow": 4299
+      },
+      {
+        "code": "8501100029",
+        "filedEnglishDescription": "Electric motors, AC/DC, of an output 18.65 W or more but less than 37.5 W, nes",
+        "originalRow": 8955
+      },
+      {
+        "code": "8537102990",
+        "filedEnglishDescription": "Motor control centres, nes, voltage <= 1000 V",
+        "originalRow": 9414
+      },
+      {
+        "code": "9027300090",
+        "filedEnglishDescription": "Spectrometers and spectrographs using optical radiations (UV, visible, IR)",
+        "originalRow": 10172
+      },
+      {
+        "code": "9027500090",
+        "filedEnglishDescription": "Inst & apparatus,using optical radiations (UV,visible,IR),o/t thermal/chem,nes",
+        "originalRow": 10175
+      }
+    ],
+    "availability": "parsed",
+    "unmatched": []
+  },
+  {
+    "year": 2023,
+    "width": 6,
+    "file": "2023-hs6description.xlsx",
+    "resource": "1aed64b3-a376-48d7-91de-9f1304235eae",
+    "worksheet": "HS6_DESCRIPTION",
+    "publisherRows": 4886,
+    "labels": [
+      {
+        "code": "392690",
+        "filedEnglishDescription": "Articles of Plastics, Nes & Art of Other  Materials of Hds 39.01 To 39.14, Nes",
+        "originalRow": 1667
+      },
+      {
+        "code": "420211",
+        "filedEnglishDescription": "Trunks, Suitcases and Similar Containers of Leather or of Composition Leather",
+        "originalRow": 1789
+      },
+      {
+        "code": "850110",
+        "filedEnglishDescription": "Electric Motors - Output Not Exceeding 37.5 W",
+        "originalRow": 4142
+      },
+      {
+        "code": "901832",
+        "filedEnglishDescription": "Tubular Metal Needles and Needles For Sutures",
+        "originalRow": 4606
+      },
+      {
+        "code": "902750",
+        "filedEnglishDescription": "Instruments and Apparatus Using Optical Radiations (Uv, Visible, Ir), Nes",
+        "originalRow": 4646
+      },
+      {
+        "code": "902790",
+        "filedEnglishDescription": "Microtomes; Parts and Accessories of Instruments and Apparatus For Physical or Chemical Analysis",
+        "originalRow": 4648
+      },
+      {
+        "code": "903300",
+        "filedEnglishDescription": "Parts and Accessories For Machines, Appliances, Instruments or Apparatus Nes",
+        "originalRow": 4678
+      }
+    ],
+    "availability": "parsed",
+    "unmatched": [
+      "382219"
+    ]
+  },
+  {
+    "year": 2024,
+    "width": 10,
+    "file": "2024-hs10description.xls",
+    "resource": "32f3a665-71d7-44a5-b1e0-aa6911147a96",
+    "worksheet": 1,
+    "publisherRows": 10852,
+    "labels": [
+      {
+        "code": "8473309000",
+        "filedEnglishDescription": "Pts & access, f adpm,units t/o,magnt/opt readers,mach f transcr/process data,nes",
+        "originalRow": 8723
+      },
+      {
+        "code": "9027500090",
+        "filedEnglishDescription": "Inst & apparatus,using optical radiations (UV,visible,IR),o/t thermal/chem,nes",
+        "originalRow": 10175
+      },
+      {
+        "code": "9027900000",
+        "filedEnglishDescription": "Microtomes; parts & accessories of inst & app for physical/chemical analysis,nes",
+        "originalRow": 10180
+      }
+    ],
+    "availability": "parsed",
+    "unmatched": []
+  },
+  {
+    "year": 2024,
+    "width": 6,
+    "file": "2024-hs6description.xls",
+    "resource": "d4d20014-3a14-45eb-b148-801bd7f341b2",
+    "worksheet": 1,
+    "publisherRows": 5659,
+    "labels": [
+      {
+        "code": "382219",
+        "filedEnglishDescription": "Diag/lab reagents backing,prep diag/lab reagents w/n backing,w/n in form kit,nes",
+        "originalRow": 1982
+      },
+      {
+        "code": "847190",
+        "filedEnglishDescription": "Other data processing machines, nes",
+        "originalRow": 4666
+      },
+      {
+        "code": "850110",
+        "filedEnglishDescription": "Electric motors, of an output not exceeding 37.5 W",
+        "originalRow": 4759
+      },
+      {
+        "code": "900220",
+        "filedEnglishDescription": "Optical filters, mounted",
+        "originalRow": 5235
+      },
+      {
+        "code": "902750",
+        "filedEnglishDescription": "Instruments and apparatus using optical radiations (UV, visible, IR), nes",
+        "originalRow": 5336
+      },
+      {
+        "code": "902790",
+        "filedEnglishDescription": "Microtomes; parts & access of inst and app for physical or chem analysis, nes",
+        "originalRow": 5339
+      }
+    ],
+    "availability": "parsed",
+    "unmatched": []
+  }
+]
