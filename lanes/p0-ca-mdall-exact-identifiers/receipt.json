@@ -1,0 +1,53 @@
+{
+  "capturedUtc": "2026-12-08",
+  "mdallIdentifierRows": [
+    {
+      "licence": 68819,
+      "device": 214096,
+      "filedCompanyId": 131868,
+      "filedDeviceLabel": "KC4 DELTA - INSTRUMENT",
+      "labelIdentifier": "N04000",
+      "identifierAdded": "2005-07-11",
+      "identifierEnded": null
+    },
+    {
+      "licence": 92654,
+      "device": 597760,
+      "filedCompanyId": 138033,
+      "filedDeviceLabel": "CY-QUANT VASP/P2Y12",
+      "labelIdentifier": "7502",
+      "identifierAdded": "2014-01-22",
+      "identifierEnded": "2015-11-03"
+    },
+    {
+      "licence": 93112,
+      "device": 794716,
+      "filedCompanyId": 138033,
+      "filedDeviceLabel": "PLT VASP/P2Y12",
+      "labelIdentifier": "7014",
+      "identifierAdded": "2014-04-08",
+      "identifierEnded": "2015-11-03"
+    }
+  ],
+  "commonModelString": {
+    "literal": "N04000",
+    "canadianLicence": 68819,
+    "usPrimaryDi": "05391521421012",
+    "usModelField": "N04000",
+    "usCatalogueField": null,
+    "usLabeler": "TCOAG IRELAND LIMITED",
+    "canadaLiteralUsDiResults": 0
+  },
+  "catalogueReferenceMatches": [
+    {
+      "licence": 92654,
+      "reference": "7502",
+      "locator": "catalogue-7502"
+    },
+    {
+      "licence": 93112,
+      "reference": "7014",
+      "locator": "catalogue-7014"
+    }
+  ]
+}

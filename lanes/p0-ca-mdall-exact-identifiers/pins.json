@@ -1,0 +1,37 @@
+{
+  "device-214096": {
+    "url": "https://health-products.canada.ca/api/medical-devices/deviceidentifier/?id=214096&lang=en&type=json",
+    "bytes": 127,
+    "sha256": "f4461fe0f91bc33df597fcc284a2b28ce194e995553cd5be3943a795ad58cfe0"
+  },
+  "device-597760": {
+    "url": "https://health-products.canada.ca/api/medical-devices/deviceidentifier/?id=597760&lang=en&type=json",
+    "bytes": 133,
+    "sha256": "b59f88b38d482b352ee3e7f68ed358cb21415c7f7df92ae2238c8c9bcb923444"
+  },
+  "device-794716": {
+    "url": "https://health-products.canada.ca/api/medical-devices/deviceidentifier/?id=794716&lang=en&type=json",
+    "bytes": 133,
+    "sha256": "73d591183f52366cecfb52a6792ffab9874a3a0d735febe703bbba53f8e81812"
+  },
+  "us-di": {
+    "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=05391521421012",
+    "bytes": 2647,
+    "sha256": "6e96d0d3b07b4b1ebbce78a9a5964840250478b70b1938119169c3de682422b3"
+  },
+  "ca-us-di": {
+    "url": "https://health-products.canada.ca/api/medical-devices/deviceidentifier/?device_identifier=05391521421012&lang=en&type=json",
+    "bytes": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "catalogue-7014": {
+    "url": "https://www.biocytex.com/products-services/catalogue/detail/product/plt-vaspp2y12/",
+    "bytes": 233793,
+    "sha256": "1ba7678a5904872c4fcee62876e9eddeddc6817812c6cfcd571755880306c74d"
+  },
+  "catalogue-7502": {
+    "url": "https://www.biocytex.com/products-services/catalogue/",
+    "bytes": 85538,
+    "sha256": "c5a042d581626adcbda9ebf2e1c85ff8a8916813cf038f1a3fb52ad04578ec27"
+  }
+}
