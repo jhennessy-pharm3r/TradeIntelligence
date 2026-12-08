@@ -349,6 +349,15 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
     }
     onFindingLink(event);
   };
+  // Keep general browsing in the existing order. Exact evidence searches should
+  // reach the matching supporting record before the summaries and maps.
+  const hasEvidenceSearch=route.q.trim().length>0;
+  const procurementReaders=!activeInvestigation&&<>
+    <ChileStagoAward route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>
+    <KyjovServiceOrder route={route}/>
+    <CzechProcurementCases route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>
+    <CagliariStagoAward route={route}/>
+  </>;
   return <ApplicationShell active={shellPage} sectionHref={sectionHref} contextTitle={shellTitle} scopeTitle={publicWorkspace?'Public research':undefined} filters={!retired&&!publicWorkspace&&!blockedNetwork&&!blockedInvestigation&&release?publishedFilters:undefined} researchWorkspaces={enabledWorkspaces} mainRef={mainNode} onMainClickCapture={onMainClickCapture} onNetworkEntry={planNetworkFocus}>
           {retired?<RetiredMarketView scope={retired}/>:publicWorkspace?<PublicWorkspacePanel workspace={publicWorkspace} title={publicWorkspaceTitle} peerEnabled={enabledWorkspaces.length>1}>{workspacePanels[publicWorkspace]}</PublicWorkspacePanel>:<>
           {networkWorkspace?<PageHeading compact kicker="STAGO PUBLIC INTELLIGENCE" title="Global knowledge graph" titleRef={networkTitle} focusable
@@ -376,6 +385,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
               {!route.record||facilityRecord?<FdaFacilityEvidence route={route} record={facilityRecord} hrefFor={facilityHrefFor} standalone/>:<p role="status" className="notice">This facility record is unavailable in the current evidence scope. <a href={facilityHrefFor({...route,record:''})}>Clear record selection</a></p>}
             </>:<>
 
+            {hasEvidenceSearch&&procurementReaders}
             {!activeInvestigation&&<QuantraQplusLot route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {!activeInvestigation&&<AntiXaRecallComparison route={route} release={release} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {route.page==='regulation'&&!route.record&&<RegulatoryExposureOverview release={release}
@@ -434,10 +444,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
             {route.page==='organization'&&!route.record&&<OrganizationCandidateRoster route={route}/>}
             {route.page==='organization'&&!route.record&&<OrganizationStructure claims={visible} route={route} renderLink={relatedLink}/>}
             {route.page==='organization'&&(!route.record||facilityRecord)&&<FdaFacilityEvidence route={route} record={facilityRecord} closeHref={workspaceRequested?dashboardScopeHref({...route,record:''},dashboardHash):undefined}/>}
-            {!activeInvestigation&&<ChileStagoAward route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
-            {!activeInvestigation&&<KyjovServiceOrder route={route}/>}
-            {!activeInvestigation&&<CzechProcurementCases route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
-            {!activeInvestigation&&<CagliariStagoAward route={route}/>}
+            {!hasEvidenceSearch&&procurementReaders}
             {route.page==='products'&&!route.record&&<ProductRegisterCoverage route={route}/>}
             {route.page==='products'&&!route.record&&<ProductPassports release={release} route={route} renderLink={relatedLink}/>}
             {route.page==='regulation'&&!route.record&&<EofInvimaLotNotices route={route}/>}
