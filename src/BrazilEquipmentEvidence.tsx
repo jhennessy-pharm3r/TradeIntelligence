@@ -1,4 +1,5 @@
 import {routeHref,type Route} from './model';
+import {BrazilOtherRegister} from './BrazilOtherRegister';
 import {brazilEquipmentMode,brazilEquipmentEvidence,brazilSourcePin,type BrazilEquipmentRow} from './brazil-anvisa-equipment';
 
 const formatNumber=(value:number)=>value.toLocaleString('en-US');
@@ -25,7 +26,7 @@ export function BrazilEquipmentEvidence({route}:{route:Route}){
   const view=brazilEquipmentEvidence(route);
   const csv=brazilSourcePin('TA_PRODUTO_SAUDE_SITE.csv');
   const dictionary=brazilSourcePin('dictionary.pdf');
-  return <section className="ledger" aria-labelledby="brazil-equipment-title">
+  return <><section className="ledger" aria-labelledby="brazil-equipment-title">
     <p className="kicker">SUPPORTING SOURCE EVIDENCE · NOT IN PUBLISHED COUNTS</p>
     <h2 id="brazil-equipment-title">Brazil supporting equipment evidence</h2>
     <p>{opening?'Browse a small set of dated equipment registration rows from Brazil’s Anvisa. They are separate from published findings.':
@@ -73,5 +74,5 @@ export function BrazilEquipmentEvidence({route}:{route:Route}){
         <p>The dataset-specific licence version was not verified. <a href={view.policyUrl} target="_blank" rel="noreferrer">Read Anvisa’s open-data policy (new tab)</a>.</p>
       </details>
     </>}
-  </section>;
+  </section><BrazilOtherRegister route={route}/></>;
 }
