@@ -26,6 +26,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 ## Latest verified public demo
 [Tcoag country comparison #515](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/515) is live and independently verified. [Open Destiny Plus](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/products?q=Destiny+Plus) for separate Brazil, U.S. and Canadian source records. [Brazil equipment #514](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/514) remains live. The [operational tracker](NEXT_PHASE_STATUS.md) records exact deployment checks and source holds.
 
+[Buenos Aires source evidence #517](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/517) and the [Anvisa certificate receipt #516](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/516) are merged as source documentation only. [The Argentina reader #518](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/518) is not live; use the status tracker for Next Steps.
+
 ## Progress and continuation
 At the owner’s requested 20-minute cadence, send one short update after every scheduled run, including when nothing material changed. State verified progress, any genuine blocker, and the next step. Outside that cadence, report only meaningful milestones or questions that need owner action. At the end of each active task, record next executable action and blockers in GitHub. If a task ends early, resume from the latest issue and status rather than restarting. Use scheduled/ongoing functionality only where supported and authorized; the owner controls permissions and can pause. Never promise background execution if no active task is running.
 

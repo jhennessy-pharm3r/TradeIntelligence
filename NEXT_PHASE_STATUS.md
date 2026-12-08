@@ -1,10 +1,16 @@
 # Next phase status — operational resume tracker
 
+## December 8 UTC — Buenos Aires and Anvisa source evidence merged; Argentina reader in testing
+
+- [Buenos Aires source receipt #517](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/517) reconciles six original government-hosted PDF bodies. Five Illia hospital proceedings name one Destiny Plus serial; the Argerich supply award and equipment loan are separate. The 2024 Illia entry remains contents-only. The [Products and Organization reader #518](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/518) is in hosted release testing and is not in the public demo.
+- [Anvisa manufacturing-practice certificate receipt #516](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/516) is integrated as source documentation, not an app record. Anvisa lists separate applicant and inspected-party roles, the reported issuance basis, and the certificate's date and scope. No analyzer-level coverage, Tcoag site operation or onsite inspection is inferred.
+- The [Tcoag comparison public demo](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/products?q=Destiny+Plus) is unchanged. The separately researched Ramón Sardá procurement remains a source lead only: the records establish the local supplier and supply orders but do not identify a Stago or Tcoag model.
+
 ## December 8 UTC — Tcoag filings can be compared across countries
 
 - [Tcoag comparison #515](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/515) is live. [Open Destiny Plus](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/products?q=Destiny+Plus) to compare a Brazilian registration, U.S. device label and related historical FDA filing, and an ended Canadian licence-device record. Each filing keeps its own regulator, identifiers, dates and party roles. The historical U.S. catalogue number is not the later label model number. No exact cross-market model identity, product authorization, shift in ownership or shipment is inferred. No change to canonical counts or published exports.
 - Exact source `ae6e094ec01902aa529d6723ced417c0881d941d` passed [main Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47967497544), [staging](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47968639252) and [public Pages](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47968918471). The served HTTPS root and all six assets matched manifest `f6d12ac3ea61c212d8bbfbf0a057f9f8a5da89f37bd15e26635377ba49bea52f`. All four real-vector map witnesses passed, with no unexpected requests. The live comparison, source links and country filter navigation were checked directly. Public demo only.
-- [Anvisa certificate receipt #516](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/516) is a separate evidence-only candidate. The Class III IVD manufacturing-practice certificate does not establish coverage for any of the specific equipment records in this release. Historical applicant-only rows remain unlinked to a facility.
+- [Anvisa certificate receipt #516](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/516) has since been merged as separate evidence-only documentation. The Class III IVD manufacturing-practice certificate does not establish coverage for any of the specific equipment records in this release. Historical applicant-only rows remain unlinked to a facility.
 
 ## December 8 UTC — Four Tcoag equipment registration records verified live
 
