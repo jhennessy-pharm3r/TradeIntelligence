@@ -23,6 +23,7 @@ const distinct=(rows,key,label)=>{
 const byCode=keys=>r=>JSON.stringify(keys.map(k=>r[k]));
 const hashPattern=/^[0-9a-f]{64}$/;
 const expectedDatasets={
+  'ca-cid-major-importer-listings':['company-trade-supporting','exact-original-listing-replay',['dataYear','reportGrain','resourceId','worksheet','logicalRow'],'unavailable-original-is-not-zero'],
   'stago-fda-archive-history':['company-trade','reviewed-upstream-aggregate',['archiveMonth','manufacturerFei','reportedOrigin','fdaCode','disposition'],'unknown-period-is-not-zero'],
   'fda-shipment-receipt-coverage':['trade-source-coverage','publisher-inventory-and-reviewed-upstream-receipts',['publisher','archiveMonth','inventoryVintage'],'missing-receipt-is-not-zero-activity'],
   'canonical-trade-refusals':['canonical-evidence','canonical-release-evidence',['claimId'],'outside-release-is-not-zero'],
@@ -36,7 +37,16 @@ const expectedDatasets={
   'eurostat-equipment':['national-statistics','bounded-original-national-context',['reporter','partner','flow','statisticalYear','productCode','unit'],'missing-value-is-not-zero'],
   'cimt-equipment':['national-statistics','bounded-original-national-context',['reportedOrigin','month','productCode'],'null-month-prohibits-annual-total'],
 };
+const canadaCidOperations={
+  'HS6':['canada.cid_national_hs6','count-national-hs6-source-listings'],
+  'HS10':['canada.cid_national_hs10','count-national-hs10-source-listings'],
+  'HS6 by reported origin':['canada.cid_hs6_reported_origin','count-hs6-by-origin-source-listings'],
+  'By reported country':['canada.cid_by_country','count-all-category-country-listings'],
+  'By listed city':['canada.cid_by_city','count-listed-city-source-listings'],
+};
 const expectedMetricOperation={
+  ...Object.fromEntries(Object.values(canadaCidOperations).map(([id,op])=>[id,['ca-cid-major-importer-listings',op]])),
+  'canada.cid_usable_report_cells':['ca-cid-major-importer-listings','count-available-year-grain'],
   'historical.group_rows':['stago-fda-archive-history','count-distinct-group-key'],
   'historical.manufacturer_feis':['stago-fda-archive-history','count-distinct-manufacturer-fei'],
   'historical.exact_occurrences':['stago-fda-archive-history','sum-group-row-weight'],
@@ -146,7 +156,7 @@ export function validateBindings(doc,{directory=root,inventory=buildRuntimeInven
       assert(text(metric.unit)&&int(metric.expected),'Invalid metric receipt '+metric.id);
     }
   }
-  assert.equal(paths.size,22,'Reviewed input scope changed');
+  assert.equal(paths.size,23,'Reviewed input scope changed');
   same(sorted(datasetIds),sorted(Object.keys(expectedDatasets)));
   same(sorted(metricIds),sorted(Object.keys(expectedMetricOperation)));
   assert.equal(retiredInputs,12,'Retired projection scope changed');
@@ -156,6 +166,14 @@ export function validateBindings(doc,{directory=root,inventory=buildRuntimeInven
 export function measure(documents){
   const docs=id=>documents.get(id).map(x=>x.document),one=id=>docs(id)[0];
   const output={};
+  const canadianListings=one('ca-cid-major-importer-listings');
+  assert.equal(distinct(canadianListings,byCode(['year','grain']),'Canadian report year/grain'),65);
+  same(canadianListings.filter(c=>!c.available).map(c=>[c.year,c.grain,c.rows]),[[2022,'HS6 by reported origin',[]],[2015,'HS6',[]]]);
+  output['canada.cid_usable_report_cells']=canadianListings.filter(c=>c.available).length;
+  for(const [grain,[metric]] of Object.entries(canadaCidOperations)){
+    const rows=canadianListings.filter(c=>c.grain===grain).flatMap(c=>c.rows.map(row=>[c.year,c.resource,row[5],row[6]]));
+    output[metric]=distinct(rows,JSON.stringify,'Canadian '+grain+' listing locator');
+  }
   const history=one('stago-fda-archive-history');
   assert.equal(history.tier,'reviewed-upstream');
   output['historical.group_rows']=distinct(history.rows,r=>JSON.stringify(r.slice(0,5)),'Stago group');

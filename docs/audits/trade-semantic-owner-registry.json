@@ -254,6 +254,73 @@
       "publicationScope": "active-runtime"
     },
     {
+      "id": "ca-cid-major-importer-listings",
+      "ownerDomain": "company-trade-supporting",
+      "primaryView": "#/trade",
+      "primaryComponent": "src/CanadaMajorImporterView.tsx",
+      "tier": "exact-original-listing-replay",
+      "grainKey": [
+        "dataYear",
+        "reportGrain",
+        "resourceId",
+        "worksheet",
+        "logicalRow"
+      ],
+      "dateSemantics": "Publisher data year, not a shipment, company status, reporting, or filing date.",
+      "filterSemantics": "Exactly one of five independent report grains; vintage year, country CA and search apply. The two geography reports contain no category codes. Counts cannot be added across reports.",
+      "unknownPolicy": "unavailable-original-is-not-zero",
+      "selectedSecondaryComponents": [],
+      "inputs": [
+        {
+          "path": "src/ca-major-importer-view.json",
+          "kind": "tracked-projection",
+          "directConsumers": [
+            "src/CanadaMajorImporterView.tsx"
+          ],
+          "projectionSha256": "ba2b1884ca54b85f6178e136e60a07fccf9fbe7b5a872c194397ff45b5e4dc47"
+        }
+      ],
+      "metrics": [
+        {
+          "id": "canada.cid_national_hs6",
+          "operation": "count-national-hs6-source-listings",
+          "unit": "national 6-digit original rows",
+          "expected": 35
+        },
+        {
+          "id": "canada.cid_national_hs10",
+          "operation": "count-national-hs10-source-listings",
+          "unit": "national 10-digit original rows",
+          "expected": 37
+        },
+        {
+          "id": "canada.cid_hs6_reported_origin",
+          "operation": "count-hs6-by-origin-source-listings",
+          "unit": "6-digit original rows by reported origin group",
+          "expected": 61
+        },
+        {
+          "id": "canada.cid_usable_report_cells",
+          "operation": "count-available-year-grain",
+          "unit": "parsed year × report cells",
+          "expected": 63
+        },
+        {
+          "id": "canada.cid_by_country",
+          "operation": "count-all-category-country-listings",
+          "unit": "all-category country report rows",
+          "expected": 19
+        },
+        {
+          "id": "canada.cid_by_city",
+          "operation": "count-listed-city-source-listings",
+          "unit": "rows in separate city reports",
+          "expected": 0
+        }
+      ],
+      "publicationScope": "active-runtime"
+    },
+    {
       "id": "market-fda-import-shards",
       "ownerDomain": "market-intelligence",
       "primaryView": "#/market",
