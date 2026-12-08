@@ -643,6 +643,66 @@
         }
       ],
       "publicationScope": "retired-research"
+    },
+    {
+      "id": "uk-hmrc-named-trader",
+      "ownerDomain": "company-trade-supporting",
+      "primaryView": "#/trade",
+      "primaryComponent": "src/UkHmrcTraderView.tsx",
+      "tier": "exact-hmrc-trader-archive-replay",
+      "grainKey": [
+        "namedTrader",
+        "role",
+        "dataMonth",
+        "commodityCode"
+      ],
+      "dateSemantics": "HMRC data month, not a shipment or customs clearance date.",
+      "filterSemantics": "UK evidence jurisdiction narrows source only; one direction, scoped year, optional record month and query. No origin, destination or inferred partner.",
+      "unknownPolicy": "outside-listed-months-or-no-exact-listing-is-not-zero-trade",
+      "selectedSecondaryComponents": [],
+      "inputs": [
+        {
+          "path": "src/uk-hmrc-trader.json",
+          "kind": "tracked-projection",
+          "directConsumers": [
+            "src/UkHmrcTraderView.tsx"
+          ],
+          "projectionSha256": "cb136ff8b8dfe5c36c51d4a8799f17590f361911d1085ac073faac31f56685aa"
+        }
+      ],
+      "metrics": [
+        {
+          "id": "uk.hmrc_import_listings",
+          "operation": "count-uk-import-month-category-listings",
+          "unit": "exact import month/code rows",
+          "expected": 358
+        },
+        {
+          "id": "uk.hmrc_export_listings",
+          "operation": "count-uk-export-month-category-listings",
+          "unit": "exact export month/code rows",
+          "expected": 60
+        },
+        {
+          "id": "uk.hmrc_import_months_reviewed",
+          "operation": "count-reviewed-uk-import-months",
+          "unit": "exact original import month files",
+          "expected": 129
+        },
+        {
+          "id": "uk.hmrc_export_months_reviewed",
+          "operation": "count-reviewed-uk-export-months",
+          "unit": "exact original export month files",
+          "expected": 129
+        },
+        {
+          "id": "uk.hmrc_partial_archive_months",
+          "operation": "count-partial-uk-direction-months",
+          "unit": "reviewed month files with unresolved selected code width",
+          "expected": 1
+        }
+      ],
+      "publicationScope": "active-runtime"
     }
   ]
 }

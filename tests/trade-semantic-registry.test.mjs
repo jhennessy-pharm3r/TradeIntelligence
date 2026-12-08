@@ -8,14 +8,19 @@ const fixture=readRegistry();
 const fresh=()=>structuredClone(fixture);
 const dataset=(doc,id)=>doc.datasets.find(d=>d.id===id);
 
-test('Trade semantic registry checks 19 tracked projections and 23 actual metrics without network',()=>{
+test('Trade semantic registry checks 20 tracked projections and 28 actual metrics without network',()=>{
   const r=validateTradeRegistry(fresh(),{inventory});
-  assert.deepEqual([r.datasets,r.declaredInputs,r.checkedProjectionDigests,r.generatedPendingLocalBuild,r.checkedMetricReceipts],[13,24,19,5,23]);
+  assert.deepEqual([r.datasets,r.declaredInputs,r.checkedProjectionDigests,r.generatedPendingLocalBuild,r.checkedMetricReceipts],[14,25,20,5,28]);
   assert.equal(r.metrics['historical.exact_occurrences'],13239);
   assert.equal(r.metrics['canada.cid_national_hs6'],35);
   assert.equal(r.metrics['canada.cid_national_hs10'],37);
   assert.equal(r.metrics['canada.cid_hs6_reported_origin'],61);
   assert.equal(r.metrics['canada.cid_usable_report_cells'],63);
+  assert.equal(r.metrics['uk.hmrc_import_listings'],358);
+  assert.equal(r.metrics['uk.hmrc_export_listings'],60);
+  assert.equal(r.metrics['uk.hmrc_import_months_reviewed'],129);
+  assert.equal(r.metrics['uk.hmrc_export_months_reviewed'],129);
+  assert.equal(r.metrics['uk.hmrc_partial_archive_months'],1);
   assert.equal(r.metrics['canada.cid_by_country'],19);
   assert.equal(r.metrics['canada.cid_by_city'],0);
   assert.equal(r.metrics['canada.cid_exact_annual_labels'],98);
@@ -85,7 +90,7 @@ test('optional no-network historical build fixture verification binds retired ma
 },()=>{
   const opts={inventory,generatedDir:process.env.TRADE_REGISTRY_BUILT_DIR};
   const r=validateTradeRegistry(fresh(),opts);
-  assert.deepEqual([r.checkedProjectionDigests,r.generatedPendingLocalBuild,r.checkedMetricReceipts],[24,0,26]);
+  assert.deepEqual([r.checkedProjectionDigests,r.generatedPendingLocalBuild,r.checkedMetricReceipts],[25,0,31]);
   assert.equal(r.metrics['market.line_occurrences'],291602);
   assert.equal(r.metrics['registry.ndc_products'],30433);
   const wrong=fresh();
