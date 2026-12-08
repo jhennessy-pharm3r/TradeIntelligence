@@ -16,7 +16,11 @@
       "versionDate": "2018-07-06",
       "distribution": "In Commercial Distribution",
       "endDate": null,
-      "sha256": "d0114ed78c828dd55d8bc4a1d29f10353e87557a6ed6a0733bd541cdc23f05ba"
+      "sha256": "d0114ed78c828dd55d8bc4a1d29f10353e87557a6ed6a0733bd541cdc23f05ba",
+      "bytes": 2594,
+      "recordPublished": "2016-09-12",
+      "publicVersionNumber": 3,
+      "agency": "GS1"
     },
     {
       "di": "05391521420268",
@@ -27,7 +31,11 @@
       "versionDate": "2018-07-06",
       "distribution": "In Commercial Distribution",
       "endDate": null,
-      "sha256": "4a30f0fdb5a6f2a1d24e8cc4f9a328cd36ffafa529936ffca82ef162bd755de1"
+      "sha256": "4a30f0fdb5a6f2a1d24e8cc4f9a328cd36ffafa529936ffca82ef162bd755de1",
+      "bytes": 2592,
+      "recordPublished": "2016-09-12",
+      "publicVersionNumber": 3,
+      "agency": "GS1"
     },
     {
       "di": "05391521420282",
@@ -38,7 +46,11 @@
       "versionDate": "2026-01-07",
       "distribution": "Not in Commercial Distribution",
       "endDate": "2022-03-20",
-      "sha256": "e94ce9b0bdbbffd685bd1b842e16444e3d378b968d7b6e51496ac1fc7de0a4ba"
+      "sha256": "e94ce9b0bdbbffd685bd1b842e16444e3d378b968d7b6e51496ac1fc7de0a4ba",
+      "bytes": 2511,
+      "recordPublished": "2016-09-12",
+      "publicVersionNumber": 4,
+      "agency": "GS1"
     },
     {
       "di": "05391521420299",
@@ -49,7 +61,11 @@
       "versionDate": "2018-07-06",
       "distribution": "In Commercial Distribution",
       "endDate": null,
-      "sha256": "55255721dd9a6cbbb11879bff1f4e1763b1cdc1f9d56d935ea9b52ab3bc6dd1f"
+      "sha256": "55255721dd9a6cbbb11879bff1f4e1763b1cdc1f9d56d935ea9b52ab3bc6dd1f",
+      "bytes": 2575,
+      "recordPublished": "2016-09-12",
+      "publicVersionNumber": 3,
+      "agency": "GS1"
     },
     {
       "di": "05391521420305",
@@ -60,7 +76,11 @@
       "versionDate": "2026-01-07",
       "distribution": "Not in Commercial Distribution",
       "endDate": "2024-12-14",
-      "sha256": "8e1a540d04185faf10ea824129b2c652f1e66218ad083a8223e5ee3c5917a67b"
+      "sha256": "8e1a540d04185faf10ea824129b2c652f1e66218ad083a8223e5ee3c5917a67b",
+      "bytes": 2600,
+      "recordPublished": "2016-09-12",
+      "publicVersionNumber": 4,
+      "agency": "GS1"
     },
     {
       "di": "15391521420319",
@@ -71,7 +91,11 @@
       "versionDate": "2018-07-06",
       "distribution": "In Commercial Distribution",
       "endDate": null,
-      "sha256": "e68ee238556792683302428ce633798bfb52ef4b6b6bc4ee8eee84d2debbb504"
+      "sha256": "e68ee238556792683302428ce633798bfb52ef4b6b6bc4ee8eee84d2debbb504",
+      "bytes": 2805,
+      "recordPublished": "2016-09-12",
+      "publicVersionNumber": 3,
+      "agency": "GS1"
     },
     {
       "di": "15391521420326",
@@ -82,7 +106,11 @@
       "versionDate": "2018-07-06",
       "distribution": "In Commercial Distribution",
       "endDate": null,
-      "sha256": "d93df71d8320a513c4a3c011cac5fcc9a3c971df3f390d1ecfccfc227a8e7ad4"
+      "sha256": "d93df71d8320a513c4a3c011cac5fcc9a3c971df3f390d1ecfccfc227a8e7ad4",
+      "bytes": 2804,
+      "recordPublished": "2016-09-12",
+      "publicVersionNumber": 3,
+      "agency": "GS1"
     },
     {
       "di": "15391521420395",
@@ -93,7 +121,11 @@
       "versionDate": "2018-07-06",
       "distribution": "In Commercial Distribution",
       "endDate": null,
-      "sha256": "5a7e61e19f2ec2fb19df49d14070edc6c601f52f9fbf6fb1db789d92e4338832"
+      "sha256": "5a7e61e19f2ec2fb19df49d14070edc6c601f52f9fbf6fb1db789d92e4338832",
+      "bytes": 2725,
+      "recordPublished": "2016-09-12",
+      "publicVersionNumber": 3,
+      "agency": "GS1"
     },
     {
       "di": "15391521420418",
@@ -104,7 +136,11 @@
       "versionDate": "2018-07-06",
       "distribution": "In Commercial Distribution",
       "endDate": null,
-      "sha256": "b589f6975597bfc9114031ff4ecb68d1e5da1cbe16b67dd9c41b211116f1e62e"
+      "sha256": "b589f6975597bfc9114031ff4ecb68d1e5da1cbe16b67dd9c41b211116f1e62e",
+      "bytes": 2831,
+      "recordPublished": "2016-09-12",
+      "publicVersionNumber": 3,
+      "agency": "GS1"
     },
     {
       "di": "15391521420814",
@@ -115,7 +151,11 @@
       "versionDate": "2018-07-06",
       "distribution": "In Commercial Distribution",
       "endDate": null,
-      "sha256": "b750c274bc38f766cb1d239a9a0d143edf0295731f87a3787c44ac36b8dc2974"
+      "sha256": "b750c274bc38f766cb1d239a9a0d143edf0295731f87a3787c44ac36b8dc2974",
+      "bytes": 2728,
+      "recordPublished": "2016-09-12",
+      "publicVersionNumber": 3,
+      "agency": "GS1"
     },
     {
       "di": "15391521420821",
@@ -126,7 +166,12 @@
       "versionDate": "2018-07-06",
       "distribution": "In Commercial Distribution",
       "endDate": null,
-      "sha256": "0e4b3c23a7962333582ca252880e5c38d51f8ac6f536fbf51f282bc956037c5c"
+      "sha256": "0e4b3c23a7962333582ca252880e5c38d51f8ac6f536fbf51f282bc956037c5c",
+      "bytes": 2728,
+      "recordPublished": "2016-09-12",
+      "publicVersionNumber": 3,
+      "agency": "GS1"
     }
-  ]
+  ],
+  "lookupRecordKeyTemplate": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?record_key={recordKey}"
 }
