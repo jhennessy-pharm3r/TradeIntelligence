@@ -14,6 +14,13 @@ for(const width of [320,1440])test(`MHRA supporting roles remain isolated and le
  await expect(sole).toContainText('QbD RepS UK Ltd.');
  await expect(sole).not.toContainText('Diagnostica Stago UK');
  await expect(panel).toContainText('5 registry device-group rows and 11 nested brand-name registration rows');
+ const boundary=panel.getByText('What the MHRA register covers',{exact:true});
+ await boundary.press('Enter');
+ await expect(boundary).toBeFocused();
+ await expect(panel.locator('time[datetime="2026-05-28"]')).toHaveText('28 May 2026');
+ await expect(panel.locator('time[datetime="2026-02-23"]')).toHaveText('23 February 2026');
+ await expect(panel.getByText(/PARD does not publish registrations/)).toContainText('undergoing performance evaluation');
+ await expect(panel.getByRole('link',{name:'Northern Ireland registration',exact:true})).toHaveAttribute('href','https://www.gov.uk/guidance/register-medical-devices-to-place-on-the-market#registration-for-the-northern-ireland-market');
  await sole.getByText('Audit the HemoSonics LLC registry record',{exact:true}).press('Enter');
  await expect(sole.getByRole('link',{name:'Open original MHRA profile 49616',exact:true})).toHaveAttribute('href','https://pard.mhra.gov.uk/manufacturer-details/49616');
  await page.goBack();
