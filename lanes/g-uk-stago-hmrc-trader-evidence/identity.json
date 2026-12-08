@@ -1,0 +1,10 @@
+{
+  "publisher": "HMRC UK Trade Info",
+  "url": "https://api.uktradeinfo.com/Trader?%24filter=CompanyName+eq+%27DIAGNOSTICA+STAGO+UK+LTD%27&%24select=TraderId%2CCompanyName&%24count=true",
+  "bytes": 174,
+  "sha256": "6c48b072e0c5e6909b978a7561933b7bb7a85195aaddfb5ce0847dbf2c84f4dc",
+  "repeatExact": true,
+  "matchingTraderId": 96435,
+  "filedCompanyName": "DIAGNOSTICA STAGO UK LTD",
+  "companiesHouseNumber": "05335357"
+}
