@@ -10,7 +10,7 @@ export function selectArgentinaTcoagProcurement(route:Route){
   const q=tidy(route.q);
   const both=(!q&&route.jurisdiction==='AR')||has([illia.model,'Destiny Plus',illia.supplier],q);
   const wholeIllia=both||has([illia.buyer,'Hospital Illia','Illia'],q)||serial(route.q)===illia.normalizedDeviceKey;
-  const proceedings=illia.proceedings.filter(r=>wholeIllia||has([r.actId,r.tenderId],q));
+  const proceedings=illia.proceedings.filter(r=>wholeIllia||has([r.actId,r.tenderId,r.relatedAward?.act??r.actId],q));
   const showArgerich=both||has([argerich.buyer,'Hospital Argerich','Argerich',argerich.actId,argerich.tenderId,'DT100','DT 100'],q)||
     serial(route.q)===argerich.loan.dt100SerialAsFiled;
   if(!proceedings.length&&!showArgerich)return;

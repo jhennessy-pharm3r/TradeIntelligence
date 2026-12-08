@@ -19,6 +19,11 @@ for(const width of [320,1440])test(`Buenos Aires procurement retains sources, am
   await expect(argerich).toHaveCount(0);
   await page.goBack();
   await expect(illia.getByRole('listitem')).toHaveCount(5);
+  await page.goto('/#/organization?q=2%2FHQ%2F21&country=AR');
+  await expect(illia.getByRole('listitem')).toHaveCount(1);
+  await expect(illia).toContainText('ARS 1,334,224');
+  await expect(illia.getByRole('link',{name:/Final award 2\/HQ\/21/})).toHaveAttribute('href','https://documentosboletinoficial.buenosaires.gob.ar/publico/20210219.pdf#page=142');
+  await expect(argerich).toHaveCount(0);
   await page.goto('/#/organization?q=16H30202&country=AR');
   await expect(argerich).toContainText('16H30202');
   await expect(illia).toHaveCount(0);

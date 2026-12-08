@@ -14,6 +14,12 @@ test('shared Buenos Aires reader retains jurisdiction, exact acts, and separate 
     assert.equal(select(r(page,'unknown','AR')),undefined);
     assert.equal(select(r(page,'118/HQ/24','AR')),undefined);
     assert.equal(select(r(page,'428-1609-LPU18','AR')).illia.proceedings.length,1);
+    const related=select(r(page,'2/HQ/21','AR'));
+    assert.equal(related.illia.proceedings.length,1);
+    assert.equal(related.illia.proceedings[0].actId,'14/HQ/21');
+    assert.equal(related.illia.proceedings[0].relatedAward.amountMinor,133422400);
+    assert.match(related.illia.proceedings[0].relatedAward.url,/20210219\.pdf#page=142$/);
+    assert.equal(related.argerich,null);
     assert.equal(select(r(page,'PLUS-15H11414','AR')).argerich,null);
     assert.equal(select(r(page,'16H30202','AR')).illia,null);
   }
