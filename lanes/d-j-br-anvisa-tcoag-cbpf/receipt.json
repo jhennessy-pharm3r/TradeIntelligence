@@ -1,0 +1,102 @@
+{
+  "scope": "source-only-factual-observations",
+  "publisher": "Agência Nacional de Vigilância Sanitária (Anvisa)",
+  "retrievedOnUtc": "2026-12-08",
+  "sourcePins": {
+    "index": {
+      "url": "https://dados.anvisa.gov.br/dados/CONSULTAS/EMPRESA_FISCALIZACAO_PRODUTO/TA_CONSULTA_CBPF.CSV",
+      "httpLastModifiedUtc": "2026-12-07T18:02:21Z",
+      "sourceRefreshAsShown": "12/07/2026 00:00:01",
+      "sourceRefreshIsoWithoutZone": "2026-12-07T00:00:01",
+      "bytes": 8118315,
+      "sha256": "a64aa5e159a7942c34dbbe30e9edde9fc74861456d76b9c84da001c14bdaf111",
+      "physicalDataLines": 22199,
+      "strictlyParsedLines": 22187,
+      "quarantinedLines": 12,
+      "quarantinedMatchedScope": 0
+    },
+    "detail": {
+      "url": "https://dados.anvisa.gov.br/dados/CONSULTAS/EMPRESA_FISCALIZACAO_PRODUTO/TA_CONSULTA_CBPF_DETALHE.CSV",
+      "httpLastModifiedUtc": "2026-05-15T07:51:31Z",
+      "sourceRefreshAsShown": "09/08/2025 15:28:52",
+      "sourceRefreshIsoWithoutZone": "2025-09-08T15:28:52",
+      "bytes": 8527281,
+      "sha256": "081171b6ebd0608c9645fe5399af99573ffa901d7a17a601c52f12740d51f11e",
+      "physicalDataLines": 18598,
+      "strictlyParsedLines": 18579,
+      "quarantinedLines": 19,
+      "quarantinedMatchedScope": 0
+    },
+    "dictionary": {
+      "url": "https://dados.anvisa.gov.br/dados/CONSULTAS/EMPRESA_FISCALIZACAO_PRODUTO/Documentacao_e_Dicionario_de_Dados_Certificado_de_Boas_Praticas.pdf",
+      "bytes": 485967,
+      "sha256": "6d65edc28169251503eecf80101da64cd13bac7fdf8c4ea32126e5f91f90d0bd"
+    },
+    "gazetteAnnex": {
+      "url": "https://pesquisa.in.gov.br/imprensa/servlet/INPDFViewer?captchafield=firstAccess&data=04%2F11%2F2024&jornal=515&pagina=124#page=1",
+      "publicationDate": "2024-11-04",
+      "issue": "213",
+      "section": "1",
+      "printedPage": 124,
+      "access": "indexed-official-text-verified-original-bytes-not-retrieved"
+    }
+  },
+  "observations": [
+    {
+      "petitionDocumentIdAsShown": "32697053",
+      "applicantAsShown": "STAGO BRASIL COMERCIO, IMPORTAÇÃO E EXPORTAÇÃO DE PRODUTOS DIAGNOSTICOS LTDA",
+      "establishmentAsShown": "TCOAG IRELAND LTD",
+      "establishmentCodeAsShown": "C006081",
+      "establishmentCountryAsShown": "IRLANDA",
+      "cityAsShownInDetail": "BRAY",
+      "certificateTypeAsShown": "CBPF",
+      "resolutionNumberAsShownInDetail": "4039",
+      "resolutionDateAsShownInDetail": "10/30/2024 00:00:00",
+      "resolutionDate": "2024-10-30",
+      "gazettePublicationDateAsShown": "11/04/2024 00:00:00",
+      "gazettePublicationDate": "2024-11-04",
+      "expiryAsShown": "11/04/2028 00:00:00",
+      "expiryDate": "2028-11-04",
+      "statusAsShownInIndex": "VALIDO",
+      "issuanceBasisAsShown": "RECONHECIMENTO DE OUTRAS AUTORIDADES",
+      "scopeAsIndexedInGazette": "Class III in vitro diagnostic products",
+      "classFieldAsShownInDetail": "",
+      "indexPhysicalLine": 8377,
+      "detailPhysicalLine": 11951
+    }
+  ],
+  "historicalApplicantOnly": [
+    {
+      "petitionDocumentIdAsShown": "17895174",
+      "resolutionNumberAsShownInDetail": "3543",
+      "publicationDate": "2019-12-16",
+      "expiryDate": "2021-12-16",
+      "statusAsShown": "VENCIDO",
+      "establishmentAsShown": "",
+      "establishmentCodeAsShown": "",
+      "indexPhysicalLine": 7928,
+      "detailPhysicalLine": 11953
+    },
+    {
+      "petitionDocumentIdAsShown": "25303043",
+      "resolutionNumberAsShownInDetail": "4582",
+      "publicationDate": "2021-12-13",
+      "expiryDate": "2023-12-13",
+      "statusAsShown": "VENCIDO",
+      "establishmentAsShown": "",
+      "establishmentCodeAsShown": "",
+      "indexPhysicalLine": 7929,
+      "detailPhysicalLine": 11952
+    }
+  ],
+  "boundaries": {
+    "originalGazetteBytesPinned": false,
+    "dateFormat": "MM/DD/YYYY; time zone unstated",
+    "recordJoin": "Exact CO_DOCUMENTO_PETICAO plus matching applicant, inspected party, establishment code, publisher dates and reported issuance basis; these are two views of one certificate.",
+    "historicalRecordsResolvedToSite": false,
+    "productRegistrationLinkAdmitted": false,
+    "claimOfAnvisaOnsiteInspectionMade": false,
+    "currentCertificateApplicabilityAsserted": false,
+    "runtimeFindingsAdmitted": 0
+  }
+}
