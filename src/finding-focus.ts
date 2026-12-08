@@ -72,13 +72,15 @@ export function useFindingFocus(route:Route, detailId:string|undefined, ready:bo
     if(!target.record||to.href===from.href)return;
     const origin=readFindingEntry()??writeFindingEntry({id:newEntryId()});
     if(!origin)return;
-    const opener:Opener={from:routeHref(parseRoute(from.hash)),fromEntry:origin.id,to:routeHref(target),
+    const sourceRoute=parseRoute(from.hash);
+    const opener:Opener={from:routeHref(sourceRoute),fromEntry:origin.id,to:routeHref(target),
       key:anchor.dataset.findingOpener!};
-    // Opt-in disclosure links need an atomic history entry: when the browser
-    // traverses back and forward, the opener must still belong to the exact
-    // destination. Do not wait for a later hashchange to attach its state.
-    // Leave all other native finding links unchanged.
-    if(anchor.closest('details[data-restore-finding-disclosure]')){
+    // A source row can be opened and immediately followed by Back, before
+    // its native hashchange dispatches. Bind that exact opener when creating
+    // the history entry, as with opt-in disclosures, not after navigation.
+    const publishedSourceRow=sourceRoute.page==='evidence'&&target.page==='evidence'&&
+      opener.key.startsWith('analytics:source:');
+    if(publishedSourceRow||anchor.closest('details[data-restore-finding-disclosure]')){
       try{
         window.history.pushState({[stateKey]:{id:newEntryId(),opener}},'',to.href);
       }catch{

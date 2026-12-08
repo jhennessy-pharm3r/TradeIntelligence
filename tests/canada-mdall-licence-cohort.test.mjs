@@ -26,3 +26,25 @@ test('exact child scopes respect country, record mode, and parent id',()=>{
   assert.equal(x.devices.length,1);
   assert.equal(x.devices[0].end_date,'2010-11-01');
 });
+
+test('corroborated MDALL identifiers search only the exact Canadian licence-device pair',()=>{
+  const devices=q=>selectCanadaLicenceCohort(route(q))?.groups.flatMap(g=>g.licences.flatMap(l=>l.devices));
+  const controls=[['N04000',68819,214096,'model'],['7502',92654,597760,'catalogue'],['7014',93112,794716,'catalogue']];
+  for(const [q,parent,child,evidence] of controls){
+    const rows=devices(q);
+    assert.equal(rows.length,1);
+    const d=rows[0];
+    assert.equal(d.original_licence_no,parent);
+    assert.equal(d.device_id,child);
+    assert.equal(d.identifier.label,q);
+    assert.equal(d.identifier.comparison.kind,evidence);
+    assert.equal(new URL(d.identifier.url).searchParams.get('id'),String(child));
+  }
+  assert.equal(devices('N0400'),undefined);
+  assert.equal(devices('05391521421012'),undefined);
+  assert.equal(devices('68819/214097')[0].identifier,undefined);
+  assert.equal(selectCanadaLicenceCohort(route('N04000','BR')),undefined);
+  assert.equal(devices('n04000')[0].identifier.ended,null);
+  assert.equal(devices('7502')[0].identifier.ended,'2015-11-03');
+  assert.equal(devices('7014')[0].identifier.ended,'2015-11-03');
+});
