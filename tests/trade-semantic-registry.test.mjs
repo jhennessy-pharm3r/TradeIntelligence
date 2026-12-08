@@ -8,9 +8,9 @@ const fixture=readRegistry();
 const fresh=()=>structuredClone(fixture);
 const dataset=(doc,id)=>doc.datasets.find(d=>d.id===id);
 
-test('Trade semantic registry checks 18 tracked projections and 21 actual metrics without network',()=>{
+test('Trade semantic registry checks 19 tracked projections and 23 actual metrics without network',()=>{
   const r=validateTradeRegistry(fresh(),{inventory});
-  assert.deepEqual([r.datasets,r.declaredInputs,r.checkedProjectionDigests,r.generatedPendingLocalBuild,r.checkedMetricReceipts],[13,23,18,5,21]);
+  assert.deepEqual([r.datasets,r.declaredInputs,r.checkedProjectionDigests,r.generatedPendingLocalBuild,r.checkedMetricReceipts],[13,24,19,5,23]);
   assert.equal(r.metrics['historical.exact_occurrences'],13239);
   assert.equal(r.metrics['canada.cid_national_hs6'],35);
   assert.equal(r.metrics['canada.cid_national_hs10'],37);
@@ -18,6 +18,8 @@ test('Trade semantic registry checks 18 tracked projections and 21 actual metric
   assert.equal(r.metrics['canada.cid_usable_report_cells'],63);
   assert.equal(r.metrics['canada.cid_by_country'],19);
   assert.equal(r.metrics['canada.cid_by_city'],0);
+  assert.equal(r.metrics['canada.cid_exact_annual_labels'],98);
+  assert.equal(r.metrics['canada.cid_missing_annual_labels'],3);
   assert.equal(r.metrics['coverage.publisher_months'],131);
   assert.equal(r.metrics['coverage.older_pinned_listed_months'],130);
   assert.equal(r.metrics['coverage.pinned_whole_zip_months'],128);
@@ -83,7 +85,7 @@ test('optional no-network historical build fixture verification binds retired ma
 },()=>{
   const opts={inventory,generatedDir:process.env.TRADE_REGISTRY_BUILT_DIR};
   const r=validateTradeRegistry(fresh(),opts);
-  assert.deepEqual([r.checkedProjectionDigests,r.generatedPendingLocalBuild,r.checkedMetricReceipts],[23,0,24]);
+  assert.deepEqual([r.checkedProjectionDigests,r.generatedPendingLocalBuild,r.checkedMetricReceipts],[24,0,26]);
   assert.equal(r.metrics['market.line_occurrences'],291602);
   assert.equal(r.metrics['registry.ndc_products'],30433);
   const wrong=fresh();
