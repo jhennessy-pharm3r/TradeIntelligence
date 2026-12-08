@@ -1,0 +1,109 @@
+{
+  "observed_utc": "2026-12-08",
+  "scope": "draft source-only, no runtime",
+  "ref": "00360",
+  "lot": "270902",
+  "basic_di": "13607450003601",
+  "full_udi": "(01)13607450003601(11)240331(17)260331(10)270902(241)00360",
+  "sources": [
+    {
+      "path": "tw.pdf",
+      "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638869653624705580&type=1",
+      "sha256": "449f1ccdea38ab81ade36f1b4ffc3c93de86fe77d002525f795f5bdd30c14b22",
+      "length": 152552,
+      "role": "local affected-import aggregate scoped by reagent table",
+      "page": 1,
+      "locators": [
+        "STA-R Evolution",
+        "020967",
+        "STA-Owren Koller",
+        "00360",
+        "270902",
+        "13607450003601",
+        "共 10 個",
+        "114 年 6 月 20 日",
+        "id=214063"
+      ]
+    },
+    {
+      "path": "es.pdf",
+      "url": "https://alertasps.aemps.es/alertasps/documentos/112025",
+      "sha256": "82985ecf32531230321b890892fda97b9dc43c25d0b4d346400bdd4c69df9184",
+      "length": 281875,
+      "role": "dated distributor named in notice",
+      "page": 1,
+      "locators": [
+        "2025-271",
+        "120771",
+        "00360",
+        "270902",
+        "13607450003601",
+        "Diagnostica Stago S.L.U"
+      ]
+    },
+    {
+      "path": "fr.pdf",
+      "url": "https://ansm.sante.fr/uploads/2025/05/27/20250527-rlp-reactif-sta-diagnostica.pdf",
+      "sha256": "8ef9abffaeb357706ef19eb196cbd8de255e2a998b3864983e63215d83c2f915",
+      "length": 181784,
+      "role": "manufacturer notice dated 2025-05-13",
+      "page": 1,
+      "locators": [
+        "RC-24-0046",
+        "13 mai 2025",
+        "00360",
+        "270902",
+        "13607450003601"
+      ]
+    },
+    {
+      "path": "co.pdf",
+      "url": "https://www.invima.gov.co/alertas-sanitarias/8682/pdf",
+      "sha256": "9070b071876d7d5e0569028edb4b90a94b62ee3a4efc1c818d1102476992c3da",
+      "length": 387785,
+      "role": "dated importer field, no quantity",
+      "page": 1,
+      "locators": [
+        "122-2025",
+        "2020RD-0006381",
+        "ANNAR DIAGNOSTICA IMPORT",
+        "00360",
+        "270902"
+      ]
+    },
+    {
+      "path": "us.html",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=214063",
+      "sha256": "22c08bd63425715f73c635b4d4d6a5afd7d2111ba62cd9052f42f83353258e93",
+      "length": 40668,
+      "role": "U.S. and worldwide in-commerce quantities, not Taiwan estimate",
+      "page": null,
+      "locators": [
+        "96937",
+        "Z-1993-2025",
+        "(01)13607450003601(11)240331(17)260331(10)270902(241)00360",
+        "939 US ( 2,810 total worldwide)"
+      ]
+    }
+  ],
+  "published_tw_2025_07_01": true,
+  "taiwan_notice": "49233",
+  "affected_imported_units": 10,
+  "unverified": {
+    "my_notice_original": {
+      "url": "https://medcrest.mda.gov.my/files/recall/01.%20Distributor%20letter_ALL%20EIGHTS_RC-24-0046_130525%20%28MDA_Recall_P0403_47356726_2025%29%20%28qh7Cmt8i%29.pdf",
+      "result": "HTTP 404, search-index lead excluded"
+    }
+  },
+  "parent_companion": {
+    "projection_sha256": "972e6a2f0ea495e8d8f161d8114f58d6aa1510a25b9fdbaeec5c534057f73fc8",
+    "licence": "衛署醫器輸字第020967號",
+    "register_rows": [
+      32000,
+      32002
+    ],
+    "tudid_row": 609144,
+    "printed_expiry": "2025/04/12",
+    "kind": "filed parent register and UDI; no independent authorization or customs role"
+  }
+}
