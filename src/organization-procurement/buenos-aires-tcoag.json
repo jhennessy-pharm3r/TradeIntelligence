@@ -1,0 +1,135 @@
+{
+  "illia": {
+    "buyer": "Hospital Dr. Arturo Umberto Illia",
+    "supplier": "MEDICA TEC S.R.L.",
+    "model": "Tcoag Destiny Plus",
+    "normalizedDeviceKey": "PLUS15H11414",
+    "displaySerial": "PLUS-15H11414",
+    "corroboratingPrinterId": "U63877M5N411693",
+    "proceedings": [
+      {
+        "actId": "109/HQ/17",
+        "tenderId": "428-0918-LPU17",
+        "decisionDate": "2017-08-30",
+        "publicationDate": "2017-09-08",
+        "recordType": "equipment-placement-and-return",
+        "serialAsFiled": "PLUS-15H11414",
+        "award": null,
+        "source": {
+          "url": "https://documentosboletinoficial.buenosaires.gob.ar/publico/20170908.pdf#page=192",
+          "issue": "5208",
+          "pdfPages": [
+            192,
+            193
+          ]
+        }
+      },
+      {
+        "actId": "49/HQ/18",
+        "tenderId": "428-1609-LPU18",
+        "decisionDate": "2018-12-27",
+        "publicationDate": "2019-01-07",
+        "recordType": "reagent-award-citing-separate-placement-act",
+        "serialAsFiled": "PLUS 15H11414",
+        "award": {
+          "amountMinor": 78936200,
+          "currency": "ARS",
+          "lineCount": 8,
+          "referredEquipmentAct": "2018-159-HQ",
+          "referredEquipmentActDate": "2018-12-21"
+        },
+        "source": {
+          "url": "https://documentosboletinoficial.buenosaires.gob.ar/publico/20190107.pdf#page=231",
+          "issue": "5531",
+          "pdfPages": [
+            231,
+            232
+          ]
+        }
+      },
+      {
+        "actId": "36/HQ/20",
+        "tenderId": "428-0115-LPU20",
+        "decisionDate": "2020-03-27",
+        "publicationDate": "2020-04-29",
+        "recordType": "equipment-placement-and-return",
+        "serialAsFiled": "PLUS15H11414",
+        "award": null,
+        "source": {
+          "url": "https://documentosboletinoficial.buenosaires.gob.ar/publico/20200429.pdf#page=178",
+          "issue": "5858",
+          "pdfPages": [
+            178,
+            179
+          ]
+        }
+      },
+      {
+        "actId": "90/HQ/20",
+        "tenderId": "428-0799-LPU20",
+        "decisionDate": "2020-08-13",
+        "publicationDate": "2020-08-20",
+        "recordType": "equipment-placement-and-return",
+        "serialAsFiled": "PLUS15H11414",
+        "award": null,
+        "source": {
+          "url": "https://documentosboletinoficial.buenosaires.gob.ar/publico/20200820.pdf#page=143",
+          "issue": "5937",
+          "pdfPages": [
+            143,
+            144
+          ]
+        }
+      },
+      {
+        "actId": "14/HQ/21",
+        "tenderId": "428-1337-LPU20",
+        "decisionDate": "2021-02-04",
+        "publicationDate": "2021-02-12",
+        "recordType": "equipment-placement-and-return",
+        "serialAsFiled": "PLUS 15H11414",
+        "award": null,
+        "source": {
+          "url": "https://documentosboletinoficial.buenosaires.gob.ar/publico/ck_PE-DIS-MSGC-HQ-14-21-6057.pdf#page=1",
+          "issue": "6057",
+          "pdfPages": [
+            1,
+            2
+          ]
+        }
+      }
+    ]
+  },
+  "argerich": {
+    "buyer": "Hospital General de Agudos Dr. Cosme Argerich",
+    "supplier": "MEDICA TEC SRL",
+    "actId": "57/HGACA/20",
+    "tenderId": "412-0002-LPU20",
+    "decisionDate": "2020-02-17",
+    "publicationDate": "2020-02-21",
+    "supplyAward": {
+      "amountMinor": 1197455596,
+      "currency": "ARS",
+      "lineCount": 24
+    },
+    "loan": {
+      "dt100SerialAsFiled": "16H30202",
+      "destinyPlusNamed": true,
+      "destinyPlusSerial": null,
+      "reportedCertificate": "PM118-92",
+      "reportedCountryText": "Alemania",
+      "exactLoanUnitCount": null,
+      "modelProseAmbiguous": true
+    },
+    "source": {
+      "url": "https://documentosboletinoficial.buenosaires.gob.ar/publico/20200221.pdf#page=207",
+      "issue": "5807",
+      "pdfPages": [
+        207,
+        208,
+        209,
+        210
+      ]
+    }
+  }
+}

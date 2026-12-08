@@ -20,6 +20,7 @@ import {ChileStagoAward} from './ChileStagoAward';
 import {KyjovServiceOrder} from './KyjovServiceOrder';
 import {CzechProcurementCases} from './CzechProcurementCases';
 import {BulovkaServiceOrders} from './BulovkaServiceOrders';
+import {ArgentinaTcoagProcurement} from './ArgentinaTcoagProcurement';
 import {TarrantQuantraPricing} from './TarrantQuantraPricing';
 import {CagliariStagoAward} from './CagliariStagoAward';
 import {QuantraQplusLot} from './QuantraQplusLot';
@@ -360,6 +361,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
     <KyjovServiceOrder route={route}/>
     <CzechProcurementCases route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>
     <BulovkaServiceOrders route={route}/>
+    <ArgentinaTcoagProcurement route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>
     <TarrantQuantraPricing route={route}/>
     <CagliariStagoAward route={route}/>
   </>;
