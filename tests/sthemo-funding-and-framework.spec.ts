@@ -1,0 +1,33 @@
+import {expect,test} from '@playwright/test';
+for(const width of [320,1440])test('sthemO research funding and framework stay separate from signed IKEM purchase '+width,async({page,context})=>{
+ await page.setViewportSize({width,height:900});
+ const external:string[]=[];
+ await context.route('**/*',route=>{
+  if(new URL(route.request().url()).hostname==='127.0.0.1')return route.continue();
+  external.push(route.request().url());return route.abort();
+ });
+ const comparison=page.getByRole('region',{name:'sthemO 301 research and purchasing records'});
+ const ikem=page.getByRole('region',{name:'IKEM: sthemO 301 purchase contract'});
+ await page.goto('/#/products?q=sthemO%20301');
+ await expect(comparison.getByRole('article')).toHaveCount(3);
+ await expect(ikem).toBeVisible();
+ const selector=page.getByLabel('Evidence jurisdiction');
+ await selector.selectOption('US');
+ await expect(comparison.getByRole('article')).toHaveCount(2);
+ await expect(comparison.getByRole('article',{name:'Duke award 303750'})).toContainText('USD 69,842');
+ await expect(comparison.getByRole('article',{name:'Duke award 306805'})).toContainText('USD 50,947');
+ await expect(ikem).toHaveCount(0);
+ await page.goto('/#/organization?q=M_2391');
+ await selector.selectOption('FR');
+ await expect(page).toHaveURL(/country=FR$/);
+ const french=comparison.getByRole('article',{name:'UniHA Lot 6'});
+ await expect(comparison.getByRole('article')).toHaveCount(1);
+ const sources=french.getByText('Original framework sources',{exact:true}); await sources.press('Enter');
+ await expect(sources).toBeFocused();
+ await expect(french.getByRole('link',{name:'UniHA lot sheet, page 2',exact:true})).toHaveAttribute('href',/#page=2$/);
+ await expect(french).toContainText('No named hospital order');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ await page.goto('/#/products?q=DG-59018&country=CZ');
+ await expect(ikem).toBeVisible(); await expect(comparison).toHaveCount(0);
+ expect(external).toEqual([]);
+});

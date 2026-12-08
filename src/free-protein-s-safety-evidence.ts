@@ -1,4 +1,5 @@
 import type {Route} from './model.ts';
+import {freeProteinSRelated} from './free-protein-s-related-notices.ts';
 
 export const freeProteinSSources = [
  {country:'US',authority:'FDA',type:'Class II recall record',id:'Z-1491-2026',date:'2026-03-03',event:'98394',
@@ -10,7 +11,7 @@ export const freeProteinSSources = [
  {country:'GB',authority:'UK MHRA',type:'Official index only',id:'2026/001/023/601/017',date:'2026-03-03',
   url:'https://www.gov.uk/drug-device-alerts/field-safety-notices-23-27-february-2026#diagnostica-stago-br-sta---liatest-free-protein-s-2ml-and-6ml',sha256:'c82d4535f2075162442d06274379f395dae56d033e21cf1b85df076cb30eba4d'}
 ] as const;
-export const freeProteinSJurisdictions=freeProteinSSources.map(s=>s.country);
+export const freeProteinSJurisdictions=[...freeProteinSSources,...freeProteinSRelated].map(s=>s.country);
 const affected = [
  ['00516','271971','241001','260131',true], ['00516','272304','241114','260228',false],
  ['00516','272529','241218','260331',false], ['00516','272859','250221','260531',true],
