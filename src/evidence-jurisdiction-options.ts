@@ -1,4 +1,5 @@
 import type {Route} from './model.ts';
+import {freeProteinSJurisdictions} from './free-protein-s-safety-evidence.ts';
 import {quantraLabEvidence} from './quantra-laboratory-evidence.ts';
 
 // Only jurisdictions with actual supporting readers. This list
@@ -6,8 +7,9 @@ import {quantraLabEvidence} from './quantra-laboratory-evidence.ts';
 const supportingProductJurisdictions = [...new Set([
   'AR','BR','CA','CH','CL','CZ','IT','JP','NZ','TW',
   ...quantraLabEvidence.map(row => row.country),
+  ...freeProteinSJurisdictions,
 ])].sort();
-const supportingRegulationJurisdictions = ['CH','JP'] as const;
+const supportingRegulationJurisdictions = [...new Set(['JP',...freeProteinSJurisdictions])].sort();
 const supportingOrganizationJurisdictions = ['AR','CL','CZ','IT'] as const;
 
 export function evidenceJurisdictionOptions(publishedCodes: readonly (string|null)[], page: Route['page'], selected: string) {

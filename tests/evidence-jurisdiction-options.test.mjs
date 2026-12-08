@@ -5,7 +5,7 @@ import {evidenceJurisdictionOptions} from '../src/evidence-jurisdiction-options.
 test('Products suggests only integrated supporting readers, never duplicating published jurisdictions',()=>{
   const input=['US',null,'US','CA','VN'];
   assert.deepEqual(evidenceJurisdictionOptions(input,'products','TW'),
-    {published:['CA','US','VN'],supporting:['AR','BR','CH','CL','CZ','EE','FR','GB','IT','JP','NZ','TW'],retained:null});
+    {published:['CA','US','VN'],supporting:['AR','BR','CH','CL','CZ','EE','FR','GB','IT','JP','NL','NZ','TW'],retained:null});
   assert.deepEqual(input,['US',null,'US','CA','VN']);
 });
 
@@ -44,6 +44,16 @@ test('Quantra laboratory jurisdictions appear once only where the supporting rea
   for(const page of ['regulation','trade','organization','evidence']){
     const other=evidenceJurisdictionOptions(['US'],page,'');
     assert.ok(!other.supporting.includes('EE'));
-    assert.ok(!other.supporting.includes('GB'));
+    assert.equal(other.supporting.includes('GB'),page==='regulation');
   }
+});
+
+test('Free Protein S source jurisdictions are offered on both reader routes, but never twice',()=>{
+  for(const page of ['products','regulation']){
+    const options=evidenceJurisdictionOptions(['US','GB'],page,'NL');
+    assert.ok(options.supporting.includes('NL')&&options.supporting.includes('CH'));
+    assert.ok(!options.supporting.includes('GB')&&!options.supporting.includes('US'));
+    assert.equal(options.retained,null);
+  }
+  assert.equal(evidenceJurisdictionOptions(['US'],'trade','NL').retained,'NL');
 });
