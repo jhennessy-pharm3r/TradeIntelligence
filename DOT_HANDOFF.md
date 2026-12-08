@@ -25,6 +25,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 ## Latest verified public demo
 
+[Taiwan affected imports #596](docs/lanes/g-j-taiwan-affected-imports-release-2026-12-08.md) are verified in [Taiwan Trade](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/trade?q=00662&country=TW). Affected totals, applicant and addresses stay at their own source levels.
+
 [Five historical Spanish awards #591](docs/lanes/j-i-spain-historical-awards-release-2026-12-08.md) are verified in [Spain Organization](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/organization?country=ES), with the Madrid extension counted only under its award.
 
 [Spanish corporate notices #579](docs/lanes/j-i-spain-corporate-notices-release-2026-12-08.md) are verified in [Spain Organization](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/organization?q=H+B+414823&country=ES), with two distinct 2016 filings and the old correction preserved.
