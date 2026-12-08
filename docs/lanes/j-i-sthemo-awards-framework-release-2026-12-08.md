@@ -1,0 +1,10 @@
+# sthemO 301 research awards and purchasing framework: verified public demo release
+
+Verified December 8, 2026 UTC. [Product 360](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/products?q=sthemO%20301) and [Organization](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/organization?q=M_2391&country=FR) distinguish two Duke research awards (303750, USD 69,842; 306805, USD 50,947), the French UniHA M_2391 lot 6 purchasing framework, and the earlier signed Czech IKEM instrument contract. The Duke sources retain the awarder's name as filed; award amounts are not purchases or amounts spent. The framework does not show a named hospital order. The Czech contract's exact code remains a local literal, not a resolution of the wider REF conflict. No product identity, facility, delivery, shipment, purchase or canonical count is inferred from the new observations.
+
+- [PR #569](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/569), source `a1cdfe92f342f11e1409ef1f5f829c7d70de94a8`; [exact main Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48123082097).
+- [Successful staging](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48124916527), request `cca431501d54ec3133abd578b1020025f84114c5`; artifact 16196824207 SHA-256 `988d74cce67c2ede8dc47d0f7bd2b14a2b2c1638414d902fbd06e2626e59706b`.
+- [Successful Pages and live Atlas](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48126301516), request `bbc195f58e212fb49ee4d6c4f975de2104a65c65`. Served HTTPS root and all six build assets matched manifest `ad80161c546225b0a75bf76ad6ac5a6ba4e343d66561373f927003d654e4799c`.
+- Independent Chromium witnesses at 320 and 1440 px confirmed both US awards, the distinct French framework and keyboard source link, and Czech-only scope. The previously released Free Protein S comparisons continue to pass. Live vector artifact 16198800005 SHA-256 `1db84f2e26d4ea9aff4c28c8c0c3c96cdaee8812da295a1333acc87b88565785`: four rendered views, zero unexpected requests.
+
+Public demo only; final client release is separate.
