@@ -1,0 +1,19 @@
+{
+  "publisher": "Pharmac | Te Pātaka Whaioranga",
+  "landing": "https://www.pharmac.govt.nz/hospital-devices/devices-list",
+  "publishedAsLabelled": "2026-11-16",
+  "effectiveAsLabelled": "2026-12-01",
+  "checked": "2026-12-08",
+  "workbooks": [
+    {
+      "label": "All products",
+      "rows": 192489,
+      "matchedRows": 0
+    },
+    {
+      "label": "New additions and changes",
+      "rows": 1745,
+      "matchedRows": 0
+    }
+  ]
+}

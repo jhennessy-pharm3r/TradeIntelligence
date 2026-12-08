@@ -3,6 +3,7 @@ import {routeHref,type Route} from './model';
 import {pharmacProcurementView,publicProcurementView} from './public-procurement';
 import {ProcurementDate,ProcurementRecord} from './ProcurementRecord';
 import {UtHealthOrderEvidence} from './UtHealthOrderEvidence';
+import scheduleCoverage from './pharmac-december-coverage.runtime.json';
 import './public-procurement.css';
 
 type Scope='US'|'NZ';
@@ -76,6 +77,14 @@ function PharmacProcurementEvidence({route,view,onOpen}:{
       ]} audit={{summary:'Audit original decision',captured:process.retrievedUtcDate,sha256:process.announcement.source.sha256,
         url:process.announcement.source.url,linkLabel:'Open original Pharmac decision (new tab)'}}/>
       <p>The notices do not establish a current contract, what a hospital purchased, delivery, shipment or product identity or authorization.</p>
+      <details className="catalogue-reader" aria-label="December 2026 Pharmac schedule coverage">
+        <summary>What the December 2026 schedule covers</summary>
+        <p>Pharmac's list now covers only the categories it manages. Health NZ manages diagnostic and lab equipment, including point-of-care testing, and laboratory consumables. The two December workbooks do not cover the whole New Zealand market.</p>
+        <p>Neither workbook contained the name Stago in the supplier, brand or product description fields reviewed:</p>
+        <ul>{scheduleCoverage.workbooks.map(w=><li key={w.label}>{w.label}: <strong>{w.matchedRows} matches in {new Intl.NumberFormat('en-NZ').format(w.rows)} rows</strong></li>)}</ul>
+        <p>That does not show that Stago was delisted or that its products are absent from New Zealand. It does not confirm current contracts, purchases or shipments.</p>
+        <p><a href={scheduleCoverage.landing} target="_blank" rel="noreferrer">Open Pharmac's hospital device list (new tab)</a> · listed {scheduleCoverage.publishedAsLabelled}, effective {scheduleCoverage.effectiveAsLabelled}.</p>
+      </details>
       <p>{process.licence.attribution} <a href={process.licence.url} target="_blank" rel="noreferrer">CC BY 4.0 (new tab)</a>.</p>
     </>}
   </section>;
