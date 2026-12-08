@@ -1,0 +1,46 @@
+{
+  "publisher": "Health Canada \u2014 Medical Devices Active Licence Listing",
+  "sourceCaptureUtc": "2026-12-08",
+  "parentLicences": 106,
+  "licenceDevicePairs": 530,
+  "distinctInternalDeviceIds": 443,
+  "repeatedInternalDeviceIds": 68,
+  "addedPairsDueToRepetition": 87,
+  "repeatedDeviceIdsWithDifferentCompanies": 0,
+  "repeatedDeviceIdsWithDifferentLabels": 0,
+  "previouslyCheckedDevicePairsInCohort": 10,
+  "deviceResponseRowCounts": {
+    "devices-13243": 304314,
+    "devices-63757": 304314,
+    "devices-68819": 304314,
+    "devices-92654": 304314,
+    "devices-93112": 304314
+  },
+  "companies": [
+    {
+      "companyId": 103099,
+      "filedName": "DIAGNOSTICA STAGO SAS",
+      "parentLicences": 40,
+      "licenceDevicePairs": 388,
+      "nonActiveParentDeviceHasEnd": 13,
+      "activeParentDeviceNoEnd": 200,
+      "activeParentDeviceHasEnd": 175
+    },
+    {
+      "companyId": 131868,
+      "filedName": "TCOAG IRELAND LIMITED",
+      "parentLicences": 64,
+      "licenceDevicePairs": 140,
+      "nonActiveParentDeviceHasEnd": 132,
+      "activeParentDeviceNoEnd": 7,
+      "activeParentDeviceHasEnd": 1
+    },
+    {
+      "companyId": 138033,
+      "filedName": "BIOCYTEX",
+      "parentLicences": 2,
+      "licenceDevicePairs": 2,
+      "nonActiveParentDeviceHasEnd": 2
+    }
+  ]
+}
