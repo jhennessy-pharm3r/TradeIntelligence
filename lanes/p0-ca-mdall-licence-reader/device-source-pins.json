@@ -1,0 +1,52 @@
+{
+  "165256": {
+    "url": "https://health-products.canada.ca/api/medical-devices/device/?id=165256&lang=en&type=json",
+    "sha256": "5ccea89d1be095c38a526ac9e6c1fe0ff80b718b218619a184ae53c825ef6223",
+    "bytes": 128
+  },
+  "248567": {
+    "url": "https://health-products.canada.ca/api/medical-devices/device/?id=248567&lang=en&type=json",
+    "sha256": "b44174f715580abba017a45441498352332183ad78945bc867a9bc36645d48f6",
+    "bytes": 136
+  },
+  "248568": {
+    "url": "https://health-products.canada.ca/api/medical-devices/device/?id=248568&lang=en&type=json",
+    "sha256": "ee49f0712c8167f0a4340864d136a4187053a796d26b2cb4c3dea90abdd36e58",
+    "bytes": 137
+  },
+  "428973": {
+    "url": "https://health-products.canada.ca/api/medical-devices/device/?id=428973&lang=en&type=json",
+    "sha256": "e3eb6a1d95710f42aca0413a465448a6f1bafbc6035d7577f6101c71a4498335",
+    "bytes": 145
+  },
+  "214096": {
+    "url": "https://health-products.canada.ca/api/medical-devices/device/?id=214096&lang=en&type=json",
+    "sha256": "d4845709b85f167146c7455c00e30d426f5bf571b5e17aa4ee0f59efff5cd824",
+    "bytes": 134
+  },
+  "214097": {
+    "url": "https://health-products.canada.ca/api/medical-devices/device/?id=214097&lang=en&type=json",
+    "sha256": "4101e6f91b97ea44d18ce40c8e077811486ef7aef9554856ae487c8f84dd7fac",
+    "bytes": 135
+  },
+  "214098": {
+    "url": "https://health-products.canada.ca/api/medical-devices/device/?id=214098&lang=en&type=json",
+    "sha256": "521eabdeba97bfa0c661893533818f5caebef5fdb28791391f1190b6163f663f",
+    "bytes": 138
+  },
+  "214099": {
+    "url": "https://health-products.canada.ca/api/medical-devices/device/?id=214099&lang=en&type=json",
+    "sha256": "e9a05e424ab05d7a690d8ceb246fa236c8350559b01ca9a7dd720f59f9dbf5ed",
+    "bytes": 133
+  },
+  "597760": {
+    "url": "https://health-products.canada.ca/api/medical-devices/device/?id=597760&lang=en&type=json",
+    "sha256": "e65cfcf031447b75fa859eb574874fe3734d19c9a80bd2171282af82cbe082bf",
+    "bytes": 139
+  },
+  "794716": {
+    "url": "https://health-products.canada.ca/api/medical-devices/device/?id=794716&lang=en&type=json",
+    "sha256": "b4241dc078a0c1713bc3785f0579405c52d91fa5dc39e85e07f6320ca32140f1",
+    "bytes": 134
+  }
+}
