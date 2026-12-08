@@ -1,6 +1,6 @@
 import {useEffect,useLayoutEffect,useRef,type MouseEvent,type RefObject} from 'react';
 import {routeHref,type Route} from './model';
-import {esBormeAppointmentEvidence,esBormeEvidence,esBormeMode,esBormeNoticeQuery} from './es-borme-registered-office';
+import {esBorme2016Evidence,esBormeAppointmentEvidence,esBormeEvidence,esBormeMode,esBormeNoticeQuery} from './es-borme-registered-office';
 
 type NoticeDrill={sheetRoute:string;noticeRoute:string;noticeNumber:string;visitedNotice:boolean};
 type RememberNotice=(event:MouseEvent<HTMLAnchorElement>,href:string,query:string,noticeNumber:string,direction:'drill'|'return')=>void;
@@ -12,6 +12,7 @@ export function EsBormeRegisteredOffice({route,onNoticeNavigate}:{route:Route;on
   const entry=mode==='entry';
   const view=esBormeEvidence(route);
   const appointments=esBormeAppointmentEvidence(route);
+  const corporateHistory=esBorme2016Evidence(route);
   const currentRoute=routeHref(route);
   const exactNumber=appointments?.exactNotice?appointments.notices[0].noticeNumber:undefined;
   const sheetView=appointments?.key==='full-sheet';
@@ -50,7 +51,7 @@ export function EsBormeRegisteredOffice({route,onNoticeNavigate}:{route:Route;on
     <p><a href={routeHref({...route,jurisdiction:entry?'ES':'',record:''})}>
       {entry?'View Spain registered-office evidence':'Return to all evidence jurisdictions'}
     </a></p>
-    {!entry&&!view&&!appointments&&<p className="empty">No selected Spanish registry evidence matches this search. This does not establish that other records are absent.</p>}
+    {!entry&&!view&&!appointments&&!corporateHistory.length&&<p className="empty">No selected Spanish registry evidence matches this search. This does not establish that other records are absent.</p>}
     {!entry&&view&&<article className="catalogue-reader" aria-labelledby="es-borme-company">
         <h3 id="es-borme-company">{view.historicalObservation.legalNameAsFiled}</h3>
         <dl>
@@ -82,6 +83,18 @@ export function EsBormeRegisteredOffice({route,onNoticeNavigate}:{route:Route;on
         <p>The recorded and publication dates are not dates of legal effect. This does not establish a current address, a physical or operating site, current legal status, ownership, a trading partner or trade activity.</p>
         <p>Adapted facts, not an official gazette reproduction. <a href={view.publisherHomepage} target="_blank" rel="noreferrer">{view.attribution}</a>.</p>
       </article>}
+    {!!corporateHistory.length&&<section className="catalogue-reader" aria-labelledby="es-borme-2016-title">
+      <h3 id="es-borme-2016-title">2016 shareholder and registered-office notices</h3>
+      <p>Same Barcelona registry sheet H B 414823. The shareholder filing, later office filing, and earlier office correction are different records.</p>
+      {corporateHistory.map(n=><section key={n.number} aria-labelledby={'es-2016-'+n.number}>
+        <h4 id={'es-2016-'+n.number}>{n.kind==='shareholder'?'Sole shareholder declaration':'Later registered-office filing'}: notice {n.number}</h4>
+        {n.kind==='shareholder'?<p>The notice declares <strong>{n.target}</strong> as the new sole shareholder. It does not give an acquisition closing date, an outgoing holder, or a current ownership confirmation.</p>
+          :<p>The notice gives the registered office as <strong>{n.target}</strong>. It does not confirm occupancy, an operating facility, or the current address.</p>}
+        <p>Recorded <DateText date={n.recorded}/> · published <DateText date={n.published}/> · issue {n.issue}, PDF page {n.page}, registry entry I/A {n.entry}.</p>
+        <details><summary>Audit notice {n.number}</summary><p><a href={n.link} target="_blank" rel="noreferrer">Open official gazette notice {n.number} (new tab)</a></p></details>
+      </section>)}
+      <p>Historical registry facts, not evidence of an importer, shipment, product, or authorization. Adapted facts, not an official gazette reproduction. <a href="https://www.boe.es" target="_blank" rel="noreferrer">Basado en datos de la Agencia Estatal Boletín Oficial del Estado</a>.</p>
+    </section>}
     {appointments&&<EsBormeAppointments key={appointments.key} view={appointments} route={route}
       disclosure={disclosure} noticeLinks={noticeLinks} remember={remember}/>}
   </section>;
