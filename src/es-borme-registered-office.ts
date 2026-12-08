@@ -46,3 +46,19 @@ export function esBormeAppointmentEvidence(route:Route){
     reuseTermsUrl:modern.reuseTermsUrl,
   };
 }
+
+const historicalEvents2016=[
+  {number:'63914',entry:25,kind:'shareholder',issue:29,page:18,cve:'BORME-A-2016-29-08',
+    recorded:'2016-02-04',published:'2016-02-12',target:'DIAGNOSTICA STAGO LUXEMBOURG SARL',
+    link:'https://www.boe.es/borme/dias/2016/02/12/pdfs/BORME-A-2016-29-08.pdf#page=18'},
+  {number:'451851',entry:26,kind:'registered-office',issue:215,page:15,cve:'BORME-A-2016-215-08',
+    recorded:'2016-11-02',published:'2016-11-11',target:'Plaza Europa 9–11, floor 23, Torre Inbisa, L’Hospitalet de Llobregat',
+    link:'https://www.boe.es/borme/dias/2016/11/11/pdfs/BORME-A-2016-215-08.pdf#page=15'},
+] as const;
+
+export function esBorme2016Evidence(route:Route){
+  if(esBormeMode(route)!=='support'||!sameSheet)return [];
+  const q=exactFold(route.q);
+  if(!q||[modernSheet,modern.company].map(exactFold).includes(q))return historicalEvents2016;
+  return historicalEvents2016.filter(n=>[n.number,esBormeNoticeQuery(n.number),n.cve,'I/A '+n.entry,n.target].map(exactFold).includes(q));
+}
