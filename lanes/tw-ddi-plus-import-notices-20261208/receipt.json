@@ -1,0 +1,65 @@
+{
+  "checked_utc": "2026-12-08",
+  "runtime_admitted": false,
+  "product_ref": "00662",
+  "udi_di": "03607450006629",
+  "sources": [
+    {
+      "file": "tw-2025.html",
+      "url": "https://www.fda.gov.tw/TC/siteListContent.aspx?id=49657&sid=4275",
+      "captures_sha256": [
+        "535e2d9503444837e3017fb56f132c9bffb98f780b55166f0b5ec40a2dc6c573",
+        "175cf897bd921311aa4f95872fdf535865fdadeeba50a8516b38b3ab692e7a2f"
+      ],
+      "captures_bytes": [
+        186350,
+        186350
+      ],
+      "normalized_section_sha256": "996650c0803fc1198280ee58bb0527d6d9186c53124b291dc830b0a09d7f319f",
+      "notice": "49657",
+      "published": "2025-10-02",
+      "maintained": "2025-10-02",
+      "lots": [
+        "271330",
+        "271410"
+      ],
+      "affected_units_imported_total": 373,
+      "action": "removal_notice"
+    },
+    {
+      "file": "tw-2026.html",
+      "url": "https://www.fda.gov.tw/tc/siteListContent.aspx?id=50785&sid=4275",
+      "captures_sha256": [
+        "8d4410818236f12fa499693242c8c1a7531ef774100d2b51489d5824f2242149",
+        "a4b1e0d444f3f83a76c379bd48662543c2f46fdf361b677c182e2c86e175a254"
+      ],
+      "captures_bytes": [
+        187156,
+        187156
+      ],
+      "normalized_section_sha256": "ca4df679d25c4c806f59fbf29e7630641d3e8313c8bd383d84fb9504a8861626",
+      "notice": "50785",
+      "published": "2026-05-19",
+      "maintained": "2026-05-22",
+      "lots": [
+        "272742",
+        "273230"
+      ],
+      "affected_units_imported_total": 600,
+      "action": "information_update"
+    },
+    {
+      "file": "reuse.html",
+      "url": "https://www.fda.gov.tw/tc/opendata.aspx",
+      "captures_sha256": [
+        "8c8c3fe579fa051192361faf10261ad1104142bf50a741932127cdc9a1ecbb9f",
+        "a7d370f50d4297640cb4e0f378af3e8066b889d28eb9a9ad5535cd6671c1ffc2"
+      ],
+      "captures_bytes": [
+        139551,
+        139551
+      ],
+      "normalized_section_sha256": "97210377301bdd4bf8df5fa8f78a0682603741a1d2c84a25a955ddc06dc2e996"
+    }
+  ]
+}
