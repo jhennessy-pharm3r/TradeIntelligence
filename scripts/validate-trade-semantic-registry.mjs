@@ -23,6 +23,7 @@ const distinct=(rows,key,label)=>{
 const byCode=keys=>r=>JSON.stringify(keys.map(k=>r[k]));
 const hashPattern=/^[0-9a-f]{64}$/;
 const expectedDatasets={
+  'uk-hmrc-named-trader':['company-trade-supporting','exact-hmrc-trader-archive-replay',['namedTrader','role','dataMonth','commodityCode'],'outside-listed-months-or-no-exact-listing-is-not-zero-trade'],
   'ca-cid-major-importer-listings':['company-trade-supporting','exact-original-listing-replay',['dataYear','reportGrain','resourceId','worksheet','logicalRow'],'unavailable-original-is-not-zero'],
   'stago-fda-archive-history':['company-trade','reviewed-upstream-aggregate',['archiveMonth','manufacturerFei','reportedOrigin','fdaCode','disposition'],'unknown-period-is-not-zero'],
   'fda-shipment-receipt-coverage':['trade-source-coverage','publisher-inventory-and-reviewed-upstream-receipts',['publisher','archiveMonth','inventoryVintage'],'missing-receipt-is-not-zero-activity'],
@@ -45,6 +46,11 @@ const canadaCidOperations={
   'By listed city':['canada.cid_by_city','count-listed-city-source-listings'],
 };
 const expectedMetricOperation={
+  'uk.hmrc_import_listings':['uk-hmrc-named-trader','count-uk-import-month-category-listings'],
+  'uk.hmrc_export_listings':['uk-hmrc-named-trader','count-uk-export-month-category-listings'],
+  'uk.hmrc_import_months_reviewed':['uk-hmrc-named-trader','count-reviewed-uk-import-months'],
+  'uk.hmrc_export_months_reviewed':['uk-hmrc-named-trader','count-reviewed-uk-export-months'],
+  'uk.hmrc_partial_archive_months':['uk-hmrc-named-trader','count-partial-uk-direction-months'],
   ...Object.fromEntries(Object.values(canadaCidOperations).map(([id,op])=>[id,['ca-cid-major-importer-listings',op]])),
   'canada.cid_usable_report_cells':['ca-cid-major-importer-listings','count-available-year-grain'],
   'canada.cid_exact_annual_labels':['ca-cid-major-importer-listings','count-available-exact-dictionary-labels'],
@@ -158,7 +164,7 @@ export function validateBindings(doc,{directory=root,inventory=buildRuntimeInven
       assert(text(metric.unit)&&int(metric.expected),'Invalid metric receipt '+metric.id);
     }
   }
-  assert.equal(paths.size,24,'Reviewed input scope changed');
+  assert.equal(paths.size,25,'Reviewed input scope changed');
   same(sorted(datasetIds),sorted(Object.keys(expectedDatasets)));
   same(sorted(metricIds),sorted(Object.keys(expectedMetricOperation)));
   assert.equal(retiredInputs,12,'Retired projection scope changed');
@@ -168,6 +174,17 @@ export function validateBindings(doc,{directory=root,inventory=buildRuntimeInven
 export function measure(documents){
   const docs=id=>documents.get(id).map(x=>x.document),one=id=>docs(id)[0];
   const output={};
+  const hmrc=one('uk-hmrc-named-trader');
+  const ukMonthKey=c=>JSON.stringify([c.role,c.month]);
+  assert.equal(distinct(hmrc,ukMonthKey,'UK trader direction/month'),258);
+  same(hmrc.filter(c=>c.partial).map(c=>[c.role,c.month]),[['import','201712']]);
+  output['uk.hmrc_partial_archive_months']=hmrc.filter(c=>c.partial).length;
+  for(const dir of ['import','export']){
+    const selection=hmrc.filter(c=>c.role===dir);
+    output['uk.hmrc_'+dir+'_months_reviewed']=selection.length;
+    const rows=selection.flatMap(c=>c.rows.map(([code])=>[c.month,code]));
+    output['uk.hmrc_'+dir+'_listings']=distinct(rows,JSON.stringify,'UK '+dir+' source month/code');
+  }
   const [canadianListings,dictionaries]=docs('ca-cid-major-importer-listings');
   const wantedLabels=new Set(canadianListings.flatMap(c=>c.rows.flatMap(([code])=>code?[c.year+':'+code.length+':'+code]:[])));
   const labelled=dictionaries.flatMap(([year,width,,,,entries])=>entries.map(([code,label])=>[year+':'+width+':'+code,label]));

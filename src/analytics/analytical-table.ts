@@ -1,3 +1,4 @@
+import {isUkHmrcParam} from '../uk-hmrc-trade-scope.ts';
 import {hashRouteCarryParams,isHistoricalParam} from '../stago-history/params.ts';
 import {isCanadaImporterParam} from '../ca-major-importer-scope.ts';
 import {isSourceCoverageGapId} from './source-coverage-gaps.ts';
@@ -33,7 +34,7 @@ const positive = (value:string|null) => {
 
 function inputParams(hash:string) {return new URLSearchParams(hash.split('?',2)[1]);}
 const isTradeRoute=(hash:string)=>['#/trade','#trade'].includes(hash.split('?',1)[0]);
-const canadianImporterTable='trade-ca-cid';
+const namedTraderTables=new Set(['trade-ca-cid','trade-uk-hmrc']);
 const prefix = (id:string) => 'at-'+id+'-';
 export function defaultColumns(columns:readonly AnalyticalColumn[]) {
   return columns.filter(c=>c.primary||c.defaultVisible!==false).map(c=>c.key);
@@ -52,7 +53,7 @@ export function analyticalFacets(rows:readonly AnalyticalRow[],facets:readonly A
 
 export function parseAnalysisView(hash:string,id:string,columns:readonly AnalyticalColumn[],
   facets:ReturnType<typeof analyticalFacets>):AnalyticalView {
-  const p=id===canadianImporterTable&&isTradeRoute(hash)?hashRouteCarryParams(hash):inputParams(hash), key=prefix(id);
+  const p=namedTraderTables.has(id)&&isTradeRoute(hash)?hashRouteCarryParams(hash):inputParams(hash), key=prefix(id);
   const sortKey=p.get(key+'sort');
   const direction=p.get(key+'direction');
   const size=p.get(key+'size');
@@ -74,7 +75,7 @@ export function analysisViewHref(hash:string,id:string,view:AnalyticalView,colum
   const request=hash.split('?',2)[0], key=prefix(id);
   // Both Trade tables must keep the same complete report criteria as the
   // supporting reader, even when an unrelated parameter contains a literal '?'.
-  const p=isTradeRoute(hash)&&(id==='trade-fda-refusals'||id===canadianImporterTable)?hashRouteCarryParams(hash):inputParams(hash);
+  const p=isTradeRoute(hash)&&(id==='trade-fda-refusals'||namedTraderTables.has(id))?hashRouteCarryParams(hash):inputParams(hash);
   for(const name of Array.from(p.keys()))if(name.startsWith(key))p.delete(name);
   if(view.search.trim())p.set(key+'search',view.search.trim().slice(0,160));
   if(view.sort) {p.set(key+'sort',view.sort.key);p.set(key+'direction',view.sort.direction);}
@@ -95,7 +96,7 @@ export function carryAnalysisParams(href:string,currentHash:string,id?:string) {
   for(const [name,value] of hashRouteCarryParams(currentHash)){
     if(!(id?name.startsWith(prefix(id)):name.startsWith('at-')))continue;
     // An unrelated analytical or Atlas change must not resolve a source filter conflict.
-    if(isHistoricalParam(name)||(isTradeRoute(href)&&isCanadaImporterParam(name))){
+    if(isHistoricalParam(name)||(isTradeRoute(href)&&(isCanadaImporterParam(name)||isUkHmrcParam(name)))){
       if(!copiedHistoryParams.has(name)){p.delete(name);copiedHistoryParams.add(name);}
       p.append(name,value);
     }else p.set(name,value);
