@@ -46,7 +46,7 @@ test('only the exact Brazil supporting route exposes rows; shared text cannot ma
   }
   const select=q=>brazilEquipmentEvidence({...route,q});
   const registrations=q=>select(q).rows.map(row=>row.registrationNumberAsShown);
-  assert.deepEqual(registrations(''),['80102511327','81457600063','81457600070','81457600004','81457600005','81457600006','81457600059']);
+  assert.deepEqual(registrations(''),['80102511327','81457600063','81457600070','81457600004','81457600005','81457600006','81457600059','81457600074','81457600075','81457600076','81457600003','81457600058']);
   assert.deepEqual(registrations('STA Compact Max'),['80102511327','81457600070']);
   assert.deepEqual(registrations(' 81457600070 '),['81457600070']);
   assert.deepEqual(registrations('vr medical'),['80102511327']);
@@ -72,4 +72,20 @@ test('four Tcoag records have independent exact locators and a distinct capture;
   }
   assert.equal(view.tcoagSnapshot.scope.canonicalClaimsAdded,0);
   assert.equal(brazilEquipmentEvidence({...route,q:'80102511327'}).rows[0].csvCaptureDate,'2026-12-02');
+});
+
+test('latest holder roster reconciles six prior rows and five additions without duplicate products',()=>{
+ const view=brazilEquipmentEvidence(route);
+ assert.equal(view.rows.length,12);
+ assert.equal(new Set(view.rows.map(x=>x.registrationNumberAsShown)).size,12);
+ assert.equal(view.holderSnapshot.scope.equipmentRecords,11);
+ assert.equal(view.holderSnapshot.scope.previouslyShownEquipmentRecords,6);
+ assert.equal(view.holderSnapshot.scope.selectedNewEquipmentRecords,5);
+ const sthemo=brazilEquipmentEvidence({...route,q:'SthemO'});
+ assert.deepEqual(sthemo.rows.map(x=>[x.registrationNumberAsShown,x.physicalLineIncludingHeader,x.registrationPublicationDate]),
+   [['81457600075',39420,'2025-12-01'],['81457600076',39421,'2025-12-01']]);
+ assert.deepEqual(brazilEquipmentEvidence({...route,q:'59018'}).rows,[]);
+ assert.deepEqual(brazilEquipmentEvidence({...route,q:'59032'}).rows,[]);
+ assert.equal(view.rows.find(x=>x.registrationNumberAsShown==='81457600058').legalManufacturerAsShown,'SD INNOVATION SAS');
+ assert.equal(view.holderSnapshot.scope.canonicalClaimsAdded,0);
 });
