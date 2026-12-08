@@ -1,0 +1,10 @@
+# Spanish shareholder and registered-office notices: verified public demo
+
+Verified December 8, 2026 UTC in [Spain Organization](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/organization?q=H+B+414823&country=ES). Barcelona sheet H B 414823 has two distinct dated observations: notice 63914 names Diagnostica Stago Luxembourg SARL as the newly declared sole shareholder, and notice 451851 specifies the later registered office at Plaza Europa 9–11, floor 23. Both link to their own original gazette pages. Neither establishes current ownership, the closing date, an operating site or an import. The earlier corrected address remains one historical observation, not two moves.
+
+- [PR #579](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/579), exact source `5616d0417c7402a51b71adb88496af41cda6a831`; [main Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48147088921).
+- [Staging](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48148868889), request `e9b722f6412d23eac008abde6cdb3f0e71b38d1c`; artifact 16211140111 SHA-256 `d8d8eba1a506cc6323549ef6e5b6fdc13fd77718b5df925454cd5ea4cdeac55b`.
+- [Public Pages and live Atlas](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48149413602), request `76d25bf0f5e34dd24b380e3dc3de07a616dc2615`. Served HTTPS root and six runtime assets matched manifest `6c790bbf914274be1089815127945f23cbaf73ac2b6737abdc5e8d743eaddd99`.
+- Independent Chromium at 320 and 1440 px checked both notice dates and exact original pages, keyboard disclosure, preservation of the office correction, country and workspace isolation, and the Spanish contract, prior Brazil and Evidence regressions. Live Atlas artifact 16211075837 SHA-256 `60df4a408c9d5c430d10b5b3bc97452e209825d9e763d79ad72eaff4d5468257` had four rendered views without unexpected requests.
+
+Next: review and land source-only Spanish awards, 2011 legal-name lineage and historical Anvisa decisions separately. This is the public demo; final client release approval is separate.
