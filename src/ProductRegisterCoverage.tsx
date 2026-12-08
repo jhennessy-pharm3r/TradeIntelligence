@@ -2,6 +2,7 @@ import {useLayoutEffect,useRef,type MouseEvent} from 'react';
 import {routeHref,type Route} from './model';
 import {italyProductRegister,productRegisterCoverage,type RegisterJurisdiction} from './product-register-coverage';
 import {CanadaLicenceCohort} from './CanadaLicenceCohort';
+import type {CanadaLicenceView} from './canada-mdall-licence-cohort';
 import {CanadaEquipmentEvidence} from './CanadaEquipmentEvidence';
 import {BrazilEquipmentEvidence} from './BrazilEquipmentEvidence';
 import {TfdaInstrumentEvidence} from './TfdaInstrumentEvidence';
@@ -11,7 +12,7 @@ import './product-register-coverage.css';
 const linkId=(jurisdiction:RegisterJurisdiction)=>'product-register-open-'+jurisdiction;
 type Transition={from:string;to:string;jurisdiction:RegisterJurisdiction;landed:boolean};
 
-export function ProductRegisterCoverage({route}:{route:Route}){
+export function ProductRegisterCoverage({route,canadaBrowse}:{route:Route;canadaBrowse?:CanadaLicenceView}){
   const cards=productRegisterCoverage(route);
   const location=routeHref(route);
   const reader=useRef<HTMLDivElement>(null);
@@ -65,7 +66,7 @@ export function ProductRegisterCoverage({route}:{route:Route}){
     </section>
     {selected&&<div key={selected} ref={reader} role="group" aria-label="Selected supporting register" tabIndex={-1}
       className="product-register-target">
-      {selected==='CA'&&<><CanadaLicenceCohort route={route}/><CanadaEquipmentEvidence route={route}/></>}
+      {selected==='CA'&&<>{canadaBrowse&&<CanadaLicenceCohort route={route} result={canadaBrowse}/>}<CanadaEquipmentEvidence route={route}/></>}
       {selected==='BR'&&<BrazilEquipmentEvidence route={route}/>}
       {selected==='TW'&&<TfdaInstrumentEvidence route={route}/>}
       {selected==='IT'&&<AdministrativeInstrumentRegister route={route} register={italyProductRegister} coverageNote={

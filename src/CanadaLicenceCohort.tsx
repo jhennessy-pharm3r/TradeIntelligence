@@ -1,17 +1,15 @@
 import {routeHref,type Route} from './model';
-import {mdallStatus,selectCanadaLicenceCohort} from './canada-mdall-licence-cohort';
+import {mdallStatus,type CanadaLicenceView} from './canada-mdall-licence-cohort';
 import {MdallDate as DateValue} from './CanadaAdditionalInstrumentEvidence';
 
 const original=(url:string,label:string)=><a href={url} target="_blank" rel="noreferrer">{label} (new tab)</a>;
 
-export function CanadaLicenceCohort({route}:{route:Route}){
-  const result=selectCanadaLicenceCohort(route);
-  if(!result)return null;
+export function CanadaLicenceCohort({route,result}:{route:Route;result:CanadaLicenceView}){
   return <section className="ledger" aria-labelledby="canada-licence-cohort-title">
     <p className="kicker">SUPPORTING SOURCE RECORDS</p>
     <h2 id="canada-licence-cohort-title">Canadian device licences by filed company</h2>
     <p>Health Canada's Medical Devices Active Licence Listing. Captured <DateValue date={result.capturedOn}/>. Licence status is shown as recorded at the dated regulator refresh.</p>
-    <p>A licence can list several devices. A device can be removed while its parent licence remains active. These records do not establish current stock, ownership, exact catalogue numbers or shipments.</p>
+    <p>A licence can list several devices. A device can be removed while its parent licence remains active. Device IDs in this register are not catalogue numbers. Where independently checked, we show the filed identifier separately. These records do not establish current stock, ownership or shipments.</p>
     {result.groups.map(group=><details className="catalogue-reader" key={group.companyId}
       open={result.hasQuery||undefined}>
       <summary>{group.filedName} · {group.licences.length} selected licence {group.licences.length===1?'record':'records'}</summary>
@@ -34,6 +32,20 @@ export function CanadaLicenceCohort({route}:{route:Route}){
             <a href={routeHref({...route,q:`${device.original_licence_no}/${device.device_id}`})}>{device.trade_name} · device {device.device_id}</a>
             <p>Added <DateValue date={device.first_licence_dt}/>. Device end date: <DateValue date={device.end_date}/>.</p>
             {original(device.source.url,'Open exact Health Canada device')}
+            {device.identifier&&<div>
+              <p><strong>Canadian filed identifier: {device.identifier.label}</strong>. Added{' '}
+                <DateValue date={device.identifier.added}/>. Identifier end date: <DateValue date={device.identifier.ended}/>.<br/>
+                {original(device.identifier.url,'Open exact Health Canada identifier')}</p>
+              {device.identifier.comparison?.kind==='model'&&<p>
+                AccessGUDID reports the same model string under U.S. device identifier {device.identifier.comparison.primaryDi}.
+                This is not a shared UDI or proof of an identical configuration.{' '}
+                {original(device.identifier.comparison.url,'Open U.S. label record')}
+              </p>}
+              {device.identifier.comparison?.kind==='catalogue'&&<p>
+                BioCytex prints the same reference and kit name. This does not make the Canadian licence current.{' '}
+                {original(device.identifier.comparison.url,'Open BioCytex catalogue evidence')}
+              </p>}
+            </div>}
           </li>)}
         </ul>
       </article>)}
