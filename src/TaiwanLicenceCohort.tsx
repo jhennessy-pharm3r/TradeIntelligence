@@ -1,6 +1,8 @@
 import {useLayoutEffect,useRef,useState} from 'react';
 import {routeHref,type Route} from './model';
 import {publishedTaiwanUdiPairs,selectTaiwanLicenceCohort,taiwanLicenceReceipt} from './taiwan-licence-cohort';
+import {twAdditionalImportNotices} from './tw-additional-import-notices';
+import {twVwfAgStock} from './tw-vwf-ag-customer-stock';
 
 const size=10;
 const dated=(s:string)=>s?<time dateTime={s.replaceAll('/','-')}>{s}</time>:'Not filled in';
@@ -41,6 +43,8 @@ export function TaiwanLicenceCohort({route}:{route:Route}){
    {record.devices.length?<ul>
     {record.devices.map(device=><li key={device.basicDi}>{device.chineseProduct} · Model {device.model||'not filled in'} · Basic DI {device.basicDi} · Taiwan UDI data row {device.ordinal}</li>)}
    </ul>:<p>No exact licence-number match in this UDI snapshot.</p>}
+   {twVwfAgStock.licence===record.licence&&<p><a href={routeHref({...route,page:'regulation',q:twVwfAgStock.q,twRegister:undefined})}>Open the separately dated customer-stock notice for REF 00518</a>.</p>}
+   {twAdditionalImportNotices.filter(n=>n.permit===record.licence).map(n=><p key={n.id}><a href={routeHref({...route,page:'trade',q:'Taiwan notice '+n.id})}>Open affected-import evidence only for REF {n.ref}</a>.</p>)}
    {record.licence==='衛部醫器輸字第029598號'&&<p><a href={routeHref({...route,page:'trade',q:'00662'})}>Open separate affected-import notices for REF 00662</a>.</p>}
   </details>)}
   {limit<records.length&&<button type="button" onClick={()=>{focusStart.current=limit;setLimit(x=>x+size);}}>Show 10 more licences</button>}
