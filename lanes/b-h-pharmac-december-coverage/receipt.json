@@ -1,0 +1,34 @@
+{
+  "publisher": "Pharmac | Te Pātaka Whaioranga",
+  "landing": "https://www.pharmac.govt.nz/hospital-devices/devices-list",
+  "publishedAsLabelled": "2026-11-16",
+  "effectiveAsLabelled": "2026-12-01",
+  "checked": "2026-12-08",
+  "fields": ["SupplierName", "BrandName", "DeviceName1", "DeviceName2", "AdditionalInformation"],
+  "literal": "stago",
+  "files": [
+    {
+      "name": "All-Products.xlsx",
+      "url": "https://www.pharmac.govt.nz/assets/Devices-Schedule-Updated-Effective-1-December-2026-All-Products.xlsx",
+      "sheet": "December 26",
+      "title": "Devices Schedule - Effective 1 December 2026",
+      "headerRow": 2,
+      "bytes": 19559771,
+      "sha256": "79760a9e2ff6ded22fad33099bef84522fd795aaebaaf53961e005b4cbfa1c20",
+      "rows": 192489,
+      "matchedRows": 0
+    },
+    {
+      "name": "New-Additions-and-Changes.xlsx",
+      "url": "https://www.pharmac.govt.nz/assets/Devices-Schedule-Updated-Effective-1-December-2026-New-Additions-and-Changes.xlsx",
+      "sheet": "Dec 26 New Additions Changes",
+      "title": "Devices Schedule - Effective 1 December 2026 - New Additions and Changes",
+      "headerRow": 2,
+      "bytes": 200771,
+      "sha256": "88c43cb7db2d78bf5f8e78c96fb01baad7afb37c6ac58a58996fea6cbe5248c3",
+      "rows": 1745,
+      "matchedRows": 0
+    }
+  ],
+  "boundary": "Pharmac-managed categories only. Diagnostics/lab equipment, point-of-care testing and laboratory consumables are listed as Health NZ-managed. Not a delisting, contract status, purchase, authorization or shipment finding."
+}
