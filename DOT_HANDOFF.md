@@ -25,6 +25,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 ## Latest verified public demo
 
+[Five historical Spanish awards #591](docs/lanes/j-i-spain-historical-awards-release-2026-12-08.md) are verified in [Spain Organization](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/organization?country=ES), with the Madrid extension counted only under its award.
+
 [Spanish corporate notices #579](docs/lanes/j-i-spain-corporate-notices-release-2026-12-08.md) are verified in [Spain Organization](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/organization?q=H+B+414823&country=ES), with two distinct 2016 filings and the old correction preserved.
 
 [Spanish hospital contracts #574](docs/lanes/j-i-spain-hospital-contracts-release-2026-12-08.md) is verified live in [Spain Organization](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/organization?country=ES). Madrid's extension and Aranda's equipment rental are shown at their own grain.
