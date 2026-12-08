@@ -668,6 +668,14 @@
             "src/UkHmrcTraderView.tsx"
           ],
           "projectionSha256": "cb136ff8b8dfe5c36c51d4a8799f17590f361911d1085ac073faac31f56685aa"
+        },
+        {
+          "path": "src/uk-hmrc-control-labels.json",
+          "kind": "tracked-projection",
+          "directConsumers": [
+            "src/UkHmrcTraderView.tsx"
+          ],
+          "projectionSha256": "c4612cb54fd4f4721ad7b45df6322473b23665ada42653d516411e45bb6717fc"
         }
       ],
       "metrics": [
@@ -700,6 +708,12 @@
           "operation": "count-partial-uk-direction-months",
           "unit": "reviewed month files with unresolved selected code width",
           "expected": 1
+        },
+        {
+          "id": "uk.hmrc_exact_month_labels",
+          "operation": "count-exact-uk-month-category-labels",
+          "unit": "description rows per exact month and code",
+          "expected": 392
         }
       ],
       "publicationScope": "active-runtime"
