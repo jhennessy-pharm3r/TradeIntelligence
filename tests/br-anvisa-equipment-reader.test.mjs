@@ -46,7 +46,7 @@ test('only the exact Brazil supporting route exposes rows; shared text cannot ma
   }
   const select=q=>brazilEquipmentEvidence({...route,q});
   const registrations=q=>select(q).rows.map(row=>row.registrationNumberAsShown);
-  assert.deepEqual(registrations(''),['80102511327','81457600063','81457600070']);
+  assert.deepEqual(registrations(''),['80102511327','81457600063','81457600070','81457600004','81457600005','81457600006','81457600059']);
   assert.deepEqual(registrations('STA Compact Max'),['80102511327','81457600070']);
   assert.deepEqual(registrations(' 81457600070 '),['81457600070']);
   assert.deepEqual(registrations('vr medical'),['80102511327']);
@@ -57,4 +57,19 @@ test('only the exact Brazil supporting route exposes rows; shared text cannot ma
     assert.deepEqual(registrations(query),[]);
     assert.deepEqual(select(query).controls,[]);
   }
+});
+
+test('four Tcoag records have independent exact locators and a distinct capture; neither cohort is canonical',()=>{
+  const view=brazilEquipmentEvidence({...route,q:'TCOAG IRELAND'});
+  assert.equal(view.rows.length,4);
+  assert.deepEqual(view.rows.map(row=>[row.registrationNumberAsShown,row.physicalLineIncludingHeader]),[
+    ['81457600004',67451],['81457600005',67452],['81457600006',67453],['81457600059',114096],
+  ]);
+  for(const row of view.rows){
+    assert.equal(row.csvCaptureDate,'2026-12-08');
+    assert.equal(row.snapshot,'tcoag');
+    assert(!release.claims.some(claim=>claim.originalId===row.registrationNumberAsShown));
+  }
+  assert.equal(view.tcoagSnapshot.scope.canonicalClaimsAdded,0);
+  assert.equal(brazilEquipmentEvidence({...route,q:'80102511327'}).rows[0].csvCaptureDate,'2026-12-02');
 });

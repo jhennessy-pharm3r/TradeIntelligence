@@ -33,7 +33,7 @@ test('the FDA address layer keeps seven country observations and two unassigned 
 
 test('registration cohort counts retain their original units and filters, not a worldwide product count',()=>{
   const rows=atlas()['market-register'].rows;
-  assert.deepEqual(rows.map(row=>[row.country,row.measure.matching]),[['CA',12],['BR',3],['IT',10],['TW',6]]);
+  assert.deepEqual(rows.map(row=>[row.country,row.measure.matching]),[['CA',12],['BR',7],['IT',10],['TW',6]]);
   assert.equal(rows.filter(row=>row.country==='CA')[0].measure.unit,'licence–device records');
   assert.equal(rows.filter(row=>row.country==='TW')[0].measure.unit,'licence IDs');
   const ca=atlas({q:'812253'},'CA')['market-register'].inCountry;
@@ -70,4 +70,16 @@ test('atlas location preserves native evidence URLs and validates only its own o
   assert.deepEqual(readAtlasLocation('#/trade?at-atlas-layer=unsupported&at-atlas-search='+'x'.repeat(192),'trade'),
     {layer:'refusal-jurisdiction',search:'x'.repeat(160)});
   assert.equal(writeAtlasLocation(updated,'overview',{layer:'filed-address',search:' '}),origin);
+});
+
+test('the exact Tcoag registration search reaches the new Brazil cohort without adding a route or site',()=>{
+  const v=atlas({q:'81457600059',jurisdiction:'BR'},'BR');
+  const [row]=v['market-register'].inCountry;
+  assert.equal(v['market-register'].inCountry.length,1);
+  assert.equal(row.measure.reviewed,7);
+  assert.equal(row.measure.matching,1);
+  assert.equal(row.href,'#/products?q=81457600059&country=BR');
+  assert.equal(row.date,'2026-12-08');
+  assert.equal(row.point,undefined);
+  assert.equal(v['company-trade'].state,'not-assessed');
 });

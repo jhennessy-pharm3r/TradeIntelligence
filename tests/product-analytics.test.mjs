@@ -12,7 +12,7 @@ test('ten explicit evidence grains reconcile independently; catalogue REF is not
   const view=productAnalytics(release,route);
   assert.deepEqual(view.cohorts.map(c=>[c.id,c.cohort,c.reviewed,c.rows.length]),[
     ['catalogue','canonical',39,39],['primary-di','canonical',11,11],['decision','canonical',8,8],
-    ['supporting-decision','supporting',119,119],['denovo','supporting',1,1],['supporting-di','supporting',7,7],['canada','canonical',12,12],['brazil','supporting',3,3],
+    ['supporting-decision','supporting',119,119],['denovo','supporting',1,1],['supporting-di','supporting',7,7],['canada','canonical',12,12],['brazil','supporting',7,7],
     ['italy','supporting',10,10],['taiwan','supporting',6,6]
   ]);
   assert.equal(view.exactRefCount,19);
@@ -97,4 +97,16 @@ test('UDI summary uses the same filed-source search for separate canonical and s
     }
   }
   assert.equal(productAnalytics(release,{...us,jurisdiction:'CA',q:'GS1'}).cohorts.some(c=>c.id.endsWith('di')),false);
+});
+
+test('the Brazil Products analytics row carries its own original snapshot capture and exact registration link',()=>{
+  const v=cohort(productAnalytics(release,{...route,jurisdiction:'BR',q:'81457600059'}),'brazil');
+  assert.equal(v.reviewed,7);
+  assert.equal(v.rows.length,1);
+  const [row]=v.rows;
+  assert.equal(row.captureDate,'2026-12-08');
+  assert.equal(row.eventDate,'2024-01-15');
+  assert.match(row.locator,/114096.*2026-12-08/);
+  assert.equal(row.detailHref,'#/products?q=81457600059&country=BR');
+  assert.equal(row.canonicalClaimId,undefined);
 });

@@ -151,7 +151,7 @@ function supportingProductObservations(route:Route,udiRows:readonly RegisterRow[
       results.push({...base,id:'anvisa:'+key,kind:'brazil',title:r.commercialLabelAsShown,sourceIdentifier:key,
         asFiledParty:r.registrationHolderAsShown,asFiledRole:'Registration holder as filed',evidenceJurisdiction:'BR',
         eventDate:r.registrationPublicationDate,eventDateRole:'Registration publication',publisher:v.publisher,
-        captureDate:v.csvRetrievedUtc.slice(0,10),locator:`CSV physical line ${r.physicalLineIncludingHeader}, counting the header`,
+        captureDate:r.csvCaptureDate,locator:`CSV physical line ${r.physicalLineIncludingHeader}, counting the header; capture ${r.csvCaptureDate} UTC`,
         detailHref:supportingHref('BR',key)});
     }
   }

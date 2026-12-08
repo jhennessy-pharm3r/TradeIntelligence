@@ -69,7 +69,7 @@ test('Brazil source rows and exact controls remain separate at 320px without out
     await search.getByRole('button',{name:'Search',exact:true}).click();
   };
   await query('');
-  await expect(rows.getByRole('article')).toHaveCount(3);
+  await expect(rows.getByRole('article')).toHaveCount(7);
   await expect(controls.getByRole('listitem')).toHaveCount(2);
   await query('81457600063');
   await expect(rows.getByRole('article')).toHaveCount(1);
@@ -119,4 +119,22 @@ test('Brazil and Canada stay distinct and Brazil stays out of canonical exports'
       await expect(page.getByRole('button',{name:'Download JSON'})).toBeDisabled();
     }
   }
+});
+
+test('exact Tcoag row opens its dated Anvisa source at phone width, without matching a different market',async({page})=>{
+  await page.setViewportSize({width:320,height:880});
+  await page.goto('/#/products?q=81457600059&country=BR');
+  const panel=page.getByRole('region',{name:'Brazil supporting equipment evidence'});
+  const records=panel.getByRole('region',{name:'Reviewed Anvisa registration rows'});
+  const row=records.getByRole('article',{name:'INSTRUMENTO DE HEMOSTASIA - DT 100 · registration 81457600059',exact:true});
+  await expect(records.getByRole('article')).toHaveCount(1);
+  await expect(row).toContainText('TCOAG IRELAND LTD');
+  await expect(row).toContainText('STAGO BRASIL');
+  await expect(row).toContainText('CSV physical line 114096');
+  await expect(row).toContainText('snapshot captured 2026-12-08 UTC');
+  await expect(row.locator('time')).toHaveAttribute('datetime','2024-01-15');
+  await expect(page.getByRole('region',{name:'Brazil · ANVISA register'}).locator('[data-analytical-row]')).toHaveCount(1);
+  await page.goto('/#/products?q=81457600059&country=CA');
+  await expect(page.getByRole('region',{name:'Equipment records by regulator'})).toBeVisible();
+  await expect(panel).toHaveCount(0);
 });
