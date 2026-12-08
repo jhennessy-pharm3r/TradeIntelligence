@@ -7,6 +7,7 @@ import {parseRoute,routeHref,selectClaims,validateRelease,summarizeEvidence,cata
 import './style.css';
 import {ApplicationShell,PageHeading,sections} from './ApplicationShell';
 import {GermanyRefusalReport} from './GermanyRefusalReport';
+import {TwDdiAffectedImports} from './TwDdiAffectedImports';
 import {ShipmentReceiptCalendar} from './ShipmentReceiptCalendar';
 import {archiveCoverageMetric} from './archive-coverage-metrics';
 import {OriginalFdaRefusalArchiveAudit} from './OriginalFdaRefusalArchiveAudit';
@@ -472,6 +473,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
             {route.page==='regulation'&&!route.record&&<MhraStagoRoleReader route={route}/>}
             {route.page==='regulation'&&!route.record&&<CaLicenceReference route={route}/>}
             {route.page==='regulation'&&<FdaRoleScreen/>}
+            <TwDdiAffectedImports route={route}/>
             {route.page==='trade'&&<GermanyRefusalReport/>}
             {route.page==='trade'&&<section className="evidence-panel" aria-label="Stago tariff assessment"><h2>Tariff classification needs product evidence</h2><p>No Stago product has a verified customs classification or applied duty in this release. FDA product codes and reported manufacturer locations are not HTS codes or customs origin. A product-specific assessment needs an exact product, composition or function, customs origin, destination, date and applicable legal provision.</p><a href="#/regulatory-sources">Review official regulatory and customs source coverage</a></section>}
             {route.page==='evidence'&&<><EvidenceGlossary route={route}/><PartnerLeadEvidence route={route}/></>}
