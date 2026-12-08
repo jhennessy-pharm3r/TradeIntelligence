@@ -96,14 +96,22 @@ test('historical material selection stays exact across Product 360 and Regulator
   await expect(page.getByRole('combobox',{name:'Material',exact:true})).toHaveValue(bovine);
   await expect(materials.getByRole('link')).toHaveCount(1);
   await expect(source).toBeFocused();
-  await nav.getByRole('link',{name:'Regulatory exposure',exact:true}).press('Enter');
-  await expect(source).toBeVisible();
+  const regulation=nav.getByRole('link',{name:'Regulatory exposure',exact:true});
+  await regulation.press('Enter');
+  await expect(regulation).toHaveAttribute('aria-current','page');
+  await expect(page).toHaveURL(url=>url.hash.startsWith('#/regulation?'));
+  // Product 360 renders an identically named link; require the actual
+  // Regulatory landmark before pressing Enter or asserting restored focus.
+  const regulatorySource=page.getByRole('region',{name:'Regulatory exposure overview',exact:true})
+    .getByRole('region',{name:'Material evidence in this investigation',exact:true})
+    .getByRole('link',{name:/Bovine factor Xa.*K111822/});
+  await expect(regulatorySource).toHaveAttribute('href','#/products?q=K111822&country=US&reagent-evidence=anti-xa-factor');
   const regulatorySelection=new URL(page.url()).hash;
-  await source.press('Enter');
+  await regulatorySource.press('Enter');
   await expect(page.getByRole('heading',{name:'Historical reagent observation · K111822',exact:true})).toBeVisible();
   await page.goBack();
   await expect(page).toHaveURL(url=>url.hash===regulatorySelection);
-  await expect(source).toBeFocused();
+  await expect(regulatorySource).toBeFocused();
   await expect(page.getByRole('combobox',{name:'Material',exact:true})).toHaveValue(bovine);
   const assessment=page.getByRole('combobox',{name:'Assessment jurisdiction (research only)',exact:true});
   await assessment.selectOption('CA');
