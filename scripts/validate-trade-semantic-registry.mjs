@@ -47,6 +47,8 @@ const canadaCidOperations={
 const expectedMetricOperation={
   ...Object.fromEntries(Object.values(canadaCidOperations).map(([id,op])=>[id,['ca-cid-major-importer-listings',op]])),
   'canada.cid_usable_report_cells':['ca-cid-major-importer-listings','count-available-year-grain'],
+  'canada.cid_exact_annual_labels':['ca-cid-major-importer-listings','count-available-exact-dictionary-labels'],
+  'canada.cid_missing_annual_labels':['ca-cid-major-importer-listings','count-unavailable-exact-dictionary-labels'],
   'historical.group_rows':['stago-fda-archive-history','count-distinct-group-key'],
   'historical.manufacturer_feis':['stago-fda-archive-history','count-distinct-manufacturer-fei'],
   'historical.exact_occurrences':['stago-fda-archive-history','sum-group-row-weight'],
@@ -156,7 +158,7 @@ export function validateBindings(doc,{directory=root,inventory=buildRuntimeInven
       assert(text(metric.unit)&&int(metric.expected),'Invalid metric receipt '+metric.id);
     }
   }
-  assert.equal(paths.size,23,'Reviewed input scope changed');
+  assert.equal(paths.size,24,'Reviewed input scope changed');
   same(sorted(datasetIds),sorted(Object.keys(expectedDatasets)));
   same(sorted(metricIds),sorted(Object.keys(expectedMetricOperation)));
   assert.equal(retiredInputs,12,'Retired projection scope changed');
@@ -166,7 +168,13 @@ export function validateBindings(doc,{directory=root,inventory=buildRuntimeInven
 export function measure(documents){
   const docs=id=>documents.get(id).map(x=>x.document),one=id=>docs(id)[0];
   const output={};
-  const canadianListings=one('ca-cid-major-importer-listings');
+  const [canadianListings,dictionaries]=docs('ca-cid-major-importer-listings');
+  const wantedLabels=new Set(canadianListings.flatMap(c=>c.rows.flatMap(([code])=>code?[c.year+':'+code.length+':'+code]:[])));
+  const labelled=dictionaries.flatMap(([year,width,,,,entries])=>entries.map(([code,label])=>[year+':'+width+':'+code,label]));
+  assert.equal(distinct(labelled,r=>r[0],'Canadian annual category label'),wantedLabels.size);
+  assert(labelled.every(([key])=>wantedLabels.has(key)),'Unknown Canadian category label was promoted');
+  output['canada.cid_exact_annual_labels']=labelled.filter(([,label])=>text(label)).length;
+  output['canada.cid_missing_annual_labels']=labelled.filter(([,label])=>label===null).length;
   assert.equal(distinct(canadianListings,byCode(['year','grain']),'Canadian report year/grain'),65);
   same(canadianListings.filter(c=>!c.available).map(c=>[c.year,c.grain,c.rows]),[[2022,'HS6 by reported origin',[]],[2015,'HS6',[]]]);
   output['canada.cid_usable_report_cells']=canadianListings.filter(c=>c.available).length;

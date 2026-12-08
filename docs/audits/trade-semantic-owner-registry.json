@@ -278,6 +278,14 @@
             "src/CanadaMajorImporterView.tsx"
           ],
           "projectionSha256": "ba2b1884ca54b85f6178e136e60a07fccf9fbe7b5a872c194397ff45b5e4dc47"
+        },
+        {
+          "path": "src/ca-major-importer-labels.json",
+          "kind": "tracked-projection",
+          "directConsumers": [
+            "src/CanadaMajorImporterView.tsx"
+          ],
+          "projectionSha256": "f86eaaa7505c9668277389009dba09771855f6f20e842e97cec58f8493ed612c"
         }
       ],
       "metrics": [
@@ -316,6 +324,18 @@
           "operation": "count-listed-city-source-listings",
           "unit": "rows in separate city reports",
           "expected": 0
+        },
+        {
+          "id": "canada.cid_exact_annual_labels",
+          "operation": "count-available-exact-dictionary-labels",
+          "unit": "code × digit width × data year",
+          "expected": 98
+        },
+        {
+          "id": "canada.cid_missing_annual_labels",
+          "operation": "count-unavailable-exact-dictionary-labels",
+          "unit": "code × digit width × data year",
+          "expected": 3
         }
       ],
       "publicationScope": "active-runtime"

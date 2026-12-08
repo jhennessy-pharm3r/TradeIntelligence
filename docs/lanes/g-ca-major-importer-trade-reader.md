@@ -18,3 +18,5 @@ The separate city lists include no exact Stago Canada match. This narrow examine
 - Publisher: Innovation, Science and Economic Development Canada, Canadian Importers Database; [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada).
 
 Build from the reviewed receipts with `node scripts/build-ca-major-importer-view.mjs . src/ca-major-importer-view.json`. Add `--check` to compare bytes without rewriting. The list view does not fetch raw source files at runtime. Links open the original publisher file; the displayed sheet and row show where to verify the fact. The Trade semantic registry fixes the report grain and source-row keys. Test as a separate report from the FDA role, refusal and historical archive scopes.
+
+[Exact annual category-dictionary audit](../../lanes/g-ca-major-importer-descriptions/README.md): 98 exact labels and three unavailable labels. The reader matches only the same code, width and year and preserves the publisher's exact text and locator. A category name is not a Stago product identification.
