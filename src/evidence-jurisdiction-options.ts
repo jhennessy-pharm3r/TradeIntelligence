@@ -6,7 +6,7 @@ import {quantraLabEvidence} from './quantra-laboratory-evidence.ts';
 // Only jurisdictions with actual supporting readers. This list
 // does not imply market presence or change the published release.
 const supportingProductJurisdictions = [...new Set([
-  'AR','BR','CA','CH','CL','CZ','IT','JP','NZ','TW',
+  'AR','BR','CA','CH','CL','CZ','ES','IT','JP','NZ','TW',
   ...quantraLabEvidence.map(row => row.country),
   ...freeProteinSJurisdictions,
 ])].sort();

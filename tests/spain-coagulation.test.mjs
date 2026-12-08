@@ -15,7 +15,11 @@ test('Spanish source navigation is exact, country-scoped and stays out of Produc
   for(const q of ['11','L07','2023000043','sthemO 301','STA Compact Max'])assert.deepEqual(select(route(q,'ES')),[]);
   assert.ok(evidenceJurisdictionOptions([], 'organization','ES').supporting.includes('ES'));
   assert.ok(!evidenceJurisdictionOptions(['ES'], 'organization','ES').supporting.includes('ES'));
-  assert.ok(!evidenceJurisdictionOptions([], 'products','ES').supporting.includes('ES'));
+  // Spain is now offered in Product 360 by the separate exact Pallars reader.
+  // The Madrid/Aranda rows above remain Organization-only.
+  assert.ok(evidenceJurisdictionOptions([], 'products','ES').supporting.includes('ES'));
+  assert.ok(!evidenceJurisdictionOptions(['ES'], 'products','ES').supporting.includes('ES'));
+  assert.ok(!evidenceJurisdictionOptions([], 'regulation','ES').supporting.includes('ES'));
 });
 test('Spain retains separately sourced award/rental values and does not foster duplicate case counts',()=>{
   const [m,a]=records;

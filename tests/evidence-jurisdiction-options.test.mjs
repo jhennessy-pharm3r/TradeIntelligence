@@ -5,7 +5,7 @@ import {evidenceJurisdictionOptions} from '../src/evidence-jurisdiction-options.
 test('Products suggests only integrated supporting readers, never duplicating published jurisdictions',()=>{
   const input=['US',null,'US','CA','VN'];
   assert.deepEqual(evidenceJurisdictionOptions(input,'products','TW'),
-    {published:['CA','US','VN'],supporting:['AR','BR','CH','CL','CO','CZ','EE','FR','GB','IE','IT','JP','NL','NZ','RO','TW'],retained:null});
+    {published:['CA','US','VN'],supporting:['AR','BR','CH','CL','CO','CZ','EE','ES','FR','GB','IE','IT','JP','NL','NZ','RO','TW'],retained:null});
   assert.deepEqual(input,['US',null,'US','CA','VN']);
 });
 
