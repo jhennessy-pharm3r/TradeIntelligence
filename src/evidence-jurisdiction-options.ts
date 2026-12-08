@@ -10,7 +10,7 @@ const supportingProductJurisdictions = [...new Set([
   ...freeProteinSJurisdictions,
 ])].sort();
 const supportingRegulationJurisdictions = [...new Set(['JP',...freeProteinSJurisdictions])].sort();
-const supportingOrganizationJurisdictions = ['AR','CL','CZ','IT'] as const;
+const supportingOrganizationJurisdictions = ['AR','CL','CZ','ES','IT'] as const;
 
 export function evidenceJurisdictionOptions(publishedCodes: readonly (string|null)[], page: Route['page'], selected: string) {
   const published = [...new Set(publishedCodes.filter((code): code is string => !!code))].sort();

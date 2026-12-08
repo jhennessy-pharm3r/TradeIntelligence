@@ -1,0 +1,23 @@
+import {test, expect} from '@playwright/test';
+for(const width of [320,1440])test('Spain links exact contracts without fabricating product or delivery records '+width,async({page})=>{
+  await page.setViewportSize({width,height:900});
+  await page.goto('/#/organization?q=A%2FSUM-044924%2F2025L07&country=ES');
+  const reader=page.getByRole('region',{name:'Spanish hospital coagulation contracts'});
+  await expect(reader.getByRole('article')).toHaveCount(1);
+  await expect(reader).toContainText('Hospital Central de la Cruz Roja: lot 8');
+  await expect(reader).toContainText('€24,129.12');
+  await expect(reader).toContainText('€24,129.13');
+  await expect(reader).toContainText('The extension is not a new award.');
+  const summary=reader.getByText('Original procurement sources',{exact:true});
+  await summary.focus();await summary.press('Enter');
+  await expect(reader.getByRole('link',{name:'Extension approval, page 1'})).toBeVisible();
+  await page.goto('/#/organization?q=4610018054&country=ES');
+  await expect(reader).toContainText('Hospital de los Santos Reyes: lot 5');
+  await expect(reader).toContainText('€20,174.75');
+  await expect(reader).toContainText('€3.13');
+  await expect(reader).toContainText('28 February 2029');
+  await page.goto('/#/organization?q=4610018054&country=CZ');
+  await expect(reader).toHaveCount(0);
+  await page.goto('/#/products?q=4610018054&country=ES');
+  await expect(reader).toHaveCount(0);
+});
