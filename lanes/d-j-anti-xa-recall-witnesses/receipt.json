@@ -1,0 +1,94 @@
+{
+  "retrievedOnUtc": "2026-12-08",
+  "manufacturerFieldNoticeReference": "RIS-25-0006",
+  "noticeWitnesses": [
+    {
+      "url": "https://www.anm.ro/_/COMUNICARI%20PRIVIND%20SIGURANTA/589.pdf#page=1",
+      "bytes": 196209,
+      "sha256": "b226e9f0f1c04daeae707d80d3e9c85fef8679ae61ca10bf60c347b7e896315e",
+      "host": "ANMDMR Romania",
+      "physicalPdfPage": 1,
+      "documentDate": "2025-07-01",
+      "reference": "RIS-25-0006"
+    },
+    {
+      "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20250704_12/documents/0#page=1",
+      "bytes": 325627,
+      "sha256": "c4d870a47aa5bb3442b50a523b94ff8288ece2ed1a56f665906c0f550d890bac",
+      "host": "Swissmedic",
+      "physicalPdfPage": 1,
+      "documentDate": "2025-07-09",
+      "reference": "RIS-25-0006"
+    }
+  ],
+  "manufacturerNoticeScope": {
+    "reagentRefsAsFiled": [
+      "00311",
+      "00322"
+    ],
+    "analyzers": [
+      {
+        "name": "STA Satellite",
+        "udisAsFiled": [
+          "03607450581041",
+          "03607450581027"
+        ]
+      },
+      {
+        "name": "STA Satellite Max",
+        "udisAsFiled": [
+          "03607450590043",
+          "03607450580303"
+        ]
+      }
+    ]
+  },
+  "us": {
+    "url": "https://api.fda.gov/device/recall.json?search=res_event_number%3A%2297287%22&limit=20",
+    "bytes": 21585,
+    "sha256": "aa4397adcee89d54c340ea9e079188aa819813f4aece15cb6a7d0ce991e0af6e",
+    "event": "97287",
+    "exactEventRows": 4,
+    "analyzerDetailId": "215095",
+    "analyzerRecallNumber": "Z-2473-2025",
+    "exactNoticeUdiMatches": [
+      "03607450581041",
+      "03607450581027"
+    ],
+    "maxNoticeUdiMatches": []
+  },
+  "ca": {
+    "url": "https://recalls-rappels.canada.ca/en/alert-recall/sta-liquid-anti-xa",
+    "bytes": 32929,
+    "sha256": "8703986b99f53df43fd8d8b9b33840e18ccad26c3573ee88b79b30fa669d1eb6",
+    "notice": "RA-77769",
+    "refsAsFiled": [
+      "00311US",
+      "00322US",
+      "00674",
+      "58104",
+      "59004"
+    ],
+    "comparison": "Different retrieval hash; same five affected model/reference fields. No raw-byte equality asserted."
+  },
+  "br": {
+    "url": "https://www.gov.br/anvisa/pt-br/centraisdeconteudo/publicacoes/sistema-nacional-de-vigilancia-sanitaria/informes-de-monitoramento-de-emergencias/informe-ndeg-159-se-36-1.pdf/@@display-file/file#page=5",
+    "bytes": 988958,
+    "sha256": "a1bcb368751574be3fd658653bd6440c5c79eef122c8a613e33080820a840212",
+    "publisher": "Anvisa",
+    "locator": "Monitoring bulletin 159, SE 36, PDF p.5, Alert 4976",
+    "registrationIdsAsFiled": [
+      "81457600003",
+      "81457600000"
+    ],
+    "sameActionReferenceVerified": false,
+    "fullAlertAccess": "The municipal URL returned HTML rather than PDF; indexed extracts are not proof of a shared action code."
+  },
+  "scope": {
+    "addedCanonicalRecords": 0,
+    "addedRuntimeRecords": 0,
+    "addedFdaEvents": 0,
+    "addedShipments": 0,
+    "limits": "Matching device identifiers do not merge notices or establish lot, shipment, import, geography or current authorization."
+  }
+}
