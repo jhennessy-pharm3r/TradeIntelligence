@@ -1,0 +1,434 @@
+{
+  "importers_2021_all.zip": {
+    "title": "Importer details: 2021 (ZIP, 26.2 MB)",
+    "url": "https://www.uktradeinfo.com/media/eh0n3xza/importers_2021archive.zip",
+    "year": 2021,
+    "role": "import",
+    "half": "all",
+    "bytes": 27459942,
+    "sha256": "196948904896f6c0fadf85eefe2892cc360f40d7c6117066595a0511e4e8777c",
+    "httpStatus": 200,
+    "status": "paired",
+    "members": [
+      {
+        "originalMember": "importers2101.txt",
+        "month": "202101",
+        "role": "import",
+        "status": "parsed",
+        "crc32": "4806257e",
+        "bytes": 8183618,
+        "validSourceRows": 48824,
+        "nearNameRowsExcluded": 0,
+        "quarantinedRows": [],
+        "malformedRows": [],
+        "malformedTotal": 0,
+        "partialCodeRows": [],
+        "exactCompanyRows": []
+      },
+      {
+        "originalMember": "importers2102.txt",
+        "month": "202102",
+        "role": "import",
+        "status": "parsed",
+        "crc32": "4a029fcf",
+        "bytes": 8237622,
+        "validSourceRows": 49055,
+        "nearNameRowsExcluded": 0,
+        "quarantinedRows": [],
+        "malformedRows": [],
+        "malformedTotal": 0,
+        "partialCodeRows": [],
+        "exactCompanyRows": []
+      },
+      {
+        "originalMember": "importers2103.txt",
+        "month": "202103",
+        "role": "import",
+        "status": "parsed",
+        "crc32": "5370a6d4",
+        "bytes": 9139197,
+        "validSourceRows": 54222,
+        "nearNameRowsExcluded": 0,
+        "quarantinedRows": [],
+        "malformedRows": [],
+        "malformedTotal": 0,
+        "partialCodeRows": [],
+        "exactCompanyRows": []
+      },
+      {
+        "originalMember": "importers2104.txt",
+        "month": "202104",
+        "role": "import",
+        "status": "parsed",
+        "crc32": "72a28719",
+        "bytes": 8922181,
+        "validSourceRows": 53175,
+        "nearNameRowsExcluded": 0,
+        "quarantinedRows": [],
+        "malformedRows": [],
+        "malformedTotal": 0,
+        "partialCodeRows": [],
+        "exactCompanyRows": []
+      },
+      {
+        "originalMember": "importers2105.txt",
+        "month": "202105",
+        "role": "import",
+        "status": "parsed",
+        "crc32": "644529a4",
+        "bytes": 9103937,
+        "validSourceRows": 54411,
+        "nearNameRowsExcluded": 0,
+        "quarantinedRows": [],
+        "malformedRows": [],
+        "malformedTotal": 0,
+        "partialCodeRows": [],
+        "exactCompanyRows": []
+      },
+      {
+        "originalMember": "importers2106.txt",
+        "month": "202106",
+        "role": "import",
+        "status": "parsed",
+        "crc32": "37de8730",
+        "bytes": 9409754,
+        "validSourceRows": 56117,
+        "nearNameRowsExcluded": 0,
+        "quarantinedRows": [],
+        "malformedRows": [],
+        "malformedTotal": 0,
+        "partialCodeRows": [],
+        "exactCompanyRows": []
+      },
+      {
+        "originalMember": "importers2107.txt",
+        "month": "202107",
+        "role": "import",
+        "status": "parsed",
+        "crc32": "9f1d6132",
+        "bytes": 9352052,
+        "validSourceRows": 55626,
+        "nearNameRowsExcluded": 0,
+        "quarantinedRows": [],
+        "malformedRows": [],
+        "malformedTotal": 0,
+        "partialCodeRows": [],
+        "exactCompanyRows": []
+      },
+      {
+        "originalMember": "importers2108.txt",
+        "month": "202108",
+        "role": "import",
+        "status": "parsed",
+        "crc32": "d3bf0a1e",
+        "bytes": 9254733,
+        "validSourceRows": 54984,
+        "nearNameRowsExcluded": 0,
+        "quarantinedRows": [],
+        "malformedRows": [],
+        "malformedTotal": 0,
+        "partialCodeRows": [],
+        "exactCompanyRows": []
+      },
+      {
+        "originalMember": "importers2109.txt",
+        "month": "202109",
+        "role": "import",
+        "status": "parsed",
+        "crc32": "7a571c4a",
+        "bytes": 9252431,
+        "validSourceRows": 54955,
+        "nearNameRowsExcluded": 0,
+        "quarantinedRows": [],
+        "malformedRows": [],
+        "malformedTotal": 0,
+        "partialCodeRows": [],
+        "exactCompanyRows": []
+      },
+      {
+        "originalMember": "importers2110.txt",
+        "month": "202110",
+        "role": "import",
+        "status": "parsed",
+        "crc32": "7dea253f",
+        "bytes": 9226093,
+        "validSourceRows": 55141,
+        "nearNameRowsExcluded": 0,
+        "quarantinedRows": [],
+        "malformedRows": [],
+        "malformedTotal": 0,
+        "partialCodeRows": [],
+        "exactCompanyRows": []
+      },
+      {
+        "originalMember": "importers2111.txt",
+        "month": "202111",
+        "role": "import",
+        "status": "parsed",
+        "crc32": "24b6db42",
+        "bytes": 9638826,
+        "validSourceRows": 57472,
+        "nearNameRowsExcluded": 0,
+        "quarantinedRows": [],
+        "malformedRows": [],
+        "malformedTotal": 0,
+        "partialCodeRows": [],
+        "exactCompanyRows": []
+      },
+      {
+        "originalMember": "importers2112.txt",
+        "month": "202112",
+        "role": "import",
+        "status": "parsed",
+        "crc32": "ca41d076",
+        "bytes": 9217237,
+        "validSourceRows": 55216,
+        "nearNameRowsExcluded": 0,
+        "quarantinedRows": [],
+        "malformedRows": [],
+        "malformedTotal": 0,
+        "partialCodeRows": [],
+        "exactCompanyRows": []
+      }
+    ]
+  },
+  "exporters_2021_all.zip": {
+    "title": "Exporter details: 2021 (ZIP, 27.6 MB)",
+    "url": "https://www.uktradeinfo.com/media/dtahkxbm/exporters2021_archive.zip",
+    "year": 2021,
+    "role": "export",
+    "half": "all",
+    "bytes": 28961767,
+    "sha256": "dcb7b2f18a4cb797cebb90d0589395bfd36f2495eb116624dc1623c887f34116",
+    "httpStatus": 200,
+    "status": "paired",
+    "members": [
+      {
+        "originalMember": "exporters2101.txt",
+        "month": "202101",
+        "role": "export",
+        "status": "parsed",
+        "crc32": "5fc740fa",
+        "bytes": 7015324,
+        "validSourceRows": 41540,
+        "nearNameRowsExcluded": 0,
+        "quarantinedRows": [],
+        "malformedRows": [],
+        "malformedTotal": 0,
+        "partialCodeRows": [],
+        "exactCompanyRows": []
+      },
+      {
+        "originalMember": "exporters2102.txt",
+        "month": "202102",
+        "role": "export",
+        "status": "parsed",
+        "crc32": "89d5b708",
+        "bytes": 8481517,
+        "validSourceRows": 49780,
+        "nearNameRowsExcluded": 0,
+        "quarantinedRows": [],
+        "malformedRows": [],
+        "malformedTotal": 0,
+        "partialCodeRows": [],
+        "exactCompanyRows": []
+      },
+      {
+        "originalMember": "exporters2103.txt",
+        "month": "202103",
+        "role": "export",
+        "status": "parsed",
+        "crc32": "99d012b1",
+        "bytes": 9443923,
+        "validSourceRows": 55063,
+        "nearNameRowsExcluded": 0,
+        "quarantinedRows": [],
+        "malformedRows": [],
+        "malformedTotal": 0,
+        "partialCodeRows": [],
+        "exactCompanyRows": [
+          {
+            "row": 6211,
+            "filedName": "DIAGNOSTICA STAGO UK LTD",
+            "matchesCurrentRegisteredPostcode": true,
+            "codes": [
+              "90278005"
+            ]
+          }
+        ]
+      },
+      {
+        "originalMember": "exporters2104.txt",
+        "month": "202104",
+        "role": "export",
+        "status": "parsed",
+        "crc32": "70257259",
+        "bytes": 9022429,
+        "validSourceRows": 53056,
+        "nearNameRowsExcluded": 0,
+        "quarantinedRows": [],
+        "malformedRows": [],
+        "malformedTotal": 0,
+        "partialCodeRows": [],
+        "exactCompanyRows": []
+      },
+      {
+        "originalMember": "exporters2105.txt",
+        "month": "202105",
+        "role": "export",
+        "status": "parsed",
+        "crc32": "ec683caf",
+        "bytes": 9335457,
+        "validSourceRows": 54746,
+        "nearNameRowsExcluded": 0,
+        "quarantinedRows": [],
+        "malformedRows": [],
+        "malformedTotal": 0,
+        "partialCodeRows": [],
+        "exactCompanyRows": []
+      },
+      {
+        "originalMember": "exporters2106.txt",
+        "month": "202106",
+        "role": "export",
+        "status": "parsed",
+        "crc32": "df42a0a0",
+        "bytes": 9415357,
+        "validSourceRows": 55329,
+        "nearNameRowsExcluded": 0,
+        "quarantinedRows": [],
+        "malformedRows": [],
+        "malformedTotal": 0,
+        "partialCodeRows": [],
+        "exactCompanyRows": [
+          {
+            "row": 6342,
+            "filedName": "DIAGNOSTICA STAGO UK LTD",
+            "matchesCurrentRegisteredPostcode": true,
+            "codes": [
+              "90183210",
+              "90279000"
+            ]
+          }
+        ]
+      },
+      {
+        "originalMember": "exporters2107.txt",
+        "month": "202107",
+        "role": "export",
+        "status": "parsed",
+        "crc32": "40ee7c16",
+        "bytes": 9410297,
+        "validSourceRows": 55236,
+        "nearNameRowsExcluded": 0,
+        "quarantinedRows": [],
+        "malformedRows": [],
+        "malformedTotal": 0,
+        "partialCodeRows": [],
+        "exactCompanyRows": []
+      },
+      {
+        "originalMember": "exporters2108.txt",
+        "month": "202108",
+        "role": "export",
+        "status": "parsed",
+        "crc32": "9d6ed7ec",
+        "bytes": 9052712,
+        "validSourceRows": 53316,
+        "nearNameRowsExcluded": 0,
+        "quarantinedRows": [],
+        "malformedRows": [],
+        "malformedTotal": 0,
+        "partialCodeRows": [],
+        "exactCompanyRows": []
+      },
+      {
+        "originalMember": "exporters2109.txt",
+        "month": "202109",
+        "role": "export",
+        "status": "parsed",
+        "crc32": "0562ecfb",
+        "bytes": 9092214,
+        "validSourceRows": 53510,
+        "nearNameRowsExcluded": 0,
+        "quarantinedRows": [],
+        "malformedRows": [],
+        "malformedTotal": 0,
+        "partialCodeRows": [],
+        "exactCompanyRows": [
+          {
+            "row": 6040,
+            "filedName": "DIAGNOSTICA STAGO UK LTD",
+            "matchesCurrentRegisteredPostcode": true,
+            "codes": [
+              "90303200"
+            ]
+          }
+        ]
+      },
+      {
+        "originalMember": "exporters2110.txt",
+        "month": "202110",
+        "role": "export",
+        "status": "parsed",
+        "crc32": "fc510613",
+        "bytes": 9429133,
+        "validSourceRows": 55311,
+        "nearNameRowsExcluded": 0,
+        "quarantinedRows": [],
+        "malformedRows": [],
+        "malformedTotal": 0,
+        "partialCodeRows": [],
+        "exactCompanyRows": []
+      },
+      {
+        "originalMember": "exporters2111.txt",
+        "month": "202111",
+        "role": "export",
+        "status": "parsed",
+        "crc32": "49df83de",
+        "bytes": 9535426,
+        "validSourceRows": 56318,
+        "nearNameRowsExcluded": 0,
+        "quarantinedRows": [],
+        "malformedRows": [],
+        "malformedTotal": 0,
+        "partialCodeRows": [],
+        "exactCompanyRows": [
+          {
+            "row": 6475,
+            "filedName": "DIAGNOSTICA STAGO UK LTD",
+            "matchesCurrentRegisteredPostcode": true,
+            "codes": [
+              "38220000"
+            ]
+          }
+        ]
+      },
+      {
+        "originalMember": "exporters2112.txt",
+        "month": "202112",
+        "role": "export",
+        "status": "parsed",
+        "crc32": "7ce8881e",
+        "bytes": 9305213,
+        "validSourceRows": 55068,
+        "nearNameRowsExcluded": 0,
+        "quarantinedRows": [],
+        "malformedRows": [],
+        "malformedTotal": 0,
+        "partialCodeRows": [],
+        "exactCompanyRows": [
+          {
+            "row": 6353,
+            "filedName": "DIAGNOSTICA STAGO UK LTD",
+            "matchesCurrentRegisteredPostcode": true,
+            "codes": [
+              "90279000"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
