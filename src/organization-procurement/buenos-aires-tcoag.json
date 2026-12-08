@@ -96,6 +96,16 @@
             1,
             2
           ]
+        },
+        "relatedAward": {
+          "act": "2/HQ/21",
+          "actDate": "2021-02-08",
+          "publicationDate": "2021-02-19",
+          "issue": "6062",
+          "operativePage": 142,
+          "url": "https://documentosboletinoficial.buenosaires.gob.ar/publico/20210219.pdf#page=142",
+          "amountMinor": 133422400,
+          "lineCount": 8
         }
       }
     ]
