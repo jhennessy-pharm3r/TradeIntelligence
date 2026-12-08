@@ -8,11 +8,13 @@ The same public buyer awarded two distinct historical lots for coagulation work.
 | P.A. HCCR 22/2020-SU, lot 7, contract 7/21 | The Madrid gazette names Diagnostica Stago, S.L.U., corporate NIF B86141009; April 30, 2021 award and May 26 formalization. The signed original is dated May 26 on page 1, with electronic signature stamps dated May 27 and May 31 on page 4. It sets 24 months from June 1, 2021. The initial awarded amounts are EUR 67,827.85 before VAT and EUR 82,071.70 including VAT. The specifications label lot 7 Coagulación I and require two hemostasis analyzers. They do not establish the supplied model; references to brands in the specification are illustrative. |
 | May 18, 2023 extension | The approval lists this same supplier, NIF and lot 7, for June 1, 2023 through May 31, 2025. It lists EUR 67,827.85 before VAT and EUR 82,071.70 including VAT for the extension, not a second award, a payment or evidence of fulfillment. The body prints the separate administrative number A/SUM-0044433/2020 as shown; the procurement portal identifies P.A. HCCR 22/2020-SU. |
 
+The award resolution's 2022 annual line for lot 7 says EUR 71,035.85, versus EUR 41,035.85 in the signed contract, a EUR 30,000 difference. The signed annual lines add to the agreed gross lot amount of EUR 82,071.70; the resolution's annual lines do not. The resolution's first-page awarded lot amount matches the signed total, the gazette and the committee recommendation. Preserve the inconsistent annual line as a source discrepancy, not a revised award or money spent.
+
 No model or SKU was admitted; the dated records do not verify installation, hospital use, country of origin, cross-border shipments, settlement, current authorization or current corporate standing.
 
 ## Original-source locators and bytes
 
-All seven official PDF bodies were fetched twice and matched on December 8, 2026 UTC. No original PDF or personal identifiers are copied into the repository.
+All nine official PDF bodies were fetched twice and matched on December 8, 2026 UTC. No original PDF or personal identifiers are copied into the repository.
 
 | Issuer, source and locator | Original SHA-256 |
 | --- | --- |
@@ -20,6 +22,8 @@ All seven official PDF bodies were fetched twice and matched on December 8, 2026
 | EU Publications Office, [TED 87068-2017](https://ted.europa.eu/es/notice/87068-2017/pdf#page=3), p. 3, exact contract and lot | `8c3e1aacfd83018e4c75dc2642ebfef611038333bfe7b918928f94c50ae30e97` |
 | Spain, [BOE-B-2017-19639](https://www.boe.es/boe/dias/2017/03/28/pdfs/BOE-B-2017-19639.pdf#page=1), p. 1, §§1 and 6 | `a768295e43979de679bf4c8d503b01bb214c2b5a8302c3ffc3a1c9b8b5e4facf` |
 | Madrid, [BOCM-20210614-43](https://www.bocm.es/boletin/CM_Orden_BOCM/2021/06/14/BOCM-20210614-43.PDF#page=2), pp. 1–2, dates, awardee and value | `4977bc7e3e7236ad047d7be60cf89ef7e623763e6f61cb187858eaadaae6c838` |
+| Madrid, [award resolution](https://contratos-publicos.comunidad.madrid/medias/adjudicacion-contrato-2470/download#page=2), pp. 1–2 and 4, amount and inconsistent annual allocation | `e22519a2437611063fb94528ad811a17ecb7495d8469ee9793ab21d37e589427` |
+| Madrid, [committee recommendation](https://contratos-publicos.comunidad.madrid/medias/acta-mesa-contratacion-dia-28-abril-2021-1/download#page=3), p. 3, proposed lot 7 amount | `91e06bf451c41b5d1462d0fda7b8a90bc4ba1602ddc359c0466b1f49b7b341f4` |
 | Madrid, [signed contract 7/21](https://contratos-publicos.comunidad.madrid/medias/documento-formalizacion-contrato-dstago/download#page=2), pp. 1–2 and 4 | `4744573f0e57daf7b9df25858c42d1a0b2e5b334d68cafd1206138fa6be406bb` |
 | Madrid, [2021 technical specifications](https://contratos-publicos.comunidad.madrid/medias/pliego-prescripciones-tecnicas-particulares-342/download#page=25), pp. 1, 12, 17–18 and 25, requirements versus product identity | `2596e490362462e7297fa954cfe84ae01f8571db14e1c81c368b6ee16cb57f20` |
 | Madrid, [extension approval](https://contratos-publicos.comunidad.madrid/medias/aprobacionprorrogapahccr22-2020-reactivoslaboratoriospdf/download#page=1), p. 1, dated decision and lot 7 row | `74cfa2a5cfe88aa19456472b04b7c8e007075465e7c954d03aaa2566831e2a5e` |
