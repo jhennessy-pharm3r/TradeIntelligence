@@ -1,0 +1,58 @@
+[
+  {
+    "manufacturerId": 49472,
+    "endpoint": "searchManufacturersById",
+    "bytes": 934,
+    "sha256": "8fb742666d47426f2028cc7d06e6bc5830c36cb659d5c4ea663d0a5672a98fad",
+    "exactBytes": true
+  },
+  {
+    "manufacturerId": 49472,
+    "endpoint": "searchDevicesByManufacturers",
+    "bytes": 85951,
+    "sha256": "562ff82cb56572a49e242dbdd9350f99c460959f2f5756f11c4efb92d4c9aeb9",
+    "exactBytes": true
+  },
+  {
+    "manufacturerId": 50493,
+    "endpoint": "searchManufacturersById",
+    "bytes": 963,
+    "sha256": "56310da6953c508649b45881f5a46f77a054e9a4c207876dec1da10221fcfc83",
+    "exactBytes": true
+  },
+  {
+    "manufacturerId": 50493,
+    "endpoint": "searchDevicesByManufacturers",
+    "bytes": 25430,
+    "sha256": "e43792f650658c1361f3db63f16edbb68b2a843e8f61d60f4466a009f1c1501c",
+    "exactBytes": true
+  },
+  {
+    "manufacturerId": 49616,
+    "endpoint": "searchManufacturersById",
+    "bytes": 948,
+    "sha256": "0c408eda5b55b041a24245a1c597620b566ed61756090d4429170aadf9c72fbb",
+    "exactBytes": true
+  },
+  {
+    "manufacturerId": 49616,
+    "endpoint": "searchDevicesByManufacturers",
+    "bytes": 5037,
+    "sha256": "e9b3555acec30ac763a23f4373ba9b2fc76e0e3f1156cef34c5864a49fbd67e0",
+    "exactBytes": true
+  },
+  {
+    "manufacturerId": 55622,
+    "endpoint": "searchManufacturersById",
+    "bytes": 937,
+    "sha256": "cb0e8a9548977ab9edc9c4a5fdc2fab9fd07e51235142aa706c1cc663d996f72",
+    "exactBytes": true
+  },
+  {
+    "manufacturerId": 55622,
+    "endpoint": "searchDevicesByManufacturers",
+    "bytes": 2087,
+    "sha256": "ab76fb6904041ce13fe2960f96bbc57304bca19128dc8efbba2fee8ef31c67b0",
+    "exactBytes": true
+  }
+]
