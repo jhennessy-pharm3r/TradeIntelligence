@@ -1,5 +1,10 @@
 # Current status — 2026-12-03 commercial integration
 
+## December 8 UTC — Procurement searches show matching records first
+
+- The [procurement search update #510](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/510) is live in the public demo. An evidence search shows its matching procurement records above the analytics and map. Country-only browsing keeps the prior layout. Live checks covered [Cagliari search](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/organization?q=BA2917C74B&country=IT), Brno, Kyjov and Chile, plus a Czechia country browse and a wrong-country exclusion. Search, maps, published findings and exports use the same records as before.
+- Exact source `16954ac988576c5f59614286ab05cf0362fe85c3` passed [main Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47954309622), [staging](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47955653111) and [public Pages](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/47955942746). The HTTPS root and all six assets matched independently verified manifest `65670790f336f4826eded56be42cd471ec92e8f57e0e1716f561f60d016600cd`; all four live vector witnesses rendered with no unexpected requests. Public demo only.
+
 ## December 8 UTC — Cagliari hospital award reader verified live
 
 - [Source audit and reader #509](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/509) is live in [Organization](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/organization?q=BA2917C74B&country=IT). SardegnaCAT names Stago Italia as winner for Lot 1, CIG BA2917C74B. The award is €79,280 excluding VAT over four years; €750,000 excluding VAT is the tender figure, not the award or a payment. The July 17 decision and September 23 outcome posting are separate. No model, delivery, installation, shipment or continuing trading relationship is inferred. Published findings and exports are unchanged.
