@@ -5,7 +5,7 @@ import {evidenceJurisdictionOptions} from '../src/evidence-jurisdiction-options.
 test('Products suggests only integrated supporting readers, never duplicating published jurisdictions',()=>{
   const input=['US',null,'US','CA','VN'];
   assert.deepEqual(evidenceJurisdictionOptions(input,'products','TW'),
-    {published:['CA','US','VN'],supporting:['AR','BR','CH','CL','CZ','IT','JP','NZ','TW'],retained:null});
+    {published:['CA','US','VN'],supporting:['AR','BR','CH','CL','CZ','EE','FR','GB','IT','JP','NZ','TW'],retained:null});
   assert.deepEqual(input,['US',null,'US','CA','VN']);
 });
 
@@ -32,4 +32,18 @@ test('Czechia is a supporting jurisdiction only where the exact order reader is 
   for(const page of ['products','organization'])assert.ok(evidenceJurisdictionOptions(['US'],page,'CZ').supporting.includes('CZ'));
   assert.deepEqual(evidenceJurisdictionOptions(['CZ','US'],'organization','CZ'),{published:['CZ','US'],supporting:['AR','CL','IT'],retained:null});
   assert.equal(evidenceJurisdictionOptions(['US'],'trade','CZ').retained,'CZ');
+});
+
+test('Quantra laboratory jurisdictions appear once only where the supporting reader is integrated',()=>{
+  const products=evidenceJurisdictionOptions(['FR','US'],'products','EE');
+  assert.ok(products.published.includes('FR'));
+  assert.ok(!products.supporting.includes('FR'));
+  assert.ok(products.supporting.includes('EE'));
+  assert.ok(products.supporting.includes('GB'));
+  assert.equal(products.retained,null);
+  for(const page of ['regulation','trade','organization','evidence']){
+    const other=evidenceJurisdictionOptions(['US'],page,'');
+    assert.ok(!other.supporting.includes('EE'));
+    assert.ok(!other.supporting.includes('GB'));
+  }
 });

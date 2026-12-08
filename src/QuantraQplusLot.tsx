@@ -1,4 +1,5 @@
 import type {Route} from './model';
+import {QuantraLaboratoryEvidence} from './QuantraLaboratoryEvidence';
 import {qplusLot,qplusLotRoute,selectQplusLot} from './quantra-qplus-lot';
 
 export function QuantraQplusLot({route,href}:{route:Route;href:(target:Route)=>string}){
@@ -18,4 +19,8 @@ export function QuantraQplusLot({route,href}:{route:Route;href:(target:Route)=>s
    </article></li>)}</ul>
    {route.page==='products'&&<p><a href={href(qplusLotRoute(route.jurisdiction))}>Open the exact lot in Regulatory Exposure</a></p>}
  </section>;
+}
+
+export function QuantraProductEvidence({route,href}:{route:Route;href:(target:Route)=>string}){
+ return <><QuantraQplusLot route={route} href={href}/><QuantraLaboratoryEvidence route={route}/></>;
 }
