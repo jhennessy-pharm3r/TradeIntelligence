@@ -25,6 +25,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 ## Latest verified public demo
 
+[Taiwan safety notices #600](docs/lanes/g-j-taiwan-distinct-safety-notices-release-2026-12-08.md) are verified in [Taiwan Trade](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/trade?country=TW) and the linked evidence surfaces. The older one-kit customer-stock entry is not an import.
+
 [Taiwan Product 360 snapshot #597](docs/lanes/d-j-taiwan-licence-snapshot-release-2026-12-08.md) is verified in [Taiwan Product 360](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/products?country=TW). The six archived licence keys are included in the 60, not additional.
 
 [Taiwan affected imports #596](docs/lanes/g-j-taiwan-affected-imports-release-2026-12-08.md) are verified in [Taiwan Trade](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/trade?q=00662&country=TW). Affected totals, applicant and addresses stay at their own source levels.
