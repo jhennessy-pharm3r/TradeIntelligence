@@ -1,5 +1,6 @@
 import type {Route} from './model';
 import {QuantraLaboratoryEvidence} from './QuantraLaboratoryEvidence';
+import {QuantraJapanNotifications} from './QuantraJapanNotifications';
 import {qplusLot,qplusLotRoute,selectQplusLot} from './quantra-qplus-lot';
 
 export function QuantraQplusLot({route,href}:{route:Route;href:(target:Route)=>string}){
@@ -22,5 +23,5 @@ export function QuantraQplusLot({route,href}:{route:Route;href:(target:Route)=>s
 }
 
 export function QuantraProductEvidence({route,href}:{route:Route;href:(target:Route)=>string}){
- return <><QuantraQplusLot route={route} href={href}/><QuantraLaboratoryEvidence route={route}/></>;
+ return <><QuantraQplusLot route={route} href={href}/><QuantraLaboratoryEvidence route={route}/><QuantraJapanNotifications route={route}/></>;
 }
