@@ -1,0 +1,281 @@
+{
+  "authority": "Health Canada — Medical Devices Active Licence Listing",
+  "capturedUtcDate": "2026-12-08",
+  "licence": "Open Government Licence – Canada",
+  "companyCohorts": [
+    {
+      "companyId": 103099,
+      "filedName": "DIAGNOSTICA STAGO SAS",
+      "licences": 40,
+      "byStatus": {
+        "I": 30,
+        "O": 10
+      },
+      "sourceRefreshDates": [
+        "2026-12-07"
+      ]
+    },
+    {
+      "companyId": 131868,
+      "filedName": "TCOAG IRELAND LIMITED",
+      "licences": 64,
+      "byStatus": {
+        "C": 15,
+        "I": 3,
+        "O": 46
+      },
+      "sourceRefreshDates": [
+        "2026-12-07"
+      ]
+    },
+    {
+      "companyId": 138033,
+      "filedName": "BIOCYTEX",
+      "licences": 2,
+      "byStatus": {
+        "O": 2
+      },
+      "sourceRefreshDates": [
+        "2026-12-07"
+      ]
+    }
+  ],
+  "selectedExactLicenceRows": [
+    {
+      "companyResultIndex": 3,
+      "original_licence_no": 13243,
+      "company_id": 131868,
+      "licence_name": "PLATELIN REAGENTS",
+      "licence_status": "I",
+      "first_licence_status_dt": "1999-10-19",
+      "end_date": null,
+      "last_refresh_dt": "2026-12-07",
+      "licence_type_desc": "Device Family"
+    },
+    {
+      "companyResultIndex": 39,
+      "original_licence_no": 63757,
+      "company_id": 131868,
+      "licence_name": "BIOPOOL RISTOCETIN COFACTOR ASSAY",
+      "licence_status": "I",
+      "first_licence_status_dt": "2004-02-11",
+      "end_date": null,
+      "last_refresh_dt": "2026-12-07",
+      "licence_type_desc": "Test Kit"
+    },
+    {
+      "companyResultIndex": 42,
+      "original_licence_no": 68819,
+      "company_id": 131868,
+      "licence_name": "KC4 DELTA COAGULATION ANALYZER",
+      "licence_status": "I",
+      "first_licence_status_dt": "2005-07-11",
+      "end_date": null,
+      "last_refresh_dt": "2026-12-07",
+      "licence_type_desc": "System"
+    },
+    {
+      "companyResultIndex": 0,
+      "original_licence_no": 92654,
+      "company_id": 138033,
+      "licence_name": "CY-QUANT VASP/P2Y12",
+      "licence_status": "O",
+      "first_licence_status_dt": "2014-01-22",
+      "end_date": "2015-11-03",
+      "last_refresh_dt": "2026-12-07",
+      "licence_type_desc": "Test Kit"
+    },
+    {
+      "companyResultIndex": 1,
+      "original_licence_no": 93112,
+      "company_id": 138033,
+      "licence_name": "PLT VASP/P2Y12",
+      "licence_status": "O",
+      "first_licence_status_dt": "2014-04-08",
+      "end_date": "2015-11-03",
+      "last_refresh_dt": "2026-12-07",
+      "licence_type_desc": "Test Kit"
+    }
+  ],
+  "deviceRequestRawCounts": {
+    "13243": 304314,
+    "63757": 304314,
+    "68819": 304314,
+    "92654": 304314,
+    "93112": 304314
+  },
+  "selectedExactDeviceRows": [
+    {
+      "resultIndex": 210523,
+      "requestKey": "devices-13243",
+      "original_licence_no": 13243,
+      "device_id": 165256,
+      "trade_name": "PLATELIN",
+      "first_licence_dt": "1999-10-19",
+      "end_date": "2010-11-01"
+    },
+    {
+      "resultIndex": 278872,
+      "requestKey": "devices-13243",
+      "original_licence_no": 13243,
+      "device_id": 248567,
+      "trade_name": "TRINICLOT APTT S REAGENT",
+      "first_licence_dt": "2008-04-04",
+      "end_date": null
+    },
+    {
+      "resultIndex": 278871,
+      "requestKey": "devices-13243",
+      "original_licence_no": 13243,
+      "device_id": 248568,
+      "trade_name": "TRINICLOT APTT HS REAGENT",
+      "first_licence_dt": "2008-04-04",
+      "end_date": null
+    },
+    {
+      "resultIndex": 41599,
+      "requestKey": "devices-63757",
+      "original_licence_no": 63757,
+      "device_id": 428973,
+      "trade_name": "BIOPOOL RISTOCETIN COFACTOR ASSAY",
+      "first_licence_dt": "2004-02-11",
+      "end_date": null
+    },
+    {
+      "resultIndex": 149347,
+      "requestKey": "devices-68819",
+      "original_licence_no": 68819,
+      "device_id": 214096,
+      "trade_name": "KC4 DELTA - INSTRUMENT",
+      "first_licence_dt": "2005-07-11",
+      "end_date": null
+    },
+    {
+      "resultIndex": 149348,
+      "requestKey": "devices-68819",
+      "original_licence_no": 68819,
+      "device_id": 214097,
+      "trade_name": "KC4 DELTA - STARTER KIT",
+      "first_licence_dt": "2005-07-11",
+      "end_date": null
+    },
+    {
+      "resultIndex": 149346,
+      "requestKey": "devices-68819",
+      "original_licence_no": 68819,
+      "device_id": 214098,
+      "trade_name": "KC4 DELTA - CUVETTES/BALLS",
+      "first_licence_dt": "2005-07-11",
+      "end_date": null
+    },
+    {
+      "resultIndex": 149345,
+      "requestKey": "devices-68819",
+      "original_licence_no": 68819,
+      "device_id": 214099,
+      "trade_name": "KC4 DELTA - COMBITIPS",
+      "first_licence_dt": "2005-07-11",
+      "end_date": null
+    },
+    {
+      "resultIndex": 76041,
+      "requestKey": "devices-92654",
+      "original_licence_no": 92654,
+      "device_id": 597760,
+      "trade_name": "CY-QUANT VASP/P2Y12",
+      "first_licence_dt": "2014-01-22",
+      "end_date": "2015-11-03"
+    },
+    {
+      "resultIndex": 210812,
+      "requestKey": "devices-93112",
+      "original_licence_no": 93112,
+      "device_id": 794716,
+      "trade_name": "PLT VASP/P2Y12",
+      "first_licence_dt": "2014-04-08",
+      "end_date": "2015-11-03"
+    }
+  ],
+  "requestPins": {
+    "company-103099": {
+      "url": "https://health-products.canada.ca/api/medical-devices/company/?id=103099&lang=en&type=json",
+      "bytes": 230,
+      "sha256": "4af6120fa64e6c4ef4d6486be104619c28b7fd8d4272c07890012a6b314b6c40"
+    },
+    "company-131868": {
+      "url": "https://health-products.canada.ca/api/medical-devices/company/?id=131868&lang=en&type=json",
+      "bytes": 215,
+      "sha256": "f56f67c25c5f865afe51c14a3a07a0556a6d80ff50b341ee9b0c30a519c6706f"
+    },
+    "company-138033": {
+      "url": "https://health-products.canada.ca/api/medical-devices/company/?id=138033&lang=en&type=json",
+      "bytes": 224,
+      "sha256": "580449411c573a96cc1b0d2b7cf6ee725578fb29380872ca806a2d78b9c71cdc"
+    },
+    "devices-13243": {
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?licence_number=13243&lang=en&type=json",
+      "bytes": 45829875,
+      "sha256": "6cd26c6d957305faaaf4d21b32827b680b809007b5d620e6aac1c439c67c0a62"
+    },
+    "devices-63757": {
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?licence_number=63757&lang=en&type=json",
+      "bytes": 45829875,
+      "sha256": "b28a8dd83d8cecc1386f854894f93c9f6dadad7974c80624565121a9ee97ff89"
+    },
+    "devices-68819": {
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?licence_number=68819&lang=en&type=json",
+      "bytes": 45829875,
+      "sha256": "d93e69fd1dc15f1b31b4bdffe4f963b8a5fb7355dfb1dcd7e00c8c8186410522"
+    },
+    "devices-92654": {
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?licence_number=92654&lang=en&type=json",
+      "bytes": 45829875,
+      "sha256": "3eb00ac31d63f00c34a9a5bd3b95b8816acd6bbd99ba12df385c791d29d28231"
+    },
+    "devices-93112": {
+      "url": "https://health-products.canada.ca/api/medical-devices/device/?licence_number=93112&lang=en&type=json",
+      "bytes": 45829875,
+      "sha256": "6d48ad859e46b3baaa764bd40ada0e4807db4fcada9465eefe2a384563f54ad9"
+    },
+    "licence-13243": {
+      "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=13243&lang=en&type=json",
+      "bytes": 269,
+      "sha256": "0c07a53b473ced60afcf57856e3a3dc4b54ff463fb71e74f5bc776208de3e069"
+    },
+    "licence-63757": {
+      "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=63757&lang=en&type=json",
+      "bytes": 280,
+      "sha256": "00e833efe67dbc476fa42e2add689c1aa30a70017883a632e3d5e1ef7a0bce0f"
+    },
+    "licence-68819": {
+      "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=68819&lang=en&type=json",
+      "bytes": 275,
+      "sha256": "fff2918d4dbeaac137c0752313dfdd10ec3f6f78a434e2dee0c20a24b6a186a0"
+    },
+    "licence-92654": {
+      "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=92654&lang=en&type=json",
+      "bytes": 274,
+      "sha256": "0cd85d5b1b8e716ee91763e7bd3135a4b6930b21eb627f2ba270042cf2b17a3f"
+    },
+    "licence-93112": {
+      "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=93112&lang=en&type=json",
+      "bytes": 269,
+      "sha256": "375c8bcba01008a528b18c6354c98276834c9e12ed48bd6a940e4627a96c5f8d"
+    },
+    "licences-103099": {
+      "url": "https://health-products.canada.ca/api/medical-devices/licence/?company_id=103099&lang=en&type=json",
+      "bytes": 10729,
+      "sha256": "ba76017b4fe0e0be9581254b055a7de28f85db24a2e3ffaeb2c3874ecf201e70"
+    },
+    "licences-131868": {
+      "url": "https://health-products.canada.ca/api/medical-devices/licence/?company_id=131868&lang=en&type=json",
+      "bytes": 18128,
+      "sha256": "0fb52e9ebc9775959fd56cca608c00f01fc1ca8ef20671f8ce8de6ccca2fa3d1"
+    },
+    "licences-138033": {
+      "url": "https://health-products.canada.ca/api/medical-devices/licence/?company_id=138033&lang=en&type=json",
+      "bytes": 546,
+      "sha256": "ac9fc0d419b15982c8aa5bd0cc953b8af8496f8c0da9854b22a79f260f51bc2a"
+    }
+  }
+}
