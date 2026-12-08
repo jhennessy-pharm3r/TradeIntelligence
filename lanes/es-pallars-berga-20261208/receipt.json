@@ -1,0 +1,131 @@
+{
+  "checked_on": "2026-12-08",
+  "captures": 2,
+  "runtime_admitted": false,
+  "pallars_ref_rows": [
+    [
+      "01163",
+      16360,
+      1276080,
+      1544057
+    ],
+    [
+      "00308",
+      13530,
+      1055340,
+      1276961
+    ],
+    [
+      "00673",
+      780,
+      70200,
+      84942
+    ],
+    [
+      "00662",
+      2400,
+      1068000,
+      1292280
+    ]
+  ],
+  "sources": [
+    {
+      "file": "pallars-contract.pdf",
+      "url": "https://contractaciopublica.cat/portal-api/descarrega-document-antic/95673844/1b99345d1aa4271e9f3d50e654b3762b",
+      "bytes": 185410,
+      "sha256": "5df77febae7e296295dc4d7febc8f0a3036254246ad905253339c85a3bc10bed",
+      "locators": {
+        "1": [
+          "HCPL-SU-O-21-0443",
+          "13 de setembre de 2021",
+          "11 de gener de 2021",
+          "B86141009",
+          "14/01/2022"
+        ],
+        "2": [
+          "1/02/2022",
+          "31/03/2024",
+          "34.696,20",
+          "41.982,40"
+        ],
+        "4": [
+          "01163",
+          "00308",
+          "00673",
+          "00662"
+        ]
+      }
+    },
+    {
+      "file": "pallars-tender.pdf",
+      "url": "https://contractaciopublica.cat/portal-api/descarrega-document-antic/90770502/d778282da9af60d41c14b2704972a450",
+      "bytes": 76389,
+      "sha256": "9c3c359c88a324c593f74cab7d97bf0592f825617c5069a2d23579577565850a",
+      "locators": {
+        "1": [
+          "HCPL-SU-O-21-0443",
+          "Hospital Comarcal del Pallars"
+        ]
+      }
+    },
+    {
+      "file": "berga-award.pdf",
+      "url": "https://contractaciopublica.cat/portal-api/descarrega-document/301225768/88F895B0739FF33F399A250C8D6947C0",
+      "bytes": 253989,
+      "sha256": "b4e311375b27cf06d86b6e62fc7dc27ec27292134ef4fce40ef99906c601acd4",
+      "locators": {
+        "1": [
+          "SCC-23-2024",
+          "21 de març de 2025"
+        ],
+        "2": [
+          "B-86141009",
+          "64.407,60",
+          "77.933,20"
+        ]
+      }
+    },
+    {
+      "file": "berga-tender.pdf",
+      "url": "https://contractaciopublica.cat/portal-api/descarrega-document/301033223/859D0413F1A02B7EE50351C745D62FB3",
+      "bytes": 426132,
+      "sha256": "e0d00f81221b35ecb29ea481764bba0cc7a3e5da7e732b23b9a584f19b34e3a4",
+      "locators": {
+        "3": [
+          "Lot 3: Coagulació",
+          "78.045"
+        ]
+      }
+    },
+    {
+      "file": "stago-dated-reference-list.pdf",
+      "url": "https://ifu.stago.com/fileadmin/user_upload/10-Stago_Corporate/IFU___SDS/LIST1_FDS_MSDS_EUROPE_EN_20211124.pdf",
+      "bytes": 547193,
+      "sha256": "61d37f8fef01b167c082731213b70c1a631e5f2a53b14abb896bdb3398f0283e",
+      "locators": {
+        "1": [
+          "01163",
+          "NéoPTimal",
+          "00308",
+          "Cephascreen",
+          "00673",
+          "Liquid Fib"
+        ]
+      }
+    },
+    {
+      "file": "es-ddi-plus.pdf",
+      "url": "https://alertasps.aemps.es/alertasps/documentos/113961",
+      "bytes": 627848,
+      "sha256": "7e769dfae322ae95e648afa2dcb3b27a661a823e103b6240dfc8d1ceec325608",
+      "locators": {
+        "1": [
+          "2026-065",
+          "00662",
+          "STA Liatest D-Di Plus",
+          "Diagnostica Stago S.L.U."
+        ]
+      }
+    }
+  ]
+}
