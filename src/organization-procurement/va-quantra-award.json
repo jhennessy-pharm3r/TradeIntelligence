@@ -37,5 +37,26 @@
     "sam": "https://sam.gov/opp/7e551209d9594abca3105d4e5a040ddd/view",
     "award": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_36C26126P0353_3600_-NONE-_-NONE-/",
     "profile": "https://www.usaspending.gov/award/CONT_AWD_36C26126P0353_3600_-NONE-_-NONE-/"
+  },
+  "historicalUse": {
+    "facility": "San Francisco VA Health Care System",
+    "unit": "Anesthesia Department",
+    "equipment": "Quantra analyzer",
+    "reportedOwner": "Department of Veterans Affairs",
+    "role": "historical VA-reported use",
+    "statement": {
+      "postedUTC": "2025-11-22T00:40:35.938+00:00",
+      "url": "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/4236f9f5b40b4985a33bf47181ce4442/download",
+      "locator": "Statement of work, Place of Performance and sections II–IV"
+    },
+    "justification": {
+      "postedUTC": "2026-01-27T19:58:19.224+00:00",
+      "url": "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/f0a77a47b36a42cea04c42a4c57399b5/download",
+      "locator": "Sole-source justification, sections 3 and 8",
+      "pages": [
+        1,
+        3
+      ]
+    }
   }
 }

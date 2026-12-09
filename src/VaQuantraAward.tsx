@@ -25,6 +25,15 @@ export function VaQuantraAward({route}:{route:Route}){
       </ul>
       <p>SAM leaves the place of performance blank; USAspending lists Durham, North Carolina. Neither field verifies where equipment is installed or used.</p>
     </details>
-    <p>No shipment, delivery or confirmed clinical site is inferred. This record is separate from the Cook County and Tarrant County cases and does not change published counts or downloads.</p>
+    <details>
+      <summary>What the VA reported about where Quantra was used</summary>
+      <p>Two VA documents say the {evidence.historicalUse.facility}’s {evidence.historicalUse.unit} used a VA-owned {evidence.historicalUse.equipment}. This is historical use reported by the VA, separate from the award’s location fields.</p>
+      <ul>
+        <li><a href={evidence.historicalUse.statement.url} target="_blank" rel="noreferrer">VA statement of work (Word document, new tab)</a> · <time dateTime={evidence.historicalUse.statement.postedUTC}>{date(evidence.historicalUse.statement.postedUTC)}</time> UTC · {evidence.historicalUse.statement.locator}</li>
+        <li><a href={evidence.historicalUse.justification.url+'#page=1'} target="_blank" rel="noreferrer">VA sole-source justification (PDF, new tab)</a> · <time dateTime={evidence.historicalUse.justification.postedUTC}>{date(evidence.historicalUse.justification.postedUTC)}</time> UTC · {evidence.historicalUse.justification.locator}, pages {evidence.historicalUse.justification.pages.join(' and ')}</li>
+      </ul>
+      <p>The documents do not establish installation, delivery, a shipment or whether the analyzer is still in use.</p>
+    </details>
+    <p>This award stays separate from the Cook County and Tarrant County cases and does not change published counts or downloads.</p>
   </section>;
 }
