@@ -5,7 +5,7 @@ import {evidenceJurisdictionOptions} from '../src/evidence-jurisdiction-options.
 test('Products suggests only integrated supporting readers, never duplicating published jurisdictions',()=>{
   const input=['US',null,'US','CA','VN'];
   assert.deepEqual(evidenceJurisdictionOptions(input,'products','TW'),
-    {published:['CA','US','VN'],supporting:['AR','BR','CH','CL','CO','CZ','EE','ES','FR','GB','IE','IT','JP','NL','NZ','RO','TW'],retained:null});
+    {published:['CA','US','VN'],supporting:['AR','BR','CH','CL','CO','CZ','EE','ES','FR','GB','IE','IT','JP','MY','NL','NZ','RO','TW'],retained:null});
   assert.deepEqual(input,['US',null,'US','CA','VN']);
 });
 
@@ -63,4 +63,15 @@ test('the organization research and framework reader adds France without duplica
  assert.ok(scoped.published.includes('FR'));
  assert.ok(!scoped.supporting.includes('FR')&&!scoped.supporting.includes('US'));
  assert.ok(evidenceJurisdictionOptions(['US'],'organization','FR').supporting.includes('FR'));
+});
+
+test('Malaysia is suggested only where the original Tcoag registration reader appears',()=>{
+ for(const page of ['products','regulation']){
+   assert.ok(evidenceJurisdictionOptions(['US'],page,'MY').supporting.includes('MY'));
+   const known=evidenceJurisdictionOptions(['MY','US'],page,'MY');
+   assert.ok(known.published.includes('MY')&&!known.supporting.includes('MY'));
+   assert.equal(known.retained,null);
+ }
+ assert.equal(evidenceJurisdictionOptions(['US'],'organization','MY').retained,'MY');
+ assert.equal(evidenceJurisdictionOptions(['US'],'trade','MY').retained,'MY');
 });

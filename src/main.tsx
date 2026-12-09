@@ -38,6 +38,7 @@ import {QuantraProductEvidence} from './QuantraQplusLot';
 import {AntiXaRecallComparison} from './AntiXaRecallComparison';
 import {FreeProteinSSafetyEvidence} from './FreeProteinSSafetyEvidence';
 import {BrazilNotificationHistory} from './BrazilNotificationHistory';
+import {MalaysiaTcoagRegistrationScope} from './MalaysiaTcoagRegistrationScope';
 import {TcoagFilingComparison} from './TcoagFilingComparison';
 import {WorkcellSourceContext} from './WorkcellSourceContext';
 import {DestinyMaxNameOverlap} from './DestinyMaxNameOverlap';
@@ -418,6 +419,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
             {!activeInvestigation&&<AntiXaRecallComparison route={route} release={release} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {!activeInvestigation&&<FreeProteinSSafetyEvidence route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {!activeInvestigation&&<BrazilNotificationHistory route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
+            {!activeInvestigation&&<MalaysiaTcoagRegistrationScope route={route}/>}
             {!activeInvestigation&&<TcoagFilingComparison route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {!activeInvestigation&&<WorkcellSourceContext route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {!activeInvestigation&&<DestinyMaxNameOverlap route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}

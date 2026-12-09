@@ -10,7 +10,7 @@ test('Products jurisdiction filter opens the Canada source companion and other s
   const filter=page.getByLabel('Evidence jurisdiction');
   await page.goto('/#/products?q=STA');
   const choices=filter.locator('optgroup[label="Supporting product records"] option');
-  await expect(choices).toHaveText(['Argentina','Brazil','Switzerland','Chile','Colombia','Czechia','Estonia','Spain','United Kingdom','Italy','Japan','Netherlands','New Zealand','Romania','Taiwan']);
+  await expect(choices).toHaveText(['Argentina','Brazil','Switzerland','Chile','Colombia','Czechia','Estonia','Spain','United Kingdom','Italy','Japan','Malaysia','Netherlands','New Zealand','Romania','Taiwan']);
   await expect(filter.locator('option[value=AR]')).toHaveCount(1);
   await expect(filter.locator('option[value=CA]')).toHaveCount(1);
   await expect(filter.locator('option[value=ES]')).toHaveCount(1);
@@ -32,6 +32,14 @@ test('Products jurisdiction filter opens the Canada source companion and other s
   await expect(filter).toHaveValue('TW');
   await expect(page.getByRole('region',{name:'Taiwan FDA instrument licence records'})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.goto('/#/products?q=T1202');
+  await expect(filter.locator('option[value=MY]')).toHaveCount(1);
+  await filter.selectOption('MY');
+  await expect(page).toHaveURL(/q=T1202&country=MY$/);
+  await expect(page.getByLabel('Search published evidence')).toHaveValue('T1202');
+  await expect(page.getByRole('region',{name:'Tcoag registration scope in Malaysia'})).toContainText('T1202 is not listed in this family entry');
+  await page.goBack();
+  await expect(filter).toHaveValue('');
   await page.goto('/#/evidence');
   await expect(choices).toHaveCount(0);
   await expect(page.getByRole('heading',{name:'Public evidence records'})).toBeVisible();
