@@ -27,6 +27,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 [BioCytex insert-page audit #616](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/616) is retained on main (ad065cac, [Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48254160787)). Fifteen original fingerprints and 117 candidate page locators passed offline replay. No product, material composition or regulatory claim was admitted to the demo.
 
+[Seven additional HemoSonics federal awards #630](docs/lanes/j-i-us-hemosonics-prime-contracts-release-2026-12-09.md) is verified live. The exact recipient, printed scope and earlier VA award remain separate.
+
 [Four historical U.S. federal awards to Tcoag US Inc. #629](docs/lanes/j-i-us-tcoag-prime-contracts-release-2026-12-09.md) is verified live. Four original prime contract awards and 18 funding actions stay separate from Diagnostica Stago Inc.
 
 [Thirteen federal awards with named instrument scopes #628](docs/lanes/j-i-us-stago-federal-named-instruments-release-2026-12-09.md) is verified live. Exact printed wording connects Product 360 and Organization without inferring device identifiers or installation.

@@ -2,6 +2,7 @@
 
 ## December 9 UTC — Current public demo and release queue
 
+- [Seven additional HemoSonics federal awards #630](docs/lanes/j-i-us-hemosonics-prime-contracts-release-2026-12-09.md) is verified live. The exact recipient, printed scope and earlier VA award remain separate.
 - [Four historical U.S. federal awards to Tcoag US Inc. #629](docs/lanes/j-i-us-tcoag-prime-contracts-release-2026-12-09.md) is verified live. Four original prime contract awards and 18 funding actions stay separate from Diagnostica Stago Inc.
 - [Thirteen federal awards with named instrument scopes #628](docs/lanes/j-i-us-stago-federal-named-instruments-release-2026-12-09.md) is verified live. Exact printed wording connects Product 360 and Organization without inferring device identifiers or installation.
 - [Nine VA bridge orders under one agreement #627](docs/lanes/j-i-us-stago-va-bridge-release-2026-12-09.md) is verified live. Nine order commitments remain separate from the parent agreement and the earlier Lebanon award.
