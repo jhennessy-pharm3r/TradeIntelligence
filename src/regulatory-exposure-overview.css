@@ -1,6 +1,7 @@
 .rex{margin:1rem 0 1.4rem;padding:clamp(.8rem,2vw,1.5rem);background:#f8fbfa;border:1px solid #cbdad6;border-radius:1rem;color:#193a3a;min-width:0}
 .rex-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem;flex-wrap:wrap}.rex-heading h2,.rex-heading h3{margin:.1rem 0 .35rem;color:#193f40}.rex-heading p,.rex-card p{font-size:.88rem;color:#4b6565;margin:.25rem 0 .65rem}
 .rex a{color:#145e59;font-weight:650}.rex a.rex-primary{background:#205e5a;color:white;border-radius:.55rem;padding:.65rem .9rem;text-decoration:none}
+.rex .public-workspace-links a.atlas-view-link{color:#fff}
 .rex button,.rex select{font:inherit;color:inherit;border:1px solid #a7bfba;background:white;border-radius:.45rem;min-height:2.35rem;padding:.4rem .6rem;cursor:pointer}.rex button:focus-visible,.rex a:focus-visible,.rex select:focus-visible,.rex summary:focus-visible{outline:3px solid #b65f43;outline-offset:2px}
 .rex-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:1rem 0}.rex-metrics button{display:flex;flex-direction:column;text-align:left;align-items:flex-start;gap:.25rem;padding:1rem;background:#fff;border:1px solid #d3e0dc;min-width:0}
 .rex-metrics button:hover,.rex-investigation:hover{border-color:#548780;background:#f4f9f7}.rex-metrics strong{font-size:clamp(1.45rem,2vw,2.3rem);font-weight:740;letter-spacing:-.025em;color:#205b55;overflow-wrap:anywhere}.rex-metrics span{font-weight:660;font-size:.9rem}.rex small{display:block;color:#56706d;font-size:.77rem;line-height:1.45}
