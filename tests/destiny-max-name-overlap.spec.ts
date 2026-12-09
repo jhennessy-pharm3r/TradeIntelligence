@@ -1,0 +1,21 @@
+import {expect,test} from '@playwright/test';
+for(const width of [320,1440])test('Destiny Max name-only context links exact FDA and Brazil sources '+width,async({page,baseURL})=>{
+ await page.setViewportSize({width,height:900});
+ const outgoing:string[]=[];
+ await page.route('**/*',r=>{const u=new URL(r.request().url());if(u.origin===new URL(baseURL!).origin)return r.continue();outgoing.push(u.href);return r.abort()});
+ const panel=page.getByRole('region',{name:/Destiny Max: reagent names in Brazil/});
+ await page.goto('/#/products?q=K083896&country=US');
+ await expect(panel.getByRole('listitem')).toHaveCount(7);
+ await expect(panel).toContainText('does not grant those reagents an individual clearance');
+ await expect(panel.getByRole('link',{name:/FDA review, page 5/})).toHaveCount(2);
+ await panel.getByRole('link',{name:'Open Brazil record 81457600018',exact:true}).press('Enter');
+ await expect(page).toHaveURL(/country=BR/);
+ await expect(panel.getByRole('listitem')).toHaveCount(1);
+ await expect(panel).toContainText('Anvisa 81457600018');
+ await page.goBack();
+ await expect(panel.getByRole('listitem')).toHaveCount(7);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ await page.goto('/#/regulation?q=K083896&country=CA');
+ await expect(panel).toHaveCount(0);
+ expect(outgoing).toEqual([]);
+});
