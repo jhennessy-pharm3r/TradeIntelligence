@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {readFileSync} from 'node:fs';
+const json=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
+const a=json('../src/organization-procurement/us-stago-va-bridge.json');
+const originals=json('../src/organization-procurement/us-stago-federal-awards.json');
+const pins=json('../lanes/j-i-us-stago-va-bridge/source-pins.json');
+test('nine independently pinned children sum only to child commitments',()=>{
+  assert.equal(a.parent.id,'36C24427A0013');
+  assert.equal(a.recipientUEI,originals.recipientUEI);
+  assert.equal(a.orders.length,9);
+  assert.equal(new Set(a.orders.map(x=>x.id)).size,9);
+  assert.equal(pins.files.length,21);
+  assert.deepEqual(new Set(a.orders.map(r=>r.signed)),new Set(['2026-12-01','2026-12-02']));
+  assert.ok(a.orders.every(r=>r.start==='2026-12-01'&&r.end==='2027-05-31'));
+  assert.equal(a.orders.reduce((s,r)=>s+r.commitmentCents,0),a.orderObligationCents);
+  assert.equal(a.orderObligationCents,25126083);
+  assert.equal(a.parent.potentialCents,25104693);
+  assert.equal(a.parent.obligationCents,0);
+  assert.equal(a.differenceCents,21390);
+  assert.ok(a.orders.every(r=>r.profile.endsWith('_3600_36C24427A0013_3600/')&&!originals.awards.some(x=>x.id===r.id)));
+  assert.equal(a.orders.find(x=>x.id==='36C24427N0240').commitmentCents,2667504);
+  assert.equal(originals.awards.find(x=>x.id==='36C24426N0469').obligationCents,10811262);
+});
