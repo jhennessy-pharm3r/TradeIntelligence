@@ -16,3 +16,9 @@ export function selectEarlierQPlusPediatricResearch(route:Route){
  const q=normalize(route.q), t=qplusPediatricResearch.earlierTerminated;
  return topics.has(q)||q===normalize(t.id)||q===normalize(t.protocol)?t:null;
 }
+
+export function selectStanfordQPlusPilot(route:Route){
+ if(route.record||(route.page!=='products'&&route.page!=='regulation')||(route.jurisdiction&&route.jurisdiction!=='US'))return null;
+ const q=normalize(route.q), stanford=qplusPediatricResearch.completedStanford;
+ return topics.has(q)||q===normalize(stanford.id)||q===normalize(stanford.protocol)||q==='stanford qplus pilot'?stanford:null;
+}

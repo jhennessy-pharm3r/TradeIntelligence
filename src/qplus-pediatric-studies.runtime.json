@@ -96,5 +96,37 @@
     }
   ],
   "fdaDeNovoRecordUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/denovo.cfm?id=DEN180017",
-  "fdaModificationRecordUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K232215"
+  "fdaModificationRecordUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K232215",
+  "completedStanford": {
+    "id": "NCT05295693",
+    "protocol": "Quantra vs TEG",
+    "status": "COMPLETED",
+    "actualStart": "2022-10-13",
+    "actualCompletion": "2023-05-25",
+    "registryActualEnrollment": 40,
+    "registrySite": "Stanford University",
+    "publicationSite": "Stanford Medicine Children's Health",
+    "city": "Palo Alto",
+    "country": "United States",
+    "publicationDate": "2025-03-17",
+    "publicationConsented": 63,
+    "publicationAnalyzed": 40,
+    "pmid": "40095320",
+    "doi": "10.1111/pan.15097",
+    "device": "Quantra QPlus",
+    "careComparator": "TEG-5000",
+    "studyUseOnly": true,
+    "sources": [
+      {
+        "url": "https://clinicaltrials.gov/api/v2/studies/NCT05295693",
+        "bytes": 10401,
+        "sha256": "88c6c4c5cb4dcd14d053fb4d29854ebb15ddb9fb5b747f417a9a7db81495808f"
+      },
+      {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=40095320&retmode=xml",
+        "bytes": 23247,
+        "sha256": "b48b1ec4bd252a9435b5d1c7d92de7dbbb2e1f67770dfe754e1ac91e6e4e2d69"
+      }
+    ]
+  }
 }

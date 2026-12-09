@@ -13,7 +13,7 @@ for(const width of [320,1440])test('QPlus pediatric plans, distinct from operati
  const earlier=panel.getByRole('article',{name:'Earlier terminated study · NCT05645133'});
  await expect(earlier).toContainText('93 as actual enrollment');
  await expect(earlier).toContainText('not a product withdrawal');
- await expect(panel.getByRole('article')).toHaveCount(3);
+ await expect(panel.getByRole('article')).toHaveCount(4);
  const first=panel.getByRole('article',{name:'Pediatric reference range · NCT07447713'});
  await first.getByText('Planned locations and registry record',{exact:true}).press('Enter');
  await expect(first).toContainText('University Children\'s Hospital Zurich');
@@ -28,4 +28,33 @@ for(const width of [320,1440])test('QPlus pediatric plans, distinct from operati
  await page.goto('/#/products?q=QStat&country=US');await expect(panel).toHaveCount(0);
  await page.goto('/#/trade?q=NCT07447713&country=US');await expect(panel).toHaveCount(0);
  expect(events).toEqual([]);
+});
+
+for(const width of [320,1440])test('Stanford QPlus pilot keeps registry and paper measures separate at '+width,async({page,baseURL})=>{
+ await page.setViewportSize({width,height:900});
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.route('**/*',r=>new URL(r.request().url()).origin===new URL(baseURL!).origin?r.continue():(errors.push(r.request().url()),r.abort()));
+ const panel=page.getByRole('region',{name:'Quantra QPlus pediatric research records'});
+ const one=panel.getByRole('article',{name:'Completed Stanford pilot · NCT05295693'});
+ await page.goto('/#/products?q=NCT05295693&country=US');
+ await expect(panel.getByRole('article')).toHaveCount(1);
+ await expect(one).toContainText("Stanford Medicine Children's Health");
+ await expect(one).toContainText('40 actual enrollment');
+ await expect(one).toContainText('63 consented');
+ await expect(one).toContainText('40 analyzed');
+ await expect(one).toContainText('did not guide care');
+ await expect(panel).toContainText('aged 18 and older');
+ await expect(one.getByRole('link',{name:'Original Stanford trial registry'})).toHaveAttribute('href','https://clinicaltrials.gov/study/NCT05295693');
+ await expect(one.getByRole('link',{name:'Published pilot abstract in PubMed'})).toHaveAttribute('href','https://pubmed.ncbi.nlm.nih.gov/40095320/');
+ await expect(one).not.toContainText('Zurich');
+ await one.getByRole('link',{name:'See NCT05295693 in Regulatory Exposure'}).press('Enter');
+ await expect(page).toHaveURL(/#\/regulation\?.*NCT05295693/);
+ await expect(one.getByRole('link',{name:'See NCT05295693 in Product 360'})).toBeVisible();
+ await page.goBack(); await expect(one.getByRole('link',{name:'See NCT05295693 in Regulatory Exposure'})).toBeVisible();
+ await page.reload(); await expect(one).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ for(const target of ['products?q=NCT05295693&country=CH','products?q=QStat+Stanford&country=US','trade?q=NCT05295693&country=US']){
+  await page.goto('/#/'+target); await expect(one).toHaveCount(0);
+ }
+ expect(errors).toEqual([]);
 });

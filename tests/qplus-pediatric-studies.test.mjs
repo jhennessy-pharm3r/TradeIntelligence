@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import receipt from '../lanes/j-us-qplus-pediatric-registries-20261209/receipt.json' with {type:'json'};
-import {selectQPlusPediatricResearch as select,qplusPediatricResearch as evidence,selectEarlierQPlusPediatricResearch as earlier} from '../src/qplus-pediatric-studies.ts';
+import {selectQPlusPediatricResearch as select,qplusPediatricResearch as evidence,selectEarlierQPlusPediatricResearch as earlier,selectStanfordQPlusPilot as stanford} from '../src/qplus-pediatric-studies.ts';
 const route=(page='products',q='QPlus Pediatrics',jurisdiction='',record='')=>({page,q,jurisdiction,record});
 test('QPlus pediatric registry reports two separate planned studies, not real use or a cleared population',()=>{
  const rows=select(route());
@@ -36,4 +36,20 @@ test('QPlus runtime uses stable FDA decision pages and keeps source PDF links ou
  assert.match(evidence.fdaDeNovoRecordUrl,/denovo\.cfm\?id=DEN180017$/);
  assert.match(evidence.fdaModificationRecordUrl,/pmn\.cfm\?ID=K232215$/);
  assert.doesNotMatch(JSON.stringify(evidence),/\/cdrh_docs\//);
+});
+
+test('completed Stanford pilot keeps three counts and FDA scope distinct',()=>{
+ const t=stanford(route());
+ assert.deepEqual([t.id,t.status,t.actualStart,t.actualCompletion],['NCT05295693','COMPLETED','2022-10-13','2023-05-25']);
+ assert.deepEqual([t.registryActualEnrollment,t.publicationConsented,t.publicationAnalyzed],[40,63,40]);
+ assert.deepEqual([t.registrySite,t.publicationSite,t.city],['Stanford University',"Stanford Medicine Children's Health",'Palo Alto']);
+ assert.equal(t.studyUseOnly,true);
+ assert.equal(t.pmid,'40095320');
+ assert.equal(t.doi,'10.1111/pan.15097');
+ assert.equal(t.sources.length,2);
+ assert.equal(stanford(route('regulation','NCT05295693','US')),t);
+ assert.deepEqual(select(route('regulation','NCT05295693','US')),[]);
+ assert.equal(earlier(route('regulation','NCT05295693','US')),null);
+ for(const r of [route('products',t.id,'CH'),route('products',t.id,'CA'),route('products','QStat'),route('trade',t.id),route('products',t.id,'US','another-record')])assert.equal(stanford(r),null);
+ assert.equal(evidence.fdaMinAgeAsReviewed,18);
 });
