@@ -2,6 +2,7 @@
 
 ## December 9 UTC — Current public demo and release queue
 
+- [Historical San Francisco VA Quantra use #635](docs/lanes/j-us-va-quantra-reported-use-release-2026-12-09.md) is verified live. Two VA originals support a historical site relationship without changing the existing award.
 - [Historical Yavapai Quantra QPlus use #634](docs/lanes/j-us-yavapai-qplus-use-release-2026-12-09.md) is verified live. One published retrospective report describes past use and keeps registry dates separate.
 - [Stanford Quantra QPlus research pilot #633](docs/lanes/j-us-qplus-stanford-pilot-release-2026-12-09.md) is verified live. One completed study with separate registry and publication counts; not clinical use or pediatric clearance.
 - [French public procurement records for Diagnostica Stago #632](docs/lanes/j-i-fr-stago-decp-award-scope-release-2026-12-09.md) is verified live. 61 newer and 18 earlier buyer-and-contract keys stay separate.
