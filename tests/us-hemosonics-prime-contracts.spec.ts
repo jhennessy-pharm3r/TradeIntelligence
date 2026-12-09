@@ -18,10 +18,28 @@ for(const width of [320,1440])test(`historical HemoSonics awards preserve separa
   await page.goBack();
   await expect(region.locator('summary')).toHaveCount(7);
   await expect(region.getByRole('heading')).toBeFocused();
-  await region.getByRole('link',{name:'Open the previously reviewed VA award 36C26126P0353',exact:true}).press('Enter');
+  const canonicalOpener=region.getByRole('link',{name:'Open the previously reviewed VA award 36C26126P0353',exact:true});
+  await canonicalOpener.press('Enter');
   await expect(page).toHaveURL(/q=36C26126P0353/);
   await expect(region).toHaveCount(0);
-  await expect(page.getByRole('region',{name:/VA Quantra supplies/})).toHaveCount(1);
+  const va=page.getByRole('region',{name:/VA Quantra supplies/});
+  const vaTitle=va.getByRole('heading');
+  await expect(va).toHaveCount(1);
+  await expect(vaTitle).toBeFocused({timeout:2500});
+  await page.keyboard.press('Tab');
+  await expect(va.getByText('Original records and award history',{exact:true})).toBeFocused();
+  await page.goBack();
+  await expect(region.locator('summary')).toHaveCount(7);
+  await expect(canonicalOpener).toBeFocused();
+  await page.goForward();
+  await expect(vaTitle).toBeFocused();
+  const direct=await page.context().newPage();
+  try{
+    await direct.goto('/#/organization?country=US&q=36C26126P0353');
+    const directHeading=direct.getByRole('region',{name:/VA Quantra supplies/}).getByRole('heading');
+    await expect(directHeading).toBeVisible();
+    await expect(directHeading).not.toBeFocused();
+  }finally{await direct.close();}
   await page.goto('/#/products?country=US&q=QUANTRA+QPLUS');
   await expect(region.locator('summary')).toHaveText('FA486120P0122 · Analyzer kits');
   await page.goto('/#/products?country=US&q=QUANTR+Q+PLUS');

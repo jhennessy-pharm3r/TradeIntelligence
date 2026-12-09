@@ -12,7 +12,7 @@ export function VaQuantraAward({route}:{route:Route}){
   const {period,publicationAmounts:amounts}=evidence;
   return <section className="ledger" aria-labelledby="va-quantra-award-title">
     <p className="kicker">UNITED STATES · SUPPORTING PROCUREMENT EVIDENCE</p>
-    <h2 id="va-quantra-award-title">VA Quantra supplies and service: one award, one option exercised</h2>
+    <h2 id="va-quantra-award-title" tabIndex={-1}>VA Quantra supplies and service: one award, one option exercised</h2>
     <p>{evidence.contractingOffice} awarded {evidence.case} to {evidence.listedRecipient}. The notice identifies the San Francisco VA in its title. The award covers Quantra supplies and service, not a confirmed equipment purchase.</p>
     <p><strong>{usd.format(amounts.obligatedUSD)} committed</strong> through the base award and first option. The amount if all options are exercised is {usd.format(amounts.allOptionsUSD)}. These figures are not amounts paid.</p>
     <p>The recorded term is <time dateTime={period.start}>{date(period.start)}</time> through <time dateTime={period.currentEnd}>{date(period.currentEnd)}</time>. If all options are exercised, the award could run through <time dateTime={period.potentialEnd}>{date(period.potentialEnd)}</time>.</p>

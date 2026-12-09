@@ -48,7 +48,7 @@ export function HemoSonicsFederalAwards({route}:{route:Route}){
   return <aside className="org-procurement org-procurement-administrative" aria-labelledby={id}>
     <h3 id={id} tabIndex={-1} ref={heading}>U.S. federal awards naming HemoSonics LLC</h3>
     <p>The original award records name HemoSonics LLC ({evidence.recipientUei}) as the recipient. Procurement wording does not establish a catalogue match, installation, shipment or amount paid.</p>
-    {company&&<p>Seven additional awards are shown below. <a href={link(canonical.id)}>Open the previously reviewed VA award {canonical.id}</a>. Three other search entries are not shown because not all original records could be verified.</p>}
+    {company&&<p>Seven additional awards are shown below. <a href={link(canonical.id)} data-finding-opener="hemosonics:reviewed-va-award" data-finding-destination="va-quantra-award-title">Open the previously reviewed VA award {canonical.id}</a>. Three other search entries are not shown because not all original records could be verified.</p>}
     {detail&&<p><a href={link(evidence.recipient)}>Back to the HemoSonics federal award list</a></p>}
     {rows.sort((a,b)=>compare(b.signed,a.signed)||compare(a.id,b.id)).map(a=><details open={detail} key={a.id}>
       <summary>{a.id} · {a.scope}</summary>
