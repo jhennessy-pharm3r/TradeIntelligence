@@ -1,4 +1,4 @@
-import type {Route} from './model';
+import {routeHref,type Route} from './model';
 import {selectMalaysiaTcoagScope} from './my-tcoag-registration-scope';
 
 const historic='https://mdar.mda.gov.my/frontend/web?id=10064&r=carian%2Freport';
@@ -17,7 +17,7 @@ export function MalaysiaTcoagRegistrationScope({route}:{route:Route}){
    <h3 id="my-tcoag-historic">Historical DT100 system · {system.id}</h3>
    <p>One system entry. Authorized representative: {system.representative}. The register lists {system.validFromAsPrinted} to {system.validToAsPrinted}. The report date {system.reportDateAsPrinted} is not a new term.</p>
    <details><summary>Identifiers and original source for the DT100 system</summary>
-    <ul>{system.matches.map(x=><li key={x.code}>{x.code} · {x.historicLabel} · <a href={historic+'#page='+x.historicPage} rel="noreferrer" target="_blank">Page {x.historicPage}, row {x.historicRow}</a></li>)}</ul>
+    <ul>{system.matches.map(x=><li key={x.code}>{x.code} · {x.historicLabel} · <a href={historic+'#page='+x.historicPage} rel="noreferrer" target="_blank" >Page {x.historicPage}, row {x.historicRow}</a> · <a href={routeHref({...route,page:'products',q:x.usPrimaryDi,jurisdiction:'US',record:''})}>Compare U.S. label for {x.code}</a></li>)}</ul>
     <p>Matching printed codes do not make each item a separate Malaysian registration or fill the U.S. Catalog Number field.</p>
     <a href={historic+'#page=1'} rel="noreferrer" target="_blank">Original system registration</a>
    </details>

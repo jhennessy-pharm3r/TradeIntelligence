@@ -1,0 +1,34 @@
+import {test,expect} from '@playwright/test';
+for(const width of [320,1440])test('Tcoag exact model link preserves separate US and MY records at '+width,async({page,baseURL})=>{
+  await page.setViewportSize({width,height:900});
+  const outside:string[]=[];
+  await page.route('**/*',r=>{
+    if(new URL(r.request().url()).origin===new URL(baseURL!).origin)return r.continue();
+    outside.push(r.request().url());return r.abort();
+  });
+  const us=page.getByRole('region',{name:'Tcoag reagent label records',exact:true});
+  const malaysia=page.getByRole('region',{name:'Tcoag registration scope in Malaysia',exact:true});
+  await page.goto('/#/products?q=T1202&country=US');
+  await expect(us.getByRole('article')).toHaveCount(1);
+  const outward=us.getByRole('link',{name:'Compare model code T1202 in the Malaysian register'});
+  await outward.press('Enter');
+  await expect(page).toHaveURL(/q=T1202&country=MY$/);
+  await expect(us).toHaveCount(0);
+  await expect(malaysia).toContainText('T1202 is not listed in this family entry');
+  await malaysia.getByText('Identifiers and original source for the DT100 system',{exact:true}).press('Enter');
+  await expect(malaysia.getByRole('link',{name:'Page 2, row 11'})).toBeVisible();
+  const inward=malaysia.getByRole('link',{name:'Compare U.S. label for T1202',exact:true});
+  await expect(inward).toHaveAttribute('href',/#\/products\?q=05391521420305&country=US$/);
+  await inward.press('Enter');
+  await expect(page).toHaveURL(/q=05391521420305&country=US$/);
+  await expect(us).toContainText('Explicitly null in the original record');
+  await expect(malaysia).toHaveCount(0);
+  await page.goBack();
+  await expect(malaysia).toBeVisible();
+  await page.goBack();
+  await expect(outward).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  await page.goto('/#/products?q=T1212&country=MY');
+  await expect(malaysia.getByRole('link',{name:/Compare U.S. label/})).toHaveCount(0);
+  expect(outside).toEqual([]);
+});
