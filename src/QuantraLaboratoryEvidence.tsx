@@ -1,8 +1,8 @@
 import type {Route} from './model';
 import {selectQuantraLabEvidence} from './quantra-laboratory-evidence';
 
-const types={scope:'Published laboratory scope','reported-use':'Hospital-reported use and separate scope','withdrawn-study':'Withdrawn study · no participants'} as const;
-const countries={FR:'France',EE:'Estonia',GB:'United Kingdom'} as const;
+const types={scope:'Published laboratory scope','reported-use':'Hospital-reported use and separate scope','withdrawn-study':'Withdrawn study · no participants','published-study':'Published study'} as const;
+const countries={FR:'France',EE:'Estonia',GB:'United Kingdom',CH:'Switzerland',US:'United States'} as const;
 const dateFormat=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'});
 const monthFormat=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',month:'long',year:'numeric'});
 function EvidenceDate({value}:{value:string}){
@@ -17,7 +17,7 @@ export function QuantraLaboratoryEvidence({route}:{route:Route}){
  return <section className="ledger" aria-labelledby="quantra-laboratory-evidence-title">
   <p className="kicker">QUANTRA · SUPPORTING PRODUCT EVIDENCE</p>
   <h2 id="quantra-laboratory-evidence-title">Quantra laboratory and study evidence</h2>
-  <p>A listed method, a hospital report of use and a proposed study answer different questions. None of these records verifies a purchase, shipment or Stago-operated facility. They are separate from published findings and downloads.</p>
+  <p>A laboratory scope, a hospital use report, a published study and a withdrawn study answer different questions. None of these records verifies a purchase, shipment or Stago-operated facility. They are separate from published findings and downloads.</p>
   <div className="catalogue-reader">
   {rows.map(row=><article key={row.id} aria-label={row.title}>
    <p className="kicker">{countries[row.country]} · {types[row.kind]}</p>

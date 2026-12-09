@@ -9,9 +9,9 @@ for(const width of [320,1440])test('Quantra supporting records stay distinct and
  });
  const panel=page.getByRole('region',{name:'Quantra laboratory and study evidence',exact:true});
  await page.goto('/#/products?q=Quantra');
- await expect(panel.getByRole('article')).toHaveCount(5);
+ await expect(panel.getByRole('article')).toHaveCount(7);
  const jurisdiction=page.getByRole('search').getByLabel('Evidence jurisdiction');
- for(const code of ['FR','EE','GB'])await expect(jurisdiction.locator('option[value='+code+']')).toHaveCount(1);
+ for(const code of ['FR','EE','GB','CH','US'])await expect(jurisdiction.locator('option[value='+code+']')).toHaveCount(1);
  await jurisdiction.selectOption('FR');
  await expect(panel.getByRole('article')).toHaveCount(3);
  const villejuif=panel.getByRole('article',{name:'Villejuif · Gustave Roussy laboratory'});
@@ -33,7 +33,23 @@ for(const width of [320,1440])test('Quantra supporting records stay distinct and
  await expect(panel.getByRole('article')).toHaveCount(1);
  await expect(panel).toContainText('withdrawn with zero participants');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
- await page.goto('/#/products?country=US&q=Quantra');
+ await page.goto('/#/products?country=CH&q=QPlus');
+ await expect(panel.getByRole('article')).toHaveCount(1);
+ await expect(panel).toContainText(/at no charge/);
+ await expect(panel).toContainText(/38 participants enrolled/);
+ await expect(panel).toContainText(/registry reports 35 participants/);
+ const zurich=panel.getByRole('article',{name:'Zürich · Klinik Im Park QPlus study'});
+ await zurich.getByText('Dates and sources: Zürich · Klinik Im Park QPlus study',{exact:true}).press('Enter');
+ await expect(zurich.getByRole('link',{name:/funding disclosure/})).toHaveAttribute('href',/01469-5\.pdf#page=11$/);
+ await page.goto('/#/products?country=US&q=NCT03152461');
+ await expect(panel.getByRole('article')).toHaveCount(1);
+ await expect(panel).toContainText(/302 consented, 25 who did not complete and 277 eligible/);
+ await expect(panel).not.toContainText(/at no charge/);
+ const usa=panel.getByRole('article',{name:'United States · four-site QPlus FDA study'});
+ await usa.getByText('Dates and sources: United States · four-site QPlus FDA study',{exact:true}).press('Enter');
+ await expect(usa.getByRole('link',{name:/FDA DEN180017 decision record/})).toHaveAttribute('href','https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/denovo.cfm?id=DEN180017');
+
+ await page.goto('/#/products?country=CH&q=QStat');
  await expect(panel).toHaveCount(0);
  await page.goBack();
  await expect(panel).toBeVisible();

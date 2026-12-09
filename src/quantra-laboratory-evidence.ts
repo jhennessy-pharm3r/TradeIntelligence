@@ -1,9 +1,10 @@
 import type {Route} from './model.ts';
+import fdaDeNovo from '../lanes/d-i-fda-den180017-reader/runtime.json' with {type:'json'};
 
 type EvidenceDate = {label:string; value:string};
 type Source = {label:string; url:string};
 type LabEvidence = {
- id:string; country:'FR'|'EE'|'GB'; title:string; kind:'scope'|'reported-use'|'withdrawn-study';
+ id:string; country:'FR'|'EE'|'GB'|'CH'|'US'; title:string; kind:'scope'|'reported-use'|'withdrawn-study'|'published-study';
  observation:string; boundary:string; dates:EvidenceDate[]; sources:Source[]; terms:string[];
 };
 
@@ -47,6 +48,25 @@ export const quantraLabEvidence:ReadonlyArray<LabEvidence>=[
    {label:'Health Research Authority · IRAS 256865 / REC 20/LO/0695',url:'https://www.hra.nhs.uk/planning-and-improving-research/application-summaries/research-summaries/point-of-care-coagulation-monitoring-in-liver-transplantation/'},
    {label:'ClinicalTrials.gov · NCT04274699',url:'https://clinicaltrials.gov/study/NCT04274699'},
   ],terms:['cambridge','nct04274699','256865','20/lo/0695']},
+ {id:'ch-nct04210830',country:'CH',title:'Zürich · Klinik Im Park QPlus study',kind:'published-study',
+  observation:'The authors report that HemoSonics LLC supplied Quantra equipment and QPlus cartridges at no charge for this study and partly funded a study nurse. The paper and trial registry name one study site: Klinik Im Park, Zürich.',
+  boundary:'The paper reports 38 participants enrolled, one withdrawal and 72 pairs of measurements. The registry reports 35 participants and different study dates. These are separate source figures, not cartridge quantities. No purchase, installed base, shipment origin or current use is verified.',
+  dates:[{label:'Study start recorded in the registry',value:'2018-11-01'},{label:'Paper’s collection period started',value:'2018-12-15'},{label:'Primary completion recorded in the registry',value:'2019-10-03'},{label:'Paper’s collection period ended',value:'2019-10-30'},{label:'Trial registry first posted',value:'2019-12-26'},{label:'Study paper published',value:'2021-10-28'}],
+  sources:[
+   {label:'Baulig et al., BMC Anesthesiology · methods, page 2 (CC BY 4.0)',url:'https://link.springer.com/content/pdf/10.1186/s12871-021-01469-5.pdf#page=2'},
+   {label:'Baulig et al. · funding disclosure, page 11 (CC BY 4.0)',url:'https://link.springer.com/content/pdf/10.1186/s12871-021-01469-5.pdf#page=11'},
+   {label:'ClinicalTrials.gov · NCT04210830',url:'https://clinicaltrials.gov/study/NCT04210830'},
+  ],terms:['zurich','klinik im park','nct04210830','2018-01799','10.1186/s12871-021-01469-5','qplus','quantra qplus']},
+ {id:'us-nct03152461',country:'US',title:'United States · four-site QPlus FDA study',kind:'published-study',
+  observation:'The FDA decision summary identifies one QPlus study at the University of Virginia, Duke University Medical Center, the Medical University of South Carolina and the University of Maryland. The trial registry gives the corresponding four locations and names HemoSonics LLC as lead sponsor.',
+  boundary:'The FDA reports 302 consented, 25 who did not complete and 277 eligible. The registry records 302 enrolled; the article describes its 277-subject cohort. These are not separate studies or equipment counts. The sources do not verify purchases, equipment placement today, or shipments.',
+  dates:[{label:'Actual study start in the registry',value:'2017-05-23'},{label:'Actual primary completion in the registry',value:'2018-02-09'}],
+  sources:[
+   {label:'FDA DEN180017 decision record · study located in review, page 17',url:fdaDeNovo.source.url},
+   {label:'ClinicalTrials.gov · NCT03152461',url:'https://clinicaltrials.gov/study/NCT03152461'},
+   {label:'Anesthesia & Analgesia · published cohort',url:'https://doi.org/10.1213/ANE.0000000000004659'},
+  ],terms:['nct03152461','den180017','10.1213/ane.0000000000004659','qplus','quantra qplus','duke university medical center','university of virginia','medical university of south carolina','university of maryland']},
+
 ];
 
 const normalize=(text:string)=>text.normalize('NFD').replace(/\p{Diacritic}/gu,'').trim().toLowerCase();
