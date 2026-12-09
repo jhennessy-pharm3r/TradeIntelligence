@@ -25,6 +25,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 ## Latest verified public demo
 
+[STA Workcell Max source comparison #607](docs/lanes/j-i-sta-workcell-separate-scopes-release-2026-12-09.md) is verified live. California design approvals, French lab reporting and Brazil’s cancellation remain separate.
+
 [Six FDA refusal archive snapshots #606](docs/lanes/g-i-us-fda-six-refusal-archives-release-2026-12-09.md) is verified live. The recovered years and rolling update stay separate from earlier pinned counts and shipment data.
 
 [QStat FDA and applicant source comparison #605](docs/lanes/j-us-qstat-cohorts-release-2026-12-09.md) is verified live. One FDA decision, separate reported comparison results and no inferred shared cohort.
