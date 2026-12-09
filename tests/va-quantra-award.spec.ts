@@ -14,6 +14,15 @@ for(const width of [320,1440]){
   await expect(card.getByText(/Administrative change.*P00001.*No new funds committed/)).toBeVisible();
   await expect(card.getByText(/First option exercised.*P00002/)).toBeVisible();
   await expect(card.getByRole('link')).toHaveCount(2);
+  await expect(card).toContainText('USAspending lists Durham, North Carolina');
+  const use=card.getByText('What the VA reported about where Quantra was used',{exact:true});
+  await use.press('Enter');await expect(use).toBeFocused();
+  await expect(card).toContainText('historical use reported by the VA');
+  await expect(card).toContainText('VA-owned Quantra analyzer');
+  await expect(card).toContainText('whether the analyzer is still in use');
+  await expect(card.getByRole('link',{name:/VA statement of work/})).toHaveAttribute('href',/4236f9f5b40b4985a33bf47181ce4442\/download$/);
+  await expect(card.getByRole('link',{name:/VA sole-source justification/})).toHaveAttribute('href',/f0a77a47b36a42cea04c42a4c57399b5\/download#page=1$/);
+
   await page.goto('/#/products?q=Quantra&country=US');
   await expect(card).toHaveCount(1);
   await expect(page.getByRole('region',{name:/Cook County: Quantra/})).toHaveCount(1);
