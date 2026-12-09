@@ -25,6 +25,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 ## Latest verified public demo
 
+[BioCytex insert-page audit #616](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/616) is retained on main (ad065cac, [Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48254160787)). Fifteen original fingerprints and 117 candidate page locators passed offline replay. No product, material composition or regulatory claim was admitted to the demo.
+
 [Tcoag Malaysia–U.S. exact printed-code navigation #615](docs/lanes/j-i-tcoag-malaysia-us-exact-crosslinks-release-2026-12-09.md) is verified live. The T1202 comparison connects source records without equating registrations or packs.
 
 [Workcell exact Anvisa cancellation navigation #614](docs/lanes/j-i-sta-workcell-single-cancellation-release-2026-12-09.md) is verified live. The exact Brazilian decision has one link and a keyboard-accessible jump.
