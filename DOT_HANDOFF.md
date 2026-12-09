@@ -25,6 +25,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 ## Latest verified public demo
 
+[QPlus pediatric registry comparison #612](docs/lanes/j-s-us-qplus-pediatric-registry-release-2026-12-09.md) is verified live. One earlier terminated study stays separate from two later plans.
+
 [Brazil–Malaysia STic Expert HIT comparison #611](docs/lanes/j-i-stic-hit-brazil-malaysia-release-2026-12-09.md) is verified live. Brazil’s single record stays separate from Malaysia’s family and control.
 
 [QStat obstetric registry comparison #610](docs/lanes/j-s-us-qstat-obstetric-registry-release-2026-12-09.md) is verified live. Three registered research scopes stay separate from the FDA decision.

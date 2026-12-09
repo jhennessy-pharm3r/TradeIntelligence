@@ -2,6 +2,7 @@
 
 ## December 9 UTC — Current public demo and release queue
 
+- [QPlus pediatric registry comparison #612](docs/lanes/j-s-us-qplus-pediatric-registry-release-2026-12-09.md) is verified live. One earlier terminated study stays separate from two later plans.
 - [Brazil–Malaysia STic Expert HIT comparison #611](docs/lanes/j-i-stic-hit-brazil-malaysia-release-2026-12-09.md) is verified live. Brazil’s single record stays separate from Malaysia’s family and control.
 - [QStat obstetric registry comparison #610](docs/lanes/j-s-us-qstat-obstetric-registry-release-2026-12-09.md) is verified live. Three registered research scopes stay separate from the FDA decision.
 - [Malaysia Tcoag registration comparison #609](docs/lanes/j-i-tcoag-malaysia-system-family-release-2026-12-09.md) is verified live. One archived system and one later family remain separate.
@@ -21,7 +22,7 @@
 - [Spanish hospital contracts #574](docs/lanes/j-i-spain-hospital-contracts-release-2026-12-08.md) is verified live. Madrid's extension belongs to its original lot. Aranda's contract distinguishes equipment rental from supplies. Neither proves delivery, installation, payment or import.
 - [Brazil registry expansion #570](docs/lanes/j-i-brazil-other-holder-register-release-2026-12-08.md) shows 62 additional registration IDs in the pinned Stago Brasil holder snapshot, supported by 72 original CSV rows and separate from 11 instrument IDs. Multiple or blank manufacturer rows remain separate and counts/exports are unchanged. These are not verified imports or current authorizations.
 - [Evidence keyboard fix #576](docs/lanes/j-i-evidence-keyboard-pagination-release-2026-12-08.md) preserves page and returns focus to the exact source row. [sthemO context #569](docs/lanes/j-i-sthemo-awards-framework-release-2026-12-08.md) keeps the Duke awards, UniHA framework and IKEM contract distinct.
-- Next: The QPlus pediatric registry reader is next for separate runtime review. The Workcell source-navigation refinement and verified Tcoag links are tested follow-ons. Do not merge superseded or duplicate source-only entries.
+- Next: The qLabs FIB Malaysia and dated Australia–New Zealand comparison is next for separate review. The Australian ARTG summaries remain outside the runtime. The Workcell source-navigation refinement and exact Tcoag links are separately tested follow-ons.
 - Detailed Luxembourg ownership rosters and Indian tribunal material remain outside the demo and commercial data pending reuse clearance. [Issue #1](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1) stays open. Final client approval is separate.
 
 The sections below are historical checkpoints. Use the latest receipts above for the current release state.
