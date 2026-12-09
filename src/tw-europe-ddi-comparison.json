@@ -1,0 +1,110 @@
+{
+  "manufacturerReference": "RC-25-0050",
+  "ref": "00662",
+  "udiDi": "03607450006629",
+  "taiwanNotice": "50785",
+  "sources": [
+    {
+      "country": "Switzerland",
+      "date": "2026-01-30",
+      "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20260130_20/documents/2#page=3",
+      "page": 3
+    },
+    {
+      "country": "Denmark",
+      "date": "2026-01-30",
+      "url": "https://laegemiddelstyrelsen.dk/da/udstyr/sikkerhedsmeddelelser/2026/02/diagnostica-stago-informerer-om-sikker-og-korrekt-brug-af-sta-liatest-ddi-plus-ivdr-class-c/~/media/E2A709A30F7A4D18B88FDA6F9F3F5D0A.ashx#page=3",
+      "page": 3
+    }
+  ],
+  "lots": [
+    {
+      "lot": "272627",
+      "production": "250212",
+      "expiry": "260430",
+      "listedInTaiwan2026": false
+    },
+    {
+      "lot": "272742",
+      "production": "250225",
+      "expiry": "260531",
+      "listedInTaiwan2026": true
+    },
+    {
+      "lot": "273170",
+      "production": "250402",
+      "expiry": "260731",
+      "listedInTaiwan2026": false
+    },
+    {
+      "lot": "273171",
+      "production": "250401",
+      "expiry": "260731",
+      "listedInTaiwan2026": false
+    },
+    {
+      "lot": "273230",
+      "production": "250415",
+      "expiry": "260731",
+      "listedInTaiwan2026": true
+    },
+    {
+      "lot": "273468",
+      "production": "250513",
+      "expiry": "260831",
+      "listedInTaiwan2026": false
+    },
+    {
+      "lot": "273518",
+      "production": "250521",
+      "expiry": "260831",
+      "listedInTaiwan2026": false
+    },
+    {
+      "lot": "273711",
+      "production": "250624",
+      "expiry": "260930",
+      "listedInTaiwan2026": false
+    },
+    {
+      "lot": "274217",
+      "production": "251001",
+      "expiry": "270131",
+      "listedInTaiwan2026": false
+    }
+  ],
+  "brazil": {
+    "alertUrl": "https://consultas.anvisa.gov.br/#/alertas-sanitarios/5172?numeroAlerta=5172",
+    "published": "2026-03-12",
+    "received": "2026-02-19",
+    "registration": "80102511286",
+    "holder": "VR Medical Importadora e Distribuidora de Produtos Médicos Ltda",
+    "manufacturer": "Diagnostica Stago S.A.S.",
+    "reportedRegions": [
+      "Bahia",
+      "Ceará",
+      "Distrito Federal",
+      "Goiás",
+      "Mato Grosso",
+      "Minas Gerais",
+      "Paraíba",
+      "Paraná",
+      "Pernambuco",
+      "Rio de Janeiro",
+      "Rio Grande do Sul",
+      "Santa Catarina",
+      "São Paulo",
+      "Sergipe"
+    ],
+    "broadLetterAppendixLots": 9,
+    "alert": "5172",
+    "attachmentLots": [
+      "272627",
+      "272742",
+      "273170"
+    ],
+    "sharedTaiwanLots": [
+      "272742"
+    ]
+  }
+}
