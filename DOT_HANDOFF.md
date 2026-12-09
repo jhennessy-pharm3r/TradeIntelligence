@@ -27,6 +27,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 [BioCytex insert-page audit #616](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/616) is retained on main (ad065cac, [Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48254160787)). Fifteen original fingerprints and 117 candidate page locators passed offline replay. No product, material composition or regulatory claim was admitted to the demo.
 
+[Historical Yavapai Quantra QPlus use #634](docs/lanes/j-us-yavapai-qplus-use-release-2026-12-09.md) is verified live. One published retrospective report describes past use and keeps registry dates separate.
+
 [Stanford Quantra QPlus research pilot #633](docs/lanes/j-us-qplus-stanford-pilot-release-2026-12-09.md) is verified live. One completed study with separate registry and publication counts; not clinical use or pediatric clearance.
 
 [French public procurement records for Diagnostica Stago #632](docs/lanes/j-i-fr-stago-decp-award-scope-release-2026-12-09.md) is verified live. 61 newer and 18 earlier buyer-and-contract keys stay separate.
