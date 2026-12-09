@@ -1,0 +1,51 @@
+{
+  "captured": "2026-12-09",
+  "studyIds": [
+    "NCT04210830",
+    "NCT03152461"
+  ],
+  "originals": {
+    "publisher.pdf": {
+      "url": "https://link.springer.com/content/pdf/10.1186/s12871-021-01469-5.pdf",
+      "sha256": "6f2bed6146d63d5671198667b0ab9144bed190398dfa1b193a3125a258c0d5c4",
+      "bytes": 1226561,
+      "scope": "CC BY 4.0; factual paraphrase only",
+      "locator": "Methods page 2; Results page 4; Funding page 11"
+    },
+    "publisher.html": {
+      "url": "https://link.springer.com/article/10.1186/s12871-021-01469-5",
+      "sha256": "6ede331d8686fb5eb23450f3534af7133791bc5ca6afe01e53883265f6fdff85",
+      "bytes": 378257,
+      "scope": "CC BY 4.0; factual paraphrase only",
+      "locator": "Trial registration; Methods; Results; Funding; Rights and permissions"
+    },
+    "clinicaltrials-NCT04210830.json": {
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT04210830",
+      "sha256": "dbdac5f97760a1f2d6eb9392d19e114257857984d8c4a5b30135aac8b848a317",
+      "bytes": 7823,
+      "scope": "U.S. official public registry; administrative fields only",
+      "locator": "Location, sponsor, dates and actual count"
+    },
+    "fda-DEN180017.pdf": {
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/reviews/DEN180017.pdf",
+      "sha256": "8118a79ac0e63673f85d001735c736785089533be39500e8164c5cc7250a8cd1",
+      "bytes": 3585312,
+      "scope": "FDA public review; original not redistributed",
+      "locator": "Page 17 clinical supportive data, sites and patient-set disposition"
+    },
+    "clinicaltrials-NCT03152461.json": {
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT03152461",
+      "sha256": "9b5a7d36afd86d38b1f7ec48de71012cc843e7629c4779d1695ffc0cbdcc4330",
+      "bytes": 6798,
+      "scope": "U.S. official public registry; administrative fields only",
+      "locator": "Locations, lead sponsor, dates and actual count"
+    },
+    "us-publisher-4659.html": {
+      "url": "https://doi.org/10.1213/ANE.0000000000004659",
+      "sha256": "39d30577e995b3e023cac8982c8bb5b0018c9970698bf0d89e0a6e1f9bb28122",
+      "bytes": 220927,
+      "scope": "Publisher record; rights to full article not assumed; factual paraphrase only",
+      "locator": "Methods cites NCT03152461 and four sites; reports 277-subject cohort"
+    }
+  }
+}
