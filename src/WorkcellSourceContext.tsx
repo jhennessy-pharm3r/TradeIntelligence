@@ -1,10 +1,14 @@
 import {routeHref,type Route} from './model';
 import {selectWorkcellSourceContext,workcellContext as a} from './workcell-source-context';
+import {anvisaNotificationHistory,anvisaWorkcellCancellation,selectBrazilNotificationHistory} from './brazil-anvisa-notification-history';
+const date=new Intl.DateTimeFormat('en-GB',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'});
 
 export function WorkcellSourceContext({route,href=routeHref}:{route:Route;href?:(r:Route)=>string}){
  const view=selectWorkcellSourceContext(route);
  if(!view)return null;
  const other=route.page==='products'?'regulation':'products';
+ const hasExistingBrazilRecord=selectBrazilNotificationHistory(route).some(row=>row.id===anvisaWorkcellCancellation.id);
+ const decision=anvisaNotificationHistory.decisions[anvisaWorkcellCancellation.kind];
  return <section className="ledger" aria-labelledby="workcell-source-context">
    <p className="kicker">SUPPORTING SOURCE RECORDS · NOT A PRODUCT OR SHIPMENT COUNT</p>
    <h2 id="workcell-source-context">STA Workcell Max: separate records by country</h2>
@@ -22,7 +26,9 @@ export function WorkcellSourceContext({route,href=routeHref}:{route:Route;href?:
    {view.br&&<article aria-labelledby="workcell-br-catalogue">
      <h3 id="workcell-br-catalogue">Brazil: a catalogue string is not the regulator's identifier</h3>
      <p>The December 2025 Stago catalogue prints {a.brCatalogueAsPrinted}, with a different digit count from AnvisaLegis ID {a.brExactDecisionId}. Do not treat those strings as equivalent or the catalogue as proof of current authorization. <a href={a.brCatalogue} target="_blank" rel="noreferrer">Brazil catalogue, page 10 (new tab)</a></p>
-     <p><a href={a.brDecision} target="_blank" rel="noreferrer">Official AnvisaLegis decision RE 3.537/2025 (new tab)</a>. The exact ID was cancelled at the company's request effective 15 September 2025. That does not establish a recall or what kind of registration the original record used.</p>
+     {hasExistingBrazilRecord
+       ?<p>The decision is shown once in the Brazilian cancellation history. <button type="button" onClick={()=>document.getElementById('br-historical-'+anvisaWorkcellCancellation.id)?.focus()}>Go to the exact cancellation record</button></p>
+       :<p><a href={a.brDecision} target="_blank" rel="noreferrer">Official AnvisaLegis decision {decision.name} (new tab)</a>. The exact ID was cancelled at the company's request effective <time dateTime={decision.effective}>{date.format(new Date(decision.effective+'T00:00:00Z'))}</time>. That does not establish a recall or what kind of registration the original record used.</p>}
    </article>}
    <p><a href={href({...route,page:other})}>View this context in {other==='products'?'Product 360':'Regulatory Exposure'}</a></p>
  </section>;

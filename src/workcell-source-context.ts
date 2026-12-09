@@ -1,4 +1,5 @@
 import type {Route} from './model.ts';
+import {anvisaNotificationHistory,anvisaWorkcellCancellation} from './brazil-anvisa-notification-history.ts';
 
 export const workcellContext={
  california:[
@@ -15,8 +16,8 @@ export const workcellContext={
  cofrac:'https://tools.cofrac.fr/annexes/pdet0/8-3436_pds.pdf#page=18',
  reportedTracks:1,reportedAnalyzers:2,
  brCatalogue:'https://www.stago-br.com/sites/stago_br/files/2025-12/CATALOGO%202024_rev5_Dezembro2025.pdf#page=10',
- brCatalogueAsPrinted:'814576000331',brExactDecisionId:'81457600031',
- brDecision:'https://anvisalegis.datalegis.net/action/ActionDatalegis.php?acao=abrirTextoAto&cod_menu=8499&cod_modulo=293&link=S&numeroAto=00003537&orgao=RE%2FGGTPS%2FANVISA%2FMS&seqAto=000&tipo=RES&valorAno=2025',
+ brCatalogueAsPrinted:'814576000331',brExactDecisionId:anvisaWorkcellCancellation.id,
+ brDecision:anvisaNotificationHistory.decisions[anvisaWorkcellCancellation.kind].href,
 } as const;
 const normalize=(value:string)=>value.trim().replace(/\s+/g,' ').toUpperCase();
 export function selectWorkcellSourceContext(route:Route){

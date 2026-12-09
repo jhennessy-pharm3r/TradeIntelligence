@@ -14,7 +14,7 @@ export function BrazilNotificationHistory({route,href=routeHref}:{route:Route;hr
     {rows.map(r=>{
       const decision=audit.decisions[r.kind];
       return <article key={r.id} aria-labelledby={'br-historical-'+r.id}>
-        <h3 id={'br-historical-'+r.id}>{r.label} · {r.id}</h3>
+        <h3 id={'br-historical-'+r.id} tabIndex={-1}>{r.label} · {r.id}</h3>
         <p>Holder: {audit.holder} ({audit.holderId}). Process {r.process}. Decision {decision.name}, issued <time dateTime={decision.issued}>{date(decision.issued)}</time> and effective <time dateTime={decision.effective}>{date(decision.effective)}</time>.</p>
         {r.kind==='maintenance'?<p>Anvisa removed the notification under a rule change for products used only to service or maintain diagnostic instruments. Anvisa said the batch did not concern quality problems.</p>
           :<p>Anvisa canceled this entry at the company’s request (petition {r.petition}). The decision does not say why, or whether the original entry was a registration or a notification.</p>}
