@@ -25,6 +25,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 ## Latest verified public demo
 
+[QStat obstetric registry comparison #610](docs/lanes/j-s-us-qstat-obstetric-registry-release-2026-12-09.md) is verified live. Three registered research scopes stay separate from the FDA decision.
+
 [Malaysia Tcoag registration comparison #609](docs/lanes/j-i-tcoag-malaysia-system-family-release-2026-12-09.md) is verified live. One archived system and one later family remain separate.
 
 [Destiny Max reagent name comparison #608](docs/lanes/j-i-sta-destiny-max-reagent-name-overlap-release-2026-12-09.md) is verified live. Seven commercial names match; product identities and regulatory decisions stay separate.

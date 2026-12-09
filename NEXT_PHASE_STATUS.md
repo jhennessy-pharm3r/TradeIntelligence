@@ -2,6 +2,7 @@
 
 ## December 9 UTC — Current public demo and release queue
 
+- [QStat obstetric registry comparison #610](docs/lanes/j-s-us-qstat-obstetric-registry-release-2026-12-09.md) is verified live. Three registered research scopes stay separate from the FDA decision.
 - [Malaysia Tcoag registration comparison #609](docs/lanes/j-i-tcoag-malaysia-system-family-release-2026-12-09.md) is verified live. One archived system and one later family remain separate.
 - [Destiny Max reagent name comparison #608](docs/lanes/j-i-sta-destiny-max-reagent-name-overlap-release-2026-12-09.md) is verified live. Seven commercial names match; product identities and regulatory decisions stay separate.
 - [STA Workcell Max source comparison #607](docs/lanes/j-i-sta-workcell-separate-scopes-release-2026-12-09.md) is verified live. California design approvals, French lab reporting and Brazil’s cancellation remain separate.
@@ -19,7 +20,7 @@
 - [Spanish hospital contracts #574](docs/lanes/j-i-spain-hospital-contracts-release-2026-12-08.md) is verified live. Madrid's extension belongs to its original lot. Aranda's contract distinguishes equipment rental from supplies. Neither proves delivery, installation, payment or import.
 - [Brazil registry expansion #570](docs/lanes/j-i-brazil-other-holder-register-release-2026-12-08.md) shows 62 additional registration IDs in the pinned Stago Brasil holder snapshot, supported by 72 original CSV rows and separate from 11 instrument IDs. Multiple or blank manufacturer rows remain separate and counts/exports are unchanged. These are not verified imports or current authorizations.
 - [Evidence keyboard fix #576](docs/lanes/j-i-evidence-keyboard-pagination-release-2026-12-08.md) preserves page and returns focus to the exact source row. [sthemO context #569](docs/lanes/j-i-sthemo-awards-framework-release-2026-12-08.md) keeps the Duke awards, UniHA framework and IKEM contract distinct.
-- Next: The QStat obstetric registry comparison is next for separate runtime checks. The Brazil–Malaysia STic Expert HIT and QPlus study readers are locally verified follow-ons, not public releases. Do not merge superseded source-only or duplicate entries.
+- Next: The Brazil–Malaysia STic Expert HIT comparison is next for separate runtime review. The QPlus pediatric study reader and targeted Workcell evidence-navigation improvement are locally tested follow-ons. Do not merge superseded or duplicate source-only entries.
 - Detailed Luxembourg ownership rosters and Indian tribunal material remain outside the demo and commercial data pending reuse clearance. [Issue #1](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1) stays open. Final client approval is separate.
 
 The sections below are historical checkpoints. Use the latest receipts above for the current release state.
