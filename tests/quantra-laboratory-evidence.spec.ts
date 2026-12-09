@@ -9,11 +9,11 @@ for(const width of [320,1440])test('Quantra supporting records stay distinct and
  });
  const panel=page.getByRole('region',{name:'Quantra laboratory and study evidence',exact:true});
  await page.goto('/#/products?q=Quantra');
- await expect(panel.getByRole('article')).toHaveCount(9);
+ await expect(panel.getByRole('article')).toHaveCount(11);
  const jurisdiction=page.getByRole('search').getByLabel('Evidence jurisdiction');
  for(const code of ['FR','EE','GB','CH','US'])await expect(jurisdiction.locator('option[value='+code+']')).toHaveCount(1);
  await jurisdiction.selectOption('FR');
- await expect(panel.getByRole('article')).toHaveCount(4);
+ await expect(panel.getByRole('article')).toHaveCount(6);
  const villejuif=panel.getByRole('article',{name:'Villejuif · Gustave Roussy laboratory'});
  const summary=villejuif.getByText('Dates and sources: Villejuif · Gustave Roussy laboratory',{exact:true});
  await summary.press('Enter');
@@ -76,4 +76,25 @@ for(const width of [320,1440])test('Yavapai report separates clinical use and st
  await page.goto('/#/products?country=CH&q=NCT05501730');await expect(item).toHaveCount(0);
  await page.goBack();await expect(item).toBeVisible();
  expect(outbound).toEqual([]);
+});
+
+for(const width of [320,1440])test('Réunion program count and published QPlus study stay separate at '+width,async({page,baseURL})=>{
+ await page.setViewportSize({width,height:900});
+ const outbound:string[]=[];page.on('pageerror',e=>outbound.push(e.message));
+ await page.route('**/*',r=>new URL(r.request().url()).origin===new URL(baseURL!).origin?r.continue():(outbound.push(r.request().url()),r.abort()));
+ const panel=page.getByRole('region',{name:'Quantra laboratory and study evidence',exact:true});
+ const program=panel.getByRole('article',{name:/^Réunion/}), research=panel.getByRole('article',{name:/^Saint-Denis/});
+ await page.goto('/#/products?country=FR&q=R%C3%A9union');
+ await expect(panel.getByRole('article')).toHaveCount(2);
+ await expect(program).toContainText(/four Quantra analyzers.*does not allocate analyzers to any campus/);
+ await expect(research).toContainText(/100 participants.*not an additional analyzer count/);
+ const fold=program.locator('summary'); await fold.press('Enter'); await expect(fold).toBeFocused();
+ await expect(program.getByRole('link',{name:/notice 89030/})).toHaveAttribute('href','https://chu-reunion-nord.mstaff.co/offer/89030');
+ await research.locator('summary').press('Enter');
+ await expect(research.getByRole('link',{name:/PubMed 42613202/})).toHaveAttribute('href','https://pubmed.ncbi.nlm.nih.gov/42613202/');
+ await expect(panel).not.toContainText(/NCT06585930|framework|cartridges were provided/);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ await page.goto('/#/products?country=FR&q=QPlus');await expect(program).toHaveCount(0);await expect(research).toBeVisible();
+ await page.goto('/#/products?country=US&q=Réunion');await expect(panel).toHaveCount(0);
+ await page.goBack();await expect(research).toBeVisible();expect(outbound).toEqual([]);
 });

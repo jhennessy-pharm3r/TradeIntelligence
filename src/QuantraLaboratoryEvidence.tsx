@@ -1,7 +1,7 @@
 import type {Route} from './model';
 import {selectQuantraLabEvidence,type LabEvidence} from './quantra-laboratory-evidence';
 
-const types={scope:'Published laboratory scope','reported-use':'Hospital-reported use and separate scope','withdrawn-study':'Withdrawn study · no participants','published-study':'Published study'} as const;
+const types={scope:'Published laboratory scope','reported-use':'Hospital-reported use and separate scope','reported-program':'Hospital-reported program count','withdrawn-study':'Withdrawn study · no participants','published-study':'Published study'} as const;
 const countries={FR:'France',EE:'Estonia',GB:'United Kingdom',CH:'Switzerland',US:'United States'} as const;
 const dateFormat=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'});
 const monthFormat=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',month:'long',year:'numeric'});
@@ -37,5 +37,5 @@ export function QuantraLaboratoryEvidence({route}:{route:Route}){
  return <LaboratoryEvidenceLedger rows={selectQuantraLabEvidence(route)}
   id="quantra-laboratory-evidence-title" kicker="QUANTRA · SUPPORTING PRODUCT EVIDENCE"
   title="Quantra laboratory and study evidence"
-  description="A laboratory scope, a hospital use report, a published study and a withdrawn study answer different questions. None of these records verifies a purchase, shipment or Stago-operated facility. They are separate from published findings and downloads."/>;
+  description="Laboratory scopes, hospital reports, published studies and withdrawn studies answer different questions. None of these records verifies a purchase, shipment or Stago-operated facility. They are separate from published findings and downloads."/>;
 }

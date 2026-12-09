@@ -28,7 +28,7 @@ for(const width of [320,1440])test(`sthemO lab evidence treats site, date and re
  await page.goto('/#/products?country=FR&q=59018');
  await expect(card).toHaveCount(0);
  await page.goto('/#/products?country=FR&q=Quantra');
- await expect(page.getByRole('region',{name:'Quantra laboratory and study evidence',exact:true}).getByRole('article')).toHaveCount(4);
+ await expect(page.getByRole('region',{name:'Quantra laboratory and study evidence',exact:true}).getByRole('article')).toHaveCount(6);
 });
 
 for(const width of [320,1440])test('additional French scopes do not infer equipment models at '+width,async({page,baseURL})=>{
