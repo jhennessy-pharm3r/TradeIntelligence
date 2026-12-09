@@ -1,0 +1,12 @@
+# Brazilian Anvisa cancellation decisions: verified public demo
+
+Verified 2026-12-09 UTC in [Regulatory Exposure](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/regulation?country=BR) and [Product 360](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/products?country=BR&q=81457600031). Four historical entries are shown outside the dated Stago Brasil holder snapshot. Anvisa attributed three decisions to a rule change for products used only to maintain diagnostic equipment. The separate Workcell Max entry was cancelled at the company's request. Anvisa's published decision does not state why the company requested it or establish the original admission regime. The reader does not treat any of these administrative decisions as a device recall, transfer, current availability or shipment.
+
+The exact issuer, publication and decision dates, original AnvisaLegis links and identified company/registration numbers are kept on each entry. The similar VR Medical record is shown as a separate holder/identifier, not an assigned transfer. [Consult the source audit and limits](d-j-i-br-anvisa-notification-cancellations-2026-12-08.md).
+
+- [Reviewed PR #603](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/603), exact source d89ef0542fa470c2e1a092fa655a31e987c0bb73; [main Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48195949587).
+- [Staged build](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48197459335), request 0b730d8176da778b4d6e72b177c99d1c06e1e387; artifact 16235000538 SHA-256 7bd40d1aea690f386aa219091040c70535ff598cf7d823938e6e0ee62b36c533. Staged Atlas archive 16234955739 SHA-256 60e056b13ab14dd4ce00002503ccd1c8bb65e87b3d5350c4d43bbd8fd731cc56 verified four rendered scopes.
+- [Public Pages and hosted Atlas](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48198053219), request 3cf0015bbf8a563e1e4070ab00cd1c9c08cecb4c; served HTTPS root and six assets matched manifest c648895904c41813f69854ce1d293356d1cd56aaa4b1da3badd4d3f29a9befdd.
+- Independent desktop and mobile checks verified exactly four entries, distinct grounds, jurisdiction and exact application link. Atlas artifact 16234398286 SHA-256 3db9be7d92af8e125e0a4935893026d934485b54988f6976f21be8186c7e9bf3 confirmed four rendered scopes without unexpected requests.
+
+No canonical data, export, product-count or map change. Public demo only.
