@@ -25,6 +25,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 ## Latest verified public demo
 
+[Tcoag Malaysia–U.S. exact printed-code navigation #615](docs/lanes/j-i-tcoag-malaysia-us-exact-crosslinks-release-2026-12-09.md) is verified live. The T1202 comparison connects source records without equating registrations or packs.
+
 [Workcell exact Anvisa cancellation navigation #614](docs/lanes/j-i-sta-workcell-single-cancellation-release-2026-12-09.md) is verified live. The exact Brazilian decision has one link and a keyboard-accessible jump.
 
 [qLabs FIB Malaysia and ANZ source comparison #613](docs/lanes/d-j-qlabs-anz-my-source-scope-release-2026-12-09.md) is verified live. Four Malaysian references and five brochure references retain separate market roles.

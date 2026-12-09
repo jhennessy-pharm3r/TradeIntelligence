@@ -2,6 +2,7 @@
 
 ## December 9 UTC — Current public demo and release queue
 
+- [Tcoag Malaysia–U.S. exact printed-code navigation #615](docs/lanes/j-i-tcoag-malaysia-us-exact-crosslinks-release-2026-12-09.md) is verified live. The T1202 comparison connects source records without equating registrations or packs.
 - [Workcell exact Anvisa cancellation navigation #614](docs/lanes/j-i-sta-workcell-single-cancellation-release-2026-12-09.md) is verified live. The exact Brazilian decision has one link and a keyboard-accessible jump.
 - [qLabs FIB Malaysia and ANZ source comparison #613](docs/lanes/d-j-qlabs-anz-my-source-scope-release-2026-12-09.md) is verified live. Four Malaysian references and five brochure references retain separate market roles.
 - [QPlus pediatric registry comparison #612](docs/lanes/j-s-us-qplus-pediatric-registry-release-2026-12-09.md) is verified live. One earlier terminated study stays separate from two later plans.
@@ -24,7 +25,7 @@
 - [Spanish hospital contracts #574](docs/lanes/j-i-spain-hospital-contracts-release-2026-12-08.md) is verified live. Madrid's extension belongs to its original lot. Aranda's contract distinguishes equipment rental from supplies. Neither proves delivery, installation, payment or import.
 - [Brazil registry expansion #570](docs/lanes/j-i-brazil-other-holder-register-release-2026-12-08.md) shows 62 additional registration IDs in the pinned Stago Brasil holder snapshot, supported by 72 original CSV rows and separate from 11 instrument IDs. Multiple or blank manufacturer rows remain separate and counts/exports are unchanged. These are not verified imports or current authorizations.
 - [Evidence keyboard fix #576](docs/lanes/j-i-evidence-keyboard-pagination-release-2026-12-08.md) preserves page and returns focus to the exact source row. [sthemO context #569](docs/lanes/j-i-sthemo-awards-framework-release-2026-12-08.md) keeps the Duke awards, UniHA framework and IKEM contract distinct.
-- Next: The exact-label Tcoag navigation is next for separate review. Rights-held sources remain outside the demo.
+- Next: Continue with separately reviewed source audits and the remaining acceptance gates. Rights-held sources remain outside the demo.
 - Detailed Luxembourg ownership rosters and Indian tribunal material remain outside the demo and commercial data pending reuse clearance. [Issue #1](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1) stays open. Final client approval is separate.
 
 The sections below are historical checkpoints. Use the latest receipts above for the current release state.
