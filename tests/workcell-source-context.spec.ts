@@ -10,6 +10,14 @@ for(const width of [320,1440])test('Workcell roles and three jurisdictions stay 
  await expect(panel.getByRole('article',{name:/France/})).toContainText('connection as planned, not installed');
  await expect(panel.getByRole('article',{name:/Brazil/})).toContainText('814576000331');
  await expect(panel.getByRole('link',{name:/Official AnvisaLegis decision/})).toHaveAttribute('href',/numeroAto=00003537/);
+ await page.goto('/#/products?q=sta+workcell+max&country=BR');
+ await expect(panel).toContainText('814576000331');
+ await expect(page.locator('a[href*="numeroAto=00003537"]')).toHaveCount(1);
+ await panel.getByRole('button',{name:'Go to the exact cancellation record'}).press('Enter');
+ const decision=page.locator('#br-historical-81457600031');
+ await expect(decision).toBeFocused();
+ await expect(page.getByRole('article',{name:/STA Workcell Max · 81457600031/})).toContainText('company’s request');
+ await expect(page).toHaveURL(/country=BR/);
  await page.goto('/#/products?q=OPM-0728&country=US');
  await expect(panel.getByRole('article')).toHaveCount(1);
  await expect(panel).toContainText('Transfer Module');
