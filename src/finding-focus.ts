@@ -4,7 +4,7 @@ import {parseRoute,routeHref,type Route} from './model';
 const stateKey='tradeIntelligenceFindingHistory';
 let nextSequence=0;
 const newEntryId=()=>crypto.randomUUID?.()??Date.now().toString(36)+'-'+(++nextSequence).toString(36);
-type Opener = {from:string; fromEntry:string; to:string; key:string};
+type Opener = {from:string; fromEntry:string; to:string; key:string; heading?:string};
 type FindingEntry = {id:string; opener?:Opener};
 type Pending = {opener:Opener; oldUrl:string; newUrl:string};
 
@@ -69,18 +69,19 @@ export function useFindingFocus(route:Route, detailId:string|undefined, ready:bo
     const to=new URL(anchor.href);
     if(to.origin!==from.origin||to.pathname!==from.pathname||to.search!==from.search||!to.hash.startsWith('#/'))return;
     const target=parseRoute(to.hash);
-    if(!target.record||to.href===from.href)return;
+    const heading=anchor.dataset.findingDestination;
+    if((!target.record&&!heading)||to.href===from.href)return;
     const origin=readFindingEntry()??writeFindingEntry({id:newEntryId()});
     if(!origin)return;
     const sourceRoute=parseRoute(from.hash);
     const opener:Opener={from:routeHref(sourceRoute),fromEntry:origin.id,to:routeHref(target),
-      key:anchor.dataset.findingOpener!};
+      key:anchor.dataset.findingOpener!,heading};
     // A source row can be opened and immediately followed by Back, before
     // its native hashchange dispatches. Bind that exact opener when creating
     // the history entry, as with opt-in disclosures, not after navigation.
     const publishedSourceRow=sourceRoute.page==='evidence'&&target.page==='evidence'&&
       opener.key.startsWith('analytics:source:');
-    if(publishedSourceRow||anchor.closest('details[data-restore-finding-disclosure]')){
+    if(heading||publishedSourceRow||anchor.closest('details[data-restore-finding-disclosure]')){
       try{
         window.history.pushState({[stateKey]:{id:newEntryId(),opener}},'',to.href);
       }catch{
@@ -129,6 +130,13 @@ export function useFindingFocus(route:Route, detailId:string|undefined, ready:bo
     // identifies a return into another open finding.
     if(returning?.from===routeKey&&(returnToList||entry?.id===returning.fromEntry)&&
        focusLink(mainNode.current,returning.key,returning.to,true))return;
+    if(opener?.heading){
+      const heading=document.getElementById(opener.heading);
+      if(heading instanceof HTMLHeadingElement&&mainNode.current?.contains(heading)&&!heading.closest('[inert]')){
+        heading.focus();
+        if(document.activeElement===heading)return;
+      }
+    }
     if(detailId) {
       detailNode.current?.focus();
     } else if(returnToList&&!focusLink(mainNode.current,'finding:'+old.record,routeHref({...route,record:old.record}))) {

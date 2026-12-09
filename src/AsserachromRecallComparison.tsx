@@ -6,7 +6,7 @@ export function AsserachromRecallComparison({route}:{route:Route}){
  if(!comparison)return null;
  return <section className="ledger" aria-labelledby="asserachrom-recall-sources">
   <p className="kicker">PRODUCT SAFETY · SUPPORTING EVIDENCE</p>
-  <h2 id="asserachrom-recall-sources">Asserachrom HPIA: lot {s.lot} across three authorities</h2>
+  <h2 id="asserachrom-recall-sources" tabIndex={-1}>Asserachrom HPIA: lot {s.lot} across three authorities</h2>
   <p>REF {s.ref}. The notices below concern the same lot. They are separate reports, not separate lots or shipment records.</p>
   {comparison.records.map(record=><article key={record.country} className="catalogue-reader" aria-labelledby={'asserachrom-'+record.country}>
    <h3 id={'asserachrom-'+record.country}>{record.name} · {record.reference}</h3>
@@ -16,7 +16,7 @@ export function AsserachromRecallComparison({route}:{route:Route}){
    {record.country==='CA'&&<p>The authority lists December 15, 2025 as the recall date.</p>}
    <p><a href={record.url} target="_blank" rel="noreferrer">Open the {record.name} record (new tab)</a></p>
   </article>)}
-  {route.jurisdiction&&<p><a href={routeHref(asserachromComparisonRoute())}>Compare all three source records</a>.</p>}
+  {route.jurisdiction&&<p><a href={routeHref(asserachromComparisonRoute())} data-finding-opener="asserachrom:country" data-finding-destination="asserachrom-recall-sources">Compare all three source records</a>.</p>}
   <p>This comparison adds no FDA product record and does not verify routes, quantities by country, or current recall status.</p>
  </section>;
 }
