@@ -2,6 +2,7 @@
 
 ## December 9 UTC — Current public demo and release queue
 
+- [Asserachrom HPIA exact lot comparison #621](docs/lanes/j-i-asserachrom-00615-lot-comparison-release-2026-12-09.md) is verified live. Three regulator records refer to one lot; the FDA’s 438 units are an aggregate, not a per-market count.
 - [D-Di Plus Taiwan, Europe, and Brazil lot comparison #619](docs/lanes/g-j-ddi-plus-tw-europe-brazil-comparison-release-2026-12-09.md) is verified live. One of the two Taiwan lots also appears in Brazil’s three-lot attachment. The broader letter and Taiwan’s 600 affected units stay separate.
 - [VA Quantra award and option #618](docs/lanes/j-i-us-va-quantra-award-option-release-2026-12-09.md) is verified live. The case separates $164,600 committed from the $411,500 potential, without claiming payment or a clinical installation.
 - [Cook County Quantra approval and equipment payment #617](docs/lanes/j-i-cook-county-quantra-payment-release-2026-12-09.md) is verified live. The same contract number ties one $79,000 equipment check to the $229,000 approval ceiling without confirming installation or delivery.
@@ -30,7 +31,7 @@
 - [Evidence keyboard fix #576](docs/lanes/j-i-evidence-keyboard-pagination-release-2026-12-08.md) preserves page and returns focus to the exact source row. [sthemO context #569](docs/lanes/j-i-sthemo-awards-framework-release-2026-12-08.md) keeps the Duke awards, UniHA framework and IKEM contract distinct.
 - [BioCytex insert-page audit #616](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/616) is retained on main (ad065cac, [Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48254160787)). Fifteen original fingerprints and 117 candidate page locators passed offline replay. No product, material composition or regulatory claim was admitted to the demo.
 - The current Tcoag build also passed 16 automated keyboard/landmark observations across six workspaces and two source views at 320/1440px. Physical devices, manual assistive technology and uncoached participant testing remain open.
-- Next: Continue with the exact Asserachrom regulator comparison, then remaining acceptance gates. Rights-held sources remain outside the demo.
+- Next: Continue with the remaining acceptance gates and separately verified evidence. Rights-held sources remain outside the demo.
 - Detailed Luxembourg ownership rosters and Indian tribunal material remain outside the demo and commercial data pending reuse clearance. [Issue #1](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1) stays open. Final client approval is separate.
 
 The sections below are historical checkpoints. Use the latest receipts above for the current release state.

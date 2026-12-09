@@ -27,6 +27,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 [BioCytex insert-page audit #616](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/616) is retained on main (ad065cac, [Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48254160787)). Fifteen original fingerprints and 117 candidate page locators passed offline replay. No product, material composition or regulatory claim was admitted to the demo.
 
+[Asserachrom HPIA exact lot comparison #621](docs/lanes/j-i-asserachrom-00615-lot-comparison-release-2026-12-09.md) is verified live. Three regulator records refer to one lot; the FDA’s 438 units are an aggregate, not a per-market count.
+
 [D-Di Plus Taiwan, Europe, and Brazil lot comparison #619](docs/lanes/g-j-ddi-plus-tw-europe-brazil-comparison-release-2026-12-09.md) is verified live. One of the two Taiwan lots also appears in Brazil’s three-lot attachment. The broader letter and Taiwan’s 600 affected units stay separate.
 
 [VA Quantra award and option #618](docs/lanes/j-i-us-va-quantra-award-option-release-2026-12-09.md) is verified live. The case separates $164,600 committed from the $411,500 potential, without claiming payment or a clinical installation.
