@@ -1,0 +1,120 @@
+{
+  "checkedOn": "2026-12-09",
+  "sources": [
+    {
+      "filename": "8-3318.pdf",
+      "bytes": 391880,
+      "sha256": "741f37df01cd70cc4d5e66002ec9bb61832834821354f3ff15222cb6363014d9"
+    },
+    {
+      "filename": "8-3318-site.pdf",
+      "bytes": 368414,
+      "sha256": "90c36df95fd9346d91efcbc1d896a45a74d378c8b0925842db50d1c9dd0c2d50"
+    },
+    {
+      "filename": "8-3367.pdf",
+      "bytes": 365209,
+      "sha256": "72261c5ba39cbb77260f64a0dad9216af37e703981d7ae2a15c295879410ad29"
+    },
+    {
+      "filename": "8-3367-site.pdf",
+      "bytes": 363951,
+      "sha256": "52a9b572b8a04f4072e937a95b1c7f9e971ba31b29b9b9688c511000f9afee09"
+    },
+    {
+      "filename": "82081078.html",
+      "bytes": 40799,
+      "sha256": "ef99647f8ec34ead4e5171d9ff693bcb0e0b3329f4585aec3c1c109a2fdaef7c"
+    },
+    {
+      "filename": "82083246.html",
+      "bytes": 41645,
+      "sha256": "bdad0cb35a3cf989929a6655971397e0d044dd527d21fb72480baa27d35b50c0"
+    }
+  ],
+  "rightsNotice": "https://www.cofrac.fr/en/legal-notices",
+  "republication": "No copies, table extracts, contact details or graphics. Only selected paraphrased observations and links are proposed; separate release review required.",
+  "labs": [
+    {
+      "dossier": "8-3318",
+      "site": "AP-HP Hôpital Universitaire Robert-Debré laboratory",
+      "city": "Paris",
+      "country": "FR",
+      "version": 23,
+      "published": "2026-10-17",
+      "observed": "2026-06-09",
+      "precision": "day",
+      "event": "Date the laboratory reports putting the named methods into production",
+      "reagents": [
+        {
+          "label": "sthemO DDi M",
+          "reference": "01234",
+          "method": "D-dimer",
+          "page": 34
+        },
+        {
+          "label": "sthemO PT M",
+          "reference": "01218",
+          "method": "Prothrombin time",
+          "page": 35
+        }
+      ],
+      "models": [
+        "sthemO 201",
+        "sthemO 301"
+      ],
+      "locators": [
+        {
+          "label": "D-dimer method and production date · page 34",
+          "url": "https://tools.cofrac.fr/annexes/pdet0/8-3318_pdc.pdf#page=34"
+        },
+        {
+          "label": "Prothrombin time and production date · page 35",
+          "url": "https://tools.cofrac.fr/annexes/pdet0/8-3318_pdc.pdf#page=35"
+        },
+        {
+          "label": "Same scope, site-sorted · pages 32–33",
+          "url": "https://tools.cofrac.fr/annexes/pdet0/8-3318_pds.pdf#page=32"
+        },
+        {
+          "label": "Cofrac laboratory entry · Paris",
+          "url": "https://tools.cofrac.fr/fr/organismes/fiche.php?entite_id=82081078"
+        }
+      ]
+    },
+    {
+      "dossier": "8-3367",
+      "site": "CHU de Nîmes, Pôle Biologies Pathologie laboratory",
+      "city": "Nîmes",
+      "country": "FR",
+      "version": 55,
+      "published": "2026-11-17",
+      "observed": "2025-03",
+      "precision": "month",
+      "event": "Month of equipment changes listed for selected tests",
+      "reagents": [],
+      "models": [
+        "sthemO 201",
+        "sthemO 301"
+      ],
+      "locators": [
+        {
+          "label": "Methods naming both analyzers and D-dimer comparator · page 23",
+          "url": "https://tools.cofrac.fr/annexes/pdet0/8-3367_pdc.pdf#page=23"
+        },
+        {
+          "label": "Selected methods and March 2025 changes · pages 24–25",
+          "url": "https://tools.cofrac.fr/annexes/pdet0/8-3367_pdc.pdf#page=24"
+        },
+        {
+          "label": "Same scope, site-sorted · pages 24–26",
+          "url": "https://tools.cofrac.fr/annexes/pdet0/8-3367_pds.pdf#page=24"
+        },
+        {
+          "label": "Cofrac laboratory entry · Nîmes",
+          "url": "https://tools.cofrac.fr/fr/organismes/fiche.php?entite_id=82083246"
+        }
+      ]
+    }
+  ]
+}

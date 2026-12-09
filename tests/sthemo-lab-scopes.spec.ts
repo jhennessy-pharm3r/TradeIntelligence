@@ -1,0 +1,32 @@
+import {expect,test} from '@playwright/test';
+
+for(const width of [320,1440])test(`sthemO lab evidence treats site, date and reagent roles separately at ${width}px`,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ await page.goto('/#/products?country=FR&q=sthemO+201');
+ const card=page.getByRole('region',{name:'sthemO laboratory evidence in France',exact:true});
+ await expect(card.getByRole('article')).toHaveCount(2);
+ const paris=card.getByRole('article',{name:/^Paris/});
+ const nimes=card.getByRole('article',{name:/^Nîmes/});
+ await expect(paris).toContainText('DDi M REF 01234');
+ await expect(paris).toContainText('PT M REF 01218');
+ await expect(nimes).not.toContainText('01234');
+ await expect(nimes).toContainText('The D-dimer row lists VIDAS 3');
+ await paris.locator('summary').press('Enter');
+ await expect(paris.getByText('9 Jun 2026',{exact:true})).toBeVisible();
+ await expect(paris.getByRole('link',{name:/D-dimer method and production date/})).toHaveAttribute('href','https://tools.cofrac.fr/annexes/pdet0/8-3318_pdc.pdf#page=34');
+ await nimes.locator('summary').press('Enter');
+ await expect(nimes.getByText('March 2025',{exact:true})).toBeVisible();
+ await expect(nimes.getByRole('link',{name:/methods naming both analyzers/i})).toHaveAttribute('href','https://tools.cofrac.fr/annexes/pdet0/8-3367_pdc.pdf#page=23');
+ await page.goto('/#/products?country=FR&q=Robert+Debr%C3%A9');
+ await expect(card.getByRole('article')).toHaveCount(1);
+ await expect(paris).toBeVisible();
+ await page.goto('/#/products?country=FR&q=01234');
+ await expect(card.getByRole('article')).toHaveCount(1);
+ await expect(paris).toBeVisible();
+ await page.goto('/#/products?country=CA&q=sthemO+201');
+ await expect(card).toHaveCount(0);
+ await page.goto('/#/products?country=FR&q=59018');
+ await expect(card).toHaveCount(0);
+ await page.goto('/#/products?country=FR&q=Quantra');
+ await expect(page.getByRole('region',{name:'Quantra laboratory and study evidence',exact:true}).getByRole('article')).toHaveCount(3);
+});

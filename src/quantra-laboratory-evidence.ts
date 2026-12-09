@@ -3,7 +3,7 @@ import fdaDeNovo from '../lanes/d-i-fda-den180017-reader/runtime.json' with {typ
 
 type EvidenceDate = {label:string; value:string};
 type Source = {label:string; url:string};
-type LabEvidence = {
+export type LabEvidence = {
  id:string; country:'FR'|'EE'|'GB'|'CH'|'US'; title:string; kind:'scope'|'reported-use'|'withdrawn-study'|'published-study';
  observation:string; boundary:string; dates:EvidenceDate[]; sources:Source[]; terms:string[];
 };
