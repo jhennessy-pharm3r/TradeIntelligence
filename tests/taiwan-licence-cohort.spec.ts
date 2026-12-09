@@ -53,6 +53,14 @@ for(const width of [320,1440]) test('Taiwan Product 360 snapshot and older reade
  await expect(page).toHaveURL(/q=00662.*tw-register=snapshot/);
  await expect(snapshot.getByRole('status')).toHaveText('Showing 1 of 1 matching licence.');
  await expect(archive).toHaveCount(0);
+ await page.goto('/#/products?q='+encodeURIComponent('Taiwan snapshot 衛署醫器輸字第020967號')+'&country=TW');
+ await expect(snapshot.getByRole('status')).toHaveText('Showing 1 of 1 matching licence.');
+ await expect(snapshot.getByRole('heading',{name:'Supply identifiers filed under this analyzer licence'})).toBeVisible();
+ for(const supply of ['STA Owren Koller','STA CaCl₂','STA Mini Reducer','STA Maxi Reducer','STA Microcups','STA Cuvettes']) await expect(snapshot.getByText(supply,{exact:false})).toBeVisible();
+ await expect(snapshot).toContainText('six displayed entries as supplies, not analyzers');
+ await expect(snapshot).not.toContainText('03607450009736');
+ await expect(snapshot).not.toContainText('13607450009757');
+ await expect(snapshot).toContainText('82 reviewed pairs');
  await page.goto('/#/products?country=ES');
  await expect(snapshot).toHaveCount(0);
  expect(external).toEqual([]);

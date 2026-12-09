@@ -4,7 +4,7 @@ import {parseRoute,routeHref} from '../src/model.ts';
 import {taiwanRuntime} from '../scripts/build-taiwan-licence-runtime.mjs';
 import original from '../lanes/tw-stago-licence-tudid-20261208/source-projection.json' with {type:'json'};
 import packed from '../src/tw-licence-runtime.json' with {type:'json'};
-import {selectTaiwanLicenceCohort as find,taiwanLicenceReceipt} from '../src/taiwan-licence-cohort.ts';
+import {selectTaiwanLicenceCohort as find,taiwanFiledSupplyLabel,taiwanLicenceReceipt,taiwanStaREvolutionPermit} from '../src/taiwan-licence-cohort.ts';
 import old from '../lanes/d-j-tfda-instruments/runtime.json' with {type:'json'};
 
 test('Taiwan snapshot separates source rows, exact licences and licence–DI pairs',()=>{
@@ -48,6 +48,17 @@ test('runtime projection excludes restricted supply keys and undisplayed regulat
  assert.deepEqual(original.products.filter(x=>!kept.has(x.ordinal)).map(x=>[x.model,x.ordinal]),[['00973',609143],['00975',609149]]);
  assert.equal(packed.registry.length,119);
  assert.equal(packed.registry.some(x=>Object.hasOwn(x,'specification')),false);
+ assert.equal(find('00973').length,0);
+ assert.equal(find('00975').length,0);
+});
+
+test('the STA-R Evolution parent licence distinguishes its six published supply identifiers',()=>{
+ const [group]=find(taiwanStaREvolutionPermit);
+ assert.equal(group.licence,taiwanStaREvolutionPermit);
+ assert.equal(group.rows.length,2);
+ assert.deepEqual(group.devices.map(taiwanFiledSupplyLabel),['STA Owren Koller','STA CaCl₂','STA Mini Reducer','STA Maxi Reducer','STA Microcups','STA Cuvettes']);
+ assert.equal(taiwanFiledSupplyLabel({...group.devices[0],licence:'衛部醫器輸壹字第020967號'}),undefined);
+ assert.equal(taiwanFiledSupplyLabel({...group.devices[0],basicDi:'13607450003670'}),undefined);
  assert.equal(find('00973').length,0);
  assert.equal(find('00975').length,0);
 });
