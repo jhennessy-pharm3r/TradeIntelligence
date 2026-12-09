@@ -1,0 +1,64 @@
+{
+  "checkedUtc": "2026-12-09T02:21:15+00:00",
+  "market": "MY",
+  "sourceSystem": "Malaysia Medical Device Register (MMDR)",
+  "records": [
+    {
+      "id": "IVDC3751823-141664",
+      "nameAsShown": "STIC EXPERT HIT",
+      "groupAsShown": "FAMILY",
+      "authorizedRepresentative": "ALL EIGHTS (M) SDN BHD",
+      "termAsShown": "21/07/2023 - 20/07/2028",
+      "from": "2023-07-21",
+      "through": "2028-07-20",
+      "source": "https://mdar.mda.gov.my/frontend/web?id=83801&r=carian%2Fview",
+      "captureSha256": [
+        "2e794ad032aa1663507c8fda260643cd10097b00bd7f0a6364db40fccb351967",
+        "b8c0fedc98212a47e4da9c7db7fbbd0947b424e497d0898fb70a0bdc00079793"
+      ],
+      "rows": [
+        {
+          "row": 1,
+          "name": "STic Expert HIT 5",
+          "ref": "01058"
+        },
+        {
+          "row": 2,
+          "name": "STic Expert HIT 20",
+          "ref": "01059"
+        },
+        {
+          "row": 3,
+          "name": "Sample Buffer",
+          "ref": null
+        },
+        {
+          "row": 4,
+          "name": "Evaluation Cards",
+          "ref": null
+        }
+      ]
+    },
+    {
+      "id": "IVDC6714324-164267",
+      "nameAsShown": "STIC EXPERT HIT CONTROL",
+      "groupAsShown": "IVD TEST KIT",
+      "authorizedRepresentative": "ALL EIGHTS (M) SDN BHD",
+      "termAsShown": "14/02/2024 - 13/02/2029",
+      "from": "2024-02-14",
+      "through": "2029-02-13",
+      "source": "https://mdar.mda.gov.my/frontend/web?r=carian%2Fview&id=94935",
+      "captureSha256": [
+        "43ea951ccbcb2b510352138621c6aea713c49281d4d8b54c78f811dac60c93ac",
+        "30d6a938407df4688fe2436d3c73051ebec91e6b487ce3643bf5220918f9a912"
+      ],
+      "rows": [
+        {
+          "row": 1,
+          "name": "STic EXPERT HIT Control",
+          "ref": "01513"
+        }
+      ]
+    }
+  ]
+}

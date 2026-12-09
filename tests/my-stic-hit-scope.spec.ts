@@ -1,0 +1,27 @@
+import {test,expect} from '@playwright/test';
+for(const width of [320,1440])test('Malaysian STic HIT family and control stay distinct from Brazil at '+width,async({page,baseURL})=>{
+ await page.setViewportSize({width,height:900});
+ const err:string[]=[];page.on('pageerror',e=>err.push(e.message));
+ await page.route('**/*',r=>{if(new URL(r.request().url()).origin===new URL(baseURL!).origin)return r.continue();err.push(r.request().url());return r.abort();});
+ const my=page.getByRole('region',{name:'STic Expert HIT registrations in Malaysia'});
+ const br=page.getByRole('region',{name:'STic Expert HIT: two catalogue sizes, one Brazilian registration'});
+ await page.goto('/#/products?q=01058&country=MY');
+ await expect(my).toContainText('IVDC3751823-141664');
+ await expect(my).toContainText('ALL EIGHTS (M) SDN BHD');
+ await expect(my).toContainText('Sample Buffer · no identifier shown');
+ await expect(my).not.toContainText('01513');
+ await expect(br).toHaveCount(0);
+ await expect(page.getByLabel('Evidence jurisdiction')).toHaveValue('MY');
+ await my.getByRole('link',{name:'See this entry in Regulatory Exposure'}).press('Enter');
+ await expect(page).toHaveURL(/#\/regulation\?q=IVDC3751823-141664&country=MY$/);
+ await expect(my).toBeVisible();
+ await page.goBack();await expect(my).toBeVisible();
+ await page.goto('/#/products?q=01513&country=MY');
+ await expect(my).toContainText('IVDC6714324-164267');
+ await expect(my).not.toContainText('01058');
+ await expect(br).toHaveCount(0);
+ await page.goto('/#/products?q=01059&country=BR');await expect(br).toContainText('VR Medical');await expect(my).toHaveCount(0);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ await page.goto('/#/trade?q=01059&country=MY');await expect(my).toHaveCount(0);await expect(br).toHaveCount(0);
+ expect(err).toEqual([]);
+});

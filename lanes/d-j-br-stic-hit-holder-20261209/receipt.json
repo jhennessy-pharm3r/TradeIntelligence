@@ -1,0 +1,47 @@
+{
+  "id": "80102512121",
+  "process": "25351.179101/2018-91",
+  "publishedAsShown": "2018-10-08",
+  "classAsShown": "II",
+  "nameAsShown": "STic EXPERT® HIT",
+  "holder": "VR Medical Importadora e Distribuidora de Produtos Médicos Ltda.",
+  "holderCnpj": "04718143000194",
+  "manufacturer": "Milenia Biotec GmbH",
+  "manufacturerCountry": "DE",
+  "registry": {
+    "source": "https://dados.anvisa.gov.br/dados/TA_PRODUTO_SAUDE_SITE.csv",
+    "sha256": "4e943f2e210bfdba9b49ba143898fc93219b6cfdbae3dd733e46862b319290ed",
+    "httpLastModified": "2026-12-08T16:41:31Z",
+    "embeddedRefreshAsShown": "12/07/2026 19:00:01",
+    "csvRecordWithHeaderAsOne": 39193,
+    "distinctStatusField": false
+  },
+  "catalogues": [
+    {
+      "publisher": "Stago Brasil",
+      "edition": "December 2025 catalogue revision 5",
+      "url": "https://www.stago-br.com/sites/stago_br/files/2025-12/CATALOGO%202024_rev5_Dezembro2025.pdf#page=47",
+      "sha256": "110f4b3991101bb25eabb4504c943adbb525e55ab24de095466eff1a59dfc863",
+      "pdfPage": 47
+    },
+    {
+      "publisher": "Stago Brasil",
+      "edition": "August 2024 Portuguese catalogue file",
+      "url": "https://www.stago-br.com/sites/stago_br/files/2024-08/Catalogue%20Stago%20EN%20New%20Charte%20Web_Anvisa_PTBR_2024.pdf#page=47",
+      "sha256": "38be7f6984fc750ec3a747412239e7cfa408843fb0536467b4c4237a63a52818",
+      "pdfPage": 47
+    }
+  ],
+  "packs": [
+    {
+      "ref": "01058",
+      "name": "STic Expert HIT 5",
+      "tests": 5
+    },
+    {
+      "ref": "01059",
+      "name": "STic Expert HIT 20",
+      "tests": 20
+    }
+  ]
+}
