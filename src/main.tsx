@@ -41,6 +41,7 @@ import {BrazilNotificationHistory} from './BrazilNotificationHistory';
 import {MalaysiaTcoagRegistrationScope} from './MalaysiaTcoagRegistrationScope';
 import {BrazilSticHitHolder} from './BrazilSticHitHolder';
 import {MalaysiaSticHitScope} from './MalaysiaSticHitScope';
+import {QLabsMarketScope} from './QLabsMarketScope';
 import {TcoagFilingComparison} from './TcoagFilingComparison';
 import {WorkcellSourceContext} from './WorkcellSourceContext';
 import {DestinyMaxNameOverlap} from './DestinyMaxNameOverlap';
@@ -426,6 +427,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
             {!activeInvestigation&&<MalaysiaTcoagRegistrationScope route={route}/>}
             {!activeInvestigation&&<BrazilSticHitHolder route={route}/>}
             {!activeInvestigation&&<MalaysiaSticHitScope route={route}/>}
+            {!activeInvestigation&&<QLabsMarketScope route={route}/>}
             {!activeInvestigation&&<QStatObstetricRegistries route={route}/>}
             {!activeInvestigation&&<TcoagFilingComparison route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {!activeInvestigation&&<WorkcellSourceContext route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
