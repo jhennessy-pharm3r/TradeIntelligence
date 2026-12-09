@@ -1,0 +1,31 @@
+import {test,expect} from '@playwright/test';
+for(const width of [320,1440])test('Brazilian HIT holder and two catalogue packs stay separate at '+width,async({page,baseURL})=>{
+ await page.setViewportSize({width,height:900});
+ const unexpected:string[]=[];
+ page.on('pageerror',e=>unexpected.push(e.message));
+ await page.route('**/*',r=>{
+   if(new URL(r.request().url()).origin===new URL(baseURL!).origin)return r.continue();
+   unexpected.push(r.request().url());return r.abort();
+ });
+ const panel=page.getByRole('region',{name:'STic Expert HIT: two catalogue sizes, one Brazilian registration'});
+ await page.goto('/#/products?q=01058&country=BR');
+ await expect(panel).toContainText('VR Medical Importadora');
+ await expect(panel).toContainText('Milenia Biotec GmbH');
+ await expect(panel).toContainText('80102512121');
+ await expect(panel).toContainText('REF 01058 · 5 tests');
+ await expect(panel).toContainText('REF 01059 · 20 tests');
+ await expect(panel).toContainText('not a live authorization or shipment check');
+ await panel.getByText('Sources and limits',{exact:true}).press('Enter');
+ await expect(panel.getByRole('link',{name:'Anvisa register export (CSV)'})).toHaveAttribute('href','https://dados.anvisa.gov.br/dados/TA_PRODUTO_SAUDE_SITE.csv');
+ await expect(panel.getByRole('link',{name:'December 2025 catalogue revision 5 (PDF p. 47)'})).toHaveAttribute('href',/#page=47$/);
+ const next=panel.getByRole('link',{name:'See this registration in Regulatory Exposure'});
+ await next.press('Enter');
+ await expect(page).toHaveURL(/#\/regulation\?q=80102512121&country=BR$/);
+ await expect(panel).toContainText('VR Medical Importadora');
+ await page.goBack();
+ await expect(next).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ await page.goto('/#/trade?q=01058&country=BR');await expect(panel).toHaveCount(0);
+ await page.goto('/#/products?q=01058&country=AU');await expect(panel).toHaveCount(0);
+ expect(unexpected).toEqual([]);
+});

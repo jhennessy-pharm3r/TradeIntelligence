@@ -65,7 +65,7 @@ test('the organization research and framework reader adds France without duplica
  assert.ok(evidenceJurisdictionOptions(['US'],'organization','FR').supporting.includes('FR'));
 });
 
-test('Malaysia is suggested only where the original Tcoag registration reader appears',()=>{
+test('Malaysia is suggested only where matching registration readers appear',()=>{
  for(const page of ['products','regulation']){
    assert.ok(evidenceJurisdictionOptions(['US'],page,'MY').supporting.includes('MY'));
    const known=evidenceJurisdictionOptions(['MY','US'],page,'MY');
