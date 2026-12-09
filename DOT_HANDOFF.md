@@ -27,6 +27,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 [BioCytex insert-page audit #616](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/616) is retained on main (ad065cac, [Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48254160787)). Fifteen original fingerprints and 117 candidate page locators passed offline replay. No product, material composition or regulatory claim was admitted to the demo.
 
+[Global Atlas from the public landing page #625](docs/lanes/j-i-global-atlas-bare-entry-release-2026-12-09.md) is verified live. Global Atlas opens from a fresh Overview link, preserves focus and Back, and shares the exact workspace URL.
+
 [Taiwan STA-R Evolution supply roles #624](docs/lanes/d-j-tw-star-evolution-supply-role-release-2026-12-09.md) is verified live. Six existing UDI rows are labelled as supplies under one analyzer licence; the 82 reviewed pairs and holds are unchanged.
 
 [Quantra QPlus completed study comparison #623](docs/lanes/j-s-quantra-qplus-completed-study-cohorts-release-2026-12-09.md) is verified live. The Zürich and U.S. studies show different research relationships and source counts, not purchases or shipments.
