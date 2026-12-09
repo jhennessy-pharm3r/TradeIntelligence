@@ -25,6 +25,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 ## Latest verified public demo
 
+[Six FDA refusal archive snapshots #606](docs/lanes/g-i-us-fda-six-refusal-archives-release-2026-12-09.md) is verified live. The recovered years and rolling update stay separate from earlier pinned counts and shipment data.
+
 [QStat FDA and applicant source comparison #605](docs/lanes/j-us-qstat-cohorts-release-2026-12-09.md) is verified live. One FDA decision, separate reported comparison results and no inferred shared cohort.
 
 [Tcoag U.S. label evidence #604](docs/lanes/d-j-tcoag-original-labels-release-2026-12-09.md) is verified live. Eleven original U.S. labels stay separate from equipment counts, catalogue identity and market availability.

@@ -2,6 +2,7 @@
 
 ## December 9 UTC — Current public demo and release queue
 
+- [Six FDA refusal archive snapshots #606](docs/lanes/g-i-us-fda-six-refusal-archives-release-2026-12-09.md) is verified live. The recovered years and rolling update stay separate from earlier pinned counts and shipment data.
 - [QStat FDA and applicant source comparison #605](docs/lanes/j-us-qstat-cohorts-release-2026-12-09.md) is verified live. One FDA decision, separate reported comparison results and no inferred shared cohort.
 - [Tcoag U.S. label evidence #604](docs/lanes/d-j-tcoag-original-labels-release-2026-12-09.md) is verified live. Eleven original U.S. labels stay separate from equipment counts, catalogue identity and market availability.
 - [Brazil historical Anvisa cancellation decisions #603](docs/lanes/j-i-br-anvisa-notification-history-release-2026-12-09.md) are verified live. Four historical records stay separate from the holder snapshot and are not shown as recalls or shipments.
@@ -15,7 +16,7 @@
 - [Spanish hospital contracts #574](docs/lanes/j-i-spain-hospital-contracts-release-2026-12-08.md) is verified live. Madrid's extension belongs to its original lot. Aranda's contract distinguishes equipment rental from supplies. Neither proves delivery, installation, payment or import.
 - [Brazil registry expansion #570](docs/lanes/j-i-brazil-other-holder-register-release-2026-12-08.md) shows 62 additional registration IDs in the pinned Stago Brasil holder snapshot, supported by 72 original CSV rows and separate from 11 instrument IDs. Multiple or blank manufacturer rows remain separate and counts/exports are unchanged. These are not verified imports or current authorizations.
 - [Evidence keyboard fix #576](docs/lanes/j-i-evidence-keyboard-pagination-release-2026-12-08.md) preserves page and returns focus to the exact source row. [sthemO context #569](docs/lanes/j-i-sthemo-awards-framework-release-2026-12-08.md) keeps the Duke awards, UniHA framework and IKEM contract distinct.
-- Next: The recovered FDA national refusal archives and current six-file screen, [Workcell scope audit #587](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/587) and [Destiny Max name-only overlap audit #585](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/585) require separate runtime checks. Do not merge superseded source-only #589 or earlier duplicates.
+- Next: [Workcell scope audit #587](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/587), [Destiny Max name-only overlap audit #585](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/585) and the Tcoag Malaysia comparison require separate runtime checks. The QStat research-registry reader and the Brazilian STic Expert HIT holder comparison are locally verified follow-ons, not public releases. Do not merge superseded source-only or duplicate entries.
 - Detailed Luxembourg ownership rosters and Indian tribunal material remain outside the demo and commercial data pending reuse clearance. [Issue #1](https://github.com/jhennessy-pharm3r/TradeIntelligence/issues/1) stays open. Final client approval is separate.
 
 The sections below are historical checkpoints. Use the latest receipts above for the current release state.
