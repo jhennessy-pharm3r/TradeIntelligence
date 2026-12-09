@@ -1,0 +1,280 @@
+{
+  "reviewedAwardCount": 13,
+  "transactionCount": 47,
+  "partlyReviewed": [],
+  "rows": [
+    {
+      "award": "36C25624P0485",
+      "generatedId": "CONT_AWD_36C25624P0485_3600_-NONE-_-NONE-",
+      "parent": null,
+      "actionCount": 1,
+      "obligationCents": 816000,
+      "outlayAbsent": true,
+      "signed": "2024-02-01",
+      "period": {
+        "start": "2024-02-01",
+        "end": "2024-03-01"
+      },
+      "awardPin": {
+        "bytes": 6441,
+        "sha256": "44efc057668bd12e20e6c7ea221360d6c499d09376eebd53aaa7f356103a2198"
+      },
+      "transactionPin": {
+        "bytes": 595,
+        "sha256": "a679eaca8188ef44830e0bbaecaae756aa11c9ce068a352c07690840085cd633"
+      }
+    },
+    {
+      "award": "36C26123F0023",
+      "generatedId": "CONT_AWD_36C26123F0023_3600_36F79718D0351_3600",
+      "parent": "36F79718D0351",
+      "actionCount": 10,
+      "obligationCents": 50925645,
+      "outlayAbsent": true,
+      "signed": "2022-10-01",
+      "period": {
+        "start": "2022-10-01",
+        "end": "2025-09-30"
+      },
+      "awardPin": {
+        "bytes": 6628,
+        "sha256": "b4481ff7798bf706b6bea49f3f1ca1aa24638bc36b6a19e16050a09f1fbf27d7"
+      },
+      "transactionPin": {
+        "bytes": 4112,
+        "sha256": "92440cd45d13e482f8fa86a6b6d27077693bbc62a3c9cb83fc0a5f29d13b9c48"
+      }
+    },
+    {
+      "award": "36C26124N0179",
+      "generatedId": "CONT_AWD_36C26124N0179_3600_36F79718D0351_3600",
+      "parent": "36F79718D0351",
+      "actionCount": 8,
+      "obligationCents": 43218694,
+      "outlayAbsent": true,
+      "signed": "2023-10-02",
+      "period": {
+        "start": "2023-10-01",
+        "end": "2027-03-31"
+      },
+      "awardPin": {
+        "bytes": 6659,
+        "sha256": "8c2048f2aa16d9eab25d86125e5a95fe1d72377e4d4e54b77b5d13303b24be10"
+      },
+      "transactionPin": {
+        "bytes": 3422,
+        "sha256": "cf1a18bce99f0f317a47a0fb2aff47644a54cf16b6ed37226725c21fe80e332f"
+      }
+    },
+    {
+      "award": "36C26125N0222",
+      "generatedId": "CONT_AWD_36C26125N0222_3600_36F79718D0351_3600",
+      "parent": "36F79718D0351",
+      "actionCount": 1,
+      "obligationCents": 16720168,
+      "outlayAbsent": true,
+      "signed": "2024-11-01",
+      "period": {
+        "start": "2024-11-01",
+        "end": "2025-10-31"
+      },
+      "awardPin": {
+        "bytes": 6661,
+        "sha256": "4b73c7349cdb58c80ed1e946c6f66c8eb9cf70274ed5db2f375a86af321b66b3"
+      },
+      "transactionPin": {
+        "bytes": 494,
+        "sha256": "8378c24a38d4aa1b766b43aa671f8fc31e2a8b9f8b6ecefbd40be2b5ba85138b"
+      }
+    },
+    {
+      "award": "75D30121P10686",
+      "generatedId": "CONT_AWD_75D30121P10686_7523_-NONE-_-NONE-",
+      "parent": null,
+      "actionCount": 5,
+      "obligationCents": 4834086,
+      "outlayAbsent": false,
+      "signed": "2021-04-05",
+      "period": {
+        "start": "2021-06-01",
+        "end": "2024-05-31"
+      },
+      "awardPin": {
+        "bytes": 6515,
+        "sha256": "7e06542a4bcee81382be62471a15006e6f48aa179a88902e2763ed7d4ada6762"
+      },
+      "transactionPin": {
+        "bytes": 2052,
+        "sha256": "ca9959a9ef66ce3c250613146c92133d0d35fe765a9d8a3dd9ae7351f32b9f74"
+      }
+    },
+    {
+      "award": "75F40122P00041",
+      "generatedId": "CONT_AWD_75F40122P00041_7524_-NONE-_-NONE-",
+      "parent": null,
+      "actionCount": 3,
+      "obligationCents": 3973050,
+      "outlayAbsent": false,
+      "signed": "2022-05-05",
+      "period": {
+        "start": "2022-05-05",
+        "end": "2025-09-29"
+      },
+      "awardPin": {
+        "bytes": 6343,
+        "sha256": "c306f5a8e0cbd93e859f0c4886a0c721e66fa278d227dc534f26f512e1866282"
+      },
+      "transactionPin": {
+        "bytes": 1520,
+        "sha256": "f700a166abbb5aa37ed79d48b40a76519bd778ad9bbc9b5c60abfd4419520f16"
+      }
+    },
+    {
+      "award": "75N90024P00208",
+      "generatedId": "CONT_AWD_75N90024P00208_7529_-NONE-_-NONE-",
+      "parent": null,
+      "actionCount": 1,
+      "obligationCents": 2446164,
+      "outlayAbsent": false,
+      "signed": "2024-02-13",
+      "period": {
+        "start": "2024-03-02",
+        "end": "2025-03-01"
+      },
+      "awardPin": {
+        "bytes": 6614,
+        "sha256": "43d36f5508d8c46ab34c4268d9fa5ff0698c9500e3dd2e85c2dfc0e07db0403a"
+      },
+      "transactionPin": {
+        "bytes": 635,
+        "sha256": "b9a58bc71a7848c8e7fd3a7217a67bdc5e4fec5d9d160595509388ca34886c08"
+      }
+    },
+    {
+      "award": "75N93025P00152",
+      "generatedId": "CONT_AWD_75N93025P00152_7529_-NONE-_-NONE-",
+      "parent": null,
+      "actionCount": 1,
+      "obligationCents": 1316000,
+      "outlayAbsent": false,
+      "signed": "2024-12-09",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "awardPin": {
+        "bytes": 6431,
+        "sha256": "ebba899fdd7856f8da2a8ac6353e4944bd7b931e450290d119bcade39e0df0e8"
+      },
+      "transactionPin": {
+        "bytes": 464,
+        "sha256": "57a215736d0921ecf6c95adc839a2054bf122c73c22568d266a0bebbec5c54e5"
+      }
+    },
+    {
+      "award": "HT001423F0142",
+      "generatedId": "CONT_AWD_HT001423F0142_9700_HT001418A0033_9700",
+      "parent": "HT001418A0033",
+      "actionCount": 5,
+      "obligationCents": 41706288,
+      "outlayAbsent": false,
+      "signed": "2023-08-31",
+      "period": {
+        "start": "2023-09-30",
+        "end": "2027-09-30"
+      },
+      "awardPin": {
+        "bytes": 6536,
+        "sha256": "1273bb631f085778fd2808df29b5aba01bd30f55aea82ee82e3303684f114a40"
+      },
+      "transactionPin": {
+        "bytes": 2104,
+        "sha256": "2dae8e865934cf73e4249fa9a4f0977c4f4e5c6d2a08fb24ef9f0395dd027140"
+      }
+    },
+    {
+      "award": "N0018925PZ233",
+      "generatedId": "CONT_AWD_N0018925PZ233_9700_-NONE-_-NONE-",
+      "parent": null,
+      "actionCount": 1,
+      "obligationCents": 1008000,
+      "outlayAbsent": true,
+      "signed": "2025-05-19",
+      "period": {
+        "start": "2025-05-22",
+        "end": "2025-05-28"
+      },
+      "awardPin": {
+        "bytes": 6266,
+        "sha256": "2a51797de9903998285bdc4ee3113f080054320200074582e560fd472074f397"
+      },
+      "transactionPin": {
+        "bytes": 465,
+        "sha256": "18ee092ef367cf10ce01a760cb8cddf8f993f4122c7f129242d4774b65768831"
+      }
+    },
+    {
+      "award": "N0018926FB029",
+      "generatedId": "CONT_AWD_N0018926FB029_9700_N6264523D5003_9700",
+      "parent": "N6264523D5003",
+      "actionCount": 1,
+      "obligationCents": 314537,
+      "outlayAbsent": true,
+      "signed": "2026-05-18",
+      "period": {
+        "start": "2026-05-18",
+        "end": "2026-05-20"
+      },
+      "awardPin": {
+        "bytes": 6561,
+        "sha256": "021725ba0b0de3d7a26c33eafc9268055adcff35ca10938a5433e7cec09e5f12"
+      },
+      "transactionPin": {
+        "bytes": 471,
+        "sha256": "dcec24213ef51346844beca9f6422f37d0891105304a26c8f1b75a1bec2879da"
+      }
+    },
+    {
+      "award": "N3239823P0700",
+      "generatedId": "CONT_AWD_N3239823P0700_9700_-NONE-_-NONE-",
+      "parent": null,
+      "actionCount": 4,
+      "obligationCents": 2953240,
+      "outlayAbsent": true,
+      "signed": "2023-03-07",
+      "period": {
+        "start": "2023-03-13",
+        "end": "2027-03-12"
+      },
+      "awardPin": {
+        "bytes": 6397,
+        "sha256": "dc31b527142e6f3c9b85532fd41c8e7a01517d28a1d0a5d7d872254d095abb5b"
+      },
+      "transactionPin": {
+        "bytes": 1816,
+        "sha256": "5273f19c1748cc7e4dff0d36747800a41efce4be2960b63778793d2c04f20389"
+      }
+    },
+    {
+      "award": "W81K0225FA128",
+      "generatedId": "CONT_AWD_W81K0225FA128_9700_36F79718D0351_3600",
+      "parent": "36F79718D0351",
+      "actionCount": 6,
+      "obligationCents": 16610042,
+      "outlayAbsent": true,
+      "signed": "2025-09-19",
+      "period": {
+        "start": "2025-10-01",
+        "end": "2027-09-30"
+      },
+      "awardPin": {
+        "bytes": 6922,
+        "sha256": "084592e8068335429050782a0a6e07973ca094a6a00e40a9e9aa1d4cf4cf65f7"
+      },
+      "transactionPin": {
+        "bytes": 3709,
+        "sha256": "d50ec9866956da9c67b9b6839bf37b130179ad7f7a1dfdd2890b58d8ad2d9cac"
+      }
+    }
+  ]
+}

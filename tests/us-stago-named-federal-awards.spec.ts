@@ -1,0 +1,28 @@
+import {expect,test} from '@playwright/test';
+for(const width of [320,1440])test(`named award scope follows exact model wording in both workspaces at ${width}px`,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ await page.goto('/#/products?country=US&geo=CH&q=STA+Compact+Max+with+cap+piercing');
+ const scope=page.getByRole('complementary',{name:'U.S. awards that name this instrument',exact:true});
+ await expect(scope.locator('summary')).toHaveCount(2);
+ await expect(scope).not.toContainText('HT001423F0142');
+ await scope.getByText('36C26124N0179 · Cost per reportable result',{exact:true}).press('Enter');
+ await expect(scope).toContainText('$432,186.94');
+ await expect(scope).toContainText('not an amount paid');
+ await scope.getByRole('link',{name:'Open this award in Organization',exact:true}).press('Enter');
+ await expect(page).toHaveURL(/#\/organization\?q=36C26124N0179&country=US&geo=CH/);
+ await expect(scope.locator('summary')).toHaveCount(1);
+ await scope.getByText('36C26124N0179 · Cost per reportable result',{exact:true}).press('Enter');
+ await expect(scope.getByRole('link',{name:'USAspending original award (new tab)'})).toHaveAttribute('href','https://www.usaspending.gov/award/CONT_AWD_36C26124N0179_3600_36F79718D0351_3600/');
+ await expect(scope).toContainText('not a device identifier');
+ await page.goto('/#/products?country=CA&q=STA+COMPACT+MAX');
+ await expect(scope).toHaveCount(0);
+ await page.goto('/#/products?country=US&q=STA');
+ await expect(scope).toHaveCount(0);
+ await page.goto('/#/products?country=US&q=STA+COMPACT+MAX+W%2FCAP');
+ await expect(scope.locator('summary')).toHaveText('HT001423F0142 · Cost per test');
+ await page.goto('/#/organization?country=US&q=W81K0225FA128');
+ await scope.getByText('W81K0225FA128 · Instruments and supplies priced per result',{exact:true}).press('Enter');
+ await expect(scope).toContainText('Madigan Army Medical Center · Core Laboratory, Department of Pathology');
+ await expect(scope).toContainText('It does not verify an installation, active use or a Stago site');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+});
