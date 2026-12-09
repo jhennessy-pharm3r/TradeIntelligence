@@ -1,3 +1,4 @@
+import {limogesQuantraEvidence} from './fr-cofrac-related-methods.ts';
 import type {Route} from './model.ts';
 import fdaDeNovo from '../lanes/d-i-fda-den180017-reader/runtime.json' with {type:'json'};
 
@@ -76,6 +77,7 @@ export const quantraLabEvidence:ReadonlyArray<LabEvidence>=[
    {label:'ClinicalTrials.gov · NCT05501730',url:'https://clinicaltrials.gov/study/NCT05501730'},
   ],terms:['yavapai','yavapai regional medical center','prescott','nct05501730','hemcs-038','10.1186/s13019-023-02245-x','qplus','quantra qplus']},
 
+ limogesQuantraEvidence,
 ];
 
 const normalize=(text:string)=>text.normalize('NFD').replace(/\p{Diacritic}/gu,'').trim().toLowerCase();

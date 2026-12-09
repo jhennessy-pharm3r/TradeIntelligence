@@ -9,11 +9,11 @@ for(const width of [320,1440])test('Quantra supporting records stay distinct and
  });
  const panel=page.getByRole('region',{name:'Quantra laboratory and study evidence',exact:true});
  await page.goto('/#/products?q=Quantra');
- await expect(panel.getByRole('article')).toHaveCount(8);
+ await expect(panel.getByRole('article')).toHaveCount(9);
  const jurisdiction=page.getByRole('search').getByLabel('Evidence jurisdiction');
  for(const code of ['FR','EE','GB','CH','US'])await expect(jurisdiction.locator('option[value='+code+']')).toHaveCount(1);
  await jurisdiction.selectOption('FR');
- await expect(panel.getByRole('article')).toHaveCount(3);
+ await expect(panel.getByRole('article')).toHaveCount(4);
  const villejuif=panel.getByRole('article',{name:'Villejuif · Gustave Roussy laboratory'});
  const summary=villejuif.getByText('Dates and sources: Villejuif · Gustave Roussy laboratory',{exact:true});
  await summary.press('Enter');

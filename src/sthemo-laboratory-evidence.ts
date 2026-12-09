@@ -1,3 +1,4 @@
+import {frAdditionalSthemoEvidence} from './fr-cofrac-related-methods.ts';
 import type {Route} from './model.ts';
 import type {LabEvidence} from './quantra-laboratory-evidence.ts';
 import evidence from '../lanes/d-j-i-fr-cofrac-sthemo-method-scopes/original-receipt-narrow.json' with {type:'json'};
@@ -21,12 +22,13 @@ export function selectSthemoLabEvidence(route:Route):readonly LabEvidence[]{
  if(route.page!=='products'||route.record||(route.jurisdiction&&route.jurisdiction!=='FR'))return [];
  const q=normalize(route.q);
  if(!q)return [];
- return evidence.labs.filter(l=>modelQueries.has(q)||q===l.dossier||analysts[l.dossier].terms.includes(q)).map(l=>({
-  id:'fr-cofrac-'+l.dossier,country:'FR',kind:'scope',
+ const exactModels=evidence.labs.filter(l=>modelQueries.has(q)||q===l.dossier||analysts[l.dossier].terms.includes(q)).map(l=>({
+  id:'fr-cofrac-'+l.dossier,country:'FR' as const,kind:'scope' as const,
   title:l.city+' · '+l.site,
   observation:analysts[l.dossier].observation,boundary:analysts[l.dossier].boundary,
   dates:[{label:'Scope version '+l.version+' published',value:l.published},{label:l.event,value:l.observed}],
   sources:l.locators,
   terms:[l.dossier,...analysts[l.dossier].terms],
  }));
+ return [...exactModels,...frAdditionalSthemoEvidence.filter(row=>q==='sthemo'||row.terms.includes(q))];
 }

@@ -18,3 +18,27 @@ test('Cofrac sthemO lab details keep two facilities and separate reagent and dat
   assert.equal(new Set(receipt.sources.map(s=>s.sha256)).size,6);
   assert.doesNotMatch(raw,/59018|59032|UDI-DI|(?:@|serial)|place du professeur/i);
 });
+
+const [{selectSthemoLabEvidence},{selectQuantraLabEvidence},{parseRoute}]=await Promise.all([
+ import('../src/sthemo-laboratory-evidence.ts'),import('../src/quantra-laboratory-evidence.ts'),import('../src/model.ts')
+]);
+const group=JSON.parse(readFileSync(new URL('../lanes/d-j-i-fr-cofrac-four-sthemo-methods-20261209/narrow-receipt.json',import.meta.url),'utf8'));
+test('four family-only scopes are not inferred as exact analyzer models',()=>{
+ const st=q=>selectSthemoLabEvidence(parseRoute(q));
+ const qt=q=>selectQuantraLabEvidence(parseRoute(q));
+ assert.equal(st('#/products?country=FR&q=sthemo').length,6);
+ for(const model of [201,301])assert.equal(st('#/products?country=FR&q=sthemo+'+model).length,2);
+ assert.deepEqual(st('#/products?country=FR&q=00673'),[]);
+ assert.deepEqual(st('#/products?country=US&q=8-2607'),[]);
+ const actual=st('#/products?country=FR&q=sthemo').slice(2);
+ assert.deepEqual(actual.map(x=>x.sources.map(s=>s.url)),group.sthemoFamilyOnly.map(x=>x.locators));
+ assert.equal(group.sthemoFamilyOnly[1].distinctDocumentedInstruments,2);
+ assert.doesNotMatch(JSON.stringify(group),/\b[0-9]{10}\b|UDI-DI|STAR MAX/);
+ const [s]=st('#/products?country=FR&q=8-2607'),[q]=qt('#/products?country=FR&q=8-2607');
+ assert.match(s.observation,/sthemO for D-dimer Liatest.*separate VIDAS D-dimer method/);
+ assert.match(q.observation,/operating theatre.*LHEM AHEMO 0142/);
+ assert.notEqual(s.id,q.id);
+ assert.deepEqual(q.sources.map(x=>x.url),group.limogesQuantra.locators);
+ assert.equal(st('#/products?country=FR&q=LHEM+AHEMO+0142').length,0);
+ assert.equal(qt('#/products?country=FR&q=LHEM+AHEMO+0034').length,0);
+});
