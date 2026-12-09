@@ -1,0 +1,62 @@
+{
+  "hospitalNotice": {
+    "ref": "89030",
+    "url": "https://chu-reunion-nord.mstaff.co/offer/89030",
+    "locator": "Point-of-care activity, analyzer fleet",
+    "programReportedQuantraAnalyzers": 4,
+    "siteAllocation": null,
+    "censusDate": null,
+    "purchaseOrInstallationEstablished": false,
+    "sha256": "75b2bbd674ef84e1738c0ca02011dabd915981d702648724f8e39c49e6a89a25",
+    "bytes": 42752
+  },
+  "publication": {
+    "id": "PMID 42613202",
+    "doi": "10.1016/j.bja.2026.06.021",
+    "onlineDate": "2026-08-19",
+    "site": "Félix Guyon University Hospital, Saint-Denis, Réunion",
+    "enrolled": 100,
+    "historicalResearch": true,
+    "locationOfProgramAnalyzersEstablished": false,
+    "sha256": "b4ba6da22db2c14a830f41888c8f7527ebd147ba8516c305abf366103a1ca03a",
+    "bytes": 12335
+  },
+  "registryCandidateNotJoined": {
+    "id": "NCT06585930",
+    "sponsorStudyId": "2024-A01342-45",
+    "publicationEthicsIdIndexedOnly": "2024-A01181-46",
+    "additionalStudyCount": 0,
+    "sha256": "a31736e18b27ce8aab4b3d81ecd14aafad1c85574c42ce60318a027407821973",
+    "bytes": 6166
+  },
+  "centralFramework": {
+    "lot": 6,
+    "reference": "199379",
+    "authority": "CHU de Poitiers",
+    "holderAsFiled": "Stago Biocare",
+    "model": "Quantra",
+    "hospitalRole": "framework collaboration",
+    "lotNotified": "2019-10-11",
+    "notificationPublished": "2020-02-06",
+    "notCallOffOrHospitalSpend": true,
+    "sourcePins": {
+      "frameworkSheet": {
+        "sha256": "e903d3f3ac70908028ee96f7703a1273140b6ae92298d735ce9cf4bb6d180850",
+        "bytes": 300608
+      },
+      "award58858_2020": {
+        "sha256": "6e2e5149fc4df6f51251cd2b9958f3feebb628749e8206969799d641d6b2c706",
+        "bytes": 14383
+      },
+      "tender42532_2019": {
+        "sha256": "15a3057ecb2c340ccc66e87336ee5b5eddefda5a61f54bfe8fc36ebe31a1fcdd",
+        "bytes": 12775
+      }
+    }
+  },
+  "heldDeclaration": {
+    "reportedNoChargeQPlusCartridgesIndexedOnly": 50,
+    "nativePublisherAccess": "HTTP 403",
+    "appAdmission": false
+  }
+}
