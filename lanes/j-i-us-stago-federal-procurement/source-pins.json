@@ -1,0 +1,82 @@
+{
+  "capturedOn": "2026-12-09",
+  "sources": [
+    {
+      "generatedId": "CONT_AWD_36C25627N0184_3600_36C25621A0025_3600",
+      "award": {
+        "bytes": 6687,
+        "sha256": "ee5838962b342ec220c3eb82eabb9cbb0d37b37d2665853b065162f170493d51"
+      },
+      "transactions": {
+        "bytes": 514,
+        "sha256": "2918346043ad8742412a71d1ecd37ba0df342e11471bdef6b33545dbad8407f2"
+      }
+    },
+    {
+      "generatedId": "CONT_AWD_36C24826N0173_3600_36C24824A0006_3600",
+      "award": {
+        "bytes": 6670,
+        "sha256": "8bedb95f838f84f40e6f802d3a604d3a51bb96aa881a70a54d24ca86e4a6a93f"
+      },
+      "transactions": {
+        "bytes": 542,
+        "sha256": "b1c0739c29cab163af774101d3befd8f9a906814cc1c383d714bc53ae01db33a"
+      }
+    },
+    {
+      "generatedId": "CONT_AWD_36C24527N0049_3600_36C24525A0032_3600",
+      "award": {
+        "bytes": 6653,
+        "sha256": "84bcc726c9038ec9b8eeec27731f22d539c41493e6ddbdd70510a25e19847594"
+      },
+      "transactions": {
+        "bytes": 470,
+        "sha256": "465a1ea835784991f09e16d776dfa6f2bcf649b7affa3767fbb01c402a1c4cd0"
+      }
+    },
+    {
+      "generatedId": "CONT_AWD_36C24627N0153_3600_36C24625A0001_3600",
+      "award": {
+        "bytes": 6582,
+        "sha256": "06dae9b727adc6e08b2e91f6f1323c30aa62beb13d409fed87739de4af1ece0e"
+      },
+      "transactions": {
+        "bytes": 454,
+        "sha256": "ad67000e1c9485831ec44a8296a5f035800cd70c0716c7c5c2e127c18711a3ef"
+      }
+    },
+    {
+      "generatedId": "CONT_AWD_36C24426N0469_3600_36C24425A0037_3600",
+      "award": {
+        "bytes": 6601,
+        "sha256": "71564462c7de1fccac06d919b8c30794d36f7dee3c47fc46c7f8afb49992655c"
+      },
+      "transactions": {
+        "bytes": 821,
+        "sha256": "aabee476bb775d0beca6c1bd769bbee0a785fcb6a85165e5f30d946cc41139f7"
+      }
+    },
+    {
+      "generatedId": "CONT_AWD_W81K0221F0197_9700_36F79718D0351_3600",
+      "award": {
+        "bytes": 6759,
+        "sha256": "22fd0d4b04bc648969025ab82c2a73168d12f32a1762519dd7f8339aa3bb1d9a"
+      },
+      "transactions": {
+        "bytes": 5649,
+        "sha256": "15477a1be75f9f7825fefebdf6e8b699ed1466748694783106047f2160895c16"
+      }
+    },
+    {
+      "generatedId": "CONT_AWD_36C25726N0320_3600_36C25723A0020_3600",
+      "award": {
+        "bytes": 6553,
+        "sha256": "c42be3b8cbcbda5597c3b6fe49a03600ab65960de22d29c52e3db2351457b11a"
+      },
+      "transactions": {
+        "bytes": 442,
+        "sha256": "292d05bfee19edd83342f38a41ba6e86e3fc9b40561431f2bd8483bb64d99085"
+      }
+    }
+  ]
+}

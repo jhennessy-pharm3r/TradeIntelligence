@@ -1,0 +1,260 @@
+{
+  "capturedOn": "2026-12-09",
+  "recipientUEI": "ND7MY2A4ZUE9",
+  "recipient": "Diagnostica Stago, Inc.",
+  "awards": [
+    {
+      "id": "36C25627N0184",
+      "parent": "36C25621A0025",
+      "kind": "BPA CALL",
+      "agency": "Department of Veterans Affairs",
+      "office": "256-NETWORK CONTRACT OFFICE 16 (36C256)",
+      "scope": "VISN-WIDE BPA FOR COAGULATION TESTING INSTRUMENTATION, REAGENTS AND SUPPLIES - EO 14398",
+      "signed": "2026-10-01",
+      "start": "2026-10-01",
+      "end": "2027-09-30",
+      "potentialEnd": "2027-09-30",
+      "obligationCents": 38865652,
+      "allOptionsCents": 38865652,
+      "place": "Parsippany, NJ",
+      "recipientCity": "Parsippany, NJ",
+      "actions": [
+        {
+          "mod": "0",
+          "date": "2026-10-01",
+          "type": null,
+          "cents": 38865652
+        }
+      ],
+      "source": "https://www.usaspending.gov/award/CONT_AWD_36C25627N0184_3600_36C25621A0025_3600/"
+    },
+    {
+      "id": "36C24826N0173",
+      "parent": "36C24824A0006",
+      "kind": "BPA CALL",
+      "agency": "Department of Veterans Affairs",
+      "office": "248-NETWORK CONTRACT OFFICE 8 (36C248)",
+      "scope": "BPA CALL OPTION 2 36C24824A0006 36C24826N0173, COAGULATION ANALYZER COST PER TEST AT VA CARIBBEAN HEALTHCARE SYSTEM.",
+      "signed": "2025-12-16",
+      "start": "2026-01-12",
+      "end": "2027-01-11",
+      "potentialEnd": "2027-01-11",
+      "obligationCents": 13104000,
+      "allOptionsCents": 13104000,
+      "place": "Parsippany, NJ",
+      "recipientCity": "Parsippany, NJ",
+      "actions": [
+        {
+          "mod": "0",
+          "date": "2025-12-16",
+          "type": null,
+          "cents": 13104000
+        }
+      ],
+      "source": "https://www.usaspending.gov/award/CONT_AWD_36C24826N0173_3600_36C24824A0006_3600/"
+    },
+    {
+      "id": "36C24527N0049",
+      "parent": "36C24525A0032",
+      "kind": "BPA CALL",
+      "agency": "Department of Veterans Affairs",
+      "office": "245-NETWORK CONTRACT OFFICE 5 (36C245)",
+      "scope": "COST PER REPORTABLE TEST COAGULATION EO 14398",
+      "signed": "2026-10-01",
+      "start": "2026-10-01",
+      "end": "2027-09-30",
+      "potentialEnd": "2027-09-30",
+      "obligationCents": 5796380,
+      "allOptionsCents": 5796384,
+      "place": "Parsippany, NJ",
+      "recipientCity": "Parsippany, NJ",
+      "actions": [
+        {
+          "mod": "0",
+          "date": "2026-10-01",
+          "type": null,
+          "cents": 5796380
+        }
+      ],
+      "source": "https://www.usaspending.gov/award/CONT_AWD_36C24527N0049_3600_36C24525A0032_3600/"
+    },
+    {
+      "id": "36C24627N0153",
+      "parent": "36C24625A0001",
+      "kind": "BPA CALL",
+      "agency": "Department of Veterans Affairs",
+      "office": "246-NETWORK CONTRACTING OFFICE 6 (36C246)",
+      "scope": "VISN 6 COAGULATION BPA - OY2",
+      "signed": "2026-10-01",
+      "start": "2026-10-01",
+      "end": "2027-09-30",
+      "potentialEnd": "2027-09-30",
+      "obligationCents": 6994704,
+      "allOptionsCents": 6994704,
+      "place": "Parsippany, NJ",
+      "recipientCity": "Parsippany, NJ",
+      "actions": [
+        {
+          "mod": "0",
+          "date": "2026-10-01",
+          "type": null,
+          "cents": 6994704
+        }
+      ],
+      "source": "https://www.usaspending.gov/award/CONT_AWD_36C24627N0153_3600_36C24625A0001_3600/"
+    },
+    {
+      "id": "36C24426N0469",
+      "parent": "36C24425A0037",
+      "kind": "BPA CALL",
+      "agency": "Department of Veterans Affairs",
+      "office": "244-NETWORK CONTRACT OFFICE 4 (36C244)",
+      "scope": "COAGULATION",
+      "signed": "2026-02-27",
+      "start": "2026-03-01",
+      "end": "2026-11-30",
+      "potentialEnd": "2026-11-30",
+      "obligationCents": 10811262,
+      "allOptionsCents": 10811262,
+      "place": "Lebanon, PA",
+      "recipientCity": "Parsippany, NJ",
+      "actions": [
+        {
+          "mod": "0",
+          "date": "2026-02-27",
+          "type": null,
+          "cents": 7206614
+        },
+        {
+          "mod": "P00001",
+          "date": "2026-08-20",
+          "type": "SUPPLEMENTAL AGREEMENT FOR WORK WITHIN SCOPE",
+          "cents": 3604648
+        }
+      ],
+      "source": "https://www.usaspending.gov/award/CONT_AWD_36C24426N0469_3600_36C24425A0037_3600/"
+    },
+    {
+      "id": "W81K0221F0197",
+      "parent": "36F79718D0351",
+      "kind": "DELIVERY ORDER",
+      "agency": "Department of Defense",
+      "office": "DEFENSE HEALTH AGENCY HCD WEST",
+      "scope": "DIAGNOSTICA STAGO ANALYZER/SUPPLIES",
+      "signed": "2021-08-27",
+      "start": "2021-10-01",
+      "end": "2026-09-30",
+      "potentialEnd": "2026-09-30",
+      "obligationCents": 59876880,
+      "allOptionsCents": 59876880,
+      "place": "Parsippany, NJ",
+      "recipientCity": "Parsippany, NJ",
+      "actions": [
+        {
+          "mod": "0",
+          "date": "2021-08-27",
+          "type": null,
+          "cents": 0
+        },
+        {
+          "mod": "P00001",
+          "date": "2021-10-14",
+          "type": "FUNDING ONLY ACTION",
+          "cents": 11975376
+        },
+        {
+          "mod": "P00002",
+          "date": "2022-05-23",
+          "type": "EXERCISE AN OPTION",
+          "cents": 0
+        },
+        {
+          "mod": "P00003",
+          "date": "2022-10-13",
+          "type": "FUNDING ONLY ACTION",
+          "cents": 11975376
+        },
+        {
+          "mod": "P00004",
+          "date": "2023-04-06",
+          "type": "EXERCISE AN OPTION",
+          "cents": 0
+        },
+        {
+          "mod": "P00005",
+          "date": "2023-10-05",
+          "type": "FUNDING ONLY ACTION",
+          "cents": 11975376
+        },
+        {
+          "mod": "P00006",
+          "date": "2024-05-16",
+          "type": "EXERCISE AN OPTION",
+          "cents": 0
+        },
+        {
+          "mod": "P00007",
+          "date": "2024-10-18",
+          "type": "SUPPLEMENTAL AGREEMENT FOR WORK WITHIN SCOPE",
+          "cents": 11975376
+        },
+        {
+          "mod": "P00008",
+          "date": "2025-02-07",
+          "type": "EXERCISE AN OPTION",
+          "cents": 0
+        },
+        {
+          "mod": "P00009",
+          "date": "2025-07-16",
+          "type": "OTHER ADMINISTRATIVE ACTION",
+          "cents": 0
+        },
+        {
+          "mod": "P00010",
+          "date": "2025-12-04",
+          "type": "FUNDING ONLY ACTION",
+          "cents": 11975376
+        },
+        {
+          "mod": "P00011",
+          "date": "2026-03-23",
+          "type": "OTHER ADMINISTRATIVE ACTION",
+          "cents": 0
+        },
+        {
+          "mod": "P00012",
+          "date": "2026-04-21",
+          "type": "OTHER ADMINISTRATIVE ACTION",
+          "cents": 0
+        }
+      ],
+      "source": "https://www.usaspending.gov/award/CONT_AWD_W81K0221F0197_9700_36F79718D0351_3600/"
+    },
+    {
+      "id": "36C25726N0320",
+      "parent": "36C25723A0020",
+      "kind": "BPA CALL",
+      "agency": "Department of Veterans Affairs",
+      "office": "257-NETWORK CONTRACT OFFICE 17 (36C257)",
+      "scope": "COAGULATION CPRR",
+      "signed": "2026-04-30",
+      "start": "2026-07-01",
+      "end": "2027-06-30",
+      "potentialEnd": "2027-06-30",
+      "obligationCents": 12224450,
+      "allOptionsCents": 12224450,
+      "place": "Parsippany, NJ",
+      "recipientCity": "Parsippany, NJ",
+      "actions": [
+        {
+          "mod": "0",
+          "date": "2026-04-30",
+          "type": null,
+          "cents": 12224450
+        }
+      ],
+      "source": "https://www.usaspending.gov/award/CONT_AWD_36C25726N0320_3600_36C25723A0020_3600/"
+    }
+  ]
+}
