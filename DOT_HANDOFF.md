@@ -27,6 +27,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 [BioCytex insert-page audit #616](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/616) is retained on main (ad065cac, [Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48254160787)). Fifteen original fingerprints and 117 candidate page locators passed offline replay. No product, material composition or regulatory claim was admitted to the demo.
 
+[VA Quantra award and option #618](docs/lanes/j-i-us-va-quantra-award-option-release-2026-12-09.md) is verified live. The case separates $164,600 committed from the $411,500 potential, without claiming payment or a clinical installation.
+
 [Cook County Quantra approval and equipment payment #617](docs/lanes/j-i-cook-county-quantra-payment-release-2026-12-09.md) is verified live. The same contract number ties one $79,000 equipment check to the $229,000 approval ceiling without confirming installation or delivery.
 
 [Tcoag Malaysia–U.S. exact printed-code navigation #615](docs/lanes/j-i-tcoag-malaysia-us-exact-crosslinks-release-2026-12-09.md) is verified live. The T1202 comparison connects source records without equating registrations or packs.
