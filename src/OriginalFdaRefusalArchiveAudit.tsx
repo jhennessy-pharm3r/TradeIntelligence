@@ -46,7 +46,7 @@ function ArchiveDisclosure(){
     {isFixed&&<p><strong>{number.format(audit.duplicateKeys)} duplicate source keys; {number.format(audit.unusableFeiRows)} unusable manufacturer FEIs.</strong> A usable FEI field is not independent proof of identity.</p>}
     {isFixed&&audit.previouslyPublishedIrishControl&&<p><strong>Previously published Irish refusal, control only.</strong> It was reproduced as a separate check, not a new refusal or one of the two screened identities.</p>}
     {control&&<p><strong>Existing Taverny refusal, control only.</strong> The separate <time dateTime={control.refusalDate}>{control.refusalDate}</time> row, data record {control.dataRow} (physical line {control.physicalLine} at the end of the record), reproduced the already published line. It is not a new refusal or one of the two screened identities.</p>}
-    <p>This does not establish company-wide zero refusals, continuous historical identity, site operations, shipment counts, customs importer roles or a refusal rate. It does not resolve either missing national archive.</p>
+    <p>This does not establish company-wide zero refusals, continuous historical identity, site operations, shipment counts, customs importer roles or a refusal rate. These exact period screens do not establish coverage in other archives.</p>
     <dl>
       <dt>Original archive member</dt><dd>{audit.archive.member} · CRC32 <code>{audit.archive.memberCrc32}</code></dd>
       <dt>Original ZIP SHA-256</dt><dd><code>{audit.archive.zipSha256}</code></dd>

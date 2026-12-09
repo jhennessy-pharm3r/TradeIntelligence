@@ -1,0 +1,26 @@
+{
+  "periods": [
+    {
+      "period": "2014-2018",
+      "archiveUrl": "https://www.accessdata.fda.gov/scripts/ImportRefusals/downloads/Import_Refusal_2014-2018.zip",
+      "member": "REFUSAL_ENTRY_2014_2018.csv",
+      "uniqueSourceLineKeys": 90182,
+      "firstRefusalDate": "2014-01-02",
+      "lastRefusalDate": "2018-12-31",
+      "unusableManufacturerFeis": 76
+    },
+    {
+      "period": "2019-2023",
+      "archiveUrl": "https://www.accessdata.fda.gov/scripts/ImportRefusals/downloads/Import_Refusal_2019-2023.zip",
+      "member": "REFUSAL_ENTRY_2019_2023.csv",
+      "uniqueSourceLineKeys": 76819,
+      "firstRefusalDate": "2019-01-02",
+      "lastRefusalDate": "2023-12-30",
+      "unusableManufacturerFeis": 3
+    }
+  ],
+  "selectedManufacturerFeis": 10,
+  "candidateManufacturerFeisHeld": 30,
+  "binsMatching": 360,
+  "binsCompared": 360
+}

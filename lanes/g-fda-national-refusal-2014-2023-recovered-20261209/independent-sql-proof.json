@@ -1,0 +1,32 @@
+{
+  "nationalDistinctRows": 167001,
+  "exactFeiHits": 0,
+  "earlierReportComparison": {
+    "scope": "FDA reported country fields, France/Ireland/Germany, country-month counts only (not row membership equivalence)",
+    "binsCompared": 360,
+    "binsMatching": 360,
+    "earlierLegacyRows": 8126,
+    "nationalRowsForSameBins": 8126,
+    "byCountry": {
+      "FR": {
+        "countryMonths": 120,
+        "matchedCounts": 120,
+        "earlierReportRows": 3114,
+        "newNationalRows": 3114
+      },
+      "IE": {
+        "countryMonths": 120,
+        "matchedCounts": 120,
+        "earlierReportRows": 900,
+        "newNationalRows": 900
+      },
+      "DE": {
+        "countryMonths": 120,
+        "matchedCounts": 120,
+        "earlierReportRows": 4112,
+        "newNationalRows": 4112
+      }
+    },
+    "differingBins": []
+  }
+}

@@ -13,6 +13,8 @@ import {TwVwfAgCustomerStock} from './TwVwfAgCustomerStock';
 import {ShipmentReceiptCalendar} from './ShipmentReceiptCalendar';
 import {archiveCoverageMetric} from './archive-coverage-metrics';
 import {OriginalFdaRefusalArchiveAudit} from './OriginalFdaRefusalArchiveAudit';
+import {FdaRollingRefusalCoverage} from './FdaRollingRefusalCoverage';
+import {FdaRecoveredRefusalArchives} from './FdaRecoveredRefusalArchives';
 import {FdaRoleScreen} from './FdaRoleScreen';
 import {FdaRegistrationReference} from './FdaRegistrationReference';
 import {MhraPardGuidance} from './MhraPardGuidance';
@@ -454,13 +456,15 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
             {route.page==='trade'&&<section className="ledger" aria-labelledby="trade-coverage"><p className="kicker">SOURCE COVERAGE · ALL PERIODS</p><h2 id="trade-coverage">What the FDA records cover</h2><ul><li><strong>Refusal archives:</strong> {release.tradeCoverage.refusalGroupsReplayed} of {release.tradeCoverage.refusalGroupsAttempted} attempted archive groups replayed. The {release.tradeCoverage.refusalMissing.join(' and ')} groups were unavailable in this run.</li><li><strong>Shipment Details:</strong> TradeIntelligence has not replayed these originals and shows no independently verified Shipment Details lines. The earlier pinned archive inventory is available in the receipt calendar below.</li></ul><p data-testid="fda-publisher-inventory-summary"><strong>Latest FDA publisher inventory ({archiveCoverageMetric.current.reviewedOn}):</strong> {archiveCoverageMetric.current.receiptMonths} of {archiveCoverageMetric.current.listedMonths} currently listed months have upstream-reported whole ZIP hashes; {archiveCoverageMetric.current.unknownMonths.length} months lack a pinned upstream whole ZIP receipt. November 2026 is newly listed, not replayed.</p><p>Search and country filters apply to findings below, not to archive availability. The evidence jurisdiction is the regulator's jurisdiction, not the shipment origin.</p><p><a href="https://github.com/jhennessy-pharm3r/TradeIntelligence/blob/dcbdb1ea86b13ce62050f73fd0df6f000346a908/docs/lanes/g-current-archive-receipt-reconciliation.md" target="_blank" rel="noreferrer">Review the current Shipment Details coverage audit (new tab)</a></p><p><a href="https://github.com/jhennessy-pharm3r/TradeIntelligence/blob/9bbfb44c5735c6523f52647215c1f96e558b1d2c/docs/lanes/g.md" target="_blank" rel="noreferrer">Review the refusal archive audit and prior Shipment Details snapshot (new tab)</a></p>
               {!route.record&&<ShipmentReceiptCalendar/>}
               <OriginalFdaRefusalArchiveAudit route={route}/>
+              <FdaRollingRefusalCoverage route={route}/>
+              <FdaRecoveredRefusalArchives route={route}/>
             </section>}
             {route.page==='trade'&&scopedReport&&<section className="ledger" aria-labelledby="scoped-report">
               <p className="kicker">SEPARATE COVERAGE CHECK · NOT FILTERED</p>
               <h2 id="scoped-report">FDA legacy report: two manufacturer identities checked</h2>
               <p>From January 2014 through December 2023, the FDA legacy report returned {scopedReport.linesScreened.toLocaleString('en-US')} refusal lines across {scopedReport.reconciled} reconciled France and Ireland country-month checks. Each identity was checked only within its corresponding FDA-reported manufacturer country below. Neither exact name and FEI pair matched.</p>
               <ul>{scopedReport.identities.map(i=><li key={i.fei}><strong>{countryName(i.country)}:</strong> {i.name} (FEI {i.fei}) · {i.linesScreened.toLocaleString('en-US')} source lines checked</li>)}</ul>
-              <p>Both known control records were reproduced. This does not establish zero company-wide refusals, complete national coverage, shipment counts, or a refusal rate. The national ZIP gaps above remain open.</p>
+              <p>Both known control records were reproduced. This does not establish zero company-wide refusals, complete national coverage, shipment counts, or a refusal rate. These country reports were checked before the national ZIPs were recovered. The newer archive comparison is separate.</p>
               <a href="https://github.com/jhennessy-pharm3r/TradeIntelligence/blob/2c5990cea0750d5f9ceccb327bebf0a314b5c895/lanes/g/refusal-gap-probe.json" target="_blank" rel="noreferrer">Inspect the pinned FDA report reconciliation (new tab)</a>
             </section>}
             {route.page==='organization'&&!route.record&&<PakistanReportedRoles route={route}/>}

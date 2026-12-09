@@ -1,0 +1,36 @@
+{
+  "archiveVintages": 6,
+  "distinctLineKeys": 565620,
+  "dates": [
+    "2002-01-01",
+    "2026-11-22"
+  ],
+  "exactScopeManufacturingFeiMatches": [
+    {
+      "date": "2012-07-13",
+      "manufacturerFei": "3003565434",
+      "manufacturerNameAsFiled": "Diagnostica Stago - Taverny Site",
+      "manufacturerCountryAsFiled": "FR",
+      "canonicalKey": "fda-refusal-line-ee838b169652dd678ca0"
+    },
+    {
+      "date": "2026-04-21",
+      "manufacturerFei": "3009022753",
+      "manufacturerNameAsFiled": "Tcoag Ireland Limited",
+      "manufacturerCountryAsFiled": "IE",
+      "canonicalKey": "fda-refusal-line-ca5a98fe036e92e7ea23"
+    }
+  ],
+  "heldNameLead": {
+    "date": "2004-07-19",
+    "manufacturerFei": "3003167630",
+    "manufacturerNameAsFiled": "Milenia Biotec Gmbh",
+    "manufacturerCountryAsFiled": "DE",
+    "heldKey": "fda-refusal-line-97e0a37dc0228c58e97e",
+    "productCodeAsFiled": "54GYY01",
+    "productDescriptionAsFiled": "BOVINE (COW, ETC.) (ANIMAL BY-PRODUCTS AND EXTRACTS)"
+  },
+  "selectedManufacturerFeis": 10,
+  "candidateManufacturerFeis": 30,
+  "scope": "Six disjoint FDA published archive snapshots; reported manufacturer fields only, no shipment universe, corporate relationship, authorized importer, or market status inferred."
+}
