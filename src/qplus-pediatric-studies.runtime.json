@@ -1,0 +1,100 @@
+{
+  "checkedUtcDate": "2026-12-09",
+  "fdaMinAgeAsReviewed": 18,
+  "earlierTerminated": {
+    "id": "NCT05645133",
+    "protocol": "IIS-005",
+    "kind": "Earlier pediatric reference-interval study",
+    "sponsor": "HemoSonics LLC",
+    "status": "TERMINATED",
+    "stopReasonAsReported": "PI relocated to another institution",
+    "updatedAsShown": "2023-06-15",
+    "actualStart": "2023-02-27",
+    "actualCompletion": "2023-06-10",
+    "actualEnrollment": 93,
+    "sites": [
+      {
+        "facility": "Nicklaus Childrens Hospital",
+        "city": "Miami",
+        "state": "Florida",
+        "country": "United States"
+      }
+    ],
+    "originalUrl": "https://clinicaltrials.gov/api/v2/studies/NCT05645133",
+    "sourceSha256": "2df299ca3b8641120bb2867dd763519f737833e6f3320cd10e7b6bb8f51b3cbf"
+  },
+  "studies": [
+    {
+      "id": "NCT07447713",
+      "protocol": "HEMCS-050",
+      "kind": "Pediatric reference range",
+      "sponsor": "HemoSonics LLC",
+      "status": "NOT_YET_RECRUITING",
+      "updatedAsShown": "2026-09-17",
+      "estimatedStart": "2027-03-15",
+      "estimatedEnrollment": 240,
+      "sites": [
+        {
+          "facility": "UCLA Mattel Children's Hospital",
+          "city": "Los Angeles",
+          "state": "California",
+          "country": "United States"
+        },
+        {
+          "facility": "Children's Healthcare of Atlanta",
+          "city": "Atlanta",
+          "state": "Georgia",
+          "country": "United States"
+        },
+        {
+          "facility": "Boston Children's Hospital",
+          "city": "Boston",
+          "state": "Massachusetts",
+          "country": "United States"
+        },
+        {
+          "facility": "University Children's Hospital Zurich",
+          "city": "Zurich",
+          "state": null,
+          "country": "Switzerland"
+        }
+      ],
+      "originalUrl": "https://clinicaltrials.gov/api/v2/studies/NCT07447713",
+      "sourceSha256": "a6175ec0bc21ae25cc0db65014181eab84b8ee96903d04dd57c1a63a3eb88d44"
+    },
+    {
+      "id": "NCT07597278",
+      "protocol": "HEMCS-051",
+      "kind": "Pediatric cardiovascular performance",
+      "sponsor": "HemoSonics LLC",
+      "status": "NOT_YET_RECRUITING",
+      "updatedAsShown": "2026-09-17",
+      "estimatedStart": "2027-06-25",
+      "estimatedEnrollment": 160,
+      "sites": [
+        {
+          "facility": "UCLA Mattel Children's Hospital",
+          "city": "Los Angeles",
+          "state": "California",
+          "country": "United States"
+        },
+        {
+          "facility": "Children's Healthcare of Atlanta",
+          "city": "Atlanta",
+          "state": "Georgia",
+          "country": "United States"
+        },
+        {
+          "facility": "Children's Hospital of Philadelphia",
+          "city": "Philadelphia",
+          "state": "Pennsylvania",
+          "country": "United States"
+        }
+      ],
+      "originalUrl": "https://clinicaltrials.gov/api/v2/studies/NCT07597278",
+      "sourceSha256": "5d289ffe1c5a39b7eab5b532fb3d160d8ae6e73fb2a74cd0494a2eb9a9114842"
+    }
+  ],
+  "fdaDeNovoRecordUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/denovo.cfm?id=DEN180017",
+  "fdaModificationRecordUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K232215"
+}
