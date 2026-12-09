@@ -1,0 +1,100 @@
+{
+  "capturedOn": "2026-12-09",
+  "exactRecipient": "TCOAG US INC",
+  "recipientUei": "D1ENY45MMEK8",
+  "scope": "U.S. federal prime contract awards returned by the pinned exact-recipient search",
+  "searchWindow": {
+    "start_date": "2007-10-01",
+    "end_date": "2026-12-09"
+  },
+  "queryEvidence": {
+    "bytes": 598,
+    "sha256": "d5299fdcfffab93eb6cdc051c1268327e7dc32625234f45867a3b9e154b036ea"
+  },
+  "indexEvidence": {
+    "bytes": 2354,
+    "sha256": "484071413835cb86328c876f05ccbf0032f3a32b9f2dbe0d45af1e96b222d1e5"
+  },
+  "awards": [
+    {
+      "id": "VA69D578A10418",
+      "source": "https://www.usaspending.gov/award/CONT_AWD_VA69D578A10418_3600_V797P7181A_3600/",
+      "signed": "2011-09-23",
+      "sourceAwardingAgency": "Department of Veterans Affairs",
+      "scope": "Lupus anticoagulant controls",
+      "recipientParentField": "STAGO INTERNATIONAL",
+      "recipientParentUeiField": "MEHGB3JB5RV6",
+      "actions": 1,
+      "commitmentCents": 467520,
+      "outlayReported": false,
+      "awardEvidence": {
+        "bytes": 6484,
+        "sha256": "d24512564cc09739982f433be178222a15a1ea51fb8698b83ac84bdb11cebafe"
+      },
+      "transactionEvidence": {
+        "bytes": 477,
+        "sha256": "b4f095d81dcac7130ea3bad7440c687a420d834efbb76bf9937c74b2fceaa18d"
+      }
+    },
+    {
+      "id": "W91YTV11F0006",
+      "source": "https://www.usaspending.gov/award/CONT_AWD_W91YTV11F0006_9700_V797P7181A_3600/",
+      "signed": "2010-10-20",
+      "sourceAwardingAgency": "Department of Defense",
+      "scope": "PT, APTT and fibrinogen tests priced per reportable result",
+      "recipientParentField": "STAGO INTERNATIONAL",
+      "recipientParentUeiField": "MEHGB3JB5RV6",
+      "actions": 12,
+      "commitmentCents": 16782561,
+      "outlayReported": false,
+      "awardEvidence": {
+        "bytes": 6420,
+        "sha256": "a6e37ea997ae6cc9ccadc211307bc24cc260251773caa8e90c2dce8804026adc"
+      },
+      "transactionEvidence": {
+        "bytes": 4690,
+        "sha256": "f596a65d87cf7ffbae0f73c990c370c4951f0a5f5402b98f5364c212ff0ef83a"
+      }
+    },
+    {
+      "id": "W91YU010P0723",
+      "source": "https://www.usaspending.gov/award/CONT_AWD_W91YU010P0723_9700_-NONE-_-NONE-/",
+      "signed": "2010-09-16",
+      "sourceAwardingAgency": "Department of Defense",
+      "scope": "Maintenance, repair and service",
+      "recipientParentField": "DIAGNOSTICA STAGO INC",
+      "recipientParentUeiField": "ND7MY2A4ZUE9",
+      "actions": 2,
+      "commitmentCents": 1500000,
+      "outlayReported": false,
+      "awardEvidence": {
+        "bytes": 6167,
+        "sha256": "6ad2e2d145dff79b1e229f7038961bbef612140efd6a07b8facc2642b5cbbee9"
+      },
+      "transactionEvidence": {
+        "bytes": 865,
+        "sha256": "800777d9ffb2a63a30028ae619d5ee572482d438fa1f95fefbf67fe1ba088f65"
+      }
+    },
+    {
+      "id": "W91YU012F0115",
+      "source": "https://www.usaspending.gov/award/CONT_AWD_W91YU012F0115_9700_V797P7181A_3600/",
+      "signed": "2012-08-14",
+      "sourceAwardingAgency": "Department of Defense",
+      "scope": "Coagulation supplies",
+      "recipientParentField": "STAGO INTERNATIONAL",
+      "recipientParentUeiField": "MEHGB3JB5RV6",
+      "actions": 3,
+      "commitmentCents": 904214,
+      "outlayReported": false,
+      "awardEvidence": {
+        "bytes": 6435,
+        "sha256": "a34f08ad3de0fa17a9dc5e3c5602bff3b44abe0faaa116e5e4244b596652065a"
+      },
+      "transactionEvidence": {
+        "bytes": 1192,
+        "sha256": "5104f822b147e4055fe8af5abf26173e98182e3cd120521c843a7e3a093e4533"
+      }
+    }
+  ]
+}
