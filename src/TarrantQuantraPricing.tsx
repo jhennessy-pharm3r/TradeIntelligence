@@ -1,4 +1,5 @@
 import type {Route} from './model';
+import {CookCountyQuantra} from './CookCountyQuantra';
 import evidence from './organization-procurement/tarrant-quantra-pricing.json' with {type:'json'};
 
 const sourceLabel:Record<string,string>={
@@ -11,6 +12,10 @@ const matched=new Set([evidence.id,evidence.buyer,evidence.buyerAlias,evidence.p
 const amount=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
 
 export function TarrantQuantraPricing({route}:{route:Route}){
+  return <><CookCountyQuantra route={route}/><TarrantCountyBoardApproval route={route}/></>;
+}
+
+function TarrantCountyBoardApproval({route}:{route:Route}){
   if(!['organization','products'].includes(route.page)||route.record||(route.jurisdiction&&route.jurisdiction!=='US')||!matched.has(query(route.q)))return null;
   return <section className="ledger" aria-labelledby="tarrant-quantra-title">
     <p className="kicker">UNITED STATES · SUPPORTING PROCUREMENT EVIDENCE</p>
