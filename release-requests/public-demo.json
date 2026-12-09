@@ -1,6 +1,6 @@
 {
-  "mode": "deploy",
-  "source_commit": "4b8b98c4e1a29f0c7c77109cb56deb2c21fbeadb",
-  "quality_run": 48250001509,
-  "manifest_sha256": "2404e5b711c8affa95cf5e839af3e98ec65f8eda548c4ac17ecaf028171d477a"
+  "mode": "stage",
+  "source_commit": "8121800d6ef2829177598bc9257cdff86d08ddf3",
+  "quality_run": 48261322275,
+  "manifest_sha256": null
 }
