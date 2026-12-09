@@ -6,7 +6,7 @@ import fdaDeNovo from '../lanes/d-i-fda-den180017-reader/runtime.json' with {typ
 type EvidenceDate = {label:string; value:string};
 type Source = {label:string; url:string};
 export type LabEvidence = {
- id:string; country:'FR'|'EE'|'GB'|'CH'|'US'; title:string; kind:'scope'|'reported-use'|'reported-program'|'withdrawn-study'|'published-study';
+ id:string; country:'FR'|'EE'|'GB'|'CH'|'US'|'JP'; title:string; kind:'scope'|'reported-use'|'reported-program'|'withdrawn-study'|'published-study';
  observation:string; boundary:string; dates:EvidenceDate[]; sources:Source[]; terms:string[];
 };
 
@@ -80,6 +80,14 @@ export const quantraLabEvidence:ReadonlyArray<LabEvidence>=[
 
  limogesQuantraEvidence,
  ...reunionQuantraEvidence,
+ {id:'jp-dokkyo-qplus-pmid-39755469',country:'JP',title:'Koshigaya · Dokkyo Saitama Medical Center QPlus study',kind:'published-study',
+  observation:'Suzuki and colleagues report a single-centre Quantra QPlus study with 50 participants enrolled. Their affiliations identify Dokkyo Medical University Saitama Medical Center. Separately, hospital ethics minutes list a QPlus study end report under reference 21054.',
+  boundary:'This is historical research evidence, not proof of a purchase, installation, present use or use of the cartridges in the 2021 recall.',
+  dates:[{label:'Study end report listed in committee minutes',value:'2023-09-13'},{label:'Paper first published online',value:'2024-12-09'}],
+  sources:[{label:'Suzuki et al. · PubMed 39755469, abstract and affiliations',url:'https://pubmed.ncbi.nlm.nih.gov/39755469/'},
+   {label:'Dokkyo · ethics committee minutes, page 12',url:'https://dept.dokkyomed.ac.jp/dep-k/shien/research/files/committee/202309record.pdf#page=12'},
+   {label:'Dokkyo · Saitama Medical Center campus directory',url:'https://www.dokkyomed.ac.jp/dmu/english/patients/saitama.html'}],
+  terms:['dokkyo','dokkyo saitama','dokkyo medical university saitama medical center','koshigaya','39755469','21054','qplus','quantra qplus','10.1053/j.jvca.2024.12.009']},
 ];
 
 const normalize=(text:string)=>text.normalize('NFD').replace(/\p{Diacritic}/gu,'').trim().toLowerCase();

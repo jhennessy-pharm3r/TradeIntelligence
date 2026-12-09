@@ -6,9 +6,9 @@ import yavapai from '../lanes/j-us-yavapai-qplus-use-20261209/narrow-receipt.jso
 const select=hash=>selectQuantraLabEvidence(parseRoute(hash));
 test('Quantra lab evidence keeps scopes, reported use, completed studies and withdrawal distinct',()=>{
  const all=select('#/products?q=Quantra');
- assert.equal(all.length,11);
- assert.deepEqual(all.map(row=>row.kind),['scope','scope','scope','reported-use','withdrawn-study','published-study','published-study','published-study','scope','reported-program','published-study']);
- assert.equal(new Set(all.map(row=>row.id)).size,11);
+ assert.equal(all.length,12);
+ assert.deepEqual(all.map(row=>row.kind),['scope','scope','scope','reported-use','withdrawn-study','published-study','published-study','published-study','scope','reported-program','published-study','published-study']);
+ assert.equal(new Set(all.map(row=>row.id)).size,12);
  assert.equal(select('#/products?q=Quantra&country=FR').length,6);
  assert.equal(select('#/products?q=Quantra&country=EE')[0].kind,'reported-use');
  assert.equal(select('#/products?q=Quantra&country=GB')[0].kind,'withdrawn-study');
@@ -21,7 +21,7 @@ test('Quantra lab evidence keeps scopes, reported use, completed studies and wit
  const us=select('#/products?q=QPlus&country=US');
  assert.deepEqual(ch.map(x=>x.id),['ch-nct04210830']);
  assert.deepEqual(us.map(x=>x.id),['us-nct03152461','us-nct05501730']);
- assert.equal(select('#/products?q=QPlus').length,5);
+ assert.equal(select('#/products?q=QPlus').length,6);
  assert.equal(select('#/products?q=QStat&country=CH').length,0);
  assert.equal(select('#/products?q=KT-0010&country=CH').length,0);
  assert.match(ch[0].observation,/at no charge/);
@@ -33,7 +33,7 @@ test('Quantra lab evidence keeps scopes, reported use, completed studies and wit
  assert.ok(quantraLabEvidence.filter(row=>row.kind==='scope').every(row=>row.sources.length===2));
  assert.match(quantraLabEvidence[2].sources[0].url,/#page=19$/);
  assert.match(quantraLabEvidence[2].sources[1].url,/#page=20$/);
- for(const hash of ['#/products','#/products?q=Quantra&country=JP','#/products?q=Quantra&record=unknown',
+ for(const hash of ['#/products','#/products?q=Quantra&country=TW','#/products?q=Quantra&record=unknown',
   '#/products?q=3000000028','#/products?q=stago','#/products?q=KT-0010&country=FR','#/regulation?q=Quantra','#/trade?q=Quantra']){
   assert.deepEqual(select(hash),[],hash);
  }
@@ -66,4 +66,14 @@ test('Réunion keeps the institutional program and historical study separate wit
  assert.deepEqual(select('#/products?country=FR&q=199379'),[]);
  assert.deepEqual(select('#/products?country=US&q=Réunion'),[]);
  assert.doesNotMatch(JSON.stringify(rows),/2024-A01342|50 no-charge|€1|marche|call-off/i);
+});
+
+test('Dokkyo supports single historical QPlus research without inferring recall lot or current registry status',()=>{
+ const rows=select('#/products?country=JP&q=39755469');
+ assert.equal(rows.length,1);
+ assert.match(rows[0].observation,/50 participants enrolled.*21054/);
+ assert.match(rows[0].boundary,/not proof of a purchase, installation, present use/);
+ assert.equal(rows[0].sources[1].url,'https://dept.dokkyomed.ac.jp/dep-k/shien/research/files/committee/202309record.pdf#page=12');
+ for(const q of ['3000000028','jRCT1032220207','KT-0010','KT-0022'])assert.deepEqual(select('#/products?country=JP&q='+q),[]);
+ assert.deepEqual(select('#/products?country=FR&q=39755469'),[]);
 });

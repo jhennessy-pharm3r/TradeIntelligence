@@ -1,0 +1,67 @@
+{
+  "noticeNumbers": {
+    "analyzer": "13B1X00161000024",
+    "qplus": "13B1X00161000025",
+    "qstat": "13B1X00161000026"
+  },
+  "separateRefs": {
+    "analyzer": "HS-001",
+    "qplus": "KT-0010",
+    "qstat": "KT-0022"
+  },
+  "localRole": "Japanese manufacturing-and-marketing entity",
+  "localNameAsFiled": "平和物産株式会社",
+  "manufacturer": "HemoSonics, LLC",
+  "noPrintedExtraZeroInPinnedPmda": true,
+  "dokkyo": {
+    "pmid": "39755469",
+    "enrolled": 50,
+    "committeeRef": "21054",
+    "committeeDate": "2023-09-13",
+    "committeeLocator": "p. 12",
+    "registryVerified": false,
+    "recallLotLinked": false
+  },
+  "sources": {
+    "heiwa-analyzer.pdf": {
+      "url": "https://www.heiwa-bussan.co.jp/wp/wp-content/uploads/AD_Quantra_v6_202606.pdf",
+      "bytes": 368500,
+      "sha256": "a927717cc3fd5b30019d56bbaa34c61171a35c9f04c6eb76a8930cb61b4352ab"
+    },
+    "heiwa-qplus.pdf": {
+      "url": "https://www.heiwa-bussan.co.jp/wp/wp-content/uploads/AD_QPlus_v9_202606.pdf",
+      "bytes": 487424,
+      "sha256": "a970b8b5048c6af744ddcc145b1584da26867af74ff3e0032ac47c4e9ee64521"
+    },
+    "pmda-qplus.pdf": {
+      "url": "https://www.pmda.go.jp/PmdaSearch/kikiDetail/ResultDataSetPDF/700010_13B1X00161000025_A_01_09",
+      "bytes": 492117,
+      "sha256": "7a45d167b6c4308f4e684a74f15034ab1aacf4aa4ede7eed75313b1bb3d11f1f"
+    },
+    "pmda-qstat.pdf": {
+      "url": "https://www.pmda.go.jp/PmdaSearch/kikiDetail/ResultDataSetPDF/700010_13B1X00161000026_A_01_09",
+      "bytes": 489267,
+      "sha256": "9735bcc6fceda5e74d7fe36095612c4d8edff0ebd10d992f86d3edbbefc8dea9"
+    },
+    "heiwa-specs.html": {
+      "url": "https://www.heiwa-bussan.co.jp/quantra/",
+      "bytes": 76258,
+      "sha256": "b870b74022fb40d1231ce68bec71755b89df7102cb06c2dd2d311a6679188956"
+    },
+    "dokkyo-end.pdf": {
+      "url": "https://dept.dokkyomed.ac.jp/dep-k/shien/research/files/committee/202309record.pdf",
+      "bytes": 539419,
+      "sha256": "07421353342eb174e314486d8b4abbd5260756f2f0a0c2c8d4b87d4648b135c9"
+    },
+    "dokkyo-pubmed.xml": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=39755469&retmode=xml",
+      "bytes": 9298,
+      "sha256": "50d439f2bb4c35c8d2cf575d5dc05763b3c0cd250a3e353ccea91e184a218f57"
+    },
+    "dokkyo-site.html": {
+      "url": "https://www.dokkyomed.ac.jp/dmu/english/patients/saitama.html",
+      "bytes": 14065,
+      "sha256": "c924c973aa6fa2f3a715a9c10bb1c877c347966c49d5d4769172918a459a0e62"
+    }
+  }
+}

@@ -9,9 +9,9 @@ for(const width of [320,1440])test('Quantra supporting records stay distinct and
  });
  const panel=page.getByRole('region',{name:'Quantra laboratory and study evidence',exact:true});
  await page.goto('/#/products?q=Quantra');
- await expect(panel.getByRole('article')).toHaveCount(11);
+ await expect(panel.getByRole('article')).toHaveCount(12);
  const jurisdiction=page.getByRole('search').getByLabel('Evidence jurisdiction');
- for(const code of ['FR','EE','GB','CH','US'])await expect(jurisdiction.locator('option[value='+code+']')).toHaveCount(1);
+ for(const code of ['FR','EE','GB','CH','US','JP'])await expect(jurisdiction.locator('option[value='+code+']')).toHaveCount(1);
  await jurisdiction.selectOption('FR');
  await expect(panel.getByRole('article')).toHaveCount(6);
  const villejuif=panel.getByRole('article',{name:'Villejuif · Gustave Roussy laboratory'});
@@ -97,4 +97,18 @@ for(const width of [320,1440])test('Réunion program count and published QPlus s
  await page.goto('/#/products?country=FR&q=QPlus');await expect(program).toHaveCount(0);await expect(research).toBeVisible();
  await page.goto('/#/products?country=US&q=Réunion');await expect(panel).toHaveCount(0);
  await page.goBack();await expect(research).toBeVisible();expect(outbound).toEqual([]);
+});
+
+for(const width of [320,1440])test('Dokkyo study and the old QPlus recall are independent at '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ const ledger=page.getByRole('region',{name:'Quantra laboratory and study evidence',exact:true});
+ const row=ledger.getByRole('article',{name:/^Koshigaya/});
+ await page.goto('/#/products?country=JP&q=39755469');
+ await expect(row).toContainText(/50 participants enrolled.*21054/);
+ const fold=row.locator('summary'); await fold.press('Enter'); await expect(fold).toBeFocused();
+ await expect(row.getByRole('link',{name:/committee minutes, page 12/})).toHaveAttribute('href',/202309record.pdf#page=12$/);
+ await page.goto('/#/products?country=JP&q=3000000028');
+ await expect(row).toHaveCount(0);
+ await expect(page.getByRole('heading',{name:'Quantra QPlus: lot 3000000028',exact:true})).toBeVisible();
+ await page.goBack();await expect(row).toBeVisible();
 });
