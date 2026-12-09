@@ -117,8 +117,10 @@ export function AtlasMap({countries,country,color,countryValues,countryGeometry=
             used.push(pixel);
             const text=document.createElement('span');
             text.textContent=row.label;text.setAttribute('aria-hidden','true');
-            tooltip({permanent:true,direction:'center',interactive:false,opacity:1,className:'atlas-local-label'})
+            const label=tooltip({permanent:true,direction:'center',interactive:false,opacity:1,className:'atlas-local-label'})
               .setLatLng(position).setContent(text).addTo(labels);
+            // These map labels are decorative; leave record tooltips accessible.
+            label.getElement()?.setAttribute('aria-hidden','true');
           }
           return;
         }
@@ -127,9 +129,10 @@ export function AtlasMap({countries,country,color,countryValues,countryGeometry=
           const node=document.createElement('span');
           node.textContent=item.name;
           node.setAttribute('aria-hidden','true');
-          tooltip({permanent:true,direction:'center',interactive:false,opacity:1,
+          const label=tooltip({permanent:true,direction:'center',interactive:false,opacity:1,
             className:'atlas-context-label atlas-context-'+item.kind})
             .setLatLng([item.lat,item.lon]).setContent(node).addTo(labels);
+          label.getElement()?.setAttribute('aria-hidden','true');
         }
       };
       const drawRegional=()=>{
