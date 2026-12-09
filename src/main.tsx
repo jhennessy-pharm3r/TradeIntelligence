@@ -292,8 +292,11 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
   const networkEntryHref=marketMode||publicWorkspace?globalNetworkPath:globalNetworkEntryHref(dashboardHash);
   // The Atlas entry keeps its existing route format and admitted role layers.
   // Other workspaces begin at the established overview atlas, without their table/detail selectors.
+  // A bare landing URL renders Overview but has no hash route to extend.
+  // Keep the Atlas entry in the app's hash, not the document query string.
+  const atlasEntryHash=!dashboardHash||dashboardHash==='#/'?dashboardRouteHref(route,geography):dashboardHash;
   const atlasEntryBase=!networkWorkspace&&!marketMode&&!publicWorkspace&&atlasIsAvailable(route.page)
-    ?route.record?dashboardScopeHref({...route,record:''},dashboardHash):dashboardHash
+    ?route.record?dashboardScopeHref({...route,record:''},dashboardHash):atlasEntryHash
     :dashboardRouteHref({page:'overview',q:marketMode||publicWorkspace||blockedNetwork?'':route.q,
       jurisdiction:marketMode||publicWorkspace||blockedNetwork?'':route.jurisdiction,record:''},marketMode||publicWorkspace||blockedNetwork?'':geography);
   const atlasEntryHref=keepInvestigation(writeAtlasWorkspace(atlasEntryBase,{workspace:true}));
