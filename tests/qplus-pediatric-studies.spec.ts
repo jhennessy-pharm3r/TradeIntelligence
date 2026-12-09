@@ -8,6 +8,8 @@ for(const width of [320,1440])test('QPlus pediatric plans, distinct from operati
  await expect(panel).toContainText('5 distinct planned institutions');
  await expect(panel).toContainText('not yet recruiting');
  await expect(panel).toContainText('not a pediatric clearance');
+ await expect(panel.getByRole('link',{name:'FDA De Novo record',exact:true})).toHaveAttribute('href',/denovo\.cfm\?id=DEN180017$/);
+ await expect(panel.getByRole('link',{name:'FDA 510(k) record',exact:true})).toHaveAttribute('href',/pmn\.cfm\?ID=K232215$/);
  const earlier=panel.getByRole('article',{name:'Earlier terminated study · NCT05645133'});
  await expect(earlier).toContainText('93 as actual enrollment');
  await expect(earlier).toContainText('not a product withdrawal');

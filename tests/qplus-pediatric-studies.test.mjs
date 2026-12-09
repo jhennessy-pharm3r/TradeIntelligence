@@ -1,5 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import receipt from '../lanes/j-us-qplus-pediatric-registries-20261209/receipt.json' with {type:'json'};
 import {selectQPlusPediatricResearch as select,qplusPediatricResearch as evidence,selectEarlierQPlusPediatricResearch as earlier} from '../src/qplus-pediatric-studies.ts';
 const route=(page='products',q='QPlus Pediatrics',jurisdiction='',record='')=>({page,q,jurisdiction,record});
 test('QPlus pediatric registry reports two separate planned studies, not real use or a cleared population',()=>{
@@ -26,4 +27,13 @@ test('the earlier terminated study is distinct and does not add a planned site o
  assert.deepEqual(select(route('products','NCT05645133','US')),[]);
  assert.equal(earlier(route('products','NCT05645133','CH')),null);
  assert.equal(earlier(route('trade')),null);
+});
+
+test('QPlus runtime uses stable FDA decision pages and keeps source PDF links out of published assets',()=>{
+ assert.deepEqual(evidence.studies,receipt.studies);
+ assert.deepEqual(evidence.earlierTerminated,receipt.earlierTerminated);
+ assert.equal(evidence.fdaMinAgeAsReviewed,receipt.fdaMinAgeAsReviewed);
+ assert.match(evidence.fdaDeNovoRecordUrl,/denovo\.cfm\?id=DEN180017$/);
+ assert.match(evidence.fdaModificationRecordUrl,/pmn\.cfm\?ID=K232215$/);
+ assert.doesNotMatch(JSON.stringify(evidence),/\/cdrh_docs\//);
 });

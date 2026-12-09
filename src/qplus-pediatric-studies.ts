@@ -1,5 +1,5 @@
 import type {Route} from './model.ts';
-import receipt from '../lanes/j-us-qplus-pediatric-registries-20261209/receipt.json' with {type:'json'};
+import receipt from './qplus-pediatric-studies.runtime.json' with {type:'json'};
 export const qplusPediatricResearch=receipt;
 const normalize=(s:string)=>s.trim().toLowerCase().replace(/\s+/g,' ');
 const topics=new Set(['qplus pediatrics','quantra qplus pediatrics','qplus pediatric research','quantra qplus pediatric research']);
