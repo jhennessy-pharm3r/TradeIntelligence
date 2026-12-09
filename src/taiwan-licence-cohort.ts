@@ -6,6 +6,22 @@ type DeviceRow=typeof capture.products[number];
 export const taiwanLicenceReceipt=receipt;
 export const publishedTaiwanUdiPairs=capture.products.length;
 
+// Interpret the six already-published names for this exact full permit. The
+// source audit holds the other two pairs; they are not search keys here.
+export const taiwanStaREvolutionPermit='衛署醫器輸字第020967號';
+const supplyLabels:Readonly<Record<string,string>>={
+ '609144:13607450003601':'STA Owren Koller',
+ '609145:13607450003670':'STA CaCl₂',
+ '609146:13607450007975':'STA Mini Reducer',
+ '609147:13607450008019':'STA Maxi Reducer',
+ '609148:13607450008026':'STA Microcups',
+ '609150:33607450386692':'STA Cuvettes',
+};
+export function taiwanFiledSupplyLabel(row:DeviceRow){
+ if(row.licence!==taiwanStaREvolutionPermit)return undefined;
+ return supplyLabels[row.ordinal+':'+row.basicDi];
+}
+
 function groupByLicence<T extends {licence:string}>(rows:readonly T[]){
  const by=new Map<string,T[]>();
  for(const row of rows){

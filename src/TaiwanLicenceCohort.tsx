@@ -1,6 +1,6 @@
 import {useLayoutEffect,useRef,useState} from 'react';
 import {routeHref,type Route} from './model';
-import {publishedTaiwanUdiPairs,selectTaiwanLicenceCohort,taiwanLicenceReceipt} from './taiwan-licence-cohort';
+import {publishedTaiwanUdiPairs,selectTaiwanLicenceCohort,taiwanFiledSupplyLabel,taiwanLicenceReceipt,taiwanStaREvolutionPermit} from './taiwan-licence-cohort';
 import {twAdditionalImportNotices} from './tw-additional-import-notices';
 import {twVwfAgStock} from './tw-vwf-ag-customer-stock';
 
@@ -39,10 +39,12 @@ export function TaiwanLicenceCohort({route}:{route:Route}){
     </dd>
    </div>)}
    </dl>
-   <h4>Device identifiers matched to this licence</h4>
+   <h4>{record.licence===taiwanStaREvolutionPermit?'Supply identifiers filed under this analyzer licence':'Device identifiers matched to this licence'}</h4>
+   {record.licence===taiwanStaREvolutionPermit&&<p>The UDI register repeats the STA-R Evolution analyzer name on these entries. The licence specification and manufacturer catalogue identify the six displayed entries as supplies, not analyzers. Names and references do not establish current authorization or imports.</p>}
    {record.devices.length?<ul>
-    {record.devices.map(device=><li key={device.basicDi}>{device.chineseProduct} · Model {device.model||'not filled in'} · Basic DI {device.basicDi} · Taiwan UDI data row {device.ordinal}</li>)}
+    {record.devices.map(device=><li key={device.basicDi}>{taiwanFiledSupplyLabel(device)||device.chineseProduct} · Model {device.model||'not filled in'} · Basic DI {device.basicDi} · Taiwan UDI data row {device.ordinal}</li>)}
    </ul>:<p>No exact licence-number match in this UDI snapshot.</p>}
+   {record.licence===taiwanStaREvolutionPermit&&<p>Source locator: Taiwan FDA licence rows 32000 and 32002; Taiwan UDI rows above; {original('https://www.stago.com/sites/default/files/2024-06/Stago-catalogue-2024-English-version.pdf#page=7','Stago 2024 catalogue, supplies tables, pages 7 and 61')}.</p>}
    {twVwfAgStock.licence===record.licence&&<p><a href={routeHref({...route,page:'regulation',q:twVwfAgStock.q,twRegister:undefined})}>Open the separately dated customer-stock notice for REF 00518</a>.</p>}
    {twAdditionalImportNotices.filter(n=>n.permit===record.licence).map(n=><p key={n.id}><a href={routeHref({...route,page:'trade',q:'Taiwan notice '+n.id})}>Open affected-import evidence only for REF {n.ref}</a>.</p>)}
    {record.licence==='衛部醫器輸字第029598號'&&<p><a href={routeHref({...route,page:'trade',q:'00662'})}>Open separate affected-import notices for REF 00662</a>.</p>}
