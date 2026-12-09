@@ -1,5 +1,6 @@
 import type {Route} from './model';
 import {CookCountyQuantra} from './CookCountyQuantra';
+import {VaQuantraAward} from './VaQuantraAward';
 import evidence from './organization-procurement/tarrant-quantra-pricing.json' with {type:'json'};
 
 const sourceLabel:Record<string,string>={
@@ -12,7 +13,7 @@ const matched=new Set([evidence.id,evidence.buyer,evidence.buyerAlias,evidence.p
 const amount=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
 
 export function TarrantQuantraPricing({route}:{route:Route}){
-  return <><CookCountyQuantra route={route}/><TarrantCountyBoardApproval route={route}/></>;
+  return <><CookCountyQuantra route={route}/><VaQuantraAward route={route}/><TarrantCountyBoardApproval route={route}/></>;
 }
 
 function TarrantCountyBoardApproval({route}:{route:Route}){
