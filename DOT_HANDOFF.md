@@ -25,6 +25,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 ## Latest verified public demo
 
+[Madrid name and ownership history #602](docs/lanes/j-i-es-madrid-colman-release-2026-12-09.md) is verified live in Spain Organization. It keeps historical representation and current ownership separate.
+
 [Pallars and Berga #601](docs/lanes/j-i-es-pallars-berga-release-2026-12-08.md) are verified live in Spain Organization and Product 360. Pallars's three extensions stay under the same contract. Berga's signed lot 3 is distinct.
 
 [Taiwan safety notices #600](docs/lanes/g-j-taiwan-distinct-safety-notices-release-2026-12-08.md) are verified in [Taiwan Trade](https://jhennessy-pharm3r.github.io/TradeIntelligence/#/trade?country=TW) and the linked evidence surfaces. The older one-kit customer-stock entry is not an import.
