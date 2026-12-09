@@ -1,6 +1,7 @@
 import {useState} from 'react';
 import {routeHref,type Release,type Route} from './model';
 import {udiRegister,udiRegisterScope,type RegisterRow} from './udi-equipment-register';
+import {tcoagReagentLabelRows} from './udi-tcoag-reagent-register';
 import './udi-equipment-register.css';
 
 function LabelRecord({view,route}:{view:RegisterRow;route:Route}){
@@ -18,6 +19,10 @@ function LabelRecord({view,route}:{view:RegisterRow;route:Route}){
       <dt>Device publication date</dt><dd><time dateTime={view.identity.devicePublishDate}>{view.identity.devicePublishDate}</time></dd>
       <dt>Public version</dt><dd>{view.identity.publicVersionNumber===null?'Date only in this release: ':`${view.identity.publicVersionNumber}, dated `}<time dateTime={view.identity.publicVersionDate}>{view.identity.publicVersionDate}</time></dd>
       <dt>Publisher</dt><dd>{view.publisher}</dd>
+      {view.distribution&&<>
+        <dt>U.S. distribution status as filed</dt><dd>{view.distribution.status}</dd>
+        <dt>U.S. distribution end as filed</dt><dd>{view.distribution.end?<time dateTime={view.distribution.end}>{view.distribution.end}</time>:'Not stated'}</dd>
+      </>}
     </dl>
     {view.scopeLabel?
       <p>The filed brand does not link this record to another label or show compatibility. The labeler is not a verified legal-entity match or manufacturer role. The model and catalogue fields are shown as filed, not as a SKU or cross-market identity. These dates do not show authorization, availability, or trade.</p>:
@@ -56,6 +61,7 @@ export function AccessGudidDestiny({route,release}:{route:Route;release:Release}
   const {mode,rows,labelers,available}=udiRegister(release,route,filedLabeler);
   if(mode==='none')return null;
   const entry=mode==='entry';
+  const reagents=tcoagReagentLabelRows(route,filedLabeler);
   return <section className="ledger udi-register" aria-labelledby="supporting-labels-title">
     <p className="kicker">PUBLIC SOURCE READER · U.S. DEVICE IDENTIFIERS</p>
     <h2 id="supporting-labels-title">AccessGUDID equipment and software labels</h2>
@@ -74,7 +80,7 @@ export function AccessGudidDestiny({route,release}:{route:Route;release:Release}
         </select>
       </label>
       <p role="status">{rows.length} selected {rows.length===1?'label record':'label records'} in view</p>
-      {!rows.length?<p className="empty">No selected AccessGUDID records match this search. This is not evidence of absence from AccessGUDID.</p>:
+      {!rows.length?(reagents.length?null:<p className="empty">No selected AccessGUDID records match this search. This is not evidence of absence from AccessGUDID.</p>):
         rows.length<=3?rows.map(row=><LabelRecord key={row.identity.primaryDi} view={row} route={route}/>):
         <ul className="udi-register-list" aria-label="Individual AccessGUDID label records">
           {rows.map(row=><li key={row.identity.primaryDi}><details data-restore-finding-disclosure={row.publishedClaimId?'':undefined}>
@@ -82,6 +88,18 @@ export function AccessGudidDestiny({route,release}:{route:Route;release:Release}
             <LabelRecord view={row} route={route}/>
           </details></li>)}
         </ul>}
+      {!!reagents.length&&<section aria-labelledby="tcoag-reagent-labels">
+        <h3 id="tcoag-reagent-labels">Tcoag reagent label records</h3>
+        <p>These {reagents.length} selected labels are separate from the equipment and software count. A distribution end date is reported for the exact U.S. label only, not a worldwide withdrawal.</p>
+        <p>Source: public data from the National Library of Medicine (NLM), part of NIH and the U.S. Department of Health and Human Services. NLM does not endorse or take responsibility for this product.</p>
+        {route.q.trim()&&reagents.length<=3?reagents.map(row=><LabelRecord key={row.identity.primaryDi} view={row} route={route}/>)
+        :<details><summary>Browse {reagents.length} Tcoag reagent labels</summary>
+          {reagents.map(row=><details key={row.identity.primaryDi} className="catalogue-reader">
+            <summary>{row.identity.brand} · {row.identity.primaryDi}</summary>
+            <LabelRecord view={row} route={route}/>
+          </details>)}
+        </details>}
+      </section>}
       <details>
         <summary>Read the checked scope and gaps</summary>
         <p>{udiRegisterScope.admitted} reviewed label records in a frozen {udiRegisterScope.discoveryPairs}-record discovery list, including one instrument label corroborated by exact DI. {udiRegisterScope.scopeUnresolved} {udiRegisterScope.scopeUnresolved===1?'lead remains':'leads remain'} held; {udiRegisterScope.previouslyExcluded} were previously excluded; {udiRegisterScope.operatorOnly} were screened by the operator only and lack independent verification; {udiRegisterScope.unassessed} were not assessed for publication. This is not a product count or a complete portfolio.</p>

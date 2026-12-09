@@ -7,6 +7,7 @@ type RegisterAccess=Omit<SupportingLabel['access'],'keyUrl'|'bytes'>&{keyUrl:str
 export type RegisterRow=Omit<SupportingLabel,'identity'|'access'>&{
   identity:RegisterIdentity;access:RegisterAccess;publishedClaimId?:string;
   publicRecordKeyProof?:{url:string;locator:string;bytes:number};
+  distribution?:{status:string;end:string|null};
 };
 const terms='https://accessgudid.nlm.nih.gov/terms';
 const diURL=(di:string)=>'https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di='+di;
