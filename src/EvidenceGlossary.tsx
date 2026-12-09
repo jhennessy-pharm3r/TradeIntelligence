@@ -60,7 +60,7 @@ export function EvidenceGlossary({route}:{route:Route}){
       <summary>Why evidence may be missing</summary>
       <dl>
         <dt>National archive unavailable</dt>
-        <dd>The Trade page names the FDA refusal archive periods we could not retrieve. It reports narrower searches separately; they do not fill the national gaps. A missing archive is not evidence of zero refusals or shipments. <a href={routeHref({...route,page:'trade',record:''})}>Read FDA archive coverage</a>.</dd>
+        <dd>The Trade page names the FDA refusal archive periods unavailable for the pinned release. It reports narrower searches separately; they do not fill the national gaps. If a national file was recovered later, see the separate check under All or U.S. evidence. A missing archive is not evidence of zero refusals or shipments. <a href={routeHref({...route,page:'trade',record:''})}>Read FDA archive coverage</a>.</dd>
         <dt>External affiliation not verified</dt>
         <dd>A source can document a role without proving that the named company was outside the Stago group at the time. A published role remains a finding, but it does not count as a verified external partner. <a href={routeHref({...route,page:'partners',record:''})}>View Trading Partners</a>.</dd>
         <dt>Public source, reuse not verified</dt>

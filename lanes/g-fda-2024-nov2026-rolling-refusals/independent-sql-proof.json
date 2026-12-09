@@ -1,0 +1,16 @@
+{
+  "uniqueOriginalLines": 109459,
+  "from": "2024-01-02",
+  "through": "2026-11-22",
+  "novemberOnly": 4384,
+  "afterOldOctober23Cutoff": 5566,
+  "throughOldOctober23CutoffInNewArchive": 103893,
+  "oldPinnedArchiveRows": 103953,
+  "changeThroughOldCutoff": -60,
+  "exactFeiHits": 1,
+  "matchedFeiAndControl": [
+    "3009022753",
+    "fda-refusal-line-ca5a98fe036e92e7ea23"
+  ],
+  "scope": "10 selected plus 30 candidate FEIs, all manufacturing rows only"
+}

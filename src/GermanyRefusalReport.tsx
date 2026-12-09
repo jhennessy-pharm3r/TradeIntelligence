@@ -65,8 +65,8 @@ export function GermanyRefusalReport(){
             <th scope="row">{row.year}</th><td>{row.months}</td><td>{number.format(row.lines)}</td>
           </tr>)}</tbody>
         </table>
-        <p><strong>National ZIP still unavailable in this check.</strong> FDA’s listed {model.missingArchive.file} returned HTTP {model.missingArchive.status} with HTML. This legacy report is not the national archive.</p>
-        <p><strong>Separate original-file control: {monthText(model.control.month)}.</strong> All {model.control.lines} Germany-selected lines matched the reviewed FDA ZIP on exact line key and displayed FEI/name. This checks the method for one month outside the interval; it does not verify the missing national ZIP.</p>
+        <p><strong>National ZIP was unavailable when this check ran.</strong> FDA’s listed {model.missingArchive.file} returned HTTP {model.missingArchive.status} with HTML. This legacy report is not the national archive. The Trade coverage page links the original national ZIPs recovered later.</p>
+        <p><strong>Separate original-file control: {monthText(model.control.month)}.</strong> All {model.control.lines} Germany-selected lines matched the reviewed FDA ZIP on exact line key and displayed FEI/name. This checks the method for one month outside the interval; it does not itself verify the separately recovered national ZIP.</p>
         <details key={period}>
           <summary>Source fingerprints and optional FDA audit links</summary>
           <dl>
