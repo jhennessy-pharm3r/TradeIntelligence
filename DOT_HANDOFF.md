@@ -27,6 +27,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 [BioCytex insert-page audit #616](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/616) is retained on main (ad065cac, [Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48254160787)). Fifteen original fingerprints and 117 candidate page locators passed offline replay. No product, material composition or regulatory claim was admitted to the demo.
 
+[Seven Stago federal awards #626](docs/lanes/j-i-us-stago-federal-awards-release-2026-12-09.md) is verified live. Seven federal awards reconcile to 20 funding actions, without treating commitments as payments or locations as operating sites.
+
 [Global Atlas from the public landing page #625](docs/lanes/j-i-global-atlas-bare-entry-release-2026-12-09.md) is verified live. Global Atlas opens from a fresh Overview link, preserves focus and Back, and shares the exact workspace URL.
 
 [Taiwan STA-R Evolution supply roles #624](docs/lanes/d-j-tw-star-evolution-supply-role-release-2026-12-09.md) is verified live. Six existing UDI rows are labelled as supplies under one analyzer licence; the 82 reviewed pairs and holds are unchanged.
