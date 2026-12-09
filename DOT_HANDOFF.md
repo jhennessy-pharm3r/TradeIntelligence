@@ -25,6 +25,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 ## Latest verified public demo
 
+[Tcoag U.S. label evidence #604](docs/lanes/d-j-tcoag-original-labels-release-2026-12-09.md) is verified live. Eleven original U.S. labels stay separate from equipment counts, catalogue identity and market availability.
+
 [Brazil historical Anvisa decisions #603](docs/lanes/j-i-br-anvisa-notification-history-release-2026-12-09.md) are verified live. Four administrative cancellations remain distinct from the holder snapshot, recalls and trade.
 
 [Madrid name and ownership history #602](docs/lanes/j-i-es-madrid-colman-release-2026-12-09.md) is verified live in Spain Organization. It keeps historical representation and current ownership separate.
