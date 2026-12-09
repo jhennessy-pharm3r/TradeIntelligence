@@ -6,6 +6,7 @@ export function QStatDecisionSources({route}:{route:Route}){
   if(!view)return null;
   const other=route.page==='products'?'regulation':'products';
   const href=routeHref({...route,page:other,q:view.decision,record:''});
+  const research=routeHref({...route,q:'QStat obstetrics',jurisdiction:'US',record:''});
   return <section className="ledger" aria-labelledby="qstat-review-sources">
     <p className="kicker">SUPPORTING SOURCE EVIDENCE · NOT IN PUBLISHED COUNTS</p>
     <h2 id="qstat-review-sources">QStat: what the FDA and applicant reported</h2>
@@ -24,6 +25,7 @@ export function QStatDecisionSources({route}:{route:Route}){
       <p>No named trial sites are joined from these reports. Counts describe different groups; do not add them.</p>
     </details>
     <p><a href={href}>Open this same decision in {other==='products'?'Product 360':'Regulatory Exposure'}</a></p>
+    <p><a href={research}>See separate obstetric research registrations</a>. These have not been matched to FDA study sites or cohorts.</p>
     <p>Originals checked <time dateTime={view.checkedOn}>{view.checkedOn}</time>. Regulatory-source context only, not clinical advice.</p>
   </section>;
 }

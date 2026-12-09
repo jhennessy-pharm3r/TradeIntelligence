@@ -58,6 +58,7 @@ import {VnEquipmentInsert} from './VnEquipmentInsert';
 import {DecisionEvidence} from './DecisionEvidence';
 import {FdaHistoricalDecisionEvidence} from './FdaHistoricalDecisionEvidence';
 import {QStatDecisionSources} from './QStatDecisionSources';
+import {QStatObstetricRegistries} from './QStatObstetricRegistries';
 import {FdaDeNovoEvidence} from './FdaDeNovoEvidence';
 import {TcoagCroHistory} from './TcoagCroHistory';
 import {LemgoGleifReporting} from './LemgoGleifReporting';
@@ -420,6 +421,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
             {!activeInvestigation&&<FreeProteinSSafetyEvidence route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {!activeInvestigation&&<BrazilNotificationHistory route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {!activeInvestigation&&<MalaysiaTcoagRegistrationScope route={route}/>}
+            {!activeInvestigation&&<QStatObstetricRegistries route={route}/>}
             {!activeInvestigation&&<TcoagFilingComparison route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {!activeInvestigation&&<WorkcellSourceContext route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {!activeInvestigation&&<DestinyMaxNameOverlap route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}

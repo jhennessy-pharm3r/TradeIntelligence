@@ -1,0 +1,110 @@
+{
+  "source": "ClinicalTrials.gov structured sponsor records",
+  "retrievedUtc": "2026-12-09",
+  "sponsor": "HemoSonics LLC",
+  "deviceContext": "Quantra QStat in obstetrics",
+  "rows": [
+    {
+      "key": "NCT05875987",
+      "protocol": "HEMCS-044",
+      "kind": "pilot",
+      "title": "Pilot Study Evaluating the Clinical Performance of the Quantra With the QStat Cartridge at the Point-of-care in Obstetric Patients",
+      "registeredActualEnrollment": 50,
+      "listedLocations": [
+        {
+          "facility": "Duke University Hospital",
+          "city": "Durham",
+          "state": "North Carolina",
+          "country": "United States"
+        }
+      ],
+      "completedAsReported": "2024-05-10",
+      "lastUpdatePosted": "2024-05-13",
+      "registryResultsPosted": false,
+      "sha256": "05f1adebf564af0ac8245157079777c3bea8819f6415b3406e86636c723c3352"
+    },
+    {
+      "key": "NCT06415760",
+      "protocol": "HEMCS-047",
+      "kind": "reference-range",
+      "title": "Reference Range Study for the Quantra System With the QStat Cartridge in Obstetric Patients",
+      "registeredActualEnrollment": 129,
+      "listedLocations": [
+        {
+          "facility": "University of Florida Medicine",
+          "city": "Gainesville",
+          "state": "Florida",
+          "country": "United States"
+        },
+        {
+          "facility": "Unified Womens Clinical Research",
+          "city": "Raleigh",
+          "state": "North Carolina",
+          "country": "United States"
+        },
+        {
+          "facility": "Unified Womens Clinical Research",
+          "city": "Winston-Salem",
+          "state": "North Carolina",
+          "country": "United States"
+        }
+      ],
+      "completedAsReported": "2025-07-01",
+      "lastUpdatePosted": "2025-07-23",
+      "registryResultsPosted": false,
+      "sha256": "faaaa420d8322d90831ce987ee0bc2613c617b78f0762202c0b1192ff00ac125"
+    },
+    {
+      "key": "NCT06255496",
+      "protocol": "HEMCS-048",
+      "kind": "performance",
+      "title": "Evaluation of the Clinical Performance of the Quantra® System With the QStat® Cartridge in Obstetric Patients",
+      "registeredActualEnrollment": 296,
+      "listedLocations": [
+        {
+          "facility": "University of Rochester Medical Center",
+          "city": "Rochester",
+          "state": "New York",
+          "country": "United States"
+        },
+        {
+          "facility": "Ohio State University Wexner Medical Center",
+          "city": "Columbus",
+          "state": "Ohio",
+          "country": "United States"
+        },
+        {
+          "facility": "University of Oklahoma Medical Center",
+          "city": "Oklahoma City",
+          "state": "Oklahoma",
+          "country": "United States"
+        },
+        {
+          "facility": "Magee Womens Hospital",
+          "city": "Pittsburgh",
+          "state": "Pennsylvania",
+          "country": "United States"
+        },
+        {
+          "facility": "Parkland Health",
+          "city": "Dallas",
+          "state": "Texas",
+          "country": "United States"
+        },
+        {
+          "facility": "University of Utah",
+          "city": "Salt Lake City",
+          "state": "Utah",
+          "country": "United States"
+        }
+      ],
+      "completedAsReported": "2025-10-30",
+      "lastUpdatePosted": "2025-11-14",
+      "registryResultsPosted": false,
+      "sha256": "7e1c7bd3adbfd4e15c45ba05076fa97a66f7e44cfe059feae9ee7ab6635f6a8d"
+    }
+  ],
+  "fdaCrosswalkAdmitted": false,
+  "commercialUseAdmitted": false,
+  "canonicalAdded": 0
+}

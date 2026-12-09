@@ -1,0 +1,38 @@
+import {test,expect} from '@playwright/test';
+for(const width of [320,1440])test('QStat registry protocol and source are research only at '+width,async({page,baseURL})=>{
+ await page.setViewportSize({width,height:900});
+ const unexpected:string[]=[];
+ page.on('pageerror',e=>unexpected.push(e.message));
+ await page.route('**/*',r=>{
+   if(new URL(r.request().url()).origin===new URL(baseURL!).origin)return r.continue();
+   unexpected.push(r.request().url());return r.abort();
+ });
+ const x=page.getByRole('region',{name:'QStat obstetric research registrations',exact:true});
+ await page.goto('/#/products?country=US&q=QStat+obstetrics');
+ await expect(x.getByRole('article')).toHaveCount(3);
+ await expect(x).toContainText('not the site list for the FDA review');
+ const ref=x.getByRole('article',{name:'Reference range study · NCT06415760'});
+ await ref.getByText('Listed locations and source: NCT06415760',{exact:true}).press('Enter');
+ await expect(ref.getByRole('listitem')).toHaveCount(3);
+ await expect(ref).toContainText('Raleigh');
+ await expect(ref).toContainText('Winston-Salem');
+ await expect(ref.getByRole('link',{name:'Original registry record NCT06415760'})).toHaveAttribute('href','https://clinicaltrials.gov/study/NCT06415760');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ await page.goto('/#/regulation?country=US&q=HEMCS-048');
+ await expect(x.getByRole('article')).toHaveCount(1);
+ await expect(x).toContainText('296');
+ const fda=page.getByRole('region',{name:'QStat: what the FDA and applicant reported',exact:true});
+ await x.getByRole('link',{name:'See the separate FDA decision K251404',exact:true}).press('Enter');
+ await expect(page).toHaveURL(/#\/regulation\?q=K251404&country=US$/);
+ await expect(x).toHaveCount(0);
+ await expect(fda).toContainText('These have not been matched to FDA study sites or cohorts.');
+ await fda.getByRole('link',{name:'See separate obstetric research registrations',exact:true}).press('Enter');
+ await expect(page).toHaveURL(/#\/regulation\?q=QStat\+obstetrics&country=US$/);
+ await expect(fda).toHaveCount(0);
+ await expect(x.getByRole('article')).toHaveCount(3);
+ await page.goBack();
+ await expect(fda).toBeVisible();
+ await expect(x).toHaveCount(0);
+ await page.goto('/#/trade?country=US&q=NCT06415760');await expect(x).toHaveCount(0);
+ expect(unexpected).toEqual([]);
+});
