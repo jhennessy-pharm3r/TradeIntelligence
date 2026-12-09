@@ -1,0 +1,121 @@
+{
+  "checkedOn": "2026-12-09",
+  "ids": [
+    "CONT_AWD_36C24427N0235_3600_36C24427A0013_3600",
+    "CONT_AWD_36C24427N0236_3600_36C24427A0013_3600",
+    "CONT_AWD_36C24427N0237_3600_36C24427A0013_3600",
+    "CONT_AWD_36C24427N0238_3600_36C24427A0013_3600",
+    "CONT_AWD_36C24427N0239_3600_36C24427A0013_3600",
+    "CONT_AWD_36C24427N0240_3600_36C24427A0013_3600",
+    "CONT_AWD_36C24427N0241_3600_36C24427A0013_3600",
+    "CONT_AWD_36C24427N0242_3600_36C24427A0013_3600",
+    "CONT_AWD_36C24427N0243_3600_36C24427A0013_3600"
+  ],
+  "files": [
+    {
+      "name": "framework.json",
+      "bytes": 6577,
+      "sha256": "706356d0832ef6597e3dcada43913729e0c44d226a21b087d87cb473416223e0"
+    },
+    {
+      "name": "related.json",
+      "bytes": 5759,
+      "sha256": "81aed505996b2ae7855a537157c86e82a8a5bf24bea4e52ddea283a4ff72077a"
+    },
+    {
+      "name": "rollup.json",
+      "bytes": 801,
+      "sha256": "6b4ac5ad9f59704643d7e41c9f3ecc47deb35512633a246751339b7a5743a676"
+    },
+    {
+      "name": "CONT_AWD_36C24427N0235_3600_36C24427A0013_3600.award.json",
+      "bytes": 6659,
+      "sha256": "7e15bef32d4946f9596475923367c1ac7aed9bc2125160c5af203340f1b63d06"
+    },
+    {
+      "name": "CONT_AWD_36C24427N0235_3600_36C24427A0013_3600.tx.json",
+      "bytes": 475,
+      "sha256": "163f4923d092c78fa5839f913d186e6bd6ee24a8b2c5026c90035ed446f07dd6"
+    },
+    {
+      "name": "CONT_AWD_36C24427N0236_3600_36C24427A0013_3600.award.json",
+      "bytes": 6648,
+      "sha256": "e62acb4e6b458ba6ac24e7bc703e2f7f2707438d65bfc37ce6594addefc0dc89"
+    },
+    {
+      "name": "CONT_AWD_36C24427N0236_3600_36C24427A0013_3600.tx.json",
+      "bytes": 472,
+      "sha256": "c15d925294c5273bf3c909ff141abc24983335bd9f544ea33ff574228528bba1"
+    },
+    {
+      "name": "CONT_AWD_36C24427N0237_3600_36C24427A0013_3600.award.json",
+      "bytes": 6646,
+      "sha256": "3e8db08c3e44060af50d9dffdd32461a9eff03b35c0e89a4a83a88e17f386462"
+    },
+    {
+      "name": "CONT_AWD_36C24427N0237_3600_36C24427A0013_3600.tx.json",
+      "bytes": 471,
+      "sha256": "4835a2511c22cc92c8f1da4c3d76467676c42dbc64b45cf15e3692755b088e5c"
+    },
+    {
+      "name": "CONT_AWD_36C24427N0238_3600_36C24427A0013_3600.award.json",
+      "bytes": 6658,
+      "sha256": "d491dc74ae705c1f19c1a29bef99921ccbf1e5377ca6c8eeb303a5acef12e08e"
+    },
+    {
+      "name": "CONT_AWD_36C24427N0238_3600_36C24427A0013_3600.tx.json",
+      "bytes": 475,
+      "sha256": "9c07c4d9e1e4c4264497c4ca1581a03bb718e340eacfaf51e656320d0576d382"
+    },
+    {
+      "name": "CONT_AWD_36C24427N0239_3600_36C24427A0013_3600.award.json",
+      "bytes": 6649,
+      "sha256": "f01ed95e23fdfd9f9379becd79f8d8bf2cc937219dbf7533ff79e54635b26c92"
+    },
+    {
+      "name": "CONT_AWD_36C24427N0239_3600_36C24427A0013_3600.tx.json",
+      "bytes": 468,
+      "sha256": "8c163a24190280d1979b5ec0486aa949c5ab7eea881a0f50f1cf5cf907222d0b"
+    },
+    {
+      "name": "CONT_AWD_36C24427N0240_3600_36C24427A0013_3600.award.json",
+      "bytes": 6656,
+      "sha256": "78bdd78bf0bda26281ce894fa203885096e2b4a9d42046b5bbbf7d2200602458"
+    },
+    {
+      "name": "CONT_AWD_36C24427N0240_3600_36C24427A0013_3600.tx.json",
+      "bytes": 473,
+      "sha256": "7a9bee837ec0fe786d5185578a4ae3820cc2184762b9a5a8368fd68262369eec"
+    },
+    {
+      "name": "CONT_AWD_36C24427N0241_3600_36C24427A0013_3600.award.json",
+      "bytes": 6673,
+      "sha256": "07cbdb3ebb726f92694a9c9ea87e314e6ac045294cf3b0130b81e1dc60c83c34"
+    },
+    {
+      "name": "CONT_AWD_36C24427N0241_3600_36C24427A0013_3600.tx.json",
+      "bytes": 478,
+      "sha256": "ee2ac0077d1bc337af0ac80d9108f731fa350437406b6947891f74c29d16aae2"
+    },
+    {
+      "name": "CONT_AWD_36C24427N0242_3600_36C24427A0013_3600.award.json",
+      "bytes": 6656,
+      "sha256": "9c0397b06fafd1aafbed6903e5e8bce62bcebc872c904e1f4ceec2e2273c14ae"
+    },
+    {
+      "name": "CONT_AWD_36C24427N0242_3600_36C24427A0013_3600.tx.json",
+      "bytes": 470,
+      "sha256": "66ff0d6ea11e8661d30dd9b6eb7a6a204b763ba3daed741f84c358f1b9099d2b"
+    },
+    {
+      "name": "CONT_AWD_36C24427N0243_3600_36C24427A0013_3600.award.json",
+      "bytes": 6667,
+      "sha256": "8d5e886af32171077d0681431b73ae47f91fc606b7bbed29ca07dce83a9cd955"
+    },
+    {
+      "name": "CONT_AWD_36C24427N0243_3600_36C24427A0013_3600.tx.json",
+      "bytes": 478,
+      "sha256": "d2cbe3914c6af06ac5ffec366e1f280caaa3a7eb6b1f3eaa7602c5c96e13900a"
+    }
+  ]
+}

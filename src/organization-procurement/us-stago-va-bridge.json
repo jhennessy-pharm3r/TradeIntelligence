@@ -1,0 +1,132 @@
+{
+  "capturedOn": "2026-12-09",
+  "recipientUEI": "ND7MY2A4ZUE9",
+  "parent": {
+    "id": "36C24427A0013",
+    "profile": "https://www.usaspending.gov/award/CONT_IDV_36C24427A0013_3600/",
+    "signed": "2026-12-01",
+    "obligationCents": 0,
+    "potentialCents": 25104693
+  },
+  "orders": [
+    {
+      "id": "36C24427N0235",
+      "label": "WILMINGTON",
+      "signed": "2026-12-01",
+      "start": "2026-12-01",
+      "end": "2027-05-31",
+      "commitmentCents": 1831190,
+      "filedCity": {
+        "city": "VILLANOVA",
+        "state": "PA"
+      },
+      "profile": "https://www.usaspending.gov/award/CONT_AWD_36C24427N0235_3600_36C24427A0013_3600/"
+    },
+    {
+      "id": "36C24427N0236",
+      "label": "ALTOONA",
+      "signed": "2026-12-01",
+      "start": "2026-12-01",
+      "end": "2027-05-31",
+      "commitmentCents": 1018540,
+      "filedCity": {
+        "city": "ALTOONA",
+        "state": "PA"
+      },
+      "profile": "https://www.usaspending.gov/award/CONT_AWD_36C24427N0236_3600_36C24427A0013_3600/"
+    },
+    {
+      "id": "36C24427N0237",
+      "label": "BUTLER",
+      "signed": "2026-12-01",
+      "start": "2026-12-01",
+      "end": "2027-05-31",
+      "commitmentCents": 227916,
+      "filedCity": {
+        "city": "BUTLER",
+        "state": "PA"
+      },
+      "profile": "https://www.usaspending.gov/award/CONT_AWD_36C24427N0237_3600_36C24427A0013_3600/"
+    },
+    {
+      "id": "36C24427N0238",
+      "label": "COATESVILLE",
+      "signed": "2026-12-01",
+      "start": "2026-12-01",
+      "end": "2027-05-31",
+      "commitmentCents": 115940,
+      "filedCity": {
+        "city": "COATESVILLE",
+        "state": "PA"
+      },
+      "profile": "https://www.usaspending.gov/award/CONT_AWD_36C24427N0238_3600_36C24427A0013_3600/"
+    },
+    {
+      "id": "36C24427N0239",
+      "label": "ERIE",
+      "signed": "2026-12-02",
+      "start": "2026-12-01",
+      "end": "2027-05-31",
+      "commitmentCents": 668080,
+      "filedCity": {
+        "city": "ERIE",
+        "state": "PA"
+      },
+      "profile": "https://www.usaspending.gov/award/CONT_AWD_36C24427N0239_3600_36C24427A0013_3600/"
+    },
+    {
+      "id": "36C24427N0240",
+      "label": "LEBANON",
+      "signed": "2026-12-02",
+      "start": "2026-12-01",
+      "end": "2027-05-31",
+      "commitmentCents": 2667504,
+      "filedCity": {
+        "city": "LEBANON",
+        "state": "PA"
+      },
+      "profile": "https://www.usaspending.gov/award/CONT_AWD_36C24427N0240_3600_36C24427A0013_3600/"
+    },
+    {
+      "id": "36C24427N0241",
+      "label": "PHILADELPHIA",
+      "signed": "2026-12-02",
+      "start": "2026-12-01",
+      "end": "2027-05-31",
+      "commitmentCents": 6701355,
+      "filedCity": {
+        "city": "PHILADELPHIA",
+        "state": "PA"
+      },
+      "profile": "https://www.usaspending.gov/award/CONT_AWD_36C24427N0241_3600_36C24427A0013_3600/"
+    },
+    {
+      "id": "36C24427N0242",
+      "label": "VAPHS",
+      "signed": "2026-12-02",
+      "start": "2026-12-01",
+      "end": "2027-05-31",
+      "commitmentCents": 9378400,
+      "filedCity": {
+        "city": "PITTSBURGH",
+        "state": "PA"
+      },
+      "profile": "https://www.usaspending.gov/award/CONT_AWD_36C24427N0242_3600_36C24427A0013_3600/"
+    },
+    {
+      "id": "36C24427N0243",
+      "label": "WILKES-BARRE",
+      "signed": "2026-12-02",
+      "start": "2026-12-01",
+      "end": "2027-05-31",
+      "commitmentCents": 2517158,
+      "filedCity": {
+        "city": "WILKES BARRE",
+        "state": "PA"
+      },
+      "profile": "https://www.usaspending.gov/award/CONT_AWD_36C24427N0243_3600_36C24427A0013_3600/"
+    }
+  ],
+  "orderObligationCents": 25126083,
+  "differenceCents": 21390
+}

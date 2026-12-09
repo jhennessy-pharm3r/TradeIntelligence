@@ -44,7 +44,11 @@ for(const width of [320,1440]){
   await page.goForward();
   await expect(c.getByRole('heading',{level:2})).toBeFocused();
   await page.goto('/#/overview');
+  // Same-document navigation can return before React commits the intermediate
+  // workspace. Confirm we left the comparison before testing direct re-entry.
+  await expect(c).toHaveCount(0);
   await page.goto('/#/regulation?q=271288');
+  await expect(c).toBeVisible();
   await expect(c.getByRole('heading',{level:2})).not.toBeFocused();
  });
 }
