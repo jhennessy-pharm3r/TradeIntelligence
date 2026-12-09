@@ -1,3 +1,4 @@
+import {HemoSonicsFederalAwards} from './organization-procurement/HemoSonicsFederalAwards';
 import {UsStagoNamedAwards} from './organization-procurement/UsStagoNamedAwards';
 import {Product360} from './Product360';
 import {useEffect,useMemo,useRef,type ReactNode} from 'react';
@@ -129,7 +130,7 @@ export function ProductAnalytics({release,route}:Props){
     const record=observationById.get(row.id);
     return record&&row.detail?[{record,sourceHref:row.detail.href}]:[];
   })??[];
-  return <><Product360 release={release} route={route} preview={preview} cohortId={active?.id} cohortTitle={active?.title} registerTarget="product-analytics-title"/><UsStagoNamedAwards route={route}/><section className="product-analytics" aria-labelledby="product-analytics-title">
+  return <><Product360 release={release} route={route} preview={preview} cohortId={active?.id} cohortTitle={active?.title} registerTarget="product-analytics-title"/><UsStagoNamedAwards route={route}/><HemoSonicsFederalAwards route={route}/><section className="product-analytics" aria-labelledby="product-analytics-title">
     <header>
       <p className="kicker">PRODUCT COVERAGE</p>
       <h2 id="product-analytics-title" tabIndex={-1}>Product identity and registration evidence</h2>

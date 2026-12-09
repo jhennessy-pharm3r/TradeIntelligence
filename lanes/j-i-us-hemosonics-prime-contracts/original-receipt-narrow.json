@@ -1,0 +1,208 @@
+{
+  "capturedOn": "2026-12-09",
+  "recipient": "HEMOSONICS, LLC",
+  "recipientUei": "PFFKCTPB2NX2",
+  "searchWindow": {
+    "start_date": "2007-10-01",
+    "end_date": "2026-12-09"
+  },
+  "indexMatches": 11,
+  "queryEvidence": {
+    "bytes": 598,
+    "sha256": "8da15f89aaa66cd2b9db4340726a9ac62342f9f7c2249196c758e700bfff21bb"
+  },
+  "indexEvidence": {
+    "bytes": 5974,
+    "sha256": "60f71a3045b477ef827c71d68cf5fca6b667110d51cbff60cfdaa7bf29a169a6"
+  },
+  "awards": [
+    {
+      "id": "36C24625P0299",
+      "source": "https://www.usaspending.gov/award/CONT_AWD_36C24625P0299_3600_-NONE-_-NONE-/",
+      "signed": "2025-04-02",
+      "agency": "Department of Veterans Affairs",
+      "scope": "Viscoelastic testing instrumentation",
+      "printedInstrumentWording": [],
+      "actions": 3,
+      "commitmentCents": 3300000,
+      "outlayReported": false,
+      "recipientParentUeiField": "PFFKCTPB2NX2",
+      "alreadyPublished": false,
+      "awardEvidence": {
+        "bytes": 6077,
+        "sha256": "e1c0c605b6a392d0f280a5d15466099f1a32036ec7f2f72537e27951798d2e7b"
+      },
+      "transactionEvidence": {
+        "bytes": 1282,
+        "sha256": "a0bffd12d4b5dbfd9458f50ecec27d795a847ab6c528a7a1a5490432c4cd265b"
+      }
+    },
+    {
+      "id": "36C26126P0353",
+      "source": "https://www.usaspending.gov/award/CONT_AWD_36C26126P0353_3600_-NONE-_-NONE-/",
+      "signed": "2026-01-27",
+      "agency": "Department of Veterans Affairs",
+      "scope": "Quantra supplies and service",
+      "printedInstrumentWording": [],
+      "actions": 3,
+      "commitmentCents": 16460000,
+      "outlayReported": false,
+      "recipientParentUeiField": "PFFKCTPB2NX2",
+      "alreadyPublished": true,
+      "awardEvidence": {
+        "bytes": 6174,
+        "sha256": "dd7c881bbecb53e9fb95e11fb1571ee58bc6565bba09bfd9bb3dbd4a75b23e01"
+      },
+      "transactionEvidence": {
+        "bytes": 1236,
+        "sha256": "f032421f9bdf032f40cb77006fdc47e22dbba2cca88422bcf2b7a255e25d1786"
+      }
+    },
+    {
+      "id": "36C26222P2100",
+      "source": "https://www.usaspending.gov/award/CONT_AWD_36C26222P2100_3600_-NONE-_-NONE-/",
+      "signed": "2022-09-09",
+      "agency": "Department of Veterans Affairs",
+      "scope": "Blood analyzer",
+      "printedInstrumentWording": [],
+      "actions": 1,
+      "commitmentCents": 4550000,
+      "outlayReported": false,
+      "recipientParentUeiField": "TZTRNAB4M8B5",
+      "alreadyPublished": false,
+      "awardEvidence": {
+        "bytes": 6133,
+        "sha256": "b974ef664c0f5f6eb29391e7a9a4e27255984a476f8fe0129902ef7b1e7e747b"
+      },
+      "transactionEvidence": {
+        "bytes": 441,
+        "sha256": "ff1548cbbe8967dd49336086f0241791b47896e40dac4695b61824e692917acb"
+      }
+    },
+    {
+      "id": "FA441720P0028",
+      "source": "https://www.usaspending.gov/award/CONT_AWD_FA441720P0028_9700_-NONE-_-NONE-/",
+      "signed": "2020-03-19",
+      "agency": "Department of Defense",
+      "scope": "Blood analyzer",
+      "printedInstrumentWording": [
+        "QUANTR Q PLUS"
+      ],
+      "actions": 1,
+      "commitmentCents": 4500000,
+      "outlayReported": false,
+      "recipientParentUeiField": "PFFKCTPB2NX2",
+      "alreadyPublished": false,
+      "awardEvidence": {
+        "bytes": 6205,
+        "sha256": "27f2fb4809f95a5c9a9074f68954fe979a604ca3001d83ddc9e41cdd95a391b9"
+      },
+      "transactionEvidence": {
+        "bytes": 454,
+        "sha256": "f21610c00d4b54a48e17ccb597c4d06f777d726cb5f8f33612d4aaee1088e284"
+      }
+    },
+    {
+      "id": "FA486120P0102",
+      "source": "https://www.usaspending.gov/award/CONT_AWD_FA486120P0102_9700_-NONE-_-NONE-/",
+      "signed": "2020-04-21",
+      "agency": "Department of Defense",
+      "scope": "Hemostasis analyzer",
+      "printedInstrumentWording": [],
+      "actions": 1,
+      "commitmentCents": 8920000,
+      "outlayReported": false,
+      "recipientParentUeiField": "PFFKCTPB2NX2",
+      "alreadyPublished": false,
+      "awardEvidence": {
+        "bytes": 6126,
+        "sha256": "73074321979d9271f85b12abbadc7554495d91b9a5fbb423cc93249f64273fdf"
+      },
+      "transactionEvidence": {
+        "bytes": 445,
+        "sha256": "e3b4b3493d534a9245e5449b1d6ebd2a4f0e64f3a308d3973c883c3ff2e9f999"
+      }
+    },
+    {
+      "id": "FA486120P0122",
+      "source": "https://www.usaspending.gov/award/CONT_AWD_FA486120P0122_9700_-NONE-_-NONE-/",
+      "signed": "2020-05-18",
+      "agency": "Department of Defense",
+      "scope": "Analyzer kits",
+      "printedInstrumentWording": [
+        "QUANTRA QPLUS"
+      ],
+      "actions": 3,
+      "commitmentCents": 1684000,
+      "outlayReported": false,
+      "recipientParentUeiField": "PFFKCTPB2NX2",
+      "alreadyPublished": false,
+      "awardEvidence": {
+        "bytes": 6168,
+        "sha256": "d2a62c30bfa77bce3722a8f1113dfd2292d6eea50a48c122e4d7424a81f61054"
+      },
+      "transactionEvidence": {
+        "bytes": 1238,
+        "sha256": "9c5bd432b34752ca5007aab39cf0f909a0f677d0e80fa2789327d2748091087c"
+      }
+    },
+    {
+      "id": "FA486122P0010",
+      "source": "https://www.usaspending.gov/award/CONT_AWD_FA486122P0010_9700_-NONE-_-NONE-/",
+      "signed": "2021-11-17",
+      "agency": "Department of Defense",
+      "scope": "Hemostasis analyzer with installation kit and printer",
+      "printedInstrumentWording": [
+        "QUANTRA"
+      ],
+      "actions": 1,
+      "commitmentCents": 4460000,
+      "outlayReported": false,
+      "recipientParentUeiField": "PFFKCTPB2NX2",
+      "alreadyPublished": false,
+      "awardEvidence": {
+        "bytes": 6211,
+        "sha256": "77e64c252a49ef6dc96e31121531938388ea3a23ebf9f2be03e63ec3ddf65fc5"
+      },
+      "transactionEvidence": {
+        "bytes": 489,
+        "sha256": "81df3bde4d440d6c72ea6e132ecbca7e15c2978a0ba695f2f5616efed2aae07c"
+      }
+    },
+    {
+      "id": "FA865014M6521",
+      "source": "https://www.usaspending.gov/award/CONT_AWD_FA865014M6521_9700_-NONE-_-NONE-/",
+      "signed": "2014-04-17",
+      "agency": "Department of Defense",
+      "scope": "Research on a point-of-care device for platelet injury",
+      "printedInstrumentWording": [],
+      "actions": 1,
+      "commitmentCents": 14996800,
+      "outlayReported": false,
+      "recipientParentUeiField": "PFFKCTPB2NX2",
+      "alreadyPublished": false,
+      "awardEvidence": {
+        "bytes": 6381,
+        "sha256": "0369f8cd02686e851ced71d9ff7bd0a06346d1c9d1972bb8156bc941b9eaaa93"
+      },
+      "transactionEvidence": {
+        "bytes": 514,
+        "sha256": "d68db555b5cf1401129d74bf9e1695770c5dd2c1608e071a978021d16b0632c1"
+      }
+    }
+  ],
+  "held": [
+    {
+      "id": "FA865015C6614",
+      "reason": "Not all exact original responses independently verified."
+    },
+    {
+      "id": "N0001410M0360",
+      "reason": "Not all exact original responses independently verified."
+    },
+    {
+      "id": "W81XWH17C0082",
+      "reason": "Not all exact original responses independently verified."
+    }
+  ]
+}

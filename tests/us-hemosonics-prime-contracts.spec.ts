@@ -1,0 +1,51 @@
+import {expect,test} from '@playwright/test';
+
+for(const width of [320,1440])test(`historical HemoSonics awards preserve separate product wording and the existing VA case at ${width}px`,async({page})=>{
+  await page.setViewportSize({width,height:900});
+  await page.goto('/#/organization?country=US&geo=CH');
+  await page.getByRole('link',{name:'Browse federal awards to HemoSonics LLC',exact:true}).press('Enter');
+  const region=page.getByRole('complementary',{name:'U.S. federal awards naming HemoSonics LLC',exact:true});
+  await expect(region.locator('summary')).toHaveCount(7);
+  await expect(region.getByRole('heading')).toBeFocused();
+  await expect(region.locator('summary').filter({hasText:'36C26126P0353'})).toHaveCount(0);
+  await expect(region).toContainText('Three other search entries are not shown');
+  await region.locator('summary').filter({hasText:'36C26222P2100'}).press('Enter');
+  await region.getByRole('link',{name:'Open award 36C26222P2100 in Organization',exact:true}).press('Enter');
+  await expect(region.locator('summary')).toHaveCount(1);
+  await expect(region.getByRole('heading')).toBeFocused();
+  await expect(region).toContainText('TZTRNAB4M8B5, not the award recipient identifier');
+  await expect(region).toContainText('amount paid not reported');
+  await page.goBack();
+  await expect(region.locator('summary')).toHaveCount(7);
+  await expect(region.getByRole('heading')).toBeFocused();
+  const canonicalOpener=region.getByRole('link',{name:'Open the previously reviewed VA award 36C26126P0353',exact:true});
+  await canonicalOpener.press('Enter');
+  await expect(page).toHaveURL(/q=36C26126P0353/);
+  await expect(region).toHaveCount(0);
+  const va=page.getByRole('region',{name:/VA Quantra supplies/});
+  const vaTitle=va.getByRole('heading');
+  await expect(va).toHaveCount(1);
+  await expect(vaTitle).toBeFocused({timeout:2500});
+  await page.keyboard.press('Tab');
+  await expect(va.getByText('Original records and award history',{exact:true})).toBeFocused();
+  await page.goBack();
+  await expect(region.locator('summary')).toHaveCount(7);
+  await expect(canonicalOpener).toBeFocused();
+  await page.goForward();
+  await expect(vaTitle).toBeFocused();
+  const direct=await page.context().newPage();
+  try{
+    await direct.goto('/#/organization?country=US&q=36C26126P0353');
+    const directHeading=direct.getByRole('region',{name:/VA Quantra supplies/}).getByRole('heading');
+    await expect(directHeading).toBeVisible();
+    await expect(directHeading).not.toBeFocused();
+  }finally{await direct.close();}
+  await page.goto('/#/products?country=US&q=QUANTRA+QPLUS');
+  await expect(region.locator('summary')).toHaveText('FA486120P0122 · Analyzer kits');
+  await page.goto('/#/products?country=US&q=QUANTR+Q+PLUS');
+  await expect(region.locator('summary')).toHaveText('FA441720P0028 · Blood analyzer');
+  await page.goto('/#/products?country=US&q=36C26222P2100');
+  await expect(region).toHaveCount(0);
+  await page.goto('/#/organization?country=CA&q=PFFKCTPB2NX2');
+  await expect(region).toHaveCount(0);
+});
