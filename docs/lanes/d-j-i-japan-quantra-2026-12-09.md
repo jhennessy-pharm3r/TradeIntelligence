@@ -1,0 +1,7 @@
+# Japan Quantra identities and Dokkyo research
+
+Extend the existing notification reader, rather than adding a second list. Heiwa's analyzer insert (June 2026 v6, pages 1–2) prints three different notifications. The two PMDA cartridge inserts print their own numbers and cite the analyzer separately. Heiwa's product specifications label model HS-001 and cartridge references KT-0010 and KT-0022. These are distinct identifier fields. The original PMDA QPlus PDF does not contain the extra zero from its indexed text; the original page was visually checked. Noncanonical variants never select a card. The label names Heiwa for the local manufacturing-and-marketing role and HemoSonics as manufacturer, not a customs importer, proof of market status, or proof of an import or sale.
+
+A separate Dokkyo Product 360 record points to the native PubMed abstract for 50 enrolled and the named Saitama Medical Center, the campus directory for Koshigaya, and the September 2023 committee minutes for the QPlus end report under 21054. Do not describe the registry as current (native jRCT returned 503) or infer ordinary clinical use, installation, recalled lots, or the destination of recalled cartridges.
+
+[Source receipt](../../lanes/d-j-i-japan-quantra-20261209/source-receipt.json) is a minimized factual audit. Replay with `python lanes/d-j-i-japan-quantra-20261209/replay.py DIRECTORY`. The source documents are not copied to the repository. Canonical records, exports and trade counts are unchanged.
