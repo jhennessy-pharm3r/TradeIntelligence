@@ -1,0 +1,67 @@
+{
+  "k_number": "K251404",
+  "checked_utc": "2026-12-08",
+  "repeat_pairs": 2,
+  "runtime_admitted": false,
+  "originals": [
+    {
+      "name": "fda-review",
+      "file": "fda-review.pdf",
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/reviews/K251404.pdf",
+      "pages": 15,
+      "bytes": 346114,
+      "sha256": "6654b8c22ff33f1f30cbc2ef6ed62d18d7239d9a5374e11457a99d1194b015fc",
+      "checks": [
+        {
+          "pdf_page": 2,
+          "expected": [
+            "18 years and older",
+            "peripartum obstetric"
+          ]
+        },
+        {
+          "pdf_page": 12,
+          "expected": [
+            "seven clinical sites",
+            "308 obstetric patients",
+            "14 healthy",
+            "EXTEM ML was 99%"
+          ]
+        },
+        {
+          "pdf_page": 13,
+          "expected": [
+            "60 samples",
+            "predefined acceptance criteria"
+          ]
+        },
+        {
+          "pdf_page": 14,
+          "expected": [
+            "9 readers",
+            "consisted of 129",
+            "three (3) external sites"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "applicant-summary",
+      "file": "applicant-summary.pdf",
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf25/K251404.pdf",
+      "pages": 10,
+      "bytes": 2645106,
+      "sha256": "56e40d89dfed04fe8c479a2a343a0db7e8d664cef724603c993217866e3c8358",
+      "checks": [
+        {
+          "pdf_page": 10,
+          "expected": [
+            "Three hundred twenty-two subjects were eligible",
+            "across seven clinical sites",
+            "EXTEM ML was 92%"
+          ]
+        }
+      ]
+    }
+  ]
+}

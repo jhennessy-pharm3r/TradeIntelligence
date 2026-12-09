@@ -1,0 +1,20 @@
+import {expect,test} from '@playwright/test';
+for(const width of [320,1440])test('exact QStat decision points to separate agency and applicant evidence '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ await page.goto('/#/products?q=K251404&country=US');
+ await expect(page).toHaveTitle(/Trade Intelligence/i);
+ const panel=page.getByRole('region',{name:'QStat: what the FDA and applicant reported'});
+ await expect(panel).toContainText('FDA reviewer: 99%');
+ await expect(panel).toContainText('HemoSonics applicant summary: 92%');
+ await expect(panel).toContainText('matching denominator not shown');
+ await panel.getByText('Read separate study counts and limitations',{exact:true}).press('Enter');
+ await expect(panel.getByText('Audit FDA TEG comparison (PDF p. 13)',{exact:true})).toBeVisible();
+ await panel.getByRole('link',{name:'Open this same decision in Regulatory Exposure'}).press('Enter');
+ await expect(page).toHaveURL(/#\/regulation\?.*K251404/);
+ await expect(panel).toContainText('FDA reviewer: 99%');
+ await page.goBack();
+ await expect(panel).toContainText('HemoSonics applicant summary: 92%');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ await page.goto('/#/products?q=K251404&country=JP');
+ await expect(panel).toHaveCount(0);
+});
