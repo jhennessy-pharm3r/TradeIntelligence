@@ -1,0 +1,26 @@
+import {expect,test} from '@playwright/test';
+for(const width of [320,1440])test('Workcell roles and three jurisdictions stay distinct at '+width,async({page,baseURL})=>{
+ await page.setViewportSize({width,height:900});
+ const outgoing:string[]=[];
+ await page.route('**/*',r=>{if(new URL(r.request().url()).origin===new URL(baseURL!).origin)return r.continue();outgoing.push(r.request().url());return r.abort();});
+ const panel=page.getByRole('region',{name:'STA Workcell Max: separate records by country',exact:true});
+ await page.goto('/#/products?q=sta+workcell+max');
+ await expect(panel.getByRole('article')).toHaveCount(3);
+ await expect(panel.getByRole('article',{name:/California support/}).getByRole('link',{name:/OPM-/})).toHaveCount(6);
+ await expect(panel.getByRole('article',{name:/France/})).toContainText('connection as planned, not installed');
+ await expect(panel.getByRole('article',{name:/Brazil/})).toContainText('814576000331');
+ await expect(panel.getByRole('link',{name:/Official AnvisaLegis decision/})).toHaveAttribute('href',/numeroAto=00003537/);
+ await page.goto('/#/products?q=OPM-0728&country=US');
+ await expect(panel.getByRole('article')).toHaveCount(1);
+ await expect(panel).toContainText('Transfer Module');
+ await expect(panel).not.toContainText('Long Track');
+ await panel.getByRole('link',{name:'View this context in Regulatory Exposure'}).press('Enter');
+ await expect(page).toHaveURL(/#\/regulation\?.*OPM-0728/);
+ await expect(panel).toContainText('Transfer Module');
+ await page.goBack();
+ await expect(panel).toContainText('Transfer Module');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ await page.goto('/#/products?q=workcell+max&country=TW');
+ await expect(panel).toHaveCount(0);
+ expect(outgoing).toEqual([]);
+});
