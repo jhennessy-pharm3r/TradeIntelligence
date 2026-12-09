@@ -1,8 +1,13 @@
 import type {Release,Route} from './model';
+import {AsserachromRecallComparison} from './AsserachromRecallComparison';
 import notices from './anti-xa-field-notices.runtime.json';
 import {antiXaComparisonRoute,antiXaRecallComparison,antiXaSources} from './anti-xa-recall-comparison';
 
 export function AntiXaRecallComparison({route,release,href}:{route:Route;release:Release;href:(target:Route)=>string}){
+  return <><AsserachromRecallComparison route={route}/><AntiXaRecords route={route} release={release} href={href}/></>;
+}
+
+function AntiXaRecords({route,release,href}:{route:Route;release:Release;href:(target:Route)=>string}){
   const c=antiXaRecallComparison(route,release);
   if(!c)return null;
   const {ca,us}=antiXaSources;
