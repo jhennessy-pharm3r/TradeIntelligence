@@ -27,6 +27,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 [BioCytex insert-page audit #616](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/616) is retained on main (ad065cac, [Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48254160787)). Fifteen original fingerprints and 117 candidate page locators passed offline replay. No product, material composition or regulatory claim was admitted to the demo.
 
+[Quantra QPlus completed study comparison #623](docs/lanes/j-s-quantra-qplus-completed-study-cohorts-release-2026-12-09.md) is verified live. The Zürich and U.S. studies show different research relationships and source counts, not purchases or shipments.
+
 [D-Di Plus cross-market keyboard focus #622](docs/lanes/j-i-ddi-cross-market-keyboard-focus-release-2026-12-09.md) is verified live. The two country links focus the destination; Back restores the exact originating link.
 
 [Asserachrom HPIA exact lot comparison #621](docs/lanes/j-i-asserachrom-00615-lot-comparison-release-2026-12-09.md) is verified live. Three regulator records refer to one lot; the FDA’s 438 units are an aggregate, not a per-market count.

@@ -2,6 +2,7 @@
 
 ## December 9 UTC — Current public demo and release queue
 
+- [Quantra QPlus completed study comparison #623](docs/lanes/j-s-quantra-qplus-completed-study-cohorts-release-2026-12-09.md) is verified live. The Zürich and U.S. studies show different research relationships and source counts, not purchases or shipments.
 - [D-Di Plus cross-market keyboard focus #622](docs/lanes/j-i-ddi-cross-market-keyboard-focus-release-2026-12-09.md) is verified live. The two country links focus the destination; Back restores the exact originating link.
 - [Asserachrom HPIA exact lot comparison #621](docs/lanes/j-i-asserachrom-00615-lot-comparison-release-2026-12-09.md) is verified live. Three regulator records refer to one lot; the FDA’s 438 units are an aggregate, not a per-market count.
 - [D-Di Plus Taiwan, Europe, and Brazil lot comparison #619](docs/lanes/g-j-ddi-plus-tw-europe-brazil-comparison-release-2026-12-09.md) is verified live. One of the two Taiwan lots also appears in Brazil’s three-lot attachment. The broader letter and Taiwan’s 600 affected units stay separate.
