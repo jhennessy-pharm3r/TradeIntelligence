@@ -52,6 +52,7 @@ import {selectedFacilityEvidence} from './fda-facility-evidence';
 import {VnEquipmentInsert} from './VnEquipmentInsert';
 import {DecisionEvidence} from './DecisionEvidence';
 import {FdaHistoricalDecisionEvidence} from './FdaHistoricalDecisionEvidence';
+import {QStatDecisionSources} from './QStatDecisionSources';
 import {FdaDeNovoEvidence} from './FdaDeNovoEvidence';
 import {TcoagCroHistory} from './TcoagCroHistory';
 import {LemgoGleifReporting} from './LemgoGleifReporting';
@@ -488,6 +489,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
             {route.page==='products'&&!route.record&&<PublicProcurementEvidence route={route}/>}
             {route.page==='products'&&!route.record&&<FdaDeNovoEvidence route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {route.page==='products'&&!route.record&&<FdaHistoricalDecisionEvidence route={route}/>}
+            <QStatDecisionSources route={route}/>
             </>}
             <section className="ledger" aria-labelledby="findings"><div className="ledger-title"><div><p className="kicker">TRACEABLE FINDINGS</p><h2 id="findings" ref={findingsHeading} tabIndex={-1}>{route.page==='evidence'?'Public evidence records':'Findings you can verify'}</h2></div><span aria-live="polite">{visible.length} {visible.length===1?'record':'records'} in view</span></div>
             {visible.length?<ul className="records">{visible.map(c=><li key={c.id}><a data-finding-opener={'finding:'+c.id} href={layoutLink(route.page,c.id)} aria-current={c.id===route.record?'true':undefined}><div><small>{c.grain} · {c.catalogueScope?catalogueLabel(c.catalogueScope):(c.jurisdiction||'No specific jurisdiction asserted')}</small><strong>{c.title}</strong></div><span>{c.originalId} ↗</span></a></li>)}</ul>:<p className="empty">{(filtering||evidenceNarrowed)?(route.page==='products'?'No standalone product records match these filters.':'No published records match these filters.'):'No evidence for this topic has been published in the pilot.'} This is not evidence of absence.</p>}
