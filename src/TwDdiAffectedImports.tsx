@@ -11,14 +11,14 @@ function BrazilDdiFieldAlert({route}:{route:Route}){
  const taiwan=routeHref({...route,q:'Taiwan notice '+ddiComparison.taiwanNotice,jurisdiction:twDdiJurisdiction,record:'',twRegister:undefined});
  return <section className="ledger" aria-labelledby="br-ddi-alert-5172">
   <p className="kicker">BRAZIL · FIELD SAFETY ALERT, NOT SHIPMENT DATA</p>
-  <h2 id="br-ddi-alert-5172">Anvisa alert 5172: STA-LIATEST D-DI Plus</h2>
+  <h2 id="br-ddi-alert-5172" tabIndex={-1}>Anvisa alert 5172: STA-LIATEST D-DI Plus</h2>
   <p>REF {ddiComparison.ref} · Brazilian registration {br.registration}. The alert names {br.holder} as the registration holder and responsible for the field action, and {br.manufacturer} as the manufacturer. It does not identify a customs importer of record or verify current authorization.</p>
   <p>The manufacturer’s letter lists {br.broadLetterAppendixLots} lots. Anvisa’s affected-product attachment lists three distinct lots: <strong>{br.attachmentLots.join(', ')}</strong>. Only lot {br.sharedTaiwanLots[0]} also appears in Taiwan’s 2026 notice. Repeated attachment rows are not quantities.</p>
   <details><summary>Brazilian source and reported distribution</summary>
    <p>Published <time dateTime={br.published}>{br.published}</time>; notification received <time dateTime={br.received}>{br.received}</time>. The company reported these states and federal district for the product: {br.reportedRegions.join('; ')}. The alert does not assign lots to individual locations or give quantities or shipping routes.</p>
    <p><a href={br.alertUrl} target="_blank" rel="noreferrer">Anvisa alert 5172 and its two attachments (new tab)</a>.</p>
   </details>
-  <p><a href={taiwan}>Compare with Taiwan notice {ddiComparison.taiwanNotice}</a>.</p>
+  <p><a href={taiwan} data-finding-opener="ddi:taiwan" data-finding-destination="tw-ddi-affected-imports">Compare with Taiwan notice {ddiComparison.taiwanNotice}</a>.</p>
  </section>;
 }
 
@@ -32,7 +32,7 @@ export function TwDdiAffectedImports({route}:{route:Route}){
  </aside>;
  return <section className="ledger" aria-labelledby="tw-ddi-affected-imports">
   <p className="kicker">TAIWAN FDA · AFFECTED IMPORT AGGREGATES, NOT SHIPMENTS</p>
-  <h2 id="tw-ddi-affected-imports">Taiwan FDA affected imports: STA-LIATEST D-DI Plus</h2>
+  <h2 id="tw-ddi-affected-imports" tabIndex={-1}>Taiwan FDA affected imports: STA-LIATEST D-DI Plus</h2>
   <p>REF <strong>{twDdiRef}</strong> · UDI-DI {twDdiUdi}. Both notices cite Taiwan permit {twDdiPermit}; neither verifies its current status.</p>
   {view.rows.map(n=><article className="catalogue-reader" aria-labelledby={'tw-ddi-'+n.notice} key={n.notice}>
    <h3 id={'tw-ddi-'+n.notice}>{n.action} · {n.published.slice(0,4)}</h3>
@@ -42,12 +42,12 @@ export function TwDdiAffectedImports({route}:{route:Route}){
     <p>{n.localAction} The notices name 成信新貿易股份有限公司 for the local action, not as the customs importer of record.</p>
     <p><a href={n.url} target="_blank" rel="noreferrer">Original Taiwan FDA notice {n.notice} (new tab)</a></p>
    </details>
-   {n.notice===ddiComparison.taiwanNotice&&<details><summary>Compare the matching lots in Switzerland and Denmark</summary>
+   {n.notice===ddiComparison.taiwanNotice&&<details data-restore-finding-disclosure><summary>Compare the matching lots in Switzerland and Denmark</summary>
     <p>Both regulators host Stago notice {ddiComparison.manufacturerReference}. Its nine listed lots share REF {ddiComparison.ref} and UDI-DI {ddiComparison.udiDi}. The two Taiwan lots match that list. The {n.units} units were reported by Taiwan only, for the two lots together.</p>
     <ul>{ddiComparison.lots.map(lot=><li key={lot.lot}>Lot {lot.lot} · expiry <time dateTime={iso(lot.expiry)}>{iso(lot.expiry)}</time>{lot.listedInTaiwan2026?' · matched in Taiwan notice '+n.notice:''}</li>)}</ul>
     <p>{ddiComparison.sources.map((source,i)=><span key={source.country}>{i?' · ':''}<a href={source.url} target="_blank" rel="noreferrer">{source.country} source, page {source.page} (new tab)</a></span>)}</p>
     <p>The two European copies are one manufacturer notice, not two shipment records. They do not provide counts for either market, a shipping route, or a customs importer.</p>
-    <p><a href={routeHref({...route,page:'regulation',q:br.registration,record:'',jurisdiction:'BR',twRegister:undefined})}>Compare Anvisa alert {br.alert}</a>. Its affected-product attachment shares lot {br.sharedTaiwanLots[0]} with this Taiwan notice; it does not verify quantities or a shipping route.</p>
+    <p><a href={routeHref({...route,page:'regulation',q:br.registration,record:'',jurisdiction:'BR',twRegister:undefined})} data-finding-opener="ddi:brazil" data-finding-destination="br-ddi-alert-5172">Compare Anvisa alert {br.alert}</a>. Its affected-product attachment shares lot {br.sharedTaiwanLots[0]} with this Taiwan notice; it does not verify quantities or a shipping route.</p>
    </details>}
    {view.rows.length>1&&<p><a href={href(route.page,'Taiwan notice '+n.notice)}>View only notice {n.notice}</a></p>}
   </article>)}
