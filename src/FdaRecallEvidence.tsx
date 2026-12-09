@@ -15,10 +15,10 @@ export function FdaRecallEvidence({record}:{record:FacilityEvidenceRecord}){
     <p>FDA identifies <strong>{evidence.records[0].recallingFirm}</strong> as the recalling firm (FEI {evidence.cohort.fei}). The FEI matches this directory record, but does not identify an affected physical site or establish who manufactured a product.</p>
     <p>{evidence.records.length} product recall records under {evidence.groups.length} reported FDA event IDs for firm initiations in 2025. These counts describe this reviewed cohort only, not the firm’s full recall history.</p>
     <p>Firm initiation and FDA posting are different dates. These records do not establish current recall status, approval, an exact commercial REF or UDI, causality, or trade activity.</p>
-    {evidence.groups.map(group=><details key={group.id}>
+    {evidence.groups.map(group=><details key={group.id} data-restore-finding-disclosure={group.id===asserachromScope.usEvent?true:undefined}>
       <summary>FDA event {group.id} · {group.records.length} product {group.records.length===1?'record':'records'}</summary>
       {group.id===antiXaSources.us.id&&<p><a href={routeHref(antiXaComparisonRoute())}>Compare this event with Health Canada RA-77769</a>. This does not add an FDA product record or event.</p>}
-      {group.id===asserachromScope.usEvent&&<p><a href={routeHref(asserachromComparisonRoute())}>Compare this lot with Health Canada and the Danish source</a>. This does not add an FDA product record or event.</p>}
+      {group.id===asserachromScope.usEvent&&<p><a href={routeHref(asserachromComparisonRoute())} data-finding-opener="asserachrom:fda" data-finding-destination="asserachrom-recall-sources">Compare this lot with Health Canada and the Danish source</a>. This does not add an FDA product record or event.</p>}
       <ul aria-label={'Product recall records for event '+group.id}>
         {group.records.map(r=>{
           const report=reports?.get(r.recallNumber);
