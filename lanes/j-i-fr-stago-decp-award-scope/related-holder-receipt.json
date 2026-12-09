@@ -1,0 +1,149 @@
+{
+  "checkedOn": "2026-12-09",
+  "sets": {
+    "BIOCYTEX": [
+      "34789798500029",
+      "34789798500037",
+      "34789798500045"
+    ],
+    "STAGO BIOCARE": [
+      "84102571100018"
+    ],
+    "AGRO BIO": [
+      "30457843800018",
+      "30457843800026"
+    ]
+  },
+  "pins": {
+    "decp-2022-marches-exclus": {
+      "bytes": 33,
+      "sha256": "b40a5ce424590aa2d85084c9a423d90252d3ba8a22202193a62874533698a3a3"
+    },
+    "decp-2022-marches-valides": {
+      "bytes": 4024,
+      "sha256": "c5ae854e5b5eccfe426304aa06e3e6eb018c5bc56d4d68c5ab965004da6c1da6"
+    },
+    "decp-v3-marches-invalides": {
+      "bytes": 33,
+      "sha256": "b40a5ce424590aa2d85084c9a423d90252d3ba8a22202193a62874533698a3a3"
+    },
+    "decp-v3-marches-valides": {
+      "bytes": 573,
+      "sha256": "e6e05afebdf729b1568b13e46fb4b373391bbce77ea4e8f8c73a3213c141ebd6"
+    }
+  },
+  "biocareSharedBuyerAwardKeys": [
+    {
+      "buyerIdentifier": "13000501000025",
+      "contractId": "2023R038016000",
+      "notificationAsFiled": "2024-01-17",
+      "publicationAsFiled": "2025-10-15",
+      "holderSlots": [
+        {
+          "position": 1,
+          "siret": "30515140900136"
+        },
+        {
+          "position": 2,
+          "siret": "84102571100018"
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000025",
+      "contractId": "2023R038016015",
+      "notificationAsFiled": "2024-01-17",
+      "publicationAsFiled": "2025-10-15",
+      "holderSlots": [
+        {
+          "position": 1,
+          "siret": "30515140900136"
+        },
+        {
+          "position": 2,
+          "siret": "84102571100018"
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2023R038016033",
+      "notificationAsFiled": "2026-09-22",
+      "publicationAsFiled": "2026-09-24",
+      "holderSlots": [
+        {
+          "position": 1,
+          "siret": "30515140900136"
+        },
+        {
+          "position": 2,
+          "siret": "84102571100018"
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "26780580200019",
+      "contractId": "20250450",
+      "notificationAsFiled": "2025-10-15",
+      "publicationAsFiled": "2025-11-17",
+      "holderSlots": [
+        {
+          "position": 1,
+          "siret": "30515140900136"
+        },
+        {
+          "position": 2,
+          "siret": "84102571100018"
+        }
+      ]
+    }
+  ],
+  "biocareSeparateExistingReader": [
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2026F00222",
+      "notificationAsFiled": "2026-01-08",
+      "publicationAsFiled": "2026-01-11",
+      "holderSlots": [
+        {
+          "position": 1,
+          "siret": "84102571100018"
+        }
+      ]
+    }
+  ],
+  "biocareSeparatePotentialAdditions": [
+    {
+      "buyerIdentifier": "15100002301258",
+      "contractId": "2822612",
+      "notificationAsFiled": "2025-12-04",
+      "publicationAsFiled": "2025-12-08",
+      "holderSlots": [
+        {
+          "position": 1,
+          "siret": "84102571100018"
+        }
+      ],
+      "amountReportedCents": 6982356,
+      "scope": "Quantra analyzers named for SSA, as written"
+    },
+    {
+      "buyerIdentifier": "26130008100484",
+      "contractId": "25",
+      "notificationAsFiled": "2025-08-08",
+      "publicationAsFiled": "2025-08-21",
+      "holderSlots": [
+        {
+          "position": 1,
+          "siret": "84102571100018"
+        }
+      ],
+      "amountReportedCents": 36000000,
+      "scope": "Reagents associated with Stago hemostasis analyzers; no model or catalogue identifier printed"
+    }
+  ],
+  "biocytexExactMatches": 0,
+  "agroBioHistoricalMatches": 1,
+  "agroBioDisposition": "Kitchen sampling and analysis procurement, outside this coagulation-device portfolio. Do not admit.",
+  "limits": "All rows use as-filed typed holder fields. No current ownership, payment, installed unit, delivery, manufacturer or trade inference. Exact query does not imply no records elsewhere."
+}

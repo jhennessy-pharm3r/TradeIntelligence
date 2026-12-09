@@ -1,0 +1,959 @@
+{
+  "checked": "2026-12-09",
+  "legalUnit": "305151409",
+  "searchedEstablishmentIds": [
+    "30515140900029",
+    "30515140900037",
+    "30515140900045",
+    "30515140900052",
+    "30515140900060",
+    "30515140900078",
+    "30515140900086",
+    "30515140900094",
+    "30515140900102",
+    "30515140900110",
+    "30515140900128",
+    "30515140900136",
+    "30515140900144"
+  ],
+  "exactHolderSiret": "30515140900136",
+  "publisher": "DAJ, French Ministry of the Economy",
+  "licence": "Open Licence 2.0 (Etalab)",
+  "dataset": "decp-2022-marches-valides",
+  "disposition": "Administrative evidence, not commercial solicitation; no site, product, shipment, payment, or contract performance claims.",
+  "validRows": 64,
+  "uniqueBuyerAwardKeys": 61,
+  "buyerIdentifiers": 17,
+  "excludedDatasetRows": 5,
+  "excludedKeys": [
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2024F09308",
+      "rows": 2
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2024F09610",
+      "rows": 2
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2025F11608",
+      "rows": 1
+    }
+  ],
+  "knownSourceBoundaries": [
+    "2022 order normalized datasets only. Earlier datasets and exact underlying signed instruments not reconciled.",
+    "Two reported amounts conflict without a source-verified override. No spending total.",
+    "No exact Paris Robert-Debré or CHU Nîmes link is established in these responses."
+  ],
+  "sourcePins": {
+    "meta.json": {
+      "bytes": 14951,
+      "sha256": "147342f5a6e2d0ca39c581411ffee311b48877fb8f92553ea96e4d70795284a9"
+    },
+    "all13.json": {
+      "bytes": 33110,
+      "sha256": "9f825aee6b74e1987fa49256baf9662d69f575222a429edbd10c8af3239a0b27"
+    },
+    "hq-p1.json": {
+      "bytes": 33110,
+      "sha256": "9f825aee6b74e1987fa49256baf9662d69f575222a429edbd10c8af3239a0b27"
+    },
+    "collisions.json": {
+      "bytes": 3345,
+      "sha256": "48bc5db8a479605b68f8f00670fe4166731560b93a22d46e0ec5233bdba806cb"
+    },
+    "decp-2022-marches-exclus.meta.json": {
+      "bytes": 14115,
+      "sha256": "622bb126cdb22c7f702367223fc068e604d0ca53284f7e6d138193973dd26543"
+    },
+    "excluded-typed.json": {
+      "bytes": 2743,
+      "sha256": "2749112c11db6d0ed8f87db3f6559e5f7ed4eeee583185309add4c5842569aa1"
+    }
+  },
+  "administrativeRecords": [
+    {
+      "buyerIdentifier": "13000222300027",
+      "contractId": "20259179000000",
+      "scopeNote": "Separate publication dates; later row prints modification ID 1. Preserve both reported values, no addition.",
+      "reportedRows": [
+        {
+          "cpv": "33696500-0",
+          "notified": "2025-09-19",
+          "datasetPublished": "2025-09-24",
+          "reportedAmountCents": 76000000,
+          "durationMonths": 48,
+          "modificationId": null
+        },
+        {
+          "cpv": "33696500-0",
+          "notified": "2025-09-19",
+          "datasetPublished": "2025-12-16",
+          "reportedAmountCents": 77200000,
+          "durationMonths": 48,
+          "modificationId": "1"
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000222300027",
+      "contractId": "2025U018001001",
+      "reportedRows": [
+        {
+          "cpv": "33696200-7",
+          "notified": "2025-09-19",
+          "datasetPublished": "2026-06-17",
+          "reportedAmountCents": 6000000,
+          "durationMonths": 48,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000222300027",
+      "contractId": "2025U102001000",
+      "reportedRows": [
+        {
+          "cpv": "33696500-0",
+          "notified": "2025-09-19",
+          "datasetPublished": "2025-07-17",
+          "reportedAmountCents": 67000000,
+          "durationMonths": 48,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000222300027",
+      "contractId": "2025U259179001",
+      "reportedRows": [
+        {
+          "cpv": "33696500-0",
+          "notified": "2025-09-19",
+          "datasetPublished": "2026-11-10",
+          "reportedAmountCents": 60000000,
+          "durationMonths": 48,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000222300027",
+      "contractId": "2025U259179002",
+      "reportedRows": [
+        {
+          "cpv": "50324200-4",
+          "notified": "2025-09-19",
+          "datasetPublished": "2026-11-10",
+          "reportedAmountCents": 20000000,
+          "durationMonths": 52,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000222300043",
+      "contractId": "2939118",
+      "reportedRows": [
+        {
+          "cpv": "33696500-0",
+          "notified": "2025-09-19",
+          "datasetPublished": "2026-03-20",
+          "reportedAmountCents": 9000000000,
+          "durationMonths": 48,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000222300043",
+      "contractId": "2939128",
+      "reportedRows": [
+        {
+          "cpv": "33696500-0",
+          "notified": "2025-09-19",
+          "datasetPublished": "2026-03-20",
+          "reportedAmountCents": 1000000000,
+          "durationMonths": 48,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000025",
+      "contractId": "2023R038016000",
+      "reportedRows": [
+        {
+          "cpv": "34972000-1",
+          "notified": "2024-01-17",
+          "datasetPublished": "2025-10-15",
+          "reportedAmountCents": 32584600,
+          "durationMonths": 48,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000025",
+      "contractId": "2023R038016015",
+      "reportedRows": [
+        {
+          "cpv": "34972000-1",
+          "notified": "2024-01-17",
+          "datasetPublished": "2025-10-15",
+          "reportedAmountCents": 32584600,
+          "durationMonths": 48,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2023R038016028",
+      "reportedRows": [
+        {
+          "cpv": "33696500-0",
+          "notified": "2026-08-03",
+          "datasetPublished": "2026-08-20",
+          "reportedAmountCents": 40280600,
+          "durationMonths": 48,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2023R038016033",
+      "reportedRows": [
+        {
+          "cpv": "33696500-0",
+          "notified": "2026-09-22",
+          "datasetPublished": "2026-09-24",
+          "reportedAmountCents": 163040300,
+          "durationMonths": 96,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2024F02333",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2024-04-02",
+          "datasetPublished": "2024-04-07",
+          "reportedAmountCents": 420000000,
+          "durationMonths": 72,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2024F10712",
+      "scopeNote": "Conflicting amounts on same buyer, ID, CPV and dates. No modification or replacement established.",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2024-10-02",
+          "datasetPublished": "2024-10-06",
+          "reportedAmountCents": 16649400,
+          "durationMonths": 96,
+          "modificationId": null
+        },
+        {
+          "cpv": "33100000-1",
+          "notified": "2024-10-02",
+          "datasetPublished": "2024-10-06",
+          "reportedAmountCents": 33298800,
+          "durationMonths": 96,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2024F11451",
+      "scopeNote": "Conflicting amounts on same buyer, ID, CPV and dates. No modification or replacement established.",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2024-10-21",
+          "datasetPublished": "2024-10-27",
+          "reportedAmountCents": 150000000,
+          "durationMonths": 49,
+          "modificationId": null
+        },
+        {
+          "cpv": "33100000-1",
+          "notified": "2024-10-21",
+          "datasetPublished": "2024-10-27",
+          "reportedAmountCents": 300000000,
+          "durationMonths": 49,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2024S06828",
+      "reportedRows": [
+        {
+          "cpv": "72250000-2",
+          "notified": "2024-07-05",
+          "datasetPublished": "2024-07-14",
+          "reportedAmountCents": 280000000,
+          "durationMonths": 48,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2025F02223",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2025-02-17",
+          "datasetPublished": "2025-03-02",
+          "reportedAmountCents": 175905500,
+          "durationMonths": 96,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2025F02345",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2025-03-01",
+          "datasetPublished": "2025-03-16",
+          "reportedAmountCents": 250000000,
+          "durationMonths": 96,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2025F03604",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2025-04-01",
+          "datasetPublished": "2025-04-13",
+          "reportedAmountCents": 66283400,
+          "durationMonths": 84,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2025F04104",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2025-04-17",
+          "datasetPublished": "2025-04-20",
+          "reportedAmountCents": 126393600,
+          "durationMonths": 84,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2025F04735",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2025-05-06",
+          "datasetPublished": "2025-05-18",
+          "reportedAmountCents": 59305400,
+          "durationMonths": 96,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2025F10401",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2025-09-23",
+          "datasetPublished": "2025-09-28",
+          "reportedAmountCents": 116079200,
+          "durationMonths": 108,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2025F11609",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2025-10-08",
+          "datasetPublished": "2025-10-26",
+          "reportedAmountCents": 137692800,
+          "durationMonths": 96,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2025F11610",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2025-10-02",
+          "datasetPublished": "2025-10-26",
+          "reportedAmountCents": 79345700,
+          "durationMonths": 96,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2025F11611",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2025-10-07",
+          "datasetPublished": "2025-10-26",
+          "reportedAmountCents": 40730800,
+          "durationMonths": 48,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2025F13737",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2025-12-19",
+          "datasetPublished": "2025-12-21",
+          "reportedAmountCents": 197121000,
+          "durationMonths": 96,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2026F00304",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2026-01-12",
+          "datasetPublished": "2026-01-18",
+          "reportedAmountCents": 686834000,
+          "durationMonths": 96,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2026F03357",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2026-03-23",
+          "datasetPublished": "2026-03-29",
+          "reportedAmountCents": 583492800,
+          "durationMonths": 96,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2026F04796",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2026-05-04",
+          "datasetPublished": "2026-08-07",
+          "reportedAmountCents": 133886800,
+          "durationMonths": 96,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2026F04983",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2026-05-07",
+          "datasetPublished": "2026-08-07",
+          "reportedAmountCents": 121803400,
+          "durationMonths": 48,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2026F05135",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2026-05-12",
+          "datasetPublished": "2026-08-07",
+          "reportedAmountCents": 16056800,
+          "durationMonths": 60,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2026F05886",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2026-06-05",
+          "datasetPublished": "2026-08-07",
+          "reportedAmountCents": 279859900,
+          "durationMonths": 108,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2026F06806",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2026-07-01",
+          "datasetPublished": "2026-08-07",
+          "reportedAmountCents": 236378200,
+          "durationMonths": 108,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2026F07994",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2026-07-29",
+          "datasetPublished": "2026-08-07",
+          "reportedAmountCents": 175372200,
+          "durationMonths": 84,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2026F08117",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2026-08-04",
+          "datasetPublished": "2026-08-07",
+          "reportedAmountCents": 100701600,
+          "durationMonths": 48,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2026F08118",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2026-08-04",
+          "datasetPublished": "2026-08-07",
+          "reportedAmountCents": 178078600,
+          "durationMonths": 96,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2026F08193",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2026-08-04",
+          "datasetPublished": "2026-08-07",
+          "reportedAmountCents": 379227600,
+          "durationMonths": 96,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2026F08346",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2026-08-06",
+          "datasetPublished": "2026-08-16",
+          "reportedAmountCents": 433879000,
+          "durationMonths": 48,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2026F09286",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2026-09-11",
+          "datasetPublished": "2026-09-13",
+          "reportedAmountCents": 98657400,
+          "durationMonths": 96,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2026F09289",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2026-09-11",
+          "datasetPublished": "2026-09-13",
+          "reportedAmountCents": 28158200,
+          "durationMonths": 84,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2026F09503",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2026-09-22",
+          "datasetPublished": "2026-09-27",
+          "reportedAmountCents": 137844600,
+          "durationMonths": 48,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2026F11400",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2026-11-24",
+          "datasetPublished": "2026-12-06",
+          "reportedAmountCents": 398000000,
+          "durationMonths": 85,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2026F11502",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2026-11-30",
+          "datasetPublished": "2026-12-06",
+          "reportedAmountCents": 62365000,
+          "durationMonths": 96,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2026F11503",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2026-12-01",
+          "datasetPublished": "2026-12-06",
+          "reportedAmountCents": 40000000,
+          "durationMonths": 24,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "13000501000033",
+      "contractId": "2026F11504",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2026-12-01",
+          "datasetPublished": "2026-12-06",
+          "reportedAmountCents": 226119000,
+          "durationMonths": 96,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "20001120300011",
+      "contractId": "2025F00054",
+      "reportedRows": [
+        {
+          "cpv": "50400000-9",
+          "notified": "2025-04-16",
+          "datasetPublished": "2025-04-20",
+          "reportedAmountCents": 55000000,
+          "durationMonths": 48,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "20001803400013",
+      "contractId": "20220092",
+      "reportedRows": [
+        {
+          "cpv": "33696600-1",
+          "notified": "2022-03-25",
+          "datasetPublished": "2022-03-30",
+          "reportedAmountCents": 25214608,
+          "durationMonths": 48,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "20001803400013",
+      "contractId": "20260151",
+      "reportedRows": [
+        {
+          "cpv": "33000000-0",
+          "notified": "2026-05-25",
+          "datasetPublished": "2026-06-24",
+          "reportedAmountCents": 122007700,
+          "durationMonths": 48,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "20003001300011",
+      "contractId": "20259179",
+      "reportedRows": [
+        {
+          "cpv": "33696500-0",
+          "notified": "2025-09-19",
+          "datasetPublished": "2025-11-20",
+          "reportedAmountCents": 40000000,
+          "durationMonths": 48,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "20004698500012",
+      "contractId": "20260957",
+      "reportedRows": [
+        {
+          "cpv": "33696500-0",
+          "notified": "2025-08-19",
+          "datasetPublished": "2026-10-06",
+          "reportedAmountCents": 6650000,
+          "durationMonths": 24,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "26260013300082",
+      "contractId": "2025",
+      "reportedRows": [
+        {
+          "cpv": "33696500-0",
+          "notified": "2025-04-01",
+          "datasetPublished": "2025-04-08",
+          "reportedAmountCents": 2785652,
+          "durationMonths": 48,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "26310012500016",
+      "contractId": "20220041",
+      "reportedRows": [
+        {
+          "cpv": "38000000-5",
+          "notified": "2022-01-10",
+          "datasetPublished": "2022-01-03",
+          "reportedAmountCents": 200000000,
+          "durationMonths": 48,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "26310012500016",
+      "contractId": "20230289",
+      "reportedRows": [
+        {
+          "cpv": "33100000-1",
+          "notified": "2023-03-06",
+          "datasetPublished": "2023-03-07",
+          "reportedAmountCents": 9000000,
+          "durationMonths": 48,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "26340011100013",
+      "contractId": "20240309",
+      "reportedRows": [
+        {
+          "cpv": "50324200-4",
+          "notified": "2024-12-10",
+          "datasetPublished": "2025-01-09",
+          "reportedAmountCents": 7170368,
+          "durationMonths": 48,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "26340011100013",
+      "contractId": "20242403",
+      "reportedRows": [
+        {
+          "cpv": "72250000-2",
+          "notified": "2024-12-10",
+          "datasetPublished": "2024-12-18",
+          "reportedAmountCents": 7181168,
+          "durationMonths": 48,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "26510005700487",
+      "contractId": "2025U179816000",
+      "reportedRows": [
+        {
+          "cpv": "33696500-0",
+          "notified": "2025-09-19",
+          "datasetPublished": "2025-09-23",
+          "reportedAmountCents": 23000000,
+          "durationMonths": 48,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "26570280300510",
+      "contractId": "20250000000410",
+      "reportedRows": [
+        {
+          "cpv": "33696000-5",
+          "notified": "2025-09-19",
+          "datasetPublished": "2025-10-06",
+          "reportedAmountCents": 9000000000,
+          "durationMonths": 48,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "26710076600109",
+      "contractId": "2695559",
+      "reportedRows": [
+        {
+          "cpv": "50400000-9",
+          "notified": "2025-04-07",
+          "datasetPublished": "2025-04-07",
+          "reportedAmountCents": 8000000,
+          "durationMonths": 48,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "26780580200019",
+      "contractId": "20250031",
+      "reportedRows": [
+        {
+          "cpv": "33141500-5",
+          "notified": "2025-04-22",
+          "datasetPublished": "2025-04-23",
+          "reportedAmountCents": 184739100,
+          "durationMonths": 45,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "26780580200019",
+      "contractId": "20250450",
+      "reportedRows": [
+        {
+          "cpv": "33696500-0",
+          "notified": "2025-10-15",
+          "datasetPublished": "2025-11-17",
+          "reportedAmountCents": 53198458,
+          "durationMonths": 96,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "26800014800125",
+      "contractId": "20260090001000",
+      "reportedRows": [
+        {
+          "cpv": "33696500-0",
+          "notified": "2026-08-14",
+          "datasetPublished": "2026-08-19",
+          "reportedAmountCents": 20000000,
+          "durationMonths": 48,
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "77574110100031",
+      "contractId": "25-1120378",
+      "reportedRows": [
+        {
+          "cpv": "38000000-5",
+          "notified": "2025-09-25",
+          "datasetPublished": "2025-09-26",
+          "reportedAmountCents": 4400000,
+          "durationMonths": 24,
+          "modificationId": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "checked": "2026-12-09",
+  "dataset": "decp-v3-marches-valides",
+  "visiblyDifferentFrom": "decp-2022-marches-valides",
+  "exactHolderSiret": "30515140900136",
+  "validRows": 18,
+  "uniqueBuyerAwardKeys": 18,
+  "buyerIdentifiers": 11,
+  "sources": {
+    "decp-v3-marches-valides.meta.json": {
+      "bytes": 11058,
+      "sha256": "aad5a172ee1dfa701b88f4bfdd49af2fd02d6716b55396b0b71cf236394901d8"
+    },
+    "decp-v3-marches-valides.json": {
+      "bytes": 8565,
+      "sha256": "42d1fc970f182552475c870196f863dd3f0e7f97ed4a06ef047445ddf5690e95"
+    },
+    "decp-v3-marches-invalides.meta.json": {
+      "bytes": 13194,
+      "sha256": "d13a67a312231190c6df7c1692ede8b3bbe252d15284040e6cea65f6b5cdae0a"
+    },
+    "decp-v3-marches-invalides.json": {
+      "bytes": 33,
+      "sha256": "b40a5ce424590aa2d85084c9a423d90252d3ba8a22202193a62874533698a3a3"
+    },
+    "legacy-nimes.json": {
+      "bytes": 572,
+      "sha256": "eb19fe2201aca616c363d07b17c3abc7fafbc6511c7d7c9d51c00c781c609deb"
+    },
+    "all13.json": {
+      "bytes": 33110,
+      "sha256": "9f825aee6b74e1987fa49256baf9662d69f575222a429edbd10c8af3239a0b27"
+    }
+  },
+  "administrativeRecords": [
+    {
+      "buyerIdentifier": "20001803400013",
+      "contractId": "2022009200",
+      "reportedRows": [
+        {
+          "notified": "2022-03-25",
+          "datasetPublished": "2022-03-30",
+          "reportedAmountCents": 25214608,
+          "durationMonths": 48,
+          "cpv": "33696600-1",
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "26140093100018",
+      "contractId": "20182018F1876000",
+      "reportedRows": [
+        {
+          "notified": "2018-10-25",
+          "datasetPublished": "2018-10-25",
+          "reportedAmountCents": 20882600,
+          "durationMonths": 48,
+          "cpv": "33696500-0",
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "26140093100018",
+      "contractId": "20182018F5002500",
+      "reportedRows": [
+        {
+          "notified": "2018-10-25",
+          "datasetPublished": "2018-10-25",
+          "reportedAmountCents": 41600000,
+          "durationMonths": 48,
+          "cpv": "33696500-0",
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "26140093100018",
+      "contractId": "20202020F0538100",
+      "reportedRows": [
+        {
+          "notified": "2020-04-15",
+          "datasetPublished": "2020-04-15",
+          "reportedAmountCents": 8640000,
+          "durationMonths": 48,
+          "cpv": "33696500-0",
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "26260013300082",
+      "contractId": "2019012100",
+      "reportedRows": [
+        {
+          "notified": "2019-11-06",
+          "datasetPublished": "2019-11-06",
+          "reportedAmountCents": 392000,
+          "durationMonths": 48,
+          "cpv": "33696500-0",
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "26270874600215",
+      "contractId": "2021002800",
+      "reportedRows": [
+        {
+          "notified": "2021-03-01",
+          "datasetPublished": "2021-04-09",
+          "reportedAmountCents": 2360000,
+          "durationMonths": 48,
+          "cpv": "50324200-4",
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "26300003600032",
+      "contractId": "20192019F0639100",
+      "reportedRows": [
+        {
+          "notified": "2019-03-04",
+          "datasetPublished": "2019-03-04",
+          "reportedAmountCents": 52000000,
+          "durationMonths": 84,
+          "cpv": "50421000-2",
+          "modificationId": null
+        }
+      ],
+      "scopeNote": "Reagents, consumables and maintenance for Stago GENESIA for members of the Cévennes Gard Camargue hospital group. This is not a sthemO award or evidence of a particular installation."
+    },
+    {
+      "buyerIdentifier": "26310012500016",
+      "contractId": "2022004102",
+      "reportedRows": [
+        {
+          "notified": "2022-01-10",
+          "datasetPublished": "2022-01-03",
+          "reportedAmountCents": 200000000,
+          "durationMonths": 48,
+          "cpv": "38000000-5",
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "26310012500016",
+      "contractId": "2023028900",
+      "reportedRows": [
+        {
+          "notified": "2023-03-06",
+          "datasetPublished": "2023-03-07",
+          "reportedAmountCents": 9000000,
+          "durationMonths": 48,
+          "cpv": "33100000-1",
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "26440013600471",
+      "contractId": "20192018F1819700",
+      "reportedRows": [
+        {
+          "notified": "2019-02-15",
+          "datasetPublished": "2019-02-15",
+          "reportedAmountCents": 11425300,
+          "durationMonths": 48,
+          "cpv": "33696500-0",
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "26510005700487",
+      "contractId": "20192018F1844300",
+      "reportedRows": [
+        {
+          "notified": "2019-02-15",
+          "datasetPublished": "2019-02-15",
+          "reportedAmountCents": 2250000,
+          "durationMonths": 1,
+          "cpv": "38000000-5",
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "26510005700487",
+      "contractId": "20212021F1845000",
+      "reportedRows": [
+        {
+          "notified": "2021-10-01",
+          "datasetPublished": "2021-10-01",
+          "reportedAmountCents": 500008,
+          "durationMonths": 21,
+          "cpv": "33696500-0",
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "26790001700018",
+      "contractId": "2022701301",
+      "reportedRows": [
+        {
+          "notified": "2022-05-09",
+          "datasetPublished": "2022-05-09",
+          "reportedAmountCents": 15000000,
+          "durationMonths": 60,
+          "cpv": "50421000-2",
+          "modificationId": null
+        }
+      ],
+      "scopeNote": "The source separately lists €180,000 in its modification amount field and €150,000 in its original amount field. No modification ID is shown. Do not add these fields or treat either as paid."
+    },
+    {
+      "buyerIdentifier": "42882285200052",
+      "contractId": "20202020F1903200",
+      "reportedRows": [
+        {
+          "notified": "2020-10-30",
+          "datasetPublished": "2020-10-30",
+          "reportedAmountCents": 181764,
+          "durationMonths": 48,
+          "cpv": "33696200-7",
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "42882285200052",
+      "contractId": "20202020F1903500",
+      "reportedRows": [
+        {
+          "notified": "2020-10-30",
+          "datasetPublished": "2020-10-30",
+          "reportedAmountCents": 342230,
+          "durationMonths": 48,
+          "cpv": "33696200-7",
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "42882285200052",
+      "contractId": "20202020F1928200",
+      "reportedRows": [
+        {
+          "notified": "2020-10-30",
+          "datasetPublished": "2020-10-30",
+          "reportedAmountCents": 1424784,
+          "durationMonths": 48,
+          "cpv": "33696200-7",
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "42882285200052",
+      "contractId": "20202020F1928300",
+      "reportedRows": [
+        {
+          "notified": "2020-10-30",
+          "datasetPublished": "2020-10-30",
+          "reportedAmountCents": 7274642,
+          "durationMonths": 48,
+          "cpv": "33696200-7",
+          "modificationId": null
+        }
+      ]
+    },
+    {
+      "buyerIdentifier": "77574110100031",
+      "contractId": "202290336500",
+      "reportedRows": [
+        {
+          "notified": "2022-11-14",
+          "datasetPublished": "2022-11-29",
+          "reportedAmountCents": 40000000,
+          "durationMonths": 48,
+          "cpv": "33696500-0",
+          "modificationId": null
+        }
+      ]
+    }
+  ]
+}
