@@ -45,6 +45,10 @@ for(const width of [320,1440])test('Quantra supporting records stay distinct and
  await expect(panel.getByRole('article')).toHaveCount(1);
  await expect(panel).toContainText(/302 consented, 25 who did not complete and 277 eligible/);
  await expect(panel).not.toContainText(/at no charge/);
+ const usa=panel.getByRole('article',{name:'United States · four-site QPlus FDA study'});
+ await usa.getByText('Dates and sources: United States · four-site QPlus FDA study',{exact:true}).press('Enter');
+ await expect(usa.getByRole('link',{name:/FDA DEN180017 decision record/})).toHaveAttribute('href','https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/denovo.cfm?id=DEN180017');
+
  await page.goto('/#/products?country=CH&q=QStat');
  await expect(panel).toHaveCount(0);
  await page.goBack();

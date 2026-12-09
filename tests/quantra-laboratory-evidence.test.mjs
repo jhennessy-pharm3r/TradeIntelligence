@@ -26,7 +26,8 @@ test('Quantra lab evidence keeps scopes, reported use, completed studies and wit
  assert.match(ch[0].observation,/at no charge/);
  assert.match(ch[0].boundary,/38 participants enrolled.*72 pairs.*35 participants/);
  assert.match(us[0].boundary,/302 consented.*25 who did not complete.*277 eligible/);
- assert.match(us[0].sources[0].url,/DEN180017\.pdf#page=17$/);
+ assert.match(us[0].sources[0].label,/review, page 17$/);
+ assert.equal(us[0].sources[0].url,'https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/denovo.cfm?id=DEN180017');
 
  assert.ok(quantraLabEvidence.filter(row=>row.kind==='scope').every(row=>row.sources.length===2));
  assert.match(quantraLabEvidence[2].sources[0].url,/#page=19$/);

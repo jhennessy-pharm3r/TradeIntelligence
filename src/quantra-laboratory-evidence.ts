@@ -1,4 +1,5 @@
 import type {Route} from './model.ts';
+import fdaDeNovo from '../lanes/d-i-fda-den180017-reader/runtime.json' with {type:'json'};
 
 type EvidenceDate = {label:string; value:string};
 type Source = {label:string; url:string};
@@ -61,7 +62,7 @@ export const quantraLabEvidence:ReadonlyArray<LabEvidence>=[
   boundary:'The FDA reports 302 consented, 25 who did not complete and 277 eligible. The registry records 302 enrolled; the article describes its 277-subject cohort. These are not separate studies or equipment counts. The sources do not verify purchases, equipment placement today, or shipments.',
   dates:[{label:'Actual study start in the registry',value:'2017-05-23'},{label:'Actual primary completion in the registry',value:'2018-02-09'}],
   sources:[
-   {label:'FDA DEN180017 · named sites and patient sets, page 17',url:'https://www.accessdata.fda.gov/cdrh_docs/reviews/DEN180017.pdf#page=17'},
+   {label:'FDA DEN180017 decision record · study located in review, page 17',url:fdaDeNovo.source.url},
    {label:'ClinicalTrials.gov · NCT03152461',url:'https://clinicaltrials.gov/study/NCT03152461'},
    {label:'Anesthesia & Analgesia · published cohort',url:'https://doi.org/10.1213/ANE.0000000000004659'},
   ],terms:['nct03152461','den180017','10.1213/ane.0000000000004659','qplus','quantra qplus','duke university medical center','university of virginia','medical university of south carolina','university of maryland']},
