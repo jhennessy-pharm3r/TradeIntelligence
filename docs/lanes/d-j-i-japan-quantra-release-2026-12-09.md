@@ -1,0 +1,9 @@
+# Japan Quantra notifications and Dokkyo QPlus study — verified public demo release
+
+[PR #639](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/639) keeps analyzer HS-001, QPlus KT-0010 and QStat KT-0022 in three distinct public notification rows, with exact original page anchors. The Dokkyo Saitama Medical Center publication reports 50 enrolled; a separately linked hospital committee entry gives its own study-end report reference. The product notifications, historical study, committee evidence and 2021 recall remain separate. No importer, purchase, installation, shipment or current use is inferred.
+
+- Runtime `207ada655467e6d328b165973d5aaeb0713fdc7c`; [exact main Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48429563810) passed full Chromium and targeted Firefox.
+- [Stage Pages](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48431864579), control `a579bfd733c348713fc499c1822a4b5abd54b785`, manifest `ca938dd1472ed1e6213a6ee29915fd43dee9a78d24965d1ce13267d03c66527c`; both artifact ZIPs verified, including six runtime assets and four real vector map checks.
+- [Public Pages and clean browser Atlas](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48432487968), control `36288a589230ff12d96de4a5e2395ea13ff84393`. The exact HTTPS root, marker and six served assets matched. Four real Atlas vector views were checked on the deployed site.
+- Independent 320px and 1440px checks of staged and exact served bytes confirmed three notification rows, two printed roles, six original PDF page links, the Dokkyo evidence details, and separate non-Japan and recall-only behavior. No runtime external request or browser error was observed in those scoped checks.
+- Generated JSON and CSV matched the prior served bytes at both widths, including all 122 published findings.

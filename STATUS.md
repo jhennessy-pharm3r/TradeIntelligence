@@ -2,6 +2,7 @@
 
 ## December 9 UTC — Current public demo and release queue
 
+- [Japan Quantra notifications and Dokkyo QPlus study #639](docs/lanes/d-j-i-japan-quantra-release-2026-12-09.md) are verified live. Three separate device notifications and one historical study stay distinct from the 2021 recall.
 - [Atlas and Regulatory exposure accessibility #638](docs/lanes/m-atlas-regulation-accessibility-release-2026-12-09.md) is verified live. Decorative map labels remain visible; regulatory research links now have readable contrast.
 - [Réunion Quantra program and study #637](docs/lanes/j-i-fr-reunion-quantra-release-2026-12-09.md) are verified live. The hospital reports four analyzers program-wide, and a separate QPlus study reports 100 participants. Neither establishes an installation or purchase.
 - [Four more French sthemO lab scopes #636](docs/lanes/d-j-i-fr-cofrac-four-sthemo-methods-release-2026-12-09.md) is verified live. Four family-level scopes and a separate Limoges Quantra method do not change exact-model matches or public counts.
