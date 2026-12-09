@@ -1,0 +1,45 @@
+{
+  "registry": {
+    "id": "NCT05501730",
+    "protocol": "HEMCS-038",
+    "status": "COMPLETED",
+    "design": "Retrospective observational study",
+    "studyStart": "2021-06-15",
+    "studyCompletion": "2021-12-15",
+    "actualEnrollment": 128,
+    "sponsor": "HemoSonics LLC"
+  },
+  "report": {
+    "pmid": "37069685",
+    "pmcid": "PMC10109219",
+    "doi": "10.1186/s13019-023-02245-x",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "publishedDate": "2023-04-17",
+    "device": "Quantra QPlus",
+    "reportedUseIntroducedMonth": "2019-10",
+    "dataFromMonth": "2019-01",
+    "dataThroughMonth": "2021-04",
+    "beforeAnalyzed": 64,
+    "afterAnalyzed": 64,
+    "postPeriodProcedureCountBeforeExclusion": 65,
+    "manufacturerFundingScope": "Research ethics review fees and data extraction"
+  },
+  "site": {
+    "asFiled": "Yavapai Regional Medical Center",
+    "city": "Prescott",
+    "state": "Arizona",
+    "country": "United States"
+  },
+  "originals": [
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT05501730",
+      "bytes": 4974,
+      "sha256": "4b8d3354b835c71daee9727f3e6ccbf8af98432bb862a026752fac079cfa3e21"
+    },
+    {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10109219&retmode=xml",
+      "bytes": 70602,
+      "sha256": "0c3af4c4656f98cc33a58fe025925d4f5b39d067bf39eb9f42817b3b0a52c8ba"
+    }
+  ]
+}
