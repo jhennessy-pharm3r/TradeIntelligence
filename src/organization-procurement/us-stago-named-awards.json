@@ -1,0 +1,154 @@
+{
+  "capturedOn": "2026-12-09",
+  "awards": [
+    {
+      "id": "36C25624P0485",
+      "awardDate": "2024-02-01",
+      "namedModels": [
+        "STA COMPACT MAX"
+      ],
+      "context": "Equipment relocation and verification",
+      "agency": "Department of Veterans Affairs",
+      "commitmentCents": 816000,
+      "source": "https://www.usaspending.gov/award/CONT_AWD_36C25624P0485_3600_-NONE-_-NONE-/"
+    },
+    {
+      "id": "36C26123F0023",
+      "awardDate": "2022-10-01",
+      "namedModels": [
+        "STA-R MAX"
+      ],
+      "context": "Analyzer named",
+      "agency": "Department of Veterans Affairs",
+      "commitmentCents": 50925645,
+      "source": "https://www.usaspending.gov/award/CONT_AWD_36C26123F0023_3600_36F79718D0351_3600/"
+    },
+    {
+      "id": "36C26124N0179",
+      "awardDate": "2023-10-02",
+      "namedModels": [
+        "STA COMPACT MAX ANALYZER WITH CAP PIERCING"
+      ],
+      "context": "Cost per reportable result",
+      "agency": "Department of Veterans Affairs",
+      "commitmentCents": 43218694,
+      "source": "https://www.usaspending.gov/award/CONT_AWD_36C26124N0179_3600_36F79718D0351_3600/"
+    },
+    {
+      "id": "36C26125N0222",
+      "awardDate": "2024-11-01",
+      "namedModels": [
+        "STA COMPACT MAX WITH CAP PIERCING"
+      ],
+      "context": "Analyzer named",
+      "agency": "Department of Veterans Affairs",
+      "commitmentCents": 16720168,
+      "source": "https://www.usaspending.gov/award/CONT_AWD_36C26125N0222_3600_36F79718D0351_3600/"
+    },
+    {
+      "id": "75D30121P10686",
+      "awardDate": "2021-04-05",
+      "namedModels": [
+        "STAR MAX",
+        "STA-R EVOLUTION"
+      ],
+      "context": "Equipment maintenance",
+      "agency": "Department of Health and Human Services",
+      "commitmentCents": 4834086,
+      "source": "https://www.usaspending.gov/award/CONT_AWD_75D30121P10686_7523_-NONE-_-NONE-/"
+    },
+    {
+      "id": "75F40122P00041",
+      "awardDate": "2022-05-05",
+      "namedModels": [
+        "STA COMPACT MAX"
+      ],
+      "context": "Analyzer and post-warranty maintenance",
+      "agency": "Department of Health and Human Services",
+      "commitmentCents": 3973050,
+      "source": "https://www.usaspending.gov/award/CONT_AWD_75F40122P00041_7524_-NONE-_-NONE-/"
+    },
+    {
+      "id": "75N90024P00208",
+      "awardDate": "2024-02-13",
+      "namedModels": [
+        "STAR MAX"
+      ],
+      "context": "Post-warranty service",
+      "agency": "Department of Health and Human Services",
+      "commitmentCents": 2446164,
+      "source": "https://www.usaspending.gov/award/CONT_AWD_75N90024P00208_7529_-NONE-_-NONE-/"
+    },
+    {
+      "id": "75N93025P00152",
+      "awardDate": "2024-12-09",
+      "namedModels": [
+        "STA COMPACT MAX"
+      ],
+      "context": "Equipment maintenance",
+      "agency": "Department of Health and Human Services",
+      "commitmentCents": 1316000,
+      "source": "https://www.usaspending.gov/award/CONT_AWD_75N93025P00152_7529_-NONE-_-NONE-/"
+    },
+    {
+      "id": "HT001423F0142",
+      "awardDate": "2023-08-31",
+      "namedModels": [
+        "STA COMPACT MAX W/CAP"
+      ],
+      "context": "Cost per test",
+      "agency": "Department of Defense",
+      "commitmentCents": 41706288,
+      "source": "https://www.usaspending.gov/award/CONT_AWD_HT001423F0142_9700_HT001418A0033_9700/"
+    },
+    {
+      "id": "N0018925PZ233",
+      "awardDate": "2025-05-19",
+      "namedModels": [
+        "STA COMPACT MAX"
+      ],
+      "context": "Preventive maintenance",
+      "agency": "Department of Defense",
+      "commitmentCents": 1008000,
+      "source": "https://www.usaspending.gov/award/CONT_AWD_N0018925PZ233_9700_-NONE-_-NONE-/"
+    },
+    {
+      "id": "N0018926FB029",
+      "awardDate": "2026-05-18",
+      "namedModels": [
+        "STA COMPACT MAX"
+      ],
+      "context": "Disposables and reagents",
+      "agency": "Department of Defense",
+      "commitmentCents": 314537,
+      "source": "https://www.usaspending.gov/award/CONT_AWD_N0018926FB029_9700_N6264523D5003_9700/"
+    },
+    {
+      "id": "N3239823P0700",
+      "awardDate": "2023-03-07",
+      "namedModels": [
+        "STA COMPACT MAX"
+      ],
+      "context": "Basic equipment service",
+      "agency": "Department of Defense",
+      "commitmentCents": 2953240,
+      "source": "https://www.usaspending.gov/award/CONT_AWD_N3239823P0700_9700_-NONE-_-NONE-/"
+    },
+    {
+      "id": "W81K0225FA128",
+      "awardDate": "2025-09-19",
+      "namedModels": [
+        "STA R MAX",
+        "STA COMPACT MAX"
+      ],
+      "context": "Instruments and supplies priced per result",
+      "agency": "Department of Defense",
+      "commitmentCents": 16610042,
+      "source": "https://www.usaspending.gov/award/CONT_AWD_W81K0225FA128_9700_36F79718D0351_3600/",
+      "namedFacility": {
+        "facility": "Madigan Army Medical Center",
+        "unit": "Core Laboratory, Department of Pathology"
+      }
+    }
+  ]
+}
