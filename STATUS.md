@@ -2,6 +2,7 @@
 
 ## December 9 UTC — Current public demo and release queue
 
+- [Stanford Quantra QPlus research pilot #633](docs/lanes/j-us-qplus-stanford-pilot-release-2026-12-09.md) is verified live. One completed study with separate registry and publication counts; not clinical use or pediatric clearance.
 - [French public procurement records for Diagnostica Stago #632](docs/lanes/j-i-fr-stago-decp-award-scope-release-2026-12-09.md) is verified live. 61 newer and 18 earlier buyer-and-contract keys stay separate.
 - [Two French laboratory scopes naming sthemO #631](docs/lanes/d-j-i-fr-cofrac-sthemo-method-scopes-release-2026-12-09.md) is verified live. Paris and Nîmes remain distinct, with original method-level sources.
 - [Seven additional HemoSonics federal awards #630](docs/lanes/j-i-us-hemosonics-prime-contracts-release-2026-12-09.md) is verified live. The exact recipient, printed scope and earlier VA award remain separate.
