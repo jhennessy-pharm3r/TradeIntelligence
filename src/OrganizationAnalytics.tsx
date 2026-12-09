@@ -10,6 +10,7 @@ import {UsStagoVaBridge} from './organization-procurement/UsStagoVaBridge';
 import {UsStagoNamedAwards} from './organization-procurement/UsStagoNamedAwards';
 import {UsTcoagPrimeContracts} from './organization-procurement/UsTcoagPrimeContracts';
 import {HemoSonicsFederalAwards} from './organization-procurement/HemoSonicsFederalAwards';
+import {FranceStagoPublicAwards} from './organization-procurement/FranceStagoPublicAwards';
 
 function EvidenceLink({row,place}:{row:OrganizationReference;place:string}){
   return <span className="org-analytics-evidence"><a data-finding-opener={`org-analytics:${place}:${row.claimId}`} href={row.href}>{row.title}</a>
@@ -86,6 +87,7 @@ export function OrganizationAnalytics({release,route,visible,hrefFor}:{
     <UsStagoNamedAwards route={route}/>
     <UsTcoagPrimeContracts route={route}/>
     <HemoSonicsFederalAwards route={route}/>
+    <FranceStagoPublicAwards route={route}/>
     <section className="org-analytics-relationships" aria-labelledby="org-analytics-relationships">
       <h3 id="org-analytics-relationships">Reported affiliations and address relationships</h3>
       <p>Links pair only the exact records already connected in release evidence. An address observation is not a verified site or ownership edge. External companies require separately verified status and are not listed here.</p>

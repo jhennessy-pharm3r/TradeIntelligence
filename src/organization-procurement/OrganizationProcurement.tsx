@@ -66,7 +66,7 @@ export function OrganizationProcurement({route}:{route:Route}){
           <td>{rowLink(r)}<small>{r.participants.map(x=>x.label+' ('+x.role+')').join(' · ')}</small></td></tr>)}
         </tbody></table>:<p>No dated rows match in the main procurement chronology. Intent and third-party evidence are listed separately when available. This is not a search of all public procurement.</p>}
       {!!administrative.length&&<aside className="org-procurement-administrative" aria-labelledby="org-procurement-administrative">
-        <h4 id="org-procurement-administrative">Separate administrative procurement evidence</h4>
+        <h4 id="org-procurement-administrative" tabIndex={-1}>Separate administrative procurement evidence</h4>
         <p>These filed records are not counted in the chronology above.</p>
         {administrative.map(({record,sourceCode,attribution,licence})=><details
           key={JSON.stringify([route.jurisdiction,route.q,sourceCode,record.buyerIdAsFiled,record.contractIdAsFiled])}>
