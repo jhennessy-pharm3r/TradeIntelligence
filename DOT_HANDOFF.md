@@ -25,6 +25,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 ## Latest verified public demo
 
+[Malaysia Tcoag registration comparison #609](docs/lanes/j-i-tcoag-malaysia-system-family-release-2026-12-09.md) is verified live. One archived system and one later family remain separate.
+
 [Destiny Max reagent name comparison #608](docs/lanes/j-i-sta-destiny-max-reagent-name-overlap-release-2026-12-09.md) is verified live. Seven commercial names match; product identities and regulatory decisions stay separate.
 
 [STA Workcell Max source comparison #607](docs/lanes/j-i-sta-workcell-separate-scopes-release-2026-12-09.md) is verified live. California design approvals, French lab reporting and Brazil’s cancellation remain separate.
