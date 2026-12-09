@@ -1,0 +1,7 @@
+# qLabs FIB: Malaysian system and dated Australia/New Zealand brochure
+
+The original Malaysian MDA Web detail was captured twice on December 9, 2026 UTC. The selected fields and four rows matched despite different raw HTML fingerprints. The system record names AMD Solutions as authorized representative, gives a printed registration period, and lists Q-3 Plus, QS-18 Pro, QS-18-CLN and QS-18-CLP. MBI92 is not printed in this entry; this is not proof of market-wide absence. The reader does not assert any current registration status beyond the dates recorded in the source.
+
+A 2024 brochure names Diagnostica Stago Pty Ltd as distributor for Australia and New Zealand on page 1. Page 2 lists all four references and the additional MBI92 docking station. These roles and offered references are the brochure's statements at publication, not proofs of a current contract, purchase, ownership, registrations, operating locations or shipments. Australian regulatory summaries and New Zealand register crosswalks are not part of this release.
+
+The [receipt](../../lanes/d-j-qlabs-anz-my-20261209/receipt.json) pins raw source hashes and original locators. The published reader presents selected source facts only. It does not rehost either source, source tables as extracts, instructions, testing procedures or unrelated records. The source comparison is supporting evidence rather than a canonical product, trade, company or regulatory admission.
