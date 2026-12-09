@@ -1,0 +1,120 @@
+{
+  "sources": [
+    {
+      "url": "https://tools.cofrac.fr/annexes/pdet0/8-2607_pdc.pdf",
+      "bytes": 387534,
+      "sha256": "7a35f6b721f4c6f708bcf66ff4a24fdee5f194a1b4ad6ee189d5014ba61b13e5",
+      "pages": 82,
+      "version": 44,
+      "published": "2026-12-08"
+    },
+    {
+      "url": "https://tools.cofrac.fr/annexes/pdet0/8-2607_pds.pdf",
+      "bytes": 369166,
+      "sha256": "8d2fcecf54ea48464a448f6c4b9c8c1e4c3e06e363167442ae80e080a3f0c049",
+      "pages": 76,
+      "version": 44,
+      "published": "2026-12-08"
+    },
+    {
+      "url": "https://tools.cofrac.fr/annexes/pdet0/8-3093_pds.pdf",
+      "bytes": 227355,
+      "sha256": "595bbf20838517be8ef591c6b24ab93001b6c81ee45a7642e417edeca039d460",
+      "pages": 40,
+      "version": 36,
+      "published": "2026-10-15"
+    },
+    {
+      "url": "https://tools.cofrac.fr/annexes/pdet0/8-3326_pds.pdf",
+      "bytes": 198718,
+      "sha256": "6444f70084203065e50e5b95ab79754b30d77f3f3073d4dbe8dadfa715ffdbca",
+      "pages": 35,
+      "version": 29,
+      "published": "2026-11-14"
+    },
+    {
+      "url": "https://tools.cofrac.fr/annexes/pdet0/8-3140_pdc.pdf",
+      "bytes": 1020083,
+      "sha256": "8b346253895c3e32bc101f0b3f414489bc1ac79872d5c8b6b98d492b2b33072b",
+      "pages": 228,
+      "version": 59,
+      "published": "2026-12-05"
+    }
+  ],
+  "sthemoFamilyOnly": [
+    {
+      "dossier": "8-2607",
+      "city": "Limoges",
+      "site": "CHU Dupuytren · CBRS laboratory",
+      "published": "2026-12-08",
+      "version": 44,
+      "locators": [
+        "https://tools.cofrac.fr/annexes/pdet0/8-2607_pdc.pdf#page=29",
+        "https://tools.cofrac.fr/annexes/pdet0/8-2607_pdc.pdf#page=31"
+      ],
+      "separateVidasDimer": true,
+      "sthemoDimerMethod": "LHEM AHEMO 0034"
+    },
+    {
+      "dossier": "8-3093",
+      "city": "Saint-Lô",
+      "site": "Centre Hospitalier de Saint-Lô laboratory",
+      "published": "2026-10-15",
+      "version": 36,
+      "locators": [
+        "https://tools.cofrac.fr/annexes/pdet0/8-3093_pds.pdf#page=22",
+        "https://tools.cofrac.fr/annexes/pdet0/8-3093_pds.pdf#page=24"
+      ],
+      "distinctDocumentedInstruments": 2,
+      "selectedMethodEquipmentChangeDates": [
+        "2025-03-18",
+        "2026-01-26"
+      ],
+      "historicReagentRef": "00673",
+      "historicReagentRemark": "2017-04-13"
+    },
+    {
+      "dossier": "8-3326",
+      "city": "Montluçon",
+      "site": "Centre Hospitalier de Montluçon laboratory",
+      "published": "2026-11-14",
+      "version": 29,
+      "locators": [
+        "https://tools.cofrac.fr/annexes/pdet0/8-3326_pds.pdf#page=14",
+        "https://tools.cofrac.fr/annexes/pdet0/8-3326_pds.pdf#page=17"
+      ],
+      "discontinuedSeparateMethod": "VIDAS3 D-dimer",
+      "familyMethod": "LABO EN 2619",
+      "selectedMethodEquipmentChangeDate": "2025-04-01"
+    },
+    {
+      "dossier": "8-3140",
+      "city": "Clermont-Ferrand",
+      "site": "CHU Gabriel-Montpied laboratory",
+      "published": "2026-12-05",
+      "version": 59,
+      "locators": [
+        "https://tools.cofrac.fr/annexes/pdet0/8-3140_pdc.pdf#page=120",
+        "https://tools.cofrac.fr/annexes/pdet0/8-3140_pdc.pdf#page=121"
+      ],
+      "yearOfSelectedAdditionAfterMove": 2025,
+      "namedSthemoMethods": [
+        "VWF antigen",
+        "fibrinogen antigen"
+      ],
+      "separateFibrinMonomerPlatform": "STAR"
+    }
+  ],
+  "limogesQuantra": {
+    "dossier": "8-2607",
+    "published": "2026-12-08",
+    "version": 44,
+    "responsibleLab": "CHU Dupuytren · CBRS laboratory",
+    "setting": "operating theatre",
+    "method": "LHEM AHEMO 0142",
+    "locators": [
+      "https://tools.cofrac.fr/annexes/pdet0/8-2607_pdc.pdf#page=32",
+      "https://tools.cofrac.fr/annexes/pdet0/8-2607_pds.pdf#page=29"
+    ]
+  }
+}

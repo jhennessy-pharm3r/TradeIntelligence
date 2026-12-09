@@ -6,10 +6,10 @@ import yavapai from '../lanes/j-us-yavapai-qplus-use-20261209/narrow-receipt.jso
 const select=hash=>selectQuantraLabEvidence(parseRoute(hash));
 test('Quantra lab evidence keeps scopes, reported use, completed studies and withdrawal distinct',()=>{
  const all=select('#/products?q=Quantra');
- assert.equal(all.length,8);
- assert.deepEqual(all.map(row=>row.kind),['scope','scope','scope','reported-use','withdrawn-study','published-study','published-study','published-study']);
- assert.equal(new Set(all.map(row=>row.id)).size,8);
- assert.equal(select('#/products?q=Quantra&country=FR').length,3);
+ assert.equal(all.length,9);
+ assert.deepEqual(all.map(row=>row.kind),['scope','scope','scope','reported-use','withdrawn-study','published-study','published-study','published-study','scope']);
+ assert.equal(new Set(all.map(row=>row.id)).size,9);
+ assert.equal(select('#/products?q=Quantra&country=FR').length,4);
  assert.equal(select('#/products?q=Quantra&country=EE')[0].kind,'reported-use');
  assert.equal(select('#/products?q=Quantra&country=GB')[0].kind,'withdrawn-study');
  assert.equal(select('#/products?q=Orl%C3%A9ans').length,1);

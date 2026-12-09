@@ -28,5 +28,33 @@ for(const width of [320,1440])test(`sthemO lab evidence treats site, date and re
  await page.goto('/#/products?country=FR&q=59018');
  await expect(card).toHaveCount(0);
  await page.goto('/#/products?country=FR&q=Quantra');
- await expect(page.getByRole('region',{name:'Quantra laboratory and study evidence',exact:true}).getByRole('article')).toHaveCount(3);
+ await expect(page.getByRole('region',{name:'Quantra laboratory and study evidence',exact:true}).getByRole('article')).toHaveCount(4);
+});
+
+for(const width of [320,1440])test('additional French scopes do not infer equipment models at '+width,async({page,baseURL})=>{
+ await page.setViewportSize({width,height:900});
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.route('**/*',r=>new URL(r.request().url()).origin===new URL(baseURL!).origin?r.continue():(errors.push(r.request().url()),r.abort()));
+ const st=page.getByRole('region',{name:'sthemO laboratory evidence in France',exact:true});
+ const qt=page.getByRole('region',{name:'Quantra laboratory and study evidence',exact:true});
+ await page.goto('/#/products?country=FR&q=sthemO');
+ await expect(st.getByRole('article')).toHaveCount(6);
+ await expect(st.getByRole('article',{name:/^Saint-Lô/})).toContainText('two distinct sthemO instruments');
+ await expect(st.getByRole('article',{name:/^Montluçon/})).toContainText('separately marks a VIDAS3 D-dimer method discontinued');
+ await expect(st.getByRole('article',{name:/^Clermont-Ferrand/})).toContainText('separate STAR method rows');
+ await page.goto('/#/products?country=FR&q=8-2607');
+ await expect(st.getByRole('article')).toHaveCount(1);
+ await expect(qt.getByRole('article')).toHaveCount(1);
+ const lab=st.getByRole('article',{name:/^Limoges/}), theatre=qt.getByRole('article',{name:/^Limoges/});
+ await expect(lab).toContainText('a separate VIDAS D-dimer method');
+ await expect(theatre).toContainText('LHEM AHEMO 0142');
+ const fold=theatre.locator('summary');await fold.press('Enter');await expect(fold).toBeFocused();
+ await expect(theatre.getByRole('link',{name:/code-sorted scope/})).toHaveAttribute('href','https://tools.cofrac.fr/annexes/pdet0/8-2607_pdc.pdf#page=32');
+ await expect(theatre.getByRole('link',{name:/site-sorted scope/})).toHaveAttribute('href','https://tools.cofrac.fr/annexes/pdet0/8-2607_pds.pdf#page=29');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ await page.goto('/#/products?country=FR&q=sthemO+301');
+ await expect(st.getByRole('article')).toHaveCount(2);
+ await expect(lab).toHaveCount(0);
+ await page.goBack(); await expect(lab).toBeVisible(); await expect(theatre).toBeVisible();
+ expect(errors).toEqual([]);
 });
