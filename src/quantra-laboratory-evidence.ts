@@ -67,6 +67,15 @@ export const quantraLabEvidence:ReadonlyArray<LabEvidence>=[
    {label:'Anesthesia & Analgesia · published cohort',url:'https://doi.org/10.1213/ANE.0000000000004659'},
   ],terms:['nct03152461','den180017','10.1213/ane.0000000000004659','qplus','quantra qplus','duke university medical center','university of virginia','medical university of south carolina','university of maryland']},
 
+ {id:'us-nct05501730',country:'US',title:'Prescott · Yavapai Regional Medical Center QPlus',kind:'published-study',
+  observation:'The authors report that Yavapai Regional Medical Center introduced Quantra QPlus to guide transfusion decisions in cardiac surgery in October 2019. The registry names the same hospital. HemoSonics sponsored the study and the paper discloses funding for research ethics review fees and data extraction.',
+  boundary:'The retrospective paper analyzed 64 cases before and 64 after. The registry reports 128 enrolled and separate 2021 study dates; the paper covers historical clinical data from January 2019 to April 2021. This is evidence of reported use then, not a purchase, installation date, present inventory or a transferable outcome.',
+  dates:[{label:'Clinical use introduced as reported by the authors',value:'2019-10'},{label:'Registry study start',value:'2021-06-15'},{label:'Registry study completion',value:'2021-12-15'},{label:'Paper published',value:'2023-04-17'}],
+  sources:[
+   {label:'Tibi et al. · published study and funding disclosure (CC BY 4.0)',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC10109219/'},
+   {label:'ClinicalTrials.gov · NCT05501730',url:'https://clinicaltrials.gov/study/NCT05501730'},
+  ],terms:['yavapai','yavapai regional medical center','prescott','nct05501730','hemcs-038','10.1186/s13019-023-02245-x','qplus','quantra qplus']},
+
 ];
 
 const normalize=(text:string)=>text.normalize('NFD').replace(/\p{Diacritic}/gu,'').trim().toLowerCase();

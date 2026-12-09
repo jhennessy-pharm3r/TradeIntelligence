@@ -9,7 +9,7 @@ for(const width of [320,1440])test('Quantra supporting records stay distinct and
  });
  const panel=page.getByRole('region',{name:'Quantra laboratory and study evidence',exact:true});
  await page.goto('/#/products?q=Quantra');
- await expect(panel.getByRole('article')).toHaveCount(7);
+ await expect(panel.getByRole('article')).toHaveCount(8);
  const jurisdiction=page.getByRole('search').getByLabel('Evidence jurisdiction');
  for(const code of ['FR','EE','GB','CH','US'])await expect(jurisdiction.locator('option[value='+code+']')).toHaveCount(1);
  await jurisdiction.selectOption('FR');
@@ -55,4 +55,25 @@ for(const width of [320,1440])test('Quantra supporting records stay distinct and
  await expect(panel).toBeVisible();
  expect(outbound).toEqual([]);
  expect(errors).toEqual([]);
+});
+
+for(const width of [320,1440])test('Yavapai report separates clinical use and study dates at '+width,async({page,baseURL})=>{
+ await page.setViewportSize({width,height:900});
+ const outbound:string[]=[];page.on('pageerror',e=>outbound.push(e.message));
+ await page.route('**/*',r=>new URL(r.request().url()).origin===new URL(baseURL!).origin?r.continue():(outbound.push(r.request().url()),r.abort()));
+ const panel=page.getByRole('region',{name:'Quantra laboratory and study evidence',exact:true});
+ const item=panel.getByRole('article',{name:'Prescott · Yavapai Regional Medical Center QPlus'});
+ await page.goto('/#/products?country=US&q=NCT05501730');
+ await expect(panel.getByRole('article')).toHaveCount(1);
+ await expect(item).toContainText(/October 2019.*64 cases before and 64 after.*128 enrolled/);
+ await expect(item).toContainText(/not a purchase, installation date, present inventory/);
+ const summary=item.getByText('Dates and sources: Prescott · Yavapai Regional Medical Center QPlus');
+ await summary.press('Enter'); await expect(summary).toBeFocused();
+ await expect(item.getByText('15 Jun 2021',{exact:true})).toBeVisible();
+ await expect(item.getByRole('link',{name:'ClinicalTrials.gov · NCT05501730'})).toHaveAttribute('href','https://clinicaltrials.gov/study/NCT05501730');
+ await expect(item.getByRole('link',{name:/Tibi et al/})).toHaveAttribute('href','https://pmc.ncbi.nlm.nih.gov/articles/PMC10109219/');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ await page.goto('/#/products?country=CH&q=NCT05501730');await expect(item).toHaveCount(0);
+ await page.goBack();await expect(item).toBeVisible();
+ expect(outbound).toEqual([]);
 });
