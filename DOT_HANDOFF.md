@@ -27,6 +27,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 [BioCytex insert-page audit #616](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/616) is retained on main (ad065cac, [Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48254160787)). Fifteen original fingerprints and 117 candidate page locators passed offline replay. No product, material composition or regulatory claim was admitted to the demo.
 
+[Réunion Quantra program and study #637](docs/lanes/j-i-fr-reunion-quantra-release-2026-12-09.md) are verified live. The hospital reports four analyzers program-wide, and a separate QPlus study reports 100 participants. Neither establishes an installation or purchase.
+
 [Four more French sthemO lab scopes #636](docs/lanes/d-j-i-fr-cofrac-four-sthemo-methods-release-2026-12-09.md) is verified live. Four family-level scopes and a separate Limoges Quantra method do not change exact-model matches or public counts.
 
 [Historical San Francisco VA Quantra use #635](docs/lanes/j-us-va-quantra-reported-use-release-2026-12-09.md) is verified live. Two VA originals support a historical site relationship without changing the existing award.
