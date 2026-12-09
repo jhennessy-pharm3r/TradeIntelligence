@@ -2,9 +2,11 @@ import {useState} from 'react';
 import {routeHref,type Release,type Route} from './model';
 import {udiRegister,udiRegisterScope,type RegisterRow} from './udi-equipment-register';
 import {tcoagReagentLabelRows} from './udi-tcoag-reagent-register';
+import {tcoagMalaysiaRouteFromUsLabel} from './my-tcoag-registration-scope';
 import './udi-equipment-register.css';
 
 function LabelRecord({view,route}:{view:RegisterRow;route:Route}){
+  const malaysia=tcoagMalaysiaRouteFromUsLabel(route,view.identity);
   const titleId='supporting-label-'+view.identity.primaryDi;
   const keyUrl=view.access.keyUrl??view.publicRecordKeyProof?.url;
   return <article className="catalogue-reader" aria-labelledby={titleId}>
@@ -27,6 +29,7 @@ function LabelRecord({view,route}:{view:RegisterRow;route:Route}){
     {view.scopeLabel?
       <p>The filed brand does not link this record to another label or show compatibility. The labeler is not a verified legal-entity match or manufacturer role. The model and catalogue fields are shown as filed, not as a SKU or cross-market identity. These dates do not show authorization, availability, or trade.</p>:
       <p>The labeler string is not a verified legal-entity match or manufacturer role. The model text and missing catalogue number do not establish a SKU, cross-market identity or compatibility. Source dates do not show authorization, current availability, or a shipment.</p>}
+    {malaysia&&<p><a href={routeHref(malaysia)}>Compare model code {view.identity.versionModelNumber} in the Malaysian register</a>. This is a printed-code comparison, not a match of packages or registrations.</p>}
     {view.instrumentWitness&&<details>
       <summary>Why this label is included as instrument evidence</summary>
       <p>An FDA-hosted manufacturer report describes an instrument for this exact primary DI. This supports instrument scope only. It does not verify a manufacturer role for the AccessGUDID labeler or fill the AccessGUDID catalogue field.</p>

@@ -3,6 +3,11 @@ import receipt from '../lanes/d-j-tcoag-my-record-scope-20261209/receipt.json' w
 const clean=(s:string)=>s.toUpperCase().trim().replace(/\s+/g,' ');
 const generic=new Set(['TCOAG','DT100','DT100 COAGULATION ANALYZER','TRINICLOT','TRINICLOT APTT S','H02000']);
 const old=receipt.historicSystem, current=receipt.laterFamily;
+export function tcoagMalaysiaRouteFromUsLabel(route:Route,identity:{primaryDi:string;publicDeviceRecordKey:string;versionModelNumber:string}):Route|undefined{
+ if(route.page!=='products'||route.jurisdiction!=='US'||route.record)return;
+ const match=old.matches.find(r=>r.usPrimaryDi===identity.primaryDi&&r.usRecordKey===identity.publicDeviceRecordKey&&r.code===identity.versionModelNumber);
+ if(match)return {...route,q:match.code,jurisdiction:'MY',record:''};
+}
 export function selectMalaysiaTcoagScope(route:Route){
  if(route.record||(route.page!=='products'&&route.page!=='regulation')||(route.jurisdiction&&route.jurisdiction!=='MY'))return;
  const q=clean(route.q);
