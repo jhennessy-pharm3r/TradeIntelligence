@@ -1,0 +1,27 @@
+import {expect,test} from '@playwright/test';
+for(const width of [320,1440])test('dated Anvisa actions synchronize between evidence workspaces at '+width,async({page,baseURL})=>{
+ await page.setViewportSize({width,height:900});
+ const unintended:string[]=[];
+ page.on('pageerror',e=>unintended.push(e.message));
+ await page.route('**/*',r=>{const u=new URL(r.request().url());if(u.origin===new URL(baseURL!).origin)return r.continue();unintended.push(u.href);return r.abort()});
+ const history=page.getByRole('region',{name:'Brazilian regulatory cancellation history',exact:true});
+ await page.goto('/#/products?q=81457600033&country=BR');
+ await expect(history.getByRole('article')).toHaveCount(1);
+ await expect(history).toContainText('rule change');
+ await expect(history).toContainText('80102510348');
+ await expect(history).not.toContainText('company’s request');
+ await expect(page.getByRole('region',{name:'Other Brazilian registrations filed under Stago Brasil'})).toHaveCount(0);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ await history.getByRole('link',{name:'See this decision in Regulatory Exposure'}).click();
+ await expect(page).toHaveURL(/#\/regulation\?q=81457600033&country=BR/);
+ await expect(history.getByRole('article')).toHaveCount(1);
+ await history.getByText('Official decision and scope',{exact:true}).press('Enter');
+ await expect(history.getByRole('link',{name:'Open AnvisaLegis decision (new tab)'})).toHaveAttribute('href',/numeroAto=00001203/);
+ await page.goto('/#/regulation?q=81457600031&country=BR');
+ await expect(history).toContainText('15 September 2025');
+ await expect(history).toContainText('company’s request');
+ await expect(history).not.toContainText('rule change');
+ await page.goto('/#/regulation?q=81457600031&country=CA');
+ await expect(history).toHaveCount(0);
+ expect(unintended).toEqual([]);
+});

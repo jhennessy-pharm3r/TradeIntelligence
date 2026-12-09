@@ -1,0 +1,16 @@
+{
+  "checkedUtc": "2026-12-08T23:56:26Z",
+  "url": "https://dados.anvisa.gov.br/dados/TA_PRODUTO_SAUDE_SITE.csv",
+  "bytes": 27975388,
+  "sha256": "4e943f2e210bfdba9b49ba143898fc93219b6cfdbae3dd733e46862b319290ed",
+  "httpLastModified": "2026-12-08T16:41:31Z",
+  "embeddedRefreshAsShown": "12/07/2026 19:00:01",
+  "embeddedRefreshTimeZone": null,
+  "sourceRows": 117213,
+  "exactHolderCnpj": "22260124000220",
+  "exactHolderRows": 83,
+  "exactHolderRegistrationIds": 73,
+  "notFoundInThisSnapshot": ["81457600031","81457600033","81457600034","81457600054","80102510348"],
+  "statusColumnPresent": false,
+  "limitations": "This pinned public export does not establish original admission regime, current status, complete history or absence from the regulator's other systems."
+}

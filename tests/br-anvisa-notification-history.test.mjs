@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {anvisaNotificationHistory as data,selectBrazilNotificationHistory as select} from '../src/brazil-anvisa-notification-history.ts';
+import {evidenceJurisdictionOptions} from '../src/evidence-jurisdiction-options.ts';
+import current from '../lanes/d-j-br-anvisa-holder-equipment/other-registrations.json' with {type:'json'};
+import equipment from '../lanes/d-j-br-anvisa-holder-equipment/receipt.json' with {type:'json'};
+const route=(q='',page='products',jurisdiction='BR',record='')=>({page,q,jurisdiction,record});
+test('notification decisions are four historical IDs distinct from the current source snapshot and VR holder',()=>{
+ const group=[...current.registrations.map(a=>a.key),...equipment.equipmentIdentityWitness.map(a=>a.registrationNumberAsShown)];
+ assert.equal(new Set(group).size,73);
+ assert.equal(new Set(data.records.map(r=>r.id)).size,4);
+ for(const h of data.records)assert.ok(!group.includes(h.id));
+ assert.ok(!data.records.some(r=>r.id===data.relatedSeparate.id));
+ assert.equal(select(route('RE 1.203/2025','regulation')).length,3);
+ assert.equal(select(route('RE 3.537/2025','regulation')).length,1);
+ const [w]=select(route('1190597250'));
+ assert.equal(w.id,'81457600031');
+ assert.equal(data.decisions[w.kind].effective,'2025-09-15');
+ assert.equal(select(route('STA - Desorb U','products'))[0].process,'25351.617821/2022-44');
+ assert.equal(select(route('STA - Cleaner Solution'))[0].id,'81457600034');
+});
+test('publication links, filtering and workspace discipline preserve existing options',()=>{
+ assert.deepEqual(select(route('','products')),data.records);
+ for(const q of ['8416','Workcell','814576000','80102510348','Stago Brasil'])assert.deepEqual(select(route(q)),[]);
+ assert.deepEqual(select(route('81457600031','trade')),[]);
+ assert.deepEqual(select(route('81457600031','regulation','CA')),[]);
+ assert.deepEqual(select(route('81457600031','products','')),[]);
+ assert.deepEqual(select(route('81457600031','regulation','BR','record')),[]);
+ const support=evidenceJurisdictionOptions([], 'regulation','BR');
+ assert.ok(support.supporting.includes('BR'));
+ assert.ok(support.supporting.includes('JP'));
+ assert.ok(!evidenceJurisdictionOptions(['BR'], 'regulation','BR').supporting.includes('BR'));
+ assert.ok(Object.values(data.decisions).every(x=>new URL(x.href).hostname==='anvisalegis.datalegis.net'));
+});

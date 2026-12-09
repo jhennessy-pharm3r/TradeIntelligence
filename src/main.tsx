@@ -35,6 +35,7 @@ import {CagliariStagoAward} from './CagliariStagoAward';
 import {QuantraProductEvidence} from './QuantraQplusLot';
 import {AntiXaRecallComparison} from './AntiXaRecallComparison';
 import {FreeProteinSSafetyEvidence} from './FreeProteinSSafetyEvidence';
+import {BrazilNotificationHistory} from './BrazilNotificationHistory';
 import {TcoagFilingComparison} from './TcoagFilingComparison';
 import {EvidenceExport} from './EvidenceExport';
 import {catalogueLabel} from './catalogue-policy';
@@ -411,6 +412,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
             {!activeInvestigation&&<QuantraProductEvidence route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {!activeInvestigation&&<AntiXaRecallComparison route={route} release={release} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {!activeInvestigation&&<FreeProteinSSafetyEvidence route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
+            {!activeInvestigation&&<BrazilNotificationHistory route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {!activeInvestigation&&<TcoagFilingComparison route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {route.page==='regulation'&&!route.record&&<RegulatoryExposureOverview release={release}
               scopedMaterials={activeInvestigation?<InvestigationMaterialEvidence release={release} scope={activeInvestigation} keepHref={keepInvestigation}/>:undefined}
