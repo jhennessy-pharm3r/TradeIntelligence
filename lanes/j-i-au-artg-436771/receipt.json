@@ -1,0 +1,55 @@
+{
+  "schema": "au-artg-public-summary-admin-v1",
+  "capturedOnUtc": "2026-12-02",
+  "publisher": "Commonwealth of Australia, Therapeutic Goods Administration",
+  "source": {
+    "name": "Public Summary",
+    "url": "https://www.ebs.tga.gov.au/servlet/xmlmillr6?actionid=1&agid=(PrintDetailsPublic)&dbid=ebs/PublicHTML/pdfStore.nsf&docid=436771",
+    "locator": "Physical p.1, ARTG header, Sponsor, ARTG Start Date, Manufacturers name column, Products Effective Date and report footer",
+    "captures": [
+      {
+        "file": "set-1/artg-436771.pdf",
+        "bytes": 851116,
+        "sha256": "dbc4b1f4909057261f88699d6614a2f36c98570777684c162b5359ed3f6c8ceb"
+      },
+      {
+        "file": "set-2/artg-436771.pdf",
+        "bytes": 851114,
+        "sha256": "d1a8d3ae310dfbb4189752bc93b40f97215d7cc4ab163daf9823cf08a61b90e2"
+      }
+    ],
+    "matchingRawBytes": false,
+    "matchingSelectedFacts": true
+  },
+  "selected": {
+    "artgId": "436771",
+    "productLabelAsReported": "Instrument/analyser IVDs",
+    "rolesAsReported": {
+      "Sponsor": "Diagnostica Stago Pty Ltd",
+      "Manufacturers": "Tcoag Ireland Ltd"
+    },
+    "artgStartDate": "2024-01-23",
+    "productsTableEffectiveDate": "2024-01-23",
+    "reportProductionDayAsDisplayed": "2026-12-02",
+    "reportProductionTimezoneAsDisplayed": "AEDT"
+  },
+  "negativeControl": {
+    "artgId": "413010",
+    "url": "https://www.ebs.tga.gov.au/servlet/xmlmillr6?actionid=1&agid=(PrintDetailsPublic)&dbid=ebs/PublicHTML/pdfStore.nsf&docid=413010",
+    "physicalPage": 1,
+    "sameCaptionDifferentKey": true,
+    "file": "negative-413010.pdf",
+    "bytes": 851139,
+    "sha256": "b8fcd74c871367ef16992f25d7de95c02f035222f1653a82412e281909cad50c"
+  },
+  "coverage": {
+    "selectedRegistryEntries": 1,
+    "newCanonicalFindings": 0
+  },
+  "limits": [
+    "The ARTG start field, the effective date shown in the Products table, and generation day are separate fields.",
+    "The published caption is not a model, SKU, REF, DI, product count or a join to another regulator.",
+    "As-reported roles only; no current status, approval, required actions, legal advice, ownership, site, partner or trade conclusion.",
+    "No addresses, contacts, production methods, specifications, raw PDF or text beyond minimal identifying facts."
+  ]
+}
