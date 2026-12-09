@@ -7,11 +7,11 @@ import {anvisaNotificationHistoryCountry} from './brazil-anvisa-notification-his
 // Only jurisdictions with actual supporting readers. This list
 // does not imply market presence or change the published release.
 const supportingProductJurisdictions = [...new Set([
-  'AR','BR','CA','CH','CL','CZ','ES','IT','JP','NZ','TW',
+  'AR','BR','CA','CH','CL','CZ','ES','IT','JP','MY','NZ','TW',
   ...quantraLabEvidence.map(row => row.country),
   ...freeProteinSJurisdictions,
 ])].sort();
-const supportingRegulationJurisdictions = [...new Set(['JP',anvisaNotificationHistoryCountry,...freeProteinSJurisdictions])].sort();
+const supportingRegulationJurisdictions = [...new Set(['JP','MY',anvisaNotificationHistoryCountry,...freeProteinSJurisdictions])].sort();
 const supportingOrganizationJurisdictions = [...new Set(['AR','CL','CZ','ES','IT',
   ...sthemoContextRecords.map(row=>row.country),
 ])].sort();

@@ -1,0 +1,134 @@
+{
+  "issuer": "Malaysia Medical Device Authority",
+  "latestVerifiedUtc": "2026-12-09",
+  "sourceSha256": {
+    "report.a.pdf": "31d236d21515bb60cb2df4bfc042f8d75a60c152f6873ca97cbdf173aec1325b",
+    "report.b.pdf": "c3df1cb0ce8fee662aece8c3bf1864e312aae6bc2f29d13f4fdbff5f26224c3c",
+    "family.html": "b68ea2bc3a21ecac4bffb8140b1fc0be337e95eda56f93eb3b295bc386489276",
+    "family.b.html": "30c1a42330fcb83a24264761ee6cc103ad8be2bffe254baa01f83ef0a48cd7cc"
+  },
+  "pdfExtractedTextSha256": "5c24ed33c6b0e7cd82af580991bdb509f3bf38b09b9c34e74c55254bce63a90a",
+  "historicSystem": {
+    "id": "IVDC12493289918",
+    "grouping": "System",
+    "instrumentCode": "H02000",
+    "representative": "Utas Maju Sdn Bhd",
+    "validFromAsPrinted": "2018-07-02",
+    "validToAsPrinted": "2023-07-01",
+    "reportDateAsPrinted": "2026-12-09",
+    "matches": [
+      {
+        "code": "T1103",
+        "historicPage": 2,
+        "historicRow": 7,
+        "historicLabel": "TRINICLOT PT EXCEL S 5X20ML",
+        "usPrimaryDi": "05391521420251",
+        "usRecordKey": "de5c95ac-62ef-4d37-90b1-46968db848e1"
+      },
+      {
+        "code": "T1104",
+        "historicPage": 2,
+        "historicRow": 8,
+        "historicLabel": "TriniCLOT PT EXCEL S, 10 X 6ML",
+        "usPrimaryDi": "05391521420268",
+        "usRecordKey": "f0eb7225-9164-4046-8553-d90437437f95"
+      },
+      {
+        "code": "T1106",
+        "historicPage": 2,
+        "historicRow": 9,
+        "historicLabel": "TriniCLOT PT Excel 10 x 6 ML",
+        "usPrimaryDi": "05391521420282",
+        "usRecordKey": "d11f6a2f-0f49-4971-8426-69403810c20d"
+      },
+      {
+        "code": "T1201",
+        "historicPage": 2,
+        "historicRow": 10,
+        "historicLabel": "TriniCLOT aPTT S 10 mL",
+        "usPrimaryDi": "05391521420299",
+        "usRecordKey": "6b6bad37-2a36-4844-bb47-2bc5595102a6"
+      },
+      {
+        "code": "T1202",
+        "historicPage": 2,
+        "historicRow": 11,
+        "historicLabel": "TriniCLOT aPTT S 3 mL",
+        "usPrimaryDi": "05391521420305",
+        "usRecordKey": "f97b7f08-ba93-4be6-9b20-7b3b479efd8d"
+      },
+      {
+        "code": "T1203",
+        "historicPage": 2,
+        "historicRow": 12,
+        "historicLabel": "TriniCLOT aPTT HS 10 x 10 mL",
+        "usPrimaryDi": "15391521420319",
+        "usRecordKey": "65693c18-181c-4d7e-b4cd-7e836092006a"
+      },
+      {
+        "code": "T1204",
+        "historicPage": 2,
+        "historicRow": 13,
+        "historicLabel": "TriniCLOT aPTT HS 10 x 3 mL",
+        "usPrimaryDi": "15391521420326",
+        "usRecordKey": "454fc12d-56ae-4dc5-89f6-07bc3fa537a8"
+      },
+      {
+        "code": "T1507",
+        "historicPage": 2,
+        "historicRow": 21,
+        "historicLabel": "TRINICLOT FACTOR VII 10X1ML",
+        "usPrimaryDi": "15391521420395",
+        "usRecordKey": "9818c200-7df7-4210-b9aa-281dd4bd62a0"
+      },
+      {
+        "code": "T1509",
+        "historicPage": 2,
+        "historicRow": 24,
+        "historicLabel": "TRINICLOT FACTOR IX 10X1ML",
+        "usPrimaryDi": "15391521420418",
+        "usRecordKey": "4045b7d6-001c-4889-aef1-3d308b7d7e90"
+      },
+      {
+        "code": "T1411",
+        "historicPage": 3,
+        "historicRow": 47,
+        "historicLabel": "TriniCLOT Thrombin Time 1ml",
+        "usPrimaryDi": "15391521420814",
+        "usRecordKey": "8706beb0-e0f5-4f7d-bb13-4473547521d6"
+      },
+      {
+        "code": "T1414",
+        "historicPage": 3,
+        "historicRow": 48,
+        "historicLabel": "TriniCLOT Thrombin Time 4ml",
+        "usPrimaryDi": "15391521420821",
+        "usRecordKey": "d7b0ee80-39ca-4053-8ec7-5fb82c4025b1"
+      }
+    ]
+  },
+  "laterFamily": {
+    "id": "IVDC5320925-199465",
+    "grouping": "Family",
+    "representative": "All Eights (M) Sdn Bhd",
+    "validFromAsPrinted": "2025-03-19",
+    "validToAsPrinted": "2030-03-18",
+    "variants": [
+      {
+        "row": 1,
+        "label": "TriniCLOT aPTT S 10 mL",
+        "code": "T1201"
+      },
+      {
+        "row": 2,
+        "label": "TriniCLOT aPTT S 5 mL",
+        "code": "T1212"
+      }
+    ]
+  },
+  "overlapWithinElevenUsRows": [
+    "T1201"
+  ],
+  "canonicalAdded": 0,
+  "boundary": "Exact printed identifier overlap. Malaysian catalogue is not the U.S. Catalog Number field; package counts, status, full-market coverage, transfer and trade are not inferred."
+}
