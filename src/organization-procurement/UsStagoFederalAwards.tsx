@@ -24,6 +24,8 @@ export function UsStagoFederalAwards({route}:{route:Route}){
   const sectionHeading=useRef<HTMLHeadingElement>(null);
   const detailHeading=useRef<HTMLHeadingElement>(null);
   const prior=useRef('');
+  const browseOpener=useRef<HTMLAnchorElement>(null);
+  const browseTransition=useRef<{from:string;to:string;view:'announcement'|'index'}|null>(null);
   const openers=useRef(new Map<string,HTMLAnchorElement>());
   const q=normalize(route.q);
   const enabled=route.page==='organization'&&!route.record&&(!route.jurisdiction||route.jurisdiction==='US');
@@ -34,11 +36,20 @@ export function UsStagoFederalAwards({route}:{route:Route}){
   const selected=values.length===1?rows.find(r=>r.id===values[0]):undefined;
   const active=selected?.id??'';
   const announcement=enabled&&!route.jurisdiction&&!q;
+  const browseHref=hrefForUsIndex(base,query);
   useLayoutEffect(()=>{
-    if(active)detailHeading.current?.focus();
-    else if(prior.current)(openers.current.get(prior.current)??sectionHeading.current)?.focus();
+    const browse=browseTransition.current;
+    if(active&&active!==prior.current)detailHeading.current?.focus();
+    else if(!active&&prior.current)(openers.current.get(prior.current)??sectionHeading.current)?.focus();
+    else if(browse&&index&&hash===browse.to&&browse.view==='announcement'){
+      sectionHeading.current?.focus();
+      browse.view='index';
+    }else if(browse&&announcement&&hash===browse.from&&browse.view==='index'){
+      browseOpener.current?.focus();
+      browse.view='announcement';
+    }
     prior.current=active;
-  },[active]);
+  },[active,announcement,hash,index]);
   const href=(key?:string)=>{
     const params=new URLSearchParams(query);
     params.delete(param);
@@ -46,7 +57,9 @@ export function UsStagoFederalAwards({route}:{route:Route}){
     return base+(params.size?'?'+params.toString():'');
   };
   if(announcement)return <aside className="org-procurement org-procurement-administrative" aria-label="U.S. federal procurement sources">
-    <a href={hrefForUsIndex(base,query)}>Browse seven U.S. federal awards naming Diagnostica Stago</a>
+    <a ref={browseOpener} href={browseHref} onClick={event=>{
+      if(event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.altKey&&!event.shiftKey)browseTransition.current={from:hash,to:browseHref,view:'announcement'};
+    }}>Browse seven U.S. federal awards naming Diagnostica Stago</a>
   </aside>;
   if(!rows.length)return null;
   return <aside className="org-procurement org-procurement-administrative" aria-labelledby="us-stago-awards">

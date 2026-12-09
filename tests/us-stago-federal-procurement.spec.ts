@@ -53,6 +53,9 @@ test('exact search, parent agreement scope and duplicate selectors cannot widen 
   await browse.press('Enter');
   await expect(page).toHaveURL(/geo=CH&country=US/);
   await expect(list.getByRole('listitem')).toHaveCount(7);
+  await expect(title).toBeFocused();
   await page.goBack();
-  await expect(browse).toBeVisible();
+  await expect(browse).toBeFocused();
+  await page.goForward();
+  await expect(title).toBeFocused();
 });
