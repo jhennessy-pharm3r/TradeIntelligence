@@ -40,6 +40,7 @@ import {FreeProteinSSafetyEvidence} from './FreeProteinSSafetyEvidence';
 import {BrazilNotificationHistory} from './BrazilNotificationHistory';
 import {TcoagFilingComparison} from './TcoagFilingComparison';
 import {WorkcellSourceContext} from './WorkcellSourceContext';
+import {DestinyMaxNameOverlap} from './DestinyMaxNameOverlap';
 import {EvidenceExport} from './EvidenceExport';
 import {catalogueLabel} from './catalogue-policy';
 import {CatalogueSourceReader} from './CatalogueSourceReader';
@@ -419,6 +420,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
             {!activeInvestigation&&<BrazilNotificationHistory route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {!activeInvestigation&&<TcoagFilingComparison route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {!activeInvestigation&&<WorkcellSourceContext route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
+            {!activeInvestigation&&<DestinyMaxNameOverlap route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {route.page==='regulation'&&!route.record&&<RegulatoryExposureOverview release={release}
               scopedMaterials={activeInvestigation?<InvestigationMaterialEvidence release={release} scope={activeInvestigation} keepHref={keepInvestigation}/>:undefined}
               relatedWorkspaces={<PublicWorkspaceLinks page="regulation" enabled={enabledWorkspaces}/>}/>}

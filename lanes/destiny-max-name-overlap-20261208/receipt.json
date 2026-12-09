@@ -1,0 +1,61 @@
+{
+  "exactDevice": "Destiny Max Coagulation Analyzer",
+  "exactDecision": "K083896",
+  "decision": "2009-07-02",
+  "sourceScope": "review-name-only",
+  "checked": "2026-12-08",
+  "sources": {
+    "review": {
+      "bytes": 322009,
+      "sha256": "3cf4807112d5d7b523b91b63aeb9dff0ef959ee3b9bb691157143b43ed4559c3"
+    },
+    "summary": {
+      "bytes": 1491409,
+      "sha256": "45270316e55fa7899ef4c0149449d4307c516faf898e05b503004a43777b8806"
+    }
+  },
+  "rows": [
+    {
+      "brId": "81457600009",
+      "brName": "TriniCLOT Factor VII",
+      "reviewName": "TriniCLOT Factor VII",
+      "page": 6
+    },
+    {
+      "brId": "81457600012",
+      "brName": "TriniCLOT Factor IX",
+      "reviewName": "TriniCLOT Factor IX",
+      "page": 6
+    },
+    {
+      "brId": "81457600016",
+      "brName": "TriniCLOT PT Excel S",
+      "reviewName": "TriniCLOT PT Excel S",
+      "page": 6
+    },
+    {
+      "brId": "81457600018",
+      "brName": "TriniCLOT aPTT S",
+      "reviewName": "TriniCLOT aPTT S",
+      "page": 7
+    },
+    {
+      "brId": "81457600022",
+      "brName": "TriniCLOT Thrombin Time",
+      "reviewName": "TriniCLOT Thrombin Time",
+      "page": 7
+    },
+    {
+      "brId": "81457600023",
+      "brName": "TriniCHROM Antithrombin IIa",
+      "reviewName": "TriniCHROM Antithrombin IIa",
+      "page": 5
+    },
+    {
+      "brId": "81457600028",
+      "brName": "TRINILIA D-DIMER",
+      "reviewName": "TriniLIA D-Dimer",
+      "page": 5
+    }
+  ]
+}
