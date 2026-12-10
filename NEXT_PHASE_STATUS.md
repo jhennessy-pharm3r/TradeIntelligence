@@ -2,6 +2,7 @@
 
 ## December 9 UTC — Current public demo and release queue
 
+- [sthemO DDi M safety evidence #660](docs/lanes/d-i-sthemo-ddi-m-reader-release-2026-12-10.md) is verified live. Two government-hosted letters document one action and lot, with country scopes kept separate.
 - [STart Max EU and Malaysia records #657](docs/lanes/d-i-eu-start-max-reader-release-2026-12-10.md) are verified live. REF 59041 and REF 59017 remain distinct; only REF 59041 links to the reviewed Malaysian system listing.
 - [STic Expert EU identifiers #655](docs/lanes/d-i-eu-stic-hit-reader-release-2026-12-10.md) are verified live. Three exact catalogue references and two separately filed Milenia identifiers stay distinct; country drill-through is provided only for matching records.
 - [Additional EU identity checks #653](docs/lanes/d-i-eudamed-supplemental-readers-release-2026-12-10.md) are verified live. Three STA Satellite records and two Artéion source rows are available in Product 360 without changing the original four-comparison coverage summary.
