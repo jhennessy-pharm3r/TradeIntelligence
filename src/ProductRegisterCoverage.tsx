@@ -7,6 +7,7 @@ import {CanadaEquipmentEvidence} from './CanadaEquipmentEvidence';
 import {BrazilEquipmentEvidence} from './BrazilEquipmentEvidence';
 import {TfdaInstrumentEvidence} from './TfdaInstrumentEvidence';
 import {AdministrativeInstrumentRegister} from './AdministrativeInstrumentRegister';
+import euCoverage from '../lanes/d-i-eudamed-comparison-coverage-20261210/summary.json';
 import './product-register-coverage.css';
 
 const linkId=(jurisdiction:RegisterJurisdiction)=>'product-register-open-'+jurisdiction;
@@ -92,6 +93,12 @@ export function ProductRegisterCoverage({route,canadaBrowse}:{route:Route;canada
           const href=routeHref({...route,q:c.query});
           return <li key={c.key}><a id={'product-register-eu-'+c.key} href={href} onClick={event=>rememberEu(event,href,c.key,c.heading)}>{c.label}</a></li>;
         })}</ul>
+        <details>
+          <summary>What these comparisons cover</summary>
+          <p>In the December 9, 2026 EU extract, these three manufacturer IDs had {euCoverage.totalSourceRows} source rows. Product 360 shows {euCoverage.totalDisplayedRows} of those rows, covering {euCoverage.totalDisplayedPrimaryIds} distinct primary device IDs. The other {euCoverage.totalNotDisplayedRows} rows are not shown in these comparisons.</p>
+          <ul>{euCoverage.manufacturerRows.map(r=><li key={r.srn}>{r.manufacturer}: {r.displayedRows} of {r.sourceRows} source rows shown, covering {r.displayedPrimaryIds} distinct primary device IDs.</li>)}</ul>
+          <p>This is coverage of one extract, not a portfolio total or a statement of authorization. Two registry rows can share one device ID. The comparisons do not add to published findings or downloads.</p>
+        </details>
       </nav>}
     </section>
     {selected&&<div key={selected} ref={reader} role="group" aria-label="Selected supporting register" tabIndex={-1}

@@ -10,6 +10,11 @@ for(const width of [320,1440])test('EU comparison shortcuts open exact records a
  await page.goto('/#/products');
  const directory=page.getByRole('navigation',{name:'Compare EU device identifiers'});
  await expect(directory.getByRole('link')).toHaveCount(4);
+ await directory.getByText('What these comparisons cover',{exact:true}).click();
+ await expect(directory.getByText(/294 source rows.*50 of those rows.*42 distinct primary device IDs/)).toBeVisible();
+ await expect(directory.getByText(/244 rows are not shown/)).toBeVisible();
+ await expect(directory.getByText(/Tcoag ireland ltd: 23 of 69 source rows.*15 distinct/)).toBeVisible();
+ await expect(directory.getByText(/not a portfolio total or a statement of authorization/)).toBeVisible();
  for(const [label,title] of entries){
   const link=directory.getByRole('link',{name:label,exact:true});
   await link.focus();
