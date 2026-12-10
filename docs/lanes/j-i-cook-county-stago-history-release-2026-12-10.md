@@ -1,0 +1,8 @@
+# Cook County Health historical Stago contracts — verified public demo release
+
+[PR #689](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/689) shows two distinct Organization contract records from [source audit #688](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/688). The older H18-25-043 has 81 matching checks, 11 of which also list invoices not in the exact-contract extract. No full amount paid is calculated. The separate 2023 procurement approval H23-25-117 preserves the pending compliance note and the zero exact invoice results without inferring no payments. The two cases and the separate Quantra procurement remain distinct. No installation, delivery or shipments are inferred.
+
+- Runtime `d266856832767578380ecceb23b6902d1b66b5c9`; [exact main Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48648754662).
+- [Stage Pages](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48651162462), control `d34a8c489a87d140f780ac695c2b8f888408d1b7`, manifest `a5cd40f4247bd0fc5bd74ba4a05ff0a65ca58e4b7ff2c541c09373e9776c3c23`; six exact runtime assets and four real map views.
+- [Public Pages and browser Atlas](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48652296971), control `d3c9c361260f5036e8cf0d0150c0850bfed76333`; fresh HTTPS marker, root and six assets matched.
+- Independent desktop and mobile checks preserved original-source links, separate contract scopes and Back navigation. Seventy paired stage and live screenshots matched exactly. All 122 findings and public export bytes are unchanged.
