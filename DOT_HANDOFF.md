@@ -27,6 +27,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 [BioCytex insert-page audit #616](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/616) is retained on main (ad065cac, [Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48254160787)). Fifteen original fingerprints and 117 candidate page locators passed offline replay. No product, material composition or regulatory claim was admitted to the demo.
 
+[STart Max EU and Malaysia records #657](docs/lanes/d-i-eu-start-max-reader-release-2026-12-10.md) are verified live. REF 59041 and REF 59017 remain distinct; only REF 59041 links to the reviewed Malaysian system listing.
+
 [STic Expert EU identifiers #655](docs/lanes/d-i-eu-stic-hit-reader-release-2026-12-10.md) are verified live. Three exact catalogue references and two separately filed Milenia identifiers stay distinct; country drill-through is provided only for matching records.
 
 [Additional EU identity checks #653](docs/lanes/d-i-eudamed-supplemental-readers-release-2026-12-10.md) are verified live. Three STA Satellite records and two Artéion source rows are available in Product 360 without changing the original four-comparison coverage summary.
