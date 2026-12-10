@@ -1,5 +1,6 @@
 import type {Route} from '../model';
 import evidence from './cook-county-stago-history.json';
+import earliest from './cook-county-stago-2014.json';
 
 const {buyer,prior,later}=evidence;
 const normalize=(value:string)=>value.trim().toLowerCase().replace(/\s+/g,' ');
@@ -12,14 +13,25 @@ function source(url:string,label:string){return <a href={url} target="_blank" re
 export function CookCountyStagoHistory({route,href}:{route:Route;href:(target:Route)=>string}){
  if(route.page!=='organization'||route.record||(route.jurisdiction&&route.jurisdiction!=='US'))return null;
  const q=normalize(route.q),broader=buyerQueries.has(q);
+ const showEarliest=broader||q===normalize(earliest.id);
  const showPrior=broader||q===normalize(prior.id),showLater=broader||q===normalize(later.id);
- if(!showPrior&&!showLater)return null;
+ if(!showEarliest&&!showPrior&&!showLater)return null;
  const target=(query:string)=>href({...route,q:query,jurisdiction:'US'});
  return <section className="ledger" aria-labelledby="cook-county-stago-history-title">
   <p className="kicker">UNITED STATES · SUPPORTING PROCUREMENT EVIDENCE</p>
   <h2 id="cook-county-stago-history-title">Cook County Health: historical Stago procurement</h2>
-  <p>Two separate county contracts. These records are not part of the separate Cook County Quantra case.</p>
-  {!broader&&<p><a href={target('Cook County Health Stago')}>Compare both historical Stago contracts</a></p>}
+  <p>These historical Stago records are separate from the Cook County Quantra case.</p>
+  {!broader&&<p><a href={target('Cook County Health Stago')}>Compare the historical Stago contracts</a></p>}
+  {broader&&<p>Three separate contracts are shown. The two older invoice extracts contain <strong>{earliest.distinctChecksAcross2014And2018} distinct checks</strong>: {earliest.sharedWith2018} appear in both extracts with different invoices. This is not a spending total or a complete payment history.</p>}
+  {showEarliest&&<article className="catalogue-reader" aria-labelledby="cook-stago-2014">
+   <h3 id="cook-stago-2014">{earliest.id} · Corrected board amount and matching checks</h3>
+   <p>The board approved a correction on {date(earliest.correctionBoardDate)}, changing the {date(earliest.originalBoardDate)} ceiling from {usd.format(earliest.originalCeilingUsd)} to <strong>{usd.format(earliest.correctedCeilingUsd)}</strong>. Those figures describe one procurement, not two awards or payments.</p>
+   <p>The corrected form covers {earliest.hospitalScope.join(' and ')} from {date(earliest.termStart)} to {date(earliest.termEnd)}. There are {earliest.matchingChecks} matching checks for the {earliest.invoiceIds} distinct invoice IDs in the exact-contract response. {earliest.checksOutsideTerm} checks are dated after the printed term; that does not establish a contract extension.</p>
+   <details><summary>Original records: earlier amount, correction, invoice and shared check</summary>
+    <p>The invoice register has {earliest.invoiceRows} rows. Matched checks are dated {date(earliest.firstCheckDate)} to {date(earliest.lastCheckDate)}; {earliest.checksWithOtherInvoices} also list invoices not in the exact-contract result.</p>
+    <ul><li>{source(earliest.agendaSource,'2014 board agenda, PDF page 5')}</li><li>{source(earliest.correctionSource,'Stamped correction, PDF page 13')}</li><li>{source(earliest.invoiceSource,'Exact-contract invoice register')}</li><li>{source(earliest.sharedCheckSource,'Example check shared with the 2018 contract')}</li></ul>
+   </details>
+  </article>}
   {showPrior&&<article className="catalogue-reader" aria-labelledby="cook-stago-prior">
    <h3 id="cook-stago-prior">{prior.id} · Prior contract and matching checks</h3>
    <p>{buyer} lists {prior.sellerAsNamed} in the invoice register. A later board form records a {date(prior.retrospectiveBoardDate)} approval up to <strong>{usd.format(prior.ceilingUsd)}</strong> for {date(prior.termStart)} to {date(prior.termEnd)}.</p>
