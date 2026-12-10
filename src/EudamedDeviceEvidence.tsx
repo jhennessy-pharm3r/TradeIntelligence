@@ -18,7 +18,7 @@ export function EudamedDeviceEvidence({route}:{route:Route}){
   const hasConflict=rows.some(row=>conflict[row.PRIMARY_DI]!==undefined);
   return <section className="ledger" aria-labelledby="eudamed-device-title">
     <p className="kicker">EU DEVICE REGISTRY · SUPPORTING EVIDENCE</p>
-    <h2 id="eudamed-device-title">Catalogue references in EUDAMED</h2>
+    <h2 id="eudamed-device-title" tabIndex={-1}>Catalogue references in EUDAMED</h2>
     <p>These are identifiers as filed in the European Commission extract refreshed December 9, 2026. The extract date is not the registration date.</p>
     {hasConflict&&<p><strong>The catalogue numbers differ across sources.</strong> Stago’s February 20, 2026 safety notice prints the same names and device identifiers, but prints the two catalogue numbers the other way round. Keep both readings. Do not identify the analyzer by the catalogue number alone.</p>}
     <ul className="records">{rows.map(r=><li key={r.PRIMARY_DI}><article aria-label={r.TRADE_NAME+' in EUDAMED'}>

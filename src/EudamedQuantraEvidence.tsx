@@ -19,7 +19,7 @@ export function EudamedQuantraEvidence({route}:{route:Route}){
  if(!rows.length)return null;
  return <section className="ledger" aria-labelledby="quantra-eudamed-title">
   <p className="kicker">EU DEVICE REGISTRY · SUPPORTING EVIDENCE</p>
-  <h2 id="quantra-eudamed-title">Quantra analyzer, viewer and accessories in EUDAMED</h2>
+  <h2 id="quantra-eudamed-title" tabIndex={-1}>Quantra analyzer, viewer and accessories in EUDAMED</h2>
   <p>Five records share basic identifier {data.basicDi} in the December 9, 2026 extract. One is the HS-001 analyzer. The other four have separate device identifiers and describe accessories or a viewer, not additional analyzers.</p>
   <ul className="records">{rows.map(([di,reference,name,sourceRowId,exactUsMatch])=><li key={di}><article aria-label={reference+' in EUDAMED'}>
     <h3>{name}</h3>

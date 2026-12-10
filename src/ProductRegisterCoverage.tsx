@@ -11,12 +11,20 @@ import './product-register-coverage.css';
 
 const linkId=(jurisdiction:RegisterJurisdiction)=>'product-register-open-'+jurisdiction;
 type Transition={from:string;to:string;jurisdiction:RegisterJurisdiction;landed:boolean};
+const euComparisons=[
+  {key:'sthemo',label:'sthemO catalogue conflict',query:'sthemo',heading:'eudamed-device-title'},
+  {key:'tcoag',label:'Tcoag EU and U.S. records',query:'tcoag eudamed',heading:'eudamed-tcoag-title'},
+  {key:'quantra',label:'Quantra analyzer and accessories',query:'08500037610001CX',heading:'quantra-eudamed-title'},
+  {key:'sta',label:'STA Compact Max and R Max versions',query:'sta eudamed',heading:'eudamed-sta-instruments-title'},
+] as const;
+type EuTransition={from:string;to:string;key:string;heading:string;landed:boolean};
 
 export function ProductRegisterCoverage({route,canadaBrowse}:{route:Route;canadaBrowse?:CanadaLicenceView}){
   const cards=productRegisterCoverage(route);
   const location=routeHref(route);
   const reader=useRef<HTMLDivElement>(null);
   const transition=useRef<Transition|null>(null);
+  const euTransition=useRef<EuTransition|null>(null);
   const selected=route.jurisdiction?cards[0]?.jurisdiction:undefined;
   useLayoutEffect(()=>{
     const pending=transition.current;
@@ -31,6 +39,20 @@ export function ProductRegisterCoverage({route,canadaBrowse}:{route:Route;canada
       }
     }else transition.current=null;
   },[location]);
+  useLayoutEffect(()=>{
+    const pending=euTransition.current;
+    if(!pending)return;
+    if(location===pending.to){
+      const heading=document.getElementById(pending.heading);
+      if(heading){ heading.focus(); pending.landed=true; }
+    }else if(location===pending.from){
+      if(pending.landed){ document.getElementById('product-register-eu-'+pending.key)?.focus(); pending.landed=false; }
+    }else euTransition.current=null;
+  },[location]);
+  const rememberEu=(event:MouseEvent<HTMLAnchorElement>,to:string,key:string,heading:string)=>{
+    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
+    euTransition.current={from:location,to,key,heading,landed:false};
+  };
   const remember=(event:MouseEvent<HTMLAnchorElement>,to:string,jurisdiction:RegisterJurisdiction)=>{
     if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
     transition.current={from:location,to,jurisdiction,landed:false};
@@ -63,6 +85,14 @@ export function ProductRegisterCoverage({route,canadaBrowse}:{route:Route;canada
           </li>;
         })}
       </ul>
+      {!selected&&!filtering&&!route.jurisdiction&&<nav aria-labelledby="product-register-eu-title" className="product-register-eu">
+        <h3 id="product-register-eu-title">Compare EU device identifiers</h3>
+        <p>Open a reviewed comparison from the EU device register. The links keep source records separate; they aren’t country filters or product counts.</p>
+        <ul>{euComparisons.map(c=>{
+          const href=routeHref({...route,q:c.query});
+          return <li key={c.key}><a id={'product-register-eu-'+c.key} href={href} onClick={event=>rememberEu(event,href,c.key,c.heading)}>{c.label}</a></li>;
+        })}</ul>
+      </nav>}
     </section>
     {selected&&<div key={selected} ref={reader} role="group" aria-label="Selected supporting register" tabIndex={-1}
       className="product-register-target">

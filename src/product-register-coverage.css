@@ -12,3 +12,7 @@
 .product-register-coverage > ul > li > a { display:inline-block; max-inline-size:100%; padding-block:.2rem; }
 .product-register-dates { margin:.5rem 0; padding-inline-start:1.2rem; }
 .product-register-target:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.product-register-eu { border-top:1px solid var(--line,#ccd6dd); margin-top:1rem; padding-top:1rem; }
+.product-register-eu h3 { margin:0; }
+.product-register-eu ul { display:flex; flex-wrap:wrap; gap:.35rem .9rem; list-style:none; padding:0; }
+.product-register-eu a { display:inline-flex; min-height:2rem; align-items:center; }
