@@ -1,0 +1,99 @@
+{
+  "checkedOn": "2026-12-10",
+  "sources": {
+    "fda-res.json": {
+      "url": "https://api.fda.gov/device/recall.json?search=res_event_number%3A99531&limit=10",
+      "sha256": "19ee478d676e7a0b5a2085b66fcac6d56b2b29398012517ef3506ebab426d336",
+      "bytes": 7970
+    },
+    "fda-enforcement.json": {
+      "url": "https://api.fda.gov/device/enforcement.json?search=recall_number%3A%22Z-3047-2026%22&limit=3",
+      "sha256": "9db888d254565f0795b57f78ac97e9f840ad13433c45c1761109da544e0eac4e",
+      "bytes": 1807
+    },
+    "fda-detail.html": {
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=221774",
+      "sha256": "272163aae4888e5b2d2a24a14868b4a60ae5aa112446543d637d14bffae16559",
+      "bytes": 41432
+    },
+    "dk-web.html": {
+      "url": "https://laegemiddelstyrelsen.dk/da/udstyr/sikkerhedsmeddelelser/2026/07/diagnostica-stago-anbefaler-ophoer-af-brugen-af-visse-lotnumre-af-sta-staclot-protein-s,-da-de-kraever-hyppigere-kalibrering/",
+      "sha256": "2ff949cdf2e98fe2b68311d930bc2ac5132630ebaf7eb163e648a3ee53f2770d",
+      "bytes": 137496
+    },
+    "dk.pdf": {
+      "url": "https://laegemiddelstyrelsen.dk/da/udstyr/sikkerhedsmeddelelser/2026/07/diagnostica-stago-anbefaler-ophoer-af-brugen-af-visse-lotnumre-af-sta-staclot-protein-s,-da-de-kraever-hyppigere-kalibrering/~/media/8846F4B7AE7F4487B6DD001A00FD24E1.ashx",
+      "sha256": "f4088f047033deab0744ca82e2c86479834ec0141d06a8fe363a7c3b5c66f85a",
+      "bytes": 4366512
+    },
+    "nl-web.html": {
+      "url": "https://www.igj.nl/documenten/fsn-2026/08/18/diagnostica-stago-rc-26-0004-sta-staclot-protein-s",
+      "sha256": "5aae73d86ab1a64fa846c4ac059a47c781487903f568ff11b7f249fdbce47d20",
+      "bytes": 228061
+    },
+    "colombia-web.html": {
+      "url": "https://www.invima.gov.co/alertas-sanitarias/sta-staclot-protein-s",
+      "sha256": "b0d0e895990e1b25d9236cf8e4d7d196ebc057ec0eef368b8415a4a09a97b24c",
+      "bytes": 116717
+    },
+    "colombia.pdf": {
+      "url": "https://www.invima.gov.co/alertas-sanitarias/10003/pdf",
+      "sha256": "c7b4b538f45f8e7a1f2a5a5db580d4e04325449f0104ce499e69fe8ef2f7d97f",
+      "bytes": 1140410
+    }
+  },
+  "reference": {
+    "fdaCatalogue": "00746",
+    "europeAndColombiaTextCatalogue": "0746",
+    "lot": "273074"
+  },
+  "unitedStates": {
+    "recall": "Z-3047-2026",
+    "event": "99531",
+    "detailId": "221774",
+    "initiated": "2026-07-29",
+    "recallDatabasePosted": "2026-08-28",
+    "enforcementReportDate": "2026-09-09",
+    "classification": "Class II",
+    "quantityInCommerce": 5220,
+    "printedLocations": 18,
+    "uniqueStateOrTerritoryCodes": 17,
+    "aggregateOnly": true
+  },
+  "manufacturerNotice": {
+    "reference": "RC-26-0004",
+    "letterDate": "2026-07-20",
+    "hosts": [
+      {
+        "country": "DK",
+        "localCase": "2026073131",
+        "posted": "2026-07-22"
+      },
+      {
+        "country": "NL",
+        "posted": "2026-08-18"
+      }
+    ]
+  },
+  "colombia": {
+    "notice": "257-2026",
+    "posted": "2026-08-20",
+    "statusAsCaptured": "Situación cerrada",
+    "registrationNumbers": [
+      "2020RD-0006381",
+      "2024RD-0009009"
+    ],
+    "nonImportStatementPdfPage": 2,
+    "nonImportStatementsAsAttributedTo": [
+      "ANNAR DIAGNÓSTICA IMPORT S.A.S.",
+      "DISTRIQUIMICOS ALDIR S.A.S"
+    ],
+    "nationwideAbsenceEstablished": false
+  },
+  "limits": {
+    "newCanonicalAdmissions": 0,
+    "singleManufacturerNoticeAcrossTwoHosts": true,
+    "usAggregateNotInferredForOtherCountries": true,
+    "shipmentRoutesOrOtherCountryDistributionInferred": false
+  }
+}
