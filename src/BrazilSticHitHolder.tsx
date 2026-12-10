@@ -1,4 +1,5 @@
 import {routeHref,type Route} from './model';
+import {euSticHitHref} from './EuSticHitEvidence';
 import {selectBrazilSticHitHolder} from './br-stic-hit-holder';
 const date=new Intl.DateTimeFormat('en-GB',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'});
 export function BrazilSticHitHolder({route}:{route:Route}){
@@ -17,6 +18,7 @@ export function BrazilSticHitHolder({route}:{route:Route}){
    <ul><li><a href={a.registry.source} target="_blank" rel="noreferrer">Anvisa register export (CSV)</a> · record {a.registry.csvRecordWithHeaderAsOne.toLocaleString('en-US')} including the header</li>
     {a.catalogues.map(c=><li key={c.url}><a href={c.url} target="_blank" rel="noreferrer">{c.edition} (PDF p. {c.pdfPage})</a></li>)}</ul>
   </details>
+  {route.jurisdiction==='BR'&&<p>EU device IDs: {a.packs.map(p=>p.ref).map(ref=><span key={ref}>{' '}<a href={euSticHitHref(ref)}>{ref}</a></span>)}</p>}
   <p><a href={next}>See this registration in {other==='products'?'Product 360':'Regulatory Exposure'}</a></p>
  </section>;
 }
