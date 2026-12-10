@@ -1,0 +1,145 @@
+[
+  {
+    "id": "RA-68488",
+    "canada": {
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/staclot-2018-11-12",
+      "hazardClass": "Type III",
+      "dateStarted": "2018-11-12",
+      "datePosted": "2018-11-30",
+      "sourceProductRows": [
+        {
+          "reportedLabel": "STA SYSTEM - LUPUS ANTICOAGULANT TESTING",
+          "catalogueAsPrinted": "00600",
+          "lotTokensAsPrinted": [
+            "251918",
+            "252751"
+          ],
+          "lotListing": "exact tokens"
+        },
+        {
+          "reportedLabel": "STA-R EVOLUTION SYSTEM - STACLOT - LUPUS ANTICOAGULANT TESTING",
+          "catalogueAsPrinted": "00600",
+          "lotTokensAsPrinted": [
+            "251918",
+            "252751"
+          ],
+          "lotListing": "exact tokens"
+        }
+      ]
+    },
+    "fda": [
+      {
+        "id": "Z-0610-2019",
+        "event": "81678",
+        "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRes/res.cfm?id=169456",
+        "reference": "00600",
+        "hazardClass": "Class II",
+        "dates": {
+          "Date Initiated by Firm": "2018-11-14",
+          "Create Date": "2018-12-14"
+        },
+        "lots": 2
+      }
+    ]
+  },
+  {
+    "id": "RA-71861",
+    "canada": {
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/system-control-np-sta-coag-control-np-unicalibrator-sta-2019-11-19",
+      "hazardClass": "Type III",
+      "dateStarted": "2019-11-19",
+      "datePosted": "2019-12-13",
+      "sourceProductRows": [
+        {
+          "reportedLabel": "System Control N+P, STA - Coag Control N+P",
+          "catalogueAsPrinted": "678",
+          "lotTokensAsPrinted": [
+            "253145",
+            "253416",
+            "253655*",
+            "254040*",
+            "254206",
+            "254401",
+            "254573",
+            "254760"
+          ],
+          "lotListing": "exact tokens"
+        },
+        {
+          "reportedLabel": "Unicalibrator, STA",
+          "catalogueAsPrinted": "675",
+          "lotTokensAsPrinted": [
+            "253180",
+            "253964",
+            "254721",
+            "255108"
+          ],
+          "lotListing": "exact tokens"
+        }
+      ]
+    },
+    "fda": [
+      {
+        "id": "Z-0738-2020",
+        "event": "84402",
+        "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=178245",
+        "reference": "00678",
+        "hazardClass": "Class II",
+        "dates": {
+          "Date Initiated by Firm": "2019-11-18",
+          "Date Posted": "2019-12-23"
+        },
+        "lots": 8
+      },
+      {
+        "id": "Z-0737-2020",
+        "event": "84402",
+        "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRes/res.cfm?ID=178244",
+        "reference": "00675",
+        "hazardClass": "Class II",
+        "dates": {
+          "Date Initiated by Firm": "2019-11-18",
+          "Date Posted": "2019-12-23"
+        },
+        "lots": 4
+      }
+    ]
+  },
+  {
+    "id": "RA-72725",
+    "canada": {
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/sta-immunodef-viii-and-sta-deficient-viii-2020-03-05",
+      "hazardClass": "Type II",
+      "dateStarted": "2020-03-05",
+      "datePosted": "2020-04-15",
+      "sourceProductRows": [
+        {
+          "reportedLabel": "STA - ImmunoDef VIII",
+          "catalogueAsPrinted": "728",
+          "lotTokensAsPrinted": [],
+          "lotListing": "not itemized"
+        },
+        {
+          "reportedLabel": "STA - Deficient VIII",
+          "catalogueAsPrinted": "725",
+          "lotTokensAsPrinted": [],
+          "lotListing": "not itemized"
+        }
+      ]
+    },
+    "fda": [
+      {
+        "id": "Z-1699-2020",
+        "event": "85167",
+        "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=180207",
+        "reference": "00725",
+        "hazardClass": "Class II",
+        "dates": {
+          "Date Initiated by Firm": "2020-03-04",
+          "Create Date": "2020-04-10"
+        },
+        "lots": null
+      }
+    ]
+  }
+]
