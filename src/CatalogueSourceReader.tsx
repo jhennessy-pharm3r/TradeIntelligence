@@ -10,7 +10,7 @@ export function CatalogueSourceReader({claim,scope,source,editionRows,renderLink
 }){
   const catSoftware=claim.id==='product-catalogue-order-2024-86191';
   const catSystem=catSoftware?editionRows.find(row=>row.id==='product-catalogue-order-2024-86295'):undefined;
-  return <section className="catalogue-reader" aria-labelledby="catalogue-reader-title">
+  return <section className={catSoftware?'catalogue-reader catalogue-reader-cat':'catalogue-reader'} aria-labelledby="catalogue-reader-title">
     <p className="kicker">READ IN APP</p>
     <h4 id="catalogue-reader-title">Catalogue source reader</h4>
     <p>Read the verified facts below without opening the original PDF. This is a structured summary of selected rows, not the complete catalogue or a reproduction of its pages.</p>

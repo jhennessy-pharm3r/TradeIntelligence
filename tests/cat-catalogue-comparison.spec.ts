@@ -19,15 +19,16 @@ for(const width of [320,1440]){
     await page.keyboard.press('Enter');
     const compare=reader.getByRole('region',{name:'CAT catalogue comparison'});
     await expect(compare.getByText('86191 is a software package, not an analyzer.')).toBeVisible();
-    for(const [name,pageNumber] of [['2019 U.S. catalogue (PDF page 28)',28],['2024 U.S.-hosted catalogue (PDF page 17)',17],
-      ['86186 in the 2019 U.S. catalogue (PDF page 18)',18],['86295 in the 2024 U.S.-hosted catalogue (PDF page 16)',16],
-      ['86189 in the 2024 global English catalogue (PDF page 20)',20],['2024 global English catalogue (PDF page 18)',18],
-      ['2025 U.S.-hosted catalogue (PDF page 14)',14]] as const){
+    for(const [name,pageNumber] of [['2019 U.S., p. 28',28],['2024 U.S.-hosted, p. 17',17],
+      ['86186 · 2019 U.S., p. 18',18],['86295 · 2024 U.S.-hosted, p. 16',16],
+      ['86189 · 2024 global, p. 20',20],['2024 global, p. 18',18],
+      ['2025 U.S.-hosted, p. 14',14]] as const){
       await expect(compare.getByRole('link',{name,exact:true})).toHaveAttribute('href',new RegExp('#page='+pageNumber+'$'));
     }
     await expect(compare.getByText(/is a course that mentions the software/)).toBeVisible();
     await expect(compare.getByText(/does not establish compatibility/)).toBeVisible();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    if(width===320)expect((await compare.boundingBox())?.width).toBeGreaterThanOrEqual(200);
     await page.screenshot({path:`test-results/cat-software-${width}.png`,fullPage:true});
     await compare.getByRole('link',{name:/Read CAT system REF 86295 in this edition/}).click();
     await expect(page).toHaveURL(/record=product-catalogue-order-2024-86295/);
