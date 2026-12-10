@@ -2,6 +2,7 @@
 
 ## December 9 UTC — Current public demo and release queue
 
+- [EUDAMED sthemO identity comparison #645](docs/lanes/d-i-eudamed-identity-comparison-release-2026-12-10.md) is verified live. Official EU records and the manufacturer notice now show both printed catalogue pairings, without replacing either.
 - [Coag.One catalogue and device identifiers #644](docs/lanes/d-i-coagone-catalogue-comparison-release-2026-12-10.md) are verified live. Two gateway references stay separate from server licence 86765 and its distinct V7 and V8 identifier records.
 - [CAT software and system references #643](docs/lanes/d-i-cat-catalogue-comparison-release-2026-12-10.md) are verified live. Catalogue REF 86191 is shown as software, separate from CAT systems, operator training and ST Genesia.
 - [Eight historical FDA identifier checks #642](docs/lanes/g-fda-name-review-registry-release-2026-12-10.md) are verified live. No exact device registration/listing hits; all eight historical identities remain unresolved and outside trade totals.
