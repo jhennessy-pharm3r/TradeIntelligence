@@ -1,0 +1,94 @@
+{
+  "captureDate": "2026-12-10",
+  "archive": {
+    "bytes": 1590955384,
+    "sha256": "b303edfdb542eacb197c8652a88601c2e2fab2c442c78580462dd5cf54d6a92b",
+    "sourceDate": "2026-12-09",
+    "scannedRows": 8156374,
+    "url": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full?format=csv&api-version=v1.0"
+  },
+  "euRows": [
+    {
+      "MF_NAME": "Milenia Biotec GmbH",
+      "MF_SRN": "DE-MF-000028733",
+      "TRADE_NAME": "Milenia QuickLine HIT Control",
+      "REFERENCE": "01513",
+      "DEVICE_NAME": "STic Expert HIT Control",
+      "PRIMARY_DI": "04260177041107",
+      "BASIC_UDI": "B-04260177041107",
+      "UDI_DI_DATA_ULID": "01KR3APN4P4KYY4FE6A67NTYFZ",
+      "VERSION_NUMBER": "1"
+    },
+    {
+      "MF_NAME": "Milenia Biotec GmbH",
+      "MF_SRN": "DE-MF-000028733",
+      "TRADE_NAME": "STic EXPERT HIT 5/20",
+      "REFERENCE": "MQHIT 1",
+      "DEVICE_NAME": "Milenia QuickLine HIT",
+      "PRIMARY_DI": "04260177041305",
+      "BASIC_UDI": "B-04260177041305",
+      "UDI_DI_DATA_ULID": "01KBHH26XVJQX27GXR2TGZRN3E",
+      "VERSION_NUMBER": "2"
+    },
+    {
+      "MF_NAME": "Milenia Biotec GmbH",
+      "MF_SRN": "DE-MF-000028733",
+      "TRADE_NAME": "",
+      "REFERENCE": "01058",
+      "DEVICE_NAME": "STic Expert HIT 5",
+      "PRIMARY_DI": "04260177041008",
+      "BASIC_UDI": "B-04260177041008",
+      "UDI_DI_DATA_ULID": "01KRB10QMNCK22MPTB1QA0PNHW",
+      "VERSION_NUMBER": "2"
+    },
+    {
+      "MF_NAME": "Milenia Biotec GmbH",
+      "MF_SRN": "DE-MF-000028733",
+      "TRADE_NAME": "STic Expert HIT Control",
+      "REFERENCE": "MQCOHIT 1",
+      "DEVICE_NAME": "Milenia QuickLine HIT Control",
+      "PRIMARY_DI": "04260177041152",
+      "BASIC_UDI": "B-04260177041152",
+      "UDI_DI_DATA_ULID": "01KRB1J9QJ7P7F58ABXQNSCG7D",
+      "VERSION_NUMBER": "1"
+    },
+    {
+      "MF_NAME": "Milenia Biotec GmbH",
+      "MF_SRN": "DE-MF-000028733",
+      "TRADE_NAME": "Milenia QuickLine HIT",
+      "REFERENCE": "01059",
+      "DEVICE_NAME": "STic EXPERT HIT 20",
+      "PRIMARY_DI": "04260177041206",
+      "BASIC_UDI": "B-04260177041206",
+      "UDI_DI_DATA_ULID": "01KRAZQWA449HDSWBYNSDNRPG2",
+      "VERSION_NUMBER": "1"
+    }
+  ],
+  "stagoBrochure": {
+    "bytes": 4576134,
+    "sha256": "d29c9d450fb0fb1cdb28b1e7c69884fc7ba35d06a0088659fcbf6272d7591f76",
+    "url": "https://www.stago-uk.com/media/91/#page=2",
+    "pdfPage": 2,
+    "publicationAsFiled": "2022-10",
+    "catalogueReferences": [
+      "01058",
+      "01059",
+      "01513"
+    ],
+    "manufacturerNameAsFiled": "Milenia Biotec GmbH"
+  },
+  "mileniaPages": [
+    {
+      "bytes": 75184,
+      "sha256": "c4a544909dc518e3f9fc02685624f189b5e79ebb222266b9494a0f6807f5bb40",
+      "url": "https://www.milenia-biotec.com/en/product/hit-20-tests/",
+      "reference": "MQHIT 1"
+    },
+    {
+      "bytes": 73035,
+      "sha256": "8c91b82ee2ff26bc1ca1d5cf6f3b05d4d40576a69535287f6005f986ad1b6aae",
+      "url": "https://www.milenia-biotec.com/en/product/hit-control/",
+      "reference": "MQCOHIT 1"
+    }
+  ]
+}
