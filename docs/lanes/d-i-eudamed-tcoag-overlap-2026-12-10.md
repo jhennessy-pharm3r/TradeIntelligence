@@ -1,0 +1,9 @@
+# Tcoag: EUDAMED device identifiers and U.S. overlap
+
+Scope: the December 9, 2026 European Commission full extract, Tcoag manufacturer SRN `IE-MF-000027371` only. The prior three-manufacturer screen counted 69 Tcoag rows. This follow-up finds 61 exact primary device identifiers: 53 have one row; eight have two rows with distinct row UUIDs, grouping identifiers and applicable-legislation codes. Within each pair the primary DI and reference agree, and each row reports version 1. The Commission's device registration guide explains the exception allowing the same primary DI to occur on legacy and regulation registrations; the paired rows do not demonstrate the migration date, a current certificate, equivalent authorizations or shipments.
+
+Seven primary DIs in the existing reviewed U.S. cohort also appear in this exact EUDAMED scope, with the U.S. version/model equal to the EU reference: Destiny Plus H01000P, Destiny MAX M01000, KC1 Delta G05000, KC4 Delta N04000, and TriniCLOT T1103, T1104, T1201. Both publishers' label/role wording remains separate. The US API was retrieved again for all seven; all original hashes match existing pinned records. This is an overlap of scoped evidence, not an exhaustive U.S. match claim, product count, or market authorization claim.
+
+Product 360 shows selected supporting records for exact queries when the country filter is unset. No original bulk rows, wholesale projection, or new canonical public dataset rows are published. No country or market status is inferred from the registry. The short record locators and exact facts stay separate from existing country readers.
+
+Replay: `python lanes/d-i-eudamed-tcoag-20261210/replay.py <pinned-eudamed.csv.gz> <folder-with-seven-accessgudid-json-files>`. The official extract and version hashes are recorded in the narrow receipt. The original U.S. records are the ordinary AccessGUDID API lookup by each exact primary DI.

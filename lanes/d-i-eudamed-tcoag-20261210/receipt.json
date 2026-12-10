@@ -1,0 +1,362 @@
+{
+  "extract": {
+    "url": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full?format=csv&api-version=v1.0",
+    "documentation": "https://developer.datalake.sante.service.ec.europa.eu/api-details#api=api-SANTE-eudamedfull-v1-0",
+    "lastModifiedUtc": "2026-12-09T05:12:15Z",
+    "etag": "\"0x8DF55B2FD30DDA0\"",
+    "compressedBytes": 1590955384,
+    "sha256": "b303edfdb542eacb197c8652a88601c2e2fab2c442c78580462dd5cf54d6a92b",
+    "headerColumnCount": 60,
+    "rowsScanned": 8156374
+  },
+  "guidance": "https://health.ec.europa.eu/document/download/bf8d449d-e2a2-4cb2-bee3-bace11f58b5e_en?filename=md_eudamed_udi-devices-user-guide_en.pdf#page=27",
+  "manufacturer": {
+    "srn": "IE-MF-000027371",
+    "asFiled": "Tcoag ireland ltd"
+  },
+  "scope": {
+    "rows": 69,
+    "uniquePrimaryIds": 61,
+    "repeatedPrimaryIds": 8
+  },
+  "observedOnUtc": "2026-12-10",
+  "rows": [
+    {
+      "primaryDi": "05391521420251",
+      "eu": [
+        {
+          "BASIC_UDI": "B-05391521420251",
+          "REFERENCE": "T1103",
+          "TRADE_NAME": "TriniCLOT PT Excel S 20 mL",
+          "UUID": "09fcadc5-dd78-44ba-95b7-32d9029d9253",
+          "VERSION_NUMBER": "1",
+          "APPLICABLE_LEGISLATION_ID": "-55"
+        }
+      ],
+      "us": {
+        "brandName": "TriniCLOT™  PT Excel S 20 mL",
+        "companyName": "TCOAG IRELAND LIMITED",
+        "versionModelNumber": "T1103",
+        "publicDeviceRecordKey": "de5c95ac-62ef-4d37-90b1-46968db848e1",
+        "publicVersionDate": "2018-07-06T00:00:00.000Z",
+        "publicVersionNumber": 3,
+        "bytes": 2594,
+        "sha256": "d0114ed78c828dd55d8bc4a1d29f10353e87557a6ed6a0733bd541cdc23f05ba"
+      }
+    },
+    {
+      "primaryDi": "05391521420268",
+      "eu": [
+        {
+          "BASIC_UDI": "B-05391521420268",
+          "REFERENCE": "T1104",
+          "TRADE_NAME": "TriniCLOT PT Excel S 6ml",
+          "UUID": "82c2bb89-57a9-4155-b198-afd525cb6b0c",
+          "VERSION_NUMBER": "1",
+          "APPLICABLE_LEGISLATION_ID": "-55"
+        }
+      ],
+      "us": {
+        "brandName": "TriniCLOT™ PT Excel S 6 mL",
+        "companyName": "TCOAG IRELAND LIMITED",
+        "versionModelNumber": "T1104",
+        "publicDeviceRecordKey": "f0eb7225-9164-4046-8553-d90437437f95",
+        "publicVersionDate": "2018-07-06T00:00:00.000Z",
+        "publicVersionNumber": 3,
+        "bytes": 2592,
+        "sha256": "4a30f0fdb5a6f2a1d24e8cc4f9a328cd36ffafa529936ffca82ef162bd755de1"
+      }
+    },
+    {
+      "primaryDi": "05391521420299",
+      "eu": [
+        {
+          "BASIC_UDI": "B-05391521420299",
+          "REFERENCE": "T1201",
+          "TRADE_NAME": "TriniCLOT APTT S 10ML",
+          "UUID": "2012356d-f9d8-4926-93af-242d1d331972",
+          "VERSION_NUMBER": "1",
+          "APPLICABLE_LEGISLATION_ID": "-55"
+        }
+      ],
+      "us": {
+        "brandName": "TriniCLOT™ aPTT S 10 mL",
+        "companyName": "TCOAG IRELAND LIMITED",
+        "versionModelNumber": "T1201",
+        "publicDeviceRecordKey": "6b6bad37-2a36-4844-bb47-2bc5595102a6",
+        "publicVersionDate": "2018-07-06T00:00:00.000Z",
+        "publicVersionNumber": 3,
+        "bytes": 2575,
+        "sha256": "55255721dd9a6cbbb11879bff1f4e1763b1cdc1f9d56d935ea9b52ab3bc6dd1f"
+      }
+    },
+    {
+      "primaryDi": "05391521420404",
+      "eu": [
+        {
+          "BASIC_UDI": "53915214FDEFVIIIQJ",
+          "REFERENCE": "T1508",
+          "TRADE_NAME": "TriniCLOT Factor VIII Deficient Human Plasma",
+          "UUID": "b0a336a7-2aeb-400e-bc27-9bcabcd826be",
+          "VERSION_NUMBER": "1",
+          "APPLICABLE_LEGISLATION_ID": "-198"
+        },
+        {
+          "BASIC_UDI": "B-05391521420404",
+          "REFERENCE": "T1508",
+          "TRADE_NAME": "TriniCLOT Factor VIII",
+          "UUID": "7e8320d9-c0ac-4b85-80d4-84ff7ee550ec",
+          "VERSION_NUMBER": "1",
+          "APPLICABLE_LEGISLATION_ID": "-55"
+        }
+      ],
+      "us": null
+    },
+    {
+      "primaryDi": "05391521420411",
+      "eu": [
+        {
+          "BASIC_UDI": "53915214FDEFIXEP",
+          "REFERENCE": "T1509",
+          "TRADE_NAME": "TriniCLOT Factor IX Deficient Human Plasma",
+          "UUID": "79f77d4f-0d26-436e-82dc-45d2506278f3",
+          "VERSION_NUMBER": "1",
+          "APPLICABLE_LEGISLATION_ID": "-198"
+        },
+        {
+          "BASIC_UDI": "B-05391521420411",
+          "REFERENCE": "T1509",
+          "TRADE_NAME": "TriniCLOT Factor IX",
+          "UUID": "0779323c-76dd-4d66-a709-b420e891c465",
+          "VERSION_NUMBER": "1",
+          "APPLICABLE_LEGISLATION_ID": "-55"
+        }
+      ],
+      "us": null
+    },
+    {
+      "primaryDi": "05391521420435",
+      "eu": [
+        {
+          "BASIC_UDI": "53915214FDEFXIF6",
+          "REFERENCE": "T1511",
+          "TRADE_NAME": "TriniCLOT Factor XI Deficient Human Plasma",
+          "UUID": "13ab0273-5553-4772-b83b-2a5127fa2446",
+          "VERSION_NUMBER": "1",
+          "APPLICABLE_LEGISLATION_ID": "-198"
+        },
+        {
+          "BASIC_UDI": "B-05391521420435",
+          "REFERENCE": "T1511",
+          "TRADE_NAME": "TriniCLOT Factor XI",
+          "UUID": "b9993f42-0b34-4534-bf22-8d1c1609cf30",
+          "VERSION_NUMBER": "1",
+          "APPLICABLE_LEGISLATION_ID": "-55"
+        }
+      ],
+      "us": null
+    },
+    {
+      "primaryDi": "05391521420442",
+      "eu": [
+        {
+          "BASIC_UDI": "53915214FDEFXIIHU",
+          "REFERENCE": "T1512",
+          "TRADE_NAME": "TriniCLOT Factor XII Deficient Human Plasma",
+          "UUID": "5b352474-8dce-4313-a919-7c6af3420edd",
+          "VERSION_NUMBER": "1",
+          "APPLICABLE_LEGISLATION_ID": "-198"
+        },
+        {
+          "BASIC_UDI": "B-05391521420442",
+          "REFERENCE": "T1512",
+          "TRADE_NAME": "TriniCLOT Factor XII",
+          "UUID": "2419f810-c59f-4997-b21b-bdb35f9070d9",
+          "VERSION_NUMBER": "1",
+          "APPLICABLE_LEGISLATION_ID": "-55"
+        }
+      ],
+      "us": null
+    },
+    {
+      "primaryDi": "05391521420503",
+      "eu": [
+        {
+          "BASIC_UDI": "53915214BUFIMJJ",
+          "REFERENCE": "T1901",
+          "TRADE_NAME": "TriniCLOT Imidazole Buffer",
+          "UUID": "7503d143-6122-49a6-9f7c-9ff6327e83ce",
+          "VERSION_NUMBER": "1",
+          "APPLICABLE_LEGISLATION_ID": "-198"
+        },
+        {
+          "BASIC_UDI": "B-05391521420503",
+          "REFERENCE": "T1901",
+          "TRADE_NAME": "TriniCLOT Imidazole Buffer",
+          "UUID": "ee534de3-6bb4-442f-855b-3c2a8fdc22a7",
+          "VERSION_NUMBER": "1",
+          "APPLICABLE_LEGISLATION_ID": "-55"
+        }
+      ],
+      "us": null
+    },
+    {
+      "primaryDi": "05391521420510",
+      "eu": [
+        {
+          "BASIC_UDI": "53915214CHLORHU",
+          "REFERENCE": "T1902",
+          "TRADE_NAME": "TriniCLOT Calcium Chloride 0.025M",
+          "UUID": "bf710ea3-136d-4683-a521-3e4c25e3e9d4",
+          "VERSION_NUMBER": "1",
+          "APPLICABLE_LEGISLATION_ID": "-198"
+        },
+        {
+          "BASIC_UDI": "B-05391521420510",
+          "REFERENCE": "T1902",
+          "TRADE_NAME": "TriniCLOT  Calcium Chloride 0.025M",
+          "UUID": "b77d856a-37d1-4815-9518-30357b1a4c83",
+          "VERSION_NUMBER": "1",
+          "APPLICABLE_LEGISLATION_ID": "-55"
+        }
+      ],
+      "us": null
+    },
+    {
+      "primaryDi": "05391521421005",
+      "eu": [
+        {
+          "BASIC_UDI": "B-05391521421005",
+          "REFERENCE": "G05000",
+          "TRADE_NAME": "KC1 Delta",
+          "UUID": "c0d8a413-2a4f-4c43-904b-d75723f2098d",
+          "VERSION_NUMBER": "1",
+          "APPLICABLE_LEGISLATION_ID": "-55"
+        }
+      ],
+      "us": {
+        "brandName": "KC® 1 Delta ",
+        "companyName": "TCOAG IRELAND LIMITED",
+        "versionModelNumber": "G05000",
+        "publicDeviceRecordKey": "0115ba91-3a29-426a-b0be-d4059fb16af3",
+        "publicVersionDate": "2018-03-29T00:00:00.000Z",
+        "publicVersionNumber": 2,
+        "bytes": 2648,
+        "sha256": "8498935454c46e562dabdd5064ea61dccf8a2cb0100b2edbf5b083bb76d5d6ab"
+      }
+    },
+    {
+      "primaryDi": "05391521421012",
+      "eu": [
+        {
+          "BASIC_UDI": "53915214KC4UJ",
+          "REFERENCE": "N04000",
+          "TRADE_NAME": "KC 4 Delta",
+          "UUID": "acadb870-8260-45c5-8f1b-fda4276b3cee",
+          "VERSION_NUMBER": "1",
+          "APPLICABLE_LEGISLATION_ID": "-198"
+        }
+      ],
+      "us": {
+        "brandName": "KC® 4 Delta",
+        "companyName": "TCOAG IRELAND LIMITED",
+        "versionModelNumber": "N04000",
+        "publicDeviceRecordKey": "7e1a7306-3a70-4a60-9f41-9f8a4f404c27",
+        "publicVersionDate": "2018-03-29T00:00:00.000Z",
+        "publicVersionNumber": 2,
+        "bytes": 2647,
+        "sha256": "6e96d0d3b07b4b1ebbce78a9a5964840250478b70b1938119169c3de682422b3"
+      }
+    },
+    {
+      "primaryDi": "05391521421029",
+      "eu": [
+        {
+          "BASIC_UDI": "B-05391521421029",
+          "REFERENCE": "H01000P",
+          "TRADE_NAME": "Destiny Plus",
+          "UUID": "0747ae13-da12-4adc-8f5a-1b619ce44901",
+          "VERSION_NUMBER": "1",
+          "APPLICABLE_LEGISLATION_ID": "-55"
+        }
+      ],
+      "us": {
+        "brandName": "Destiny Plus",
+        "companyName": "TCOAG IRELAND LIMITED",
+        "versionModelNumber": "H01000P",
+        "publicDeviceRecordKey": "9ab81f03-ba11-49cd-9896-013c2f2459d4",
+        "publicVersionDate": "2026-01-07T00:00:00.000Z",
+        "publicVersionNumber": 4,
+        "bytes": 2538,
+        "sha256": "5009fe7a4b17361264924c1d4be873bd91c8be0791880950151be1f84a612b1e"
+      }
+    },
+    {
+      "primaryDi": "05391521421081",
+      "eu": [
+        {
+          "BASIC_UDI": "B-05391521421081",
+          "REFERENCE": "M01000",
+          "TRADE_NAME": "Destiny Max",
+          "UUID": "f1d2e8ce-ab5a-4f9d-b5d0-8338300f82bf",
+          "VERSION_NUMBER": "1",
+          "APPLICABLE_LEGISLATION_ID": "-55"
+        }
+      ],
+      "us": {
+        "brandName": "Destiny MAX Analyzer",
+        "companyName": "TCOAG IRELAND LIMITED",
+        "versionModelNumber": "M01000",
+        "publicDeviceRecordKey": "615eaf5a-e567-46db-9cb0-291253395b04",
+        "publicVersionDate": "2026-01-07T00:00:00.000Z",
+        "publicVersionNumber": 4,
+        "bytes": 2545,
+        "sha256": "faefc3c0692b4b980046eaf1de376ab4039173de82a04ce53f36f206754b9a0a"
+      }
+    },
+    {
+      "primaryDi": "05391521421302",
+      "eu": [
+        {
+          "BASIC_UDI": "53915214DTWX6",
+          "REFERENCE": "DTW",
+          "TRADE_NAME": "DT Wash ",
+          "UUID": "73fd65f4-2755-4a19-8e7d-2269a8579db0",
+          "VERSION_NUMBER": "1",
+          "APPLICABLE_LEGISLATION_ID": "-198"
+        },
+        {
+          "BASIC_UDI": "B-05391521421302",
+          "REFERENCE": "DTW",
+          "TRADE_NAME": "DT Wash",
+          "UUID": "dd8b4003-6f59-470b-ad82-b5a77df1def9",
+          "VERSION_NUMBER": "1",
+          "APPLICABLE_LEGISLATION_ID": "-55"
+        }
+      ],
+      "us": null
+    },
+    {
+      "primaryDi": "05391521421821",
+      "eu": [
+        {
+          "BASIC_UDI": "53915214QUARKPM",
+          "REFERENCE": "58878",
+          "TRADE_NAME": "sthemA 601",
+          "UUID": "0ace750a-afec-4acb-aea4-51f6a1a03884",
+          "VERSION_NUMBER": "1",
+          "APPLICABLE_LEGISLATION_ID": "-198"
+        },
+        {
+          "BASIC_UDI": "B-05391521421821",
+          "REFERENCE": "58878",
+          "TRADE_NAME": "sthemA 601 (Quark) and Autoloader ",
+          "UUID": "84aeda53-9e2b-4c83-8961-ff1378569f94",
+          "VERSION_NUMBER": "1",
+          "APPLICABLE_LEGISLATION_ID": "-55"
+        }
+      ],
+      "us": null
+    }
+  ]
+}
