@@ -1,0 +1,70 @@
+{
+  "checkedOn": "2026-12-10",
+  "euExtract": {
+    "bytes": 1590955384,
+    "sha256": "b303edfdb542eacb197c8652a88601c2e2fab2c442c78580462dd5cf54d6a92b",
+    "url": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full?format=csv&api-version=v1.0",
+    "rowsScanned": 8156374,
+    "sourceDate": "2026-12-09"
+  },
+  "euDevice": {
+    "MF_NAME": "Diagnostica Stago",
+    "MF_SRN": "FR-MF-000017089",
+    "TRADE_NAME": "sthemO DDi M",
+    "REFERENCE": "01234",
+    "PRIMARY_DI": "03607450012347",
+    "BASIC_UDI": "36074509DDI00054J",
+    "UDI_DI_DATA_ULID": "01HQ6CVMWDASBHJ62CBBWM60GE",
+    "VERSION_NUMBER": "1"
+  },
+  "noticeCopies": [
+    {
+      "bytes": 249701,
+      "sha256": "c46b13207e46219f7b3afc2522c0355d4b18ea5b0501cdfa7df8b0d8dc331415",
+      "jurisdiction": "NL",
+      "host": "IGJ",
+      "url": "https://www.igj.nl/site/binaries/site-content/collections/documents/fsn-2026/11/18/diagnostica-stago-sthemo-ddi-m/fame-2607-01052-diagnostica-stago-sthemo-ddi-m.pdf",
+      "printedDate": "2026-07-31",
+      "pdfPage": 1,
+      "actionReference": "RC-26-0038",
+      "reference": "01234",
+      "lot": "275386",
+      "printedDeviceIdentifier": "3607450012347",
+      "comparisonPrimaryDi": "03607450012347",
+      "manufactureDate": "2025-11-30",
+      "expiryDate": "2027-02-28"
+    },
+    {
+      "bytes": 551785,
+      "sha256": "f3380921cf6d9356da0926542aa704cda610d20f9f53b56ea96f15303412e3e5",
+      "jurisdiction": "DE",
+      "host": "BfArM",
+      "url": "https://www.bfarm.de/SharedDocs/Kundeninfos/DE/08/2026/35007-26_kundeninfo_de.pdf?__blob=publicationFile",
+      "printedDate": "2026-07-29",
+      "pdfPage": 1,
+      "actionReference": "RC-26-0038",
+      "reference": "01234",
+      "lot": "275386",
+      "printedDeviceIdentifier": "3607450012347",
+      "comparisonPrimaryDi": "03607450012347",
+      "manufactureDate": "2025-11-30",
+      "expiryDate": "2027-02-28"
+    }
+  ],
+  "manufacturerActions": 1,
+  "accessGudidExactLookup": {
+    "bytes": 49,
+    "sha256": "030abc0b5b000ae9acc529789df58b4add4ce7b8db490899146f6f5908e8892f",
+    "httpStatus": 404,
+    "primaryDi": "03607450012347",
+    "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=03607450012347"
+  },
+  "separateFdaRecord": {
+    "bytes": 42381,
+    "sha256": "9537b040b886203d572b9c7f5b7bbe3f61f1f67a656a292f6ee81bb5636fa64d",
+    "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=218462",
+    "recallNumber": "Z-1585-2026",
+    "reference": "00515",
+    "primaryDi": "03607450005158"
+  }
+}
