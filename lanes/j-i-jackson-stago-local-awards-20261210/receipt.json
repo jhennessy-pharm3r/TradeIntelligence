@@ -1,0 +1,120 @@
+{
+  "sourcePublisher": "Miami-Dade County",
+  "buyer": "Public Health Trust / Jackson Health System",
+  "vendorAsPrinted": "Diagnostica Stago, Inc.",
+  "checkedOn": "2026-12-10",
+  "sources": {
+    "2024": {
+      "url": "https://www.miamidade.gov/resources/strategic-procurement/small-business/documents/reports/boards/goods/2024-11-21.pdf",
+      "sha256": "0c554a878dce31dcdfb0bc218b9f93b77df62b412ddbb413c03ff53130fbc069",
+      "bytes": 2535052,
+      "pdfPage": 13,
+      "printedReportPage": 4
+    },
+    "2025": {
+      "url": "https://www.miamidade.gov/resources/small-business-development/documents/2025-09-18-gs-advisory-board-full-agenda-packet.pdf",
+      "sha256": "b2655d21a4c0f8b9eb5d1d5fcbfd539194a77bc1a3cb03dd61b64d58291ad1fa",
+      "bytes": 2436915,
+      "pdfPage": 21,
+      "printedReportPage": 5
+    }
+  },
+  "awards": [
+    {
+      "sourceYear": 2024,
+      "project": "GPO-24-22997-PR",
+      "sourceContract": "LB0891",
+      "poNumbersAsPrinted": [
+        "100883424"
+      ],
+      "contractValueUsd": 12241,
+      "dateCompletedAsPrinted": "8/13/2024",
+      "dateCompletedIso": "2024-08-13",
+      "termAsPrinted": "1 Year",
+      "department": "Core Lab",
+      "kind": "reagents",
+      "modelNamesAsPrinted": [],
+      "siteExplicitlyNamedInAward": "Jackson Main Medical Center"
+    },
+    {
+      "sourceYear": 2024,
+      "project": "GPO-24-23064-GP",
+      "sourceContract": "LB0891",
+      "poNumbersAsPrinted": [
+        "100780103"
+      ],
+      "contractValueUsd": 303168,
+      "dateCompletedAsPrinted": "8/26/2024",
+      "dateCompletedIso": "2024-08-26",
+      "termAsPrinted": "1 Year",
+      "department": "Core Lab",
+      "kind": "reagents",
+      "modelNamesAsPrinted": [],
+      "siteExplicitlyNamedInAward": null
+    },
+    {
+      "sourceYear": 2024,
+      "project": "GPO-24-24674-KYD",
+      "sourceContract": "LB0891",
+      "poNumbersAsPrinted": [
+        "100933606",
+        "300422334"
+      ],
+      "contractValueUsd": 43284,
+      "dateCompletedAsPrinted": "9/17/2024",
+      "dateCompletedIso": "2024-09-17",
+      "termAsPrinted": "1 Year",
+      "department": "Biomedical Engineering",
+      "kind": "service",
+      "modelNamesAsPrinted": [
+        "STAR MAX",
+        "STA Compact Max"
+      ],
+      "siteExplicitlyNamedInAward": null
+    },
+    {
+      "sourceYear": 2024,
+      "project": "GPO-24-24678-KYD",
+      "sourceContract": "LB0891",
+      "poNumbersAsPrinted": [
+        "400299863"
+      ],
+      "contractValueUsd": 17204,
+      "dateCompletedAsPrinted": "9/25/2024",
+      "dateCompletedIso": "2024-09-25",
+      "termAsPrinted": "1 Year",
+      "department": "Biomedical Engineering",
+      "kind": "service",
+      "modelNamesAsPrinted": [
+        "STAR MAX"
+      ],
+      "siteExplicitlyNamedInAward": null
+    },
+    {
+      "sourceYear": 2025,
+      "project": "GPO-25-23091-PR",
+      "sourceContract": "PC-LAB31",
+      "poNumbersAsPrinted": [
+        "103388790"
+      ],
+      "contractValueUsd": 212776,
+      "dateCompletedAsPrinted": "06-03-25",
+      "dateCompletedIso": "2025-06-03",
+      "termAsPrinted": "One Time",
+      "department": "Core Lab",
+      "kind": "reagents",
+      "modelNamesAsPrinted": [],
+      "siteExplicitlyNamedInAward": "Jackson Main Medical Center"
+    }
+  ],
+  "limits": {
+    "countUnit": "one award report row per distinct project number",
+    "dateField": "Date Completed",
+    "amountField": "Contract Value",
+    "confirmedInstrumentCount": null,
+    "confirmedPayment": null,
+    "confirmedDelivery": null,
+    "confirmedCurrentOperation": null,
+    "newCanonicalAdmissions": 0
+  }
+}
