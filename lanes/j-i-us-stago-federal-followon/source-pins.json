@@ -1,0 +1,33 @@
+{
+  "capturedOn": "2026-12-10",
+  "files": {
+    "parker.json": {
+      "bytes": 6806,
+      "sha256": "88280cf2aa56ad0125357f81d0ee16f4a6c23af84ffb0a622a709fd02f66da6c"
+    },
+    "parker.tx.json": {
+      "bytes": 1116,
+      "sha256": "d8a7a939566b98b07e28209821fb93fb7dca65774505da7f04ce7f20c9d10108"
+    },
+    "sam-va.json": {
+      "bytes": 2217,
+      "sha256": "926841aa313673ca753b1b5e54d1962f41a0e0b14f4e456b0f00a04778387cc8"
+    },
+    "va-bpa.json": {
+      "bytes": 6612,
+      "sha256": "42bcc61ab258e9bc18c5af7a222a3189764ab04705dab39464b091fd64bb3f66"
+    },
+    "va-bpa.tx.json": {
+      "bytes": 469,
+      "sha256": "308f88c66827a5e4384cbb47d40ff89f1babea582d30d55d8da9369d9d85ea92"
+    },
+    "va-call.json": {
+      "bytes": 6684,
+      "sha256": "ecc782528786051c4cd31a292e38cd5bff36534b293f0dbad2d8003efd345c6e"
+    },
+    "va-call.tx.json": {
+      "bytes": 471,
+      "sha256": "190e655daea2a6fcca2b27ae2a7a9fc14e074b6ae647e839253b963141115df3"
+    }
+  }
+}

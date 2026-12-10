@@ -37,3 +37,23 @@ test('funding, options, and performance geography stay different source fields',
   assert.equal(opts.obligationCents,5796380);
   assert.equal(opts.allOptionsCents,5796384);
 });
+
+test('Parker order and VA parent/call keep separate source-specific dollars and exact keys',()=>{
+  const rows=file('../src/organization-procurement/us-stago-federal-followon.json');
+  assert.equal(new Set([...v.awards,...rows].map(r=>r.id)).size,10);
+  const [parker,parent,call]=rows;
+  assert.equal(parker.id,'75H71226F80039');
+  assert.equal(parker.place,'Parker, AZ');
+  assert.equal(parker.obligationCents,2088516);
+  assert.equal(parker.actions[1].mod,'P00001');
+  assert.equal(parker.actions[1].cents,0);
+  assert.equal(parent.id,call.parent);
+  assert.equal(parent.kind,'BPA');
+  assert.equal(parent.place,null);
+  assert.equal(parent.obligationCents,0);
+  assert.equal(parent.allOptionsCents,21500000);
+  assert.equal(parent.samNotice.amountCents,14170860);
+  assert.equal(call.obligationCents,2834172);
+  assert.equal(call.place,call.recipientCity);
+  for(const r of rows)assert.equal(r.actions.reduce((n,x)=>n+x.cents,0),r.obligationCents);
+});

@@ -1,0 +1,91 @@
+[
+  {
+    "id": "75H71226F80039",
+    "parent": "36F79718D0351",
+    "kind": "DELIVERY ORDER",
+    "agency": "Department of Health and Human Services",
+    "office": "PHOENIX AREA INDIAN HEALTH SVC",
+    "scope": "PROVIDE COST-PER-REPORTABLE-RESULT COAGULATION ANALYZER, REAGENTS, SUPPLIES, MAINTENANCE, AND TECHNICAL SUPPORT FOR PARKER INDIAN HEALTH CENTER LABORATORY",
+    "signed": "2026-08-19",
+    "start": "2026-08-07",
+    "end": "2027-08-06",
+    "potentialEnd": "2027-08-07",
+    "obligationCents": 2088516,
+    "allOptionsCents": 2088516,
+    "place": "Parker, AZ",
+    "recipientCity": "Parsippany, NJ",
+    "actions": [
+      {
+        "mod": "0",
+        "date": "2026-08-19",
+        "type": null,
+        "cents": 2088516
+      },
+      {
+        "mod": "P00001",
+        "date": "2026-11-17",
+        "type": "SUPPLEMENTAL AGREEMENT FOR WORK WITHIN SCOPE",
+        "cents": 0
+      }
+    ],
+    "source": "https://www.usaspending.gov/award/CONT_AWD_75H71226F80039_7527_36F79718D0351_3600/",
+    "capturedOn": "2026-12-10"
+  },
+  {
+    "id": "36C25726A0032",
+    "parent": "36F79718D0351",
+    "kind": "BPA",
+    "agency": "Department of Veterans Affairs",
+    "office": "257-NETWORK CONTRACT OFFICE 17 (36C257)",
+    "scope": "COAGULATION COST-PER-REPORTABLE-RESULT (CPRR) BPA",
+    "signed": "2026-07-14",
+    "start": "2026-08-01",
+    "end": "2031-07-31",
+    "potentialEnd": null,
+    "obligationCents": 0,
+    "allOptionsCents": 21500000,
+    "place": null,
+    "recipientCity": "Parsippany, NJ",
+    "actions": [
+      {
+        "mod": "0",
+        "date": "2026-07-14",
+        "type": null,
+        "cents": 0
+      }
+    ],
+    "source": "https://www.usaspending.gov/award/CONT_IDV_36C25726A0032_3600/",
+    "capturedOn": "2026-12-10",
+    "samNotice": {
+      "solicitation": "36C25726Q0558",
+      "amountCents": 14170860,
+      "source": "https://sam.gov/workspace/contract/opp/46cf99766ee94a9aa39afbdd27fe81d8/view"
+    }
+  },
+  {
+    "id": "36C25726N0423",
+    "parent": "36C25726A0032",
+    "kind": "BPA CALL",
+    "agency": "Department of Veterans Affairs",
+    "office": "257-NETWORK CONTRACT OFFICE 17 (36C257)",
+    "scope": "COAGULATION COST-PER-REPORTABLE-RESULT (CPRR)",
+    "signed": "2026-07-14",
+    "start": "2026-08-01",
+    "end": "2027-07-31",
+    "potentialEnd": "2027-07-31",
+    "obligationCents": 2834172,
+    "allOptionsCents": 2834172,
+    "place": "Parsippany, NJ",
+    "recipientCity": "Parsippany, NJ",
+    "actions": [
+      {
+        "mod": "0",
+        "date": "2026-07-14",
+        "type": null,
+        "cents": 2834172
+      }
+    ],
+    "source": "https://www.usaspending.gov/award/CONT_AWD_36C25726N0423_3600_36C25726A0032_3600/",
+    "capturedOn": "2026-12-10"
+  }
+]
