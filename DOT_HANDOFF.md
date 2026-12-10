@@ -27,6 +27,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 [BioCytex insert-page audit #616](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/616) is retained on main (ad065cac, [Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48254160787)). Fifteen original fingerprints and 117 candidate page locators passed offline replay. No product, material composition or regulatory claim was admitted to the demo.
 
+[Historical Canadian and U.S. recall comparisons #675](docs/lanes/j-i-ca-us-historical-recall-reader-release-2026-12-10.md) are verified live. Two notices share 14 exact catalogue-and-lot pairs, and one later notice supports a product-only comparison.
+
 [Exact FDA archive decision links #673](docs/lanes/d-i-fda-archive-exact-release-2026-12-10.md) are verified live. Twenty-three existing historical decisions now link to the individual FDA pages; the cohort still contains 26 decisions.
 
 [Historical FDA analyzer references #671](docs/lanes/d-i-fda-legacy-analyzer-release-2026-12-10.md) are verified live. Product 360 keeps two dated FDA decisions separate from their named analyzer references.
