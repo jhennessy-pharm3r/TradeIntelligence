@@ -1,0 +1,39 @@
+[
+  {
+    "id": "K962674",
+    "device": "STA - VWF CONTROL [N]+[P] KIT",
+    "applicant": "American Bioproducts Co.",
+    "decisionDate": "1996-07-23",
+    "decisionUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K962674",
+    "summaryUrl": "https://www.accessdata.fda.gov/cdrh_docs/pdf/K962674.pdf#page=1",
+    "physicalPage": 1,
+    "analyzers": [
+      {
+        "id": "K942117",
+        "label": "STA AUTOMATED MULTI-PARAMETRIC ANALYZER",
+        "decisionUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K942117"
+      }
+    ]
+  },
+  {
+    "id": "K964718",
+    "device": "STA D-DI CALIBRATOR KIT",
+    "applicant": "American Bioproducts Co.",
+    "decisionDate": "1997-05-23",
+    "decisionUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K964718",
+    "summaryUrl": "https://www.accessdata.fda.gov/cdrh_docs/pdf/K964718.pdf#page=4",
+    "physicalPage": 4,
+    "analyzers": [
+      {
+        "id": "K942117",
+        "label": "STA AUTOMATED MULTI-PARAMETRIC ANALYZER",
+        "decisionUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K942117"
+      },
+      {
+        "id": "K961579",
+        "label": "STA COMPACT AUTOMATED MULTI-PARAMETRIC ANALYZER",
+        "decisionUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K961579"
+      }
+    ]
+  }
+]
