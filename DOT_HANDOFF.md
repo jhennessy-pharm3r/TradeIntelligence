@@ -27,6 +27,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 [BioCytex insert-page audit #616](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/616) is retained on main (ad065cac, [Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48254160787)). Fifteen original fingerprints and 117 candidate page locators passed offline replay. No product, material composition or regulatory claim was admitted to the demo.
 
+[Jackson Health System procurement records #686](docs/lanes/j-i-jackson-stago-awards-reader-release-2026-12-10.md) are verified live. Eleven report rows cover ten projects; differing values for the same project are not added.
+
 [Product 360 cross-country comparison shortcuts #685](docs/lanes/m-product-compare-shortcuts-release-2026-12-10.md) are verified live. Three links go to exact source sections with keyboard and Back focus.
 
 [Staclot Protein S lot 273074 source comparison #683](docs/lanes/j-i-staclot-273074-reader-release-2026-12-10.md) is verified live. Four regulator scopes keep the FDA aggregate and the two locally attributed non-import statements separate.

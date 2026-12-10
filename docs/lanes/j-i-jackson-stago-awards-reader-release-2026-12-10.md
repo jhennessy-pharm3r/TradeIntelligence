@@ -1,0 +1,8 @@
+# Jackson Health System Stago procurement records — verified public demo release
+
+[PR #686](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/686) surfaces original county records reviewed in #684 and #687. Organization shows 11 report observations across 10 project numbers. Four service rows name equipment and link to Product 360; seven reagent rows do not identify equipment. One service observation with two purchase-order references still has one value. Two different values for the same project remain separate and are not added. Older reports that omit date or PO fields are marked accordingly. The reports do not establish payment, fulfillment, current operations, an instrument purchase or a shipment.
+
+- Runtime `b57b706c7f6887b5f3a03354505670029aef95f6`; [exact main Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48641612019).
+- [Stage Pages](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48643662741), control `db95b1856c862958d8f0094089d82f3a44a07452`, manifest `7e5e951f887a0bf1ab415177c60122e77382e6f2ba8c1ceb0b75d5ec1fa41939`; six exact runtime assets and four real map views.
+- [Public Pages and browser Atlas](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48644850785), control `c5d0bf775609bff1a91640e35614f3491d9d75ec`; fresh HTTPS marker, root and six assets matched.
+- Independent desktop and mobile checks preserved distinct project count, both conflicting observations, service scope and negative controls. Sixty-four paired stage and live screenshots matched exactly. All 122 findings and public export bytes are unchanged.
