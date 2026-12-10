@@ -37,6 +37,7 @@ import {CagliariStagoAward} from './CagliariStagoAward';
 import {QuantraProductEvidence} from './QuantraQplusLot';
 import {AntiXaRecallComparison} from './AntiXaRecallComparison';
 import {FreeProteinSSafetyEvidence} from './FreeProteinSSafetyEvidence';
+import {CanadaStagoAnalyzerAward} from './organization-procurement/CanadaStagoAnalyzerAward';
 import {SthemoDdiMSafetyEvidence} from './SthemoDdiMSafetyEvidence';
 import {BrazilNotificationHistory} from './BrazilNotificationHistory';
 import {MalaysiaTcoagRegistrationScope} from './MalaysiaTcoagRegistrationScope';
@@ -391,6 +392,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
   const hasEvidenceSearch=route.q.trim().length>0;
   const canadaLicenceView=activeInvestigation?undefined:selectCanadaLicenceCohort(route);
   const procurementReaders=!activeInvestigation&&<>
+    <CanadaStagoAnalyzerAward route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>
     <ChileStagoAward route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>
     <KyjovServiceOrder route={route}/>
     <EudamedDeviceEvidence route={route}/>
