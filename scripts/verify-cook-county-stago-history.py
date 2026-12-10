@@ -86,7 +86,29 @@ def verify(folder):
     demand(sum(len(recorded[k] - reported[k]) for k in recorded) == 22, 'Other invoice memberships changed')
     dates = sorted(id[3][:10] for id in recorded)
     demand((dates[0], dates[-1]) == ('2018-10-25', '2023-03-14'), 'Check date range changed')
-    print('Five pinned PDFs; 222 rows / 166 invoice IDs / 27 PO IDs; 81 exact checks, including 11 shared checks.')
+    projection_path = Path(__file__).resolve().parents[1] / 'src/organization-procurement/cook-county-stago-history.json'
+    projection = json.loads(projection_path.read_text())
+    prior, later = projection['prior'], projection['later']
+    demand(prior['id'] == 'H18-25-043' and later['id'] == 'H23-25-117'
+           and prior['id'] != later['id'], 'Projection merges distinct contracts')
+    demand((prior['invoiceRows'], prior['invoiceIds'], prior['purchaseOrders']) ==
+           (len(invoices), len({r['invoice_num'] for r in invoices}), len({r['po_number'] for r in invoices})),
+           'Projection invoice counts changed')
+    demand((prior['matchingChecks'], prior['sharedChecks']) ==
+           (len(recorded), sum(reported[k] < recorded[k] for k in recorded)), 'Projection check counts changed')
+    demand((prior['firstMatchedCheck'], prior['lastMatchedCheck']) == (dates[0], dates[-1]),
+           'Projection check dates changed')
+    demand([r['rows'] for r in prior['accountingOffices']] == [143, 75, 4]
+           and prior['ceilingUsd'] == 1758084.28
+           and [r['amountUsd'] for r in prior['reportedBudgetRows']] == [882927.40, 870156.88],
+           'Projection office labels or reported values changed')
+    demand(later['exactInvoiceRows'] == 0 and later['requestNumber'] == 19
+           and later['requestedCeilingUsd'] == 900000 and later['boardMotionDate'] == '2023-09-29'
+           and later['requestedStart'] == '2023-06-01' and later['requestedEnd'] == '2026-05-31',
+           'Projection later request changed')
+    demand(all('totalPaid' not in field and 'checkAmount' not in field for field in prior),
+           'Projection introduces a payment amount unsupported by the invoice rows')
+    print('Five pinned PDFs; 222 rows / 166 invoice IDs / 27 PO IDs; 81 exact checks, including 11 shared checks; display validated.')
 
 
 if __name__ == '__main__':
