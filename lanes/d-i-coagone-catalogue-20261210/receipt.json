@@ -1,0 +1,113 @@
+{
+  "observedOnUtc": "2026-12-10",
+  "publicCatalogueNotes": {
+    "canada2022": {
+      "url": "https://webca.stago.com/sites/stago_ca/files/2022-12/Catalogue-Stago-English-2022.pdf",
+      "bytes": 5502508,
+      "sha256": "9a103e45b37912340b8ecdb8a9b4d1eb54ff6bb6818ab53dc96f64265eaf0965",
+      "pdfPage": 24,
+      "printedPairs": [
+        [
+          "86765",
+          "Coag.One server license"
+        ],
+        [
+          "86785",
+          "Stago Instrument connection license"
+        ],
+        [
+          "86775",
+          "SCE upgrade to Coag.One server license"
+        ],
+        [
+          "89465",
+          "Connect.One Gateway kit"
+        ]
+      ]
+    },
+    "global2024": {
+      "url": "https://www.stago.com/sites/default/files/2024-06/Stago-catalogue-2024-English-version.pdf",
+      "bytes": 5473321,
+      "sha256": "e498639526bd79ea5fd3285b030ea8353657f8764cccc21af951102f96756953",
+      "pdfPage": 24,
+      "printedPairs": [
+        [
+          "86765",
+          "Coag.One server license"
+        ],
+        [
+          "86785",
+          "Stago Instrument connection license"
+        ],
+        [
+          "86775",
+          "SCE upgrade to Coag.One server license"
+        ],
+        [
+          "89465",
+          "Connect.One Gateway kit"
+        ]
+      ]
+    },
+    "us2024": {
+      "url": "https://www.stago-us.com/sites/stago_us/files/2024-04/US_Product_Catalog.pdf",
+      "bytes": 15445983,
+      "sha256": "6b2079265ebff5ceaef6741ab74faf0dfe61de5500335997db29673dbbd70126",
+      "pdfPage": 19,
+      "printedPairs": [
+        [
+          "86765",
+          "Coag.One server license"
+        ],
+        [
+          "86785",
+          "Stago Instrument connection license"
+        ],
+        [
+          "86780",
+          "Coag.One server license Workcell"
+        ],
+        [
+          "87735",
+          "Connect.One Gateway kit"
+        ]
+      ]
+    },
+    "us2025": {
+      "url": "https://www.stago-us.com/sites/stago_us/files/2025-03/2025%20DSI%20Product%20Catalog%20-%20NA_PROM_24_0112.pdf",
+      "bytes": 14511099,
+      "sha256": "6b434f5e9ada1a7a95243ae4ad00962a1ac7168a90a6a279c4d4416ff8d0478b",
+      "pdfPage": 17,
+      "printedPairs": [
+        [
+          "86765",
+          "Coag.One server license"
+        ],
+        [
+          "86785",
+          "Stago Instrument connection license"
+        ],
+        [
+          "87735",
+          "Connect.One Gateway kit"
+        ]
+      ]
+    }
+  },
+  "publicLabelerRecords": {
+    "03607450000047": {
+      "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=03607450000047",
+      "bytes": 2697,
+      "sha256": "1fa75632a14f7be3b3997e4bbecbda196d68a9e2a7ffeeb005aa0a835a7ee674",
+      "versionModelNumber": "V8",
+      "publishedRecordDate": "2022-12-19"
+    },
+    "03607450867657": {
+      "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=03607450867657",
+      "bytes": 2697,
+      "sha256": "cf78c5567183327fe3ac6b3b5ccff904a7d6c64ed91390c96d07f0a1a1ae264c",
+      "versionModelNumber": "V7",
+      "publishedRecordDate": "2022-12-19"
+    }
+  }
+}
