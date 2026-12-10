@@ -1,0 +1,45 @@
+{
+  "buyer": "Cook County Health",
+  "prior": {
+    "id": "H18-25-043",
+    "sellerAsNamed": "DIAGNOSTICA STAGO",
+    "retrospectiveBoardDate": "2018-05-25",
+    "ceilingUsd": 1758084.28,
+    "termStart": "2018-06-01",
+    "termEnd": "2023-05-31",
+    "reportedBudgetRows": [
+      {"amountUsd": 882927.40, "start": "2018-06-01", "scope": "BPA portion; GBPA 77000033209"},
+      {"amountUsd": 870156.88, "start": "2020-06-01", "scope": "Rental and service covering four analyzers; models not named"}
+    ],
+    "invoiceRows": 222,
+    "invoiceIds": 166,
+    "purchaseOrders": 27,
+    "matchingChecks": 81,
+    "sharedChecks": 11,
+    "firstMatchedCheck": "2018-10-25",
+    "lastMatchedCheck": "2023-03-14",
+    "accountingOffices": [
+      {"label": "Stroger Hospital", "rows": 143},
+      {"label": "Provident Hospital", "rows": 75},
+      {"label": "Cermak Health Services", "rows": 4}
+    ],
+    "budgetSource": "https://www.cookcountyil.gov/sites/g/files/ywwepo161/files/service/mid-year-review.pdf#page=95",
+    "invoiceSource": "https://datacatalog.cookcountyil.gov/resource/exta-e29u.json?contract_number=H18-25-043",
+    "exampleCheckSource": "https://datacatalog.cookcountyil.gov/resource/4h27-5s9x.json?check_number=1842970"
+  },
+  "later": {
+    "id": "H23-25-117",
+    "sellerAsNamed": "Diagnostica Stago, Inc.",
+    "boardMotionDate": "2023-09-29",
+    "requestNumber": 19,
+    "requestedCeilingUsd": 900000,
+    "requestedStart": "2023-06-01",
+    "requestedEnd": "2026-05-31",
+    "hospitalScope": ["Stroger Hospital", "Provident Hospital"],
+    "exactInvoiceRows": 0,
+    "requestSource": "https://cookcountyhealth.org/wp-content/uploads/Item-IVA-Contracts-and-Procurement-Items-09-14-23.pdf#page=22",
+    "minutesSource": "https://cookcountyhealth.org/wp-content/uploads/09-29-23-Board-Scan-Minutes.pdf#page=2",
+    "complianceSource": "https://cookcountyhealth.org/wp-content/uploads/02-15-24-Finance-Scan-Minutes-1.pdf#page=120",
+    "invoiceSource": "https://datacatalog.cookcountyil.gov/resource/exta-e29u.json?contract_number=H23-25-117"
+  }
+}
