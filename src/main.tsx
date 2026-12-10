@@ -48,6 +48,7 @@ import {DestinyMaxNameOverlap} from './DestinyMaxNameOverlap';
 import {EvidenceExport} from './EvidenceExport';
 import {catalogueLabel} from './catalogue-policy';
 import {CatalogueSourceReader} from './CatalogueSourceReader';
+import {CoagOneCatalogueComparison,isCoagOneServerRecord} from './CoagOneCatalogueComparison';
 import {OrganizationStructure,FunctionalRoleDetails} from './OrganizationStructure';
 import {PakistanReportedRoles} from './PakistanReportedRoles';
 import {FrSireneEstablishments} from './FrSireneEstablishments';
@@ -537,6 +538,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
                 ?'The version/model field is not a catalogue reference. This record does not establish a match to another product, variant or market.'
                 :'A catalogue number can identify multiple DI records. These are not duplicated or combined across models.'}</p>
               <p>Uses public NLM (NIH/HHS) AccessGUDID data. NLM is not responsible for, and does not endorse, this application. <a href="https://accessgudid.nlm.nih.gov/terms" target="_blank" rel="noreferrer">AccessGUDID reuse terms (new tab)</a></p>
+              {route.page==='products'&&isCoagOneServerRecord(detail.id)&&<CoagOneCatalogueComparison/>}
             </section>}{detail.udiScope&&detail.udiScope.catalogNumber!==null&&<UdiLabelerScreen/>}{detail.roleProfile&&<FunctionalRoleDetails claim={detail} affiliationLink={affiliation?relatedLink(affiliation):undefined} asOf={release.asOf}/>}
             {site&&<div><h4>Documented manufacturing site</h4><p>{site.finding}</p>{relatedLink(site)}</div>}{detail.relatedKey&&<div><h4>{detail.udiScope?'Same catalogue number in AccessGUDID':'Same catalogue reference'}: {detail.relatedKey}</h4><ul>{release.claims.filter(c=>c.relatedKey===detail.relatedKey&&c.id!==detail.id&&(!detail.udiScope||!!c.udiScope)).map(c=><li key={c.id}>{relatedLink(c)}</li>)}</ul><p>Related records preserve your filters when they match. Links marked outside your filters switch to the relevant reference and scope.</p></div>}</article>}
             {route.record&&!detail&&!facilityRecord&&<div role="status" className="notice">This evidence record is unavailable in the current view. <a href={layoutLink(route.page)}>Clear record selection</a></div>}
