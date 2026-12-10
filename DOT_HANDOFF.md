@@ -27,6 +27,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 [BioCytex insert-page audit #616](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/616) is retained on main (ad065cac, [Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48254160787)). Fifteen original fingerprints and 117 candidate page locators passed offline replay. No product, material composition or regulatory claim was admitted to the demo.
 
+[Additional EU identity checks #653](docs/lanes/d-i-eudamed-supplemental-readers-release-2026-12-10.md) are verified live. Three STA Satellite records and two Artéion source rows are available in Product 360 without changing the original four-comparison coverage summary.
+
 [EU comparison coverage #650](docs/lanes/d-i-eudamed-comparison-coverage-release-2026-12-10.md) is verified live. The four comparisons show 50 rows for 42 device IDs from 294 rows across three exact manufacturer IDs; 244 rows remain outside these comparisons.
 
 [Product 360 EU comparison shortcuts #649](docs/lanes/d-i-eudamed-comparison-shortcuts-release-2026-12-10.md) are verified live. Four named links open existing reviewed evidence without requiring users to know a device identifier.
