@@ -1,0 +1,177 @@
+{
+  "scope": "FDA dated decision and related-analyzer identity metadata only. No applicant contacts, current catalogue/holder inference, formulation, procedures, shipments or runtime admissions.",
+  "archives": {
+    "pmn96cur": {
+      "bytes": 6970957,
+      "sha256": "8cc8b09015a15938b691ed355b5945151b84cac20c2717928be76c66628a4c8f",
+      "publisherUrl": "https://www.accessdata.fda.gov/premarket/ftparea/pmn96cur.zip",
+      "publishedLastModified": "2026-12-07T10:14:53Z",
+      "recordCount": 101477,
+      "member": {
+        "filename": "pmn96cur.txt",
+        "bytes": 20781438,
+        "crc32": "0b3d305b"
+      }
+    },
+    "pmnlstmn": {
+      "bytes": 28358,
+      "sha256": "8612446eaa68630a92711c3e83365f3ee72d7ab03946cd04f1701379e217bfe1",
+      "publisherUrl": "https://www.accessdata.fda.gov/premarket/ftparea/pmnlstmn.zip",
+      "publishedLastModified": "2026-12-07T10:14:53Z",
+      "recordCount": 329,
+      "member": {
+        "filename": "pmnlstmn.txt",
+        "bytes": 75617,
+        "crc32": "88a81077"
+      }
+    }
+  },
+  "k263879RecentArchiveCrossCheck": {
+    "archiveRecord": 84374,
+    "latestMonthRecord": 321,
+    "sameExactDecisionFields": true,
+    "countsAsAdditionalDecision": false
+  },
+  "manufacturerFormerNameWitness": {
+    "bytes": 153372,
+    "sha256": "6b1b021728213f996d890cbded48eda9c683f67f03cef350b2e0b8ab7c8b94b8",
+    "publisherUrl": "https://www.accessdata.fda.gov/cdrh_docs/pdf5/K051054.pdf",
+    "physicalPage": 1,
+    "interpretation": "One applicant filing identifies Diagnostica Stago under the former American Bioproducts name; this does not attribute all American Bioproducts products to the present group."
+  },
+  "exactLegacyRelatedAnalyzerEvidence": [
+    {
+      "decision": "K962674",
+      "source": {
+        "bytes": 32436,
+        "sha256": "81450c36350131dfc950440e5c0cb6407442e23f20b92ec55fc7989887cb752c",
+        "publisherUrl": "https://www.accessdata.fda.gov/cdrh_docs/pdf/K962674.pdf",
+        "physicalPage": 1
+      },
+      "namedAnalyzerApplications": [
+        "K942117"
+      ],
+      "admissionScope": "dated historical FDA record and applicant-reported analyzer reference only"
+    },
+    {
+      "decision": "K964718",
+      "source": {
+        "bytes": 149469,
+        "sha256": "46f401d34e444be6409b3da36a444b21210de3b08ee996532fa577e94fc69c97",
+        "publisherUrl": "https://www.accessdata.fda.gov/cdrh_docs/pdf/K964718.pdf",
+        "physicalPage": 4,
+        "decisionLetterPhysicalPage": 2
+      },
+      "namedAnalyzerApplications": [
+        "K942117",
+        "K961579"
+      ],
+      "admissionScope": "dated historical FDA record and applicant-reported analyzer references only"
+    }
+  ],
+  "held": {
+    "K955040": {
+      "publishedFdaDecision": true,
+      "exactStagoProductRelationship": "unverified",
+      "includeInStagoProductTotals": false,
+      "summaryIndexed": false
+    }
+  },
+  "decisionsAndAnalyzerReferences": {
+    "K942117": {
+      "decisionPage": {
+        "bytes": 38405,
+        "sha256": "c99e3cafe5db974d85a6e1681af4c02659c5f4bb383b4f796dc7b8662775694f",
+        "publisherUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K942117"
+      },
+      "decision": {
+        "510(k) Number": "K942117",
+        "Device Name": "STA AUTOMATED MULTI-PARAMETRIC ANALYZER",
+        "Applicant": "American Bioproducts Co.",
+        "Classification Product Code": "GKP",
+        "Date Received": "1994-05-03",
+        "Decision Date": "1995-02-01",
+        "Decision": "Substantially Equivalent (SESE)",
+        "Type": "Traditional"
+      },
+      "latestArchiveLogicalRecord": null,
+      "summaryIndexed": false
+    },
+    "K955040": {
+      "decisionPage": {
+        "bytes": 38365,
+        "sha256": "f61d83cab548f72e97186d85f815b3c95b6e848e15a91054417f9fc9a1d37965",
+        "publisherUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K955040"
+      },
+      "decision": {
+        "510(k) Number": "K955040",
+        "Device Name": "AT-III CONTROL PLASMA KIT",
+        "Applicant": "American Bioproducts Co.",
+        "Classification Product Code": "GGC",
+        "Date Received": "1995-11-03",
+        "Decision Date": "1996-01-31",
+        "Decision": "Substantially Equivalent (SESE)",
+        "Type": "Traditional"
+      },
+      "latestArchiveLogicalRecord": 85396,
+      "summaryIndexed": false
+    },
+    "K961579": {
+      "decisionPage": {
+        "bytes": 38966,
+        "sha256": "cd58ab43b913f24d56dbac89dd9016e155b8780a14ebe6d349e88627b1099a60",
+        "publisherUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K961579"
+      },
+      "decision": {
+        "510(k) Number": "K961579",
+        "Device Name": "STA COMPACT AUTOMATED MULTI-PARAMETRIC ANALYZER",
+        "Applicant": "American Bioproducts Co.",
+        "Classification Product Code": "GKP",
+        "Date Received": "1996-04-24",
+        "Decision Date": "1996-07-10",
+        "Decision": "Substantially Equivalent (SESE)",
+        "Type": "Traditional"
+      },
+      "latestArchiveLogicalRecord": 87312,
+      "summaryIndexed": true
+    },
+    "K962674": {
+      "decisionPage": {
+        "bytes": 38659,
+        "sha256": "81d439de94791035e2233942cab04d9c09eef28af79bb014c303b55b9c45537d",
+        "publisherUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K962674"
+      },
+      "decision": {
+        "510(k) Number": "K962674",
+        "Device Name": "STA - VWF CONTROL [N]+[P] KIT",
+        "Applicant": "American Bioproducts Co.",
+        "Classification Product Code": "GGN",
+        "Date Received": "1996-07-09",
+        "Decision Date": "1996-07-23",
+        "Decision": "Substantially Equivalent (SESE)",
+        "Type": "Traditional"
+      },
+      "latestArchiveLogicalRecord": 88197,
+      "summaryIndexed": true
+    },
+    "K964718": {
+      "decisionPage": {
+        "bytes": 38729,
+        "sha256": "3a25a676addcf6abf743ec2af44ffd65086f63ada422f00e5d52d35ff0c42223",
+        "publisherUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K964718"
+      },
+      "decision": {
+        "510(k) Number": "K964718",
+        "Device Name": "STA D-DI CALIBRATOR KIT",
+        "Applicant": "American Bioproducts Co.",
+        "Classification Product Code": "DAP",
+        "Date Received": "1996-11-25",
+        "Decision Date": "1997-05-23",
+        "Decision": "Substantially Equivalent (SESE)",
+        "Type": "Traditional"
+      },
+      "latestArchiveLogicalRecord": 89885,
+      "summaryIndexed": true
+    }
+  }
+}
