@@ -1,0 +1,53 @@
+{
+  "checkedOn": "2026-12-10",
+  "companyNumber": "05335357",
+  "companyName": "DIAGNOSTICA STAGO UK LTD",
+  "register": {
+    "activePersons": 0,
+    "activeStatements": 1,
+    "statementRelevantDate": "2026-04-28"
+  },
+  "filings": [
+    {
+      "code": "PSC08",
+      "received": "2026-07-16",
+      "effectiveDateAsFiled": "2026-04-28",
+      "pdfPage": 1,
+      "boundedKind": "company-declaration-no-registrable-psc-or-rle"
+    },
+    {
+      "code": "PSC07",
+      "received": "2026-07-16",
+      "effectiveDateAsFiled": "2026-04-28",
+      "confirmedOnForm": "2026-04-28",
+      "pdfPage": 1,
+      "boundedKind": "previous-person-ceased-psc"
+    }
+  ],
+  "sources": [
+    {
+      "file": "register.html",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/05335357/persons-with-significant-control",
+      "bytes": 39363,
+      "sha256": "b9963ed386c98ba9a3f04632dd08899de797fc21fd6102ce587375ff7c00ad39"
+    },
+    {
+      "file": "index.html",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/05335357/filing-history?page=1",
+      "bytes": 65804,
+      "sha256": "4feedd71884dc5f7946e381b45758c4b7e542e33691193488fa39439696cf5d9"
+    },
+    {
+      "file": "statement.pdf",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/05335357/filing-history/MzUzMzExNjMyM2FkaXF6a2N4/document",
+      "bytes": 17320,
+      "sha256": "d8216498add787d83d4286a6ee03ecc99f83696c6b89a6c207fc093611189295"
+    },
+    {
+      "file": "cessation.pdf",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/05335357/filing-history/MzUzMzExNjMxMGFkaXF6a2N4/document",
+      "bytes": 14425,
+      "sha256": "072302e049e6e2df67875963a9f62eb7d299dd9186a2a525b69179f71567bda2"
+    }
+  ]
+}
