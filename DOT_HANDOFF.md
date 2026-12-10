@@ -27,6 +27,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 [BioCytex insert-page audit #616](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/616) is retained on main (ad065cac, [Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48254160787)). Fifteen original fingerprints and 117 candidate page locators passed offline replay. No product, material composition or regulatory claim was admitted to the demo.
 
+[Coag.One catalogue and device identifiers #644](docs/lanes/d-i-coagone-catalogue-comparison-release-2026-12-10.md) are verified live. Two gateway references stay separate from server licence 86765 and its distinct V7 and V8 identifier records.
+
 [CAT software and system references #643](docs/lanes/d-i-cat-catalogue-comparison-release-2026-12-10.md) are verified live. Catalogue REF 86191 is shown as software, separate from CAT systems, operator training and ST Genesia.
 
 [Eight historical FDA identifier checks #642](docs/lanes/g-fda-name-review-registry-release-2026-12-10.md) are verified live. No exact device registration/listing hits; all eight historical identities remain unresolved and outside trade totals.

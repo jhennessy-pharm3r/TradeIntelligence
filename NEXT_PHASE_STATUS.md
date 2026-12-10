@@ -2,6 +2,7 @@
 
 ## December 9 UTC — Current public demo and release queue
 
+- [Coag.One catalogue and device identifiers #644](docs/lanes/d-i-coagone-catalogue-comparison-release-2026-12-10.md) are verified live. Two gateway references stay separate from server licence 86765 and its distinct V7 and V8 identifier records.
 - [CAT software and system references #643](docs/lanes/d-i-cat-catalogue-comparison-release-2026-12-10.md) are verified live. Catalogue REF 86191 is shown as software, separate from CAT systems, operator training and ST Genesia.
 - [Eight historical FDA identifier checks #642](docs/lanes/g-fda-name-review-registry-release-2026-12-10.md) are verified live. No exact device registration/listing hits; all eight historical identities remain unresolved and outside trade totals.
 - [Maastricht and Jolimont QPlus studies #641](docs/lanes/j-i-benelux-quantra-studies-release-2026-12-10.md) are verified live. Two historical research records are separate from procurement, installation, and current use.
