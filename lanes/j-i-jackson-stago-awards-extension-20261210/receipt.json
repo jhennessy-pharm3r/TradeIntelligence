@@ -1,0 +1,166 @@
+{
+  "checkedOn": "2026-12-10",
+  "publisher": "Miami-Dade County",
+  "baselineReceiptSha256": "54bc4e3bbfc57042cc09bc8dc0efad50dce5a937c8515cef79dc2861b71f3b8d",
+  "sources": {
+    "2023-07-23": {
+      "url": "https://www.miamidade.gov/resources/strategic-procurement/small-business/documents/reports/boards/goods/2023-07-23.pdf",
+      "sha256": "cdef6ac160d59067bc687bb30b2f9c658fc241ac83f460760c493a570f674b7a",
+      "bytes": 2822178,
+      "pdfPage": 32,
+      "printedReportPage": 3,
+      "reportPeriod": "April 1 - May 31, 2023"
+    },
+    "2023-11-16": {
+      "url": "https://www.miamidade.gov/resources/strategic-procurement/small-business/documents/reports/boards/goods/2023-11-16.pdf",
+      "sha256": "d0988057a24ef844aeb1e7c2c796cbd70a8dd7a3d306947a669885bd7c835f42",
+      "bytes": 2684640,
+      "pdfPage": 58,
+      "printedReportPage": 3,
+      "reportPeriod": "August 1 - September 30, 2023"
+    },
+    "2024-01-18": {
+      "url": "https://www.miamidade.gov/resources/strategic-procurement/small-business/documents/reports/boards/goods/2024-01-18.pdf",
+      "sha256": "b8915d73105841c86189d61e462620d6b1adb68170aa2132135ea439fc9203d3",
+      "bytes": 1935144,
+      "pdfPage": 64,
+      "printedReportPage": 5,
+      "reportPeriod": "October 1 - November 30, 2023"
+    },
+    "2024-09-19": {
+      "url": "https://www.miamidade.gov/resources/strategic-procurement/small-business/documents/reports/boards/goods/2024-09-19.pdf",
+      "sha256": "44f202168f1ace3832c82bc87548d00912ce7c19818696efdf2c6df3ca87fafc",
+      "bytes": 2074166,
+      "pdfPage": 13,
+      "printedReportPage": 3,
+      "reportPeriod": "June 1 - July 31, 2024"
+    },
+    "2025-05-15": {
+      "url": "https://www.miamidade.gov/resources/strategic-procurement/small-business/documents/2025-05-15-gs-advisory-board-full-agenda-packet.pdf",
+      "sha256": "0b89d693d443fb1a3c864ec46d002a9cbf7c56c79f5caca98505692dcded9f2c",
+      "bytes": 3934223,
+      "pdfPage": 26,
+      "printedReportPage": 4,
+      "reportPeriod": "February 1 - March 31, 2025"
+    }
+  },
+  "additionalObservations": [
+    {
+      "reportKey": "2023-07-23",
+      "project": "GPO-23-22822-PR",
+      "sourceContract": "LC25607",
+      "poNumbersAsPrinted": [],
+      "dateCompletedAsPrinted": null,
+      "dateCompletedIso": null,
+      "contractValueUsd": 22264,
+      "termAsPrinted": "1 Year",
+      "department": "JWMC Operating Room",
+      "kind": "service",
+      "modelNamesAsPrinted": [
+        "STA Compact MAX"
+      ],
+      "siteExplicitlyNamedInAward": null
+    },
+    {
+      "reportKey": "2023-11-16",
+      "project": "GPO-23-21949-RJ",
+      "sourceContract": "LC25607",
+      "poNumbersAsPrinted": [],
+      "dateCompletedAsPrinted": null,
+      "dateCompletedIso": null,
+      "contractValueUsd": 123623,
+      "termAsPrinted": "1 Year",
+      "department": "JSMC Laboratory",
+      "kind": "reagents",
+      "modelNamesAsPrinted": [],
+      "siteExplicitlyNamedInAward": null
+    },
+    {
+      "reportKey": "2024-01-18",
+      "project": "GPO-23-23962-SB",
+      "sourceContract": "LB0891",
+      "poNumbersAsPrinted": [
+        "200305732"
+      ],
+      "dateCompletedAsPrinted": "11/13/2023",
+      "dateCompletedIso": "2023-11-13",
+      "contractValueUsd": 17204,
+      "termAsPrinted": "5 Years",
+      "department": "Biomedical Engineering",
+      "kind": "service",
+      "modelNamesAsPrinted": [
+        "STA Compact Max"
+      ],
+      "siteExplicitlyNamedInAward": null
+    },
+    {
+      "reportKey": "2024-09-19",
+      "project": "GPO-24-22981-PR",
+      "sourceContract": "LB0891",
+      "poNumbersAsPrinted": [
+        "400266744"
+      ],
+      "dateCompletedAsPrinted": "7/1/2024",
+      "dateCompletedIso": "2024-07-01",
+      "contractValueUsd": 80676,
+      "termAsPrinted": "1 Year",
+      "department": "JWMC Laboratory Dept.",
+      "kind": "reagents",
+      "modelNamesAsPrinted": [],
+      "siteExplicitlyNamedInAward": "Jackson West Medical Center"
+    },
+    {
+      "reportKey": "2024-09-19",
+      "project": "GPO-24-23064-GP",
+      "sourceContract": "LC25607",
+      "poNumbersAsPrinted": [
+        "100871003"
+      ],
+      "dateCompletedAsPrinted": "7/31/2024",
+      "dateCompletedIso": "2024-07-31",
+      "contractValueUsd": 176475,
+      "termAsPrinted": "1 Year",
+      "department": "Core Lab",
+      "kind": "reagents",
+      "modelNamesAsPrinted": [],
+      "siteExplicitlyNamedInAward": null
+    },
+    {
+      "reportKey": "2025-05-15",
+      "project": "GPO-25-23056-PR",
+      "sourceContract": "LB0891",
+      "poNumbersAsPrinted": [
+        "102050330"
+      ],
+      "dateCompletedAsPrinted": "02-18-25",
+      "dateCompletedIso": "2025-02-18",
+      "contractValueUsd": 10956,
+      "termAsPrinted": "One Time",
+      "department": "Core Lab",
+      "kind": "reagents",
+      "modelNamesAsPrinted": [],
+      "siteExplicitlyNamedInAward": "Jackson Main Medical Center"
+    }
+  ],
+  "reusedProject": {
+    "project": "GPO-24-23064-GP",
+    "baselineReportKey": "2024-11-21",
+    "additionalReportKey": "2024-09-19",
+    "differentFields": [
+      "sourceContract",
+      "poNumbersAsPrinted",
+      "dateCompletedAsPrinted",
+      "contractValueUsd"
+    ],
+    "replacementOrAdditivityProved": false
+  },
+  "reconciled": {
+    "totalReportRows": 11,
+    "distinctProjectKeys": 10,
+    "serviceReportRows": 4,
+    "reagentReportRows": 7,
+    "duplicateProjectKeys": 1,
+    "nullDateOrPoRows": 2,
+    "newCanonicalAdmissions": 0
+  }
+}
