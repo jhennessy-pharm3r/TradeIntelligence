@@ -6,9 +6,9 @@ import yavapai from '../lanes/j-us-yavapai-qplus-use-20261209/narrow-receipt.jso
 const select=hash=>selectQuantraLabEvidence(parseRoute(hash));
 test('Quantra lab evidence keeps scopes, reported use, completed studies and withdrawal distinct',()=>{
  const all=select('#/products?q=Quantra');
- assert.equal(all.length,12);
- assert.deepEqual(all.map(row=>row.kind),['scope','scope','scope','reported-use','withdrawn-study','published-study','published-study','published-study','scope','reported-program','published-study','published-study']);
- assert.equal(new Set(all.map(row=>row.id)).size,12);
+ assert.equal(all.length,14);
+ assert.deepEqual(all.map(row=>row.kind),['scope','scope','scope','reported-use','withdrawn-study','published-study','published-study','published-study','scope','reported-program','published-study','published-study','published-study','published-study']);
+ assert.equal(new Set(all.map(row=>row.id)).size,14);
  assert.equal(select('#/products?q=Quantra&country=FR').length,6);
  assert.equal(select('#/products?q=Quantra&country=EE')[0].kind,'reported-use');
  assert.equal(select('#/products?q=Quantra&country=GB')[0].kind,'withdrawn-study');
@@ -21,7 +21,7 @@ test('Quantra lab evidence keeps scopes, reported use, completed studies and wit
  const us=select('#/products?q=QPlus&country=US');
  assert.deepEqual(ch.map(x=>x.id),['ch-nct04210830']);
  assert.deepEqual(us.map(x=>x.id),['us-nct03152461','us-nct05501730']);
- assert.equal(select('#/products?q=QPlus').length,6);
+ assert.equal(select('#/products?q=QPlus').length,8);
  assert.equal(select('#/products?q=QStat&country=CH').length,0);
  assert.equal(select('#/products?q=KT-0010&country=CH').length,0);
  assert.match(ch[0].observation,/at no charge/);
@@ -76,4 +76,15 @@ test('Dokkyo supports single historical QPlus research without inferring recall 
  assert.equal(rows[0].sources[1].url,'https://dept.dokkyomed.ac.jp/dep-k/shien/research/files/committee/202309record.pdf#page=12');
  for(const q of ['3000000028','jRCT1032220207','KT-0010','KT-0022'])assert.deepEqual(select('#/products?country=JP&q='+q),[]);
  assert.deepEqual(select('#/products?country=FR&q=39755469'),[]);
+});
+
+test('two Benelux studies are independently scoped by PMID, site and country',()=>{
+ const nl=select('#/products?q=39256077&country=NL');
+ const be=select('#/products?q=41452040&country=BE');
+ assert.deepEqual(nl.map(x=>x.id),['nl-maastricht-qplus-pmid-39256077']);
+ assert.deepEqual(be.map(x=>x.id),['be-jolimont-qplus-pmid-41452040']);
+ assert.match(nl[0].observation,/100 samples analyzed by both methods/);
+ assert.match(be[0].observation,/January to June 2024/);
+ assert.deepEqual(be[0].dates.map(x=>x.value),['2024-01','2024-06','2025-12-26']);
+ for(const hash of ['#/products?q=39256077&country=BE','#/products?q=41452040&country=NL','#/products?q=39256077&country=NL&record=unknown'])assert.deepEqual(select(hash),[]);
 });

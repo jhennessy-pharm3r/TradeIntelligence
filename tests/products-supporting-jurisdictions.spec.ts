@@ -10,7 +10,7 @@ test('Products jurisdiction filter opens the Canada source companion and other s
   const filter=page.getByLabel('Evidence jurisdiction');
   await page.goto('/#/products?q=STA');
   const choices=filter.locator('optgroup[label="Supporting product records"] option');
-  await expect(choices).toHaveText(['Argentina','Australia','Brazil','Switzerland','Chile','Colombia','Czechia','Estonia','Spain','United Kingdom','Italy','Japan','Malaysia','Netherlands','New Zealand','Romania','Taiwan']);
+  await expect(choices).toHaveText(['Argentina','Australia','Belgium','Brazil','Switzerland','Chile','Colombia','Czechia','Estonia','Spain','United Kingdom','Italy','Japan','Malaysia','Netherlands','New Zealand','Romania','Taiwan']);
   await expect(filter.locator('option[value=AR]')).toHaveCount(1);
   await expect(filter.locator('option[value=CA]')).toHaveCount(1);
   await expect(filter.locator('option[value=ES]')).toHaveCount(1);
@@ -38,6 +38,16 @@ test('Products jurisdiction filter opens the Canada source companion and other s
   await expect(page).toHaveURL(/q=T1202&country=MY$/);
   await expect(page.getByLabel('Search published evidence')).toHaveValue('T1202');
   await expect(page.getByRole('region',{name:'Tcoag registration scope in Malaysia'})).toContainText('T1202 is not listed in this family entry');
+  await page.goBack();
+  await expect(filter).toHaveValue('');
+  await page.goto('/#/products?q=41452040');
+  await expect(choices.filter({hasText:/^Belgium$/})).toHaveCount(1);
+  await filter.selectOption('BE');
+  await expect(page).toHaveURL(/q=41452040&country=BE$/);
+  await expect(page.getByLabel('Search published evidence')).toHaveValue('41452040');
+  const studies=page.getByRole('region',{name:'Quantra laboratory and study evidence',exact:true});
+  await expect(studies.getByRole('article')).toHaveCount(1);
+  await expect(studies).toContainText('Jolimont Hospital QPlus study');
   await page.goBack();
   await expect(filter).toHaveValue('');
   await page.goto('/#/evidence');

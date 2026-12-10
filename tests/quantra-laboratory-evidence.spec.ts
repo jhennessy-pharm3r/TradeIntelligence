@@ -9,9 +9,9 @@ for(const width of [320,1440])test('Quantra supporting records stay distinct and
  });
  const panel=page.getByRole('region',{name:'Quantra laboratory and study evidence',exact:true});
  await page.goto('/#/products?q=Quantra');
- await expect(panel.getByRole('article')).toHaveCount(12);
+ await expect(panel.getByRole('article')).toHaveCount(14);
  const jurisdiction=page.getByRole('search').getByLabel('Evidence jurisdiction');
- for(const code of ['FR','EE','GB','CH','US','JP'])await expect(jurisdiction.locator('option[value='+code+']')).toHaveCount(1);
+ for(const code of ['FR','EE','GB','CH','US','JP','NL','BE'])await expect(jurisdiction.locator('option[value='+code+']')).toHaveCount(1);
  await jurisdiction.selectOption('FR');
  await expect(panel.getByRole('article')).toHaveCount(6);
  const villejuif=panel.getByRole('article',{name:'Villejuif · Gustave Roussy laboratory'});
@@ -111,4 +111,24 @@ for(const width of [320,1440])test('Dokkyo study and the old QPlus recall are in
  await expect(row).toHaveCount(0);
  await expect(page.getByRole('heading',{name:'Quantra QPlus: lot 3000000028',exact:true})).toBeVisible();
  await page.goBack();await expect(row).toBeVisible();
+});
+
+for(const width of [320,1440])test('Benelux research reports distinguish features without expanding country scope at '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ const panel=page.getByRole('region',{name:'Quantra laboratory and study evidence',exact:true});
+ await page.goto('/#/products?country=NL&q=39256077');
+ await expect(panel.getByRole('article')).toHaveCount(1);
+ await expect(panel).toContainText('100 samples');
+ await expect(panel).toContainText('not device units or cartridge purchases');
+ await panel.locator('summary').press('Enter');
+ await expect(panel.getByRole('link',{name:/PubMed 39256077/})).toHaveAttribute('href',/39256077\/$/);
+ await page.goto('/#/products?country=BE&q=41452040');
+ await expect(panel.getByRole('article')).toHaveCount(1);
+ await expect(panel).toContainText('January to June 2024');
+ await expect(panel).toContainText('not a laboratory accreditation for Quantra');
+ await panel.locator('summary').press('Enter');
+ await expect(panel.getByRole('link',{name:/hospital site directory/})).toHaveAttribute('href',/site-jolimont$/);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ await page.goto('/#/products?country=NL&q=41452040');
+ await expect(panel).toHaveCount(0);
 });
