@@ -1,0 +1,90 @@
+{
+  "checkedOnUtc": "2026-12-10",
+  "extract": {
+    "url": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full?format=csv&api-version=v1.0",
+    "documentation": "https://developer.datalake.sante.service.ec.europa.eu/api-details#api=api-SANTE-eudamedfull-v1-0",
+    "lastModifiedUtc": "2026-12-09T05:12:15Z",
+    "etag": "\"0x8DF55B2FD30DDA0\"",
+    "compressedBytes": 1590955384,
+    "sha256": "b303edfdb542eacb197c8652a88601c2e2fab2c442c78580462dd5cf54d6a92b",
+    "headerColumnCount": 60,
+    "rowsScanned": 8156374,
+    "candidateRows": 294,
+    "uniqueCandidateIdentifierVersionKeys": 294,
+    "manufacturerLabels": [
+      {
+        "SRN": "FR-MF-000017089",
+        "name": "Diagnostica Stago",
+        "rows": 220
+      },
+      {
+        "SRN": "IE-MF-000027371",
+        "name": "Tcoag ireland ltd",
+        "rows": 69
+      },
+      {
+        "SRN": "US-MF-000034476",
+        "name": "Hemosonics LLC",
+        "rows": 5
+      }
+    ]
+  },
+  "devices": [
+    {
+      "PRIMARY_DI": "03607450868142",
+      "BASIC_UDI": "3607450INST0007UR",
+      "REFERENCE": "86814",
+      "TRADE_NAME": "ST Genesia®",
+      "MF_SRN": "FR-MF-000017089",
+      "MF_NAME": "Diagnostica Stago",
+      "VERSION_NUMBER": "1",
+      "LATEST_VERSION": "1"
+    },
+    {
+      "PRIMARY_DI": "03607450590326",
+      "BASIC_UDI": "3607450INST0001UD",
+      "REFERENCE": "59032",
+      "TRADE_NAME": "sthemO 201",
+      "MF_SRN": "FR-MF-000017089",
+      "MF_NAME": "Diagnostica Stago",
+      "VERSION_NUMBER": "1",
+      "LATEST_VERSION": "1"
+    },
+    {
+      "PRIMARY_DI": "03607450590180",
+      "BASIC_UDI": "3607450INST0002UF",
+      "REFERENCE": "59018",
+      "TRADE_NAME": "sthemO 301",
+      "MF_SRN": "FR-MF-000017089",
+      "MF_NAME": "Diagnostica Stago",
+      "VERSION_NUMBER": "1",
+      "LATEST_VERSION": "1"
+    }
+  ],
+  "fieldSafetyNotice": {
+    "issuerReference": "RC-25-0034",
+    "issuerDate": "2026-02-20",
+    "sources": [
+      {
+        "publisher": "Swissmedic",
+        "url": "https://fsca.swissmedic.ch/mep/api/publications/Vk_20260223_057/documents/0#page=1",
+        "bytes": 502585,
+        "sha256": "d9f3b08682dd47f7c0e422d8535c4dcad4d7ff818ce6bbc09c0e2e2e925a6500"
+      },
+      {
+        "publisher": "Netherlands IGJ",
+        "url": "https://www.igj.nl/site/binaries/site-content/collections/documents/fsn-2026/03/20/diagnostica-stago-rc-25-0034-sthemo-301.-sthemo-201/fame-2602-00761-diagnostica-stago-rc-25-0034-sthemo-301-sthemo-201.pdf#page=1",
+        "bytes": 393971,
+        "sha256": "85dc213c6aa053fc5a644bacfcc67550566c427577fce02f7be6481f450c6546"
+      }
+    ],
+    "referencesByPrimaryDI": {
+      "03607450590326": "59018",
+      "03607450590180": "59032"
+    }
+  },
+  "extractReferenceCollisionCountAcrossAllManufacturers": {
+    "59032": 3,
+    "59018": 1
+  }
+}
