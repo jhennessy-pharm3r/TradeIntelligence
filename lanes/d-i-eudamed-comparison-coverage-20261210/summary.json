@@ -1,0 +1,13 @@
+{
+  "sourceDate": "2026-12-09",
+  "manufacturerRows": [
+    {"manufacturer":"Diagnostica Stago","srn":"FR-MF-000017089","sourceRows":220,"sourcePrimaryIds":220,"displayedRows":22,"displayedPrimaryIds":22,"notDisplayedRows":198},
+    {"manufacturer":"Tcoag ireland ltd","srn":"IE-MF-000027371","sourceRows":69,"sourcePrimaryIds":61,"displayedRows":23,"displayedPrimaryIds":15,"notDisplayedRows":46},
+    {"manufacturer":"Hemosonics LLC","srn":"US-MF-000034476","sourceRows":5,"sourcePrimaryIds":5,"displayedRows":5,"displayedPrimaryIds":5,"notDisplayedRows":0}
+  ],
+  "totalSourceRows":294,
+  "totalDisplayedRows":50,
+  "totalSourcePrimaryIds":286,
+  "totalDisplayedPrimaryIds":42,
+  "totalNotDisplayedRows":244
+}
