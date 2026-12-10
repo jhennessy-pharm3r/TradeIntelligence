@@ -1,0 +1,9 @@
+# Two UniHA Quantra frameworks — verified public demo release
+
+[PR #640](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/640) adds two separately dated central purchasing arrangements to Product 360: M_2792 / #239456 Lot 22 for the Quantra analyzer, and M_2983 / #239770 for consumables, reagents and maintenance. The two frameworks name Stago BioCare; Réunion hospital staff contributed to the first framework, but no named Réunion order, delivery, price paid, or connection to its four program analyzers is documented. Both original market pages, exact PDF pages and the existing program and historical study stay separate.
+
+- Runtime `98147a3bef6bbf9f3b041596190bc4d17ff952b7`; [exact main Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48435168105) passed full Chromium and targeted Firefox.
+- [Stage Pages](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48438263642), control `5ed900668962616fab5c5975f65051d588f1e70d`, manifest `8841b972a455d92ff516277f602ad2c2e4a5edfe74abc49126adb338c11ca8f7`; both artifact ZIPs verified, including six runtime assets and four real vector map checks.
+- [Public Pages and clean browser Atlas](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48438933433), control `2b3ee046a59055e6bba4b2adb6628e86f4549dd2`. The exact HTTPS root, marker and six served assets matched. Four real Atlas vector views were checked on the deployed site.
+- Independent 320px and 1440px checks of staged and exact served bytes confirmed two framework rows and their exact procurement scope, three original PDF page links, preservation of the program and study, and separate exact-market and non-France behavior. No runtime external request or browser error was observed in those scoped checks.
+- Generated JSON and CSV matched the prior served bytes at both widths, including all 122 published findings.
