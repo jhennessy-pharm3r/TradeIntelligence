@@ -53,6 +53,7 @@ import {EudamedDeviceEvidence} from './EudamedDeviceEvidence';
 import {EudamedTcoagEvidence} from './EudamedTcoagEvidence';
 import {EudamedQuantraEvidence} from './EudamedQuantraEvidence';
 import {EudamedStaInstruments} from './EudamedStaInstruments';
+import {EudamedSupplementalEvidence} from './EudamedSupplementalEvidence';
 import {OrganizationStructure,FunctionalRoleDetails} from './OrganizationStructure';
 import {PakistanReportedRoles} from './PakistanReportedRoles';
 import {FrSireneEstablishments} from './FrSireneEstablishments';
@@ -394,6 +395,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
     <EudamedTcoagEvidence route={route}/>
     <EudamedQuantraEvidence route={route}/>
     <EudamedStaInstruments route={route}/>
+    <EudamedSupplementalEvidence route={route}/>
     <CzechProcurementCases route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>
     <BulovkaServiceOrders route={route}/>
     <ArgentinaTcoagProcurement route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>
