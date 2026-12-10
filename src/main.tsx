@@ -37,6 +37,7 @@ import {CagliariStagoAward} from './CagliariStagoAward';
 import {QuantraProductEvidence} from './QuantraQplusLot';
 import {AntiXaRecallComparison} from './AntiXaRecallComparison';
 import {FreeProteinSSafetyEvidence} from './FreeProteinSSafetyEvidence';
+import {SthemoDdiMSafetyEvidence} from './SthemoDdiMSafetyEvidence';
 import {BrazilNotificationHistory} from './BrazilNotificationHistory';
 import {MalaysiaTcoagRegistrationScope} from './MalaysiaTcoagRegistrationScope';
 import {BrazilSticHitHolder} from './BrazilSticHitHolder';
@@ -438,6 +439,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
             {!activeInvestigation&&<QuantraProductEvidence route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {!activeInvestigation&&<AntiXaRecallComparison route={route} release={release} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {!activeInvestigation&&<FreeProteinSSafetyEvidence route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
+            {!activeInvestigation&&<SthemoDdiMSafetyEvidence route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {!activeInvestigation&&<BrazilNotificationHistory route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {!activeInvestigation&&<MalaysiaTcoagRegistrationScope route={route}/>}
             {!activeInvestigation&&<BrazilSticHitHolder route={route}/>}
