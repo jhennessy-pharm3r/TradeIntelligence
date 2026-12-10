@@ -1,0 +1,97 @@
+{
+  "checkedOn": "2026-12-10",
+  "procurementId": "W6369-17A013/001/PV",
+  "solicitationId": "W6369-17A013/A",
+  "vendor": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+  "buyer": "Department of National Defence",
+  "contractingOrganization": "Public Works and Government Services Canada",
+  "tender": {
+    "published": "2017-01-16",
+    "closed": "2017-03-06",
+    "requestedAnalyzers": 7,
+    "requestedDeliveryBy": "2017-05-30"
+  },
+  "canadaBuys": {
+    "awardDate": "2017-06-23",
+    "totalCad": "232871.00",
+    "versions": [
+      {
+        "version": "000",
+        "labelAsPrinted": "Amendment value",
+        "displayedCad": "205581.00",
+        "amendmentDate": null,
+        "expiryAsPrinted": "2022-06-22",
+        "amountGrain": "base"
+      },
+      {
+        "version": "001",
+        "labelAsPrinted": "Amendment value",
+        "displayedCad": "27290.00",
+        "amendmentDate": "2017-12-06",
+        "expiryAsPrinted": "2022-06-22",
+        "amountGrain": "amendmentDelta"
+      },
+      {
+        "version": "002",
+        "labelAsPrinted": "Contract value",
+        "displayedCad": "232871.00",
+        "amendmentDate": "2022-06-21",
+        "expiryAsPrinted": "2023-02-12",
+        "amountGrain": "totalIncludingAmendments"
+      }
+    ]
+  },
+  "nationalDefence": {
+    "period": "2017-2018-Q3",
+    "contractDate": "2017-06-06",
+    "contractStart": "2017-06-06",
+    "reportedEndOrDeliveryDate": "2022-08-31",
+    "originalCad": "205580.90",
+    "groupedTotalCad": "232870.40"
+  },
+  "displayedTotalDifferenceCad": "0.60",
+  "sources": [
+    {
+      "file": "tender.html",
+      "url": "https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/pw-pv-873-72224",
+      "bytes": 16997,
+      "sha256": "85ee6bba41862f4eec1f104b63d54f7ad4d104c9f2354b142ab38d578f774234",
+      "encoding": "gzip"
+    },
+    {
+      "file": "000.html",
+      "url": "https://canadabuys.canada.ca/en/tender-opportunities/contract-history/w6369-17a013/001/pv-000",
+      "bytes": 14335,
+      "sha256": "e9b0563f517f49b9cb987ce84059f778216176a882a1cd1195138f35484ac4d9",
+      "encoding": "gzip"
+    },
+    {
+      "file": "001.html",
+      "url": "https://canadabuys.canada.ca/en/tender-opportunities/contract-history/w6369-17a013/001/pv-001",
+      "bytes": 70422,
+      "sha256": "4c546652c6d8d96ec4190ac45890fb1efa97d47bd5222053622e121e75be486b",
+      "encoding": "identity"
+    },
+    {
+      "file": "002.html",
+      "url": "https://canadabuys.canada.ca/en/tender-opportunities/contract-history/w6369-17a013/001/pv-002",
+      "bytes": 14361,
+      "sha256": "d11103500add8e522e948147dc6eff4bb9a39ffb8877eeaa7956b0f8a857faec",
+      "encoding": "gzip"
+    },
+    {
+      "file": "dnd.html",
+      "url": "https://search.open.canada.ca/contracts/record/dnd-mdn,C-2017-2018-Q3-00451",
+      "bytes": 79269,
+      "sha256": "68b76cf9394dee62fd75646e33c43eada08aee2a714076b2193c8f7faf4c2543",
+      "encoding": "identity"
+    },
+    {
+      "file": "group.html",
+      "url": "https://search.open.canada.ca/contracts/?search_text=%22STAGO+Canada+Ltd.%22",
+      "bytes": 169549,
+      "sha256": "35d52025556a7b5ee729cdcc6ecd4344362ada7fdac6924155b78533ca014963",
+      "encoding": "identity"
+    }
+  ]
+}
