@@ -27,6 +27,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 [BioCytex insert-page audit #616](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/616) is retained on main (ad065cac, [Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48254160787)). Fifteen original fingerprints and 117 candidate page locators passed offline replay. No product, material composition or regulatory claim was admitted to the demo.
 
+[Malaysian sthemO DDi registrations #666](docs/lanes/d-i-sthemo-ddi-malaysia-reader-release-2026-12-10.md) are verified live. The assay and its quality control have separate registrations and remain separate from the safety case.
+
 [Asserachrom HPIA device identity #663](docs/lanes/d-i-asserachrom-hpia-reader-release-2026-12-10.md) is verified live. Exact registry and historical FDA decision links supplement the existing three-notice recall comparison without widening scope.
 
 [UK Stago control filings #661](docs/lanes/b-uk-stago-control-reader-release-2026-12-10.md) are verified live. Organization distinguishes the filed July dates from the April dates printed on the forms, without inferring current ownership.
