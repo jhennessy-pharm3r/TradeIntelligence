@@ -2,7 +2,8 @@ import {useEffect,useRef,useState} from 'react';
 import {Map as GLMap,Popup,LngLatBounds,addProtocol,type GeoJSONSource,type MapMouseEvent} from 'maplibre-gl';
 import {Protocol} from 'pmtiles';
 import type {FeatureCollection,Point,Polygon,MultiPolygon,LineString} from 'geojson';
-import {atlasCountryColor,worldGeometry,type AtlasMapProps} from './AtlasMap';
+import {atlasCountryColor,type AtlasMapProps} from './AtlasMap';
+import {getWorldGeometry} from './natural-earth-geometry';
 import {allowedBasemapRequest,ownerBasemap,OPENFREEMAP_STYLE} from './basemap-policy';
 import 'maplibre-gl/dist/maplibre-gl.css';
 const countriesId='pharm3r-countries',pointsId='pharm3r-addresses';
@@ -15,7 +16,8 @@ function worldView(map:GLMap,duration=0){
 }
 let pmtilesRegistered=false;
 function countryData(p:AtlasMapProps):FeatureCollection<Polygon|MultiPolygon>{
-  return {type:'FeatureCollection',features:(p.countryGeometry??worldGeometry).features.filter(f=>p.points.length===0&&f.properties.country&&p.countries.has(f.properties.country))
+  if(p.points.length)return {type:'FeatureCollection',features:[]};
+  return {type:'FeatureCollection',features:(p.countryGeometry??getWorldGeometry()).features.filter(f=>f.properties.country&&p.countries.has(f.properties.country))
     .map(f=>({...f,properties:{country:f.properties.country,selected:f.properties.country===p.country,quantitative:!!p.countryValues,color:atlasCountryColor(f.properties.country!,p.color,p.countryValues)}}))};
 }
 function pointData(p:AtlasMapProps):FeatureCollection<Point>{
@@ -29,7 +31,7 @@ function fit(map:GLMap,p:AtlasMapProps){
   if(p.points.length===1){const a=p.points[0];map.easeTo({center:[a.longitude,a.latitude],zoom:12,duration:450});return;}
   const b=new LngLatBounds();
   if(p.points.length>1){for(const a of p.points)b.extend([a.longitude,a.latitude]);}
-  else for(const f of (p.countryGeometry??worldGeometry).features){
+  else for(const f of (p.countryGeometry??getWorldGeometry()).features){
     const c=f.properties.country;
     if(!c||!(p.country?c===p.country:p.countries.has(c)))continue;
     const polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;
