@@ -1,17 +1,16 @@
 import {useEffect,useRef,useState,type KeyboardEvent as ReactKeyboardEvent} from 'react';
 import {CRS,circleMarker,geoJSON,latLngBounds,layerGroup,map as makeMap,polygon,polyline,tooltip,type Map as LeafletMap,type Polygon as LeafletPolygon,type LayerGroup} from 'leaflet';
-import type {Feature,FeatureCollection,MultiPolygon,Polygon} from 'geojson';
+import type {Feature,MultiPolygon,Polygon} from 'geojson';
 import {visibleContextLabels} from './context-labels';
 import {regionalContextInView,regionalContextZoom,type RegionalContextKind} from './regional-context';
 import type {ReportedOriginContext} from '../stago-history/origin-map-model';
 import type {PlaceContext} from './local-place-context';
 import type {AtlasPoint} from './mapped-address-atlas';
-import world from './world-boundaries.json' with {type:'json'};
+import {getWorldGeometry,type AtlasCountryGeometry} from './natural-earth-geometry';
+export type {AtlasCountryGeometry} from './natural-earth-geometry';
 
 type CountryProps={country:string|null};
 type WorldShape=Feature<Polygon|MultiPolygon,CountryProps>;
-export type AtlasCountryGeometry=FeatureCollection<Polygon|MultiPolygon,CountryProps>;
-export const worldGeometry=world as AtlasCountryGeometry;
 const worldFrame=latLngBounds([-76,-177],[83,177]);
 export function atlasCountryColor(key:string,fallback:string,values?:ReadonlyMap<string,number>){if(!values)return fallback;const max=Math.max(1,...values.values()),t=Math.sqrt((values.get(key)??0)/max);return '#'+[221,239,234].map((v,i)=>Math.round(v+([48,111,112][i]-v)*t).toString(16).padStart(2,'0')).join('');}
 const noFill='#e5ecec';
@@ -35,7 +34,7 @@ function fitLocal(map:LeafletMap,rows:PlaceContext[],point:AtlasPoint){
   for(const row of rows)for(const p of row.polygons)for(const ring of p)for(const [lon,lat] of ring)bounds.extend([lat,lon]);
   map.fitBounds(bounds,{padding:[16,16],maxZoom,animate:false});
 }
-export function AtlasMap({countries,country,color,countryValues,countryGeometry=worldGeometry,reportedOriginContext,onSelect,expanded,workspace,regional,localPlaces,points,address,onAddressSelect,labelledBy,describedBy}:AtlasMapProps){
+export function AtlasMap({countries,country,color,countryValues,countryGeometry=getWorldGeometry(),reportedOriginContext,onSelect,expanded,workspace,regional,localPlaces,points,address,onAddressSelect,labelledBy,describedBy}:AtlasMapProps){
   const host=useRef<HTMLDivElement>(null);
   const state=useRef<Engine>(null);
   const live=useRef({onSelect,countries,onAddressSelect,points});
