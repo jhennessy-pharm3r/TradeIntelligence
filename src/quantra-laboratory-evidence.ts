@@ -1,12 +1,13 @@
 import {limogesQuantraEvidence} from './fr-cofrac-related-methods.ts';
 import {reunionQuantraEvidence} from './reunion-quantra-evidence.ts';
+import {beneluxQuantraStudies} from './benelux-quantra-studies.ts';
 import type {Route} from './model.ts';
 import fdaDeNovo from '../lanes/d-i-fda-den180017-reader/runtime.json' with {type:'json'};
 
 type EvidenceDate = {label:string; value:string};
 type Source = {label:string; url:string};
 export type LabEvidence = {
- id:string; country:'FR'|'EE'|'GB'|'CH'|'US'|'JP'; title:string; kind:'scope'|'reported-use'|'reported-program'|'withdrawn-study'|'published-study';
+ id:string; country:'FR'|'EE'|'GB'|'CH'|'US'|'JP'|'NL'|'BE'; title:string; kind:'scope'|'reported-use'|'reported-program'|'withdrawn-study'|'published-study';
  observation:string; boundary:string; dates:EvidenceDate[]; sources:Source[]; terms:string[];
 };
 
@@ -88,6 +89,7 @@ export const quantraLabEvidence:ReadonlyArray<LabEvidence>=[
    {label:'Dokkyo · ethics committee minutes, page 12',url:'https://dept.dokkyomed.ac.jp/dep-k/shien/research/files/committee/202309record.pdf#page=12'},
    {label:'Dokkyo · Saitama Medical Center campus directory',url:'https://www.dokkyomed.ac.jp/dmu/english/patients/saitama.html'}],
   terms:['dokkyo','dokkyo saitama','dokkyo medical university saitama medical center','koshigaya','39755469','21054','qplus','quantra qplus','10.1053/j.jvca.2024.12.009']},
+ ...beneluxQuantraStudies,
 ];
 
 const normalize=(text:string)=>text.normalize('NFD').replace(/\p{Diacritic}/gu,'').trim().toLowerCase();

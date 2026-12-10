@@ -2,7 +2,7 @@ import type {Route} from './model';
 import {selectQuantraLabEvidence,type LabEvidence} from './quantra-laboratory-evidence';
 
 const types={scope:'Published laboratory scope','reported-use':'Hospital-reported use and separate scope','reported-program':'Hospital-reported program count','withdrawn-study':'Withdrawn study · no participants','published-study':'Published study'} as const;
-const countries={FR:'France',EE:'Estonia',GB:'United Kingdom',CH:'Switzerland',US:'United States',JP:'Japan'} as const;
+const countries={FR:'France',EE:'Estonia',GB:'United Kingdom',CH:'Switzerland',US:'United States',JP:'Japan',NL:'Netherlands',BE:'Belgium'} as const;
 const dateFormat=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'});
 const monthFormat=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',month:'long',year:'numeric'});
 function EvidenceDate({value}:{value:string}){
