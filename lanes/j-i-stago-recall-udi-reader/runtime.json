@@ -1,0 +1,35 @@
+[
+  {
+    "recall": "Z-0610-2019",
+    "model": "00600",
+    "reference": "00600",
+    "cataloguePage": 50,
+    "primary": "03607450006001",
+    "unitOfUse": null,
+    "printedInRecall": false,
+    "publisherVersionDate": "2021-05-03",
+    "labeler": "DIAGNOSTICA STAGO"
+  },
+  {
+    "recall": "Z-0737-2020",
+    "model": "00675",
+    "reference": "00675",
+    "cataloguePage": 57,
+    "primary": "13607450006756",
+    "unitOfUse": "03607450006759",
+    "printedInRecall": true,
+    "publisherVersionDate": "2026-05-18",
+    "labeler": "DIAGNOSTICA STAGO"
+  },
+  {
+    "recall": "Z-0738-2020",
+    "model": "00678",
+    "reference": "00678",
+    "cataloguePage": 58,
+    "primary": "03607450006780",
+    "unitOfUse": null,
+    "printedInRecall": true,
+    "publisherVersionDate": "2026-05-18",
+    "labeler": "DIAGNOSTICA STAGO"
+  }
+]

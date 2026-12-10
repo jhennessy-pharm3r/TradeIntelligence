@@ -1,8 +1,28 @@
 import cases from '../lanes/j-i-ca-us-historical-recall-reader/runtime.json';
+import udi from '../lanes/j-i-stago-recall-udi-reader/runtime.json';
 import type {Route} from './model';
 
 const Time=({value}:{value:string})=><time dateTime={value}>{value}</time>;
 const clean=(v:string)=>v.trim().toUpperCase();
+const sourceCatalogue='https://www.stago.com/sites/default/files/2024-06/Stago-catalogue-2024-English-version.pdf';
+function RegistryIdentity({recall,reference}:{recall:string;reference:string}){
+ const row=udi.find(x=>x.recall===recall&&x.reference===reference);
+ if(!row)return null;
+ return <details>
+  <summary>Check the U.S. device label record</summary>
+  <p>{row.printedInRecall?'The FDA recall prints this primary device identifier.':'The catalogue reference agrees with the U.S. model number. The FDA recall does not print this device identifier.'}</p>
+  <dl>
+    <dt>U.S. primary device identifier</dt><dd><a href={'https://accessgudid.nlm.nih.gov/devices/'+row.primary} target="_blank" rel="noreferrer">{row.primary}</a></dd>
+    {row.unitOfUse&&<><dt>Unit-of-use identifier on the same record</dt><dd>{row.unitOfUse}</dd></>}
+    <dt>Manufacturer catalogue reference</dt><dd><a href={sourceCatalogue+'#page='+row.cataloguePage} target="_blank" rel="noreferrer">{row.reference}</a></dd>
+    <dt>Version or Model in AccessGUDID</dt><dd>{row.model}</dd>
+    <dt>Catalogue Number in AccessGUDID</dt><dd>Not supplied</dd>
+    <dt>Labeler as reported</dt><dd>{row.labeler}</dd>
+    <dt>Public registry version date</dt><dd><Time value={row.publisherVersionDate}/></dd>
+  </dl>
+  <p>The registry date is not a recall date. This U.S. device record does not establish Canadian registration, delivery, or current availability. Source: <a href="https://accessgudid.nlm.nih.gov/terms" target="_blank" rel="noreferrer">AccessGUDID (NLM and FDA)</a>. The agencies do not endorse this app.</p>
+ </details>;
+}
 export function CanadaUsHistoricalRecallEvidence({route}:{route:Route}){
  if((route.page!=='products'&&route.page!=='regulation')||route.record||!['','CA','US'].includes(route.jurisdiction))return null;
  const q=clean(route.q);
@@ -39,6 +59,7 @@ export function CanadaUsHistoricalRecallEvidence({route}:{route:Route}){
     {Object.entries(row.dates).map(([label,date])=><div key={label}><dt>{label}</dt><dd><Time value={date}/></dd></div>)}
    </dl>
    <a href={row.url} target="_blank" rel="noreferrer">Open FDA recall record {row.id}</a>
+   <RegistryIdentity recall={row.id} reference={row.reference}/>
   </article>)}
  </section>;
 }
