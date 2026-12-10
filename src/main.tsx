@@ -70,6 +70,7 @@ import {selectedFacilityEvidence} from './fda-facility-evidence';
 import {VnEquipmentInsert} from './VnEquipmentInsert';
 import {DecisionEvidence} from './DecisionEvidence';
 import {FdaHistoricalDecisionEvidence} from './FdaHistoricalDecisionEvidence';
+import {CanadaUsHistoricalRecallEvidence} from './CanadaUsHistoricalRecallEvidence';
 import {FdaK263879DecisionEvidence} from './FdaK263879DecisionEvidence';
 import {QStatDecisionSources} from './QStatDecisionSources';
 import {QStatObstetricRegistries} from './QStatObstetricRegistries';
@@ -532,6 +533,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
             {route.page==='products'&&!route.record&&<FdaDeNovoEvidence route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {route.page==='products'&&!route.record&&<FdaHistoricalDecisionEvidence route={route}/>}
             {!activeInvestigation&&<FdaK263879DecisionEvidence route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
+            {!activeInvestigation&&<CanadaUsHistoricalRecallEvidence route={route}/>}
             <QStatDecisionSources route={route}/>
             {!activeInvestigation&&<QPlusPediatricStudies route={route}/>}
             </>}
