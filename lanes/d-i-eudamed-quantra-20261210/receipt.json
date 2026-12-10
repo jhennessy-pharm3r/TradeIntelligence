@@ -1,0 +1,144 @@
+{
+  "sourceDate": "2026-12-09",
+  "observedOn": "2026-12-10",
+  "extract": {
+    "url": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full?format=csv&api-version=v1.0",
+    "documentation": "https://developer.datalake.sante.service.ec.europa.eu/api-details#api=api-SANTE-eudamedfull-v1-0",
+    "lastModifiedUtc": "2026-12-09T05:12:15Z",
+    "etag": "\"0x8DF55B2FD30DDA0\"",
+    "compressedBytes": 1590955384,
+    "sha256": "b303edfdb542eacb197c8652a88601c2e2fab2c442c78580462dd5cf54d6a92b",
+    "headerColumnCount": 60,
+    "rowsScanned": 8156374
+  },
+  "scope": {
+    "manufacturerSrn": "US-MF-000034476",
+    "basicDi": "08500037610001CX",
+    "coveredRows": 5
+  },
+  "eu": [
+    {
+      "PRIMARY_DI": "00850003761008",
+      "BASIC_UDI": "08500037610001CX",
+      "REFERENCE": "HS-001",
+      "TRADE_NAME": "Quantra Hemostasis Analyzer",
+      "DEVICE_NAME": "Quantra Hemostasis Analyzer",
+      "UUID": "194178e8-107f-45f8-b0ab-e116144cf27a",
+      "VERSION_NUMBER": "1",
+      "MF_SRN": "US-MF-000034476",
+      "MF_NAME": "Hemosonics LLC"
+    },
+    {
+      "PRIMARY_DI": "10850003761043",
+      "BASIC_UDI": "08500037610001CX",
+      "REFERENCE": "KT-0012",
+      "TRADE_NAME": "Cleaning Cartridge",
+      "DEVICE_NAME": "Quantra Hemostasis Analyzer",
+      "UUID": "a914f6d6-53fc-4405-a98f-29dc8c32b4f8",
+      "VERSION_NUMBER": "1",
+      "MF_SRN": "US-MF-000034476",
+      "MF_NAME": "Hemosonics LLC"
+    },
+    {
+      "PRIMARY_DI": "00850003761114",
+      "BASIC_UDI": "08500037610001CX",
+      "REFERENCE": "KT-0015",
+      "TRADE_NAME": "Printer Kit WW",
+      "DEVICE_NAME": "Quantra Hemostasis Analyzer",
+      "UUID": "b015a0d0-d8b1-47c1-a7d6-21c54ec593e5",
+      "VERSION_NUMBER": "1",
+      "MF_SRN": "US-MF-000034476",
+      "MF_NAME": "Hemosonics LLC"
+    },
+    {
+      "PRIMARY_DI": "00850003761091",
+      "BASIC_UDI": "08500037610001CX",
+      "REFERENCE": "KT-0016",
+      "TRADE_NAME": "Desktop Remote Viewer",
+      "DEVICE_NAME": "Quantra Hemostasis Analyzer",
+      "UUID": "8a550a45-4bd5-4084-a513-a157bd44d7df",
+      "VERSION_NUMBER": "1",
+      "MF_SRN": "US-MF-000034476",
+      "MF_NAME": "Hemosonics LLC"
+    },
+    {
+      "PRIMARY_DI": "00850003761121",
+      "BASIC_UDI": "08500037610001CX",
+      "REFERENCE": "KT-0029",
+      "TRADE_NAME": "Quantra Accessory Kit -Power Cord; Barcode Scanner EU",
+      "DEVICE_NAME": "Quantra Hemostasis Analyzer",
+      "UUID": "0a6ddf67-2c2b-484f-b463-7c0651e58f2c",
+      "VERSION_NUMBER": "1",
+      "MF_SRN": "US-MF-000034476",
+      "MF_NAME": "Hemosonics LLC"
+    }
+  ],
+  "us": [
+    {
+      "di": "00850003761008",
+      "status": 404,
+      "bytes": 49,
+      "sha256": "e297cb83b139cc0bb8f321d630d2c11fe25558e1ab6dd680ab5646a3d7e9d15d"
+    },
+    {
+      "di": "00850003761039",
+      "status": 200,
+      "bytes": 3172,
+      "sha256": "255733fb7ba79afcadf954ee20de377def58a5fcf044f5c4f5d4b89a63e98b76",
+      "companyName": "HEMOSONICS, LLC",
+      "brandName": "Quantra QPlus System",
+      "deviceDescription": "Quantra Hemostasis Analyzer",
+      "versionModelNumber": "HS-002",
+      "catalogNumber": null,
+      "devicePublishDate": "2019-04-24T00:00:00.000Z",
+      "publicVersionDate": "2020-09-29T00:00:00.000Z",
+      "publicDeviceRecordKey": "5f0f1bbe-1ce6-4c9a-a6c7-ee33cf69ab80"
+    },
+    {
+      "di": "00850003761091",
+      "status": 404,
+      "bytes": 49,
+      "sha256": "22877edb73b012dd63550cce09caac83b1983aaf73604cef7831e8164440a600"
+    },
+    {
+      "di": "00850003761107",
+      "status": 200,
+      "bytes": 3231,
+      "sha256": "4383a3d35483613474d6fae0196bd71edee88b1631a6b32d9445c05c74487a0f",
+      "companyName": "HEMOSONICS, LLC",
+      "brandName": "Quantra QPlus System",
+      "deviceDescription": "Quantra Desktop Remote Viewer",
+      "versionModelNumber": "KT-0039",
+      "catalogNumber": "KT-0039",
+      "devicePublishDate": "2021-02-11T00:00:00.000Z",
+      "publicVersionDate": "2026-06-11T00:00:00.000Z",
+      "publicDeviceRecordKey": "1dbed37e-118f-4610-8af3-060cf7af7255"
+    },
+    {
+      "di": "00850003761114",
+      "status": 404,
+      "bytes": 49,
+      "sha256": "eb77b2ec0dbddb3e601aefe765f0824021c0a45ffa2236e0c20961c0dc9999a9"
+    },
+    {
+      "di": "00850003761121",
+      "status": 404,
+      "bytes": 49,
+      "sha256": "a42b434c5ce9a83b52a679dada14c1b9436aed2e56a6e4628b2086467e24908a"
+    },
+    {
+      "di": "10850003761043",
+      "status": 200,
+      "bytes": 3396,
+      "sha256": "af0006ed4ca590c7b29d47cbdbdf5df808d5a66e70e73d9cd17364b92e0f5c73",
+      "companyName": "HEMOSONICS, LLC",
+      "brandName": "Quantra QPlus System",
+      "deviceDescription": "Quantra Cleaning Cartridge",
+      "versionModelNumber": "KT-0012",
+      "catalogNumber": null,
+      "devicePublishDate": "2020-09-28T00:00:00.000Z",
+      "publicVersionDate": "2020-10-06T00:00:00.000Z",
+      "publicDeviceRecordKey": "bac07a52-1b4e-45d4-9a95-b787faafe5ae"
+    }
+  ]
+}

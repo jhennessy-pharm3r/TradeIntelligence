@@ -1,0 +1,49 @@
+{
+  "basicDi": "08500037610001CX",
+  "manufacturer": [
+    "Hemosonics LLC",
+    "US-MF-000034476"
+  ],
+  "documentation": "https://developer.datalake.sante.service.ec.europa.eu/api-details#api=api-SANTE-eudamedfull-v1-0",
+  "usComparators": [
+    "00850003761039",
+    "00850003761107"
+  ],
+  "rows": [
+    [
+      "00850003761008",
+      "HS-001",
+      "Quantra Hemostasis Analyzer",
+      "194178e8-107f-45f8-b0ab-e116144cf27a",
+      false
+    ],
+    [
+      "10850003761043",
+      "KT-0012",
+      "Cleaning Cartridge",
+      "a914f6d6-53fc-4405-a98f-29dc8c32b4f8",
+      true
+    ],
+    [
+      "00850003761114",
+      "KT-0015",
+      "Printer Kit WW",
+      "b015a0d0-d8b1-47c1-a7d6-21c54ec593e5",
+      false
+    ],
+    [
+      "00850003761091",
+      "KT-0016",
+      "Desktop Remote Viewer",
+      "8a550a45-4bd5-4084-a513-a157bd44d7df",
+      false
+    ],
+    [
+      "00850003761121",
+      "KT-0029",
+      "Quantra Accessory Kit -Power Cord; Barcode Scanner EU",
+      "0a6ddf67-2c2b-484f-b463-7c0651e58f2c",
+      false
+    ]
+  ]
+}
