@@ -1,0 +1,68 @@
+{
+  "capturedOn": "2026-12-10",
+  "archive": {
+    "compressedBytes": 1590955384,
+    "sha256": "b303edfdb542eacb197c8652a88601c2e2fab2c442c78580462dd5cf54d6a92b",
+    "rowsScanned": 8156374,
+    "asOf": "2026-12-09",
+    "url": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full?format=csv&api-version=v1.0"
+  },
+  "euRows": [
+    {
+      "MF_NAME": "ARTEION S.A.S",
+      "MF_SRN": "FR-MF-000035476",
+      "TRADE_NAME": "sthemA 801 / HERA",
+      "REFERENCE": "58879 / 21302126",
+      "PRIMARY_DI": "03760356780021",
+      "BASIC_UDI": "B-03760356780021",
+      "UDI_DI_DATA_ULID": "01HREQWERN4ERBWV1QA4Z6EPFE",
+      "UUID": "3c8be809-a9f3-4188-ad4d-52b17c5022f3",
+      "VERSION_NUMBER": "1",
+      "APPLICABLE_LEGISLATION_ID": "-55"
+    },
+    {
+      "MF_NAME": "ARTEION S.A.S",
+      "MF_SRN": "FR-MF-000035476",
+      "TRADE_NAME": "sthemA 801",
+      "REFERENCE": "58879",
+      "PRIMARY_DI": "03760356780021",
+      "BASIC_UDI": "376035678HAEMA0001XY",
+      "UDI_DI_DATA_ULID": "01KXJEXJ672ZA5SVTY1X6GF0PA",
+      "UUID": "8d46a83d-5624-42d1-88ca-99ef7d9e0b07",
+      "VERSION_NUMBER": "1",
+      "APPLICABLE_LEGISLATION_ID": "-198"
+    }
+  ],
+  "distinctPrimaryIds": 1,
+  "legalRecord": {
+    "bytes": 3486,
+    "sha256": "832e6f0569b0beb2badafafb55c62106f3b0ce6d6f7f4abce7610019410679d1",
+    "url": "https://recherche-entreprises.api.gouv.fr/search?q=511603987",
+    "siren": "511603987",
+    "registeredSeatSiret": "51160398700021"
+  },
+  "companyAffiliation": {
+    "bytes": 443076,
+    "sha256": "77c7f0da0e0b17a56fcdb33638f0006fcf768686d67414db12faebbef81b8890",
+    "url": "https://www.stago.com/media/280/#page=1",
+    "pdfPage": 1,
+    "listedName": "Artéion"
+  },
+  "separateResearchSource": {
+    "bytes": 182712,
+    "sha256": "d9142caafedaf42eb4eddc739a0f6db5616cbf73fc55a2640cf932d27942f525",
+    "url": "https://www.chu-angers.fr/etudes/hera-quali",
+    "title": "HERA-QUALI",
+    "sponsor": "ARTEION",
+    "updatedAsFiled": "2026-08-25",
+    "startAsFiled": "2024-01-25",
+    "endAsFiled": "2028-12-25",
+    "printsDeviceIdentifier": false
+  },
+  "usExactQuery": {
+    "bytes": 49,
+    "sha256": "096448dbcea641ef0ff57db4e5676c102d27cca9d8a77ae57ab4b67b32f550f2",
+    "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=03760356780021",
+    "httpStatus": 404
+  }
+}
