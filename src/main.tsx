@@ -39,6 +39,7 @@ import {AntiXaRecallComparison} from './AntiXaRecallComparison';
 import {FreeProteinSSafetyEvidence} from './FreeProteinSSafetyEvidence';
 import {CanadaStagoAnalyzerAward} from './organization-procurement/CanadaStagoAnalyzerAward';
 import {JacksonStagoAwards} from './organization-procurement/JacksonStagoAwards';
+import {CookCountyStagoHistory} from './organization-procurement/CookCountyStagoHistory';
 import {SthemoDdiMSafetyEvidence} from './SthemoDdiMSafetyEvidence';
 import {SthemoDdiMalaysiaRegistrationEvidence} from './SthemoDdiMalaysiaRegistrationEvidence';
 import {BrazilNotificationHistory} from './BrazilNotificationHistory';
@@ -399,6 +400,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
   const procurementReaders=!activeInvestigation&&<>
     <CanadaStagoAnalyzerAward route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>
     <JacksonStagoAwards route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>
+    <CookCountyStagoHistory route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>
     <ChileStagoAward route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>
     <KyjovServiceOrder route={route}/>
     <EudamedDeviceEvidence route={route}/>
