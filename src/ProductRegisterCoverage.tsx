@@ -19,6 +19,11 @@ const euComparisons=[
   {key:'quantra',label:'Quantra analyzer and accessories',query:'08500037610001CX',heading:'quantra-eudamed-title'},
   {key:'sta',label:'STA Compact Max and R Max versions',query:'sta eudamed',heading:'eudamed-sta-instruments-title'},
 ] as const;
+const relatedSourceComparisons=[
+  {key:'taiwan-00367',label:'Taiwan licence and device ID for REF 00367',query:'00367',country:'TW',snapshot:'snapshot',heading:'tw-registry-supplement-title'},
+  {key:'canada-us-safety',label:'Historical Canada and U.S. recalls',query:'RA-71861',country:'',heading:'ca-us-historical-recall-title'},
+  {key:'staclot-actions',label:'Staclot Protein S lot 273074',query:'273074',country:'',heading:'staclot-lot-title'},
+] as const;
 type EuTransition={from:string;to:string;key:string;heading:string;landed:boolean};
 
 export function ProductRegisterCoverage({route,canadaBrowse}:{route:Route;canadaBrowse?:CanadaLicenceView}){
@@ -107,6 +112,14 @@ export function ProductRegisterCoverage({route,canadaBrowse}:{route:Route;canada
         <ul>{supplementalEuComparisons.map(c=>{
           const href=routeHref({...route,q:c.query});
           return <li key={c.key}><a id={'product-register-eu-'+c.key} href={href} onClick={event=>rememberEu(event,href,c.key,c.heading)}>{c.label}</a></li>;
+        })}</ul>
+      </nav>}
+      {!selected&&!filtering&&!route.jurisdiction&&<nav aria-labelledby="product-register-comparison-title" className="product-register-eu">
+        <h3 id="product-register-comparison-title">Compare product records across countries</h3>
+        <p>Open the source records side by side. Shared identifiers help match records, but do not establish a shipment or a licence in another country.</p>
+        <ul>{relatedSourceComparisons.map(c=>{
+          const href=routeHref({...route,q:c.query,jurisdiction:c.country,twRegister:'snapshot' in c?c.snapshot:undefined});
+          return <li key={c.key}><a id={'product-register-eu-'+c.key} href={href} onClick={event=>rememberEu(event,href,c.key,c.heading)}>{c.label}</a></li>
         })}</ul>
       </nav>}
     </section>

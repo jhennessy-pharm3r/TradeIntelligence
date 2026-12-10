@@ -17,7 +17,7 @@ export function TfdaInstrumentEvidence({route}:{route:Route}){
     {mode==='entry'?<p>Read six administrative equipment records from the Taiwan FDA. They are separate from published findings.</p>:
       <p>These are supporting records for the Taiwan FDA evidence jurisdiction. Search by printed name or the full licence ID, including the prefix. Numeric suffixes are not unique. These records are separate from published totals and downloads.</p>}
     <p><a href={routeHref(changing)}>{mode==='entry'?'View Taiwan FDA instrument records':'Return to all evidence jurisdictions'}</a></p>
-    {view&&<p><a href={switchHref}>{snapshot?'Return to six archived instrument licences':'Browse 60 licences in the newer Taiwan snapshot'}</a></p>}
+    {view&&<p><a href={switchHref}>{snapshot?'Return to six archived instrument licences':'Browse the Taiwan licence snapshot and updates'}</a></p>}
     {view&&snapshot&&<TaiwanLicenceCohort key={query} route={{...route,q:query}}/>}
     {view&&!snapshot&&<>
       <dl>

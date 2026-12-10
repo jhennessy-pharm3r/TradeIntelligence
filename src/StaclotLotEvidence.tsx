@@ -15,7 +15,7 @@ export function StaclotLotEvidence({route}:{route:Route}){
  const [dk,nl]=m.hosts;
  return <section className="ledger" aria-labelledby="staclot-lot-title">
   <p className="kicker">HISTORICAL SAFETY EVIDENCE · NOT IN PUBLISHED COUNTS</p>
-  <h2 id="staclot-lot-title">Staclot Protein S: lot {info.reference.lot}</h2>
+  <h2 id="staclot-lot-title" tabIndex={-1}>Staclot Protein S: lot {info.reference.lot}</h2>
   <p>These sources document the same lot. Each source has its own scope; the comparison does not establish shipments between countries.</p>
   <nav aria-label="Staclot lot source scope">{(route.jurisdiction?['']:countries).map(country=><span key={country}><a href={routeHref({...route,q:info.reference.lot,jurisdiction:country})}>{country?labels[country as keyof typeof labels]+' source only':'Compare all four source jurisdictions'}</a>{country?' · ':''}</span>)}</nav>
   {scope('US')&&<article className="catalogue-reader" aria-labelledby="staclot-us-title">
