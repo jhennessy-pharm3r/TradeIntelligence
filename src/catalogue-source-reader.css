@@ -14,3 +14,6 @@
 @media(max-width:480px){.catalogue-reader dl{grid-template-columns:minmax(0,1fr)}}
 
 .catalogue-reader dd{min-width:0;overflow-wrap:anywhere}
+
+.cat-catalogue-comparison{margin:.8rem 0;border-top:1px solid var(--line);padding-top:.6rem}
+@media(max-width:480px){.catalogue-reader-cat{padding-inline:.45rem}}

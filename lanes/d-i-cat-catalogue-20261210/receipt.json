@@ -1,0 +1,45 @@
+{
+  "checkedOn": "2026-12-10",
+  "sources": {
+    "us2019": {
+      "url": "https://www.stago-us.com/sites/stago_us/files/2022-12/2019_USProduct_Catalog_lowres.pdf",
+      "bytes": 8195528,
+      "sha256": "5655efc7656c2c732b5f694508df0a0662d1e5d253d092fbe1dcb5a52a31b0a4",
+      "pages": 74,
+      "locators": [17, 18, 28]
+    },
+    "us2024": {
+      "url": "https://www.stago-us.com/sites/stago_us/files/2024-04/US_Product_Catalog.pdf",
+      "bytes": 15445983,
+      "sha256": "6b2079265ebff5ceaef6741ab74faf0dfe61de5500335997db29673dbbd70126",
+      "pages": 57,
+      "locators": [16, 17]
+    },
+    "global2024": {
+      "url": "https://www.stago.com/sites/default/files/2024-06/Stago-catalogue-2024-English-version.pdf",
+      "bytes": 5473321,
+      "sha256": "e498639526bd79ea5fd3285b030ea8353657f8764cccc21af951102f96756953",
+      "pages": 76,
+      "locators": [18, 20]
+    },
+    "us2025": {
+      "url": "https://www.stago-us.com/sites/stago_us/files/2025-03/2025%20DSI%20Product%20Catalog%20-%20NA_PROM_24_0112.pdf",
+      "bytes": 14511099,
+      "sha256": "6b434f5e9ada1a7a95243ae4ad00962a1ac7168a90a6a279c4d4416ff8d0478b",
+      "pages": 55,
+      "locators": [14]
+    },
+    "canadaTraining": {
+      "url": "https://webca.stago.com/products-services/savor/on-site-operator-training/",
+      "bytes": 59088,
+      "sha256": "ad05389b5cc369cbd18f08696ae7fe9bf7bf3fd56f0fafba9e1795b8421234e9",
+      "locator": "On-Site Basic Operator Training — CAT; catalogue row 08418"
+    },
+    "genesiaOverview": {
+      "url": "https://www.stago.com/products-services/st-genesia/",
+      "bytes": 61794,
+      "sha256": "b19b87cb7095ce79a3a4cb80360e6aca87b9c7ff463ba438f8124463590a6160",
+      "locator": "ST Genesia introduction; CAT relationship"
+    }
+  }
+}
