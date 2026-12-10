@@ -2,6 +2,7 @@
 
 ## December 9 UTC — Current public demo and release queue
 
+- [Eight historical FDA identifier checks #642](docs/lanes/g-fda-name-review-registry-release-2026-12-10.md) are verified live. No exact device registration/listing hits; all eight historical identities remain unresolved and outside trade totals.
 - [Maastricht and Jolimont QPlus studies #641](docs/lanes/j-i-benelux-quantra-studies-release-2026-12-10.md) are verified live. Two historical research records are separate from procurement, installation, and current use.
 - [Two UniHA Quantra frameworks #640](docs/lanes/j-i-fr-reunion-uniha-frameworks-release-2026-12-09.md) are verified live. They distinguish the equipment lot from supplies and maintenance, without identifying a Réunion hospital order.
 - [Japan Quantra notifications and Dokkyo QPlus study #639](docs/lanes/d-j-i-japan-quantra-release-2026-12-09.md) are verified live. Three separate device notifications and one historical study stay distinct from the 2021 recall.

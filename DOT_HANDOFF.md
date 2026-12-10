@@ -27,6 +27,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 [BioCytex insert-page audit #616](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/616) is retained on main (ad065cac, [Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48254160787)). Fifteen original fingerprints and 117 candidate page locators passed offline replay. No product, material composition or regulatory claim was admitted to the demo.
 
+[Eight historical FDA identifier checks #642](docs/lanes/g-fda-name-review-registry-release-2026-12-10.md) are verified live. No exact device registration/listing hits; all eight historical identities remain unresolved and outside trade totals.
+
 [Maastricht and Jolimont QPlus studies #641](docs/lanes/j-i-benelux-quantra-studies-release-2026-12-10.md) are verified live. Two historical research records are separate from procurement, installation, and current use.
 
 [Two UniHA Quantra frameworks #640](docs/lanes/j-i-fr-reunion-uniha-frameworks-release-2026-12-09.md) are verified live. They distinguish the equipment lot from supplies and maintenance, without identifying a Réunion hospital order.
