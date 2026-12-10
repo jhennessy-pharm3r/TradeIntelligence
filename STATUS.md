@@ -2,6 +2,7 @@
 
 ## December 9 UTC — Current public demo and release queue
 
+- [EU comparison coverage #650](docs/lanes/d-i-eudamed-comparison-coverage-release-2026-12-10.md) is verified live. The four comparisons show 50 rows for 42 device IDs from 294 rows across three exact manufacturer IDs; 244 rows remain outside these comparisons.
 - [Product 360 EU comparison shortcuts #649](docs/lanes/d-i-eudamed-comparison-shortcuts-release-2026-12-10.md) are verified live. Four named links open existing reviewed evidence without requiring users to know a device identifier.
 - [STA instrument identity comparison #648](docs/lanes/d-i-eudamed-sta-instruments-release-2026-12-10.md) is verified live. Product 360 separates 19 Compact Max and R Max identifiers and links six exact U.S. records.
 - [Quantra EUDAMED identity comparison #647](docs/lanes/d-i-eudamed-quantra-identity-release-2026-12-10.md) is verified live. One analyzer and four other EU records share a basic identifier. Only the cleaning cartridge matched an exact primary U.S. identifier in this screen.
