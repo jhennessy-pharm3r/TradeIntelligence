@@ -1,0 +1,406 @@
+{
+  "cohort": {
+    "repositoryPath": "lanes/d-i-fda-other-510k-reader/runtime.json",
+    "archiveSha256": "3c2819d5eb34fab0ac349e9816e4dcbc6f1a4b2533aae5d30c484bf358749db7",
+    "runtimeProjectionSha256": "6895ebe1a5d35015043fb4a38294599b20e5798f743d81c5105b01ffd5a82366",
+    "records": 23
+  },
+  "comparison": "Exact printed application identifier first, then case and whitespace normalization only across all seven selected administrative fields. Original page bytes retained outside the runtime; no applicant contacts, correspondence, raw pages, attachments, clinical protocols or material data are carried.",
+  "acceptedCount": 23,
+  "heldCount": 0,
+  "newDecisions": 0,
+  "accepted": [
+    {
+      "kNumber": "K003767",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K003767",
+      "sha256": "7cdbc987ced7e07978a912e8bd4da0874a73b71a62f8f260820a49a4f4766741",
+      "bytes": 38652,
+      "archiveRecordNumber": 3066,
+      "locator": "510(k) Number, Device Name, Applicant, Decision Date, Decision, Type and Classification Product Code fields",
+      "asShown": {
+        "kNumber": "K003767",
+        "deviceName": "ASSERACHROM HPIA TEST KIT",
+        "applicant": "Diagnostica Stago, Inc.",
+        "productCode": "LCO",
+        "decisionDate": "2001-02-12",
+        "decisionCode": "SESE",
+        "submissionType": "Traditional"
+      }
+    },
+    {
+      "kNumber": "K010455",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K010455",
+      "sha256": "c533b6f6e58b85a50117932725764ac6940060d00590ef215741587df3d11f23",
+      "bytes": 38348,
+      "archiveRecordNumber": 3670,
+      "locator": "510(k) Number, Device Name, Applicant, Decision Date, Decision, Type and Classification Product Code fields",
+      "asShown": {
+        "kNumber": "K010455",
+        "deviceName": "ROTACHROM HEPARIN AND STA -ROTACHROM HEPARIN",
+        "applicant": "Diagnostica-Stago",
+        "productCode": "KFF",
+        "decisionDate": "2001-06-07",
+        "decisionCode": "SESE",
+        "submissionType": "Traditional"
+      }
+    },
+    {
+      "kNumber": "K010963",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K010963",
+      "sha256": "553515fa2aebb6c9d289200df44edc7c6d09709ee0430432143faeacfd37cee8",
+      "bytes": 38692,
+      "archiveRecordNumber": 4099,
+      "locator": "510(k) Number, Device Name, Applicant, Decision Date, Decision, Type and Classification Product Code fields",
+      "asShown": {
+        "kNumber": "K010963",
+        "deviceName": "STA-LIATEST FREE PROTEIN S TEST KIT",
+        "applicant": "Diagnostica Stago, Inc.",
+        "productCode": "GGP",
+        "decisionDate": "2001-06-06",
+        "decisionCode": "SESE",
+        "submissionType": "Traditional"
+      }
+    },
+    {
+      "kNumber": "K053111",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K053111",
+      "sha256": "e2a33396876346c392d0aec4df3576d63201e248008d91d002ef7c7f111c873c",
+      "bytes": 38885,
+      "archiveRecordNumber": 19952,
+      "locator": "510(k) Number, Device Name, Applicant, Decision Date, Decision, Type and Classification Product Code fields",
+      "asShown": {
+        "kNumber": "K053111",
+        "deviceName": "STA-CEPHASCREEN KIT",
+        "applicant": "Diagnostica Stago, Inc.",
+        "productCode": "GFO",
+        "decisionDate": "2006-05-04",
+        "decisionCode": "SESE",
+        "submissionType": "Traditional"
+      }
+    },
+    {
+      "kNumber": "K061803",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K061803",
+      "sha256": "7d95bd42f59aa9d6b446eb723bf7b5cebbe95f506821a14f281994e2e9da7e59",
+      "bytes": 39057,
+      "archiveRecordNumber": 21959,
+      "locator": "510(k) Number, Device Name, Applicant, Decision Date, Decision, Type and Classification Product Code fields",
+      "asShown": {
+        "kNumber": "K061803",
+        "deviceName": "STA - CONTROL LA 1+2",
+        "applicant": "Diagnostica Stago, Inc.",
+        "productCode": "GGC",
+        "decisionDate": "2006-07-28",
+        "decisionCode": "SESE",
+        "submissionType": "Traditional"
+      }
+    },
+    {
+      "kNumber": "K061805",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K061805",
+      "sha256": "2a483362edbf4afb3a9fd0dc777eef6a4dbc77d6b6c94554a78f757757ee0538",
+      "bytes": 38915,
+      "archiveRecordNumber": 21961,
+      "locator": "510(k) Number, Device Name, Applicant, Decision Date, Decision, Type and Classification Product Code fields",
+      "asShown": {
+        "kNumber": "K061805",
+        "deviceName": "STA - STACLOT DRVV SCREEN; STA - STACLOT DRVV CONFIRM",
+        "applicant": "Diagnostica Stago, Inc.",
+        "productCode": "GIR",
+        "decisionDate": "2006-12-06",
+        "decisionCode": "SESE",
+        "submissionType": "Traditional"
+      }
+    },
+    {
+      "kNumber": "K092113",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K092113",
+      "sha256": "a252292131c1bcdcdc01ba2c0cbce48bdbf5188eb0e16e7cd9feee5d216fbe5e",
+      "bytes": 38914,
+      "archiveRecordNumber": 31594,
+      "locator": "510(k) Number, Device Name, Applicant, Decision Date, Decision, Type and Classification Product Code fields",
+      "asShown": {
+        "kNumber": "K092113",
+        "deviceName": "STA - FREE PS CALIBRATOR",
+        "applicant": "Diagnostica Stago, Inc.",
+        "productCode": "JIX",
+        "decisionDate": "2009-11-13",
+        "decisionCode": "SESE",
+        "submissionType": "Traditional"
+      }
+    },
+    {
+      "kNumber": "K092170",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K092170",
+      "sha256": "cb1c8278eb891341d2c2c02a38b27a0566c6e52a2b4f836678b71171bfde7208",
+      "bytes": 38935,
+      "archiveRecordNumber": 31635,
+      "locator": "510(k) Number, Device Name, Applicant, Decision Date, Decision, Type and Classification Product Code fields",
+      "asShown": {
+        "kNumber": "K092170",
+        "deviceName": "STA LIATEST FREE PS",
+        "applicant": "Diagnostica Stago, Inc.",
+        "productCode": "GGP",
+        "decisionDate": "2009-12-22",
+        "decisionCode": "SESE",
+        "submissionType": "Special"
+      }
+    },
+    {
+      "kNumber": "K092937",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K092937",
+      "sha256": "2093902988b69ffdd655e3b6b644d45dd2778f12e95d721975b07fcf68a35b63",
+      "bytes": 38891,
+      "archiveRecordNumber": 32215,
+      "locator": "510(k) Number, Device Name, Applicant, Decision Date, Decision, Type and Classification Product Code fields",
+      "asShown": {
+        "kNumber": "K092937",
+        "deviceName": "STA-HYBRID HEP CALIBRATOR",
+        "applicant": "Diagnostica Stago, Inc.",
+        "productCode": "JIT",
+        "decisionDate": "2010-08-02",
+        "decisionCode": "SESE",
+        "submissionType": "Traditional"
+      }
+    },
+    {
+      "kNumber": "K111822",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K111822",
+      "sha256": "98f05680ce689b296766a771bb0450012af355052687f99423556d8db33cec59",
+      "bytes": 39829,
+      "archiveRecordNumber": 37422,
+      "locator": "510(k) Number, Device Name, Applicant, Decision Date, Decision, Type and Classification Product Code fields",
+      "asShown": {
+        "kNumber": "K111822",
+        "deviceName": "STA(R) - LIQUID ANTI-XA, MULTI HEP CALIBRATOR, QUALITY HNF / UFH, QUALITY HBPM / LMWH",
+        "applicant": "Diagnostica Stago, Inc.",
+        "productCode": "KFF",
+        "decisionDate": "2011-10-26",
+        "decisionCode": "SESE",
+        "submissionType": "Traditional"
+      }
+    },
+    {
+      "kNumber": "K132076",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K132076",
+      "sha256": "77898b0c8eef87a67ab4113dda8c8ab172a0012834d3f4a431c2213c1cce1db7",
+      "bytes": 38973,
+      "archiveRecordNumber": 43892,
+      "locator": "510(k) Number, Device Name, Applicant, Decision Date, Decision, Type and Classification Product Code fields",
+      "asShown": {
+        "kNumber": "K132076",
+        "deviceName": "REAGENT, RUSSEL VIPER VENOM - LA CONFIRM",
+        "applicant": "Dsrv, Inc.",
+        "productCode": "GIR",
+        "decisionDate": "2014-01-10",
+        "decisionCode": "SESE",
+        "submissionType": "Special"
+      }
+    },
+    {
+      "kNumber": "K132130",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K132130",
+      "sha256": "73ac399b05128fd9292c8cd0dde3c4088bc46178718fa3fce352a224b63b1850",
+      "bytes": 38972,
+      "archiveRecordNumber": 43932,
+      "locator": "510(k) Number, Device Name, Applicant, Decision Date, Decision, Type and Classification Product Code fields",
+      "asShown": {
+        "kNumber": "K132130",
+        "deviceName": "REAGENT, RUSSEL VIPER VENOM - LA SCREEN",
+        "applicant": "Dsrv, Inc.",
+        "productCode": "GIR",
+        "decisionDate": "2014-01-10",
+        "decisionCode": "SESE",
+        "submissionType": "Special"
+      }
+    },
+    {
+      "kNumber": "K141144",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K141144",
+      "sha256": "cb01544e8df1efdf00732821b6270a289eed8f6507f191cddcaee3d75bb954db",
+      "bytes": 39407,
+      "archiveRecordNumber": 46385,
+      "locator": "510(k) Number, Device Name, Applicant, Decision Date, Decision, Type and Classification Product Code fields",
+      "asShown": {
+        "kNumber": "K141144",
+        "deviceName": "STA LIATEST D-DI",
+        "applicant": "Diagnostica Stago",
+        "productCode": "DAP",
+        "decisionDate": "2014-09-03",
+        "decisionCode": "SESE",
+        "submissionType": "Traditional"
+      }
+    },
+    {
+      "kNumber": "K162227",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K162227",
+      "sha256": "402515ccebb549ad04d410ef4d5e7d38c0b91395a1b3135ddc545d626f914d8d",
+      "bytes": 39434,
+      "archiveRecordNumber": 53313,
+      "locator": "510(k) Number, Device Name, Applicant, Decision Date, Decision, Type and Classification Product Code fields",
+      "asShown": {
+        "kNumber": "K162227",
+        "deviceName": "STA® - Liatest® D-Di",
+        "applicant": "Diagnostica Stago",
+        "productCode": "DAP",
+        "decisionDate": "2016-12-10",
+        "decisionCode": "SESE",
+        "submissionType": "Traditional"
+      }
+    },
+    {
+      "kNumber": "K201513",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K201513",
+      "sha256": "df5917e7cbf4e32b2b1d5f5c14a3ef07cb2f97fa4cc29db341b0fd7a0e674bbb",
+      "bytes": 38720,
+      "archiveRecordNumber": 64929,
+      "locator": "510(k) Number, Device Name, Applicant, Decision Date, Decision, Type and Classification Product Code fields",
+      "asShown": {
+        "kNumber": "K201513",
+        "deviceName": "Quantra QPlus System",
+        "applicant": "Hemosonics, LLC",
+        "productCode": "QFR",
+        "decisionDate": "2020-08-21",
+        "decisionCode": "SESE",
+        "submissionType": "Special"
+      }
+    },
+    {
+      "kNumber": "K211485",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K211485",
+      "sha256": "33161d68127cd204a5fff8aebd244820009f19e8c3610ccd3826abe5254355c1",
+      "bytes": 38887,
+      "archiveRecordNumber": 67902,
+      "locator": "510(k) Number, Device Name, Applicant, Decision Date, Decision, Type and Classification Product Code fields",
+      "asShown": {
+        "kNumber": "K211485",
+        "deviceName": "STA- NeoPTimal",
+        "applicant": "Diagnostica Stago S.A.S",
+        "productCode": "GJS",
+        "decisionDate": "2022-12-23",
+        "decisionCode": "SESE",
+        "submissionType": "Traditional"
+      }
+    },
+    {
+      "kNumber": "K213917",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K213917",
+      "sha256": "1af628a3785d68c28706cd740a592e499ba253380927e6ead265c2d5b5ac485a",
+      "bytes": 38719,
+      "archiveRecordNumber": 69790,
+      "locator": "510(k) Number, Device Name, Applicant, Decision Date, Decision, Type and Classification Product Code fields",
+      "asShown": {
+        "kNumber": "K213917",
+        "deviceName": "QStat Cartridge",
+        "applicant": "Hemosonics, LLC",
+        "productCode": "QFR",
+        "decisionDate": "2022-11-29",
+        "decisionCode": "SESE",
+        "submissionType": "Traditional"
+      }
+    },
+    {
+      "kNumber": "K223433",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K223433",
+      "sha256": "bc904abea5fbcd0348d956113a2eb988581bbb5fb2bcad6b6c1c67a950e25006",
+      "bytes": 38478,
+      "archiveRecordNumber": 72628,
+      "locator": "510(k) Number, Device Name, Applicant, Decision Date, Decision, Type and Classification Product Code fields",
+      "asShown": {
+        "kNumber": "K223433",
+        "deviceName": "Quantra QPlus System",
+        "applicant": "Hemosonics, LLC",
+        "productCode": "QFR",
+        "decisionDate": "2022-12-13",
+        "decisionCode": "SESE",
+        "submissionType": "Special"
+      }
+    },
+    {
+      "kNumber": "K230461",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K230461",
+      "sha256": "2a42f80183d4027fbfb541f464d76895937e05fcbdd19966f173f2ed02023461",
+      "bytes": 38721,
+      "archiveRecordNumber": 73404,
+      "locator": "510(k) Number, Device Name, Applicant, Decision Date, Decision, Type and Classification Product Code fields",
+      "asShown": {
+        "kNumber": "K230461",
+        "deviceName": "Quantra Hemostasis Analyzer",
+        "applicant": "Hemosonics, LLC",
+        "productCode": "QFR",
+        "decisionDate": "2023-03-24",
+        "decisionCode": "SESE",
+        "submissionType": "Special"
+      }
+    },
+    {
+      "kNumber": "K232215",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K232215",
+      "sha256": "60a3e9555299da6188a911d286b7708ac4338f5e608be870edc4f089271ce680",
+      "bytes": 38721,
+      "archiveRecordNumber": 74773,
+      "locator": "510(k) Number, Device Name, Applicant, Decision Date, Decision, Type and Classification Product Code fields",
+      "asShown": {
+        "kNumber": "K232215",
+        "deviceName": "Quantra Hemostasis Analyzer",
+        "applicant": "Hemosonics, LLC",
+        "productCode": "QFR",
+        "decisionDate": "2023-08-24",
+        "decisionCode": "SESE",
+        "submissionType": "Special"
+      }
+    },
+    {
+      "kNumber": "K240045",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K240045",
+      "sha256": "04ba0c2620f61f8e197896db3d71886e4978aaa35dc186054cd06825e60df4d9",
+      "bytes": 38904,
+      "archiveRecordNumber": 76247,
+      "locator": "510(k) Number, Device Name, Applicant, Decision Date, Decision, Type and Classification Product Code fields",
+      "asShown": {
+        "kNumber": "K240045",
+        "deviceName": "QStat Cartridge",
+        "applicant": "Hemosonics, LLC",
+        "productCode": "QFR",
+        "decisionDate": "2024-03-27",
+        "decisionCode": "SESE",
+        "submissionType": "Special"
+      }
+    },
+    {
+      "kNumber": "K251404",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K251404",
+      "sha256": "2bdf8388cfd19b3ea08fa9ce0eed9c8a8d4bd52c34d9fa38cbf716c42b0a530b",
+      "bytes": 38721,
+      "archiveRecordNumber": 80433,
+      "locator": "510(k) Number, Device Name, Applicant, Decision Date, Decision, Type and Classification Product Code fields",
+      "asShown": {
+        "kNumber": "K251404",
+        "deviceName": "Quantra QStat Cartridge",
+        "applicant": "Hemosonics, LLC",
+        "productCode": "QFR",
+        "decisionDate": "2025-08-25",
+        "decisionCode": "SESE",
+        "submissionType": "Traditional"
+      }
+    },
+    {
+      "kNumber": "K260214",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260214",
+      "sha256": "8fd5710ac3b5fa84c7506666cd288bf835c407b1dfd0024b7966212b5201aaef",
+      "bytes": 39529,
+      "archiveRecordNumber": 82806,
+      "locator": "510(k) Number, Device Name, Applicant, Decision Date, Decision, Type and Classification Product Code fields",
+      "asShown": {
+        "kNumber": "K260214",
+        "deviceName": "STA® - Liquid Anti-Xa",
+        "applicant": "Diagnostica Stago, Inc.",
+        "productCode": "KFF",
+        "decisionDate": "2026-09-24",
+        "decisionCode": "SESE",
+        "submissionType": "Special"
+      }
+    }
+  ],
+  "held": []
+}
