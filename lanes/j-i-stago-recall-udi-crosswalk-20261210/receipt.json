@@ -1,0 +1,140 @@
+{
+  "scope": "Four public registry records, three manufacturer catalogue contexts and two exact recall-stated primary DIs. Version or Model is not the NLM Catalogue Number field. Current authorizations, commercial availability, clinical suitability, Canadian DI status, directions for use and shipment are not established.",
+  "catalogueSource": {
+    "url": "https://www.stago.com/sites/default/files/2024-06/Stago-catalogue-2024-English-version.pdf",
+    "sha256": "e498639526bd79ea5fd3285b030ea8353657f8764cccc21af951102f96756953",
+    "bytes": 5473321
+  },
+  "registryAttribution": "AccessGUDID (NLM and FDA). This use is not endorsed by NLM, NIH, HHS or the FDA. GMDN content and D&B fields are excluded.",
+  "terms": "https://accessgudid.nlm.nih.gov/terms",
+  "positive": [
+    {
+      "catalogueAsPrinted": "00600",
+      "catalogueProductLabel": "Staclot LA",
+      "cataloguePhysicalPage": 50,
+      "fdaRecallRecord": "Z-0610-2019",
+      "fdaRecallRecordUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRes/res.cfm?id=169456",
+      "fdaRecallRecordSha256": "78dea27d938a51110150f926323d2ec82fd0de49466f9545039bc5f56444ea6f",
+      "relationship": "catalogue/model context; no FDA recall-stated DI for this item",
+      "publicRegistry": {
+        "lookupUrl": "https://accessgudid.nlm.nih.gov/api/v2/devices/lookup.json?di=03607450006001",
+        "bytes": 2488,
+        "sha256": "45349fb29659ae612fc0f304d2987933d022369361e0099e7a69e4d82f461757",
+        "publicRecordKey": "749d93d2-e16b-436a-9fae-20ee1c3b7574",
+        "brand": "Staclot® LA",
+        "versionOrModel": "00600",
+        "catalogueNumber": null,
+        "labelerName": "DIAGNOSTICA STAGO",
+        "publicVersionNumber": 4,
+        "publicVersionDate": "2021-05-03",
+        "identifiers": [
+          {
+            "id": "03607450006001",
+            "role": "Primary",
+            "agency": "GS1"
+          }
+        ]
+      }
+    },
+    {
+      "catalogueAsPrinted": "00675",
+      "catalogueProductLabel": "STA-Unicalibrator",
+      "cataloguePhysicalPage": 57,
+      "fdaRecallRecord": "Z-0737-2020",
+      "fdaRecallRecordUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRes/res.cfm?ID=178244",
+      "fdaRecallRecordSha256": "13696b66ca614be1605b99c7f3a19a4000b07fb6cc1e525515d52e0b1b0059fd",
+      "relationship": "exact recall-stated primary DI",
+      "publicRegistry": {
+        "lookupUrl": "https://accessgudid.nlm.nih.gov/api/v2/devices/lookup.json?di=13607450006756",
+        "bytes": 2915,
+        "sha256": "d104459f4c031a403764e445e3e7a8352e3fb72c4b51f18669c3de11a4b18af8",
+        "publicRecordKey": "bae28d89-361e-4253-932f-0c5364fe1e1c",
+        "brand": "STA® - Unicalibrator",
+        "versionOrModel": "00675",
+        "catalogueNumber": null,
+        "labelerName": "DIAGNOSTICA STAGO",
+        "publicVersionNumber": 5,
+        "publicVersionDate": "2026-05-18",
+        "identifiers": [
+          {
+            "id": "13607450006756",
+            "role": "Primary",
+            "agency": "GS1"
+          },
+          {
+            "id": "03607450006759",
+            "role": "Unit of Use",
+            "agency": "GS1"
+          }
+        ]
+      }
+    },
+    {
+      "catalogueAsPrinted": "00678",
+      "catalogueProductLabel": "STA-System Control N+P",
+      "cataloguePhysicalPage": 58,
+      "fdaRecallRecord": "Z-0738-2020",
+      "fdaRecallRecordUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=178245",
+      "fdaRecallRecordSha256": "57aef60864aca318ba36cff014834b193f13a8da52c7e24b9048fa144a8dd08f",
+      "relationship": "exact recall-stated primary DI",
+      "publicRegistry": {
+        "lookupUrl": "https://accessgudid.nlm.nih.gov/api/v2/devices/lookup.json?di=03607450006780",
+        "bytes": 3180,
+        "sha256": "a5e9f05cc049a9941b6bd55a02f4328607aa074a7085f82f2fda77f0d6f4052f",
+        "publicRecordKey": "fbca1416-d24d-4211-bff6-c9c6342f42bd",
+        "brand": "STA® - System Control N + P",
+        "versionOrModel": "00678",
+        "catalogueNumber": null,
+        "labelerName": "DIAGNOSTICA STAGO",
+        "publicVersionNumber": 5,
+        "publicVersionDate": "2026-05-18",
+        "identifiers": [
+          {
+            "id": "03607450006780",
+            "role": "Primary",
+            "agency": "GS1"
+          }
+        ]
+      }
+    }
+  ],
+  "unitOfUseLookup": {
+    "sameRecord": "bae28d89-361e-4253-932f-0c5364fe1e1c",
+    "reportedRole": "Unit of Use",
+    "id": "03607450006759",
+    "lookupUrl": "https://accessgudid.nlm.nih.gov/api/v2/devices/lookup.json?di=03607450006759",
+    "sha256": "d104459f4c031a403764e445e3e7a8352e3fb72c4b51f18669c3de11a4b18af8",
+    "addsDeviceRecord": false
+  },
+  "distinctNegative": {
+    "reason": "Separate model 00594 under the same FDA event, not an exact Canadian RA-68488 lot or product link. No current manufacturer-catalogue assertion is made for this excluded record.",
+    "fdaProductRecord": "Z-0611-2019",
+    "publicRegistry": {
+      "lookupUrl": "https://accessgudid.nlm.nih.gov/api/v2/devices/lookup.json?di=03607450005943",
+      "bytes": 2491,
+      "sha256": "b6c01237a3148f964e3501adbde4d2970517543a071e5cfa016ae790ff8a20c1",
+      "publicRecordKey": "13adf12e-38ea-4e89-8ba1-07565ac6d212",
+      "brand": "Staclot® LA 20",
+      "versionOrModel": "00594",
+      "catalogueNumber": null,
+      "labelerName": "DIAGNOSTICA STAGO",
+      "publicVersionNumber": 4,
+      "publicVersionDate": "2021-04-23",
+      "identifiers": [
+        {
+          "id": "03607450005943",
+          "role": "Primary",
+          "agency": "GS1"
+        }
+      ]
+    }
+  },
+  "totals": {
+    "originalRegistryResponses": 5,
+    "distinctPrimaryRegistryRecords": 4,
+    "catalogueContexts": 3,
+    "exactRecallPrintedPrimaryDis": 2,
+    "catalogueModelOnlyLinks": 1,
+    "additionalCanonicalRecords": 0
+  }
+}
