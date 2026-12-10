@@ -2,6 +2,7 @@
 
 ## December 10 UTC — Current public demo and release queue
 
+- [Historical FDA analyzer references #671](docs/lanes/d-i-fda-legacy-analyzer-release-2026-12-10.md) are verified live. Product 360 keeps two dated FDA decisions separate from their named analyzer references.
 - [FDA decision K263879 #669](docs/lanes/d-i-fda-k263879-release-2026-12-10.md) is verified live. Product 360 links the exact FDA decision and agency review and explains why the mismatched indexed summary was excluded.
 - [Canadian Stago analyzer procurement #667](docs/lanes/g-j-canada-dnd-stago-analyzer-release-2026-12-10.md) is verified live. The Organization view presents one award, with two sources’ dates and total values kept separate.
 - [Malaysian sthemO DDi registrations #666](docs/lanes/d-i-sthemo-ddi-malaysia-reader-release-2026-12-10.md) are verified live. The assay and its quality control have separate registrations and remain separate from the safety case.
