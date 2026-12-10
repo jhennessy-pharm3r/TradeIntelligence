@@ -16,7 +16,7 @@ export function EudamedTcoagEvidence({route}:{route:Route}){
   if(!rows.length)return null;
   return <section className="ledger" aria-labelledby="eudamed-tcoag-title">
     <p className="kicker">EU DEVICE REGISTRY · SUPPORTING EVIDENCE</p>
-    <h2 id="eudamed-tcoag-title">Tcoag device identifiers across registers</h2>
+    <h2 id="eudamed-tcoag-title" tabIndex={-1}>Tcoag device identifiers across registers</h2>
     <p>The December 9, 2026 EUDAMED extract has 69 rows under Tcoag Ireland’s manufacturer ID, representing 61 distinct primary device identifiers. Eight identifiers each appear on two registry rows. Count the identifier once, but keep both records.</p>
     <details><summary>How to read this comparison</summary><ul>
       <li><a href={receipt.extract.documentation} target="_blank" rel="noreferrer">European Commission · EUDAMED extract documentation</a></li>
