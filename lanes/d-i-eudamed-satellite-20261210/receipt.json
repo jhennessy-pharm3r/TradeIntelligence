@@ -1,0 +1,105 @@
+{
+  "checkedOn": "2026-12-10",
+  "euExtract": {
+    "bytes": 1590955384,
+    "sha256": "b303edfdb542eacb197c8652a88601c2e2fab2c442c78580462dd5cf54d6a92b",
+    "rows": 8156374,
+    "sourceDate": "2026-12-09",
+    "url": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full?format=csv&api-version=v1.0"
+  },
+  "rows": [
+    {
+      "eu": {
+        "PRIMARY_DI": "03607450590043",
+        "MF_SRN": "FR-MF-000017089",
+        "MF_NAME": "Diagnostica Stago",
+        "REFERENCE": "59004",
+        "TRADE_NAME": "STA Satellite Max®",
+        "BASIC_UDI": "3607450INST0005UM",
+        "VERSION_NUMBER": "1",
+        "UDI_DI_DATA_ULID": "01GJ3DHH62T6SMEC7131KFY34R"
+      },
+      "usLookup": {
+        "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=03607450590043",
+        "httpStatus": 200,
+        "bytes": 2536,
+        "sha256": "269c54826cded60fd4a9a47e317b45abfc33dce07e5beac3a8a4150e63b52fbe",
+        "match": {
+          "versionModelNumber": "59004",
+          "brandName": "STA Satellite Max®",
+          "companyName": "DIAGNOSTICA STAGO",
+          "devicePublishDate": "2026-10-06T00:00:00.000Z",
+          "deviceRecordStatus": "Published"
+        }
+      }
+    },
+    {
+      "eu": {
+        "PRIMARY_DI": "03607450580303",
+        "MF_SRN": "FR-MF-000017089",
+        "MF_NAME": "Diagnostica Stago",
+        "REFERENCE": "58030",
+        "TRADE_NAME": "STA Satellite Max®",
+        "BASIC_UDI": "3607450INST0005UM",
+        "VERSION_NUMBER": "1",
+        "UDI_DI_DATA_ULID": "01GJ3DWDFBTT6427X5HESG5X21"
+      },
+      "usLookup": {
+        "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=03607450580303",
+        "httpStatus": 404,
+        "bytes": 49,
+        "sha256": "961f17393cfbff3e99c65bd28f35565f7315e0db1eb2362a13fc13215daee56b"
+      }
+    },
+    {
+      "eu": {
+        "PRIMARY_DI": "33607450394307",
+        "MF_SRN": "FR-MF-000017089",
+        "MF_NAME": "Diagnostica Stago",
+        "REFERENCE": "39430",
+        "TRADE_NAME": "STA Satellite Cuvettes",
+        "BASIC_UDI": "3607450CONS0005P8",
+        "VERSION_NUMBER": "1",
+        "UDI_DI_DATA_ULID": "01GJ4WGE486605EE42JW7BK7H3"
+      },
+      "usLookup": {
+        "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=33607450394307",
+        "httpStatus": 404,
+        "bytes": 49,
+        "sha256": "42b2f111c063fb69ef30151b063d0d25169416f0e865cea93f981361561484eb"
+      }
+    }
+  ],
+  "canadaNotice": {
+    "bytes": 32929,
+    "sha256": "1347fdc51a65053b15f5d2f2feb899dca10794ce912eb5e18177ae0373087e89",
+    "url": "https://recalls-rappels.canada.ca/en/alert-recall/sta-liquid-anti-xa",
+    "id": "RA-77769",
+    "matchedReference": "59004"
+  },
+  "manufacturerCatalogue": {
+    "bytes": 5473321,
+    "sha256": "e498639526bd79ea5fd3285b030ea8353657f8764cccc21af951102f96756953",
+    "url": "https://www.stago.com/sites/default/files/2024-06/Stago-catalogue-2024-English-version.pdf",
+    "pdfPageByReference": {
+      "58030": 14,
+      "39430": 15
+    }
+  },
+  "priorNoticeReceipt": {
+    "sha256": "abfe98d511de0c5ff65f15e988eb8b6bc69900435139809b92c15bc76cc0f562",
+    "reference": "RIS-25-0006",
+    "coveredDeviceIds": [
+      "03607450590043",
+      "03607450580303"
+    ],
+    "fdaEvent": "97287",
+    "matchingFdaEventMaxIds": []
+  },
+  "taiwanProjection": {
+    "sha256": "972e6a2f0ea495e8d8f161d8114f58d6aa1510a25b9fdbaeec5c534057f73fc8",
+    "licence": "衛部醫器輸字第033286號",
+    "di": "03607450590043",
+    "rowOrdinal": 301368
+  }
+}
