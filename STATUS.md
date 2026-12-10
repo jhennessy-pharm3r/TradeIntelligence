@@ -2,6 +2,7 @@
 
 ## December 9 UTC — Current public demo and release queue
 
+- [Quantra EUDAMED identity comparison #647](docs/lanes/d-i-eudamed-quantra-identity-release-2026-12-10.md) is verified live. One analyzer and four other EU records share a basic identifier. Only the cleaning cartridge matched an exact primary U.S. identifier in this screen.
 - [Tcoag EUDAMED and U.S. identifier comparison #646](docs/lanes/d-i-eudamed-tcoag-overlap-release-2026-12-10.md) is verified live. The app keeps eight two-row sets together under one identifier per set and links seven exact U.S. matches.
 - [EUDAMED sthemO identity comparison #645](docs/lanes/d-i-eudamed-identity-comparison-release-2026-12-10.md) is verified live. Official EU records and the manufacturer notice now show both printed catalogue pairings, without replacing either.
 - [Coag.One catalogue and device identifiers #644](docs/lanes/d-i-coagone-catalogue-comparison-release-2026-12-10.md) are verified live. Two gateway references stay separate from server licence 86765 and its distinct V7 and V8 identifier records.
