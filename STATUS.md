@@ -2,6 +2,7 @@
 
 ## December 10 UTC — Current public demo and release queue
 
+- [Jackson Health System procurement records #686](docs/lanes/j-i-jackson-stago-awards-reader-release-2026-12-10.md) are verified live. Eleven report rows cover ten projects; differing values for the same project are not added.
 - [Product 360 cross-country comparison shortcuts #685](docs/lanes/m-product-compare-shortcuts-release-2026-12-10.md) are verified live. Three links go to exact source sections with keyboard and Back focus.
 - [Staclot Protein S lot 273074 source comparison #683](docs/lanes/j-i-staclot-273074-reader-release-2026-12-10.md) is verified live. Four regulator scopes keep the FDA aggregate and the two locally attributed non-import statements separate.
 - [Exact catalogue reference for Taiwan licence 039044 #682](docs/lanes/d-i-tw-039044-ref-reader-release-2026-12-10.md) is verified live. Both newer licence rows print REF 00367 and the earlier UDI filing remains under licence 020967.
