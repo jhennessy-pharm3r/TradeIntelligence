@@ -2,6 +2,7 @@
 
 ## December 10 UTC — Current public demo and release queue
 
+- [Lossless Atlas startup geometry #690](docs/lanes/m-atlas-lossless-startup-release-2026-12-10.md) is verified live. Initial JavaScript is 329,300 bytes smaller before compression; six map views are pixel-identical.
 - [Cook County Health historical Stago contracts #689](docs/lanes/j-i-cook-county-stago-history-release-2026-12-10.md) are verified live. The 81 matching checks and separate 2023 board action remain distinct.
 - [Jackson Health System procurement records #686](docs/lanes/j-i-jackson-stago-awards-reader-release-2026-12-10.md) are verified live. Eleven report rows cover ten projects; differing values for the same project are not added.
 - [Product 360 cross-country comparison shortcuts #685](docs/lanes/m-product-compare-shortcuts-release-2026-12-10.md) are verified live. Three links go to exact source sections with keyboard and Back focus.
