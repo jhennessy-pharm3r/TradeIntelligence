@@ -1,0 +1,165 @@
+{
+  "groups": {
+    "3607450INST0003UH": "STA Compact Max",
+    "3607450INST0004UK": "STA R Max"
+  },
+  "manufacturer": [
+    "Diagnostica Stago",
+    "FR-MF-000017089"
+  ],
+  "source": "https://developer.datalake.sante.service.ec.europa.eu/api-details#api=api-SANTE-eudamedfull-v1-0",
+  "rows": [
+    [
+      "03607450589894",
+      "3607450INST0003UH",
+      "58989",
+      "STA Compact Max® 2",
+      "8ade0ae5-63ac-4323-8bae-6cd16b8f0a0c",
+      "STA Compact Max® (with cap piercing option)"
+    ],
+    [
+      "03607450589900",
+      "3607450INST0003UH",
+      "58990",
+      "STA Compact Max® 2",
+      "6205d179-463d-43eb-b5b6-019b528ab516",
+      "STA Compact Max®"
+    ],
+    [
+      "03607450589924",
+      "3607450INST0004UK",
+      "58992",
+      "STA R Max® 2",
+      "5fd15c10-5b0e-4108-8d7b-312ac0c5ea05",
+      null
+    ],
+    [
+      "03607450590104",
+      "3607450INST0004UK",
+      "59010",
+      "STA R Max® 2",
+      "d9d3c07d-e55c-407f-9b77-c74ad2d6836b",
+      "STA R Max® (with cap piercing option)"
+    ],
+    [
+      "03607450590128",
+      "3607450INST0004UK",
+      "59012",
+      "STA R Max® 2",
+      "32a908e4-e2e2-40e5-b7d1-429961d77c41",
+      null
+    ],
+    [
+      "03607450590135",
+      "3607450INST0004UK",
+      "59013",
+      "STA R Max® 2",
+      "be263f4e-01dd-46d0-a39b-0383ced44e41",
+      "STA R Max®"
+    ],
+    [
+      "03607450590197",
+      "3607450INST0003UH",
+      "59019",
+      "STA Compact Max® 3",
+      "6b994b4b-5fae-4242-a66d-8bf897d9e9ff",
+      null
+    ],
+    [
+      "03607450590203",
+      "3607450INST0004UK",
+      "59020",
+      "STA R Max® 3",
+      "e69c2656-d6ca-4f31-8ff5-2f5598c4a0e6",
+      null
+    ],
+    [
+      "03607450590210",
+      "3607450INST0004UK",
+      "59021",
+      "STA R Max® 3",
+      "16136024-ed3c-4be7-9b8a-68b459ac19ed",
+      null
+    ],
+    [
+      "03607450590227",
+      "3607450INST0003UH",
+      "59022",
+      "STA Compact Max® 3",
+      "53ca7887-ea85-4081-a0b7-3fa6ba80d037",
+      null
+    ],
+    [
+      "03607450590234",
+      "3607450INST0003UH",
+      "59023",
+      "STA Compact Max® 3",
+      "35d5c0dd-745f-44fe-b924-4be2d981eb40",
+      null
+    ],
+    [
+      "03607450590241",
+      "3607450INST0004UK",
+      "59024",
+      "STA R Max® 3",
+      "a25403ba-eb37-4f75-a46f-c1da4007c40e",
+      null
+    ],
+    [
+      "03607450590258",
+      "3607450INST0004UK",
+      "59025",
+      "STA R Max® 3",
+      "40ed7575-703c-4430-adeb-31c1ba27f722",
+      null
+    ],
+    [
+      "03607450590265",
+      "3607450INST0004UK",
+      "59026",
+      "STA R Max®",
+      "e56dce1d-f986-4b07-a25f-71608ec8ba00",
+      "STA R Max®"
+    ],
+    [
+      "03607450590272",
+      "3607450INST0004UK",
+      "59027",
+      "STA R Max®",
+      "d2c8658d-b9a7-44ec-bd3d-056b49325aa1",
+      "STA R Max® (with cap piercing option)"
+    ],
+    [
+      "03607450590289",
+      "3607450INST0004UK",
+      "59028",
+      "STA R Max® 3",
+      "a04f3d3c-54eb-42bb-bf47-2889785f0c80",
+      null
+    ],
+    [
+      "03607450590296",
+      "3607450INST0004UK",
+      "59029",
+      "STA R Max® 3",
+      "2184d869-0081-48dd-bf29-5aadf7f01541",
+      null
+    ],
+    [
+      "03607450590302",
+      "3607450INST0004UK",
+      "59030",
+      "STA R Max® 3",
+      "698bbd8b-e9ad-4c20-a4c6-bacbafe61280",
+      null
+    ],
+    [
+      "03607450590319",
+      "3607450INST0004UK",
+      "59031",
+      "STA R Max® 3",
+      "1d22d7c5-f6dd-481c-b025-e216f2f114da",
+      null
+    ]
+  ]
+}
