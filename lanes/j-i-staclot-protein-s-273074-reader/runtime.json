@@ -1,0 +1,57 @@
+{
+  "reference": {
+    "fdaCatalogue": "00746",
+    "europeAndColombiaTextCatalogue": "0746",
+    "lot": "273074"
+  },
+  "unitedStates": {
+    "recall": "Z-3047-2026",
+    "event": "99531",
+    "detailId": "221774",
+    "initiated": "2026-07-29",
+    "recallDatabasePosted": "2026-08-28",
+    "enforcementReportDate": "2026-09-09",
+    "classification": "Class II",
+    "quantityInCommerce": 5220,
+    "printedLocations": 18,
+    "uniqueStateOrTerritoryCodes": 17,
+    "aggregateOnly": true
+  },
+  "manufacturerNotice": {
+    "reference": "RC-26-0004",
+    "letterDate": "2026-07-20",
+    "hosts": [
+      {
+        "country": "DK",
+        "localCase": "2026073131",
+        "posted": "2026-07-22"
+      },
+      {
+        "country": "NL",
+        "posted": "2026-08-18"
+      }
+    ]
+  },
+  "colombia": {
+    "notice": "257-2026",
+    "posted": "2026-08-20",
+    "statusAsCaptured": "Situación cerrada",
+    "registrationNumbers": [
+      "2020RD-0006381",
+      "2024RD-0009009"
+    ],
+    "nonImportStatementPdfPage": 2,
+    "nonImportStatementsAsAttributedTo": [
+      "ANNAR DIAGNÓSTICA IMPORT S.A.S.",
+      "DISTRIQUIMICOS ALDIR S.A.S"
+    ],
+    "nationwideAbsenceEstablished": false
+  },
+  "urls": {
+    "fda": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=221774",
+    "denmark": "https://laegemiddelstyrelsen.dk/da/udstyr/sikkerhedsmeddelelser/2026/07/diagnostica-stago-anbefaler-ophoer-af-brugen-af-visse-lotnumre-af-sta-staclot-protein-s,-da-de-kraever-hyppigere-kalibrering/",
+    "netherlands": "https://www.igj.nl/documenten/fsn-2026/08/18/diagnostica-stago-rc-26-0004-sta-staclot-protein-s",
+    "colombia": "https://www.invima.gov.co/alertas-sanitarias/sta-staclot-protein-s",
+    "colombiaPdf": "https://www.invima.gov.co/alertas-sanitarias/10003/pdf"
+  }
+}
