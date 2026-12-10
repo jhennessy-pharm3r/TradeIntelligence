@@ -1,0 +1,88 @@
+{
+  "checkedOn": "2026-12-10",
+  "euExtract": {
+    "bytes": 1590955384,
+    "sha256": "b303edfdb542eacb197c8652a88601c2e2fab2c442c78580462dd5cf54d6a92b",
+    "url": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full?format=csv&api-version=v1.0",
+    "rowsScanned": 8156374,
+    "sourceDate": "2026-12-09"
+  },
+  "euDevices": [
+    {
+      "MF_NAME": "Diagnostica Stago",
+      "MF_SRN": "FR-MF-000017089",
+      "REFERENCE": "01234",
+      "PRIMARY_DI": "03607450012347",
+      "BASIC_UDI": "36074509DDI00054J",
+      "TRADE_NAME": "sthemO DDi M",
+      "VERSION_NUMBER": "1",
+      "UDI_DI_DATA_ULID": "01HQ6CVMWDASBHJ62CBBWM60GE"
+    },
+    {
+      "MF_NAME": "Diagnostica Stago",
+      "MF_SRN": "FR-MF-000017089",
+      "REFERENCE": "01245",
+      "PRIMARY_DI": "03607450012453",
+      "BASIC_UDI": "3607450CTLS0020QX",
+      "TRADE_NAME": "sthemO DDi QC 1&2",
+      "VERSION_NUMBER": "2",
+      "UDI_DI_DATA_ULID": "01HR54PDPSBZFMBCE3FHFS1RK7"
+    }
+  ],
+  "malaysianRegistrations": [
+    {
+      "reference": "01234",
+      "matchedProductRow": 1,
+      "registerSiteDate": "2026-12-09",
+      "productName": "sthemO DDi M",
+      "registration": "IVDC2498724-186850",
+      "representative": "ALL EIGHTS (M) SDN BHD",
+      "role": "AUTHORIZED REPRESENTATIVE",
+      "validFromAsFiled": "17/10/2024",
+      "validThroughAsFiled": "16/10/2029",
+      "listedRows": 3,
+      "additionalRowsWithSameReference": 2,
+      "additionalRowsWithNoIdentifier": 0,
+      "url": "https://mdar.mda.gov.my/frontend/web?id=105945&r=carian%2Fview",
+      "captures": [
+        {
+          "bytes": 110972,
+          "sha256": "167ed0fbb606143541468ff7e6055f2d5df91cd06513ce898bcaec96d1cc97d5",
+          "file": "01234.html"
+        },
+        {
+          "bytes": 111032,
+          "sha256": "7c407206d1bd03e4d855b6c573900a2b417299475d140d540e071d78258265b9",
+          "file": "01234-repeat.html"
+        }
+      ]
+    },
+    {
+      "reference": "01245",
+      "matchedProductRow": 1,
+      "registerSiteDate": "2026-12-09",
+      "productName": "sthemO DDi QC 1&2",
+      "registration": "IVDC8147124-187432",
+      "representative": "ALL EIGHTS (M) SDN BHD",
+      "role": "AUTHORIZED REPRESENTATIVE",
+      "validFromAsFiled": "23/10/2024",
+      "validThroughAsFiled": "22/10/2029",
+      "listedRows": 3,
+      "additionalRowsWithSameReference": 0,
+      "additionalRowsWithNoIdentifier": 2,
+      "url": "https://mdar.mda.gov.my/frontend/web?id=106371&r=carian%2Fview",
+      "captures": [
+        {
+          "bytes": 111006,
+          "sha256": "c29040c43935f693ccf069c4aa9e7d73b2b921d509802c2ad665dd1a05678518",
+          "file": "01245.html"
+        },
+        {
+          "bytes": 111006,
+          "sha256": "979db6f05c3145e43b85b05d4b95395991f5cd5e8110f2af52d7a1fc53fab5a3",
+          "file": "01245-repeat.html"
+        }
+      ]
+    }
+  ]
+}
