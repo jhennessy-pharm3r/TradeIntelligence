@@ -1,0 +1,115 @@
+{
+  "award": {
+    "id": "VLH421",
+    "buyer": "University of Illinois Chicago",
+    "vendor": "Diagnostica Stago",
+    "noticeDate": "2026-07-02",
+    "estimatedStart": "2026-07-01",
+    "estimatedEnd": "2031-06-30",
+    "estimateCents": 150000000,
+    "printedInstrumentCount": 2,
+    "printedModel": "STAR Max",
+    "source": "https://www.procure.stateuniv.state.il.us/viewNotice.cfm?backCT=1&i=UIC&p=VLH421"
+  },
+  "filingRows": [
+    {
+      "id": "CN-00053316",
+      "report": "FY22 Q1",
+      "page": 8,
+      "flag": "N",
+      "amountCents": 150000000,
+      "date1": "2021-08-19",
+      "date2": "2026-08-18",
+      "category": "Equipment",
+      "source": "https://illinoiscomptroller.gov/__media/sites/comptroller/assets/File/Quarterly%20File%20Only%20Contract%20Reports/676%20File%20Only%20Contracts%20Report%20Q1.pdf#page=8"
+    },
+    {
+      "id": "P2156892",
+      "report": "FY22 Q1",
+      "page": 63,
+      "flag": "N",
+      "amountCents": 609836,
+      "date1": "2021-07-01",
+      "date2": "2021-07-01",
+      "category": "SCIENTIFIC AND LABORATORY SUPPLIES",
+      "source": "https://illinoiscomptroller.gov/__media/sites/comptroller/assets/File/Quarterly%20File%20Only%20Contract%20Reports/676%20File%20Only%20Contracts%20Report%20Q1.pdf#page=63"
+    },
+    {
+      "id": "P2159388",
+      "report": "FY22 Q1",
+      "page": 67,
+      "flag": "C",
+      "amountCents": 2350000,
+      "date1": "2021-07-01",
+      "date2": "2021-07-01",
+      "category": "SCIENTIFIC AND LABORATORY SUPPLIES",
+      "source": "https://illinoiscomptroller.gov/__media/sites/comptroller/assets/File/Quarterly%20File%20Only%20Contract%20Reports/676%20File%20Only%20Contracts%20Report%20Q1.pdf#page=67"
+    },
+    {
+      "id": "P2167443",
+      "report": "FY22 Q1",
+      "page": 84,
+      "flag": "N",
+      "amountCents": 24500000,
+      "date1": "2021-07-01",
+      "date2": "2021-07-01",
+      "category": "SCIENTIFIC AND LABORATORY SUPPLIES",
+      "source": "https://illinoiscomptroller.gov/__media/sites/comptroller/assets/File/Quarterly%20File%20Only%20Contract%20Reports/676%20File%20Only%20Contracts%20Report%20Q1.pdf#page=84"
+    },
+    {
+      "id": "P2181766",
+      "report": "FY22 Q1",
+      "page": 259,
+      "flag": "N",
+      "amountCents": 15277,
+      "date1": "2021-07-22",
+      "date2": "2021-07-22",
+      "category": "SCIENTIFIC AND LABORATORY SUPPLIES",
+      "source": "https://illinoiscomptroller.gov/__media/sites/comptroller/assets/File/Quarterly%20File%20Only%20Contract%20Reports/676%20File%20Only%20Contracts%20Report%20Q1.pdf#page=259"
+    },
+    {
+      "id": "P2197830",
+      "report": "FY22 Q1",
+      "page": 531,
+      "flag": "N",
+      "amountCents": 12981988,
+      "date1": "2021-08-25",
+      "date2": "2021-08-25",
+      "category": "CAP SCIENTIFIC/LAB EQUIP >$4999",
+      "source": "https://illinoiscomptroller.gov/__media/sites/comptroller/assets/File/Quarterly%20File%20Only%20Contract%20Reports/676%20File%20Only%20Contracts%20Report%20Q1.pdf#page=531"
+    },
+    {
+      "id": "P2213147",
+      "report": "FY22 Q1",
+      "page": 790,
+      "flag": "N",
+      "amountCents": 697000,
+      "date1": "2021-09-24",
+      "date2": "2021-09-24",
+      "category": "SCI/LAB EQ REPAIR/MAINT NON-FS/FM",
+      "source": "https://illinoiscomptroller.gov/__media/sites/comptroller/assets/File/Quarterly%20File%20Only%20Contract%20Reports/676%20File%20Only%20Contracts%20Report%20Q1.pdf#page=790"
+    },
+    {
+      "id": "P3038138",
+      "report": "FY27 Q1",
+      "page": 89,
+      "flag": "N",
+      "amountCents": 3287340,
+      "date1": "2026-07-01",
+      "date2": "2026-07-01",
+      "category": "REPAIR & MAINT OF SCI & LAB EQUIP",
+      "source": "https://www.illinoiscomptroller.gov/__media/sites/comptroller/assets/File/Quarterly%20File%20Only%20Contract%20Reports/676%20SCO-980%20File%20Only%20Contracts%20Quarterly%20Report%2027-1.pdf#page=89"
+    },
+    {
+      "id": "P3049142",
+      "report": "FY27 Q1",
+      "page": 128,
+      "flag": "N",
+      "amountCents": 24500000,
+      "date1": "2026-07-01",
+      "date2": "2026-07-01",
+      "category": "SCIENTIFIC AND LABORATORY SUPPLIES",
+      "source": "https://www.illinoiscomptroller.gov/__media/sites/comptroller/assets/File/Quarterly%20File%20Only%20Contract%20Reports/676%20SCO-980%20File%20Only%20Contracts%20Quarterly%20Report%2027-1.pdf#page=128"
+    }
+  ]
+}
