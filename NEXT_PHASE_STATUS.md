@@ -2,6 +2,7 @@
 
 ## December 10 UTC — Current public demo and release queue
 
+- [FDA decision K263879 #669](docs/lanes/d-i-fda-k263879-release-2026-12-10.md) is verified live. Product 360 links the exact FDA decision and agency review and explains why the mismatched indexed summary was excluded.
 - [Canadian Stago analyzer procurement #667](docs/lanes/g-j-canada-dnd-stago-analyzer-release-2026-12-10.md) is verified live. The Organization view presents one award, with two sources’ dates and total values kept separate.
 - [Malaysian sthemO DDi registrations #666](docs/lanes/d-i-sthemo-ddi-malaysia-reader-release-2026-12-10.md) are verified live. The assay and its quality control have separate registrations and remain separate from the safety case.
 - [Asserachrom HPIA device identity #663](docs/lanes/d-i-asserachrom-hpia-reader-release-2026-12-10.md) is verified live. Exact registry and historical FDA decision links supplement the existing three-notice recall comparison without widening scope.
