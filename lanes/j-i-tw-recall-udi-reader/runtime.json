@@ -1,0 +1,73 @@
+{
+  "relatedDi": [
+    {
+      "basicDi": "13607450006756",
+      "model": "00675",
+      "licence": "衛署醫器輸字第021232號",
+      "record": 636548,
+      "nlm": "https://accessgudid.nlm.nih.gov/devices/13607450006756",
+      "usRecall": "Z-0737-2020"
+    },
+    {
+      "basicDi": "03607450006780",
+      "model": "00678",
+      "licence": "衛署醫器輸字第021232號",
+      "record": 636544,
+      "nlm": "https://accessgudid.nlm.nih.gov/devices/03607450006780",
+      "usRecall": "Z-0738-2020"
+    },
+    {
+      "basicDi": "03607450006001",
+      "model": "00600",
+      "licence": "衛署醫器輸字第021933號",
+      "record": 645744,
+      "nlm": "https://accessgudid.nlm.nih.gov/devices/03607450006001",
+      "usRecall": "Z-0610-2019"
+    }
+  ],
+  "downloadDate": "2026-12-10",
+  "latest": {
+    "priorNamedProjectionSha256": "972e6a2f0ea495e8d8f161d8114f58d6aa1510a25b9fdbaeec5c534057f73fc8",
+    "counts": {
+      "priorSourceRows": 119,
+      "currentSourceRows": 121,
+      "priorLicenceKeys": 60,
+      "currentLicenceKeys": 61,
+      "addedExactKeys": 1,
+      "changedPriorRows": 0
+    },
+    "newLicenceKey": "衛部醫器輸字第039044號",
+    "newSourceRows": [
+      {
+        "logicalRecord": 105329,
+        "licence": "衛部醫器輸字第039044號",
+        "product": "\"Stago\" STA-CaC12 0. 025 M",
+        "applicant": "成信新貿易股份有限公司",
+        "manufacturer": "DIAGNOSTICA STAGO S.A.S.",
+        "manufacturerCountry": "FR",
+        "issuedAsPrinted": "2026/11/03",
+        "expiryAsPrinted": "2031/11/03",
+        "changedAsPrinted": "2026/12/04",
+        "cancellation": "",
+        "qsd": "",
+        "reviewDocumentId": "DHA05603904400"
+      },
+      {
+        "logicalRecord": 105330,
+        "licence": "衛部醫器輸字第039044號",
+        "product": "\"Stago\" STA-CaC12 0. 025 M",
+        "applicant": "成信新貿易股份有限公司",
+        "manufacturer": "DIAGNOSTICA STAGO S.A.S.",
+        "manufacturerCountry": "FR",
+        "issuedAsPrinted": "2026/11/03",
+        "expiryAsPrinted": "2031/11/03",
+        "changedAsPrinted": "2026/12/04",
+        "cancellation": "",
+        "qsd": "QSD4951 QSD4951 QSD4951 QSD4951",
+        "reviewDocumentId": "DHA05603904400"
+      }
+    ],
+    "udiExactLicenceKeyRowsInThisSnapshot": 0,
+    "limits": "Two register rows are one licence. A repeated QSD token is one repeated identifier string, not four permits or sites. A blank cancellation field or no exact UDI join does not determine current authorisation or product availability."
+  }
+}

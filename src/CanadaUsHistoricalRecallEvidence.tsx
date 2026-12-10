@@ -1,6 +1,7 @@
 import cases from '../lanes/j-i-ca-us-historical-recall-reader/runtime.json';
 import udi from '../lanes/j-i-stago-recall-udi-reader/runtime.json';
 import type {Route} from './model';
+import {TaiwanRegistryLinkFromUs} from './TaiwanRecallRegistryLinks';
 
 const Time=({value}:{value:string})=><time dateTime={value}>{value}</time>;
 const clean=(v:string)=>v.trim().toUpperCase();
@@ -20,6 +21,7 @@ function RegistryIdentity({recall,reference}:{recall:string;reference:string}){
     <dt>Labeler as reported</dt><dd>{row.labeler}</dd>
     <dt>Public registry version date</dt><dd><Time value={row.publisherVersionDate}/></dd>
   </dl>
+  <TaiwanRegistryLinkFromUs primary={row.primary}/>
   <p>The registry date is not a recall date. This U.S. device record does not establish Canadian registration, delivery, or current availability. Source: <a href="https://accessgudid.nlm.nih.gov/terms" target="_blank" rel="noreferrer">AccessGUDID (NLM and FDA)</a>. The agencies do not endorse this app.</p>
  </details>;
 }
