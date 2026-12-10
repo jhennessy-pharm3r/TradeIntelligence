@@ -1,0 +1,45 @@
+{
+  "checkedOn": "2026-12-10",
+  "acceptedDecision": {
+    "k_number": "K263879",
+    "applicant": "Diagnostica Stago, Inc.",
+    "device_name": "STA®-Staclot® dRVV Screen and STA®-Staclot® dRVV Confirm",
+    "date_received": "2026-10-30",
+    "decision_date": "2026-11-27",
+    "decision_code": "SESE",
+    "product_code": "GIR",
+    "clearance_type": "Special"
+  },
+  "originalDecision": {
+    "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K263879",
+    "bytes": 38957,
+    "sha256": "ff0cef800247259537c3ea0297ae34c7b1242da236c3b28ff00885e1b84594ad"
+  },
+  "exactApiRecord": {
+    "url": "https://api.fda.gov/device/510k.json?search=k_number%3AK263879&limit=2",
+    "bytes": 2188,
+    "sha256": "3f4533b0d677be446522ee1b39e1562ac645f2fb8a7dc4112012119646c7835e"
+  },
+  "acceptedAgencyReview": {
+    "url": "https://www.accessdata.fda.gov/cdrh_docs/reviews/K263879.pdf",
+    "bytes": 177582,
+    "sha256": "2498f5219d53bafaf876c8670dda8324803aa5c6f91b895fb846496cf27a977b",
+    "printedApplication": "K263879",
+    "page": 1,
+    "relatedAnalyzer": "STA R Max 3",
+    "relatedAnalyzerApplication": "K212183",
+    "twoIdenticalCaptures": true
+  },
+  "excludedIndexedSummary": {
+    "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf26/K263879.pdf",
+    "bytes": 3088030,
+    "sha256": "679c98b2c1791d883ad3cc3b786258a4683803359de08cc525273c38fc4f3909",
+    "expectedApplication": "K263879",
+    "printedApplication": "K261010",
+    "page": 1,
+    "twoIdenticalCaptures": true,
+    "disposition": "excluded-key-mismatch"
+  },
+  "commercialReferenceJoin": null,
+  "canonicalPromotion": "held-for-distinct-source-review"
+}
