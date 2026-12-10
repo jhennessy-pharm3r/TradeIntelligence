@@ -111,7 +111,21 @@ test('bundle includes reviewed administrative projection but not full #154 recei
   const allowedListing=matchingForms[0];
   expect(js.split(allowedListing).length-1).toBe(1);
   const outsideListing=js.replace(allowedListing,'[reviewed listing label]');
+  // The separate EUDAMED cross-register panel admits one reviewed factual
+  // tuple for this DI. No other copy of the DI or AccessGUDID raw fields may
+  // ride in the bundle, including in that panel's source-only audit receipt.
+  const projection=JSON.stringify(['10850003761043','KT-0012','Cleaning Cartridge','a914f6d6-53fc-4405-a98f-29dc8c32b4f8',true]);
+  const minified=projection.replace(/,true\]$/,',!0]');
+  const candidates=[projection,minified,JSON.stringify(projection).slice(1,-1)];
+  const allowedComparisons=candidates.filter(form=>outsideListing.includes(form));
+  expect(allowedComparisons).toHaveLength(1);
+  expect(outsideListing.split(allowedComparisons[0]).length-1).toBe(1);
+  const outsideReviewed=outsideListing.replace(allowedComparisons[0],'[reviewed EUDAMED comparison]');
+  for(const s of ['b303edfdb542eacb197c8652a88601c2e2fab2c442c78580462dd5cf54d6a92b',
+    'af0006ed4ca590c7b29d47cbdbdf5df808d5a66e70e73d9cd17364b92e0f5c73',
+    'bac07a52-1b4e-45d4-9a95-b787faafe5ae','Quantra Cleaning Cartridge'])
+    expect(js.includes(s),'source-only receipt field: '+s).toBe(false);
   for(const s of ['accessgudid-exact-analyzer-and-software-labels-v1','unconfirmedControl','843299860ffeb085cc008f49c1574a1d97acd2b81b65bf72a36bd0226c958163',
     'deviceDescription:"Quantra Hemostasis Analyzer"','Quantra Desktop Remote Viewer','10850003761043','64ec3bc5-95be-4507-bb2f-e60bf9a39b7c'])
-    expect(outsideListing.includes(s),'excluded outside the exact reviewed listing label: '+s).toBe(false);
+    expect(outsideReviewed.includes(s),'excluded outside the exact reviewed projections: '+s).toBe(false);
 });
