@@ -2,6 +2,7 @@
 
 ## December 9 UTC — Current public demo and release queue
 
+- [STA instrument identity comparison #648](docs/lanes/d-i-eudamed-sta-instruments-release-2026-12-10.md) is verified live. Product 360 separates 19 Compact Max and R Max identifiers and links six exact U.S. records.
 - [Quantra EUDAMED identity comparison #647](docs/lanes/d-i-eudamed-quantra-identity-release-2026-12-10.md) is verified live. One analyzer and four other EU records share a basic identifier. Only the cleaning cartridge matched an exact primary U.S. identifier in this screen.
 - [Tcoag EUDAMED and U.S. identifier comparison #646](docs/lanes/d-i-eudamed-tcoag-overlap-release-2026-12-10.md) is verified live. The app keeps eight two-row sets together under one identifier per set and links seven exact U.S. matches.
 - [EUDAMED sthemO identity comparison #645](docs/lanes/d-i-eudamed-identity-comparison-release-2026-12-10.md) is verified live. Official EU records and the manufacturer notice now show both printed catalogue pairings, without replacing either.
