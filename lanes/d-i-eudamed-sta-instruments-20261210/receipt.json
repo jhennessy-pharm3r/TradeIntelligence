@@ -1,0 +1,375 @@
+{
+  "observedOn": "2026-12-10",
+  "extract": {
+    "url": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full?format=csv&api-version=v1.0",
+    "documentation": "https://developer.datalake.sante.service.ec.europa.eu/api-details#api=api-SANTE-eudamedfull-v1-0",
+    "lastModifiedUtc": "2026-12-09T05:12:15Z",
+    "etag": "\"0x8DF55B2FD30DDA0\"",
+    "compressedBytes": 1590955384,
+    "sha256": "b303edfdb542eacb197c8652a88601c2e2fab2c442c78580462dd5cf54d6a92b",
+    "headerColumnCount": 60,
+    "rowsScanned": 8156374
+  },
+  "scope": {
+    "srn": "FR-MF-000017089",
+    "groups": {
+      "3607450INST0003UH": "STA Compact Max",
+      "3607450INST0004UK": "STA R Max"
+    }
+  },
+  "rows": [
+    {
+      "eu": {
+        "PRIMARY_DI": "03607450589894",
+        "BASIC_UDI": "3607450INST0003UH",
+        "REFERENCE": "58989",
+        "TRADE_NAME": "STA Compact Max® 2",
+        "UUID": "8ade0ae5-63ac-4323-8bae-6cd16b8f0a0c",
+        "VERSION_NUMBER": "2",
+        "MF_SRN": "FR-MF-000017089",
+        "MF_NAME": "Diagnostica Stago"
+      },
+      "us": {
+        "status": 200,
+        "bytes": 2564,
+        "sha256": "174d013aa2e42d351214c1d35e1643340dd537a204693ba2b45906eca200850d",
+        "brandName": "STA Compact Max® (with cap piercing option)",
+        "companyName": "DIAGNOSTICA STAGO",
+        "versionModelNumber": "58989",
+        "catalogNumber": null,
+        "publicDeviceRecordKey": "475d4cc6-524d-44c8-9970-0592ae27b50e"
+      }
+    },
+    {
+      "eu": {
+        "PRIMARY_DI": "03607450589900",
+        "BASIC_UDI": "3607450INST0003UH",
+        "REFERENCE": "58990",
+        "TRADE_NAME": "STA Compact Max® 2",
+        "UUID": "6205d179-463d-43eb-b5b6-019b528ab516",
+        "VERSION_NUMBER": "1",
+        "MF_SRN": "FR-MF-000017089",
+        "MF_NAME": "Diagnostica Stago"
+      },
+      "us": {
+        "status": 200,
+        "bytes": 2537,
+        "sha256": "675901a437e49da8ccb372df666eb7b0127993009dfcd7cf8e96a1e712420014",
+        "brandName": "STA Compact Max®",
+        "companyName": "DIAGNOSTICA STAGO",
+        "versionModelNumber": "58990",
+        "catalogNumber": null,
+        "publicDeviceRecordKey": "e3cceeea-2c45-4ce7-9b7b-feb99bb9ca4b"
+      }
+    },
+    {
+      "eu": {
+        "PRIMARY_DI": "03607450589924",
+        "BASIC_UDI": "3607450INST0004UK",
+        "REFERENCE": "58992",
+        "TRADE_NAME": "STA R Max® 2",
+        "UUID": "5fd15c10-5b0e-4108-8d7b-312ac0c5ea05",
+        "VERSION_NUMBER": "2",
+        "MF_SRN": "FR-MF-000017089",
+        "MF_NAME": "Diagnostica Stago"
+      },
+      "us": {
+        "status": 404,
+        "bytes": 49,
+        "sha256": "f94a29b755d5c048c922f765052476390a9aac414c99597d89412d342100a779"
+      }
+    },
+    {
+      "eu": {
+        "PRIMARY_DI": "03607450590104",
+        "BASIC_UDI": "3607450INST0004UK",
+        "REFERENCE": "59010",
+        "TRADE_NAME": "STA R Max® 2",
+        "UUID": "d9d3c07d-e55c-407f-9b77-c74ad2d6836b",
+        "VERSION_NUMBER": "1",
+        "MF_SRN": "FR-MF-000017089",
+        "MF_NAME": "Diagnostica Stago"
+      },
+      "us": {
+        "status": 200,
+        "bytes": 2831,
+        "sha256": "78cb493f26f260240ba7901fd42b5f44cacc711332576ac7eb431a00ef5629cd",
+        "brandName": "STA R Max® (with cap piercing option)",
+        "companyName": "DIAGNOSTICA STAGO",
+        "versionModelNumber": "59010",
+        "catalogNumber": null,
+        "publicDeviceRecordKey": "dcdcf756-fcf4-436d-9c2a-bf5031712dae"
+      }
+    },
+    {
+      "eu": {
+        "PRIMARY_DI": "03607450590128",
+        "BASIC_UDI": "3607450INST0004UK",
+        "REFERENCE": "59012",
+        "TRADE_NAME": "STA R Max® 2",
+        "UUID": "32a908e4-e2e2-40e5-b7d1-429961d77c41",
+        "VERSION_NUMBER": "1",
+        "MF_SRN": "FR-MF-000017089",
+        "MF_NAME": "Diagnostica Stago"
+      },
+      "us": {
+        "status": 404,
+        "bytes": 49,
+        "sha256": "b324db367185aaa86f24bf31b585543703cf213f0b3320de8c106c1e2510384d"
+      }
+    },
+    {
+      "eu": {
+        "PRIMARY_DI": "03607450590135",
+        "BASIC_UDI": "3607450INST0004UK",
+        "REFERENCE": "59013",
+        "TRADE_NAME": "STA R Max® 2",
+        "UUID": "be263f4e-01dd-46d0-a39b-0383ced44e41",
+        "VERSION_NUMBER": "1",
+        "MF_SRN": "FR-MF-000017089",
+        "MF_NAME": "Diagnostica Stago"
+      },
+      "us": {
+        "status": 200,
+        "bytes": 2804,
+        "sha256": "0f648739ea88ff779cd2cfacba77a7a22b144d2ab34359ccf63887fc1e6f2093",
+        "brandName": "STA R Max®",
+        "companyName": "DIAGNOSTICA STAGO",
+        "versionModelNumber": "59013",
+        "catalogNumber": null,
+        "publicDeviceRecordKey": "c16c4828-7b0c-4239-8162-085c94c8c963"
+      }
+    },
+    {
+      "eu": {
+        "PRIMARY_DI": "03607450590197",
+        "BASIC_UDI": "3607450INST0003UH",
+        "REFERENCE": "59019",
+        "TRADE_NAME": "STA Compact Max® 3",
+        "UUID": "6b994b4b-5fae-4242-a66d-8bf897d9e9ff",
+        "VERSION_NUMBER": "1",
+        "MF_SRN": "FR-MF-000017089",
+        "MF_NAME": "Diagnostica Stago"
+      },
+      "us": {
+        "status": 404,
+        "bytes": 49,
+        "sha256": "7c2ea057aa5b1d58c6600d1a6117bb2168f0e229b183ee272cdb014a01673f41"
+      }
+    },
+    {
+      "eu": {
+        "PRIMARY_DI": "03607450590203",
+        "BASIC_UDI": "3607450INST0004UK",
+        "REFERENCE": "59020",
+        "TRADE_NAME": "STA R Max® 3",
+        "UUID": "e69c2656-d6ca-4f31-8ff5-2f5598c4a0e6",
+        "VERSION_NUMBER": "1",
+        "MF_SRN": "FR-MF-000017089",
+        "MF_NAME": "Diagnostica Stago"
+      },
+      "us": {
+        "status": 404,
+        "bytes": 49,
+        "sha256": "871eab58d9b7bc7629a0b4a55f3386e466472dd6e443e036bbd7de4a67fd13c2"
+      }
+    },
+    {
+      "eu": {
+        "PRIMARY_DI": "03607450590210",
+        "BASIC_UDI": "3607450INST0004UK",
+        "REFERENCE": "59021",
+        "TRADE_NAME": "STA R Max® 3",
+        "UUID": "16136024-ed3c-4be7-9b8a-68b459ac19ed",
+        "VERSION_NUMBER": "1",
+        "MF_SRN": "FR-MF-000017089",
+        "MF_NAME": "Diagnostica Stago"
+      },
+      "us": {
+        "status": 404,
+        "bytes": 49,
+        "sha256": "933f7daad6ec8c3861ba72aed24cbc90d90e63a4494d8fb3ff7e1a258bf4fff2"
+      }
+    },
+    {
+      "eu": {
+        "PRIMARY_DI": "03607450590227",
+        "BASIC_UDI": "3607450INST0003UH",
+        "REFERENCE": "59022",
+        "TRADE_NAME": "STA Compact Max® 3",
+        "UUID": "53ca7887-ea85-4081-a0b7-3fa6ba80d037",
+        "VERSION_NUMBER": "1",
+        "MF_SRN": "FR-MF-000017089",
+        "MF_NAME": "Diagnostica Stago"
+      },
+      "us": {
+        "status": 404,
+        "bytes": 49,
+        "sha256": "6e2fa4303385caea47b5d4f3e313650501959d43e46baf146acda47308df1626"
+      }
+    },
+    {
+      "eu": {
+        "PRIMARY_DI": "03607450590234",
+        "BASIC_UDI": "3607450INST0003UH",
+        "REFERENCE": "59023",
+        "TRADE_NAME": "STA Compact Max® 3",
+        "UUID": "35d5c0dd-745f-44fe-b924-4be2d981eb40",
+        "VERSION_NUMBER": "1",
+        "MF_SRN": "FR-MF-000017089",
+        "MF_NAME": "Diagnostica Stago"
+      },
+      "us": {
+        "status": 404,
+        "bytes": 49,
+        "sha256": "825c55fd8de53263346f78a0eb5a93bb617a836825949060964d529308f8716b"
+      }
+    },
+    {
+      "eu": {
+        "PRIMARY_DI": "03607450590241",
+        "BASIC_UDI": "3607450INST0004UK",
+        "REFERENCE": "59024",
+        "TRADE_NAME": "STA R Max® 3",
+        "UUID": "a25403ba-eb37-4f75-a46f-c1da4007c40e",
+        "VERSION_NUMBER": "1",
+        "MF_SRN": "FR-MF-000017089",
+        "MF_NAME": "Diagnostica Stago"
+      },
+      "us": {
+        "status": 404,
+        "bytes": 49,
+        "sha256": "33c8f64753abc4141b7b163ba039b1f24ea398ead6605192f45b6ce420694ecc"
+      }
+    },
+    {
+      "eu": {
+        "PRIMARY_DI": "03607450590258",
+        "BASIC_UDI": "3607450INST0004UK",
+        "REFERENCE": "59025",
+        "TRADE_NAME": "STA R Max® 3",
+        "UUID": "40ed7575-703c-4430-adeb-31c1ba27f722",
+        "VERSION_NUMBER": "1",
+        "MF_SRN": "FR-MF-000017089",
+        "MF_NAME": "Diagnostica Stago"
+      },
+      "us": {
+        "status": 404,
+        "bytes": 49,
+        "sha256": "bd6f9288a8e59d40c45bf026cd469c3044f41853a87508c3762de288f44dcd60"
+      }
+    },
+    {
+      "eu": {
+        "PRIMARY_DI": "03607450590265",
+        "BASIC_UDI": "3607450INST0004UK",
+        "REFERENCE": "59026",
+        "TRADE_NAME": "STA R Max®",
+        "UUID": "e56dce1d-f986-4b07-a25f-71608ec8ba00",
+        "VERSION_NUMBER": "1",
+        "MF_SRN": "FR-MF-000017089",
+        "MF_NAME": "Diagnostica Stago"
+      },
+      "us": {
+        "status": 200,
+        "bytes": 2860,
+        "sha256": "965094df748e7d50c6def9b3ecf3dac067cf304d44128ce526179e8e415584db",
+        "brandName": "STA R Max®",
+        "companyName": "DIAGNOSTICA STAGO",
+        "versionModelNumber": "59026",
+        "catalogNumber": null,
+        "publicDeviceRecordKey": "d6ff690a-4515-4d03-93c8-3e084dcccd9f"
+      }
+    },
+    {
+      "eu": {
+        "PRIMARY_DI": "03607450590272",
+        "BASIC_UDI": "3607450INST0004UK",
+        "REFERENCE": "59027",
+        "TRADE_NAME": "STA R Max®",
+        "UUID": "d2c8658d-b9a7-44ec-bd3d-056b49325aa1",
+        "VERSION_NUMBER": "1",
+        "MF_SRN": "FR-MF-000017089",
+        "MF_NAME": "Diagnostica Stago"
+      },
+      "us": {
+        "status": 200,
+        "bytes": 2887,
+        "sha256": "b4e18dc9bcf56e5cbb1a3023041b110d6042282eff8e412f52ba12e67fd1473c",
+        "brandName": "STA R Max® (with cap piercing option)",
+        "companyName": "DIAGNOSTICA STAGO",
+        "versionModelNumber": "59027",
+        "catalogNumber": null,
+        "publicDeviceRecordKey": "88533a1f-4c25-42b9-b2f0-8723bafad02a"
+      }
+    },
+    {
+      "eu": {
+        "PRIMARY_DI": "03607450590289",
+        "BASIC_UDI": "3607450INST0004UK",
+        "REFERENCE": "59028",
+        "TRADE_NAME": "STA R Max® 3",
+        "UUID": "a04f3d3c-54eb-42bb-bf47-2889785f0c80",
+        "VERSION_NUMBER": "1",
+        "MF_SRN": "FR-MF-000017089",
+        "MF_NAME": "Diagnostica Stago"
+      },
+      "us": {
+        "status": 404,
+        "bytes": 49,
+        "sha256": "cedd3ae21ad789911c913a94a0ecda01e27b244b531b4e9f7e41f877202fc8a3"
+      }
+    },
+    {
+      "eu": {
+        "PRIMARY_DI": "03607450590296",
+        "BASIC_UDI": "3607450INST0004UK",
+        "REFERENCE": "59029",
+        "TRADE_NAME": "STA R Max® 3",
+        "UUID": "2184d869-0081-48dd-bf29-5aadf7f01541",
+        "VERSION_NUMBER": "1",
+        "MF_SRN": "FR-MF-000017089",
+        "MF_NAME": "Diagnostica Stago"
+      },
+      "us": {
+        "status": 404,
+        "bytes": 49,
+        "sha256": "74754c8287300a9632f49d0d94ecabef4a9da86d28bcaaf9fe57695d5a4aa1bf"
+      }
+    },
+    {
+      "eu": {
+        "PRIMARY_DI": "03607450590302",
+        "BASIC_UDI": "3607450INST0004UK",
+        "REFERENCE": "59030",
+        "TRADE_NAME": "STA R Max® 3",
+        "UUID": "698bbd8b-e9ad-4c20-a4c6-bacbafe61280",
+        "VERSION_NUMBER": "1",
+        "MF_SRN": "FR-MF-000017089",
+        "MF_NAME": "Diagnostica Stago"
+      },
+      "us": {
+        "status": 404,
+        "bytes": 49,
+        "sha256": "c925ea5d971f94db87f8ec2ea5e8a0279b61cbfed47c4b8adc00fb186f9ea807"
+      }
+    },
+    {
+      "eu": {
+        "PRIMARY_DI": "03607450590319",
+        "BASIC_UDI": "3607450INST0004UK",
+        "REFERENCE": "59031",
+        "TRADE_NAME": "STA R Max® 3",
+        "UUID": "1d22d7c5-f6dd-481c-b025-e216f2f114da",
+        "VERSION_NUMBER": "1",
+        "MF_SRN": "FR-MF-000017089",
+        "MF_NAME": "Diagnostica Stago"
+      },
+      "us": {
+        "status": 404,
+        "bytes": 49,
+        "sha256": "7f63303a06fa92a6bb5b523b9a9ac3f3d948c20d75c3e98ca7bf3626d80f1ce5"
+      }
+    }
+  ]
+}
