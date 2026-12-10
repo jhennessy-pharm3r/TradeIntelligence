@@ -5,6 +5,7 @@ import {manufacturerFeiMonthCoverage} from './fei-month-coverage';
 import {historicalFeiProfile} from './fei-profile';
 import {history,emptyFilter,parseHistory,historyHref,selectHistory,summarizeHistory,historyCsv,historyExportReceipt,historicalDateMatches,historicalArchiveMonths,historicalArchiveYears,historicalSelectionCoverage,type HistoryFilter} from './model';
 import {HistoricalOriginMap} from './HistoricalOriginMap';
+import {NameReviewRegistryCheck} from './NameReviewRegistryCheck';
 import {historicalDimensions,unsupportedHistoricalFilter} from './params';
 import './stago-history.css';
 const dimensionLabels={fei:'Reported manufacturer FEI',origin:'Reported origin',code:'FDA commodity code',disposition:'FDA disposition'};
@@ -113,6 +114,7 @@ export function StagoHistoricalTrade(){
  <p>The checked manufacturer FEI, reported origin and FDA code subtotals matched the pinned ImportDemo summary. These are three views of the same archive observations, not totals to add together.</p>
  <p>The October and November 2024 receipts report a file with identical contents in both archives. This aggregate check cannot tell which repeated rows match your filters, so filtered totals and CSVs keep the reported archive counts without subtracting repeats. <a href="https://github.com/jhennessy-pharm3r/TradeIntelligence/blob/263706a6f0290810547e0d3d5d1ae6bdf809e551/lanes/c03-archive-marginal-overlap/README.md">See the aggregate check and its limits</a>.</p>
  <p><a href={'https://github.com/jhennessy-pharm3r/ImportDemo/blob/'+history.upstreamCommit+'/data/stago/historical/coverage.json'}>Pinned source receipt</a> · <a href="https://www.fda.gov/about-fda/performance-data/fda-data-dashboard">FDA data dashboard</a>. Original-byte independent replay remains outstanding; no entry, filer, port, exact product or material data are published here.</p><p>Coverage is by archive month. These FDA source totals and upstream selections respond only to the archive year and month, not to the manufacturer, origin, commodity code or disposition filters.</p>
+ <NameReviewRegistryCheck/>
  <div className="history-coverage-scroll-tools" ref={coverageTools} hidden={!coverageLayout.tools}>
   <p>More columns: scroll sideways or use the buttons. <span id="archive-coverage-scroll-help">When the table is focused, use arrow keys to scroll.</span></p>
   <button type="button" aria-label="First columns of archive coverage" aria-controls="archive-coverage-scroll" onClick={()=>showCoverageEdge(false)}>First columns</button>
