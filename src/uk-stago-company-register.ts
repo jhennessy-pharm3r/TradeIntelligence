@@ -2,6 +2,7 @@ import local from '../lanes/b-c-i-uk-stago-reader/runtime.json' with {type:'json
 import historical from './uk-tcoag-historical.runtime.json' with {type:'json'};
 import administrativeIndex from './uk-stago-administrative-index.runtime.json' with {type:'json'};
 import type {Route} from './model.ts';
+import controlFilings from '../lanes/b-uk-stago-psc-20261210/receipt.json' with {type:'json'};
 
 export function ukStagoEvidenceMode(route:Route){
   if(route.page!=='organization'||route.record)return 'none';
@@ -16,7 +17,8 @@ export function ukStagoEvidence(route:Route){
   const terms=[issuer,company.companyNumber,company.registeredNameAsDisplayed,company.companyTypeAsDisplayed,
     company.incorporationDate,index.filingCategoryCode,certificate.companyNumberAsPrinted,
     ...company.registeredSic.flatMap(({code,labelAsDisplayed})=>[code,labelAsDisplayed])];
-  return (!q||terms.some(v=>v.toLowerCase().includes(q)))?local:undefined;
+  const exactControlCode=controlFilings.companyNumber===company.companyNumber&&controlFilings.filings.some(f=>f.code.toLowerCase()===q);
+  return (!q||exactControlCode||terms.some(v=>v.toLowerCase().includes(q)))?local:undefined;
 }
 
 export const ukHistoricalStagoKey=historical.ukRegister.companyNumber;
@@ -34,4 +36,10 @@ export function ukStagoAdministrativeIndex(route:Route){
      exact.registeredNameAsDisplayed!==administrativeIndex.companyNameAsIndexed||
      ukHistoricalStagoEvidence(route))return;
   return administrativeIndex;
+}
+
+export function ukStagoControlFilings(route:Route){
+  const company=ukStagoEvidence(route)?.companyOverview;
+  if(company?.companyNumber!==controlFilings.companyNumber||company.registeredNameAsDisplayed!==controlFilings.companyName||ukHistoricalStagoEvidence(route))return;
+  return controlFilings;
 }

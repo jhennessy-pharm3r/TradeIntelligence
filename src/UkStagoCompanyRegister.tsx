@@ -1,6 +1,6 @@
 import {useLayoutEffect,useRef} from 'react';
 import {routeHref,type Route} from './model';
-import {ukHistoricalStagoEvidence,ukHistoricalStagoKey,ukStagoAdministrativeIndex,ukStagoEvidence,ukStagoEvidenceMode} from './uk-stago-company-register';
+import {ukHistoricalStagoEvidence,ukHistoricalStagoKey,ukStagoAdministrativeIndex,ukStagoControlFilings,ukStagoEvidence,ukStagoEvidenceMode} from './uk-stago-company-register';
 
 const auditLabels:Readonly<Record<string,string>>={
   'overview.html':'Companies House overview',
@@ -39,6 +39,27 @@ function UkStagoAdministrativeDates({index}:{index:NonNullable<ReturnType<typeof
   </section>;
 }
 
+function UkStagoControlStatus({status}:{status:NonNullable<ReturnType<typeof ukStagoControlFilings>>}){
+  const register=status.sources.find(s=>s.file==='register.html');
+  return <section aria-labelledby="uk-stago-control-title">
+    <h4 id="uk-stago-control-title">Filed control status</h4>
+    <p>The Companies House register showed {status.register.activePersons} active listed persons and {status.register.activeStatements} active statement when checked on <Dated date={status.checkedOn}/>. {register&&<a href={register.url} target="_blank" rel="noreferrer">Open the public control register</a>}</p>
+    <div className="catalogue-reader-grid">
+      {status.filings.map(f=>{
+        const original=status.sources.find(s=>s.file===(f.code==='PSC07'?'cessation.pdf':'statement.pdf'));
+        return <section className="catalogue-reader-panel" aria-label={f.code+' control filing'} key={f.code}>
+          <h5>{f.code} · {f.code==='PSC07'?'Previous person ceased':'Company statement'}</h5>
+          <dl><dt>Received for filing</dt><dd><Dated date={f.received}/></dd>
+            <dt>{f.code==='PSC07'?'Date ceased as filed':'Relevant date as filed'}</dt><dd><Dated date={f.effectiveDateAsFiled}/></dd></dl>
+          <p>{f.code==='PSC07'?'The form reports when the previous individual ceased to be a person with significant control.':'The company filed that it had no identified registrable person or relevant legal entity under the form’s definition.'}</p>
+          {original&&<p><a href={original.url+'#page='+f.pdfPage} target="_blank" rel="noreferrer">Open {f.code} original, page {f.pdfPage}</a></p>}
+        </section>;
+      })}
+    </div>
+    <p>These filings do not say the company has no owners, identify the current owner, or date the Stago Group transaction.</p>
+  </section>;
+}
+
 export function UkStagoCompanyRegister({route}:{route:Route}){
   const mode=ukStagoEvidenceMode(route);
   const old=ukHistoricalStagoEvidence(route);
@@ -54,6 +75,7 @@ export function UkStagoCompanyRegister({route}:{route:Route}){
   if(mode==='none')return null;
   const view=ukStagoEvidence(route);
   const administrativeIndex=ukStagoAdministrativeIndex(route);
+  const controlStatus=ukStagoControlFilings(route);
   const isEntry=mode==='entry';
   return <section className="ledger" aria-labelledby="uk-register-title">
     <p className="kicker">SUPPORTING SOURCE EVIDENCE · NOT IN PUBLISHED COUNTS</p>
@@ -114,6 +136,7 @@ export function UkStagoCompanyRegister({route}:{route:Route}){
           <p><a href={source.url+(source.source==='filing.pdf'?'#page='+view.incorporationCertificate.physicalPage:'')} target="_blank" rel="noreferrer">Open original {auditLabels[source.source]} (new tab)</a></p>
         </details>)}
         {administrativeIndex&&<UkStagoAdministrativeDates index={administrativeIndex}/>}
+        {controlStatus&&<UkStagoControlStatus status={controlStatus}/>}
       </article>)}
   </section>;
 }
