@@ -31,7 +31,7 @@ export function TaiwanRegistrySupplement({route}:{route:Route}){
   (route.q.trim()&&!isTaiwanSupplementSearch(route.q)))return null;
  const c=data.latest.counts;
  return <section className="catalogue-reader" aria-labelledby="tw-registry-supplement-title">
-  <h4 id="tw-registry-supplement-title">Taiwan FDA: December 10 licence update</h4>
+  <h4 id="tw-registry-supplement-title" tabIndex={-1}>Taiwan FDA: December 10 licence update</h4>
   <p>The <time dateTime={data.downloadDate}>{data.downloadDate}</time> register has {c.currentLicenceKeys} licence keys across {c.currentSourceRows} rows for the same two manufacturer names. One key is new since the December 8 snapshot above. The UDI export has not changed.</p>
   <details open={isTaiwanSupplementSearch(route.q)||undefined}>
    <summary>{first.product} · {newLicence}</summary>

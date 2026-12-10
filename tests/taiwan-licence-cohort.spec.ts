@@ -8,7 +8,7 @@ for(const width of [320,1440]) test('Taiwan Product 360 snapshot and older reade
  const archive=page.getByRole('region',{name:'Reviewed ordinary instrument records'});
  const snapshot=page.getByRole('region',{name:'Taiwan FDA: Stago licence and device snapshot'});
  await expect(archive.locator('summary')).toHaveCount(6);
- await page.getByRole('link',{name:'Browse 60 licences in the newer Taiwan snapshot'}).press('Enter');
+ await page.getByRole('link',{name:'Browse the Taiwan licence snapshot and updates'}).press('Enter');
  await expect(archive).toHaveCount(0);
  await expect(snapshot.getByRole('status')).toHaveText('Showing 10 of 60 reviewed licences.');
  await expect(snapshot).toContainText('82 reviewed pairs');
@@ -38,7 +38,7 @@ for(const width of [320,1440]) test('Taiwan Product 360 snapshot and older reade
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
  await page.goto('/#/products?q=00662&country=TW');
  await expect(archive).toBeVisible();
- await page.getByRole('link',{name:'Browse 60 licences in the newer Taiwan snapshot'}).press('Enter');
+ await page.getByRole('link',{name:'Browse the Taiwan licence snapshot and updates'}).press('Enter');
  await expect(page).toHaveURL(/q=00662.*tw-register=snapshot/);
  await expect(snapshot.getByRole('status')).toHaveText('Showing 1 of 1 matching licence.');
  const query=page.getByRole('search').getByLabel('Search published evidence');

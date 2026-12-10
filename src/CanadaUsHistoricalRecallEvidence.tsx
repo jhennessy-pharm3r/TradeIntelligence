@@ -36,7 +36,7 @@ export function CanadaUsHistoricalRecallEvidence({route}:{route:Route}){
  const matchCount=us.reduce((sum,f)=>sum+(f.lots??0),0);
  return <section className="ledger" aria-labelledby="ca-us-historical-recall-title">
   <p className="kicker">HISTORICAL SAFETY EVIDENCE · NOT IN PUBLISHED COUNTS</p>
-  <h2 id="ca-us-historical-recall-title">Historical recall comparison {entry.id}</h2>
+  <h2 id="ca-us-historical-recall-title" tabIndex={-1}>Historical recall comparison {entry.id}</h2>
   {matchCount>0?<p>{matchCount} unique {matchCount===1?'lot match':'lot matches'} across the Canadian and U.S. records in this comparison.</p>:
    <p>Product reference only. Health Canada did not list individual lots, so the lots cannot be matched across authorities.</p>}
   {entry.id==='RA-68488'&&<p>Health Canada lists the same two lots under two analyzer-system labels. They count once.</p>}
