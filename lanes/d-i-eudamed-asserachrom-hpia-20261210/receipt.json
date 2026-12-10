@@ -1,0 +1,51 @@
+{
+  "checkedOn": "2026-12-10",
+  "euExtract": {
+    "bytes": 1590955384,
+    "sha256": "b303edfdb542eacb197c8652a88601c2e2fab2c442c78580462dd5cf54d6a92b",
+    "url": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full?format=csv&api-version=v1.0",
+    "rowsScanned": 8156374,
+    "sourceDate": "2026-12-09"
+  },
+  "euDevice": {
+    "MF_NAME": "Diagnostica Stago",
+    "MF_SRN": "FR-MF-000017089",
+    "TRADE_NAME": "Asserachrom®  HPIA",
+    "REFERENCE": "00615",
+    "PRIMARY_DI": "03607450006155",
+    "BASIC_UDI": "B-03607450006155",
+    "UDI_DI_DATA_ULID": "01KQ00PNQ0Q5M0Y1XQJY9BV2W5",
+    "VERSION_NUMBER": "1"
+  },
+  "gudid": {
+    "bytes": 2587,
+    "sha256": "91d144d80a307881ec6caa5c19caa51328ac1eff3c8ffc56dbc93469175b8fa4",
+    "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=03607450006155",
+    "labeler": "DIAGNOSTICA STAGO",
+    "catalogueNumber": null,
+    "versionModelNumber": "00615",
+    "primaryDi": "03607450006155",
+    "submission": "K003767"
+  },
+  "usRecall": {
+    "bytes": 41352,
+    "sha256": "46d72c765e90b6af6dd5efe7f4a93aa4651562fc786ebe5583d0d0f5f92cd4f7",
+    "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRes/res.cfm?id=217753",
+    "event": "98163",
+    "recall": "Z-1084-2026",
+    "ref": "00615",
+    "lot": "271288",
+    "primaryDi": "03607450006155",
+    "submission": "K003767"
+  },
+  "usDecision": {
+    "bytes": 38652,
+    "sha256": "7cdbc987ced7e07978a912e8bd4da0874a73b71a62f8f260820a49a4f4766741",
+    "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm?ID=K003767",
+    "submission": "K003767",
+    "receivedDate": "2000-12-06",
+    "decisionDate": "2001-02-12",
+    "decision": "SESE",
+    "applicant": "Diagnostica Stago, Inc."
+  }
+}
