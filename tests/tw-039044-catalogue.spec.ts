@@ -1,0 +1,25 @@
+import {expect,test} from '@playwright/test';
+for (const width of [320,1440]) test('Taiwan licence and older UDI keep separate records '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ await page.goto('/#/products?country=TW&tw-register=snapshot&q='+encodeURIComponent('衛部醫器輸字第039044號'));
+ const update=page.getByRole('region',{name:'Taiwan FDA: December 10 licence update'});
+ const ref=update.getByText('REF 00367, in the specification field of both Taiwan rows');
+ await expect(ref).toBeVisible();
+ await expect(update.getByText(/No exact match for this licence in the older UDI snapshot/)).toBeVisible();
+ await expect(update.getByRole('link',{name:'U.S. device registry'})).toHaveAttribute('href','https://accessgudid.nlm.nih.gov/devices/13607450003670');
+ await update.getByRole('link',{name:'older Taiwan UDI record for REF 00367'}).click();
+ await expect(page).toHaveURL(/q=13607450003670/);
+ await expect(update).toHaveCount(0);
+ const basic=page.getByText(/Basic DI 13607450003670/);
+ const back=page.getByRole('link',{name:'Compare the newer licence that prints REF 00367'});
+ await expect(basic).toBeVisible();await expect(back).toHaveCount(1);
+ await back.click();await expect(ref).toBeVisible();
+ await page.goBack();await expect(basic).toBeVisible();
+ await page.goto('/#/products?country=TW&tw-register=snapshot&q=13607450003673');
+ await expect(update).toHaveCount(0);await expect(back).toHaveCount(0);
+ await page.goto('/#/products?country=TW&tw-register=snapshot&q=00367');
+ await expect(ref).toBeVisible();await expect(basic).toBeVisible();
+ await expect(update.getByText(/No exact match for this licence in the older UDI snapshot/)).toBeVisible();
+ await page.goto('/#/products?country=US&tw-register=snapshot&q=00367');
+ await expect(update).toHaveCount(0);await expect(back).toHaveCount(0);
+});

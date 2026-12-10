@@ -1,16 +1,22 @@
 import data from '../lanes/j-i-tw-recall-udi-reader/runtime.json';
+import ref039044 from '../lanes/d-i-tw-039044-ref-reader/runtime.json';
 import {routeHref,type Route} from './model';
 
 const key=(s:string)=>s.trim().toLowerCase().replace(/\s+/g,' ');
 const newLicence=data.latest.newLicenceKey;
 const first=data.latest.newSourceRows[0];
-const knownNewKeys=new Set([newLicence,first.reviewDocumentId,first.product].map(key));
+const knownNewKeys=new Set([newLicence,first.reviewDocumentId,first.product,ref039044.reference].map(key));
 export const isTaiwanSupplementSearch=(q:string)=>knownNewKeys.has(key(q));
 export function TaiwanRegistryLinkFromUs({primary}:{primary:string}){
  const exact=data.relatedDi.find(x=>x.basicDi===primary);
  if(!exact)return null;
  const href=routeHref({page:'products',q:exact.basicDi,jurisdiction:'TW',record:'',twRegister:'snapshot'});
  return <p><a href={href}>Open the matching Taiwan UDI record</a> · Licence {exact.licence}. The same identifier does not establish that a recalled lot reached Taiwan.</p>;
+}
+export function NewerCatalogueLicenceFromTaiwan({basicDi,licence}:{basicDi:string;licence:string}){
+ if(basicDi!==ref039044.olderBasicDi||licence!==ref039044.olderLicence)return null;
+ const newerHref=routeHref({page:'products',q:ref039044.newLicence,jurisdiction:'TW',record:'',twRegister:'snapshot'});
+ return <span> · <a href={newerHref}>Compare the newer licence that prints REF {ref039044.reference}</a>. This identifier is filed under the older licence in the reviewed snapshot.</span>;
 }
 export function UsRegistryLinkFromTaiwan({basicDi,licence}:{basicDi:string;licence:string}){
  const exact=data.relatedDi.find(x=>x.basicDi===basicDi&&x.licence===licence);
@@ -37,9 +43,11 @@ export function TaiwanRegistrySupplement({route}:{route:Route}){
     <dt>Change date as printed</dt><dd>{dated(first.changedAsPrinted)}</dd>
     <dt>Cancellation field</dt><dd>{first.cancellation||'Blank'}</dd>
     <dt>Review document ID as printed</dt><dd>{first.reviewDocumentId}</dd>
+    <dt>Catalogue reference as printed</dt><dd>REF {ref039044.reference}, in the specification field of both Taiwan rows</dd>
    </dl>
    <p>Licence records: {data.latest.newSourceRows.map(x=>x.logicalRecord).join(' and ')}. One row repeats the same QSD identifier. That is not a count of permits or manufacturing sites.</p>
    <p>No exact match for this licence in the older UDI snapshot. That does not establish that the device has no identifier, or that it is or is not authorized or available today.</p>
+   <p>The <a href={ref039044.catalogueUrl+'#page='+ref039044.pdfPage} target="_blank" rel="noreferrer">Stago catalogue (printed page {ref039044.printedPage})</a> confirms REF {ref039044.reference}. The <a href={routeHref({...route,q:ref039044.olderBasicDi})}>older Taiwan UDI record for REF {ref039044.reference}</a> and the <a href={ref039044.nlmUrl} target="_blank" rel="noreferrer">U.S. device registry</a> share an exact identifier. The Taiwan UDI row {ref039044.olderUdiRow} is filed under {ref039044.olderLicence}, not this newer licence.</p>
    <p>Source: Taiwan FDA, <a href="https://data.gov.tw/dataset/9576" target="_blank" rel="noreferrer">licence register</a> and <a href="https://data.gov.tw/dataset/151955" target="_blank" rel="noreferrer">Taiwan UDI register</a>, reused under the <a href="https://data.gov.tw/license" target="_blank" rel="noreferrer">Government Open Data License v1.0</a>.</p>
   </details>
  </section>;

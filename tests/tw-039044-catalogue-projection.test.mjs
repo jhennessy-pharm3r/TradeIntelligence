@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {test} from 'node:test';
+const read=name=>JSON.parse(readFileSync(new URL('../lanes/'+name,import.meta.url)));
+test('the REF 00367 projection preserves both exact licence roles',()=>{
+ const s=read('d-i-tw-039044-ref-00367-20261210/receipt.json');
+ const p=read('d-i-tw-039044-ref-reader/runtime.json');
+ const newer=s.taiwanLicence.specificationRows;
+ const [older]=s.taiwanUdi.exactPrimaryCorrespondence;
+ assert.equal(s.taiwanLicence.distinctNewLicenceKeys,1);
+ assert.equal(newer.length,2);
+ assert.deepEqual(newer.map(r=>r.printedRef),[p.reference,p.reference]);
+ assert.deepEqual(newer.map(r=>r.row),p.newRows);
+ assert.deepEqual(newer.map(r=>r.licence),[p.newLicence,p.newLicence]);
+ assert.notEqual(p.newLicence,older.licence);
+ assert.deepEqual([p.olderLicence,p.olderUdiRow,p.olderBasicDi],[older.licence,older.row,older.basicDi]);
+ assert.equal(p.reference,s.manufacturerCatalogue.ref);
+ assert.equal(p.reference,s.usNlm.model);
+ assert.equal(p.olderBasicDi,s.usNlm.primaryDi);
+ assert.notEqual(p.olderBasicDi,s.usNlm.unitOfUseDi);
+ assert.equal(p.nlmUrl,'https://accessgudid.nlm.nih.gov/devices/'+s.usNlm.primaryDi);
+ assert.deepEqual([p.printedPage,p.pdfPage],[s.manufacturerCatalogue.printedPage,s.manufacturerCatalogue.pdfPage]);
+ assert.equal(s.taiwanUdi.newLicenceKeyRows,0);
+ assert.equal(s.counts.confirmedDiUnderNewLicence,0);
+ assert.equal(s.counts.newCanonicalFindings,0);
+ assert.equal(Object.hasOwn(p,'newLicenceDi'),false);
+});
