@@ -2,6 +2,7 @@
 
 ## December 10 UTC — Current public demo and release queue
 
+- [Exact catalogue reference for Taiwan licence 039044 #682](docs/lanes/d-i-tw-039044-ref-reader-release-2026-12-10.md) is verified live. Both newer licence rows print REF 00367 and the earlier UDI filing remains under licence 020967.
 - [Taiwan licence update and U.S. device identity links #679](docs/lanes/j-i-tw-us-recall-crosswalk-reader-release-2026-12-10.md) are verified live. The newer register adds one licence key, and three exact UDI/model matches link the two jurisdiction views.
 - [U.S. device identifiers for historical recall products #677](docs/lanes/j-i-stago-recall-udi-reader-release-2026-12-10.md) are verified live. Two FDA recall records print the exact primary DI; one third link is catalogue/model context only.
 - [Historical Canadian and U.S. recall comparisons #675](docs/lanes/j-i-ca-us-historical-recall-reader-release-2026-12-10.md) are verified live. Two notices share 14 exact catalogue-and-lot pairs, and one later notice supports a product-only comparison.
