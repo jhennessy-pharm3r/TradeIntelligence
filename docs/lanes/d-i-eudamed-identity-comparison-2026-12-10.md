@@ -1,0 +1,17 @@
+# Exact EUDAMED sthemO and ST Genesia identity observations
+
+[Original-source pin and factual projection](../../lanes/d-i-eudamed-identities-20261210/receipt.json). The Commission's official EUDAMED API returned the complete GZIP extract as served on December 10. The response gave December 9, 2026 05:12:15 UTC as its last modification time, not the date of registration. The compressed original was 1,590,955,384 bytes; the size and GZIP CRC were checked. The file has 60 columns and 8,156,374 parsed source rows.
+
+The selected manufacturer-label and exact-identifier screen returned 294 distinct identifier/version keys: 220 under Diagnostica Stago, 69 under Tcoag Ireland Ltd, and five under HemoSonics LLC. These are only matched source records, not a group ownership assertion, product total, or availability count; no other rows are republished. The exact primary and basic identifiers for the two sthemO models each appeared once in this extract. The number 59032 appeared on three source rows across all manufacturers, so reference number alone was not used as the linking key.
+
+| Model | Primary DI | Basic UDI-DI | Reference in the EU extract | Code in Stago notice RC-25-0034 |
+|---|---|---|---|---|
+| sthemO 201 | 03607450590326 | 3607450INST0001UD | 59032 | 59018 |
+| sthemO 301 | 03607450590180 | 3607450INST0002UF | 59018 | 59032 |
+| ST Genesia | 03607450868142 | 3607450INST0007UR | 86814 | Not part of this notice |
+
+The [Swissmedic German-language notice](https://fsca.swissmedic.ch/mep/api/publications/Vk_20260223_057/documents/0#page=1) and [Netherlands IGJ English-language notice](https://www.igj.nl/site/binaries/site-content/collections/documents/fsn-2026/03/20/diagnostica-stago-rc-25-0034-sthemo-301.-sthemo-201/fame-2602-00761-diagnostica-stago-rc-25-0034-sthemo-301-sthemo-201.pdf#page=1) are two hosted copies of the same manufacturer notice, not two independent identity determinations. Both originals preserve the alternative pairing. The Czech annex in the [earlier review](./p0-ikem-sthemo-purchase-ref-conflict-2026-12-08.md) prints DG-59018 without a device identifier. The official extract now supports a dated EU pairing, not a correction to the safety notice, current authorization, or compatibility. No change to the existing Czech contract or Swiss/Netherlands notice evidence is warranted.
+
+Keep the evidence under Product 360 for exact model or identifier searches in the unfiltered market scope. A search for either disputed reference shows both source-labelled records rather than preferring one. The ST Genesia evidence covers 86814 only and does not classify the separate research-use-only 86938. No canonical findings, registrations, global metrics, map nodes or exports are added. No device descriptions, raw registry data, reporter details, or manufacturer notice attachments are redistributed. The [European Commission legal notice](https://commission.europa.eu/legal-notice_en) distinguishes EU-owned material from third-party rights; the app uses limited factual identity metadata and original links, not a blanket reuse claim.
+
+Replay: `python lanes/d-i-eudamed-identities-20261210/replay.py EXTRACT.csv.gz SWISS_NOTICE.pdf DUTCH_NOTICE.pdf`. The replay verifies original hashes and the selected identifier field positions over the full CSV. English PDF text is image-only, so the two notice rows were also checked on physical page 1 by rendering and OCR, separate from the compressed CSV replay.
