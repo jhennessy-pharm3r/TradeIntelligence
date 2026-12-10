@@ -1,0 +1,23 @@
+{
+  "id": "H14-25-055",
+  "originalBoardDate": "2014-10-31",
+  "correctionBoardDate": "2015-02-27",
+  "originalCeilingUsd": 1011344,
+  "correctedCeilingUsd": 1019875.32,
+  "termStart": "2014-12-01",
+  "termEnd": "2017-11-30",
+  "hospitalScope": ["Stroger Hospital", "Provident Hospital"],
+  "invoiceRows": 210,
+  "invoiceIds": 132,
+  "matchingChecks": 60,
+  "checksOutsideTerm": 44,
+  "checksWithOtherInvoices": 10,
+  "sharedWith2018": 6,
+  "distinctChecksAcross2014And2018": 135,
+  "firstCheckDate": "2017-03-09",
+  "lastCheckDate": "2020-11-30",
+  "agendaSource": "https://cookcountyhealth.org/wp-content/uploads/10-31-14-Agenda2.pdf#page=5",
+  "correctionSource": "https://cookcountyhealth.org/wp-content/uploads/02-20-15-Finance-scan-Minutes-1-1.pdf#page=13",
+  "invoiceSource": "https://datacatalog.cookcountyil.gov/resource/exta-e29u.json?contract_number=H14-25-055",
+  "sharedCheckSource": "https://datacatalog.cookcountyil.gov/resource/4h27-5s9x.json?check_number=1864947"
+}
