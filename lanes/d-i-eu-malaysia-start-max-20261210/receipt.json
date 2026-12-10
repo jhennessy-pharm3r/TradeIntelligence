@@ -1,0 +1,69 @@
+{
+  "checkedOn": "2026-12-10",
+  "euExtract": {
+    "bytes": 1590955384,
+    "sha256": "b303edfdb542eacb197c8652a88601c2e2fab2c442c78580462dd5cf54d6a92b",
+    "url": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full?format=csv&api-version=v1.0",
+    "rowsScanned": 8156374,
+    "sourceDate": "2026-12-09"
+  },
+  "euRows": [
+    {
+      "MF_NAME": "Diagnostica Stago",
+      "MF_SRN": "FR-MF-000017089",
+      "TRADE_NAME": "STart Max",
+      "REFERENCE": "59041",
+      "DEVICE_NAME": "Semi-automatic Analyzer",
+      "PRIMARY_DI": "03607450590418",
+      "BASIC_UDI": "3607450INST0006UP",
+      "UDI_DI_DATA_ULID": "01JFJKA8AHJJGJ1C9YJWB97D2D",
+      "VERSION_NUMBER": "1"
+    },
+    {
+      "MF_NAME": "Diagnostica Stago",
+      "MF_SRN": "FR-MF-000017089",
+      "TRADE_NAME": "STart Max",
+      "REFERENCE": "59017",
+      "DEVICE_NAME": "Semi-automatic Analyzer",
+      "PRIMARY_DI": "03607450590173",
+      "BASIC_UDI": "3607450INST0006UP",
+      "UDI_DI_DATA_ULID": "01GJ2WRDK2WQ3486X2HWQQD3BK",
+      "VERSION_NUMBER": "1"
+    }
+  ],
+  "malaysia": {
+    "bytes": 112133,
+    "sha256": "6039efd766a5b258b6f91238401fc462f5ba0750d18ee6137070559c01f21b1e",
+    "url": "https://mdar.mda.gov.my/frontend/web?id=120243&r=carian%2Fview",
+    "registration": "IVDA2254125-212967",
+    "systemEntries": 17,
+    "matchedAnalyzerRow": 1,
+    "matchedAnalyzerRef": "59041",
+    "representative": "ALL EIGHTS (M) SDN BHD",
+    "fromAsFiled": "02/10/2025",
+    "throughAsFiled": "01/10/2030"
+  },
+  "stagoCatalogue": {
+    "bytes": 5473321,
+    "sha256": "e498639526bd79ea5fd3285b030ea8353657f8764cccc21af951102f96756953",
+    "url": "https://www.stago.com/sites/default/files/2024-06/Stago-catalogue-2024-English-version.pdf#page=16",
+    "matchedRef": "59017",
+    "pdfPage": 16
+  },
+  "accessGudidExactSearches": [
+    {
+      "bytes": 49,
+      "sha256": "16e18ef28d22225a8aacfa4e45cc93eb2d53e91397dfd6bb8f45cef3d111979b",
+      "di": "03607450590418",
+      "httpStatus": 404,
+      "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=03607450590418"
+    },
+    {
+      "bytes": 49,
+      "sha256": "b682d8e0fa94df84b59de84559fb314bf28d96f5b3fe23325d478b7ff8268d63",
+      "di": "03607450590173",
+      "httpStatus": 404,
+      "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=03607450590173"
+    }
+  ]
+}
