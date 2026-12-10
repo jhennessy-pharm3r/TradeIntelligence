@@ -63,13 +63,13 @@ for(const width of [1440,320]){
     await expect(reader.getByRole('article')).toHaveCount(0);
     await query.fill('GIR');
     await query.press('Enter');
-    const raw=reader.getByRole('region',{name:'FDA archive only'});
+    const raw=reader.getByRole('region',{name:'FDA archive with exact decision links'});
     await expect(reader.getByRole('status')).toHaveText('3 selected decisions in view');
     await expect(page).toHaveURL(/#\/products\?q=GIR&country=US$/);
     await expect(query).toHaveValue('GIR');
     await expect(raw.getByRole('article')).toHaveCount(3);
-    await expect(raw).toContainText('No individual FDA pages were captured');
-    await expect(raw.getByRole('link')).toHaveCount(0);
+    await expect(raw).toContainText('Each now links to the FDA’s individual decision page');
+    await expect(raw.locator('a[href*="cfpmn/pmn.cfm"]')).toHaveCount(3);
     await expect(reader.getByRole('region',{name:'Shared FDA archive'})).toHaveCount(1);
     await query.fill('K132076');
     await query.press('Enter');
@@ -79,6 +79,9 @@ for(const width of [1440,320]){
     await expect(other).toContainText('2014-01-10');
     await expect(other).toContainText('Special');
     await expect(other).toContainText('Logical record 43892');
+    const proof=other.getByText('Audit original FDA page for K132076',{exact:true});
+    await proof.focus();await proof.press('Enter');
+    await expect(other.getByRole('link',{name:'Open exact FDA record for K132076 (new tab)'})).toHaveAttribute('href','https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K132076');
     await page.goBack();
     await expect(page).toHaveURL(/#\/products\?q=GIR&country=US$/);
     await expect(country).toHaveValue('US');
@@ -102,14 +105,14 @@ test('Historical decisions stay out of other countries, exact canonical details,
 });
 
 
-test('one bounded historical list counts exact records, not copies; FDA original HTML audit exists only for the reviewed GGN three',async({page})=>{
+test('one bounded historical list counts exact records, not copies; FDA original decision links cover all 26 without cloning records',async({page})=>{
   await page.goto('/#/products?country=US');
   const panel=page.getByRole('region',{name:'Selected historical FDA 510(k) decisions'});
   await expect(panel.getByRole('status')).toHaveText('26 selected decisions in view');
-  await expect(panel.getByRole('region',{name:'FDA archive only'}).getByRole('article')).toHaveCount(23);
+  await expect(panel.getByRole('region',{name:'FDA archive with exact decision links'}).getByRole('article')).toHaveCount(23);
   await expect(panel.getByRole('region',{name:'FDA archive and individual FDA pages'}).getByRole('article')).toHaveCount(3);
   await expect(panel.getByText('Audit the shared FDA archive',{exact:true})).toHaveCount(1);
-  await expect(panel.locator('a[href*="cfpmn/pmn.cfm"]')).toHaveCount(3);
+  await expect(panel.locator('a[href*="cfpmn/pmn.cfm"]')).toHaveCount(26);
   await expect(panel.getByText('DEN180017')).toHaveCount(0);
   const query=page.getByLabel('Search published evidence');
   await query.fill('K260214');
@@ -117,5 +120,5 @@ test('one bounded historical list counts exact records, not copies; FDA original
   await expect(panel.getByRole('article',{name:'K260214',exact:true})).toBeVisible();
   await expect(page.getByRole('region',{name:'FDA review: named analyzer'})).toHaveCount(0);
   await expect(page.getByRole('region',{name:'Findings you can verify'})).toContainText('0 records in view');
-  await expect(panel.locator('a[href*="cfpmn/pmn.cfm"]')).toHaveCount(0);
+  await expect(panel.locator('a[href*="cfpmn/pmn.cfm"]')).toHaveCount(1);
 });
