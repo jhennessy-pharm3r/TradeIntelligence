@@ -1,0 +1,203 @@
+{
+  "scope": "Exact catalogue-model and identifier correspondence between dated national registry entries only. No physical manufacturing site, shipment, history of inventory, Taiwan recall lot, current licence status or Taiwanese corrective action is inferred. The Taiwan Applicant field does not identify the customs importer of record.",
+  "publishers": {
+    "Taiwan": "Taiwan Food and Drug Administration, Government Open Data Platform, Government Open Data License v1.0",
+    "US": "AccessGUDID (NLM/FDA); no endorsement or D&B/GMDN data"
+  },
+  "sourceCaptures": {
+    "TaiwanLicence": {
+      "officialDownloadUrl": "https://data.fda.gov.tw/data/opendata/export/68/csv",
+      "officialDataset": "https://data.gov.tw/dataset/9576",
+      "governingLicence": "https://data.gov.tw/license",
+      "fileBytes": 16457179,
+      "sha256": "2d8af8bc4d36034d4b389e8ca9828be5448d0a97ce68d6a07f375a889aecf45e",
+      "member": "68_2.csv",
+      "memberSha256": "891f251e766d6fb027397343856817dd53b58c4ab8919fd72e64f7d114baa633",
+      "logicalDataRecords": 105388
+    },
+    "TaiwanUdi": {
+      "officialDownloadUrl": "https://data.fda.gov.tw/data/opendata/export/197/csv",
+      "officialDataset": "https://data.gov.tw/dataset/151955",
+      "governingLicence": "https://data.gov.tw/license",
+      "fileBytes": 13355293,
+      "sha256": "cff6f1d17bec2f83f70b33d52f555baea5a308beae2f4e47b255e06a9bc897e1",
+      "member": "197_2.csv",
+      "memberSha256": "018a0034c1a112b1f101d48806fc262765af611ef2a965b0fca07bcf5e2409df",
+      "logicalDataRecords": 691565
+    },
+    "usReviewedReceiptSha256": "cf432c0a8e2a7cba9a557780ea8127841458d4d3b71ef222d894557edd80718e"
+  },
+  "taiwanNamedCohortDelta": {
+    "priorNamedProjectionSha256": "972e6a2f0ea495e8d8f161d8114f58d6aa1510a25b9fdbaeec5c534057f73fc8",
+    "counts": {
+      "priorSourceRows": 119,
+      "currentSourceRows": 121,
+      "priorLicenceKeys": 60,
+      "currentLicenceKeys": 61,
+      "addedExactKeys": 1,
+      "changedPriorRows": 0
+    },
+    "newLicenceKey": "衛部醫器輸字第039044號",
+    "newSourceRows": [
+      {
+        "logicalRecord": 105329,
+        "licence": "衛部醫器輸字第039044號",
+        "product": "\"Stago\" STA-CaC12 0. 025 M",
+        "applicant": "成信新貿易股份有限公司",
+        "manufacturer": "DIAGNOSTICA STAGO S.A.S.",
+        "manufacturerCountry": "FR",
+        "issuedAsPrinted": "2026/11/03",
+        "expiryAsPrinted": "2031/11/03",
+        "changedAsPrinted": "2026/12/04",
+        "cancellation": "",
+        "qsd": "",
+        "reviewDocumentId": "DHA05603904400"
+      },
+      {
+        "logicalRecord": 105330,
+        "licence": "衛部醫器輸字第039044號",
+        "product": "\"Stago\" STA-CaC12 0. 025 M",
+        "applicant": "成信新貿易股份有限公司",
+        "manufacturer": "DIAGNOSTICA STAGO S.A.S.",
+        "manufacturerCountry": "FR",
+        "issuedAsPrinted": "2026/11/03",
+        "expiryAsPrinted": "2031/11/03",
+        "changedAsPrinted": "2026/12/04",
+        "cancellation": "",
+        "qsd": "QSD4951 QSD4951 QSD4951 QSD4951",
+        "reviewDocumentId": "DHA05603904400"
+      }
+    ],
+    "udiExactLicenceKeyRowsInThisSnapshot": 0,
+    "limits": "Two register rows are one licence. A repeated QSD token is one repeated identifier string, not four permits or sites. A blank cancellation field or no exact UDI join does not determine current authorisation or product availability."
+  },
+  "TaiwanLicenceRows": [
+    {
+      "logicalRecord": 76687,
+      "licence": "衛署醫器輸字第021232號",
+      "product": "“Stago” Coagulation Controls and Calibrators",
+      "applicant": "成信新貿易股份有限公司",
+      "manufacturer": "DIAGNOSTICA STAGO S.A.S.",
+      "issued": "2010/06/17",
+      "expiry": "2030/06/17",
+      "cancellation": "",
+      "manufacturerCountry": "FR",
+      "qsd": ""
+    },
+    {
+      "logicalRecord": 76688,
+      "licence": "衛署醫器輸字第021232號",
+      "product": "“Stago” Coagulation Controls and Calibrators",
+      "applicant": "成信新貿易股份有限公司",
+      "manufacturer": "DIAGNOSTICA STAGO S.A.S.",
+      "issued": "2010/06/17",
+      "expiry": "2030/06/17",
+      "cancellation": "",
+      "manufacturerCountry": "FR",
+      "qsd": "QSD4951"
+    },
+    {
+      "logicalRecord": 77250,
+      "licence": "衛署醫器輸字第021933號",
+      "product": "\"Stago\"Staclot LA",
+      "applicant": "成信新貿易股份有限公司",
+      "manufacturer": "DIAGNOSTICA STAGO S.A.S.",
+      "issued": "2011/01/04",
+      "expiry": "2031/01/04",
+      "cancellation": "",
+      "manufacturerCountry": "FR",
+      "qsd": ""
+    },
+    {
+      "logicalRecord": 77251,
+      "licence": "衛署醫器輸字第021933號",
+      "product": "\"Stago\"Staclot LA",
+      "applicant": "成信新貿易股份有限公司",
+      "manufacturer": "DIAGNOSTICA STAGO S.A.S.",
+      "issued": "2011/01/04",
+      "expiry": "2031/01/04",
+      "cancellation": "",
+      "manufacturerCountry": "FR",
+      "qsd": "QSD4951"
+    }
+  ],
+  "exactCrosswalk": [
+    {
+      "TaiwanDevice": {
+        "logicalRecord": 636548,
+        "basicDi": "13607450006756",
+        "model": "00675",
+        "licence": "衛署醫器輸字第021232號",
+        "issuingAgency": "GS1"
+      },
+      "TaiwanLicenceSourceOrdinals": [
+        76687,
+        76688
+      ],
+      "usNlmPrimaryDi": "13607450006756",
+      "usNlmPage": "https://accessgudid.nlm.nih.gov/devices/13607450006756",
+      "usNlmVersionOrModel": "00675",
+      "usNlmCatalogueNumber": null,
+      "fdaProductRecordUs": "Z-0737-2020",
+      "fdaUsBasis": "exact recall-stated primary DI"
+    },
+    {
+      "TaiwanDevice": {
+        "logicalRecord": 636544,
+        "basicDi": "03607450006780",
+        "model": "00678",
+        "licence": "衛署醫器輸字第021232號",
+        "issuingAgency": "GS1"
+      },
+      "TaiwanLicenceSourceOrdinals": [
+        76687,
+        76688
+      ],
+      "usNlmPrimaryDi": "03607450006780",
+      "usNlmPage": "https://accessgudid.nlm.nih.gov/devices/03607450006780",
+      "usNlmVersionOrModel": "00678",
+      "usNlmCatalogueNumber": null,
+      "fdaProductRecordUs": "Z-0738-2020",
+      "fdaUsBasis": "exact recall-stated primary DI"
+    },
+    {
+      "TaiwanDevice": {
+        "logicalRecord": 645744,
+        "basicDi": "03607450006001",
+        "model": "00600",
+        "licence": "衛署醫器輸字第021933號",
+        "issuingAgency": "GS1"
+      },
+      "TaiwanLicenceSourceOrdinals": [
+        77250,
+        77251
+      ],
+      "usNlmPrimaryDi": "03607450006001",
+      "usNlmPage": "https://accessgudid.nlm.nih.gov/devices/03607450006001",
+      "usNlmVersionOrModel": "00600",
+      "usNlmCatalogueNumber": null,
+      "fdaProductRecordUs": "Z-0610-2019",
+      "fdaUsBasis": "catalogue/model context; no FDA recall-stated DI for this item"
+    }
+  ],
+  "boundedChecks": [
+    {
+      "id": "03607450005943",
+      "context": "U.S. 00594 distinct product control",
+      "countOfLiteralDIsInThisTaiwanExport": 0,
+      "note": "No claim of absence beyond this exact snapshot and identifier."
+    },
+    {
+      "id": "03607450006759",
+      "context": "U.S. Unicalibrator unit-of-use alias",
+      "countOfLiteralDIsInThisTaiwanExport": 0,
+      "note": "No claim of absence beyond this exact snapshot and identifier."
+    }
+  ],
+  "totals": {
+    "exactProductIdentifierMatches": 3,
+    "distinctTaiwanLicenceKeys": 2,
+    "distinctTaiwanLicenceSourceRows": 4,
+    "canonicalAdmissions": 0
+  }
+}
