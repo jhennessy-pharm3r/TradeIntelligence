@@ -1,0 +1,9 @@
+# Maastricht and Jolimont QPlus studies — verified public demo release
+
+[PR #641](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/641) adds distinct historical research sources for Maastricht UMC+ in the Netherlands and Jolimont Hospital in Belgium. Maastricht reports 100 comparison samples, not an equipment or cartridge count. Jolimont's final abstract gives January–June 2024 and describes separate lab and operating-room tests. The sites are not procurement evidence, evidence of installation or present use, or Quantra accreditation.
+
+- Runtime `41248fd17a9aae68e3f222a60eea7fa501756c5a`; [exact main Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48443899928) passed full Chromium and targeted Firefox.
+- [Stage Pages](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48447012155), control `3b9f1e2a2fa674401045e1bc5e31d68f69a9e422`, manifest `4f349a57c99fa199fa2cf51462b7ca6b70285705e4affb9e2cd74b19ba31f7ff`; both artifact ZIPs verified, including six runtime assets and four real vector map checks.
+- [Public Pages and clean browser Atlas](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48447635880), control `61fc5d68d8366ada808e6f7207114f09e8078765`. The exact HTTPS root, marker and six served assets matched. Four real Atlas vector views were checked on the deployed site.
+- Independent 320px and 1440px checks of staged and exact served bytes confirmed both historical studies on exact PMID and country routes, original links, wrong-country exclusion and the existing France program, research and framework records. No runtime external request or browser error was observed in those scoped checks.
+- Generated JSON and CSV matched the prior served bytes at both widths, including all 122 published findings.
