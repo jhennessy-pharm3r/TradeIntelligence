@@ -1,0 +1,72 @@
+{
+  "sources": {
+    "TaiwanLicence": {
+      "url": "https://data.fda.gov.tw/data/opendata/export/68/csv",
+      "sha256": "2d8af8bc4d36034d4b389e8ca9828be5448d0a97ce68d6a07f375a889aecf45e",
+      "bytes": 16457179
+    },
+    "TaiwanUdi": {
+      "url": "https://data.gov.tw/dataset/151955",
+      "sha256": "cff6f1d17bec2f83f70b33d52f555baea5a308beae2f4e47b255e06a9bc897e1",
+      "bytes": 13355293
+    },
+    "UsNlm": {
+      "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=13607450003670",
+      "sha256": "98502f039d1d37b7fcd1d18e6e38766b0ce29f55e79c26f60d6082afd2bb3b55",
+      "bytes": 3192
+    },
+    "ManufacturerCatalogue": {
+      "url": "https://www.stago.com/sites/default/files/2024-06/Stago-catalogue-2024-English-version.pdf",
+      "sha256": "e498639526bd79ea5fd3285b030ea8353657f8764cccc21af951102f96756953",
+      "bytes": 5473321
+    }
+  },
+  "taiwanLicence": {
+    "rowCount": 105388,
+    "distinctNewLicenceKeys": 1,
+    "specificationRows": [
+      {
+        "row": 105329,
+        "licence": "衛部醫器輸字第039044號",
+        "field": "醫器規格",
+        "printedRef": "00367"
+      },
+      {
+        "row": 105330,
+        "licence": "衛部醫器輸字第039044號",
+        "field": "醫器規格",
+        "printedRef": "00367"
+      }
+    ]
+  },
+  "taiwanUdi": {
+    "rowCount": 691565,
+    "exactPrimaryCorrespondence": [
+      {
+        "row": 609145,
+        "licence": "衛署醫器輸字第020967號",
+        "model": "00367",
+        "basicDi": "13607450003670"
+      }
+    ],
+    "newLicenceKeyRows": 0,
+    "usUnitOfUseBasicDiRows": 0
+  },
+  "usNlm": {
+    "model": "00367",
+    "catalogueField": null,
+    "primaryDi": "13607450003670",
+    "unitOfUseDi": "03607450003673"
+  },
+  "manufacturerCatalogue": {
+    "ref": "00367",
+    "printedPage": 59,
+    "pdfPage": 61
+  },
+  "counts": {
+    "newProductAdmissions": 0,
+    "newCanonicalFindings": 0,
+    "confirmedDiUnderNewLicence": 0
+  },
+  "limits": "A printed catalogue reference ties product context together, not regulatory keys. The UDI joins to the older licence only in the captured Taiwan data. No replacement, Taiwan UDI for the newer licence, availability, import, distribution or shipment is inferred."
+}
