@@ -27,6 +27,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 [BioCytex insert-page audit #616](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/616) is retained on main (ad065cac, [Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48254160787)). Fifteen original fingerprints and 117 candidate page locators passed offline replay. No product, material composition or regulatory claim was admitted to the demo.
 
+[Tcoag EUDAMED and U.S. identifier comparison #646](docs/lanes/d-i-eudamed-tcoag-overlap-release-2026-12-10.md) is verified live. The app keeps eight two-row sets together under one identifier per set and links seven exact U.S. matches.
+
 [EUDAMED sthemO identity comparison #645](docs/lanes/d-i-eudamed-identity-comparison-release-2026-12-10.md) is verified live. Official EU records and the manufacturer notice now show both printed catalogue pairings, without replacing either.
 
 [Coag.One catalogue and device identifiers #644](docs/lanes/d-i-coagone-catalogue-comparison-release-2026-12-10.md) are verified live. Two gateway references stay separate from server licence 86765 and its distinct V7 and V8 identifier records.
