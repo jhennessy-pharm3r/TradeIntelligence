@@ -2,11 +2,12 @@ import legacy from '../lanes/d-i-fda-legacy-analyzer-reader/runtime.json';
 import {RecoveredFdaApplications} from './RecoveredFdaApplications';
 import {Fda510kTerminology} from './Fda510kTerminology';
 import {routeHref,type Route} from './model';
-import {fdaHistoricalEvidence,fdaHistoricalMode,type HistoricalDecision} from './fda-historical-decisions';
+import {fdaHistoricalEvidence,fdaHistoricalMode,fdaHasVerifiedIndividualArchivePages,fdaVerifiedIndividualPage,type HistoricalDecision} from './fda-historical-decisions';
 
 const Dated=({date}:{date:string})=><time dateTime={date}>{date}</time>;
 
 function Decision({row}:{row:HistoricalDecision}){
+  const source=fdaVerifiedIndividualPage(row);
   return <article className="catalogue-reader" aria-labelledby={'historical-'+row.kNumber}>
     <h4 id={'historical-'+row.kNumber}>{row.kNumber}</h4>
     <dl>
@@ -18,9 +19,9 @@ function Decision({row}:{row:HistoricalDecision}){
       <dt>FDA product code</dt><dd>{row.productCode}</dd>
       <dt>Archive locator</dt><dd>Logical record {row.archiveRecordNumber} (header is record 1).</dd>
     </dl>
-    {row.source&&<details><summary>Audit original FDA page for {row.kNumber}</summary>
-      <dl><dt>Individual FDA page SHA-256</dt><dd><code>{row.source.sha256}</code></dd></dl>
-      <p><a href={row.source.url} target="_blank" rel="noreferrer">Open exact FDA record for {row.kNumber} (new tab)</a></p>
+    {source&&<details><summary>Audit original FDA page for {row.kNumber}</summary>
+      <dl><dt>Individual FDA page SHA-256</dt><dd><code>{source.sha256}</code></dd></dl>
+      <p><a href={source.url} target="_blank" rel="noreferrer">Open exact FDA record for {row.kNumber} (new tab)</a></p>
     </details>}
   </article>;
 }
@@ -82,8 +83,8 @@ export function FdaHistoricalDecisionEvidence({route}:{route:Route}){
           {paired.map(row=><Decision key={row.kNumber} row={row}/>)}
         </section>}
         {archived.length>0&&<section aria-labelledby="historical-archive-only-title">
-          <h3 id="historical-archive-only-title">FDA archive only</h3>
-          <p>No individual FDA pages were captured for this cohort. Use the shared archive and the record locator shown for each decision.</p>
+          <h3 id="historical-archive-only-title">{fdaHasVerifiedIndividualArchivePages?'FDA archive with exact decision links':'FDA archive only'}</h3>
+          <p>{fdaHasVerifiedIndividualArchivePages?'These records were already in the shared archive. Each now links to the FDA’s individual decision page. Both refer to the same historical decision.':'Links to individual pages are unavailable. Use the shared archive and the record locator shown for each decision.'}</p>
           {archived.map(row=><Decision key={row.kNumber} row={row}/>)}
         </section>}
       </>}
