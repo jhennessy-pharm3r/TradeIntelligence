@@ -1,0 +1,145 @@
+{
+  "checkedOn": "2026-12-10",
+  "baselineSha256": "95400c1d6c168db1d784d3eaa57981179f8fc7a87aea41cd73d7f870c5c5ee89",
+  "sourceFields": "Exact registration.fei_number, one search per FEI with limit=1",
+  "positiveControl": {
+    "fei": "2245451",
+    "httpStatus": 200,
+    "url": "https://api.fda.gov/device/registrationlisting.json?search=registration.fei_number%3A%222245451%22&limit=1",
+    "sourceBytes": 2234,
+    "sourceSha256": "536da58b2935f01af939991b72282a1915fbec4430a37285fca19b14c8777a3f",
+    "reportedDatasetUpdate": "2026-11-30",
+    "resultRows": 117,
+    "reportedEstablishment": "DIAGNOSTICA STAGO, INC."
+  },
+  "candidateRows": [
+    {
+      "fei": "3008746432",
+      "httpStatus": 404,
+      "url": "https://api.fda.gov/device/registrationlisting.json?search=registration.fei_number%3A%223008746432%22&limit=1",
+      "sourceBytes": 80,
+      "sourceSha256": "57b1e7534d003e4246182162fd2469cdf038de39405056f44fc006715e5496da",
+      "reportedNames": [
+        "Tcoag"
+      ],
+      "reportedManufacturerCountryCodes": [
+        "IE"
+      ],
+      "observedArchiveMonths": 1,
+      "lookupStatus": "no-exact-match",
+      "historicalIdentity": "unresolved"
+    },
+    {
+      "fei": "3009644491",
+      "httpStatus": 404,
+      "url": "https://api.fda.gov/device/registrationlisting.json?search=registration.fei_number%3A%223009644491%22&limit=1",
+      "sourceBytes": 80,
+      "sourceSha256": "57b1e7534d003e4246182162fd2469cdf038de39405056f44fc006715e5496da",
+      "reportedNames": [
+        "Diagnostica Stago"
+      ],
+      "reportedManufacturerCountryCodes": [
+        "FR"
+      ],
+      "observedArchiveMonths": 3,
+      "lookupStatus": "no-exact-match",
+      "historicalIdentity": "unresolved"
+    },
+    {
+      "fei": "3016017440",
+      "httpStatus": 404,
+      "url": "https://api.fda.gov/device/registrationlisting.json?search=registration.fei_number%3A%223016017440%22&limit=1",
+      "sourceBytes": 80,
+      "sourceSha256": "57b1e7534d003e4246182162fd2469cdf038de39405056f44fc006715e5496da",
+      "reportedNames": [
+        "Agro-Bio Controle inc"
+      ],
+      "reportedManufacturerCountryCodes": [
+        "CA"
+      ],
+      "observedArchiveMonths": 1,
+      "lookupStatus": "no-exact-match",
+      "historicalIdentity": "unresolved"
+    },
+    {
+      "fei": "3017372954",
+      "httpStatus": 404,
+      "url": "https://api.fda.gov/device/registrationlisting.json?search=registration.fei_number%3A%223017372954%22&limit=1",
+      "sourceBytes": 80,
+      "sourceSha256": "57b1e7534d003e4246182162fd2469cdf038de39405056f44fc006715e5496da",
+      "reportedNames": [
+        "DIAGNOSTICA STAGO FRANCONVILLE"
+      ],
+      "reportedManufacturerCountryCodes": [
+        "FR"
+      ],
+      "observedArchiveMonths": 1,
+      "lookupStatus": "no-exact-match",
+      "historicalIdentity": "unresolved"
+    },
+    {
+      "fei": "3017818992",
+      "httpStatus": 404,
+      "url": "https://api.fda.gov/device/registrationlisting.json?search=registration.fei_number%3A%223017818992%22&limit=1",
+      "sourceBytes": 80,
+      "sourceSha256": "57b1e7534d003e4246182162fd2469cdf038de39405056f44fc006715e5496da",
+      "reportedNames": [
+        "STAGO DEUTSCHLAND GMBH"
+      ],
+      "reportedManufacturerCountryCodes": [
+        "DE"
+      ],
+      "observedArchiveMonths": 3,
+      "lookupStatus": "no-exact-match",
+      "historicalIdentity": "unresolved"
+    },
+    {
+      "fei": "3018183191",
+      "httpStatus": 404,
+      "url": "https://api.fda.gov/device/registrationlisting.json?search=registration.fei_number%3A%223018183191%22&limit=1",
+      "sourceBytes": 80,
+      "sourceSha256": "57b1e7534d003e4246182162fd2469cdf038de39405056f44fc006715e5496da",
+      "reportedNames": [
+        "BIOCYTEX"
+      ],
+      "reportedManufacturerCountryCodes": [
+        "FR"
+      ],
+      "observedArchiveMonths": 1,
+      "lookupStatus": "no-exact-match",
+      "historicalIdentity": "unresolved"
+    },
+    {
+      "fei": "3021016783",
+      "httpStatus": 404,
+      "url": "https://api.fda.gov/device/registrationlisting.json?search=registration.fei_number%3A%223021016783%22&limit=1",
+      "sourceBytes": 80,
+      "sourceSha256": "57b1e7534d003e4246182162fd2469cdf038de39405056f44fc006715e5496da",
+      "reportedNames": [
+        "STAGO CANADA LTD"
+      ],
+      "reportedManufacturerCountryCodes": [
+        "CA"
+      ],
+      "observedArchiveMonths": 1,
+      "lookupStatus": "no-exact-match",
+      "historicalIdentity": "unresolved"
+    },
+    {
+      "fei": "3021695086",
+      "httpStatus": 404,
+      "url": "https://api.fda.gov/device/registrationlisting.json?search=registration.fei_number%3A%223021695086%22&limit=1",
+      "sourceBytes": 80,
+      "sourceSha256": "57b1e7534d003e4246182162fd2469cdf038de39405056f44fc006715e5496da",
+      "reportedNames": [
+        "TCOAG IRELAND LIMITED"
+      ],
+      "reportedManufacturerCountryCodes": [
+        "IE"
+      ],
+      "observedArchiveMonths": 3,
+      "lookupStatus": "no-exact-match",
+      "historicalIdentity": "unresolved"
+    }
+  ]
+}
