@@ -1,3 +1,4 @@
+import legacy from '../lanes/d-i-fda-legacy-analyzer-reader/runtime.json';
 import {RecoveredFdaApplications} from './RecoveredFdaApplications';
 import {Fda510kTerminology} from './Fda510kTerminology';
 import {routeHref,type Route} from './model';
@@ -24,9 +25,28 @@ function Decision({row}:{row:HistoricalDecision}){
   </article>;
 }
 
+function LegacyAnalyzerReferences({row}:{row:(typeof legacy)[number]}){
+  const region='historical-legacy-reference-'+row.id;
+  return <section className="ledger" aria-labelledby={region}>
+    <p className="kicker">SUPPORTING SOURCE EVIDENCE · NOT IN PUBLISHED COUNTS</p>
+    <h2 id={region}>Historical FDA decision {row.id}</h2>
+    <dl>
+      <dt>Device name as filed</dt><dd>{row.device}</dd>
+      <dt>Applicant as filed</dt><dd>{row.applicant}</dd>
+      <dt>FDA decision date</dt><dd><Dated date={row.decisionDate}/></dd>
+    </dl>
+    <p><a href={row.decisionUrl} target="_blank" rel="noreferrer">Open FDA decision {row.id}</a> · <a href={row.summaryUrl} target="_blank" rel="noreferrer">Open the filed summary, page {row.physicalPage}</a></p>
+    <h3>Analyzers named in the filed summary</h3>
+    <ul>{row.analyzers.map(a=><li key={a.id}><a href={a.decisionUrl} target="_blank" rel="noreferrer">{a.id}: {a.label}</a></li>)}</ul>
+    <p>These are separate historical FDA decisions. The filing does not establish current compatibility, a catalogue reference, availability, or a shipment.</p>
+  </section>;
+}
+
 export function FdaHistoricalDecisionEvidence({route}:{route:Route}){
   const mode=fdaHistoricalMode(route);
   if(mode==='none')return null;
+  const exactLegacy=legacy.find(x=>x.id===route.q.trim().toUpperCase());
+  if(exactLegacy)return <LegacyAnalyzerReferences row={exactLegacy}/>;
   const view=fdaHistoricalEvidence(route);
   const paired=view?.rows.filter(r=>r.source!==null)??[];
   const archived=view?.rows.filter(r=>r.source===null)??[];
