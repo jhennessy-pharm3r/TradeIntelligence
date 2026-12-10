@@ -3,7 +3,7 @@ import {routeHref,type Route} from './model';
 import {publishedTaiwanUdiPairs,selectTaiwanLicenceCohort,taiwanFiledSupplyLabel,taiwanLicenceReceipt,taiwanStaREvolutionPermit} from './taiwan-licence-cohort';
 import {twAdditionalImportNotices} from './tw-additional-import-notices';
 import {twVwfAgStock} from './tw-vwf-ag-customer-stock';
-import {isTaiwanSupplementSearch,TaiwanRegistrySupplement,UsRegistryLinkFromTaiwan} from './TaiwanRecallRegistryLinks';
+import {isTaiwanSupplementSearch,NewerCatalogueLicenceFromTaiwan,TaiwanRegistrySupplement,UsRegistryLinkFromTaiwan} from './TaiwanRecallRegistryLinks';
 
 const size=10;
 const dated=(s:string)=>s?<time dateTime={s.replaceAll('/','-')}>{s}</time>:'Not filled in';
@@ -43,7 +43,7 @@ export function TaiwanLicenceCohort({route}:{route:Route}){
    <h4>{record.licence===taiwanStaREvolutionPermit?'Supply identifiers filed under this analyzer licence':'Device identifiers matched to this licence'}</h4>
    {record.licence===taiwanStaREvolutionPermit&&<p>The UDI register repeats the STA-R Evolution analyzer name on these entries. The licence specification and manufacturer catalogue identify the six displayed entries as supplies, not analyzers. Names and references do not establish current authorization or imports.</p>}
    {record.devices.length?<ul>
-    {record.devices.map(device=><li key={device.basicDi}>{taiwanFiledSupplyLabel(device)||device.chineseProduct} · Model {device.model||'not filled in'} · Basic DI {device.basicDi} · Taiwan UDI data row {device.ordinal}<UsRegistryLinkFromTaiwan basicDi={device.basicDi} licence={device.licence}/></li>)}
+    {record.devices.map(device=><li key={device.basicDi}>{taiwanFiledSupplyLabel(device)||device.chineseProduct} · Model {device.model||'not filled in'} · Basic DI {device.basicDi} · Taiwan UDI data row {device.ordinal}<UsRegistryLinkFromTaiwan basicDi={device.basicDi} licence={device.licence}/><NewerCatalogueLicenceFromTaiwan basicDi={device.basicDi} licence={device.licence}/></li>)}
    </ul>:<p>No exact licence-number match in this UDI snapshot.</p>}
    {record.licence===taiwanStaREvolutionPermit&&<p>Source locator: Taiwan FDA licence rows 32000 and 32002; Taiwan UDI rows above; {original('https://www.stago.com/sites/default/files/2024-06/Stago-catalogue-2024-English-version.pdf#page=7','Stago 2024 catalogue, supplies tables, pages 7 and 61')}.</p>}
    {twVwfAgStock.licence===record.licence&&<p><a href={routeHref({...route,page:'regulation',q:twVwfAgStock.q,twRegister:undefined})}>Open the separately dated customer-stock notice for REF 00518</a>.</p>}
