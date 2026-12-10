@@ -64,6 +64,11 @@ function MarketCohort({filter}:{filter:MarketFilter}){
   const all=useMemo(()=>facts(months??[]),[months]);
   const rows=useMemo(()=>select(all,filter,loadedPeriod),[all,loadedPeriod,filter.period,filter.origin,filter.fei,filter.code,filter.action,filter.category]);
   const full=useMemo(()=>summarize(all),[all]);
+  const retainedOrigin=filter.origin&&!full.maps.origin.has(filter.origin)?filter.origin:'';
+  // Changing a known origin does not change the available options or labels.
+  const originOptions=useMemo(()=>[...full.maps.origin.keys(),...(retainedOrigin?[retainedOrigin]:[])]
+    .map(code=>({code,label:country(code)})).sort((a,b)=>a.label.localeCompare(b.label))
+    .map(({code,label})=><option key={code} value={code}>{label} ({code})</option>),[full,retainedOrigin]);
   const stats=useMemo(()=>rows===all?full:summarize(rows),[rows,all,full]);
   const names=useMemo(()=>Object.assign({},...(months??[]).map(m=>m.companies)) as Record<string,string>,[months]);
   const name=(id:string)=>names[id]??'FEI '+id,product=(id:string)=>index?.labels[id]??id;
@@ -90,7 +95,7 @@ function MarketCohort({filter}:{filter:MarketFilter}){
       <div className="market-scope"><strong>Reviewed upstream data · not independent original-source replay</strong><span>{index.scope}</span></div>
       <div className="market-filters market-cohort-filters" aria-label="Market filters">
         <label>Source archive<select aria-label="Source archive" value={filter.period} onChange={e=>change({period:e.target.value as MarketFilter['period']})}><option value="">All 3 archives</option>{periods.map(p=><option key={p}>{p}</option>)}</select></label>
-        <label>Reported origin<select aria-label="Reported origin" value={filter.origin} onChange={e=>change({origin:e.target.value})}><option value="">All origins</option>{[...new Set([...full.maps.origin.keys(),...(filter.origin?[filter.origin]:[])])].sort((a,b)=>country(a).localeCompare(country(b))).map(c=><option key={c} value={c}>{country(c)} ({c})</option>)}</select></label>
+        <label>Reported origin<select aria-label="Reported origin" value={filter.origin} onChange={e=>change({origin:e.target.value})}><option value="">All origins</option>{originOptions}</select></label>
         <label>FDA category<select aria-label="FDA category" value={filter.category} onChange={e=>change({category:e.target.value})}><option value="">All in cohort</option>{categories.map(c=><option key={c}>{c}</option>)}</select></label>
         <label>FDA disposition<select aria-label="FDA disposition" value={filter.action} onChange={e=>change({action:e.target.value})}><option value="">All dispositions</option>{[...new Set([...full.maps.action.keys(),...(filter.action?[filter.action]:[])])].sort().map(a=><option key={a}>{a}</option>)}</select></label>
         <button className="market-button" onClick={clear}>Reset filters</button><button className="market-button" onClick={download}>Export cohort CSV</button>
