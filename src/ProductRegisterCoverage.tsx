@@ -8,6 +8,7 @@ import {BrazilEquipmentEvidence} from './BrazilEquipmentEvidence';
 import {TfdaInstrumentEvidence} from './TfdaInstrumentEvidence';
 import {AdministrativeInstrumentRegister} from './AdministrativeInstrumentRegister';
 import euCoverage from '../lanes/d-i-eudamed-comparison-coverage-20261210/summary.json';
+import {supplementalEuComparisons} from './EudamedSupplementalEvidence';
 import './product-register-coverage.css';
 
 const linkId=(jurisdiction:RegisterJurisdiction)=>'product-register-open-'+jurisdiction;
@@ -99,6 +100,14 @@ export function ProductRegisterCoverage({route,canadaBrowse}:{route:Route;canada
           <ul>{euCoverage.manufacturerRows.map(r=><li key={r.srn}>{r.manufacturer}: {r.displayedRows} of {r.sourceRows} source rows shown, covering {r.displayedPrimaryIds} distinct primary device IDs.</li>)}</ul>
           <p>This is coverage of one extract, not a portfolio total or a statement of authorization. Two registry rows can share one device ID. The comparisons do not add to published findings or downloads.</p>
         </details>
+      </nav>}
+      {!selected&&!filtering&&!route.jurisdiction&&<nav aria-labelledby="product-register-eu-supplemental-title" className="product-register-eu">
+        <h3 id="product-register-eu-supplemental-title">Additional EU identity checks</h3>
+        <p>These source records are separate from the four comparisons and their coverage summary above.</p>
+        <ul>{supplementalEuComparisons.map(c=>{
+          const href=routeHref({...route,q:c.query});
+          return <li key={c.key}><a id={'product-register-eu-'+c.key} href={href} onClick={event=>rememberEu(event,href,c.key,c.heading)}>{c.label}</a></li>;
+        })}</ul>
       </nav>}
     </section>
     {selected&&<div key={selected} ref={reader} role="group" aria-label="Selected supporting register" tabIndex={-1}
