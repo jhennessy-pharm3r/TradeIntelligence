@@ -51,6 +51,7 @@ import {CatalogueSourceReader} from './CatalogueSourceReader';
 import {CoagOneCatalogueComparison,isCoagOneServerRecord} from './CoagOneCatalogueComparison';
 import {EudamedDeviceEvidence} from './EudamedDeviceEvidence';
 import {EudamedTcoagEvidence} from './EudamedTcoagEvidence';
+import {EudamedQuantraEvidence} from './EudamedQuantraEvidence';
 import {OrganizationStructure,FunctionalRoleDetails} from './OrganizationStructure';
 import {PakistanReportedRoles} from './PakistanReportedRoles';
 import {FrSireneEstablishments} from './FrSireneEstablishments';
@@ -390,6 +391,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
     <KyjovServiceOrder route={route}/>
     <EudamedDeviceEvidence route={route}/>
     <EudamedTcoagEvidence route={route}/>
+    <EudamedQuantraEvidence route={route}/>
     <CzechProcurementCases route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>
     <BulovkaServiceOrders route={route}/>
     <ArgentinaTcoagProcurement route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>
