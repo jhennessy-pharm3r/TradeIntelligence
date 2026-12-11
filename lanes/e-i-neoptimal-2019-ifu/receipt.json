@@ -1,0 +1,38 @@
+{
+  "currentFormulaVerified": false,
+  "fdaReview": {
+    "decision": "K211485",
+    "humanPlasmaRole": "test specimen",
+    "literalRefsPrintedOnPage": [],
+    "namedSizes": [
+      5,
+      10
+    ],
+    "pdfPage": 2
+  },
+  "manufacturerIfu": {
+    "bytes": 68184,
+    "historicalRefs": [
+      "01163",
+      "01164",
+      "01165"
+    ],
+    "historicalRoles": {
+      "rabbitDerivedThromboplastin": "reagent component",
+      "sodiumAzide": "preservative"
+    },
+    "pdfPage": 1,
+    "printedRevision": "April 2019 English rev. 2",
+    "separatelyRequiredAccessories": [
+      "00797",
+      "00801"
+    ],
+    "url": "https://ifu.stago.com/fileadmin/user_upload/notices/Notices_Reactifs/0116302201904/EN_STA-NEOPTIMAL%235%2310%2320_20190430.pdf"
+  },
+  "pins": {
+    "K211485.pdf": "d83ec3c3c2d574c925097563bf383e1e40314560126161f4af1d72edceffba53",
+    "neo-a.pdf": "7aeaa80ffc4629048a0018740871f1ecaabedc7d3be573eaa12b54df5463a46b",
+    "neo-b.pdf": "7aeaa80ffc4629048a0018740871f1ecaabedc7d3be573eaa12b54df5463a46b"
+  },
+  "shipmentOrPermitVerified": false
+}
