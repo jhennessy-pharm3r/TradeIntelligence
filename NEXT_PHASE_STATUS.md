@@ -2,6 +2,7 @@
 
 ## December 10–11 UTC — Current public demo and release queue
 
+- [Canada–U.S. D-Di and historical Anti-Xa recalls #706](docs/lanes/j-i-ca-us-ddi-antixa-release-2026-12-11.md) are verified live. Two separate evidence cases show three exact lot pairs and retain FDA-only quantities.
 - [Requena Stago hemostasis contract #704](docs/lanes/j-i-es-requena-stago-release-2026-12-11.md) is verified live. Its one lot, price and four-year term stay separate from the seven-lot tender and from actual performance.
 - [Ontinyent Stago coagulation contract #702](docs/lanes/j-i-es-ontinyent-stago-release-2026-12-11.md) is verified live. One lot links to its award, formalization and signed contract; the two planned starts remain separate.
 - [Ector County and Windom Stago records #700](docs/lanes/j-i-ector-windom-stago-release-2026-12-11.md) are verified live. Two separate historical cases link to five publisher documents without counting repeated Windom filings as additional purchases.
