@@ -75,6 +75,7 @@ import {VnEquipmentInsert} from './VnEquipmentInsert';
 import {DecisionEvidence} from './DecisionEvidence';
 import {FdaHistoricalDecisionEvidence} from './FdaHistoricalDecisionEvidence';
 import {CanadaUsHistoricalRecallEvidence} from './CanadaUsHistoricalRecallEvidence';
+import {HistoricalRecallSearch} from './HistoricalRecallSearch';
 import {StaclotLotEvidence} from './StaclotLotEvidence';
 import {FdaK263879DecisionEvidence} from './FdaK263879DecisionEvidence';
 import {QStatDecisionSources} from './QStatDecisionSources';
@@ -524,6 +525,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
             {route.page==='organization'&&!route.record&&<OrganizationStructure claims={visible} route={route} renderLink={relatedLink}/>}
             {route.page==='organization'&&(!route.record||facilityRecord)&&<FdaFacilityEvidence route={route} record={facilityRecord} closeHref={workspaceRequested?dashboardScopeHref({...route,record:''},dashboardHash):undefined}/>}
             {!hasEvidenceSearch&&procurementReaders}
+            {!activeInvestigation&&<HistoricalRecallSearch route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {route.page==='products'&&!route.record&&<ProductRegisterCoverage route={route} canadaBrowse={canadaLicenceView?.hasQuery?undefined:canadaLicenceView}/>}
             {route.page==='products'&&!route.record&&<ProductPassports release={release} route={route} renderLink={relatedLink}/>}
             {route.page==='regulation'&&!route.record&&<EofInvimaLotNotices route={route}/>}
