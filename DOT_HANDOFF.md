@@ -27,6 +27,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 [BioCytex insert-page audit #616](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/616) is retained on main (ad065cac, [Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48254160787)). Fifteen original fingerprints and 117 candidate page locators passed offline replay. No product, material composition or regulatory claim was admitted to the demo.
 
+[Federal Stago Canada contract numbers on phones #722](docs/lanes/g-j-ca-federal-mobile-ids-release-2026-12-11.md) is verified live. All eight complete identifiers stay readable on narrow and wider phones; evidence and desktop drill-through are unchanged.
+
 [Stago dRVV FDA listing and older-model crosswalk #721](docs/lanes/d-i-fda-drvv-listing-reader-release-2026-12-11.md) is verified live. The newer filing is distinct from the older identifiers that match across the U.S. and Taiwan sources.
 
 [Federal Stago Canada procurement reader #718](docs/lanes/g-j-ca-federal-stago-contract-reader-release-2026-12-11.md) is verified live. Eight case cards keep contract revisions together and link separately to the existing 2017 analyzer award.

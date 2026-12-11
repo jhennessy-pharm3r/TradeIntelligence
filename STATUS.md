@@ -2,6 +2,9 @@
 
 ## December 10–11 UTC — Current public demo and release queue
 
+- [Federal Stago Canada contract numbers on phones #722](docs/lanes/g-j-ca-federal-mobile-ids-release-2026-12-11.md) is verified live. All eight complete identifiers stay readable on narrow and wider phones; evidence and desktop drill-through are unchanged.
+- [Irish and Romanian D-Di Plus notice comparison #723](docs/lanes/j-i-ddi-plus-eu-notice-copies-2026-12-11.md) confirms the existing nine lots; it adds no lots or country distribution.
+- [ST Genesia research witnesses #724](docs/lanes/d-i-st-genesia-research-witnesses-2026-12-11.md) and [named Iberian study centers #725](docs/lanes/d-i-st-genesia-iberia-study-2026-12-11.md) are on main, source only. This is evidence of study participation, not analyzer installations.
 - [Stago dRVV FDA listing and older-model crosswalk #721](docs/lanes/d-i-fda-drvv-listing-reader-release-2026-12-11.md) is verified live. The newer filing is distinct from the older identifiers that match across the U.S. and Taiwan sources.
 - [FDA non-registered importer reporting audit #720](docs/lanes/c03-fda-weekly-nonregistered-reporting-2026-12-11.md) is on main, source only. Seven checked FDA registration keys had no exact match in this file; the check does not establish whether imports occurred.
 - Older release queue: 13 open December 8 source PRs are already present or superseded on main. #499 is retained through #616. The Indian tribunal and Luxembourg commercial-reuse holds remain outside the demo.
