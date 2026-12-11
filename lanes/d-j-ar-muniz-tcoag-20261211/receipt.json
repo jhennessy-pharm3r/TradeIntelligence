@@ -1,0 +1,178 @@
+{
+  "2025SameGazetteSummary": {
+    "awardActYear": 2025,
+    "comparedQuantityAndPriceLines": 17,
+    "differingQuantityOrPriceLineNumbers": [],
+    "notASecondAward": true,
+    "pages": [
+      672,
+      673
+    ],
+    "summaryAuthorizationAsPrinted": "DISFC-2024-50-GCABA-HIFJM",
+    "tender": "423-0014-LPU25"
+  },
+  "cases": [
+    {
+      "ARSReagentsAwardAsPrinted": "10.320.177,60",
+      "act": "147/HIFJM/20",
+      "awardDecision": "6 de julio de 2020",
+      "awardLineNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "bytes": 2792531,
+      "filedRegistration": "PM-118-59",
+      "gazettePublication": "13/07/2020",
+      "manufacturerAsNamed": "TCOAG DEUTSCHLAND",
+      "modelsAsNamed": [
+        "DESTINY MAX ANALYZER",
+        "KC4 DELTA"
+      ],
+      "quotedLoanAct": "2020-76-GCABA-HIFJM",
+      "scopePages": [
+        105,
+        107
+      ],
+      "sha256": "13f1bd214ad63e97ff7cc4f74487613bd62cfc4188562dd3489280e43493bb70",
+      "supplierAsNamed": "MEDICA TEC S.R.L.",
+      "tender": "423-0602-LPU20",
+      "url": "https://documentosboletinoficial.buenosaires.gob.ar/publico/20200713.pdf"
+    },
+    {
+      "ARSReagentsAwardAsPrinted": "17.298.680,00",
+      "act": "218/HIFJM/21",
+      "awardDecision": "15 de noviembre de 2021",
+      "awardLineNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "bytes": 157100,
+      "filedRegistration": "PM-118-59",
+      "gazettePublication": "25/11/2021",
+      "manufacturerAsNamed": "TCOAG DEUTSCHLAND",
+      "modelsAsNamed": [
+        "DESTINY MAX ANALYZER",
+        "KC4 DELTA"
+      ],
+      "quotedLoanAct": "DISFC-2021-82-GCABA-HIFJM",
+      "scopePages": [
+        1,
+        3
+      ],
+      "sha256": "b55c8f7bee7a917240b053d062570f1cefef0e07cd1237638c7f730f5c05ad57",
+      "supplierAsNamed": "MEDICA TEC S.R.L.",
+      "tender": "423-1153-LPU21",
+      "url": "https://documentosboletinoficial.buenosaires.gob.ar/publico/ck_PE-DIS-MSGC-MSGC-HIFJM-218-21-6264.pdf"
+    },
+    {
+      "ARSReagentsAwardAsPrinted": "94.192.260,00",
+      "act": "247/HIFJM/23",
+      "awardDecision": "27 de diciembre de 2023",
+      "awardLineNumbers": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "bytes": 6242706,
+      "filedRegistration": "PM-118-59",
+      "gazettePublication": "03/01/2024",
+      "manufacturerAsNamed": "TCOAG DEUTSCHLAND",
+      "modelsAsNamed": [
+        "DESTINY MAX ANALYZER"
+      ],
+      "quotedLoanAct": "DISFC-2023-225-GCABA-HIFJM",
+      "scopePages": [
+        250,
+        252
+      ],
+      "sha256": "638702b77bb55166361d9818e6c623d7298e547e2d94dfdf8619d10bd957d7ae",
+      "supplierAsNamed": "MEDICA TEC S.R.L.",
+      "tender": "423-1966-LPU23",
+      "url": "https://documentosboletinoficial.buenosaires.gob.ar/publico/20240103.pdf"
+    },
+    {
+      "ARSReagentsAwardAsPrinted": "203.525.348,00",
+      "act": "50/HIFJM/25",
+      "awardDecision": "17 de marzo de 2025",
+      "awardLineNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "bytes": 9112021,
+      "filedRegistration": "PM-118-59",
+      "gazettePublication": "27/03/2025",
+      "manufacturerAsNamed": "TCOAG DEUTSCHLAND",
+      "modelsAsNamed": [
+        "DESTINY MAX ANALYZER"
+      ],
+      "quotedLoanAct": "DI-2025-21-GCABA-HIFJM",
+      "scopePages": [
+        391,
+        394
+      ],
+      "sha256": "94da0d31ee77b08e2aeb11cdcb24170dc15a8282d49527a5afa83fb5f7d01664",
+      "supplierAsNamed": "MEDICA TEC S.R.L.",
+      "tender": "423-0014-LPU25",
+      "url": "https://documentosboletinoficial.buenosaires.gob.ar/publico/20250327.pdf"
+    }
+  ],
+  "paymentDeliveryImportOrDevicePurchaseInferred": false,
+  "registrationCheckedIndependently": false,
+  "serialFound": false
+}
