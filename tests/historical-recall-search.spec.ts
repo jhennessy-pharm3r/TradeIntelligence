@@ -7,6 +7,9 @@ for(const width of [320,1440])test('exact D-Di product search leads to correctly
  await expect(results.getByRole('link')).toHaveCount(2);
  const later=results.getByRole('link',{name:/Z-1585-2026/});
  const earlier=results.getByRole('link',{name:/RA-78085/});
+ await expect(later.locator('span').last()).toHaveCSS('white-space','nowrap');
+ await expect(earlier.locator('span').last()).toHaveCSS('white-space','nowrap');
+ if(width===320)await expect(later).toHaveCSS('display','grid');
  await expect(later).toHaveAttribute('href',/#\/products\?q=Z-1585-2026$/);
  await expect(earlier).toHaveAttribute('href',/#\/products\?q=RA-78085$/);
  await later.press('Enter');

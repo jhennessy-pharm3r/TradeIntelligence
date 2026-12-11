@@ -61,7 +61,7 @@ export function historicalRecallSearch(route:Route):Result[]{
 export function HistoricalRecallSearch({route,href=routeHref}:{route:Route;href?:(target:Route)=>string}){
  const results=historicalRecallSearch(route);
  if(!results.length)return null;
- return <section className="ledger" aria-labelledby="historical-recall-search-title">
+ return <section className="ledger historical-recall-search" aria-labelledby="historical-recall-search-title">
   <p className="kicker">SUPPORTING SAFETY EVIDENCE</p>
   <h2 id="historical-recall-search-title">Historical recall matches</h2>
   <p>Open a dated record to see what each regulator reported. These links are separate from published finding counts.</p>

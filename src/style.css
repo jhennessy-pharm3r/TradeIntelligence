@@ -13,3 +13,7 @@ main{max-width:1440px;margin:auto;padding:clamp(20px,4vw,50px)}.hero{margin-bott
 
 .public-workspace-links { display:flex; flex-wrap:wrap; gap:.55rem; margin-top:.8rem }
 .public-workspace-links .atlas-view-link { white-space:normal }
+
+/* Preserve exact notice identifiers at narrow widths. */
+.historical-recall-search .records a>span{white-space:nowrap}
+@media(max-width:520px){.historical-recall-search .records a{display:grid;gap:4px}.historical-recall-search .records a>span{text-align:left;font-size:.875rem}}
