@@ -1,0 +1,290 @@
+{
+  "scope": "Only foreign or domestic FDA establishment records outside the reviewed Stago FEI cohort that report an identical reviewed 510(k) number. No ownership, outside trading partner, device equivalence, imports, distribution or current authorization inferred.",
+  "packageDate": "2026-12-07",
+  "retrievedUTC": "2026-12-11T13:49:35+00:00",
+  "sourceFiles": [
+    {
+      "table": "Registration",
+      "archive": "https://www.accessdata.fda.gov/premarket/ftparea/Registration.zip",
+      "member": "Registration.txt",
+      "packaged": "2026-12-07",
+      "sha256": "12559f7fac74c346d1df4c4890cb181d0fe78e152868f2bfdd2a807aaea52cd9",
+      "memberSHA256": "b5bfe36c23876fe9f434d270bbf23d4fe7bd50eaa05acd2b1d6cbf24435271f5",
+      "crc32": "c17b193a"
+    },
+    {
+      "table": "registration_listing",
+      "archive": "https://www.accessdata.fda.gov/premarket/ftparea/registration_listing.zip",
+      "member": "registration_listing.txt",
+      "packaged": "2026-12-07",
+      "sha256": "5ac5f5f9ed29171eb306443467111d9155ee09a71d498cab64f677dde5cf66b3",
+      "memberSHA256": "1b86f4fb75d61dc9b5e57bd9cb5e15ec9b9889c08362d9c7811b1b00f48d1220",
+      "crc32": "43748a54"
+    },
+    {
+      "table": "Listing_PCD",
+      "archive": "https://www.accessdata.fda.gov/premarket/ftparea/Listing_PCD.zip",
+      "member": "Listing_PCD.txt",
+      "packaged": "2026-12-07",
+      "sha256": "499a98b7ce862079238b2ce8bfa48165fbe5a4112aa16a6125f1d4942b05d676",
+      "memberSHA256": "2155d0ef77bdbf9e7aa656afa58a9c022b623e3097652b6bbb0b8788c8b7fde7",
+      "crc32": "b642694d"
+    },
+    {
+      "table": "Listing_Proprietary_Name",
+      "archive": "https://www.accessdata.fda.gov/premarket/ftparea/Listing_Proprietary_Name.zip",
+      "member": "Listing_Proprietary_Name.txt",
+      "packaged": "2026-12-07",
+      "sha256": "a50ba03ba33e063f11feccf4cc0ff242327e30afd79c478eca1c716066f097eb",
+      "memberSHA256": "2d82e6f46f89319020a4efc0b3ae1d2d2f08ae52c188699378d0414218217268",
+      "crc32": "8ca95e7a"
+    },
+    {
+      "table": "listing_estabtypes",
+      "archive": "https://www.accessdata.fda.gov/premarket/ftparea/listing_estabtypes.zip",
+      "member": "listing_estabtypes.txt",
+      "packaged": "2026-12-07",
+      "sha256": "e8fef7fd7b0e4cd4819654f363962563678b52b3da677d2db41eb1233701535d",
+      "memberSHA256": "b63f73f090dc82b51dd28ef0c10d1ff44d75854c10d3c6131b2f7aca1a1e0c78",
+      "crc32": "13a5534d"
+    },
+    {
+      "table": "Owner_Operator",
+      "archive": "https://www.accessdata.fda.gov/premarket/ftparea/Owner_Operator.zip",
+      "member": "Owner_Operator.txt",
+      "packaged": "2026-12-07",
+      "sha256": "8d1c0d5f195bd928701a2766fade02e90cc1aeba7a9d416742e14ea5acd4d929",
+      "memberSHA256": "8ca0e8ed07b57b0d5d009ad23942e2ade7915801ec58e821185a95714830bbb8",
+      "crc32": "d968a264"
+    },
+    {
+      "table": "estabtypes",
+      "archive": "https://www.accessdata.fda.gov/premarket/ftparea/estabtypes.zip",
+      "member": "estabtypes.txt",
+      "packaged": "2017-01-09",
+      "sha256": "ddc553e66a3969b7f244450be0547cba51096cc4a9132a8fcb0dca59bd2779c7",
+      "memberSHA256": "8ef8a6790e0ee1a35f0d91ac21fcae6c45056f79a725f8f35faa7b650e4962ff",
+      "crc32": "13a6e0ed"
+    }
+  ],
+  "countSummary": {
+    "scopedRegistrationKeys": 7,
+    "scopedListingIds": 289,
+    "reviewedShared510kKeys": 116,
+    "outsideListingIds": 9,
+    "outsideFEIs": 3
+  },
+  "outsideRows": [
+    {
+      "outsideListing": "159312",
+      "outsideFEI": "1181121",
+      "outsideRegistrationKey": "7647",
+      "outsideFiledName": "Fisher Diagnostics",
+      "filedApplication": "K920668",
+      "outsideListingRow": 16641,
+      "outsideRegistrationRow": 41,
+      "filedRoles": [
+        {
+          "typeId": "7",
+          "sourceRow": 31482,
+          "label": "Repackager/Relabeler"
+        }
+      ],
+      "scopedListings": [
+        {
+          "id": "721171",
+          "row": 154626
+        }
+      ]
+    },
+    {
+      "outsideListing": "309840",
+      "outsideFEI": "3006198300",
+      "outsideRegistrationKey": "134960",
+      "outsideFiledName": "Diamond Diagnostics Inc.",
+      "filedApplication": "K082248",
+      "outsideListingRow": 35317,
+      "outsideRegistrationRow": 35498,
+      "filedRoles": [
+        {
+          "typeId": "3",
+          "sourceRow": 187942,
+          "label": "Foreign Exporter"
+        }
+      ],
+      "scopedListings": [
+        {
+          "id": "721892",
+          "row": 154951
+        },
+        {
+          "id": "882057",
+          "row": 224668
+        }
+      ]
+    },
+    {
+      "outsideListing": "309842",
+      "outsideFEI": "3006198300",
+      "outsideRegistrationKey": "134960",
+      "outsideFiledName": "Diamond Diagnostics Inc.",
+      "filedApplication": "K093167",
+      "outsideListingRow": 35319,
+      "outsideRegistrationRow": 35498,
+      "filedRoles": [
+        {
+          "typeId": "3",
+          "sourceRow": 187944,
+          "label": "Foreign Exporter"
+        }
+      ],
+      "scopedListings": [
+        {
+          "id": "882059",
+          "row": 224670
+        }
+      ]
+    },
+    {
+      "outsideListing": "309846",
+      "outsideFEI": "3006198300",
+      "outsideRegistrationKey": "134960",
+      "outsideFiledName": "Diamond Diagnostics Inc.",
+      "filedApplication": "K082675",
+      "outsideListingRow": 35322,
+      "outsideRegistrationRow": 35498,
+      "filedRoles": [
+        {
+          "typeId": "3",
+          "sourceRow": 187947,
+          "label": "Foreign Exporter"
+        }
+      ],
+      "scopedListings": [
+        {
+          "id": "722091",
+          "row": 155058
+        },
+        {
+          "id": "882056",
+          "row": 224667
+        }
+      ]
+    },
+    {
+      "outsideListing": "360682",
+      "outsideFEI": "3001644026",
+      "outsideRegistrationKey": "73485",
+      "outsideFiledName": "Siemens Healthcare Diagnostics Products GmbH",
+      "filedApplication": "K922156",
+      "outsideListingRow": 47796,
+      "outsideRegistrationRow": 12348,
+      "filedRoles": [
+        {
+          "typeId": "9",
+          "sourceRow": 139031,
+          "label": "Specification Developer"
+        }
+      ],
+      "scopedListings": [
+        {
+          "id": "143996",
+          "row": 14566
+        }
+      ]
+    },
+    {
+      "outsideListing": "360686",
+      "outsideFEI": "3001644026",
+      "outsideRegistrationKey": "73485",
+      "outsideFiledName": "Siemens Healthcare Diagnostics Products GmbH",
+      "filedApplication": "K993332",
+      "outsideListingRow": 47798,
+      "outsideRegistrationRow": 12348,
+      "filedRoles": [
+        {
+          "typeId": "9",
+          "sourceRow": 139032,
+          "label": "Specification Developer"
+        }
+      ],
+      "scopedListings": [
+        {
+          "id": "143997",
+          "row": 14567
+        }
+      ]
+    },
+    {
+      "outsideListing": "562388",
+      "outsideFEI": "3006198300",
+      "outsideRegistrationKey": "134960",
+      "outsideFiledName": "Diamond Diagnostics Inc.",
+      "filedApplication": "K130090",
+      "outsideListingRow": 107045,
+      "outsideRegistrationRow": 35498,
+      "filedRoles": [
+        {
+          "typeId": "3",
+          "sourceRow": 188009,
+          "label": "Foreign Exporter"
+        }
+      ],
+      "scopedListings": [
+        {
+          "id": "722097",
+          "row": 155062
+        },
+        {
+          "id": "882060",
+          "row": 224671
+        }
+      ]
+    },
+    {
+      "outsideListing": "843029",
+      "outsideFEI": "3001644026",
+      "outsideRegistrationKey": "73485",
+      "outsideFiledName": "Siemens Healthcare Diagnostics Products GmbH",
+      "filedApplication": "K220728",
+      "outsideListingRow": 204571,
+      "outsideRegistrationRow": 12348,
+      "filedRoles": [
+        {
+          "typeId": "5",
+          "sourceRow": 139065,
+          "label": "Manufacturer"
+        }
+      ],
+      "scopedListings": [
+        {
+          "id": "843087",
+          "row": 204587
+        }
+      ]
+    },
+    {
+      "outsideListing": "970448",
+      "outsideFEI": "3006198300",
+      "outsideRegistrationKey": "134960",
+      "outsideFiledName": "Diamond Diagnostics Inc.",
+      "filedApplication": "K212183",
+      "outsideListingRow": 281776,
+      "outsideRegistrationRow": 35498,
+      "filedRoles": [
+        {
+          "typeId": "3",
+          "sourceRow": 188092,
+          "label": "Foreign Exporter"
+        }
+      ],
+      "scopedListings": [
+        {
+          "id": "847001",
+          "row": 206204
+        }
+      ]
+    }
+  ],
+  "runtimeRows": 0
+}
