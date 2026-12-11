@@ -5,7 +5,7 @@ for(const width of [320,1440])test(`exact U.S. federal award navigation, payment
   await page.goto('/#/organization?country=US');
   const region=page.getByRole('complementary',{name:'U.S. federal awards naming Diagnostica Stago',exact:true});
   const list=region.getByRole('list',{name:'U.S. federal award records'});
-  await expect(list.getByRole('listitem')).toHaveCount(10);
+  await expect(list.getByRole('listitem')).toHaveCount(11);
   await expect(page.getByRole('region',{name:'Public procurement chronology',exact:true})).not.toContainText('36C24426N0469');
   const opener=list.getByRole('link',{name:'36C24426N0469',exact:true});
   await opener.press('Enter');
@@ -23,7 +23,7 @@ for(const width of [320,1440])test(`exact U.S. federal award navigation, payment
   const deep=page.url();
   await page.goBack();
   await expect(opener).toBeFocused();
-  await expect(list.getByRole('listitem')).toHaveCount(10);
+  await expect(list.getByRole('listitem')).toHaveCount(11);
   await page.goForward();
   await expect(title).toBeFocused();
   await page.reload();
@@ -44,7 +44,7 @@ test('exact search, parent agreement scope and duplicate selectors cannot widen 
   await expect(page.getByText('$57,963.80',{exact:true})).toBeVisible();
   await expect(page.getByText('$57,963.84',{exact:true})).toBeVisible();
   await page.goto('/#/organization?q=ND7MY2A4ZUE9&country=US&at-us-stago-award=36C24426N0469&at-us-stago-award=36C24527N0049');
-  await expect(list.getByRole('listitem')).toHaveCount(10);
+  await expect(list.getByRole('listitem')).toHaveCount(11);
   await page.goto('/#/organization?country=US&q=36C245');
   await expect(title).toHaveCount(0);
   await page.goto('/#/organization?geo=CH');
@@ -52,7 +52,7 @@ test('exact search, parent agreement scope and duplicate selectors cannot widen 
   await expect(browse).toHaveAttribute('href','#/organization?geo=CH&country=US');
   await browse.press('Enter');
   await expect(page).toHaveURL(/geo=CH&country=US/);
-  await expect(list.getByRole('listitem')).toHaveCount(10);
+  await expect(list.getByRole('listitem')).toHaveCount(11);
   await expect(title).toBeFocused();
   await page.goBack();
   await expect(browse).toBeFocused();
@@ -93,5 +93,31 @@ for(const width of [320,1440])test(`Parker order and VA agreement distinguish ex
   await page.goBack();
   await expect(call).toBeFocused();
   await page.goto('/#/organization?country=CA&q=75H71226F80039');
+  await expect(region).toHaveCount(0);
+});
+
+for(const width of [320,1440])test(`dated BPA activity and exact VA child lookup at ${width}px`,async({page})=>{
+  await page.setViewportSize({width,height:900});
+  const region=page.getByRole('complementary',{name:'U.S. federal awards naming Diagnostica Stago',exact:true});
+  await page.goto('/#/organization?country=US&q=HT942525A0004&at-us-stago-award=HT942525A0004');
+  await expect(region.getByRole('heading',{name:'HT942525A0004'})).toBeFocused();
+  await expect(region).toContainText('$1,300,000.00');
+  await expect(region).toContainText('No parent reported');
+  await expect(region).toContainText('Date signed as filed');
+  await expect(region).toContainText('No orders returned by the source. That does not establish that no orders occurred.');
+  await expect(region).not.toContainText('STA R MAX');
+
+  await page.goto('/#/organization?country=US&q=36C25726A0032&at-us-stago-award=36C25726A0032');
+  const h=region.getByRole('heading',{name:'36C25726A0032',exact:true});
+  await expect(h).toBeFocused();
+  await expect(region).toContainText('One order returned');
+  const call=region.getByRole('link',{name:'36C25726N0423',exact:true});
+  await expect(call).toHaveCount(1);
+  await call.press('Enter');
+  await expect(region.getByRole('heading',{name:'36C25726N0423',exact:true})).toBeFocused();
+  await expect(region).toContainText('$28,341.72');
+  await page.goBack();
+  await expect(h).toBeFocused();
+  await page.goto('/#/organization?country=CA&q=HT942525A0004');
   await expect(region).toHaveCount(0);
 });

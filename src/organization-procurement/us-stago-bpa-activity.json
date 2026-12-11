@@ -1,0 +1,34 @@
+{
+  "capturedOn": "2026-12-11",
+  "award": {
+    "id": "HT942525A0004",
+    "parent": null,
+    "kind": "BPA",
+    "agency": "Department of Defense",
+    "office": "ARMY MED RES ACQ ACTIVITY",
+    "scope": "BPA FOR DIAGNOSTICA STAGO SUPPLIES, REAGENTS, AND CONSUMABLES.",
+    "signed": "2025-03-27",
+    "start": "2025-03-28",
+    "end": "2030-03-27",
+    "potentialEnd": null,
+    "obligationCents": 0,
+    "allOptionsCents": 130000000,
+    "place": null,
+    "recipientCity": "Parsippany, NJ",
+    "actions": [
+      {
+        "mod": "0",
+        "date": "2025-03-27",
+        "type": null,
+        "cents": 0
+      }
+    ],
+    "source": "https://www.usaspending.gov/award/CONT_IDV_HT942525A0004_9700/"
+  },
+  "activity": {
+    "HT942525A0004": [],
+    "36C25726A0032": [
+      "36C25726N0423"
+    ]
+  }
+}
