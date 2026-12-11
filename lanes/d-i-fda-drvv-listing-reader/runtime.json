@@ -1,0 +1,123 @@
+{
+  "auditedReceiptSha256": {
+    "weekly-receipt.json": "3f2df3e590f24f07c88308c7bcfa515e8ea23003605fde2524b030fafbe3c85d",
+    "related-receipt.json": "d141d2bef6b9cb224e5b77e0d324b2fcc00081ef0206ef669f4e5f4ba495f45d"
+  },
+  "newListing": {
+    "establishmentFei": "2245451",
+    "registrationListingId": "1037823",
+    "fileId": "1151127414",
+    "registrationListingLogicalRecord": 338716,
+    "premarketNumberAsFiled": "K263879",
+    "productCodeAsFiled": "GIR",
+    "roleCodeAsFiled": "11",
+    "roleName": "Complaint File Establishment",
+    "packagingDate": "2026-12-07",
+    "proprietaryNames": [
+      {
+        "name": "STA®-Staclot® dRVV Confirm",
+        "sourceLocators": [
+          [
+            338716,
+            736839,
+            206734
+          ]
+        ]
+      },
+      {
+        "name": "STA®-Staclot® dRVV Screen",
+        "sourceLocators": [
+          [
+            338716,
+            736838,
+            206734
+          ]
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "member": "registration_listing.txt",
+        "url": "https://www.accessdata.fda.gov/premarket/ftparea/registration_listing.zip",
+        "sha256": "5ac5f5f9ed29171eb306443467111d9155ee09a71d498cab64f677dde5cf66b3",
+        "packagingDateUnzoned": "2026-12-07"
+      },
+      {
+        "member": "Listing_PCD.txt",
+        "url": "https://www.accessdata.fda.gov/premarket/ftparea/Listing_PCD.zip",
+        "sha256": "499a98b7ce862079238b2ce8bfa48165fbe5a4112aa16a6125f1d4942b05d676",
+        "packagingDateUnzoned": "2026-12-07"
+      },
+      {
+        "member": "Listing_Proprietary_Name.txt",
+        "url": "https://www.accessdata.fda.gov/premarket/ftparea/Listing_Proprietary_Name.zip",
+        "sha256": "a50ba03ba33e063f11feccf4cc0ff242327e30afd79c478eca1c716066f097eb",
+        "packagingDateUnzoned": "2026-12-07"
+      },
+      {
+        "member": "listing_estabtypes.txt",
+        "url": "https://www.accessdata.fda.gov/premarket/ftparea/listing_estabtypes.zip",
+        "sha256": "e8fef7fd7b0e4cd4819654f363962563678b52b3da677d2db41eb1233701535d",
+        "packagingDateUnzoned": "2026-12-07"
+      }
+    ]
+  },
+  "olderReferencedModels": [
+    {
+      "brandAsFiled": "STA® - Staclot® dRVV Screen 5",
+      "primaryDi": "13607450003335",
+      "unitOfUseDi": "03607450003338",
+      "registryModelAsFiled": "00333",
+      "registryCatalogueNumberAsFiled": null,
+      "catalogueREFAsPublished": "00333",
+      "registryPremarketAsFiled": "K061805",
+      "registryPublicVersionDate": "2021-04-08",
+      "source": {
+        "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=13607450003335",
+        "bytes": 2753,
+        "sha256": "0dd9e0db361fee3e190310c8c096735bedbded4f9ad883e5ec6351caca23f561",
+        "sameOriginalBodies": 2
+      }
+    },
+    {
+      "brandAsFiled": "STA® - Staclot® dRVV Confirm",
+      "primaryDi": "13607450003342",
+      "unitOfUseDi": "03607450003345",
+      "registryModelAsFiled": "00334",
+      "registryCatalogueNumberAsFiled": null,
+      "catalogueREFAsPublished": "00334",
+      "registryPremarketAsFiled": "K061805",
+      "registryPublicVersionDate": "2021-04-23",
+      "source": {
+        "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=13607450003342",
+        "bytes": 2752,
+        "sha256": "9b0a64a3a48098a968db2e9efed7f53d1f8e0f72051b7db4db3e7b1da71fd138",
+        "sameOriginalBodies": 2
+      }
+    },
+    {
+      "brandAsFiled": "STA® - Staclot® dRVV Screen 2",
+      "primaryDi": "13607450003397",
+      "unitOfUseDi": "03607450003390",
+      "registryModelAsFiled": "00339",
+      "registryCatalogueNumberAsFiled": null,
+      "catalogueREFAsPublished": "00339",
+      "registryPremarketAsFiled": "K061805",
+      "registryPublicVersionDate": "2021-04-12",
+      "source": {
+        "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=13607450003397",
+        "bytes": 2753,
+        "sha256": "a851a535ccdb4f0953af254d4e53ca38c3c3fb40da08c72af11c51a65d3a98cd",
+        "sameOriginalBodies": 2
+      }
+    }
+  ],
+  "olderCatalogue": {
+    "url": "https://www.stago-us.com/sites/stago_us/files/2025-03/2025%20DSI%20Product%20Catalog%20-%20NA_PROM_24_0112.pdf",
+    "sha256": "6b434f5e9ada1a7a95243ae4ad00962a1ac7168a90a6a279c4d4416ff8d0478b"
+  },
+  "boundaries": [
+    "The weekly archive gives no model-level or DI-specific assignment for K263879.",
+    "All three checked older records list K061805. Their NLM catalogue-number fields are blank; the dated manufacturer catalogue is the source of the printed references."
+  ]
+}

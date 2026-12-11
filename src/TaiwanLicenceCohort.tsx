@@ -2,6 +2,7 @@ import {useLayoutEffect,useRef,useState} from 'react';
 import {routeHref,type Route} from './model';
 import {publishedTaiwanUdiPairs,selectTaiwanLicenceCohort,taiwanFiledSupplyLabel,taiwanLicenceReceipt,taiwanStaREvolutionPermit} from './taiwan-licence-cohort';
 import {twAdditionalImportNotices} from './tw-additional-import-notices';
+import {allOlderDrrvTaiwanModelsMatch,olderDrrvTaiwanLicence} from './drvv-taiwan-model-match';
 import {twVwfAgStock} from './tw-vwf-ag-customer-stock';
 import {isTaiwanSupplementSearch,NewerCatalogueLicenceFromTaiwan,TaiwanRegistrySupplement,UsRegistryLinkFromTaiwan} from './TaiwanRecallRegistryLinks';
 
@@ -19,7 +20,7 @@ export function TaiwanLicenceCohort({route}:{route:Route}){
  const {capturedOn,summary}=taiwanLicenceReceipt;
  const records=selectTaiwanLicenceCohort(route.q);
  return <section aria-labelledby="tw-licence-cohort-title">
-  <h3 id="tw-licence-cohort-title">Taiwan FDA: Stago licence and device snapshot</h3>
+  <h3 id="tw-licence-cohort-title" tabIndex={-1}>Taiwan FDA: Stago licence and device snapshot</h3>
   <p>On <time dateTime={capturedOn}>{capturedOn}</time>, two exact Diagnostica Stago manufacturer names matched <strong>{summary.licenceKeys} licences</strong> across {summary.registerRows} register rows. The six licences in the older instrument archive are already included, not six more.</p>
   <p>The source audit matched {summary.udiPairs} licence–device identifier pairs. This reader shows <strong>{publishedTaiwanUdiPairs} reviewed pairs</strong> across {summary.linkedLicenceKeys} licences; two related supply references stay in the source audit. No exact link in this snapshot for the other {summary.unlinkedLicenceKeys} licences does not mean they have no device identifier.</p>
   <p>The register shows cancellation for {summary.cancelled} licences. Of the {summary.cancellationBlank} with no cancellation value, {summary.blankAndDateNotPast} print an expiry on or after the snapshot date and {summary.cancellationBlank-summary.blankAndDateNotPast} print an earlier expiry. These are recorded fields, not a determination of current authorization. These records do not prove stock, imports, or actual manufacturing locations.</p>
@@ -45,6 +46,7 @@ export function TaiwanLicenceCohort({route}:{route:Route}){
    {record.devices.length?<ul>
     {record.devices.map(device=><li key={device.basicDi}>{taiwanFiledSupplyLabel(device)||device.chineseProduct} · Model {device.model||'not filled in'} · Basic DI {device.basicDi} · Taiwan UDI data row {device.ordinal}<UsRegistryLinkFromTaiwan basicDi={device.basicDi} licence={device.licence}/><NewerCatalogueLicenceFromTaiwan basicDi={device.basicDi} licence={device.licence}/></li>)}
    </ul>:<p>No exact licence-number match in this UDI snapshot.</p>}
+   {record.licence===olderDrrvTaiwanLicence&&allOlderDrrvTaiwanModelsMatch&&<p>These three models match the primary identifiers in the older U.S. NLM records. <a href={routeHref({...route,jurisdiction:'US',q:'K061805',twRegister:undefined})} data-finding-opener="drvv:taiwan-to-older" data-finding-destination="drvv-older-to-newer-listing-title">Compare those U.S. device records under K061805</a>. The match does not establish an import, current authorization, or a K263879 device identity.</p>}
    {record.licence===taiwanStaREvolutionPermit&&<p>Source locator: Taiwan FDA licence rows 32000 and 32002; Taiwan UDI rows above; {original('https://www.stago.com/sites/default/files/2024-06/Stago-catalogue-2024-English-version.pdf#page=7','Stago 2024 catalogue, supplies tables, pages 7 and 61')}.</p>}
    {twVwfAgStock.licence===record.licence&&<p><a href={routeHref({...route,page:'regulation',q:twVwfAgStock.q,twRegister:undefined})}>Open the separately dated customer-stock notice for REF 00518</a>.</p>}
    {twAdditionalImportNotices.filter(n=>n.permit===record.licence).map(n=><p key={n.id}><a href={routeHref({...route,page:'trade',q:'Taiwan notice '+n.id})}>Open affected-import evidence only for REF {n.ref}</a>.</p>)}
