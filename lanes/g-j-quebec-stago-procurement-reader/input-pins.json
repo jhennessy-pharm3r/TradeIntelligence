@@ -1,0 +1,25 @@
+{
+  "sourceAudit": {
+    "repo": "jhennessy-pharm3r/TradeIntelligence",
+    "pr": 714,
+    "commit": "d9a97a5621b602564339cf51e7aeab2fafd79d33",
+    "manifestPath": "lanes/g-j-quebec-stago-procurement-20261211/source-pins.json",
+    "manifestSha256": "38244dfc2700ab492adb4232d5649a9ef431cc515866884a5050d798d664478f",
+    "summaryPath": "lanes/g-j-quebec-stago-procurement-20261211/audit-summary.json",
+    "summarySha256": "e7b44797ef1aab16c3611cef820d21d1b55bab949ea433993d7f61d24b88a143"
+  },
+  "inputs": {
+    "receipts/json-award-evidence.json": {
+      "sha256": "401286a40635c287b049f036e2a9436782466ba736873edd4bdfe597588684d7",
+      "bytes": 63017
+    },
+    "receipts/xml-qualified-evidence.json": {
+      "sha256": "63488544e7a5c062ff7545ed6140cf539cc96d635bb8d3db654f7e904e03e71e",
+      "bytes": 66084
+    },
+    "receipts/audit-summary.json": {
+      "sha256": "1a09a78f85e9f2ef2cdb478b268bc6a6dd330092ebd590e2adfe97d47afd40e4",
+      "bytes": 729
+    }
+  }
+}

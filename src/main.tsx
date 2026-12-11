@@ -67,6 +67,7 @@ import {PakistanReportedRoles} from './PakistanReportedRoles';
 import {FrSireneEstablishments} from './FrSireneEstablishments';
 import {UkStagoCompanyRegister} from './UkStagoCompanyRegister';
 import {StagoCanadaOrganization} from './StagoCanadaOrganization';
+import {QuebecStagoProcurement} from './QuebecStagoProcurement';
 import {EsBormeRegisteredOffice} from './EsBormeRegisteredOffice';
 import {OrganizationCandidateRoster} from './OrganizationCandidateRoster';
 import {FdaFacilityEvidence} from './FdaFacilityEvidence';
@@ -520,6 +521,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
             {route.page==='organization'&&!route.record&&<FrSireneEstablishments route={route}/>}
             {route.page==='organization'&&!route.record&&<UkStagoCompanyRegister route={route}/>}
             {route.page==='organization'&&!route.record&&<StagoCanadaOrganization route={route}/>}
+            <QuebecStagoProcurement route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>
             {route.page==='organization'&&!route.record&&<EsBormeRegisteredOffice route={route} onNoticeNavigate={q=>go({q})}/>}
             {route.page==='organization'&&!route.record&&<OrganizationCandidateRoster route={route}/>}
             {route.page==='organization'&&!route.record&&<OrganizationStructure claims={visible} route={route} renderLink={relatedLink}/>}

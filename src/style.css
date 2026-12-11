@@ -17,3 +17,9 @@ main{max-width:1440px;margin:auto;padding:clamp(20px,4vw,50px)}.hero{margin-bott
 /* Preserve exact notice identifiers at narrow widths. */
 .historical-recall-search .records a>span{white-space:nowrap}
 @media(max-width:520px){.historical-recall-search .records a{display:grid;gap:4px}.historical-recall-search .records a>span{text-align:left;font-size:.875rem}}
+
+.quebec-procurement-filter{display:grid;gap:6px;margin:10px 0;max-width:360px}
+.quebec-procurement-filter input{min-width:0;width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:inherit}
+.quebec-procurement-case li{overflow-wrap:anywhere}
+.quebec-procurement-index .records a>span{white-space:nowrap}
+@media(max-width:520px){.quebec-procurement-index .records a{display:grid;gap:4px}.quebec-procurement-index .records a>span{text-align:left;font-size:.875rem}}
