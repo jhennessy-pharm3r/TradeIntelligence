@@ -80,6 +80,7 @@ import {CanadaUsHistoricalRecallEvidence} from './CanadaUsHistoricalRecallEviden
 import {HistoricalRecallSearch} from './HistoricalRecallSearch';
 import {StaclotLotEvidence} from './StaclotLotEvidence';
 import {FdaK263879DecisionEvidence} from './FdaK263879DecisionEvidence';
+import {StGenesiaResearchEvidence} from './StGenesiaResearchEvidence';
 import {QStatDecisionSources} from './QStatDecisionSources';
 import {QStatObstetricRegistries} from './QStatObstetricRegistries';
 import {QPlusPediatricStudies} from './QPlusPediatricStudies';
@@ -548,6 +549,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
             {route.page==='products'&&!route.record&&<FdaDeNovoEvidence route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {route.page==='products'&&!route.record&&<FdaHistoricalDecisionEvidence route={route}/>}
             {!activeInvestigation&&<FdaK263879DecisionEvidence route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
+            {!activeInvestigation&&<StGenesiaResearchEvidence route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>}
             {!activeInvestigation&&<CanadaUsHistoricalRecallEvidence route={route}/>}
             {!activeInvestigation&&<StaclotLotEvidence route={route}/>}
             <QStatDecisionSources route={route}/>
