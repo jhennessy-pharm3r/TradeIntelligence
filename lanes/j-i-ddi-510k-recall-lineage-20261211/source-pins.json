@@ -1,0 +1,65 @@
+[
+  {
+    "file": "K964728.html",
+    "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm?ID=K964728",
+    "capturedAtUtc": "2026-12-11T02:42:36Z",
+    "bytes": 39007,
+    "sha256": "3e9fc3f9d7589becdc72ded00bf93fc08c19d0c17589500adad70ee9d51d94ed"
+  },
+  {
+    "file": "K141144.html",
+    "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm?ID=K141144",
+    "capturedAtUtc": "2026-12-11T02:42:36Z",
+    "bytes": 39418,
+    "sha256": "013a575271c9219ad6f90809bd532449b7f2c1730210d84786025eb3168b7b57"
+  },
+  {
+    "file": "K162227.html",
+    "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm?ID=K162227",
+    "capturedAtUtc": "2026-12-11T02:42:36Z",
+    "bytes": 39445,
+    "sha256": "3c4e25b276ee21a94dcaa32b45464b36876aa14afbb0935e102d20acdf9cce64"
+  },
+  {
+    "file": "search-K964728.html",
+    "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?start_search=1&knumber=K964728",
+    "capturedAtUtc": "2026-12-11T02:42:56Z",
+    "bytes": 29902,
+    "sha256": "14d8090f4536311fa9bc2bccfeb49970e0b9c56ab5c0be28b6f4bb9ef39dfbb4"
+  },
+  {
+    "file": "search-K141144.html",
+    "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?start_search=1&knumber=K141144",
+    "capturedAtUtc": "2026-12-11T02:42:56Z",
+    "bytes": 37506,
+    "sha256": "46a6b94691315b2df27cfbf00e5cdd03c37c9cafad054259d41314243d2991a8"
+  },
+  {
+    "file": "search-K162227.html",
+    "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?start_search=1&knumber=K162227",
+    "capturedAtUtc": "2026-12-11T02:42:56Z",
+    "bytes": 37570,
+    "sha256": "80a797bdb23df3b242a20eb741918adde510dd6b35b07ccb00124186286de8bb"
+  },
+  {
+    "file": "ddi-fda.html",
+    "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=216040",
+    "capturedAtUtc": "2026-12-11T01:56:24Z",
+    "bytes": 41140,
+    "sha256": "c00f67549d09b7759e0ee17d7e4d6ecd245f060cdc2af875c6ea8d27906c419e"
+  },
+  {
+    "file": "ddi-fda-2026.html",
+    "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=218462",
+    "capturedAtUtc": "2026-12-11T02:06:06Z",
+    "bytes": 42392,
+    "sha256": "147d7e379643dde613dc5bb7eba89403c5b9010f6f8754d92e121d57d7cc0fd6"
+  },
+  {
+    "file": "gudid-03607450005158.html",
+    "url": "https://accessgudid.nlm.nih.gov/devices/03607450005158",
+    "capturedAtUtc": "2026-12-11T02:05:56Z",
+    "bytes": 50045,
+    "sha256": "dfc5a19e296626a5178a751199b663b81dcc7f9007560f4ea3f08948c54a9251"
+  }
+]
