@@ -1,0 +1,35 @@
+[
+  {
+    "file": "award.pdf",
+    "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=6JJSoa5wp5lO%2BQ5TaESVRxV%2FKf6WzTBPV7twu%2BxxH95ExPTn5spdQmVoIM10nKUWHiS16DWuUOrKRxClqO6W0I2WZS4wsmCwNbAx5E2sdlCB0nvVKRzfe4rpHcnlPhSZ&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D",
+    "pages": [
+      1,
+      3
+    ],
+    "sha256": "b87c7aaa1ad85cc1e88b966604b97413675744c771f69b1e4b58d6c9e90e7341",
+    "bytes": 93100,
+    "captured_utc": "2026-12-11T01:02:01Z"
+  },
+  {
+    "file": "formal.pdf",
+    "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=xQcj7kwqWb7%2FXY7VxiuduTo8uEl46oqQok4w%2FPETOVZEJkr9%2FhHE4o%2B353o5QUPGnRCIPDSODNLYIAKDkuZsfbuR0ZtJ7taezg%2F7O%2FDeIZMZyAJWGsSt0OzTSTyw9JAs&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D",
+    "pages": [
+      1,
+      3
+    ],
+    "sha256": "9f8373d885fb7c54bdede8de2e39eaab2e1ec35c97143d1c683cfd215dafdc94",
+    "bytes": 89945,
+    "captured_utc": "2026-12-11T01:02:25Z"
+  },
+  {
+    "file": "signed.pdf",
+    "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=M707QuwFykL5osqZtG%2BqRehym%2BGNDPurr8BIRoBCXn0vAzp%2BdVGBHag0Xxgs824jIyEgBdhrBFD4Vni4z0xTqJbt0AtQopqf7oxxEPtLIbcZyAJWGsSt0OzTSTyw9JAs&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D",
+    "pages": [
+      1,
+      2
+    ],
+    "sha256": "6d9b452b04f4c198211412c9a6d2dccb39cf86806f2e58eec888c8e0f977a2dd",
+    "bytes": 362780,
+    "captured_utc": "2026-12-11T01:02:25Z"
+  }
+]
