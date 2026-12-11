@@ -6,8 +6,8 @@ const route=(q='',jurisdiction='',page='organization',record='')=>({page,q,juris
 test('Spanish source navigation is exact, country-scoped and stays out of Product 360',()=>{
   assert.deepEqual(select(route('','ES')),records);
   assert.deepEqual(select(route()),[]);
-  for(const q of ['11/26','A/SUM-044924/2025L07','B86141009','ARANDA DE DUERO','4610018054','CONTPASARA5832025L1DSXO','Ontinyent']){
-    assert.equal(select(route(q,'ES')).length,q==='B86141009'?3:1);
+  for(const q of ['11/26','A/SUM-044924/2025L07','B86141009','ARANDA DE DUERO','4610018054','CONTPASARA5832025L1DSXO','Ontinyent','422/2025.LOTE 4','Requena']){
+    assert.equal(select(route(q,'ES')).length,q==='B86141009'?4:1);
     assert.deepEqual(select(route(q,'CZ')),[]);
     assert.deepEqual(select(route(q,'ES','products')),[]);
     assert.deepEqual(select(route(q,'ES','organization','finding-id')),[]);
@@ -45,4 +45,19 @@ test('Ontinyent is one lot with distinct planned and effective dates',()=>{
   assert.equal(Object.hasOwn(row.planned,'actualStart'),false);
   assert.equal(new Set(row.sources.map(s=>new URL(s.href).search)).size,3);
   assert.deepEqual(select(route('LOTE 2 Velocidad de sedimentación globular','ES')),[]);
+});
+
+test('Requena is one signed hemostasis lot, with a term but no inferred end date',()=>{
+  for(const q of ['422/2025.LOTE 4','422/2025. LOTE 4','P.A. 422/2025 LOTE 4']){
+    const [row]=select(route(q,'ES'));
+    assert.equal(row.key,'requena-stago-hemostasis');
+    assert.equal(row.lot,4);
+    assert.equal(row.netCents,22188000);
+    assert.equal(row.grossCents-row.netCents,4659480);
+    assert.equal(row.termFromFormalization.months,48);
+    assert.equal(row.signed,row.termFromFormalization.effective);
+    assert.equal(Object.hasOwn(row,'end'),false);
+    assert.equal(new Set(row.sources.map(x=>new URL(x.href).search)).size,3);
+  }
+  assert.deepEqual(select(route('422/2025. LOTE 5','ES')),[]);
 });

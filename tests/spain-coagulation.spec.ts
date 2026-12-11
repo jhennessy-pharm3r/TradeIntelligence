@@ -6,7 +6,7 @@ for(const width of [320,1440])test('Spain links exact contracts without fabricat
   await expect(country.locator('option[value=ES]')).toHaveCount(1);
   await country.selectOption('ES');
   const all=page.getByRole('region',{name:'Spanish hospital coagulation contracts'});
-  await expect(all.getByRole('article')).toHaveCount(3);
+  await expect(all.getByRole('article')).toHaveCount(4);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   await page.goto('/#/organization?q=A%2FSUM-044924%2F2025L07&country=ES');
   const reader=page.getByRole('region',{name:'Spanish hospital coagulation contracts'});
@@ -30,6 +30,14 @@ for(const width of [320,1440])test('Spain links exact contracts without fabricat
   await reader.getByText('Original procurement sources',{exact:true}).press('Enter');
   await expect(reader.getByRole('link',{name:'Signed contract, clauses five and six on page 2'})).toHaveAttribute('href',/^https:\/\/contrataciondelestado\.es\/.*#page=2$/);
   await page.goto('/#/products?q=CONTPASARA5832025L1DSXO&country=ES');
+  await expect(reader).toHaveCount(0);
+  await page.goto('/#/organization?q=422%2F2025.LOTE%204&country=ES');
+  await expect(reader.getByRole('article')).toHaveCount(1);
+  await expect(reader).toContainText('Hospital General de Requena: lot 4');
+  for(const token of ['€221,880.00','€268,474.80','4 July 2025','8 August 2025','48-month term from formalization','No actual supply, end date or analyzer model was verified'])await expect(reader).toContainText(token);
+  await reader.getByText('Original procurement sources',{exact:true}).press('Enter');
+  await expect(reader.getByRole('link',{name:'Signed contract, term on page 3'})).toHaveAttribute('href',/^https:\/\/contrataciondelestado\.es\/.*#page=3$/);
+  await page.goto('/#/organization?q=422%2F2025.%20LOTE%205&country=ES');
   await expect(reader).toHaveCount(0);
   await page.goto('/#/organization?q=4610018054&country=CZ');
   await expect(reader).toHaveCount(0);

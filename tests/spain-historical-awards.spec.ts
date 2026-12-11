@@ -9,7 +9,7 @@ for(const width of [320,1440])test('historical Spanish procurement preserves lot
  await page.goto('/#/organization?country=ES');
  await expect(history.getByRole('article')).toHaveCount(5);
  const current=page.getByRole('region',{name:'Spanish hospital coagulation contracts'});
- await expect(current.getByRole('article')).toHaveCount(3);
+ await expect(current.getByRole('article')).toHaveCount(4);
  await expect(current.getByRole('heading',{name:'Hospital General d’Ontinyent: lot 1'})).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
  await page.goto('/#/organization?q=7%2F21&country=ES');

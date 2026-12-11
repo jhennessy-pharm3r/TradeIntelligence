@@ -42,6 +42,18 @@ export const spainCoagulation = [
       {label:'Formalization notice, execution schedule on page 1',href:"https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=xQcj7kwqWb7%2FXY7VxiuduTo8uEl46oqQok4w%2FPETOVZEJkr9%2FhHE4o%2B353o5QUPGnRCIPDSODNLYIAKDkuZsfbuR0ZtJ7taezg%2F7O%2FDeIZMZyAJWGsSt0OzTSTyw9JAs&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=1"},
       {label:'Signed contract, clauses five and six on page 2',href:"https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=M707QuwFykL5osqZtG%2BqRehym%2BGNDPurr8BIRoBCXn0vAzp%2BdVGBHag0Xxgs824jIyEgBdhrBFD4Vni4z0xTqJbt0AtQopqf7oxxEPtLIbcZyAJWGsSt0OzTSTyw9JAs&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=2"},
     ]},
+  {key:'requena-stago-hemostasis', name:'Hospital General de Requena', locality:'Requena',
+    tender:'422/2025', contract:'422/2025.LOTE 4', lot:4,
+    alternate:['Hospital de Requena','P.A. 422/2025 LOTE 4','422/2025. LOTE 4'],
+    signed:'2025-08-08', netCents:22188000, grossCents:26847480,
+    supplier:stago,supplierNif:'B86141009',
+    termFromFormalization:{award:'2025-07-04',effective:'2025-08-08',months:48},
+    sources:[
+      {label:'Award notice, lot 4 on pages 4–5',href:"https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=Ld3wHpDaVXvPoCQTNmVNzVNIgcLDMnyg0m85hvDDCmqMZs3RSM3a25CEyIdRO7VoVJCD5l%2FN5BvNKKG9vh0IS95hNvMCqp9C%2Bbjj9Q27Up4C1%2FzDIE0Kw%2FPWNnLS0Z0z&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=4"},
+      {label:'Formalization notice, lot 4 on pages 4–5',href:"https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=6VXvTfXyQ871JXbyewrqu5U4wxGB5S5swqn40%2FqaPZNvH4kqHC4H0Agu7hwPL128ARugBlfRFQoin%2B4VfOT2%2FCGgVvgUQkf2anwPp6C2JaN7QB3HKyQaFUExmUVQCerk&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=4"},
+      {label:'Signed contract, price on page 2',href:"https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=1z%2BVHSw12kmnz4VyvaG3%2FdZxEohiFLLL9oLJjafrsL09YDUO2h6Ky6uqRbGKokrNohQM9nF7qn31tQzJWqryKn8gUj9FApFmRxkLAM%2FLi2RJOVDbGCDM%2BMigrvuVS7Rv&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=2"},
+      {label:'Signed contract, term on page 3',href:"https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=1z%2BVHSw12kmnz4VyvaG3%2FdZxEohiFLLL9oLJjafrsL09YDUO2h6Ky6uqRbGKokrNohQM9nF7qn31tQzJWqryKn8gUj9FApFmRxkLAM%2FLi2RJOVDbGCDM%2BMigrvuVS7Rv&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=3"},
+    ]},
 ] as const;
 
 const exact=(s:string)=>s.trim().normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/\s+/g,' ').toLowerCase();
