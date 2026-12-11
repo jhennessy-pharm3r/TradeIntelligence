@@ -1,0 +1,96 @@
+{
+  "catalogueProductIdentityVerified": false,
+  "coverageFrom": "2025-01-03",
+  "coverageThrough": "2025-07-08",
+  "lineTotalCentsBeforeVAT": 429021,
+  "orders": [
+    {
+      "date": "2025-01-21",
+      "lines": [
+        {
+          "quantity": 1,
+          "referenceAsPrinted": "86925",
+          "totalCentsBeforeVAT": 22160
+        }
+      ],
+      "order": "FFIS-25-Q1X7",
+      "totalCentsBeforeVAT": 22160
+    },
+    {
+      "date": "2025-03-03",
+      "lines": [
+        {
+          "quantity": 1,
+          "referenceAsPrinted": "501",
+          "totalCentsBeforeVAT": 42080
+        },
+        {
+          "quantity": 1,
+          "referenceAsPrinted": "86924",
+          "totalCentsBeforeVAT": 34755
+        }
+      ],
+      "order": "FFIS-25-DKZ2",
+      "totalCentsBeforeVAT": 76835
+    },
+    {
+      "date": "2025-04-15",
+      "lines": [
+        {
+          "quantity": 1,
+          "referenceAsPrinted": "86194",
+          "totalCentsBeforeVAT": 35985
+        }
+      ],
+      "order": "FFIS-25-DZ1Y",
+      "totalCentsBeforeVAT": 35985
+    },
+    {
+      "date": "2025-04-29",
+      "lines": [
+        {
+          "quantity": 1,
+          "referenceAsPrinted": "86197",
+          "totalCentsBeforeVAT": 52797
+        }
+      ],
+      "order": "FFIS-25-QWR7",
+      "totalCentsBeforeVAT": 52797
+    },
+    {
+      "date": "2025-05-23",
+      "lines": [
+        {
+          "quantity": 1,
+          "referenceAsPrinted": "86921",
+          "totalCentsBeforeVAT": 88024
+        }
+      ],
+      "order": "FFIS-25-VH7H",
+      "totalCentsBeforeVAT": 88024
+    },
+    {
+      "date": "2025-06-12",
+      "lines": [
+        {
+          "quantity": 1,
+          "referenceAsPrinted": "1077",
+          "totalCentsBeforeVAT": 76610
+        },
+        {
+          "quantity": 1,
+          "referenceAsPrinted": "1078",
+          "totalCentsBeforeVAT": 76610
+        }
+      ],
+      "order": "FFIS-25-UDM7",
+      "totalCentsBeforeVAT": 153220
+    }
+  ],
+  "parentFrameworkVerified": false,
+  "paymentOrDeliveryVerified": false,
+  "sha256": "7c0a8a19f4d43ef57d267c2f0357d90df16a90e3b2fd61e9d0554e0dba58f348",
+  "source": "https://transparencia.ffis.es/ServletDocument?document=181639",
+  "sourceLineRecords": 1408,
+  "supplierAsPrinted": "DIAGNOSTICA STAGO, S. L. U."
+}
