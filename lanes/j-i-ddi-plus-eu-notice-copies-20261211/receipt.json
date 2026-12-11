@@ -1,0 +1,36 @@
+{
+  "manufacturerNotice": "RC-25-0050",
+  "reference": "00662",
+  "udiDi": "03607450006629",
+  "witnesses": [
+    {
+      "publisher": "Health Products Regulatory Authority",
+      "hostJurisdiction": "Ireland",
+      "sha256": "3561c655910b84ecb5547f27c84565d9e91d5bfc0fa36ef01664bd2a368445e8",
+      "url": "https://assets.hpra.ie/data/docs/default-source/product-updates/fsn/field-safety-notices/february-2026/sta-liatest-ddi-plus_diagnostica-stago_advice-regarding-the-use-of-the-device.pdf",
+      "bytes": 336721,
+      "coverPage": 1,
+      "appendixPage": 3,
+      "manufacturerLetterDate": "2026-02-03"
+    },
+    {
+      "publisher": "National Agency for Medicines and Medical Devices of Romania",
+      "hostJurisdiction": "Romania",
+      "sha256": "3c0b1ed63dd96c2d1e647745c241785cdab4c4bed2c744f0a66cb20774b5f447",
+      "url": "https://www.anm.ro/_/COMUNICARI%20PRIVIND%20SIGURANTA/222-26.pdf",
+      "bytes": 428840,
+      "coverPage": 1,
+      "appendixPage": 3,
+      "manufacturerLetterDate": "2026-01-30"
+    }
+  ],
+  "sameExactAppendixTuples": 9,
+  "newLotTuples": 0,
+  "oldSwissOriginalByteEqualToRomanianCopy": true,
+  "newShipmentObservations": 0,
+  "publishedTaiwanMatches": [
+    "272742",
+    "273230"
+  ],
+  "approvedComparisonSha256": "069f6e154de00915b03491df847439c7cecacfabba56e0cebfcb46c55ccd6821"
+}
