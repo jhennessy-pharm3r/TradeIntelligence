@@ -1,0 +1,35 @@
+{
+  "source": {
+    "publisher": "Drug Regulatory Authority of Pakistan",
+    "url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
+    "sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738",
+    "bytes": 3331352,
+    "meeting": 92,
+    "date": "2025-06-30",
+    "retrieved_utc": "2026-12-11",
+    "pages": [8, 9],
+    "row": 10
+  },
+  "outcome": "board_approved",
+  "classification_reported": "Class B",
+  "references": [
+    {"ref":"00339","product":"Staclot dRVV Screen 2","additional_prerequisite_named":false},
+    {"ref":"00333","product":"STA Staclot dRVV Screen 5","additional_prerequisite_named":true},
+    {"ref":"00334","product":"STA Staclot dRVV Confirm","additional_prerequisite_named":true}
+  ],
+  "prerequisite": "Separate fee and application for each named reference before issuance",
+  "roles": {
+    "importer_in_minutes": "M/s Martin Dow Specialties (Pvt) Limited",
+    "establishment_locator_in_minutes": "ELI-00160",
+    "legal_manufacturer_in_minutes": "Diagnostic Stago S.A.S.",
+    "legal_manufacturer_country_in_minutes": "France",
+    "manufacturing_site_label_in_minutes": "DIAGNOSTICA STAGO S.A.S.",
+    "manufacturing_site_city_in_minutes": "Taverny",
+    "manufacturing_site_country_in_minutes": null
+  },
+  "registration_letters_verified": [],
+  "current_registration_verified": false,
+  "partner_qualified": false,
+  "shipments_verified": 0,
+  "runtime_rows_added": 0
+}
