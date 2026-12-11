@@ -1,0 +1,49 @@
+{
+  "json": {
+    "validPackages": 71,
+    "releaseRows": 913936,
+    "quarantinedPackages": 1,
+    "awardObservations": 31,
+    "distinctNoticeAwardPairs": 22,
+    "otherMentions": 2,
+    "heldSellerNames": 0
+  },
+  "legacyXml": {
+    "archives": 14,
+    "noticeAndFinalRowsScanned": 570267,
+    "noticeAwardObservations": 58,
+    "finalContractObservations": 12,
+    "distinctNoticeSellerKeysWithAward": 56,
+    "distinctNoticeSellerKeysWithFinalRecord": 12,
+    "distinctNoticeSellerKeysEither": 56,
+    "heldMentionRows": 17
+  },
+  "sameNoticeAndTenderAndSellerAcrossFormats": [
+    [
+      "1261704",
+      "25700",
+      "stago canada ltee"
+    ],
+    [
+      "1265163",
+      "2019-0030-GG",
+      "stago canada ltee"
+    ],
+    [
+      "1366789",
+      "2019-0645-GG",
+      "stago canada ltee"
+    ],
+    [
+      "1384944",
+      "2019-0049-GG",
+      "stago canada ltee"
+    ],
+    [
+      "1433204",
+      "2020-6108-68-80",
+      "stago canada ltee"
+    ]
+  ],
+  "runtimeAdmissions": 0
+}
