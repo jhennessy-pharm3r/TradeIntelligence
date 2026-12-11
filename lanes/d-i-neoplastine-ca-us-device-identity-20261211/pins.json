@@ -1,0 +1,158 @@
+{
+  "ca-00666": {
+    "bytes": 9655,
+    "sha256": "a3a87d8e429684dee6f165c43ffc5159db1830f258a70a1b329b4724808142b3",
+    "url": "https://health-products.canada.ca/api/medical-devices/deviceidentifier/?device_identifier=00666&lang=en&type=json"
+  },
+  "ca-00667": {
+    "bytes": 9583,
+    "sha256": "927499cf1be996996b78255b59dd5c1caf82700fe155ac76378ea2868b4e85db",
+    "url": "https://health-products.canada.ca/api/medical-devices/deviceidentifier/?device_identifier=00667&lang=en&type=json"
+  },
+  "ca-di-00666": {
+    "bytes": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "url": "https://health-products.canada.ca/api/medical-devices/deviceidentifier/?device_identifier=03607450006667&lang=en&type=json"
+  },
+  "ca-di-00667": {
+    "bytes": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "url": "https://health-products.canada.ca/api/medical-devices/deviceidentifier/?device_identifier=03607450006674&lang=en&type=json"
+  },
+  "ca-notice": {
+    "bytes": 27862,
+    "encoding": "html",
+    "sha256": "3d056aa406d4180a8032cbb0bb9c8286d1b7fdee11a4d0bc2155f4d0b7bef47d",
+    "url": "https://recalls-rappels.canada.ca/en/alert-recall/sta-system-analyzers-class-2-sta-and-sta-r-evolution-system-coagulation-system"
+  },
+  "co-103099": {
+    "bytes": 230,
+    "sha256": "4af6120fa64e6c4ef4d6486be104619c28b7fd8d4272c07890012a6b314b6c40",
+    "url": "https://health-products.canada.ca/api/medical-devices/company/?id=103099&lang=en&type=json"
+  },
+  "co-103689": {
+    "bytes": 211,
+    "sha256": "1bcbe134c18ad8253497a79db5c2198b22ec619104f189b762a9f28895be6533",
+    "url": "https://health-products.canada.ca/api/medical-devices/company/?id=103689&lang=en&type=json"
+  },
+  "dev-1007606": {
+    "bytes": 166,
+    "sha256": "d10b77323d7ca0565c3bcc26e59515affd5dc83aab1d51a687452078b5d90896",
+    "url": "https://health-products.canada.ca/api/medical-devices/device/?id=1007606&lang=en&type=json"
+  },
+  "dev-1009337": {
+    "bytes": 160,
+    "sha256": "8683ea84ba70e2160211c082b9b3449a9e29c1391fab81b2d419de34f08aa0ec",
+    "url": "https://health-products.canada.ca/api/medical-devices/device/?id=1009337&lang=en&type=json"
+  },
+  "dev-1010499": {
+    "bytes": 141,
+    "sha256": "85a412dc3a10576ebab14259aa47bc86e979714a1e005e37fdaa9bc4a7f3aa85",
+    "url": "https://health-products.canada.ca/api/medical-devices/device/?id=1010499&lang=en&type=json"
+  },
+  "dev-1014279": {
+    "bytes": 138,
+    "sha256": "295f85a0eac1651563ea9fe30ff453c3d56656af3227b72dd301459b91b45905",
+    "url": "https://health-products.canada.ca/api/medical-devices/device/?id=1014279&lang=en&type=json"
+  },
+  "dev-198718": {
+    "bytes": 152,
+    "sha256": "ab8a3fa23b0a398296f9bbb691d44605e42f827b8f704e8553d4d3ba40a05d39",
+    "url": "https://health-products.canada.ca/api/medical-devices/device/?id=198718&lang=en&type=json"
+  },
+  "dev-198748": {
+    "bytes": 161,
+    "sha256": "3501181bc6cbfd1b03424549fd6e03a1a9651c95be28c0f2abd27ce15e2f337d",
+    "url": "https://health-products.canada.ca/api/medical-devices/device/?id=198748&lang=en&type=json"
+  },
+  "dev-225748": {
+    "bytes": 180,
+    "sha256": "6260976eb5489c567e187f0ff850e5ba0a7c0cdb6af8a8130dec052c2f46108b",
+    "url": "https://health-products.canada.ca/api/medical-devices/device/?id=225748&lang=en&type=json"
+  },
+  "dev-403002": {
+    "bytes": 173,
+    "sha256": "a342ca29cc89de7d905292935ed4114dd5fc0530162937691aca8ba5ec7e599c",
+    "url": "https://health-products.canada.ca/api/medical-devices/device/?id=403002&lang=en&type=json"
+  },
+  "dev-543575": {
+    "bytes": 150,
+    "sha256": "e173d0442e8d31ccfc11eb4328e5ae17cb536d78854c3bd58d5611c39e3a8b30",
+    "url": "https://health-products.canada.ca/api/medical-devices/device/?id=543575&lang=en&type=json"
+  },
+  "dev-546853": {
+    "bytes": 164,
+    "sha256": "d4109da6b5ddab4115055af6dfe68cb770ec323dca3e2634882dc5fa405795da",
+    "url": "https://health-products.canada.ca/api/medical-devices/device/?id=546853&lang=en&type=json"
+  },
+  "k-00666": {
+    "bytes": 3191,
+    "sha256": "811ec4660b789441f8eaaed53bc94ec42def02e423e0b6566502e7d7032d212f",
+    "url": "https://api.fda.gov/device/510k.json?search=k_number%3AK922565&limit=1"
+  },
+  "k-00667": {
+    "bytes": 3191,
+    "sha256": "a459ae78a9dc71a6b580a39d57c06e56fc723059439c27e6fea7a5f7505b982f",
+    "url": "https://api.fda.gov/device/510k.json?search=k_number%3AK922040&limit=1"
+  },
+  "lc-14320": {
+    "bytes": 261,
+    "sha256": "cade6cdd92bc16363a3a62a2949215f15022c9a4f53cdd18c4c5196a4c7f7a95",
+    "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=14320&lang=en&type=json"
+  },
+  "lc-14329": {
+    "bytes": 267,
+    "sha256": "6643742563209baa2931debefd51d3434782f31712442f8bb04e8991a288796f",
+    "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=14329&lang=en&type=json"
+  },
+  "lc-72389": {
+    "bytes": 273,
+    "sha256": "68033c877ed8dfec6908dfc65674e69422c3dd06986fcfeb76eb56598d9f7566",
+    "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=72389&lang=en&type=json"
+  },
+  "lc-83441": {
+    "bytes": 271,
+    "sha256": "3c65a0b7a611f16132caedcdbdc2b6c1b052df81f53de0651d595be3bedb01ff",
+    "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=83441&lang=en&type=json"
+  },
+  "lc-9897": {
+    "bytes": 295,
+    "sha256": "b9b89944d7107810ff7206da1f43b9e3550322388d888368beaccc08738336bc",
+    "url": "https://health-products.canada.ca/api/medical-devices/licence/?id=9897&lang=en&type=json"
+  },
+  "rev-1007606": {
+    "bytes": 261,
+    "sha256": "b69f745f922b5579d69c42bbdc6839d2ec658613b2766fe5d1f4ca46350cbcce",
+    "url": "https://health-products.canada.ca/api/medical-devices/deviceidentifier/?id=1007606&lang=en&type=json"
+  },
+  "rev-1009337": {
+    "bytes": 521,
+    "sha256": "80e76af65a6623ed5fa0914ff9e979faf83e24bcab56adae10b2faf10fcc3c1d",
+    "url": "https://health-products.canada.ca/api/medical-devices/deviceidentifier/?id=1009337&lang=en&type=json"
+  },
+  "rev-1010499": {
+    "bytes": 127,
+    "sha256": "6a79d5b1fef13d2b44c117d4dfc4914c3870c347da23dccfce3cff7a152d987f",
+    "url": "https://health-products.canada.ca/api/medical-devices/deviceidentifier/?id=1010499&lang=en&type=json"
+  },
+  "rev-1014279": {
+    "bytes": 253,
+    "sha256": "3715e2c6a485a87dd6e0f877914cd86393770a92028e097182a8d162b1185e5f",
+    "url": "https://health-products.canada.ca/api/medical-devices/deviceidentifier/?id=1014279&lang=en&type=json"
+  },
+  "rev-403002": {
+    "bytes": 792,
+    "sha256": "a01cc779f26d946077749ae3983fdf98937e0421cfde235cc18a8b31f7245a1b",
+    "url": "https://health-products.canada.ca/api/medical-devices/deviceidentifier/?id=403002&lang=en&type=json"
+  },
+  "us-00666": {
+    "bytes": 2588,
+    "sha256": "8ce670220f1817ce44ad530015f89f55d2a3cab4c1271bbcbbfff16e0ba2ffa3",
+    "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=03607450006667"
+  },
+  "us-00667": {
+    "bytes": 2593,
+    "sha256": "ba5cb20fd9569eb2fbf0a9863fa3e4da25530275e8921cc4f130016e06e79abc",
+    "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=03607450006674"
+  }
+}
