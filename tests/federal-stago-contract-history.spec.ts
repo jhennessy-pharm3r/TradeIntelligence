@@ -45,3 +45,21 @@ for(const width of [320,1440])test('federal procurement reader keeps a base cont
  await expect(stand).toContainText('Amend 007');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
 });
+
+for(const width of [320,430,520,768,1440])test('federal procurement keeps every contract identifier readable at '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ await page.goto('/#/organization?country=CA&q=canadabuys-stago-contracts');
+ const region=page.getByRole('region',{name:'Federal Stago Canada procurement'});
+ await expect(region.getByRole('status')).toHaveText('8 contracts in view');
+ const ids=await region.locator('.records > li > a').evaluateAll(cards=>cards.map(card=>{
+  const id=card.querySelector(':scope > span')??card.querySelector('strong')!;
+  const range=document.createRange();
+  range.selectNodeContents(id);
+  const box=card.getBoundingClientRect();
+  const rects=Array.from(range.getClientRects());
+  return {id:id.textContent,lines:rects.length,inside:rects.every(r=>r.left>=box.left&&r.right<=box.right)};
+ }));
+ expect(ids).toHaveLength(8);
+ expect(new Set(ids.map(r=>r.id)).size).toBe(8);
+ expect(ids.filter(r=>r.lines!==1||!r.inside)).toEqual([]);
+});

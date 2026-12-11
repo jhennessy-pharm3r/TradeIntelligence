@@ -1,7 +1,9 @@
 .federal-stago-procurement :is(code, .records span, dd) { overflow-wrap: anywhere; }
 .federal-stago-procurement-filter { display:grid; gap:.35rem; max-width:32rem; }
 .federal-stago-procurement-filter input { width:100%; min-width:0; }
-@media (max-width: 420px) {
+.federal-stago-procurement .records > li > a > div { min-width: 0; overflow-wrap: anywhere; }
+.federal-stago-procurement .records > li > a > span { flex: 0 0 auto; }
+@media (max-width: 520px) {
   .federal-stago-procurement .records > li > a {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
