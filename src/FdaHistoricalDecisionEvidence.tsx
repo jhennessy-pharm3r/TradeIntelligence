@@ -1,3 +1,4 @@
+import {FdaDdiHistoricalApplicant,FdaDdiRecallsFromDecision,fdaDdiHistoricalKey} from './FdaDdiClearanceLinks';
 import legacy from '../lanes/d-i-fda-legacy-analyzer-reader/runtime.json';
 import {RecoveredFdaApplications} from './RecoveredFdaApplications';
 import {Fda510kTerminology} from './Fda510kTerminology';
@@ -6,10 +7,10 @@ import {fdaHistoricalEvidence,fdaHistoricalMode,fdaHasVerifiedIndividualArchiveP
 
 const Dated=({date}:{date:string})=><time dateTime={date}>{date}</time>;
 
-function Decision({row}:{row:HistoricalDecision}){
+function Decision({row,exactKey}:{row:HistoricalDecision;exactKey:string}){
   const source=fdaVerifiedIndividualPage(row);
   return <article className="catalogue-reader" aria-labelledby={'historical-'+row.kNumber}>
-    <h4 id={'historical-'+row.kNumber}>{row.kNumber}</h4>
+    <h4 tabIndex={-1} id={'historical-'+row.kNumber}>{row.kNumber}</h4>
     <dl>
       <dt>Device name as filed</dt><dd>{row.deviceNameAsFiled}</dd>
       <dt>Applicant as filed</dt><dd>{row.applicantAsFiled}</dd>
@@ -19,6 +20,7 @@ function Decision({row}:{row:HistoricalDecision}){
       <dt>FDA product code</dt><dd>{row.productCode}</dd>
       <dt>Archive locator</dt><dd>Logical record {row.archiveRecordNumber} (header is record 1).</dd>
     </dl>
+    {exactKey===row.kNumber&&<FdaDdiRecallsFromDecision decision={row.kNumber}/>}
     {source&&<details><summary>Audit original FDA page for {row.kNumber}</summary>
       <dl><dt>Individual FDA page SHA-256</dt><dd><code>{source.sha256}</code></dd></dl>
       <p><a href={source.url} target="_blank" rel="noreferrer">Open exact FDA record for {row.kNumber} (new tab)</a></p>
@@ -46,7 +48,9 @@ function LegacyAnalyzerReferences({row}:{row:(typeof legacy)[number]}){
 export function FdaHistoricalDecisionEvidence({route}:{route:Route}){
   const mode=fdaHistoricalMode(route);
   if(mode==='none')return null;
-  const exactLegacy=legacy.find(x=>x.id===route.q.trim().toUpperCase());
+  const exactKey=route.q.trim().toUpperCase();
+  if(mode==='support'&&exactKey===fdaDdiHistoricalKey)return <FdaDdiHistoricalApplicant/>;
+  const exactLegacy=legacy.find(x=>x.id===exactKey);
   if(exactLegacy)return <LegacyAnalyzerReferences row={exactLegacy}/>;
   const view=fdaHistoricalEvidence(route);
   const paired=view?.rows.filter(r=>r.source!==null)??[];
@@ -80,12 +84,12 @@ export function FdaHistoricalDecisionEvidence({route}:{route:Route}){
         {paired.length>0&&<section aria-labelledby="historical-paired-title">
           <h3 id="historical-paired-title">FDA archive and individual FDA pages</h3>
           <p>The three reviewed GGN records have two forms of the same decisions from one publisher.</p>
-          {paired.map(row=><Decision key={row.kNumber} row={row}/>)}
+          {paired.map(row=><Decision key={row.kNumber} row={row} exactKey={exactKey}/>)}
         </section>}
         {archived.length>0&&<section aria-labelledby="historical-archive-only-title">
           <h3 id="historical-archive-only-title">{fdaHasVerifiedIndividualArchivePages?'FDA archive with exact decision links':'FDA archive only'}</h3>
           <p>{fdaHasVerifiedIndividualArchivePages?'These records were already in the shared archive. Each now links to the FDA’s individual decision page. Both refer to the same historical decision.':'Links to individual pages are unavailable. Use the shared archive and the record locator shown for each decision.'}</p>
-          {archived.map(row=><Decision key={row.kNumber} row={row}/>)}
+          {archived.map(row=><Decision key={row.kNumber} row={row} exactKey={exactKey}/>)}
         </section>}
       </>}
     </>)}

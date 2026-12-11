@@ -1,3 +1,4 @@
+import {FdaDdiDecisionsInRecall} from './FdaDdiClearanceLinks';
 import {useLayoutEffect,useRef,type MouseEvent} from 'react';
 import cases from '../lanes/j-i-ca-us-historical-recall-reader/runtime.json';
 import moreCases from '../lanes/j-i-ca-us-ddi-antixa-reader/runtime.json';
@@ -80,6 +81,7 @@ export function CanadaUsHistoricalRecallEvidence({route}:{route:Route}){
     <p>The FDA prints {laterDdi.udiRowCount} UDI rows with {laterDdi.lots.length} distinct lot numbers. Its separate numbered list shows {laterDdi.numberedLotList.length} distinct lots.</p>
     <ul aria-label="Lot numbers in the FDA UDI rows">{laterDdi.lots.map(lot=><li key={lot.id}>{lot.id} · {lot.id===laterDdi.lotConflict.udiLot?'UDI expiries as printed ':'expiry '}{lot.expiryAsPrinted.map((value,i)=><span key={value}>{i?', ':''}<Time value={value}/></span>)}</li>)}</ul>
    </details>
+   <FdaDdiDecisionsInRecall recall={laterDdi.id}/>
    <p><a href={laterDdi.url} target="_blank" rel="noreferrer">Open FDA record {laterDdi.id}</a></p>
    <p><a id="ddi-earlier-link" href={older} onClick={e=>remember(e,older,'ddi-earlier-link','ca-us-historical-recall-title')}>Compare the earlier D-Di recall</a></p>
   </section>;
@@ -112,7 +114,7 @@ export function CanadaUsHistoricalRecallEvidence({route}:{route:Route}){
    <a href={entry.canada.url} target="_blank" rel="noreferrer">Open Health Canada notice {entry.id}</a>
   </article>}
   {route.jurisdiction!=='CA'&&us.map(row=><article key={row.id} className="catalogue-reader" aria-labelledby={'us-historical-'+row.id}>
-   <h3 id={'us-historical-'+row.id}>FDA {row.id}</h3>
+   <h3 tabIndex={-1} id={'us-historical-'+row.id}>FDA {row.id}</h3>
    <dl>
     <dt>FDA event ID</dt><dd>{row.event}</dd>
     <dt>Recall class</dt><dd>{row.hazardClass}</dd>
@@ -125,6 +127,7 @@ export function CanadaUsHistoricalRecallEvidence({route}:{route:Route}){
     {Object.entries(row.dates).map(([label,date])=>typeof date==='string'&&<div key={label}><dt>{label}</dt><dd><Time value={date}/></dd></div>)}
    </dl>
    {row.quantity&&<p>The FDA quantity is for its whole record, not a Canada count or a count by lot.</p>}
+   <FdaDdiDecisionsInRecall recall={row.id}/>
    <a href={row.url} target="_blank" rel="noreferrer">Open FDA recall record {row.id}</a>
    <RegistryIdentity recall={row.id} reference={row.reference}/>
   </article>)}
