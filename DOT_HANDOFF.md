@@ -27,6 +27,14 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 [BioCytex insert-page audit #616](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/616) is retained on main (ad065cac, [Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48254160787)). Fifteen original fingerprints and 117 candidate page locators passed offline replay. No product, material composition or regulatory claim was admitted to the demo.
 
+[ExpertCor Routine model and catalogue references #730](docs/lanes/d-i-expertcor-model-reader-release-2026-12-11.md) is verified live. The exact NLM device identifier stays separate from the global catalogue reference.
+
+[ExpertCor catalogue and U.S. device-identifier audit #728](docs/lanes/d-i-dsrv-expertcor-udi-2026-12-11.md) is on main. The catalogue corroborates the NLM model; it does not fill the blank NLM catalogue field.
+
+[Older Taiwan lot notices #729](docs/lanes/j-i-tw-archived-lot-notices-2026-12-11.md) are on main, source only. The German and Colombian notices corroborate identifiers; Taiwan’s affected quantities remain separate.
+
+[ExpertCor EU extract screen #731](docs/lanes/d-i-expertcor-eudamed-boundary-2026-12-11.md) is on main, source only. No exact device match appeared in the checked fields; this does not decide EU authorization.
+
 [ST Genesia research evidence #727](docs/lanes/d-i-st-genesia-research-reader-release-2026-12-11.md) is verified live. It distinguishes 12 named research centers in Spain and Portugal from separate French, UK and Swiss records.
 
 [Federal Stago Canada contract numbers on phones #722](docs/lanes/g-j-ca-federal-mobile-ids-release-2026-12-11.md) is verified live. All eight complete identifiers stay readable on narrow and wider phones; evidence and desktop drill-through are unchanged.
