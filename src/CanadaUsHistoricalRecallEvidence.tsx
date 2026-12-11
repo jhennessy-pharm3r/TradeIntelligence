@@ -75,9 +75,10 @@ export function CanadaUsHistoricalRecallEvidence({route}:{route:Route}){
     <dt>FDA quantity in commerce</dt><dd>{displayQuantity(laterDdi.quantity.total)} units: {displayQuantity(laterDdi.quantity.us)} U.S. and {displayQuantity(laterDdi.quantity.outsideUs)} outside the U.S.</dd>
    </dl>
    <p>Outside the U.S. is not a Canada count. The records do not verify shipments or quantities by lot.</p>
-   <details><summary>Eleven lots in the later FDA notice</summary>
-    <p>The FDA prints 12 full UDI rows, all with the same device identifier. One lot has two printed expiry dates; it counts once.</p>
-    <ul aria-label="Unique lots in this FDA notice">{laterDdi.lots.map(lot=><li key={lot.id}>{lot.id} · expiry {lot.expiryAsPrinted.map((value,i)=><span key={value}>{i?', ':''}<Time value={value}/></span>)}</li>)}</ul>
+   <p>Entry {laterDdi.lotConflict.row} differs: the UDI row shows lot {laterDdi.lotConflict.udiLot} with expiry <Time value={laterDdi.lotConflict.udiExpiry}/>, but the separate list shows {laterDdi.lotConflict.listedLot}. That expiry cannot be assigned to {laterDdi.lotConflict.listedLot} from this record.</p>
+   <details><summary>FDA lot numbers and a discrepancy</summary>
+    <p>The FDA prints {laterDdi.udiRowCount} UDI rows with {laterDdi.lots.length} distinct lot numbers. Its separate numbered list shows {laterDdi.numberedLotList.length} distinct lots.</p>
+    <ul aria-label="Lot numbers in the FDA UDI rows">{laterDdi.lots.map(lot=><li key={lot.id}>{lot.id} · {lot.id===laterDdi.lotConflict.udiLot?'UDI expiries as printed ':'expiry '}{lot.expiryAsPrinted.map((value,i)=><span key={value}>{i?', ':''}<Time value={value}/></span>)}</li>)}</ul>
    </details>
    <p><a href={laterDdi.url} target="_blank" rel="noreferrer">Open FDA record {laterDdi.id}</a></p>
    <p><a id="ddi-earlier-link" href={older} onClick={e=>remember(e,older,'ddi-earlier-link','ca-us-historical-recall-title')}>Compare the earlier D-Di recall</a></p>
