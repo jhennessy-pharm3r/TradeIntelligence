@@ -40,3 +40,24 @@ for(const width of [320,1440])test('dRVV decision links one newer FDA listing to
  await page.goto('/#/products?country=CA&q=K263879');
  await expect(listing).toHaveCount(0);
 });
+
+for(const width of [320,1440])test('dRVV comparison restores the exact hidden opener after Back from either destination '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ await page.goto('/#/products?country=US&q=K263879');
+ const newer=page.getByRole('region',{name:'FDA decision K263879'});
+ const toggle=newer.getByText('Compare the earlier device IDs and catalogue models',{exact:true});
+ const earlier=newer.getByRole('link',{name:'the earlier FDA decision K061805',exact:true});
+ const taiwan=newer.getByRole('link',{name:'Open the corresponding Taiwan licence record',exact:true});
+ await expect(earlier).toBeHidden();
+ await toggle.press('Enter');
+ await earlier.press('Enter');
+ await expect(page.getByRole('heading',{name:'Related newer FDA listing',exact:true})).toBeFocused();
+ await page.goBack();
+ await expect(earlier).toBeVisible();
+ await expect(earlier).toBeFocused();
+ await taiwan.press('Enter');
+ await expect(page.getByRole('heading',{name:'Taiwan FDA: Stago licence and device snapshot',exact:true})).toBeFocused();
+ await page.goBack();
+ await expect(taiwan).toBeVisible();
+ await expect(taiwan).toBeFocused();
+});

@@ -53,7 +53,7 @@ export function FdaK263879DecisionEvidence({route,href}:{route:Route;href:(targe
     <ul>{listingEvidence.newListing.sources.map(x=><li key={x.member}><a href={x.url} target="_blank" rel="noreferrer">{x.member}</a> · <small>Original SHA-256 <code style={{overflowWrap:'anywhere'}}>{x.sha256}</code></small></li>)}</ul>
    </details>
   </section>
-  <details><summary>Compare the earlier device IDs and catalogue models</summary>
+  <details data-restore-finding-disclosure><summary>Compare the earlier device IDs and catalogue models</summary>
    <p>The records refer to <a href={href({...route,q:'K061805'})} data-finding-opener="drvv:newer-to-older" data-finding-destination="drvv-older-to-newer-listing-title">the earlier FDA decision K061805</a>, not K263879.</p>
    <EarlierDrrvModels route={route} href={href}/>
    <p>Do not attach these older device identifiers to the new listing without a source that names the exact device and decision together.</p>
