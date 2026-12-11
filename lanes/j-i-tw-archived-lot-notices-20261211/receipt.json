@@ -1,0 +1,69 @@
+{
+  "pins": {
+    "de2017": {
+      "url": "https://www.bfarm.de/SharedDocs/Kundeninfos/EN/08/2017/04115_17_kundeninfo_EN.pdf?__blob=publicationFile",
+      "sha256": "b55a2dde6bc91e16e92648bdcc4ded70b3a3c5a48c8b1d03e4afac906bddfdb7",
+      "bytes": 21309
+    },
+    "co2017": {
+      "url": "https://www.invima.gov.co/alertas-sanitarias/11553/pdf",
+      "sha256": "6390397d53944516afdf081fda668adda16991b445ff4e26a6f6f60c64dda934",
+      "bytes": 143443
+    },
+    "co2019": {
+      "url": "https://www.invima.gov.co/legacy-files/dispositivos_reactivos_diagnostico_in_vitro/ALERTAS-INTERNACIONALES-2017-ACTUALIZADO-A-13-DE-MAYO-DE-2019.pdf",
+      "sha256": "cb078392f72b10607fc27990d623f9bb3c7aa47243ccf84b38c0c77c62cbe847",
+      "bytes": 485875
+    },
+    "de2025": {
+      "url": "https://www.bfarm.de/SharedDocs/Kundeninfos/EN/08/2025/42894-25_kundeninfo_en.pdf?__blob=publicationFile",
+      "sha256": "450b235e9032f4018003470dd2dfcecc2fe173ed6bcb6590c9c346bce9ac5a83",
+      "bytes": 245827
+    }
+  },
+  "priorTaiwanReceipts": {
+    "vwf": "6ec5efff24e2ff79bf5f435e666085590dc8cd89c5b605046f368f41b09c7f08",
+    "ddi": "7459059b175e03ff81d968b7e43d7d88b6a037e295a403c83ecfc0d8e35abc2a"
+  },
+  "asserachrom2017": {
+    "catalogueReference": "00239",
+    "lot": "114710(RE)",
+    "taiwanNotice": "23666",
+    "taiwanAffectedBoxes": 2,
+    "germanHosted": {
+      "manufacturerNotice": "RC-17-0001",
+      "publicationHost": "BfArM",
+      "exactLetterDate": null
+    },
+    "colombia": {
+      "alert": "RDR1705-6",
+      "noticeDate": "2017-05-05",
+      "registrationAsCited": "INVIMA 2012RD-0002300",
+      "importerAsNamedInNotice": "ANNAR DIAGNOSTICA IMPORT S.A.S.",
+      "manufacturerAsNamedInNotice": "DIAGNOSTICA STAGO S.A.S",
+      "indexDate": "2019-05-13",
+      "alertStatusAsFiled": "CERRADO"
+    }
+  },
+  "ddi2025": {
+    "catalogueReference": "00662",
+    "udiDi": "03607450006629",
+    "taiwanNotice": "49657",
+    "taiwanAffectedUnits": 373,
+    "germanHosted": {
+      "manufacturerNotice": "RC-25-0036",
+      "letterDate": "2025-09-05",
+      "host": "BfArM",
+      "lots": [
+        "271330",
+        "271410"
+      ],
+      "expiryAsPrintedCompact": [
+        "250930",
+        "250930"
+      ]
+    }
+  },
+  "countsAttributedOutsideTaiwan": 0,
+  "newShipmentsInferred": 0
+}
