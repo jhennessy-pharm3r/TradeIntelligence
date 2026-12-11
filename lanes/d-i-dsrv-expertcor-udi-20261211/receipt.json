@@ -1,0 +1,43 @@
+{
+  "sourcePins": {
+    "us": {
+      "bytes": 14511099,
+      "sha256": "6b434f5e9ada1a7a95243ae4ad00962a1ac7168a90a6a279c4d4416ff8d0478b",
+      "url": "https://www.stago-us.com/sites/stago_us/files/2025-03/2025%20DSI%20Product%20Catalog%20-%20NA_PROM_24_0112.pdf"
+    },
+    "global": {
+      "bytes": 5473321,
+      "sha256": "e498639526bd79ea5fd3285b030ea8353657f8764cccc21af951102f96756953",
+      "url": "https://www.stago.com/sites/default/files/2024-06/Stago-catalogue-2024-English-version.pdf"
+    },
+    "nlm": {
+      "bytes": 3336,
+      "sha256": "27789abb7b26dfe5a7c4f6480d347ef294d8eed6eab333eb2812717dac458a79",
+      "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=00864608000226"
+    }
+  },
+  "northAmerica2025": {
+    "catalogueReference": "01306",
+    "name": "ExpertCor Routine",
+    "useTextAsPrinted": "Laboratory Use Only",
+    "pdfPage": 45
+  },
+  "global2024": {
+    "catalogueReference": "01494",
+    "name": "ExpertCor Routine",
+    "useTextAsPrinted": "Research Product",
+    "pdfPage": 59
+  },
+  "nlmRecord": {
+    "brandName": "ExpertCor Routine",
+    "labelerAsFiled": "DSRV Inc",
+    "modelAsFiled": "01306",
+    "catalogueFieldAsFiled": null,
+    "deviceIdentifier": "00864608000226",
+    "publicVersionDate": "2026-05-18"
+  },
+  "matchedExactBrandAndModelToPrintedNorthAmericaReference": true,
+  "globalRowJoinedToNlmIdentifier": false,
+  "newShipmentObservations": 0,
+  "newManufacturingRoles": 0
+}
