@@ -1,0 +1,83 @@
+{
+  "boundary": {
+    "canadaNoticeOnlyNamesRef00667": true,
+    "quantityNotSummedOrCrossAttached": true,
+    "shipmentEvidenceAdmitted": false,
+    "worldwideAppendixNotLocalDistribution": true
+  },
+  "capturesUtcDate": "2026-12-11",
+  "event": "80826",
+  "exactWorldwidePairsByRef": {
+    "00666": 2,
+    "00667": 13
+  },
+  "officialEventRowCount": 2,
+  "openFdaLastUpdated": {
+    "openfda-ci": "2026-12-02",
+    "openfda-plus": "2026-12-02"
+  },
+  "pins": {
+    "dk": {
+      "bytes": 238178,
+      "sha256": "29b82e08ff9cfca9646f6fde85940cbc1db65670fe01eefa003bb64302a0f072",
+      "url": "https://laegemiddelstyrelsen.dk/da/udstyr/sikkerhedsmeddelelser/2018/07/sta-neoplastine-ci-10-and-ci-plus-10/~/media/F8DBFB30DBEC471DB53C7A8D730DC22E.ashx"
+    },
+    "event": {
+      "bytes": 38323,
+      "sha256": "322493dc50aa4f913fffc7e47b1c620ea15482e420a25b637a084d4b8b9ae1ae",
+      "url": "https://www.accessdata.fda.gov/SCRIPTs/cdrh/cfdocs/cfres/res.cfm?event_id=80826&start_search=1"
+    },
+    "openfda-ci": {
+      "bytes": 2137,
+      "sha256": "d0e1f54dc5eae0d5bf1475ccf0cfa357b42a1414448499c5e796b69bf900d138",
+      "url": "https://api.fda.gov/device/enforcement.json?search=recall_number.exact%3A%22Z-2994-2018%22&limit=1"
+    },
+    "openfda-plus": {
+      "bytes": 3121,
+      "sha256": "c99d504b3a4b50465662483ba03abf5a5ed25ac5e6dd69b7f173e3cd39e10b0b",
+      "url": "https://api.fda.gov/device/enforcement.json?search=recall_number.exact%3A%22Z-2993-2018%22&limit=1"
+    }
+  },
+  "priorBoundedReceiptSha256": "24198511a8f0a9ff4fbc58d95962d9b126e8cdd42c72ee210f0062256c9f2525",
+  "recordsByRef": {
+    "00666": {
+      "di": "03607450006667",
+      "eventIndexPostingDate": "2018-09-07",
+      "initialDate": "2018-07-24",
+      "lots": {
+        "251426": "2018-11-30",
+        "251763": "2019-02-28"
+      },
+      "openFdaEnforcementReportDate": "2018-09-19",
+      "quantityInCommerceKits": 5,
+      "record": "Z-2994-2018",
+      "reference": "00666"
+    },
+    "00667": {
+      "di": "03607450006674",
+      "eventIndexPostingDate": "2018-09-07",
+      "initialDate": "2018-07-24",
+      "lots": {
+        "250791": "2018-07-31",
+        "250792": "2018-07-31",
+        "250911": "2018-08-31",
+        "251231": "2018-10-31",
+        "251311": "2018-11-30",
+        "251364": "2018-11-30",
+        "251427": "2018-11-30",
+        "251528": "2018-12-31",
+        "251707": "2019-01-31",
+        "251708": "2019-01-31",
+        "251767": "2019-02-28",
+        "251800": "2019-02-28",
+        "252534": "2019-07-31",
+        "252737": "2019-09-30"
+      },
+      "openFdaEnforcementReportDate": "2018-09-19",
+      "quantityInCommerceKits": 24043,
+      "record": "Z-2993-2018",
+      "reference": "00667"
+    }
+  },
+  "worldwideAppendixCountForCi": 5
+}
