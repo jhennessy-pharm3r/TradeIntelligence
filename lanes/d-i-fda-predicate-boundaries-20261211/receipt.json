@@ -1,0 +1,43 @@
+{
+  "reviewDate": "2026-12-11",
+  "scope": "Independent historical FDA review comparators, source only. Not same SKU, group ownership, registration, or trade.",
+  "premarketArchive": {
+    "url": "https://www.accessdata.fda.gov/premarket/ftparea/pmn96cur.zip",
+    "member": "pmn96cur.txt",
+    "packaged": "2026-12-07",
+    "sha256": "8cc8b09015a15938b691ed355b5945151b84cac20c2717928be76c66628a4c8f"
+  },
+  "comparisons": [
+    {
+      "submission": "K061805",
+      "reviewUrl": "https://www.accessdata.fda.gov/cdrh_docs/reviews/K061805.pdf",
+      "reviewSha256": "666e30eed136a0eec78e8677b0866283c99a81deb8c9f21261ef842407c3d184",
+      "physicalPages": [2],
+      "section": "J",
+      "predicate": "K990302",
+      "predicateArchiveRow": 98108,
+      "predicateApplicantAsFiled": "Instrumentation Laboratory CO",
+      "predicateDecisionDate": "1999-04-08",
+      "predicateProductCode": "GIR"
+    },
+    {
+      "submission": "K211485",
+      "reviewUrl": "https://www.accessdata.fda.gov/cdrh_docs/reviews/K211485.pdf",
+      "reviewSha256": "d83ec3c3c2d574c925097563bf383e1e40314560126161f4af1d72edceffba53",
+      "physicalPages": [2, 3],
+      "section": "V",
+      "predicate": "K003870",
+      "predicateArchiveRow": 3150,
+      "predicateApplicantAsFiled": "Dade Behring, Inc.",
+      "predicateDecisionDate": "2001-02-20",
+      "predicateProductCode": "GJS"
+    }
+  ],
+  "separateInstrumentMentions": {
+    "submission": "K211485",
+    "physicalPage": 2,
+    "section": "III.D",
+    "filedNumbers": ["K983460", "K093001", "K151867", "K093167", "K130090", "K082248"]
+  },
+  "runtimeChanges": 0
+}
