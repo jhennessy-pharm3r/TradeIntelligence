@@ -2,6 +2,7 @@
 
 ## December 10–11 UTC — Current public demo and release queue
 
+- [Ector County and Windom Stago records #700](docs/lanes/j-i-ector-windom-stago-release-2026-12-11.md) are verified live. Two separate historical cases link to five publisher documents without counting repeated Windom filings as additional purchases.
 - [Federal agreement activity #698](docs/lanes/j-i-stago-bpa-child-activity-release-2026-12-11.md) is verified live. The existing VA call is linked once, and the separate agreement shows only the source’s dated empty order result.
 - [Illinois STAR Max supplies award #696](docs/lanes/j-i-uic-stago-star-max-release-2026-12-11.md) is verified live. The UIC notice is separate from nine Illinois System filing rows and does not record an analyzer purchase.
 - [Parker order and VA agreement comparison #694](docs/lanes/j-i-us-stago-federal-followon-release-2026-12-10.md) are verified live. The exact VA call remains separate from both reported parent values.
