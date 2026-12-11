@@ -27,6 +27,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 [BioCytex insert-page audit #616](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/616) is retained on main (ad065cac, [Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48254160787)). Fifteen original fingerprints and 117 candidate page locators passed offline replay. No product, material composition or regulatory claim was admitted to the demo.
 
+[Federal agreement activity #698](docs/lanes/j-i-stago-bpa-child-activity-release-2026-12-11.md) is verified live. The existing VA call is linked once, and the separate agreement shows only the source’s dated empty order result.
+
 [Illinois STAR Max supplies award #696](docs/lanes/j-i-uic-stago-star-max-release-2026-12-11.md) is verified live. The UIC notice is separate from nine Illinois System filing rows and does not record an analyzer purchase.
 
 [Parker order and VA agreement comparison #694](docs/lanes/j-i-us-stago-federal-followon-release-2026-12-10.md) are verified live. The exact VA call remains separate from both reported parent values.
