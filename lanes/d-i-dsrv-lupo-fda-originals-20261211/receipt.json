@@ -1,0 +1,78 @@
+{
+  "decisionSources": {
+    "K903037": {
+      "portal": {
+        "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm?ID=K903037",
+        "bytes": 38438,
+        "sha256": "40823ce62f9cb6b8dbe7b5abb904ae66308359e34ea49b492d8950cb8b30da6d"
+      },
+      "openFDA": {
+        "url": "https://api.fda.gov/device/510k.json?search=k_number:K903037",
+        "bytes": 2128,
+        "sha256": "8fde373b322d52ec35b7dffd6dd5e13b11369ad81307494f87803cd9f1d665f4"
+      }
+    },
+    "K922326": {
+      "portal": {
+        "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm?ID=K922326",
+        "bytes": 38466,
+        "sha256": "e21e701b44a2c9f6208a1342eb256dac7f7903cb2ed78ddbafe660d51f92e08e"
+      },
+      "openFDA": {
+        "url": "https://api.fda.gov/device/510k.json?search=k_number:K922326",
+        "bytes": 2144,
+        "sha256": "e5451732785c11f5722eae731c834f7548e869388523130043456cfbacf57bb3"
+      }
+    }
+  },
+  "decisionsSeparate": {
+    "K903037": {
+      "k_number": "K903037",
+      "applicant": "Gradipore , Ltd.",
+      "device_name": "LUPO-TEST REAGENT",
+      "decision_date": "1990-12-17",
+      "decision_code": "SESE",
+      "product_code": "GIR"
+    },
+    "K922326": {
+      "k_number": "K922326",
+      "applicant": "Graoipore , Ltd.",
+      "device_name": "LUPO-TEST REGEANT",
+      "decision_date": "1993-04-06",
+      "decision_code": "SESE",
+      "product_code": "GIR"
+    }
+  },
+  "weeklyFiles": {
+    "Registration": {
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/ftparea/Registration.zip",
+      "sha256": "12559f7fac74c346d1df4c4890cb181d0fe78e152868f2bfdd2a807aaea52cd9"
+    },
+    "registration_listing": {
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/ftparea/registration_listing.zip",
+      "sha256": "5ac5f5f9ed29171eb306443467111d9155ee09a71d498cab64f677dde5cf66b3"
+    },
+    "listing_estabtypes": {
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/ftparea/listing_estabtypes.zip",
+      "sha256": "e8fef7fd7b0e4cd4819654f363962563678b52b3da677d2db41eb1233701535d"
+    }
+  },
+  "weeklyListingComparison": {
+    "exactDsrVFei": "3004737529",
+    "registrationKey": "76857",
+    "registrationLogicalRecord": 6722,
+    "listingRowsAtRegistrationKey": 9,
+    "olderExactRowsInWeeklyFile": 0,
+    "positiveControl": {
+      "application": "K922326",
+      "listingLogicalRecord": 14568,
+      "registrationListingId": "143999",
+      "fileKey": "1485572623",
+      "roleLogicalRecord": 141577,
+      "typeAsFiled": "5"
+    }
+  },
+  "newPortfolioIdentities": 0,
+  "newCurrentHolders": 0,
+  "newTradeObservations": 0
+}
