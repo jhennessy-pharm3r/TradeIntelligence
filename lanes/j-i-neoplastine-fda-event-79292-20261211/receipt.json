@@ -1,0 +1,152 @@
+{
+  "distinctLiteralLots": 15,
+  "event": "79292",
+  "exactRefOrLotOverlapWithJuly80826": false,
+  "items": {
+    "00374": {
+      "lotCount": 2,
+      "lots": [
+        {
+          "expiry": {
+            "month": "2018-01",
+            "printed": "01-2018"
+          },
+          "lot": "115080"
+        },
+        {
+          "expiry": {
+            "month": "2018-01",
+            "printed": "01-2018"
+          },
+          "lot": "251241"
+        }
+      ],
+      "recall": "Z-1066-2018",
+      "reportedKits": 1636
+    },
+    "00375": {
+      "lotCount": 3,
+      "lots": [
+        {
+          "expiry": {
+            "month": "2018-02",
+            "printed": "02-2018"
+          },
+          "lot": "250080"
+        },
+        {
+          "expiry": {
+            "month": "2019-02",
+            "printed": "02-2019"
+          },
+          "lot": "251762"
+        },
+        {
+          "expiry": {
+            "month": "2018-12",
+            "printed": "12-2018"
+          },
+          "lot": "251940"
+        }
+      ],
+      "recall": "Z-1067-2018",
+      "reportedKits": null
+    },
+    "00605": {
+      "lotCount": 2,
+      "lots": [
+        {
+          "expiry": {
+            "month": "2018-09",
+            "printed": "09-2018"
+          },
+          "lot": "251064"
+        },
+        {
+          "expiry": {
+            "month": "2019-02",
+            "printed": "02-2019"
+          },
+          "lot": "251725"
+        }
+      ],
+      "recall": "Z-1068-2018",
+      "reportedKits": null
+    },
+    "00606": {
+      "lotCount": 8,
+      "lots": [
+        {
+          "expiry": {
+            "month": "2018-02",
+            "printed": "2018-02"
+          },
+          "lot": "250041RX"
+        },
+        {
+          "expiry": {
+            "month": "2018-02",
+            "printed": "2018-02"
+          },
+          "lot": "250077"
+        },
+        {
+          "expiry": {
+            "month": "2018-03",
+            "printed": "2018-03"
+          },
+          "lot": "250246RU"
+        },
+        {
+          "expiry": {
+            "month": "2018-09",
+            "printed": "2018-09"
+          },
+          "lot": "251492"
+        },
+        {
+          "expiry": {
+            "month": "2018-10",
+            "printed": "2018-10"
+          },
+          "lot": "251308"
+        },
+        {
+          "expiry": {
+            "month": "2019-01",
+            "printed": "20 19-01"
+          },
+          "lot": "251626"
+        },
+        {
+          "expiry": {
+            "month": "2019-02",
+            "printed": "2019-02"
+          },
+          "lot": "251730"
+        },
+        {
+          "expiry": {
+            "month": "2019-02",
+            "printed": "2019-02"
+          },
+          "lot": "251772"
+        }
+      ],
+      "recall": "Z-1069-2018",
+      "reportedKits": null
+    }
+  },
+  "openFdaReport": "2018-03-21",
+  "pins": {
+    "detailZ1066": "cebe0825f13e17f7dcd75043f05fe96a58cf8a2b99317eb5f29b0400dfe17031",
+    "event": "c38552d5ed2bd688de488c0d3283245119659d98a58c31a74bda5aaafab95f28",
+    "premarketK922040": "5c64da3fe971051e582e097389e987e4ea78f8991d4a42bb7c7c897c683cafdf"
+  },
+  "quantityScope": "Z-1066-2018 only",
+  "referenceCount": 4,
+  "samePremarketNumberIsNotSameCatalogueNumber": true,
+  "shipmentEvidenceAdmitted": false,
+  "sourceCreateZ1066": "2018-03-15",
+  "start": "2017-10-25"
+}
