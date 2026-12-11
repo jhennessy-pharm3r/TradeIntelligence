@@ -2,6 +2,8 @@
 
 ## December 10–11 UTC — Current public demo and release queue
 
+- [Older Taiwan lot notice comparison #733](docs/lanes/j-i-tw-archived-lot-reader-release-2026-12-11.md) is verified live. The 2017 and 2025 records keep the Taiwan quantities separate from corroborating records.
+- [July 2018 Néoplastine recall audit #732](docs/lanes/j-i-neoplastine-july-2018-2026-12-11.md) is on main, source only. It matches 13 U.S. lot and expiry pairs without transferring recall quantities or assuming a shipment.
 - [ExpertCor Routine model and catalogue references #730](docs/lanes/d-i-expertcor-model-reader-release-2026-12-11.md) is verified live. The exact NLM device identifier stays separate from the global catalogue reference.
 - [ExpertCor catalogue and U.S. device-identifier audit #728](docs/lanes/d-i-dsrv-expertcor-udi-2026-12-11.md) is on main. The catalogue corroborates the NLM model; it does not fill the blank NLM catalogue field.
 - [Older Taiwan lot notices #729](docs/lanes/j-i-tw-archived-lot-notices-2026-12-11.md) are on main, source only. The German and Colombian notices corroborate identifiers; Taiwan’s affected quantities remain separate.

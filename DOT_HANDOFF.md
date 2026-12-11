@@ -27,6 +27,10 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 [BioCytex insert-page audit #616](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/616) is retained on main (ad065cac, [Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48254160787)). Fifteen original fingerprints and 117 candidate page locators passed offline replay. No product, material composition or regulatory claim was admitted to the demo.
 
+[Older Taiwan lot notice comparison #733](docs/lanes/j-i-tw-archived-lot-reader-release-2026-12-11.md) is verified live. The 2017 and 2025 records keep the Taiwan quantities separate from corroborating records.
+
+[July 2018 Néoplastine recall audit #732](docs/lanes/j-i-neoplastine-july-2018-2026-12-11.md) is on main, source only. It matches 13 U.S. lot and expiry pairs without transferring recall quantities or assuming a shipment.
+
 [ExpertCor Routine model and catalogue references #730](docs/lanes/d-i-expertcor-model-reader-release-2026-12-11.md) is verified live. The exact NLM device identifier stays separate from the global catalogue reference.
 
 [ExpertCor catalogue and U.S. device-identifier audit #728](docs/lanes/d-i-dsrv-expertcor-udi-2026-12-11.md) is on main. The catalogue corroborates the NLM model; it does not fill the blank NLM catalogue field.
