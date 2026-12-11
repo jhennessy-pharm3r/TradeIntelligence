@@ -2,6 +2,7 @@
 
 ## December 10–11 UTC — Current public demo and release queue
 
+- [Federal Stago Canada procurement reader #718](docs/lanes/g-j-ca-federal-stago-contract-reader-release-2026-12-11.md) is verified live. Eight case cards keep contract revisions together and link separately to the existing 2017 analyzer award.
 - [Québec Stago procurement reader #715](docs/lanes/g-j-quebec-stago-procurement-release-2026-12-11.md) is verified live. It opens 69 original notice groups, keeps award and contract figures separate, and does not infer trade.
 - [Historical D-Di kit analyzer links #713](docs/lanes/d-i-ddi-kit-analyzer-lineage-release-2026-12-11.md) are verified live. The 1997 kit filing names two separately documented analyzer decisions.
 - [Historical recall search #711](docs/lanes/j-i-historical-recall-search-release-2026-12-11.md) is verified live. Exact catalogue searches open dated notices and preserve the chosen country.
