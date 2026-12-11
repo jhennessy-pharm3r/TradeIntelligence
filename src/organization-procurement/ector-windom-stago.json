@@ -1,0 +1,47 @@
+{
+  "ector": {
+    "key": "ector-stago-2017",
+    "organization": "Ector County Hospital District",
+    "date": "2017-10-03",
+    "quantity": 2,
+    "analyzerCents": 7640800,
+    "interfaceCents": 1500000,
+    "totalCents": 9140800,
+    "sources": [
+      {
+        "title": "October 3 board packet: capital request",
+        "url": "https://www.mchodessa.com/documents/content/ECHD-Board-Regular-Meeting-October-3-2017-From-BoardEffect.pdf#page=93",
+        "page": 93
+      },
+      {
+        "title": "November 7 board packet: October 3 minutes",
+        "url": "https://www.mchodessa.com/documents/content/ECHD-Board-Regular-Meeting-November-7-2017-from-BoardEffect.pdf#page=6",
+        "page": 6
+      }
+    ]
+  },
+  "windom": {
+    "key": "windom-stago-fy2026",
+    "organization": "Windom Area Health",
+    "fiscalYear": "FY2026",
+    "month": "November",
+    "lineCents": 3692700,
+    "sources": [
+      {
+        "title": "January 2026 board packet: capital-asset schedule",
+        "url": "https://windomareahealth.org/wp-content/uploads/2026/01/January-26-2026-Governing-Board-Book.pdf#page=19",
+        "page": 19
+      },
+      {
+        "title": "February 2026 board packet: capital-asset schedule",
+        "url": "https://windomareahealth.org/wp-content/uploads/2026/02/February-23-2026-Governing-Board-Book.pdf#page=23",
+        "page": 23
+      },
+      {
+        "title": "March 2026 board packet: capital-asset schedule",
+        "url": "https://windomareahealth.org/wp-content/uploads/2026/03/March-23-2026-Governing-Board-Book.pdf#page=21",
+        "page": 21
+      }
+    ]
+  }
+}

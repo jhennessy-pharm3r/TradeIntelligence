@@ -41,6 +41,7 @@ import {CanadaStagoAnalyzerAward} from './organization-procurement/CanadaStagoAn
 import {JacksonStagoAwards} from './organization-procurement/JacksonStagoAwards';
 import {CookCountyStagoHistory} from './organization-procurement/CookCountyStagoHistory';
 import {UicStagoStarMax} from "./organization-procurement/UicStagoStarMax";
+import {EctorWindomStago} from "./organization-procurement/EctorWindomStago";
 import {SthemoDdiMSafetyEvidence} from './SthemoDdiMSafetyEvidence';
 import {SthemoDdiMalaysiaRegistrationEvidence} from './SthemoDdiMalaysiaRegistrationEvidence';
 import {BrazilNotificationHistory} from './BrazilNotificationHistory';
@@ -403,6 +404,7 @@ function App({workspacePanels}:{workspacePanels:Partial<Record<PublicWorkspace,R
     <JacksonStagoAwards route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>
     <CookCountyStagoHistory route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>
     <UicStagoStarMax route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>
+    <EctorWindomStago route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>
     <ChileStagoAward route={route} href={target=>dashboardScopeHref(target,dashboardHash)}/>
     <KyjovServiceOrder route={route}/>
     <EudamedDeviceEvidence route={route}/>
