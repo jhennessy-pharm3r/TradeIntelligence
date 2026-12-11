@@ -1,0 +1,9 @@
+# Québec SEAO supporting reader projection
+
+The reviewed original-source audit is [PR #714 at its immutable head](https://github.com/jhennessy-pharm3r/TradeIntelligence/tree/d9a97a5621b602564339cf51e7aeab2fafd79d33/lanes/g-j-quebec-stago-procurement-20261211), with byte pins for all original packages. Clear that source audit before merging or publishing the reader. Data is from [Données Québec, SEAO](https://www.donneesquebec.ca/recherche/dataset/systeme-electronique-dappel-doffres-seao), CC BY 4.0. The portal and archives are linked in the app from the reported notice and record locators.
+
+The three checked-in receipts are filtered derivatives of that exact audit's verified JSON/XML scans. They contain qualified award, contract and legacy notice source fields only, not raw archives, held mentions, contacts or extra records. [Input pins](input-pins.json) record all three receipt fingerprints and the immutable upstream audit commit and manifest. Each published source package in runtime retains its original SHA-256.
+
+Run `python3 lanes/g-j-quebec-stago-procurement-reader/project.py --check` from the repo root. This verifies the exact receipt bytes, checks the five approved overlaps using original notice/tender identifiers and normalized seller names, and regenerates the runtime projection byte-for-byte. To regenerate from a reviewed receipt update, run the same script with the target JSON filename. Only `runtime.json` is used by the browser. To replay from original archives, follow #714’s instructions and rerun its pinned `scan.py` and `scan_xml.py`: keep JSON `sources` and `awards`, XML `sources` and `findings` excluding `held-supplier-mention`, and the exact audit summary.
+
+The 69 entries are a notice-level browse set, not the number of contracts, payments, imports, or current relationships. Award amounts, linked contract amounts and later updates remain separate, with no new canonical findings or exports.

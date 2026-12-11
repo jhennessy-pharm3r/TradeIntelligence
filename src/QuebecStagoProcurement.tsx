@@ -11,7 +11,7 @@ type Notice={
  dates:{kind:string;date:string}[];awards:Award[];
  legacy:{kind:string;seller:string;date:string|null;publicationDate:string|null;amounts:Amount[];sourceLocators:Locator[]}[];
 };
-type Package={url:string;file:string;capturedOn:string};
+type Package={url:string;file:string;capturedOn:string;sha256:string};
 const packages:Readonly<Record<string,Package>>=evidence.sources;
 const notices:readonly Notice[]=evidence.notices;
 const indexKey='quebec-stago-procurement';
@@ -32,6 +32,7 @@ function SourceLocators({rows}:{rows:Locator[]}){
       {row.releaseId&&<> · release {row.releaseId}</>}
       {row.recordDate&&<> · register date {row.recordDate}</>}
       {row.tags?.length?<> · {row.tags.join(', ')}</>:null}
+      <small> · Original SHA-256 <code>{file.sha256}</code></small>
     </li>;
   })}</ul>
  </details>;

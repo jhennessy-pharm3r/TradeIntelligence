@@ -1,5 +1,6 @@
 """Project only exact public award-supplier observations into notice-level browse records."""
 import json,re
+from hashlib import sha256
 from pathlib import Path
 from collections import defaultdict
 from datetime import date
@@ -11,11 +12,19 @@ def norm(v):
     safe = "".join(c for c in ud.normalize("NFKD", str(v or "").lower()) if not ud.combining(c))
     return " ".join(re.findall(r"[a-z0-9]+", safe))
 
-if len(sys.argv)!=5:raise SystemExit('usage: project.py JSON_RECEIPT XML_RECEIPT SUMMARY OUT')
-j,x,audit=[json.loads(Path(p).read_text()) for p in sys.argv[1:4]]
+root=Path(__file__).resolve().parent
+pins=json.loads((root/'input-pins.json').read_text())
+def checked_input(name):
+    witness=pins['inputs'][name]
+    b=(root/name).read_bytes()
+    assert (len(b),sha256(b).hexdigest())==(witness['bytes'],witness['sha256']), name
+    return json.loads(b)
+j,x,audit=[checked_input(name) for name in (
+    'receipts/json-award-evidence.json','receipts/xml-qualified-evidence.json','receipts/audit-summary.json')]
+
 sources={}
 for a in j['sources']+x['sources']:
-    sources[a['resource']]={'url':a['url'],'file':a['file'],'capturedOn':a['capturedUtc'][:10]}
+    sources[a['resource']]={'url':a['url'],'file':a['file'],'capturedOn':a['capturedUtc'][:10],'sha256':a['sha256']}
 cases={}
 def matched(n,t):
     assert n and t
@@ -124,5 +133,11 @@ out.sort(key=lambda a:((a['dates'][0]['date'] if a['dates'] else ''),a['noticeNu
 doc={'scope':{'jsonNoticeCount':18,'jsonAwardCount':22,'legacyNoticeCount':56,'crossFormatMatches':5,'browseNoticeCount':69,
               'through':'2026-12-06','sourceStartYear':2009},
      'sources':{r:sources[r] for r in sorted(used)},'notices':out}
-Path(sys.argv[4]).write_text(json.dumps(doc,ensure_ascii=False,separators=(',',':'))+'\n')
-print(len(out),'notice entries from',len(used),'source packages,',Path(sys.argv[4]).stat().st_size,'bytes')
+encoded=json.dumps(doc,ensure_ascii=False,separators=(',',':'))+'\n'
+if sys.argv[1:]==['--check']:
+    assert encoded==(root/'runtime.json').read_text(),"runtime projection differs from the pinned inputs"
+elif len(sys.argv)==2:
+    Path(sys.argv[1]).write_text(encoded)
+else:
+    raise SystemExit('usage: project.py --check | OUTPUT_JSON')
+print(len(out),'notice entries from',len(used),'source packages,',len(encoded.encode()),'bytes')

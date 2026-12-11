@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {execFileSync} from 'node:child_process';
 const json=path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url)));
 
 test('Québec notice projection joins only five exact archive matches and adds no canonical findings',()=>{
@@ -13,6 +15,11 @@ test('Québec notice projection joins only five exact archive matches and adds n
  const a=d.notices.find(x=>x.noticeNumber==='20150752');
  assert.deepEqual(a.awards.map(x=>x.id),['20145749']);
  assert.deepEqual(a.awards[0].versions[0].amounts,[{field:'Award amount',cad:'115800.00'}]);
- for(const r of Object.values(d.sources))assert.ok(r.url.startsWith('https://www.donneesquebec.ca/recherche/dataset/'));
+ for(const r of Object.values(d.sources)){assert.ok(r.url.startsWith('https://www.donneesquebec.ca/recherche/dataset/'));assert.match(r.sha256,/^[a-f0-9]{64}$/);}
  assert.equal(json('public/data/release.json').claims.length,122);
+});
+
+test('pinned source receipts reproduce the runtime projection byte-for-byte',()=>{
+ const script=fileURLToPath(new URL('../lanes/g-j-quebec-stago-procurement-reader/project.py',import.meta.url));
+ assert.match(execFileSync(process.env.PYTHON??'python3',[script,'--check'],{encoding:'utf8'}),/69 notice entries from 39 source packages/);
 });
