@@ -1,0 +1,35 @@
+{
+  "currentOrDirectOwnershipFromCourtNotInferred": true,
+  "docket": {
+    "companyDescription": "HemoSonics LLC reported wholly owned under Stago International",
+    "directParentNotStated": true,
+    "filed": "2021-03-19",
+    "mainDocument": "https://www.supremecourt.gov/DocketPDF/20/20-853/172469/20210319162116867_No.%2020-583%20-%20HemoSonics%20Response%20in%20Support%20of%20Petition.pdf",
+    "number": "20-853",
+    "source": "https://www.supremecourt.gov/search.aspx?filename=/docket/docketfiles/html/public/20-853.html",
+    "sourcePhysicalPage": 3
+  },
+  "gazette": {
+    "cannotEstablishOwnershipOrder": true,
+    "entitiesNamedOnPetitionerSide": [
+      "HemoSonics LLC",
+      "Holding US POC, Inc.",
+      "Holding POC (France)",
+      "Stago International (France)",
+      "Holding Groupe Diagnostic (France)",
+      "Stago Healthcare SAS (France)"
+    ],
+    "number": "IPR2021-00293",
+    "publicationDate": "2021-02-16",
+    "requestedDate": "2020-12-14",
+    "source": "https://www.uspto.gov/web/offices/com/sol/og/2021/week07/TOC.htm"
+  },
+  "pins": {
+    "court-a.pdf": "92820b79aa621c5c64c2a8993923f61ed71878530f66a004b29b97e0ae4ce263",
+    "court-b.pdf": "92820b79aa621c5c64c2a8993923f61ed71878530f66a004b29b97e0ae4ce263",
+    "docket-a.html": "4593abd2c5c86fd0ebecba868035dfa62329958b8e8f8788ce932f0674de12f4",
+    "docket-b.html": "bb980bf44276959ead03098efcfea6dcb04da211d3a1cca62bb80c01f20fd0d5",
+    "gazette-a.html": "dbe7486810ddffb543bf3e2fa366ea798eb59ecfaf39ebac568d467a36967c91",
+    "gazette-b.html": "dbe7486810ddffb543bf3e2fa366ea798eb59ecfaf39ebac568d467a36967c91"
+  }
+}
