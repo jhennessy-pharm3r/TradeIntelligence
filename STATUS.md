@@ -2,6 +2,9 @@
 
 ## December 10–11 UTC — Current public demo and release queue
 
+- [Stago dRVV FDA listing and older-model crosswalk #721](docs/lanes/d-i-fda-drvv-listing-reader-release-2026-12-11.md) is verified live. The newer filing is distinct from the older identifiers that match across the U.S. and Taiwan sources.
+- [FDA non-registered importer reporting audit #720](docs/lanes/c03-fda-weekly-nonregistered-reporting-2026-12-11.md) is on main, source only. Seven checked FDA registration keys had no exact match in this file; the check does not establish whether imports occurred.
+- Older release queue: 13 open December 8 source PRs are already present or superseded on main. #499 is retained through #616. The Indian tribunal and Luxembourg commercial-reuse holds remain outside the demo.
 - [Federal Stago Canada procurement reader #718](docs/lanes/g-j-ca-federal-stago-contract-reader-release-2026-12-11.md) is verified live. Eight case cards keep contract revisions together and link separately to the existing 2017 analyzer award.
 - [Québec Stago procurement reader #715](docs/lanes/g-j-quebec-stago-procurement-release-2026-12-11.md) is verified live. It opens 69 original notice groups, keeps award and contract figures separate, and does not infer trade.
 - [Historical D-Di kit analyzer links #713](docs/lanes/d-i-ddi-kit-analyzer-lineage-release-2026-12-11.md) are verified live. The 1997 kit filing names two separately documented analyzer decisions.

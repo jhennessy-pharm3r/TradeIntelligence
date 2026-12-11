@@ -1,0 +1,8 @@
+# Stago dRVV FDA listing and older-model crosswalk: verified public demo release
+
+[PR #721](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/721) provides a scoped listing comparison from [source audit #719](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/719). K263879 lists Screen and Confirm on one filing with the complaint-file role. Three checked older K061805 NLM primary identifiers and models match the existing Taiwan snapshot. Neither the newer listing nor the older matches establish a new package identity, a current manufacturing/importer role or a shipment.
+
+- Runtime `20edda7294fe9ce0b53a46ec183f519eaf6ce433`; [exact main Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48724218443).
+- [Stage Pages](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48725592144), control `7d2bcda15cadb934fd5a81aec3a77cb1b5f229b4`, manifest `e73494f17c3b85dd0ae9e49dc875f02320403fdbbbbbdea34f7eb1ac51b594dc`; six exact runtime assets and four real map views.
+- [Public Pages and browser Atlas](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48726975663), control `163ef8ecd7e4ac3d872da72a8f3e1eba02d94295`; fresh HTTPS marker, root and six assets matched.
+- Independent checks passed 393 browser tests. Browser Back reopened the exact comparison and restored the prior link from both the older U.S. decision and the Taiwan snapshot at 320px and 1440px. One hundred and fifty-four regression scenes matched stage to live; six offline atlas views matched the prior release's geometry and pixels. The 122 findings and downloads are unchanged.
