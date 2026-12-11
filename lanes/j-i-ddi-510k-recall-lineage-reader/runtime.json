@@ -1,0 +1,18 @@
+{
+  "reference": "00515",
+  "primaryDi": "03607450005158",
+  "labelDecisionKeys": ["K141144", "K162227", "K964728"],
+  "recallDecisionKeys": {
+    "Z-0205-2026": ["K141144", "K162227", "K964728"],
+    "Z-1585-2026": ["K162227"]
+  },
+  "historicalDecision": {
+    "id": "K964728",
+    "deviceAsFiled": "STA-LIATEST D-DI TEST KIT",
+    "applicantAsFiled": "American Bioproducts Co.",
+    "date": "1997-06-26",
+    "decisionCode": "SESE",
+    "productCode": "DAP",
+    "source": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm?ID=K964728"
+  }
+}
