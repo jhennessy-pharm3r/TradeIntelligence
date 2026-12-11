@@ -1,7 +1,8 @@
 # Current status — 2026-12-03 commercial integration
 
-## December 10 UTC — Current public demo and release queue
+## December 10–11 UTC — Current public demo and release queue
 
+- [Illinois STAR Max supplies award #696](docs/lanes/j-i-uic-stago-star-max-release-2026-12-11.md) is verified live. The UIC notice is separate from nine Illinois System filing rows and does not record an analyzer purchase.
 - [Parker order and VA agreement comparison #694](docs/lanes/j-i-us-stago-federal-followon-release-2026-12-10.md) are verified live. The exact VA call remains separate from both reported parent values.
 - [Earlier Cook County Stago award #692](docs/lanes/j-i-cook-county-stago-2014-award-release-2026-12-10.md) is verified live. The approved correction stays separate from payment evidence; six shared checks are counted once.
 - [Lossless Atlas startup geometry #690](docs/lanes/m-atlas-lossless-startup-release-2026-12-10.md) is verified live. Initial JavaScript is 329,300 bytes smaller before compression; six map views are pixel-identical.
