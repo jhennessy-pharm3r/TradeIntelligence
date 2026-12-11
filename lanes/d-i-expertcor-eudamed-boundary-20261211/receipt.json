@@ -1,0 +1,20 @@
+{
+  "snapshotLastModifiedUtc": "2026-12-09T05:12:15Z",
+  "originalSha256": "b303edfdb542eacb197c8652a88601c2e2fab2c442c78580462dd5cf54d6a92b",
+  "compressedBytes": 1590955384,
+  "rowCount": 8156374,
+  "headerFields": 60,
+  "aliasScreen": "\\b(?:STAGO|DSRV|TCOAG|BIOCYTEX|HEMO\\s*SONICS|THROMBINOSCOPE)\\b",
+  "searchedExactValues": [
+    "00864608000226",
+    "01306",
+    "01494"
+  ],
+  "searchedBrandToken": "expertcor",
+  "wholeExtractFieldMatches": {
+    "model:01306": 2,
+    "reference:01306": 3,
+    "reference:01494": 1
+  },
+  "matchedUnderScreenedLabels": {}
+}
