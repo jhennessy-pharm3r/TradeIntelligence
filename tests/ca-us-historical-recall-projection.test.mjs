@@ -40,3 +40,19 @@ test('the supplemental cases retain two separate FDA quantity units and exact Ca
  assert.equal(more[1].fda[0].primaryDiAsPrinted,null);
  assert.equal(read('public/data/release.json').claims.length,122);
 });
+
+test('later FDA D-Di action shares the DI but no Canadian lots and keeps both expiries',()=>{
+ const x=read('lanes/j-i-ddi-fda-dated-lots-reader/runtime.json');
+ const earlier=read('lanes/j-i-ca-us-ddi-antixa-reader/runtime.json')[0];
+ assert.equal(x.id,'Z-1585-2026');
+ assert.equal(x.event,'98362');
+ assert.notEqual(x.event,earlier.fda[0].event);
+ assert.equal(x.di,earlier.fda[0].primaryDiAsPrinted);
+ assert.equal(x.reference,earlier.fda[0].reference);
+ assert.equal(new Set(x.lots.map(l=>l.id)).size,11);
+ assert.equal(x.lots.reduce((n,l)=>n+l.expiryAsPrinted.length,0),12);
+ assert.deepEqual(x.lots.find(l=>l.id==='273808').expiryAsPrinted,['2026-10-31','2026-12-31']);
+ assert.ok(x.lots.every(l=>!earlier.canada.sourceProductRows[0].lotTokensAsPrinted.includes(l.id)));
+ assert.equal(x.quantity.us+x.quantity.outsideUs,x.quantity.total);
+ assert.equal(read('public/data/release.json').claims.length,122);
+});
