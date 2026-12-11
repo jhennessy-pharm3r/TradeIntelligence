@@ -1,0 +1,102 @@
+{
+  "sourcePins": {
+    "article-a.xml": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13555124/fullTextXML",
+      "bytes": 155581,
+      "sha256": "ff430693294844efa8b5c1f8443907fba5e0c7d0e6d4b508e0f7f698137b059e"
+    },
+    "registry-a.json": {
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT05422157",
+      "bytes": 14767,
+      "sha256": "ded118e002b12f8cc699dfeff8dd06997c6b80c476ad8986eb9628fece2a2f5d"
+    }
+  },
+  "iberianArticle": {
+    "doi": "10.1111/ijlh.70168",
+    "pmcid": "PMC13555124",
+    "methodsLocator": "§2.1 Study Design",
+    "analyzerFamily": "ST Genesia",
+    "assayAsNamed": "STG-ThromboScreen",
+    "centers": [
+      {
+        "country": "ES",
+        "centerAsNamed": "Hospital Universitario Fundación Jiménez Díaz",
+        "locationAsNamed": "Madrid"
+      },
+      {
+        "country": "ES",
+        "centerAsNamed": "Clínica Universidad de Navarra",
+        "locationAsNamed": "Pamplona"
+      },
+      {
+        "country": "ES",
+        "centerAsNamed": "Hospital de la Santa Creu i Sant Pau",
+        "locationAsNamed": "Barcelona"
+      },
+      {
+        "country": "ES",
+        "centerAsNamed": "Hospital Sant Joan de Deu",
+        "locationAsNamed": "Barcelona"
+      },
+      {
+        "country": "ES",
+        "centerAsNamed": "Hospital Universitario de la Fe",
+        "locationAsNamed": "Valencia"
+      },
+      {
+        "country": "ES",
+        "centerAsNamed": "Hospital Santa Bárbara",
+        "locationAsNamed": "Soria"
+      },
+      {
+        "country": "ES",
+        "centerAsNamed": "Hospital General Universitario Doctor Balmis",
+        "locationAsNamed": "Alicante, Spain"
+      },
+      {
+        "country": "ES",
+        "centerAsNamed": "Hospital Universitario Central de Asturias",
+        "locationAsNamed": "Oviedo"
+      },
+      {
+        "country": "ES",
+        "centerAsNamed": "Hospital Universitario Príncipe de Asturias",
+        "locationAsNamed": "Alcalá de Henares"
+      },
+      {
+        "country": "PT",
+        "centerAsNamed": "Centro Hospitalar Universitário de São João"
+      },
+      {
+        "country": "PT",
+        "centerAsNamed": "Centro Hospitalar Vila Nova de Gaia/Espinho"
+      },
+      {
+        "country": "PT",
+        "centerAsNamed": "Centro Hospitalar Universitário de Coimbra"
+      }
+    ],
+    "reportedStudySupport": [
+      "study reagents",
+      "technical support"
+    ],
+    "licenseLocator": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "separateFrenchRegistry": {
+    "nctId": "NCT05422157",
+    "statusAsFiled": "COMPLETED",
+    "actualCompletionAsFiled": "2023-11-10",
+    "hasResultsAsFiled": false,
+    "listedSites": [
+      {
+        "facility": "CHU clermont-ferrand",
+        "city": "Clermont-Ferrand",
+        "country": "France"
+      }
+    ]
+  },
+  "mergedStudyIdentities": 0,
+  "newInstalledInstruments": 0,
+  "newProductVariantMatches": 0,
+  "newTradeObservations": 0
+}
