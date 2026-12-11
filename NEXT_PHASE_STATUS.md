@@ -2,6 +2,7 @@
 
 ## December 10–11 UTC — Current public demo and release queue
 
+- [Requena Stago hemostasis contract #704](docs/lanes/j-i-es-requena-stago-release-2026-12-11.md) is verified live. Its one lot, price and four-year term stay separate from the seven-lot tender and from actual performance.
 - [Ontinyent Stago coagulation contract #702](docs/lanes/j-i-es-ontinyent-stago-release-2026-12-11.md) is verified live. One lot links to its award, formalization and signed contract; the two planned starts remain separate.
 - [Ector County and Windom Stago records #700](docs/lanes/j-i-ector-windom-stago-release-2026-12-11.md) are verified live. Two separate historical cases link to five publisher documents without counting repeated Windom filings as additional purchases.
 - [Federal agreement activity #698](docs/lanes/j-i-stago-bpa-child-activity-release-2026-12-11.md) is verified live. The existing VA call is linked once, and the separate agreement shows only the source’s dated empty order result.
