@@ -2,6 +2,7 @@
 
 ## December 10–11 UTC — Current public demo and release queue
 
+- [Separate FDA D-Di recall dates and lots #708](docs/lanes/j-i-ddi-fda-dated-lots-release-2026-12-11.md) are verified live. Shared REF 00515 does not join the later FDA case to the two earlier Canadian lots.
 - [Canada–U.S. D-Di and historical Anti-Xa recalls #706](docs/lanes/j-i-ca-us-ddi-antixa-release-2026-12-11.md) are verified live. Two separate evidence cases show three exact lot pairs and retain FDA-only quantities.
 - [Requena Stago hemostasis contract #704](docs/lanes/j-i-es-requena-stago-release-2026-12-11.md) is verified live. Its one lot, price and four-year term stay separate from the seven-lot tender and from actual performance.
 - [Ontinyent Stago coagulation contract #702](docs/lanes/j-i-es-ontinyent-stago-release-2026-12-11.md) is verified live. One lot links to its award, formalization and signed contract; the two planned starts remain separate.

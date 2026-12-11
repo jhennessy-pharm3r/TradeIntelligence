@@ -27,6 +27,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 [BioCytex insert-page audit #616](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/616) is retained on main (ad065cac, [Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48254160787)). Fifteen original fingerprints and 117 candidate page locators passed offline replay. No product, material composition or regulatory claim was admitted to the demo.
 
+[Separate FDA D-Di recall dates and lots #708](docs/lanes/j-i-ddi-fda-dated-lots-release-2026-12-11.md) are verified live. Shared REF 00515 does not join the later FDA case to the two earlier Canadian lots.
+
 [Canada–U.S. D-Di and historical Anti-Xa recalls #706](docs/lanes/j-i-ca-us-ddi-antixa-release-2026-12-11.md) are verified live. Two separate evidence cases show three exact lot pairs and retain FDA-only quantities.
 
 [Requena Stago hemostasis contract #704](docs/lanes/j-i-es-requena-stago-release-2026-12-11.md) is verified live. Its one lot, price and four-year term stay separate from the seven-lot tender and from actual performance.

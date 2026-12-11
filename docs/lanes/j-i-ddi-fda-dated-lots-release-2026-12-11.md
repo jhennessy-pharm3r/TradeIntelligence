@@ -1,0 +1,8 @@
+# Separate FDA D-Di recall dates and lots: verified public demo release
+
+[PR #708](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/708) adds a separate FDA case to the exact historical recall reader, using [source audit #707](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/707). The shared FDA device ID is not a shared-lot claim. The UDI rows give 11 distinct lot values; a separate FDA list gives 12. Entry 7 prints 273808 in the UDI row but 273995 in the list, so its expiry is not assigned across fields. Neither FDA field matches a lot in Canadian RA-78085. FDA quantities remain separate, including the published U.S./outside-U.S. breakdown, not a Canada allocation.
+
+- Runtime `c426773147dd55d5f5d72e8435beb4f5f4e711d7`; [exact main Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48701401426).
+- [Stage Pages](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48702802843), control `08bc99cd92e2e24f2d4c9dac4bf0ea7bdde22981`, manifest `dd464af045ab26b09e0ae04a49228ffcd7df2ccff4627007c2f6c2e1085f87de`; six exact runtime assets and four real map views.
+- [Public Pages and browser Atlas](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48703614404), control `e7ded875c439736e50f27f38648391d9a1717aa9`; fresh HTTPS marker, root and six assets matched.
+- Independent exact keyboard routes and source links matched on mobile and desktop. One hundred and eighteen regression scenes matched stage to live; six offline atlas views matched the prior release's geometry and pixels. The 122 findings and downloads are unchanged.
