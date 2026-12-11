@@ -1,0 +1,1914 @@
+{
+  "catalogueUrl": "https://open.canada.ca/data/en/dataset/4fe645a1-ffcd-40c1-9385-2c771be956a4",
+  "catalogueSha256": "6c70217cc0e13c737ab392fdeac5bae1e75df79707ebc9c51240aea5bf3bb42d",
+  "licence": "Open Government Licence - Canada",
+  "licenceUrl": "https://open.canada.ca/en/open-government-licence-canada",
+  "scope": "CanadaBuys complete June 2023-onward contract history and 19 fiscal packages from January 2009 onward; the combined pre-June-2023 archive exceeds bounded download. No claim of whole federal spending or equivalence to the combined archival file.",
+  "supportingSource": {
+    "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/ba2/ac-cb/co-ch/soutien-support-eng.html",
+    "sha256": "222a551cb658e9b7f0fd4eced7f45306fb0544931ad8ab153e32637835b424f2",
+    "bytes": 18994,
+    "capturesMatched": 2
+  },
+  "sources": [
+    {
+      "resourceId": "c2b7c21c-f643-4ad7-a9eb-f8b8372b5d78",
+      "resourceName": "All CanadaBuys contract history, 2023-06-01 onwards",
+      "publisherModified": "2026-11-28T00:00:00",
+      "url": "https://canadabuys.canada.ca/opendata/pub/contractHistoryComplete-contratsOctroyesComplet.csv",
+      "sha256": "094160dd171309908bbd67e91d20cebe29c6e474bf47db20fb4a327eedd3eef4",
+      "bytes": 65455437,
+      "capturesMatched": 2,
+      "dataRows": 24632,
+      "widthMismatch": 0,
+      "held": [],
+      "supplierSpellings": {
+        "Stago Canada Ltd": 3
+      }
+    },
+    {
+      "resourceId": "b9b3221e-57db-4f16-94d9-e99178457cbf",
+      "resourceName": "Contract history, 2009-2010",
+      "publisherModified": "2026-11-28T00:00:00",
+      "url": "https://canadabuys.canada.ca/opendata/pub/2009-2010-contractHistory-contratsOctroyes.csv",
+      "sha256": "d990da0b6d118a2e40089489fe317f3876c7f759a8f93695a0188ee8aaa24980",
+      "bytes": 113350216,
+      "capturesMatched": 2,
+      "dataRows": 69168,
+      "widthMismatch": 0,
+      "held": [],
+      "supplierSpellings": {}
+    },
+    {
+      "resourceId": "3be43ddd-e696-436c-b4d0-d4b12cac2343",
+      "resourceName": "Contract history, 2009-Jan to Mar",
+      "publisherModified": "2026-11-28T00:00:00",
+      "url": "https://canadabuys.canada.ca/opendata/pub/2009-jan-Mar-contractHistory-contratsOctroyes.csv",
+      "sha256": "92f08a905d19f09d4bc2b44536a6893a102443abd3e743d4bb28ffd74bb1da50",
+      "bytes": 38251527,
+      "capturesMatched": 2,
+      "dataRows": 24143,
+      "widthMismatch": 0,
+      "held": [],
+      "supplierSpellings": {}
+    },
+    {
+      "resourceId": "250ed961-7dd0-44d1-aa37-319988582a25",
+      "resourceName": "Contract history, 2010-2011",
+      "publisherModified": "2026-11-28T00:00:00",
+      "url": "https://canadabuys.canada.ca/opendata/pub/2010-2011-contractHistory-contratsOctroyes.csv",
+      "sha256": "28c27bd6534b602c81f4d5f0ba89d33fff6c73086fdc12096f0112e238dc8d20",
+      "bytes": 97960411,
+      "capturesMatched": 2,
+      "dataRows": 59335,
+      "widthMismatch": 0,
+      "held": [],
+      "supplierSpellings": {}
+    },
+    {
+      "resourceId": "33d8f53a-0c62-4661-a57f-f6d48f221756",
+      "resourceName": "Contract history, 2011-2012",
+      "publisherModified": "2026-11-28T00:00:00",
+      "url": "https://canadabuys.canada.ca/opendata/pub/2011-2012-contractHistory-contratsOctroyes.csv",
+      "sha256": "0ea91ad617393d384b98095d3bfdd42547fc0aba29d98598c7566aa6cb73f9d6",
+      "bytes": 86791953,
+      "capturesMatched": 2,
+      "dataRows": 52402,
+      "widthMismatch": 0,
+      "held": [],
+      "supplierSpellings": {
+        "STAGO CANADA LTD./STAGO CANADA LTÉE": 1,
+        "STAGO CANADA LTD/STAGO CANADA LTD": 1
+      }
+    },
+    {
+      "resourceId": "ad8621f6-2854-4483-820b-e1e4f2903e8b",
+      "resourceName": "Contract history, 2012-2013",
+      "publisherModified": "2026-11-28T00:00:00",
+      "url": "https://canadabuys.canada.ca/opendata/pub/2012-2013-contractHistory-contratsOctroyes.csv",
+      "sha256": "01420a9e665b9a09de8b25dc376efdcba2c37f918b9008e8564a3aed02f30805",
+      "bytes": 67281037,
+      "capturesMatched": 2,
+      "dataRows": 39304,
+      "widthMismatch": 0,
+      "held": [],
+      "supplierSpellings": {}
+    },
+    {
+      "resourceId": "aba45c45-d9ff-4f5c-a455-4a822f46e4df",
+      "resourceName": "Contract history, 2013-2014",
+      "publisherModified": "2026-11-28T00:00:00",
+      "url": "https://canadabuys.canada.ca/opendata/pub/2013-2014-contractHistory-contratsOctroyes.csv",
+      "sha256": "07d978ea2a15f44c628cd9168f5ef41b1ffcebdec60ae2ff1a0916e6c64b242e",
+      "bytes": 56836869,
+      "capturesMatched": 2,
+      "dataRows": 32482,
+      "widthMismatch": 0,
+      "held": [],
+      "supplierSpellings": {}
+    },
+    {
+      "resourceId": "52591856-b476-4883-8753-1842fadc4d61",
+      "resourceName": "Contract history, 2014-2015",
+      "publisherModified": "2026-11-28T00:00:00",
+      "url": "https://canadabuys.canada.ca/opendata/pub/2014-2015-contractHistory-contratsOctroyes.csv",
+      "sha256": "ebce17a0b5b0571acb8a370e8dcd8bc12db79ffa3b0f664720307209b6462eb4",
+      "bytes": 49071392,
+      "capturesMatched": 2,
+      "dataRows": 28153,
+      "widthMismatch": 0,
+      "held": [],
+      "supplierSpellings": {}
+    },
+    {
+      "resourceId": "17eb0535-37dd-4a87-ae1b-947ef124a0a6",
+      "resourceName": "Contract history, 2015-2016",
+      "publisherModified": "2026-11-28T00:00:00",
+      "url": "https://canadabuys.canada.ca/opendata/pub/2015-2016-contractHistory-contratsOctroyes.csv",
+      "sha256": "ffba4e3b02ac93d81f7ec86ea90c207c0b44eeb71eb330fc8ffcc072a74c363d",
+      "bytes": 54904515,
+      "capturesMatched": 2,
+      "dataRows": 31840,
+      "widthMismatch": 0,
+      "held": [],
+      "supplierSpellings": {}
+    },
+    {
+      "resourceId": "18a05f41-6388-4d7f-a8d0-e5b031af4d4e",
+      "resourceName": "Contract history, 2016-2017",
+      "publisherModified": "2026-11-28T00:00:00",
+      "url": "https://canadabuys.canada.ca/opendata/pub/2016-2017-contractHistory-contratsOctroyes.csv",
+      "sha256": "f1ff233116089224058d8753fb57214c7090b65456441adda88cc5954a4d714a",
+      "bytes": 50059358,
+      "capturesMatched": 2,
+      "dataRows": 28122,
+      "widthMismatch": 0,
+      "held": [],
+      "supplierSpellings": {}
+    },
+    {
+      "resourceId": "61bd2956-9a7f-4e8e-bc21-ba2e5a16c758",
+      "resourceName": "Contract history, 2017-2018",
+      "publisherModified": "2026-11-28T00:00:00",
+      "url": "https://canadabuys.canada.ca/opendata/pub/2017-2018-contractHistory-contratsOctroyes.csv",
+      "sha256": "8d91d5ea54183e6836fe7d0c70f6d3f8aeeee9307366199601a5127610e48a73",
+      "bytes": 47109160,
+      "capturesMatched": 2,
+      "dataRows": 25935,
+      "widthMismatch": 0,
+      "held": [],
+      "supplierSpellings": {
+        "STAGO CANADA LTD./STAGO CANADA LTÉE": 6,
+        "STAGO CANADA LTD/STAGO CANADA LTD": 6
+      }
+    },
+    {
+      "resourceId": "69fc36fe-8b52-4191-b394-71d33e58a6d7",
+      "resourceName": "Contract history, 2018-2019",
+      "publisherModified": "2026-11-28T00:00:00",
+      "url": "https://canadabuys.canada.ca/opendata/pub/2018-2019-contractHistory-contratsOctroyes.csv",
+      "sha256": "00fc017702a3f5a6fe4dc201d6e096fa812c8956dc30f409996bbf7e5414b494",
+      "bytes": 43824452,
+      "capturesMatched": 2,
+      "dataRows": 24406,
+      "widthMismatch": 0,
+      "held": [],
+      "supplierSpellings": {
+        "STAGO CANADA LTD./STAGO CANADA LTÉE": 10,
+        "STAGO CANADA LTD/STAGO CANADA LTD": 10,
+        "Stago Canada Ltd": 2
+      }
+    },
+    {
+      "resourceId": "9c6a767f-80a4-4f16-a32f-233f60f1d373",
+      "resourceName": "Contract history, 2019-2020",
+      "publisherModified": "2026-11-28T00:00:00",
+      "url": "https://canadabuys.canada.ca/opendata/pub/2019-2020-contractHistory-contratsOctroyes.csv",
+      "sha256": "142f70f8c63f24f073eda630cadc2e48dd0626b96bd2675ec4634d205879afbb",
+      "bytes": 41564504,
+      "capturesMatched": 2,
+      "dataRows": 22888,
+      "widthMismatch": 0,
+      "held": [],
+      "supplierSpellings": {
+        "STAGO CANADA LTD./STAGO CANADA LTÉE": 3,
+        "STAGO CANADA LTD/STAGO CANADA LTD": 3,
+        "Stago Canada Ltd": 1
+      }
+    },
+    {
+      "resourceId": "e801d617-497e-4a18-b6ce-85e7c81eb471",
+      "resourceName": "Contract history, 2020-2021",
+      "publisherModified": "2026-11-28T00:00:00",
+      "url": "https://canadabuys.canada.ca/opendata/pub/2020-2021-contractHistory-contratsOctroyes.csv",
+      "sha256": "c6e0969a513ef08d9b99036ee62fd662f93981fc53f3de6fcffddf5fc3c6f9ee",
+      "bytes": 32488527,
+      "capturesMatched": 2,
+      "dataRows": 18941,
+      "widthMismatch": 0,
+      "held": [],
+      "supplierSpellings": {
+        "STAGO CANADA LTD./STAGO CANADA LTÉE": 5,
+        "STAGO CANADA LTD/STAGO CANADA LTD": 5
+      }
+    },
+    {
+      "resourceId": "35b12f30-15b2-4f8d-86db-108810aac041",
+      "resourceName": "Contract history, 2021-2022",
+      "publisherModified": "2026-11-28T00:00:00",
+      "url": "https://canadabuys.canada.ca/opendata/pub/2021-2022-contractHistory-contratsOctroyes.csv",
+      "sha256": "8ed71aec6ffefe65da8cc6a292902d588b047e81c5ecfced153dcfd26aefc49a",
+      "bytes": 28522990,
+      "capturesMatched": 2,
+      "dataRows": 16711,
+      "widthMismatch": 0,
+      "held": [],
+      "supplierSpellings": {}
+    },
+    {
+      "resourceId": "84f707bc-bba8-4e07-b3e5-277ec9d62e87",
+      "resourceName": "Contract history, 2022-2023",
+      "publisherModified": "2026-11-28T00:00:00",
+      "url": "https://canadabuys.canada.ca/opendata/pub/2022-2023-contractHistory-contratsOctroyes.csv",
+      "sha256": "b726a05500465dca1af2ef29639239e761cb0e05eaf302ab48a8ce6cae5cb720",
+      "bytes": 23089373,
+      "capturesMatched": 2,
+      "dataRows": 11211,
+      "widthMismatch": 0,
+      "held": [],
+      "supplierSpellings": {}
+    },
+    {
+      "resourceId": "a8c45848-0e2d-42ae-9913-b619dd85cef3",
+      "resourceName": "Contract history, 2023-2024",
+      "publisherModified": "2026-11-28T00:00:00",
+      "url": "https://canadabuys.canada.ca/opendata/pub/2023-2024-contractHistory-contratsOctroyes.csv",
+      "sha256": "eb6dc0f38d29598312914dca899d53d0c770692c6ae862a2069c77b12b44e3ff",
+      "bytes": 26140066,
+      "capturesMatched": 2,
+      "dataRows": 10279,
+      "widthMismatch": 0,
+      "held": [],
+      "supplierSpellings": {}
+    },
+    {
+      "resourceId": "78424f23-0f04-4a44-ab1d-043fb810dbb5",
+      "resourceName": "Contract history, 2024-2025",
+      "publisherModified": "2026-11-28T00:00:00",
+      "url": "https://canadabuys.canada.ca/opendata/pub/2024-2025-contractHistory-contratsOctroyes.csv",
+      "sha256": "fccc2ef5d5ccea08e5396dbabf3325be341b090abe00fa82f666fe1d0078d7c8",
+      "bytes": 19158981,
+      "capturesMatched": 2,
+      "dataRows": 7046,
+      "widthMismatch": 0,
+      "held": [],
+      "supplierSpellings": {}
+    },
+    {
+      "resourceId": "99833375-1d5a-401f-beaf-2cb76019e19d",
+      "resourceName": "Contact History, 2025-2026",
+      "publisherModified": "2026-11-28T00:00:00",
+      "url": "https://canadabuys.canada.ca/opendata/pub/2025-2026-contractHistory-contratsOctroyes.csv",
+      "sha256": "a2dfb63f5b87f7e6f5ddc32e4e5c3afe1514396c995730015560b9169f0136af",
+      "bytes": 15693725,
+      "capturesMatched": 2,
+      "dataRows": 5863,
+      "widthMismatch": 0,
+      "held": [],
+      "supplierSpellings": {
+        "Stago Canada Ltd": 2
+      }
+    },
+    {
+      "resourceId": "b515f3ce-59a9-4ff8-91be-74799da7126c",
+      "resourceName": "Contract history, 2026-2027",
+      "publisherModified": "2026-11-28T00:00:00",
+      "url": "https://canadabuys.canada.ca/opendata/pub/2026-2027-contractHistory-contratsOctroyes.csv",
+      "sha256": "510cfc57016dea71bce89a14a58080b0ae78a270b6e96f4b266befd55b0dd0be",
+      "bytes": 7893362,
+      "capturesMatched": 2,
+      "dataRows": 2905,
+      "widthMismatch": 0,
+      "held": [],
+      "supplierSpellings": {
+        "Stago Canada Ltd": 1
+      }
+    }
+  ],
+  "legacyAggregateHold": {
+    "resourceId": "27a6e551-6127-4740-990e-04f7b597d327",
+    "url": "https://canadabuys.canada.ca/opendata/pub/2009-2023-contractHistoryHistorical-contratsOctroyesHistorique.csv",
+    "reportedBytes": 834467077,
+    "method": "not screened as a combined package; separately screen all listed fiscal resources"
+  },
+  "matchedCsvObservations": 34,
+  "distinctCsvContractRevisionKeys": 31,
+  "distinctCsvContracts": 9,
+  "csvKeysPresentInMultiplePackages": 3,
+  "contractHistoryPages": [
+    {
+      "baseContract": "W6369-19A026/001/PV",
+      "amendment": "000",
+      "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+      "awardDate": "2018-11-05",
+      "amendmentDate": null,
+      "expiryDate": "2023-11-06",
+      "recordAmount": "CAD 0.00",
+      "reportedTotal": "CAD 0.00",
+      "recordNodeId": "839519",
+      "printedHeading": "STAGO CANADA LTD/STAGO CANADA LTD (W6369-19A026/001/PV~000)",
+      "locators": {
+        "record": "Contract number, Contract value, Contract award date, Expiry date and Amendment date header fields",
+        "reportedTotal": "Contract details > Total value of contract when separately supplied"
+      },
+      "source": {
+        "url": "https://canadabuys.canada.ca/en/tender-opportunities/contract-history/w6369-19a026/001/pv-000",
+        "sha256": "65b89345f463fcff187c7609047a536ebbab6acdabce1d8aa1fd6c1b3ad7dfea",
+        "bytes": 69984,
+        "capturesMatched": 2
+      }
+    },
+    {
+      "baseContract": "W6369-19A026/001/PV",
+      "amendment": "001",
+      "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+      "awardDate": "2018-11-05",
+      "amendmentDate": "2018-11-07",
+      "expiryDate": "2022-11-06",
+      "recordAmount": "CAD 0.00",
+      "reportedTotal": "CAD 0.00",
+      "recordNodeId": "839753",
+      "printedHeading": "STAGO CANADA LTD/STAGO CANADA LTD (W6369-19A026/001/PV~001)",
+      "locators": {
+        "record": "Contract number, Contract value, Contract award date, Expiry date and Amendment date header fields",
+        "reportedTotal": "Contract details > Total value of contract when separately supplied"
+      },
+      "source": {
+        "url": "https://canadabuys.canada.ca/en/tender-opportunities/contract-history/w6369-19a026/001/pv-001",
+        "sha256": "4f7a0c49685179760e47e2c0b2b7b7472d3f131d379cde30642d47f2f2e5630a",
+        "bytes": 70429,
+        "capturesMatched": 2
+      }
+    },
+    {
+      "baseContract": "W6369-19A026/001/PV",
+      "amendment": "002",
+      "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+      "awardDate": "2018-11-05",
+      "amendmentDate": "2018-11-28",
+      "expiryDate": "2023-11-06",
+      "recordAmount": "CAD 0.00",
+      "reportedTotal": "CAD 0.00",
+      "recordNodeId": "841101",
+      "printedHeading": "STAGO CANADA LTD/STAGO CANADA LTD (W6369-19A026/001/PV~002)",
+      "locators": {
+        "record": "Contract number, Contract value, Contract award date, Expiry date and Amendment date header fields",
+        "reportedTotal": "Contract details > Total value of contract when separately supplied"
+      },
+      "source": {
+        "url": "https://canadabuys.canada.ca/en/tender-opportunities/contract-history/w6369-19a026/001/pv-002",
+        "sha256": "6338a4c96b4854d4d0a9c0bdfbb9c47c6854436e3f1f647282ed896fc007d965",
+        "bytes": 70429,
+        "capturesMatched": 2
+      }
+    },
+    {
+      "baseContract": "W6369-19A026/001/PV",
+      "amendment": "003",
+      "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+      "awardDate": "2018-11-05",
+      "amendmentDate": "2019-03-13",
+      "expiryDate": "2023-11-06",
+      "recordAmount": "CAD 0.00",
+      "reportedTotal": "CAD 0.00",
+      "recordNodeId": "849378",
+      "printedHeading": "STAGO CANADA LTD/STAGO CANADA LTD (W6369-19A026/001/PV~003)",
+      "locators": {
+        "record": "Contract number, Contract value, Contract award date, Expiry date and Amendment date header fields",
+        "reportedTotal": "Contract details > Total value of contract when separately supplied"
+      },
+      "source": {
+        "url": "https://canadabuys.canada.ca/en/tender-opportunities/contract-history/w6369-19a026/001/pv-003",
+        "sha256": "813d720c1483f7778e249b812c861c6250a3e44dbb8cf770ec8df4239c616e67",
+        "bytes": 70429,
+        "capturesMatched": 2
+      }
+    },
+    {
+      "baseContract": "W6369-19A026/001/PV",
+      "amendment": "004",
+      "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+      "awardDate": "2018-11-05",
+      "amendmentDate": "2019-06-25",
+      "expiryDate": "2023-11-06",
+      "recordAmount": "CAD 0.00",
+      "reportedTotal": "CAD 0.00",
+      "recordNodeId": "857461",
+      "printedHeading": "STAGO CANADA LTD/STAGO CANADA LTD (W6369-19A026/001/PV~004)",
+      "locators": {
+        "record": "Contract number, Contract value, Contract award date, Expiry date and Amendment date header fields",
+        "reportedTotal": "Contract details > Total value of contract when separately supplied"
+      },
+      "source": {
+        "url": "https://canadabuys.canada.ca/en/tender-opportunities/contract-history/w6369-19a026/001/pv-004",
+        "sha256": "9ad69db6d1472c08b6c291e2927e31508bfccc2ae0507c4234db063a75c32f13",
+        "bytes": 70429,
+        "capturesMatched": 2
+      }
+    },
+    {
+      "baseContract": "W6369-19A026/001/PV",
+      "amendment": "005",
+      "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+      "awardDate": "2018-11-05",
+      "amendmentDate": "2020-02-27",
+      "expiryDate": "2023-11-06",
+      "recordAmount": "CAD 0.00",
+      "reportedTotal": "CAD 0.00",
+      "recordNodeId": "872931",
+      "printedHeading": "STAGO CANADA LTD/STAGO CANADA LTD (W6369-19A026/001/PV~005)",
+      "locators": {
+        "record": "Contract number, Contract value, Contract award date, Expiry date and Amendment date header fields",
+        "reportedTotal": "Contract details > Total value of contract when separately supplied"
+      },
+      "source": {
+        "url": "https://canadabuys.canada.ca/en/tender-opportunities/contract-history/w6369-19a026/001/pv-005",
+        "sha256": "f9dd0a70c326934a4cabaf9b0343b017079ffb17421052f4e47c1b9f3c67279b",
+        "bytes": 70429,
+        "capturesMatched": 2
+      }
+    },
+    {
+      "baseContract": "W6369-19A026/001/PV",
+      "amendment": "006",
+      "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+      "awardDate": "2018-11-05",
+      "amendmentDate": "2021-04-15",
+      "expiryDate": "2023-11-06",
+      "recordAmount": "CAD 0.00",
+      "reportedTotal": "CAD 0.00",
+      "recordNodeId": "901301",
+      "printedHeading": "STAGO CANADA LTD/STAGO CANADA LTD (W6369-19A026/001/PV~006)",
+      "locators": {
+        "record": "Contract number, Contract value, Contract award date, Expiry date and Amendment date header fields",
+        "reportedTotal": "Contract details > Total value of contract when separately supplied"
+      },
+      "source": {
+        "url": "https://canadabuys.canada.ca/en/tender-opportunities/contract-history/w6369-19a026/001/pv-006",
+        "sha256": "d3b5ff6b88ef135c5f6dc8efc97f9baad3ca0e5f41a34f4908c7fbe87b8fa660",
+        "bytes": 70429,
+        "capturesMatched": 2
+      }
+    },
+    {
+      "baseContract": "W6369-19A026/001/PV",
+      "amendment": "007",
+      "supplier": "Stago Canada Ltd",
+      "awardDate": "2018-11-05",
+      "amendmentDate": "2023-05-25",
+      "expiryDate": "2023-11-06",
+      "recordAmount": "CAD 0.00",
+      "reportedTotal": "CAD 0.00",
+      "recordNodeId": "1427679",
+      "printedHeading": "Amend 006 - NISO consumable products for Coagulation Analyzer - W6369-19A026-001-PV",
+      "locators": {
+        "record": "Contract number, Contract value, Contract award date, Expiry date and Amendment date header fields",
+        "reportedTotal": "Contract details > Total value of contract when separately supplied"
+      },
+      "source": {
+        "url": "https://canadabuys.canada.ca/en/tender-opportunities/contract-history/w6369-19a026/001/pv-007",
+        "sha256": "93feed898ca88ce14b8d6d0576fb9c58d564e6c75bb82ae3e10d1a7f2c0e21d9",
+        "bytes": 85945,
+        "capturesMatched": 2
+      }
+    },
+    {
+      "baseContract": "W6369-19A026/001/PV",
+      "amendment": "008",
+      "supplier": "Stago Canada Ltd",
+      "awardDate": "2018-11-05",
+      "amendmentDate": "2024-11-06",
+      "expiryDate": "2024-11-06",
+      "recordAmount": "CAD 0.00",
+      "reportedTotal": "CAD 0.00",
+      "recordNodeId": "1432094",
+      "printedHeading": "Amend 007 - NISO consumable products for Coagulation Analyzer - W6369-19A026-001-PV",
+      "locators": {
+        "record": "Contract number, Contract value, Contract award date, Expiry date and Amendment date header fields",
+        "reportedTotal": "Contract details > Total value of contract when separately supplied"
+      },
+      "source": {
+        "url": "https://canadabuys.canada.ca/en/tender-opportunities/contract-history/w6369-19a026/001/pv-008",
+        "sha256": "216d7d6ef03034eb8775dc62dfba4ea44d95b0dbe11594ce6bb4fa07cb2d3eaf",
+        "bytes": 85077,
+        "capturesMatched": 2
+      }
+    },
+    {
+      "baseContract": "W7702-206189/001/CAL",
+      "amendment": "000",
+      "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+      "awardDate": "2019-08-27",
+      "amendmentDate": null,
+      "expiryDate": "2020-03-31",
+      "recordAmount": "CAD 9,240.00",
+      "reportedTotal": "CAD 36,960.00",
+      "recordNodeId": "861388",
+      "printedHeading": "STAGO CANADA LTD/STAGO CANADA LTD (W7702-206189/001/CAL~000)",
+      "locators": {
+        "record": "Contract number, Contract value, Contract award date, Expiry date and Amendment date header fields",
+        "reportedTotal": "Contract details > Total value of contract when separately supplied"
+      },
+      "source": {
+        "url": "https://canadabuys.canada.ca/en/tender-opportunities/contract-history/w7702-206189/001/cal-000",
+        "sha256": "4b64cffeb98e74cd9f52078d2c2e3a2a18ea2666cd84b4274f6d8720a2f0c69c",
+        "bytes": 63090,
+        "capturesMatched": 2
+      }
+    },
+    {
+      "baseContract": "W7702-206189/001/CAL",
+      "amendment": "001",
+      "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+      "awardDate": "2019-08-27",
+      "amendmentDate": "2020-03-16",
+      "expiryDate": "2021-03-31",
+      "recordAmount": "CAD 9,240.00",
+      "reportedTotal": "CAD 36,960.00",
+      "recordNodeId": "874340",
+      "printedHeading": "STAGO CANADA LTD/STAGO CANADA LTD (W7702-206189/001/CAL~001)",
+      "locators": {
+        "record": "Contract number, Contract value, Contract award date, Expiry date and Amendment date header fields",
+        "reportedTotal": "Contract details > Total value of contract when separately supplied"
+      },
+      "source": {
+        "url": "https://canadabuys.canada.ca/en/tender-opportunities/contract-history/w7702-206189/001/cal-001",
+        "sha256": "8c49b70d6496dc7575350861da181aeb2fa4bdc698ee22bccb6f5ef2b162769b",
+        "bytes": 63535,
+        "capturesMatched": 2
+      }
+    },
+    {
+      "baseContract": "W7702-206189/001/CAL",
+      "amendment": "002",
+      "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+      "awardDate": "2019-08-27",
+      "amendmentDate": "2021-03-03",
+      "expiryDate": "2023-03-31",
+      "recordAmount": "CAD 18,480.00",
+      "reportedTotal": "CAD 36,960.00",
+      "recordNodeId": "897324",
+      "printedHeading": "STAGO CANADA LTD/STAGO CANADA LTD (W7702-206189/001/CAL~002)",
+      "locators": {
+        "record": "Contract number, Contract value, Contract award date, Expiry date and Amendment date header fields",
+        "reportedTotal": "Contract details > Total value of contract when separately supplied"
+      },
+      "source": {
+        "url": "https://canadabuys.canada.ca/en/tender-opportunities/contract-history/w7702-206189/001/cal-002",
+        "sha256": "78b672f1e10617f57e4fbbc59f5c3825f39c6db965a0bdf77b68d78ef7747c3d",
+        "bytes": 63537,
+        "capturesMatched": 2
+      }
+    },
+    {
+      "baseContract": "W7702-206189/001/CAL",
+      "amendment": "003",
+      "supplier": "Stago Canada Ltd",
+      "awardDate": "2019-08-27",
+      "amendmentDate": "2023-03-20",
+      "expiryDate": "2024-03-31",
+      "recordAmount": "CAD 18,480.00",
+      "reportedTotal": "CAD 36,960.00",
+      "recordNodeId": "1417284",
+      "printedHeading": "W7702-206189 - Laboratory Equipment and Supplies - Repair",
+      "locators": {
+        "record": "Contract number, Contract value, Contract award date, Expiry date and Amendment date header fields",
+        "reportedTotal": "Contract details > Total value of contract when separately supplied"
+      },
+      "source": {
+        "url": "https://canadabuys.canada.ca/en/tender-opportunities/contract-history/w7702-206189/001/cal-003",
+        "sha256": "62efbc1706a5223d375f4e4ed49e0ff68ae1b9a453b4bcf767f9adc497ce7895",
+        "bytes": 74226,
+        "capturesMatched": 2
+      }
+    }
+  ],
+  "linkedAwardNotices": [
+    {
+      "baseContract": "W6369-19A026/001/PV",
+      "title": "Amend 007 - NISO consumable products for Coagulation Analyzer - W6369-19A026-001-PV",
+      "source": {
+        "url": "https://canadabuys.canada.ca/en/tender-opportunities/award-notice/w6369-19a026/001/pv",
+        "sha256": "8de12d78f454c602db88ef9a38738b658d723b89d3af2d5ff0220149ba21a072",
+        "bytes": 67269,
+        "capturesMatched": 2
+      },
+      "locator": "Award notice heading and Contract number"
+    },
+    {
+      "baseContract": "W7702-206189/001/CAL",
+      "title": "W7702-206189 - Laboratory Equipment and Supplies - Repair",
+      "source": {
+        "url": "https://canadabuys.canada.ca/en/tender-opportunities/award-notice/w7702-206189001cal",
+        "sha256": "e98f21505b390b35c52b593c27de3dcb2c15353dae5fdbe48b1866b121dfe830",
+        "bytes": 60078,
+        "capturesMatched": 2
+      },
+      "locator": "Award notice heading and Contract number"
+    }
+  ],
+  "targetCrosswalk": [
+    {
+      "baseContract": "W6369-19A026/001/PV",
+      "amendment": "000",
+      "htmlNodeId": "839519",
+      "csvWitnesses": [
+        {
+          "resourceId": "69fc36fe-8b52-4191-b394-71d33e58a6d7",
+          "rowOrdinal": 3406,
+          "differentReportedFields": {}
+        }
+      ]
+    },
+    {
+      "baseContract": "W6369-19A026/001/PV",
+      "amendment": "001",
+      "htmlNodeId": "839753",
+      "csvWitnesses": [
+        {
+          "resourceId": "69fc36fe-8b52-4191-b394-71d33e58a6d7",
+          "rowOrdinal": 10729,
+          "differentReportedFields": {}
+        }
+      ]
+    },
+    {
+      "baseContract": "W6369-19A026/001/PV",
+      "amendment": "002",
+      "htmlNodeId": "841101",
+      "csvWitnesses": [
+        {
+          "resourceId": "69fc36fe-8b52-4191-b394-71d33e58a6d7",
+          "rowOrdinal": 11056,
+          "differentReportedFields": {}
+        }
+      ]
+    },
+    {
+      "baseContract": "W6369-19A026/001/PV",
+      "amendment": "003",
+      "htmlNodeId": "849378",
+      "csvWitnesses": [
+        {
+          "resourceId": "69fc36fe-8b52-4191-b394-71d33e58a6d7",
+          "rowOrdinal": 13269,
+          "differentReportedFields": {}
+        }
+      ]
+    },
+    {
+      "baseContract": "W6369-19A026/001/PV",
+      "amendment": "004",
+      "htmlNodeId": "857461",
+      "csvWitnesses": [
+        {
+          "resourceId": "69fc36fe-8b52-4191-b394-71d33e58a6d7",
+          "rowOrdinal": 15199,
+          "differentReportedFields": {}
+        }
+      ]
+    },
+    {
+      "baseContract": "W6369-19A026/001/PV",
+      "amendment": "005",
+      "htmlNodeId": "872931",
+      "csvWitnesses": [
+        {
+          "resourceId": "69fc36fe-8b52-4191-b394-71d33e58a6d7",
+          "rowOrdinal": 17646,
+          "differentReportedFields": {}
+        }
+      ]
+    },
+    {
+      "baseContract": "W6369-19A026/001/PV",
+      "amendment": "006",
+      "htmlNodeId": "901301",
+      "csvWitnesses": [
+        {
+          "resourceId": "69fc36fe-8b52-4191-b394-71d33e58a6d7",
+          "rowOrdinal": 20677,
+          "differentReportedFields": {}
+        }
+      ]
+    },
+    {
+      "baseContract": "W6369-19A026/001/PV",
+      "amendment": "007",
+      "htmlNodeId": "1427679",
+      "csvWitnesses": [
+        {
+          "resourceId": "69fc36fe-8b52-4191-b394-71d33e58a6d7",
+          "rowOrdinal": 23276,
+          "differentReportedFields": {}
+        }
+      ]
+    },
+    {
+      "baseContract": "W6369-19A026/001/PV",
+      "amendment": "008",
+      "htmlNodeId": "1432094",
+      "csvWitnesses": [
+        {
+          "resourceId": "69fc36fe-8b52-4191-b394-71d33e58a6d7",
+          "rowOrdinal": 23892,
+          "differentReportedFields": {}
+        }
+      ]
+    },
+    {
+      "baseContract": "W7702-206189/001/CAL",
+      "amendment": "000",
+      "htmlNodeId": "861388",
+      "csvWitnesses": [
+        {
+          "resourceId": "9c6a767f-80a4-4f16-a32f-233f60f1d373",
+          "rowOrdinal": 1850,
+          "differentReportedFields": {}
+        }
+      ]
+    },
+    {
+      "baseContract": "W7702-206189/001/CAL",
+      "amendment": "001",
+      "htmlNodeId": "874340",
+      "csvWitnesses": [
+        {
+          "resourceId": "9c6a767f-80a4-4f16-a32f-233f60f1d373",
+          "rowOrdinal": 11691,
+          "differentReportedFields": {}
+        }
+      ]
+    },
+    {
+      "baseContract": "W7702-206189/001/CAL",
+      "amendment": "002",
+      "htmlNodeId": "897324",
+      "csvWitnesses": [
+        {
+          "resourceId": "9c6a767f-80a4-4f16-a32f-233f60f1d373",
+          "rowOrdinal": 16598,
+          "differentReportedFields": {}
+        }
+      ]
+    },
+    {
+      "baseContract": "W7702-206189/001/CAL",
+      "amendment": "003",
+      "htmlNodeId": "1417284",
+      "csvWitnesses": [
+        {
+          "resourceId": "9c6a767f-80a4-4f16-a32f-233f60f1d373",
+          "rowOrdinal": 21253,
+          "differentReportedFields": {}
+        }
+      ]
+    }
+  ],
+  "csvContractRevisions": [
+    {
+      "baseContract": "CW2405418",
+      "amendment": "000",
+      "witnesses": [
+        {
+          "resourceId": "c2b7c21c-f643-4ad7-a9eb-f8b8372b5d78",
+          "title": "W7702-256417 - Preventative Maintenance Services",
+          "reference": "CW2405418",
+          "baseContract": "CW2405418",
+          "procurement": "WS5198637805",
+          "solicitation": "WS5198637805",
+          "amendment": "000",
+          "publicationDate": "2025-11-26",
+          "awardDate": "2025-11-26",
+          "amendmentDate": null,
+          "starts": "2025-11-26",
+          "ends": "2026-11-25",
+          "recordAmount": "11247.60",
+          "reportedTotal": "22495.20",
+          "currency": "CAD",
+          "instrument": "Contract",
+          "activity": "Original",
+          "status": "Active",
+          "supplier": "Stago Canada Ltd",
+          "buyer": "Department of National Defence (DND)",
+          "contractingOrganization": "Department of Public Works and Government Services (PSPC)",
+          "rowOrdinal": 10093,
+          "supplierWitnesses": [
+            "Stago Canada Ltd"
+          ]
+        },
+        {
+          "resourceId": "99833375-1d5a-401f-beaf-2cb76019e19d",
+          "title": "W7702-256417 - Preventative Maintenance Services",
+          "reference": "CW2405418",
+          "baseContract": "CW2405418",
+          "procurement": "WS5198637805",
+          "solicitation": "WS5198637805",
+          "amendment": "000",
+          "publicationDate": "2025-11-26",
+          "awardDate": "2025-11-26",
+          "amendmentDate": null,
+          "starts": "2025-11-26",
+          "ends": "2026-11-25",
+          "recordAmount": "11247.60",
+          "reportedTotal": "22495.20",
+          "currency": "CAD",
+          "instrument": "Contract",
+          "activity": "Original",
+          "status": "Active",
+          "supplier": "Stago Canada Ltd",
+          "buyer": "Department of National Defence (DND)",
+          "contractingOrganization": "Department of Public Works and Government Services (PSPC)",
+          "rowOrdinal": 2586,
+          "supplierWitnesses": [
+            "Stago Canada Ltd"
+          ]
+        }
+      ]
+    },
+    {
+      "baseContract": "CW2405418",
+      "amendment": "001",
+      "witnesses": [
+        {
+          "resourceId": "c2b7c21c-f643-4ad7-a9eb-f8b8372b5d78",
+          "title": "W7702-256417 - Preventative Maintenance Services",
+          "reference": "CW2405418",
+          "baseContract": "CW2405418",
+          "procurement": "WS5198637805",
+          "solicitation": "WS5198637805",
+          "amendment": "001",
+          "publicationDate": "2026-08-18",
+          "awardDate": "2025-11-26",
+          "amendmentDate": "2026-08-17",
+          "starts": "2025-11-26",
+          "ends": "2026-11-25",
+          "recordAmount": "11247.60",
+          "reportedTotal": "22495.20",
+          "currency": "CAD",
+          "instrument": "Contract",
+          "activity": "Amendment",
+          "status": "Active",
+          "supplier": "Stago Canada Ltd",
+          "buyer": "Department of National Defence (DND)",
+          "contractingOrganization": "Department of Public Works and Government Services (PSPC)",
+          "rowOrdinal": 23366,
+          "supplierWitnesses": [
+            "Stago Canada Ltd"
+          ]
+        },
+        {
+          "resourceId": "99833375-1d5a-401f-beaf-2cb76019e19d",
+          "title": "W7702-256417 - Preventative Maintenance Services",
+          "reference": "CW2405418",
+          "baseContract": "CW2405418",
+          "procurement": "WS5198637805",
+          "solicitation": "WS5198637805",
+          "amendment": "001",
+          "publicationDate": "2026-08-18",
+          "awardDate": "2025-11-26",
+          "amendmentDate": "2026-08-17",
+          "starts": "2025-11-26",
+          "ends": "2026-11-25",
+          "recordAmount": "11247.60",
+          "reportedTotal": "22495.20",
+          "currency": "CAD",
+          "instrument": "Contract",
+          "activity": "Amendment",
+          "status": "Active",
+          "supplier": "Stago Canada Ltd",
+          "buyer": "Department of National Defence (DND)",
+          "contractingOrganization": "Department of Public Works and Government Services (PSPC)",
+          "rowOrdinal": 5489,
+          "supplierWitnesses": [
+            "Stago Canada Ltd"
+          ]
+        }
+      ]
+    },
+    {
+      "baseContract": "CW2426592",
+      "amendment": "000",
+      "witnesses": [
+        {
+          "resourceId": "c2b7c21c-f643-4ad7-a9eb-f8b8372b5d78",
+          "title": "W7719-268836 Stago Coagulation Analyzer Services and Consumables",
+          "reference": "CW2426592",
+          "baseContract": "CW2426592",
+          "procurement": "WS5423968959",
+          "solicitation": "WS5423968959",
+          "amendment": "000",
+          "publicationDate": "2026-06-01",
+          "awardDate": "2026-06-01",
+          "amendmentDate": null,
+          "starts": "2026-06-01",
+          "ends": "2029-03-31",
+          "recordAmount": "53374.42",
+          "reportedTotal": "53374.42",
+          "currency": "CAD",
+          "instrument": "Task Authorization Based Contract",
+          "activity": "Original",
+          "status": "Active",
+          "supplier": "Stago Canada Ltd",
+          "buyer": "Department of National Defence (DND)",
+          "contractingOrganization": "Department of Public Works and Government Services (PSPC)",
+          "rowOrdinal": 10092,
+          "supplierWitnesses": [
+            "Stago Canada Ltd"
+          ]
+        },
+        {
+          "resourceId": "b515f3ce-59a9-4ff8-91be-74799da7126c",
+          "title": "W7719-268836 Stago Coagulation Analyzer Services and Consumables",
+          "reference": "CW2426592",
+          "baseContract": "CW2426592",
+          "procurement": "WS5423968959",
+          "solicitation": "WS5423968959",
+          "amendment": "000",
+          "publicationDate": "2026-06-01",
+          "awardDate": "2026-06-01",
+          "amendmentDate": null,
+          "starts": "2026-06-01",
+          "ends": "2029-03-31",
+          "recordAmount": "53374.42",
+          "reportedTotal": "53374.42",
+          "currency": "CAD",
+          "instrument": "Task Authorization Based Contract",
+          "activity": "Original",
+          "status": "Active",
+          "supplier": "Stago Canada Ltd",
+          "buyer": "Department of National Defence (DND)",
+          "contractingOrganization": "Department of Public Works and Government Services (PSPC)",
+          "rowOrdinal": 1914,
+          "supplierWitnesses": [
+            "Stago Canada Ltd"
+          ]
+        }
+      ]
+    },
+    {
+      "baseContract": "W6369-17A013/001/PV",
+      "amendment": "000",
+      "witnesses": [
+        {
+          "resourceId": "61bd2956-9a7f-4e8e-bc21-ba2e5a16c758",
+          "title": "STAGO CANADA LTD/STAGO CANADA LTD (W6369-17A013/001/PV~000)",
+          "reference": "W6369-17A013/001/PV",
+          "baseContract": "W6369-17A013/001/PV",
+          "procurement": "W6369-17A013",
+          "solicitation": null,
+          "amendment": "000",
+          "publicationDate": null,
+          "awardDate": "2017-06-23",
+          "amendmentDate": null,
+          "starts": null,
+          "ends": "2022-06-22",
+          "recordAmount": "205581.00",
+          "reportedTotal": "232871.00",
+          "currency": "CAD",
+          "instrument": null,
+          "activity": null,
+          "status": null,
+          "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+          "buyer": "Department of National Defence",
+          "contractingOrganization": "Public Works and Government Services Canada",
+          "rowOrdinal": 5152,
+          "supplierWitnesses": [
+            "STAGO CANADA LTD./STAGO CANADA LTÉE",
+            "STAGO CANADA LTD/STAGO CANADA LTD"
+          ]
+        }
+      ]
+    },
+    {
+      "baseContract": "W6369-17A013/001/PV",
+      "amendment": "001",
+      "witnesses": [
+        {
+          "resourceId": "61bd2956-9a7f-4e8e-bc21-ba2e5a16c758",
+          "title": "STAGO CANADA LTD/STAGO CANADA LTD (W6369-17A013/001/PV~001)",
+          "reference": "W6369-17A013/001/PV",
+          "baseContract": "W6369-17A013/001/PV",
+          "procurement": "W6369-17A013",
+          "solicitation": null,
+          "amendment": "001",
+          "publicationDate": null,
+          "awardDate": "2017-06-23",
+          "amendmentDate": "2017-12-06",
+          "starts": null,
+          "ends": "2022-06-22",
+          "recordAmount": "27290.00",
+          "reportedTotal": "232871.00",
+          "currency": "CAD",
+          "instrument": null,
+          "activity": null,
+          "status": null,
+          "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+          "buyer": "Department of National Defence",
+          "contractingOrganization": "Public Works and Government Services Canada",
+          "rowOrdinal": 11209,
+          "supplierWitnesses": [
+            "STAGO CANADA LTD./STAGO CANADA LTÉE",
+            "STAGO CANADA LTD/STAGO CANADA LTD"
+          ]
+        }
+      ]
+    },
+    {
+      "baseContract": "W6369-17A013/001/PV",
+      "amendment": "002",
+      "witnesses": [
+        {
+          "resourceId": "61bd2956-9a7f-4e8e-bc21-ba2e5a16c758",
+          "title": "STAGO CANADA LTD/STAGO CANADA LTD (W6369-17A013/001/PV~002)",
+          "reference": "W6369-17A013/001/PV",
+          "baseContract": "W6369-17A013/001/PV",
+          "procurement": "W6369-17A013",
+          "solicitation": null,
+          "amendment": "002",
+          "publicationDate": null,
+          "awardDate": "2017-06-23",
+          "amendmentDate": "2022-06-21",
+          "starts": null,
+          "ends": "2023-02-12",
+          "recordAmount": "0.00",
+          "reportedTotal": "232871.00",
+          "currency": "CAD",
+          "instrument": null,
+          "activity": null,
+          "status": null,
+          "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+          "buyer": "Department of National Defence",
+          "contractingOrganization": "Public Works and Government Services Canada",
+          "rowOrdinal": 24254,
+          "supplierWitnesses": [
+            "STAGO CANADA LTD./STAGO CANADA LTÉE",
+            "STAGO CANADA LTD/STAGO CANADA LTD"
+          ]
+        }
+      ]
+    },
+    {
+      "baseContract": "W6369-19A026/001/PV",
+      "amendment": "000",
+      "witnesses": [
+        {
+          "resourceId": "69fc36fe-8b52-4191-b394-71d33e58a6d7",
+          "title": "STAGO CANADA LTD/STAGO CANADA LTD (W6369-19A026/001/PV~000)",
+          "reference": "W6369-19A026/001/PV",
+          "baseContract": "W6369-19A026/001/PV",
+          "procurement": "W6369-19A026",
+          "solicitation": null,
+          "amendment": "000",
+          "publicationDate": null,
+          "awardDate": "2018-11-05",
+          "amendmentDate": null,
+          "starts": null,
+          "ends": "2023-11-06",
+          "recordAmount": "0.00",
+          "reportedTotal": "0.00",
+          "currency": "CAD",
+          "instrument": null,
+          "activity": null,
+          "status": null,
+          "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+          "buyer": "Department of National Defence",
+          "contractingOrganization": "Public Works and Government Services Canada",
+          "rowOrdinal": 3406,
+          "supplierWitnesses": [
+            "STAGO CANADA LTD./STAGO CANADA LTÉE",
+            "STAGO CANADA LTD/STAGO CANADA LTD"
+          ]
+        }
+      ]
+    },
+    {
+      "baseContract": "W6369-19A026/001/PV",
+      "amendment": "001",
+      "witnesses": [
+        {
+          "resourceId": "69fc36fe-8b52-4191-b394-71d33e58a6d7",
+          "title": "STAGO CANADA LTD/STAGO CANADA LTD (W6369-19A026/001/PV~001)",
+          "reference": "W6369-19A026/001/PV",
+          "baseContract": "W6369-19A026/001/PV",
+          "procurement": "W6369-19A026",
+          "solicitation": null,
+          "amendment": "001",
+          "publicationDate": null,
+          "awardDate": "2018-11-05",
+          "amendmentDate": "2018-11-07",
+          "starts": null,
+          "ends": "2022-11-06",
+          "recordAmount": "0.00",
+          "reportedTotal": "0.00",
+          "currency": "CAD",
+          "instrument": null,
+          "activity": null,
+          "status": null,
+          "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+          "buyer": "Department of National Defence",
+          "contractingOrganization": "Public Works and Government Services Canada",
+          "rowOrdinal": 10729,
+          "supplierWitnesses": [
+            "STAGO CANADA LTD./STAGO CANADA LTÉE",
+            "STAGO CANADA LTD/STAGO CANADA LTD"
+          ]
+        }
+      ]
+    },
+    {
+      "baseContract": "W6369-19A026/001/PV",
+      "amendment": "002",
+      "witnesses": [
+        {
+          "resourceId": "69fc36fe-8b52-4191-b394-71d33e58a6d7",
+          "title": "STAGO CANADA LTD/STAGO CANADA LTD (W6369-19A026/001/PV~002)",
+          "reference": "W6369-19A026/001/PV",
+          "baseContract": "W6369-19A026/001/PV",
+          "procurement": "W6369-19A026",
+          "solicitation": null,
+          "amendment": "002",
+          "publicationDate": null,
+          "awardDate": "2018-11-05",
+          "amendmentDate": "2018-11-28",
+          "starts": null,
+          "ends": "2023-11-06",
+          "recordAmount": "0.00",
+          "reportedTotal": "0.00",
+          "currency": "CAD",
+          "instrument": null,
+          "activity": null,
+          "status": null,
+          "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+          "buyer": "Department of National Defence",
+          "contractingOrganization": "Public Works and Government Services Canada",
+          "rowOrdinal": 11056,
+          "supplierWitnesses": [
+            "STAGO CANADA LTD./STAGO CANADA LTÉE",
+            "STAGO CANADA LTD/STAGO CANADA LTD"
+          ]
+        }
+      ]
+    },
+    {
+      "baseContract": "W6369-19A026/001/PV",
+      "amendment": "003",
+      "witnesses": [
+        {
+          "resourceId": "69fc36fe-8b52-4191-b394-71d33e58a6d7",
+          "title": "STAGO CANADA LTD/STAGO CANADA LTD (W6369-19A026/001/PV~003)",
+          "reference": "W6369-19A026/001/PV",
+          "baseContract": "W6369-19A026/001/PV",
+          "procurement": "W6369-19A026",
+          "solicitation": null,
+          "amendment": "003",
+          "publicationDate": null,
+          "awardDate": "2018-11-05",
+          "amendmentDate": "2019-03-13",
+          "starts": null,
+          "ends": "2023-11-06",
+          "recordAmount": "0.00",
+          "reportedTotal": "0.00",
+          "currency": "CAD",
+          "instrument": null,
+          "activity": null,
+          "status": null,
+          "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+          "buyer": "Department of National Defence",
+          "contractingOrganization": "Public Works and Government Services Canada",
+          "rowOrdinal": 13269,
+          "supplierWitnesses": [
+            "STAGO CANADA LTD./STAGO CANADA LTÉE",
+            "STAGO CANADA LTD/STAGO CANADA LTD"
+          ]
+        }
+      ]
+    },
+    {
+      "baseContract": "W6369-19A026/001/PV",
+      "amendment": "004",
+      "witnesses": [
+        {
+          "resourceId": "69fc36fe-8b52-4191-b394-71d33e58a6d7",
+          "title": "STAGO CANADA LTD/STAGO CANADA LTD (W6369-19A026/001/PV~004)",
+          "reference": "W6369-19A026/001/PV",
+          "baseContract": "W6369-19A026/001/PV",
+          "procurement": "W6369-19A026",
+          "solicitation": null,
+          "amendment": "004",
+          "publicationDate": null,
+          "awardDate": "2018-11-05",
+          "amendmentDate": "2019-06-25",
+          "starts": null,
+          "ends": "2023-11-06",
+          "recordAmount": "0.00",
+          "reportedTotal": "0.00",
+          "currency": "CAD",
+          "instrument": null,
+          "activity": null,
+          "status": null,
+          "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+          "buyer": "Department of National Defence",
+          "contractingOrganization": "Public Works and Government Services Canada",
+          "rowOrdinal": 15199,
+          "supplierWitnesses": [
+            "STAGO CANADA LTD./STAGO CANADA LTÉE",
+            "STAGO CANADA LTD/STAGO CANADA LTD"
+          ]
+        }
+      ]
+    },
+    {
+      "baseContract": "W6369-19A026/001/PV",
+      "amendment": "005",
+      "witnesses": [
+        {
+          "resourceId": "69fc36fe-8b52-4191-b394-71d33e58a6d7",
+          "title": "STAGO CANADA LTD/STAGO CANADA LTD (W6369-19A026/001/PV~005)",
+          "reference": "W6369-19A026/001/PV",
+          "baseContract": "W6369-19A026/001/PV",
+          "procurement": "W6369-19A026",
+          "solicitation": null,
+          "amendment": "005",
+          "publicationDate": null,
+          "awardDate": "2018-11-05",
+          "amendmentDate": "2020-02-27",
+          "starts": null,
+          "ends": "2023-11-06",
+          "recordAmount": "0.00",
+          "reportedTotal": "0.00",
+          "currency": "CAD",
+          "instrument": null,
+          "activity": null,
+          "status": null,
+          "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+          "buyer": "Department of National Defence",
+          "contractingOrganization": "Public Works and Government Services Canada",
+          "rowOrdinal": 17646,
+          "supplierWitnesses": [
+            "STAGO CANADA LTD./STAGO CANADA LTÉE",
+            "STAGO CANADA LTD/STAGO CANADA LTD"
+          ]
+        }
+      ]
+    },
+    {
+      "baseContract": "W6369-19A026/001/PV",
+      "amendment": "006",
+      "witnesses": [
+        {
+          "resourceId": "69fc36fe-8b52-4191-b394-71d33e58a6d7",
+          "title": "STAGO CANADA LTD/STAGO CANADA LTD (W6369-19A026/001/PV~006)",
+          "reference": "W6369-19A026/001/PV",
+          "baseContract": "W6369-19A026/001/PV",
+          "procurement": "W6369-19A026",
+          "solicitation": null,
+          "amendment": "006",
+          "publicationDate": null,
+          "awardDate": "2018-11-05",
+          "amendmentDate": "2021-04-15",
+          "starts": null,
+          "ends": "2023-11-06",
+          "recordAmount": "0.00",
+          "reportedTotal": "0.00",
+          "currency": "CAD",
+          "instrument": null,
+          "activity": null,
+          "status": null,
+          "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+          "buyer": "Department of National Defence",
+          "contractingOrganization": "Public Works and Government Services Canada",
+          "rowOrdinal": 20677,
+          "supplierWitnesses": [
+            "STAGO CANADA LTD./STAGO CANADA LTÉE",
+            "STAGO CANADA LTD/STAGO CANADA LTD"
+          ]
+        }
+      ]
+    },
+    {
+      "baseContract": "W6369-19A026/001/PV",
+      "amendment": "007",
+      "witnesses": [
+        {
+          "resourceId": "69fc36fe-8b52-4191-b394-71d33e58a6d7",
+          "title": "Amend 006 - NISO consumable products for Coagulation Analyzer - W6369-19A026-001-PV",
+          "reference": "W6369-19A026/001/PV",
+          "baseContract": "W6369-19A026/001/PV",
+          "procurement": "W6369-19A026",
+          "solicitation": "W6369-19A026",
+          "amendment": "007",
+          "publicationDate": "2023-05-25",
+          "awardDate": "2018-11-05",
+          "amendmentDate": "2023-05-25",
+          "starts": "2018-11-05",
+          "ends": "2023-11-06",
+          "recordAmount": "0.00",
+          "reportedTotal": "0.00",
+          "currency": "CAD",
+          "instrument": "Standing Offer",
+          "activity": "Amendment",
+          "status": "Active",
+          "supplier": "Stago Canada Ltd",
+          "buyer": "Department of National Defence (DND)",
+          "contractingOrganization": "Department of Public Works and Government Services (PSPC)",
+          "rowOrdinal": 23276,
+          "supplierWitnesses": [
+            "Stago Canada Ltd"
+          ]
+        }
+      ]
+    },
+    {
+      "baseContract": "W6369-19A026/001/PV",
+      "amendment": "008",
+      "witnesses": [
+        {
+          "resourceId": "69fc36fe-8b52-4191-b394-71d33e58a6d7",
+          "title": "Amend 007 - NISO consumable products for Coagulation Analyzer - W6369-19A026-001-PV",
+          "reference": "W6369-19A026/001/PV",
+          "baseContract": "W6369-19A026/001/PV",
+          "procurement": "W6369-19A026",
+          "solicitation": "W6369-19A026",
+          "amendment": "008",
+          "publicationDate": "2024-11-06",
+          "awardDate": "2018-11-05",
+          "amendmentDate": "2024-11-06",
+          "starts": "2018-11-05",
+          "ends": "2024-11-06",
+          "recordAmount": "0.00",
+          "reportedTotal": "0.00",
+          "currency": "CAD",
+          "instrument": "Standing Offer",
+          "activity": "Amendment",
+          "status": "Active",
+          "supplier": "Stago Canada Ltd",
+          "buyer": "Department of National Defence (DND)",
+          "contractingOrganization": "Department of Public Works and Government Services (PSPC)",
+          "rowOrdinal": 23892,
+          "supplierWitnesses": [
+            "Stago Canada Ltd"
+          ]
+        }
+      ]
+    },
+    {
+      "baseContract": "W7702-125352/001/WPG",
+      "amendment": "000",
+      "witnesses": [
+        {
+          "resourceId": "33d8f53a-0c62-4661-a57f-f6d48f221756",
+          "title": "STAGO CANADA LTD/STAGO CANADA LTD (W7702-125352/001/WPG~000)",
+          "reference": "W7702-125352/001/WPG",
+          "baseContract": "W7702-125352/001/WPG",
+          "procurement": "W7702-125352",
+          "solicitation": null,
+          "amendment": "000",
+          "publicationDate": null,
+          "awardDate": "2012-01-16",
+          "amendmentDate": null,
+          "starts": null,
+          "ends": "2013-01-31",
+          "recordAmount": "31040.00",
+          "reportedTotal": "31040.00",
+          "currency": "CAD",
+          "instrument": null,
+          "activity": null,
+          "status": null,
+          "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+          "buyer": "Department of National Defence",
+          "contractingOrganization": "Public Works and Government Services Canada",
+          "rowOrdinal": 9755,
+          "supplierWitnesses": [
+            "STAGO CANADA LTD./STAGO CANADA LTÉE",
+            "STAGO CANADA LTD/STAGO CANADA LTD"
+          ]
+        }
+      ]
+    },
+    {
+      "baseContract": "W7702-196121/001/EDM",
+      "amendment": "000",
+      "witnesses": [
+        {
+          "resourceId": "69fc36fe-8b52-4191-b394-71d33e58a6d7",
+          "title": "STAGO CANADA LTD/STAGO CANADA LTD (W7702-196121/001/EDM~000)",
+          "reference": "W7702-196121/001/EDM",
+          "baseContract": "W7702-196121/001/EDM",
+          "procurement": "W7702-196121",
+          "solicitation": null,
+          "amendment": "000",
+          "publicationDate": null,
+          "awardDate": "2018-11-26",
+          "amendmentDate": null,
+          "starts": null,
+          "ends": "2019-03-31",
+          "recordAmount": "10500.00",
+          "reportedTotal": "115500.00",
+          "currency": "CAD",
+          "instrument": null,
+          "activity": null,
+          "status": null,
+          "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+          "buyer": "Department of National Defence",
+          "contractingOrganization": "Public Works and Government Services Canada",
+          "rowOrdinal": 3850,
+          "supplierWitnesses": [
+            "STAGO CANADA LTD./STAGO CANADA LTÉE",
+            "STAGO CANADA LTD/STAGO CANADA LTD"
+          ]
+        }
+      ]
+    },
+    {
+      "baseContract": "W7702-196121/001/EDM",
+      "amendment": "001",
+      "witnesses": [
+        {
+          "resourceId": "69fc36fe-8b52-4191-b394-71d33e58a6d7",
+          "title": "STAGO CANADA LTD/STAGO CANADA LTD (W7702-196121/001/EDM~001)",
+          "reference": "W7702-196121/001/EDM",
+          "baseContract": "W7702-196121/001/EDM",
+          "procurement": "W7702-196121",
+          "solicitation": null,
+          "amendment": "001",
+          "publicationDate": null,
+          "awardDate": "2018-11-26",
+          "amendmentDate": "2019-03-22",
+          "starts": null,
+          "ends": "2020-03-31",
+          "recordAmount": "21000.00",
+          "reportedTotal": "115500.00",
+          "currency": "CAD",
+          "instrument": null,
+          "activity": null,
+          "status": null,
+          "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+          "buyer": "Department of National Defence",
+          "contractingOrganization": "Public Works and Government Services Canada",
+          "rowOrdinal": 13604,
+          "supplierWitnesses": [
+            "STAGO CANADA LTD./STAGO CANADA LTÉE",
+            "STAGO CANADA LTD/STAGO CANADA LTD"
+          ]
+        }
+      ]
+    },
+    {
+      "baseContract": "W7702-196121/001/EDM",
+      "amendment": "002",
+      "witnesses": [
+        {
+          "resourceId": "69fc36fe-8b52-4191-b394-71d33e58a6d7",
+          "title": "STAGO CANADA LTD/STAGO CANADA LTD (W7702-196121/001/EDM~002)",
+          "reference": "W7702-196121/001/EDM",
+          "baseContract": "W7702-196121/001/EDM",
+          "procurement": "W7702-196121",
+          "solicitation": null,
+          "amendment": "002",
+          "publicationDate": null,
+          "awardDate": "2018-11-26",
+          "amendmentDate": "2020-03-26",
+          "starts": null,
+          "ends": "2024-03-31",
+          "recordAmount": "84000.00",
+          "reportedTotal": "115500.00",
+          "currency": "CAD",
+          "instrument": null,
+          "activity": null,
+          "status": null,
+          "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+          "buyer": "Department of National Defence",
+          "contractingOrganization": "Public Works and Government Services Canada",
+          "rowOrdinal": 17974,
+          "supplierWitnesses": [
+            "STAGO CANADA LTD./STAGO CANADA LTÉE",
+            "STAGO CANADA LTD/STAGO CANADA LTD"
+          ]
+        }
+      ]
+    },
+    {
+      "baseContract": "W7702-206189/001/CAL",
+      "amendment": "000",
+      "witnesses": [
+        {
+          "resourceId": "9c6a767f-80a4-4f16-a32f-233f60f1d373",
+          "title": "STAGO CANADA LTD/STAGO CANADA LTD (W7702-206189/001/CAL~000)",
+          "reference": "W7702-206189/001/CAL",
+          "baseContract": "W7702-206189/001/CAL",
+          "procurement": "W7702-206189",
+          "solicitation": null,
+          "amendment": "000",
+          "publicationDate": null,
+          "awardDate": "2019-08-27",
+          "amendmentDate": null,
+          "starts": null,
+          "ends": "2020-03-31",
+          "recordAmount": "9240.00",
+          "reportedTotal": "36960.00",
+          "currency": "CAD",
+          "instrument": null,
+          "activity": null,
+          "status": null,
+          "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+          "buyer": "Department of National Defence",
+          "contractingOrganization": "Public Works and Government Services Canada",
+          "rowOrdinal": 1850,
+          "supplierWitnesses": [
+            "STAGO CANADA LTD./STAGO CANADA LTÉE",
+            "STAGO CANADA LTD/STAGO CANADA LTD"
+          ]
+        }
+      ]
+    },
+    {
+      "baseContract": "W7702-206189/001/CAL",
+      "amendment": "001",
+      "witnesses": [
+        {
+          "resourceId": "9c6a767f-80a4-4f16-a32f-233f60f1d373",
+          "title": "STAGO CANADA LTD/STAGO CANADA LTD (W7702-206189/001/CAL~001)",
+          "reference": "W7702-206189/001/CAL",
+          "baseContract": "W7702-206189/001/CAL",
+          "procurement": "W7702-206189",
+          "solicitation": null,
+          "amendment": "001",
+          "publicationDate": null,
+          "awardDate": "2019-08-27",
+          "amendmentDate": "2020-03-16",
+          "starts": null,
+          "ends": "2021-03-31",
+          "recordAmount": "9240.00",
+          "reportedTotal": "36960.00",
+          "currency": "CAD",
+          "instrument": null,
+          "activity": null,
+          "status": null,
+          "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+          "buyer": "Department of National Defence",
+          "contractingOrganization": "Public Works and Government Services Canada",
+          "rowOrdinal": 11691,
+          "supplierWitnesses": [
+            "STAGO CANADA LTD./STAGO CANADA LTÉE",
+            "STAGO CANADA LTD/STAGO CANADA LTD"
+          ]
+        }
+      ]
+    },
+    {
+      "baseContract": "W7702-206189/001/CAL",
+      "amendment": "002",
+      "witnesses": [
+        {
+          "resourceId": "9c6a767f-80a4-4f16-a32f-233f60f1d373",
+          "title": "STAGO CANADA LTD/STAGO CANADA LTD (W7702-206189/001/CAL~002)",
+          "reference": "W7702-206189/001/CAL",
+          "baseContract": "W7702-206189/001/CAL",
+          "procurement": "W7702-206189",
+          "solicitation": null,
+          "amendment": "002",
+          "publicationDate": null,
+          "awardDate": "2019-08-27",
+          "amendmentDate": "2021-03-03",
+          "starts": null,
+          "ends": "2023-03-31",
+          "recordAmount": "18480.00",
+          "reportedTotal": "36960.00",
+          "currency": "CAD",
+          "instrument": null,
+          "activity": null,
+          "status": null,
+          "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+          "buyer": "Department of National Defence",
+          "contractingOrganization": "Public Works and Government Services Canada",
+          "rowOrdinal": 16598,
+          "supplierWitnesses": [
+            "STAGO CANADA LTD./STAGO CANADA LTÉE",
+            "STAGO CANADA LTD/STAGO CANADA LTD"
+          ]
+        }
+      ]
+    },
+    {
+      "baseContract": "W7702-206189/001/CAL",
+      "amendment": "003",
+      "witnesses": [
+        {
+          "resourceId": "9c6a767f-80a4-4f16-a32f-233f60f1d373",
+          "title": "W7702-206189 - Laboratory Equipment and Supplies - Repair",
+          "reference": "W7702-206189/001/CAL",
+          "baseContract": "W7702-206189/001/CAL",
+          "procurement": "W7702-206189",
+          "solicitation": "W7702-206189",
+          "amendment": "003",
+          "publicationDate": "2023-03-20",
+          "awardDate": "2019-08-27",
+          "amendmentDate": "2023-03-20",
+          "starts": "2019-08-27",
+          "ends": "2024-03-31",
+          "recordAmount": "18480.00",
+          "reportedTotal": "36960.00",
+          "currency": "CAD",
+          "instrument": "Contract",
+          "activity": "Amendment",
+          "status": "Active",
+          "supplier": "Stago Canada Ltd",
+          "buyer": "Defence Research and Development Canada (DRDC)",
+          "contractingOrganization": "Department of Public Works and Government Services (PSPC)",
+          "rowOrdinal": 21253,
+          "supplierWitnesses": [
+            "Stago Canada Ltd"
+          ]
+        }
+      ]
+    },
+    {
+      "baseContract": "W7719-185412/001/KIN",
+      "amendment": "000",
+      "witnesses": [
+        {
+          "resourceId": "61bd2956-9a7f-4e8e-bc21-ba2e5a16c758",
+          "title": "STAGO CANADA LTD/STAGO CANADA LTD (W7719-185412/001/KIN~000)",
+          "reference": "W7719-185412/001/KIN",
+          "baseContract": "W7719-185412/001/KIN",
+          "procurement": "W7719-185412",
+          "solicitation": null,
+          "amendment": "000",
+          "publicationDate": null,
+          "awardDate": "2017-12-19",
+          "amendmentDate": null,
+          "starts": null,
+          "ends": "2018-04-19",
+          "recordAmount": "81357.00",
+          "reportedTotal": "148931.00",
+          "currency": "CAD",
+          "instrument": null,
+          "activity": null,
+          "status": null,
+          "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+          "buyer": "Department of National Defence",
+          "contractingOrganization": "Public Works and Government Services Canada",
+          "rowOrdinal": 4679,
+          "supplierWitnesses": [
+            "STAGO CANADA LTD./STAGO CANADA LTÉE",
+            "STAGO CANADA LTD/STAGO CANADA LTD"
+          ]
+        }
+      ]
+    },
+    {
+      "baseContract": "W7719-185412/001/KIN",
+      "amendment": "001",
+      "witnesses": [
+        {
+          "resourceId": "61bd2956-9a7f-4e8e-bc21-ba2e5a16c758",
+          "title": "STAGO CANADA LTD/STAGO CANADA LTD (W7719-185412/001/KIN~001)",
+          "reference": "W7719-185412/001/KIN",
+          "baseContract": "W7719-185412/001/KIN",
+          "procurement": "W7719-185412",
+          "solicitation": null,
+          "amendment": "001",
+          "publicationDate": null,
+          "awardDate": "2017-12-19",
+          "amendmentDate": "2018-06-14",
+          "starts": null,
+          "ends": "2018-04-19",
+          "recordAmount": "59800.00",
+          "reportedTotal": "148931.00",
+          "currency": "CAD",
+          "instrument": null,
+          "activity": null,
+          "status": null,
+          "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+          "buyer": "Department of National Defence",
+          "contractingOrganization": "Public Works and Government Services Canada",
+          "rowOrdinal": 14882,
+          "supplierWitnesses": [
+            "STAGO CANADA LTD./STAGO CANADA LTÉE",
+            "STAGO CANADA LTD/STAGO CANADA LTD"
+          ]
+        }
+      ]
+    },
+    {
+      "baseContract": "W7719-185412/001/KIN",
+      "amendment": "002",
+      "witnesses": [
+        {
+          "resourceId": "61bd2956-9a7f-4e8e-bc21-ba2e5a16c758",
+          "title": "STAGO CANADA LTD/STAGO CANADA LTD (W7719-185412/001/KIN~002)",
+          "reference": "W7719-185412/001/KIN",
+          "baseContract": "W7719-185412/001/KIN",
+          "procurement": "W7719-185412",
+          "solicitation": null,
+          "amendment": "002",
+          "publicationDate": null,
+          "awardDate": "2017-12-19",
+          "amendmentDate": "2018-07-26",
+          "starts": null,
+          "ends": "2018-04-19",
+          "recordAmount": "7774.00",
+          "reportedTotal": "148931.00",
+          "currency": "CAD",
+          "instrument": null,
+          "activity": null,
+          "status": null,
+          "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+          "buyer": "Department of National Defence",
+          "contractingOrganization": "Public Works and Government Services Canada",
+          "rowOrdinal": 15720,
+          "supplierWitnesses": [
+            "STAGO CANADA LTD./STAGO CANADA LTÉE",
+            "STAGO CANADA LTD/STAGO CANADA LTD"
+          ]
+        }
+      ]
+    },
+    {
+      "baseContract": "W7719-215527/001/KIN",
+      "amendment": "000",
+      "witnesses": [
+        {
+          "resourceId": "e801d617-497e-4a18-b6ce-85e7c81eb471",
+          "title": "STAGO CANADA LTD/STAGO CANADA LTD (W7719-215527/001/KIN~000)",
+          "reference": "W7719-215527/001/KIN",
+          "baseContract": "W7719-215527/001/KIN",
+          "procurement": "W7719-215527",
+          "solicitation": null,
+          "amendment": "000",
+          "publicationDate": null,
+          "awardDate": "2020-12-08",
+          "amendmentDate": null,
+          "starts": null,
+          "ends": "2021-12-13",
+          "recordAmount": "67795.00",
+          "reportedTotal": "271868.00",
+          "currency": "CAD",
+          "instrument": null,
+          "activity": null,
+          "status": null,
+          "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+          "buyer": "Department of National Defence",
+          "contractingOrganization": "Public Works and Government Services Canada",
+          "rowOrdinal": 3602,
+          "supplierWitnesses": [
+            "STAGO CANADA LTD./STAGO CANADA LTÉE",
+            "STAGO CANADA LTD/STAGO CANADA LTD"
+          ]
+        }
+      ]
+    },
+    {
+      "baseContract": "W7719-215527/001/KIN",
+      "amendment": "001",
+      "witnesses": [
+        {
+          "resourceId": "e801d617-497e-4a18-b6ce-85e7c81eb471",
+          "title": "STAGO CANADA LTD/STAGO CANADA LTD (W7719-215527/001/KIN~001)",
+          "reference": "W7719-215527/001/KIN",
+          "baseContract": "W7719-215527/001/KIN",
+          "procurement": "W7719-215527",
+          "solicitation": null,
+          "amendment": "001",
+          "publicationDate": null,
+          "awardDate": "2020-12-08",
+          "amendmentDate": "2021-03-11",
+          "starts": null,
+          "ends": "2021-12-13",
+          "recordAmount": "0.00",
+          "reportedTotal": "271868.00",
+          "currency": "CAD",
+          "instrument": null,
+          "activity": null,
+          "status": null,
+          "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+          "buyer": "Department of National Defence",
+          "contractingOrganization": "Public Works and Government Services Canada",
+          "rowOrdinal": 10545,
+          "supplierWitnesses": [
+            "STAGO CANADA LTD./STAGO CANADA LTÉE",
+            "STAGO CANADA LTD/STAGO CANADA LTD"
+          ]
+        }
+      ]
+    },
+    {
+      "baseContract": "W7719-215527/001/KIN",
+      "amendment": "002",
+      "witnesses": [
+        {
+          "resourceId": "e801d617-497e-4a18-b6ce-85e7c81eb471",
+          "title": "STAGO CANADA LTD/STAGO CANADA LTD (W7719-215527/001/KIN~002)",
+          "reference": "W7719-215527/001/KIN",
+          "baseContract": "W7719-215527/001/KIN",
+          "procurement": "W7719-215527",
+          "solicitation": null,
+          "amendment": "002",
+          "publicationDate": null,
+          "awardDate": "2020-12-08",
+          "amendmentDate": "2021-06-18",
+          "starts": null,
+          "ends": "2021-12-13",
+          "recordAmount": "0.00",
+          "reportedTotal": "271868.00",
+          "currency": "CAD",
+          "instrument": null,
+          "activity": null,
+          "status": null,
+          "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+          "buyer": "Department of National Defence",
+          "contractingOrganization": "Public Works and Government Services Canada",
+          "rowOrdinal": 12142,
+          "supplierWitnesses": [
+            "STAGO CANADA LTD./STAGO CANADA LTÉE",
+            "STAGO CANADA LTD/STAGO CANADA LTD"
+          ]
+        }
+      ]
+    },
+    {
+      "baseContract": "W7719-215527/001/KIN",
+      "amendment": "003",
+      "witnesses": [
+        {
+          "resourceId": "e801d617-497e-4a18-b6ce-85e7c81eb471",
+          "title": "STAGO CANADA LTD/STAGO CANADA LTD (W7719-215527/001/KIN~003)",
+          "reference": "W7719-215527/001/KIN",
+          "baseContract": "W7719-215527/001/KIN",
+          "procurement": "W7719-215527",
+          "solicitation": null,
+          "amendment": "003",
+          "publicationDate": null,
+          "awardDate": "2020-12-08",
+          "amendmentDate": "2021-12-09",
+          "starts": null,
+          "ends": "2022-12-13",
+          "recordAmount": "101921.00",
+          "reportedTotal": "271868.00",
+          "currency": "CAD",
+          "instrument": null,
+          "activity": null,
+          "status": null,
+          "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+          "buyer": "Department of National Defence",
+          "contractingOrganization": "Public Works and Government Services Canada",
+          "rowOrdinal": 13727,
+          "supplierWitnesses": [
+            "STAGO CANADA LTD./STAGO CANADA LTÉE",
+            "STAGO CANADA LTD/STAGO CANADA LTD"
+          ]
+        }
+      ]
+    },
+    {
+      "baseContract": "W7719-215527/001/KIN",
+      "amendment": "004",
+      "witnesses": [
+        {
+          "resourceId": "e801d617-497e-4a18-b6ce-85e7c81eb471",
+          "title": "STAGO CANADA LTD/STAGO CANADA LTD (W7719-215527/001/KIN~004)",
+          "reference": "W7719-215527/001/KIN",
+          "baseContract": "W7719-215527/001/KIN",
+          "procurement": "W7719-215527",
+          "solicitation": null,
+          "amendment": "004",
+          "publicationDate": "2024-07-27",
+          "awardDate": "2020-12-08",
+          "amendmentDate": "2022-12-08",
+          "starts": null,
+          "ends": "2022-12-13",
+          "recordAmount": "102152.00",
+          "reportedTotal": "271868.00",
+          "currency": "CAD",
+          "instrument": null,
+          "activity": null,
+          "status": null,
+          "supplier": "STAGO CANADA LTD./STAGO CANADA LTÉE",
+          "buyer": "Department of National Defence",
+          "contractingOrganization": "Public Works and Government Services Canada",
+          "rowOrdinal": 16134,
+          "supplierWitnesses": [
+            "STAGO CANADA LTD./STAGO CANADA LTÉE",
+            "STAGO CANADA LTD/STAGO CANADA LTD"
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "No total across revisions or instruments. Per-record and aggregate contract fields stay separate. Zero does not establish zero spending.",
+    "A standing-offer publication is not a call-up, delivery or payment. Reports do not prove any shipment, import, installed model, completion or current supplier role.",
+    "No person, email address, contact field or street address is included."
+  ]
+}
