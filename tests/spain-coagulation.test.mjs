@@ -6,8 +6,8 @@ const route=(q='',jurisdiction='',page='organization',record='')=>({page,q,juris
 test('Spanish source navigation is exact, country-scoped and stays out of Product 360',()=>{
   assert.deepEqual(select(route('','ES')),records);
   assert.deepEqual(select(route()),[]);
-  for(const q of ['11/26','A/SUM-044924/2025L07','B86141009','ARANDA DE DUERO','4610018054']){
-    assert.equal(select(route(q,'ES')).length,q==='B86141009'?2:1);
+  for(const q of ['11/26','A/SUM-044924/2025L07','B86141009','ARANDA DE DUERO','4610018054','CONTPASARA5832025L1DSXO','Ontinyent']){
+    assert.equal(select(route(q,'ES')).length,q==='B86141009'?3:1);
     assert.deepEqual(select(route(q,'CZ')),[]);
     assert.deepEqual(select(route(q,'ES','products')),[]);
     assert.deepEqual(select(route(q,'ES','organization','finding-id')),[]);
@@ -32,4 +32,17 @@ test('Spain retains separately sourced award/rental values and does not foster d
   assert.equal(a.regionalGrossCents-a.grossCents,313);
   assert.equal(a.end,'2029-02-28');
   for(const row of records)for(const s of row.sources)assert.equal(new URL(s.href).protocol,'https:');
+});
+
+test('Ontinyent is one lot with distinct planned and effective dates',()=>{
+  const [row]=select(route('CONTPASARA5832025L1DSXO','ES'));
+  assert.equal(row.key,'ontinyent-stago-coagulation');
+  assert.equal(row.lot,1);
+  assert.equal(row.netCents,26030880);
+  assert.equal(row.grossCents-row.netCents,5466485);
+  assert.deepEqual([row.planned.award,row.signed,row.planned.effective,row.planned.signedStart,row.planned.noticeStart],
+    ['2025-06-11','2025-07-08','2025-08-01','2025-09-01','2025-10-01']);
+  assert.equal(Object.hasOwn(row.planned,'actualStart'),false);
+  assert.equal(new Set(row.sources.map(s=>new URL(s.href).search)).size,3);
+  assert.deepEqual(select(route('LOTE 2 Velocidad de sedimentación globular','ES')),[]);
 });

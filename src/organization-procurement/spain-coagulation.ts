@@ -29,6 +29,19 @@ export const spainCoagulation = [
       {label:'National formalization, lot 5 on pages 13–14',href:nacional+'DocumentIdParam=5MSS43bEJMPax05CaleOvK9Rl09n3Q0REnTiKaEJwLurSaj4efShF34sSeLLQuoCtNL5qbbY9wSGsgYD%2BW%2Bkb%2B6CwBBILx2ms3MTdoF36HjDdQD9RyhUmzT4jZ2In4zL&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=13'},
       {label:'Castilla y León public register, exact supplier ID',href:castile+'?where=nif_adjudicatario%20%3D%20%27B86141009%27&limit=100'},
     ]},
+  {key:'ontinyent-stago-coagulation', name:'Hospital General d’Ontinyent', locality:'Ontinyent',
+    tender:'PA SARA 583 2025', contract:'CONTPASARA5832025L1DSXO', lot:1,
+    alternate:['Hospital General de Ontinyent','Hospital General d’Ontinyent','Xàtiva-Ontinyent'],
+    signed:'2025-07-08', netCents:26030880, grossCents:31497365,
+    supplier:stago,supplierNif:'B86141009',
+    planned:{award:'2025-06-11',effective:'2025-08-01',signedStart:'2025-09-01',noticeStart:'2025-10-01',
+      signedScheduleEnd:'2028-08-31',termMonths:36,optionalMonths:12,reportedOrigin:'France'},
+    sources:[
+      {label:'Award notice, page 3',href:"https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=6JJSoa5wp5lO%2BQ5TaESVRxV%2FKf6WzTBPV7twu%2BxxH95ExPTn5spdQmVoIM10nKUWHiS16DWuUOrKRxClqO6W0I2WZS4wsmCwNbAx5E2sdlCB0nvVKRzfe4rpHcnlPhSZ&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=3"},
+      {label:'Formalization notice, page 3',href:"https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=xQcj7kwqWb7%2FXY7VxiuduTo8uEl46oqQok4w%2FPETOVZEJkr9%2FhHE4o%2B353o5QUPGnRCIPDSODNLYIAKDkuZsfbuR0ZtJ7taezg%2F7O%2FDeIZMZyAJWGsSt0OzTSTyw9JAs&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=3"},
+      {label:'Formalization notice, execution schedule on page 1',href:"https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=xQcj7kwqWb7%2FXY7VxiuduTo8uEl46oqQok4w%2FPETOVZEJkr9%2FhHE4o%2B353o5QUPGnRCIPDSODNLYIAKDkuZsfbuR0ZtJ7taezg%2F7O%2FDeIZMZyAJWGsSt0OzTSTyw9JAs&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=1"},
+      {label:'Signed contract, clauses five and six on page 2',href:"https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=M707QuwFykL5osqZtG%2BqRehym%2BGNDPurr8BIRoBCXn0vAzp%2BdVGBHag0Xxgs824jIyEgBdhrBFD4Vni4z0xTqJbt0AtQopqf7oxxEPtLIbcZyAJWGsSt0OzTSTyw9JAs&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=2"},
+    ]},
 ] as const;
 
 const exact=(s:string)=>s.trim().normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/\s+/g,' ').toLowerCase();
