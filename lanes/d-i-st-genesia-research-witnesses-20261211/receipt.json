@@ -1,0 +1,48 @@
+{
+  "instrumentFamily": "ST Genesia",
+  "sourcePins": {
+    "uk-a.html": {
+      "url": "https://www.hra.nhs.uk/planning-and-improving-research/application-summaries/research-summaries/inherited-antithrombin-deficiency-v2/",
+      "bytes": 37122,
+      "sha256": "281c2952b7efd9db1e8de9e6ddeca65bf6449f7d92dced666750b8c0e4c82c98"
+    },
+    "pubmed-a.xml": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=40961717&retmode=xml",
+      "bytes": 8926,
+      "sha256": "8d23a402d7b203a14e890cb703ac61a2f38b4e9978b9da7793618f4a7f7c2194"
+    },
+    "insel-a.html": {
+      "url": "https://frauenheilkunde.insel.ch/de/studien-und-forschung/studien-geburtshilfe",
+      "bytes": 121757,
+      "sha256": "a5b32303dc3362df7e57a00f45f29fc870923a2bfe8be209ddb3c4c7c0e1eaff"
+    }
+  },
+  "ukResearchSummary": {
+    "key": "284810",
+    "ethicsReference": "21/NW/0162",
+    "ethicsOpinionDate": "2021-06-14",
+    "sponsor": "The University of Portsmouth",
+    "sampleCollectionSiteAsNamed": "Guy’s and St Thomas’ Hospital",
+    "instrumentScope": "reported research use; analyzer site and product reference not established"
+  },
+  "publishedResearch": {
+    "pmid": "40961717",
+    "doi": "10.1016/j.thromres.2025.109454",
+    "onlinePublicationDate": "2025-09-10",
+    "reportedStudyDesign": "single-center research study",
+    "namedAffiliations": [
+      "Bern University Hospital",
+      "University of Ottawa"
+    ],
+    "instrumentScope": "reported research use; analyzer site and product reference not established"
+  },
+  "swissPlannedResearch": {
+    "host": "Inselspital Bern obstetrics department",
+    "stageAsDisplayed": "Bewilligungs-Phase",
+    "instrumentScope": "protocol names the family; no start or completion admitted"
+  },
+  "studiesEquated": 0,
+  "catalogueVariantsAdmitted": 0,
+  "newFacilityInstallations": 0,
+  "newShipmentObservations": 0
+}
