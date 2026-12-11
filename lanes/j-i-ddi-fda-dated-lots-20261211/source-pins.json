@@ -1,0 +1,30 @@
+[
+  {
+    "file": "ddi.html",
+    "url": "https://recalls-rappels.canada.ca/en/alert-recall/sta-liatest-di",
+    "captured_utc": "2026-12-11T01:55:58Z",
+    "bytes": 30922,
+    "sha256": "009b9fa707bcb7d7263e18d0a4af7e8d31645795f99e0c9566394c63b607537f"
+  },
+  {
+    "file": "ddi-fda.html",
+    "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=216040",
+    "captured_utc": "2026-12-11T01:56:24Z",
+    "bytes": 41140,
+    "sha256": "c00f67549d09b7759e0ee17d7e4d6ecd245f060cdc2af875c6ea8d27906c419e"
+  },
+  {
+    "file": "ddi-fda-2026.html",
+    "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=218462",
+    "captured_utc": "2026-12-11T02:06:06Z",
+    "bytes": 42392,
+    "sha256": "147d7e379643dde613dc5bb7eba89403c5b9010f6f8754d92e121d57d7cc0fd6"
+  },
+  {
+    "file": "gudid-03607450005158.html",
+    "url": "https://accessgudid.nlm.nih.gov/devices/03607450005158",
+    "captured_utc": "2026-12-11T02:05:56Z",
+    "bytes": 50045,
+    "sha256": "dfc5a19e296626a5178a751199b663b81dcc7f9007560f4ea3f08948c54a9251"
+  }
+]
