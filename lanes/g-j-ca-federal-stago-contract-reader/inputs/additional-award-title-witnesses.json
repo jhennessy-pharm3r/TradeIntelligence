@@ -1,0 +1,57 @@
+[
+  {
+    "baseContract": "W7702-196121/001/EDM",
+    "heading": "CHEMICALS, RESEARCH",
+    "source": {
+      "url": "https://canadabuys.canada.ca/en/tender-opportunities/award-notice/w7702-196121001edm",
+      "sha256": "0b678f0b59a18084db38eb2b82ab351d9ca018309abc357892e6cde261b208ff",
+      "bytes": 56617,
+      "capturesMatched": 2
+    },
+    "locator": "Award notice heading and contract number"
+  },
+  {
+    "baseContract": "W7719-185412/001/KIN",
+    "heading": "Chemical Analysis Instruments",
+    "source": {
+      "url": "https://canadabuys.canada.ca/en/tender-opportunities/award-notice/w7719-185412001kin",
+      "sha256": "4979520a3f351302204470327cc5190a162b5c33e0d5c97e0a599007c831e513",
+      "bytes": 56333,
+      "capturesMatched": 2
+    },
+    "locator": "Award notice heading and contract number"
+  },
+  {
+    "baseContract": "W7719-215527/001/KIN",
+    "heading": "Laboratory Equipment and Supplies",
+    "source": {
+      "url": "https://canadabuys.canada.ca/en/tender-opportunities/award-notice/w7719-215527001kin",
+      "sha256": "39b46ed8a549861acd9ce6613c8695d0a039ce10eb6a403272b2ecfda0e30c28",
+      "bytes": 58720,
+      "capturesMatched": 2
+    },
+    "locator": "Award notice heading and contract number"
+  },
+  {
+    "baseContract": "CW2405418",
+    "heading": "W7702-256417 - Preventative Maintenance Services",
+    "source": {
+      "url": "https://canadabuys.canada.ca/en/tender-opportunities/award-notice/cw2405418",
+      "sha256": "38a182f9d3c54681304ec6d3d1f1def49b8c2c1cf4599d0381b2967e0e0e029d",
+      "bytes": 57979,
+      "capturesMatched": 2
+    },
+    "locator": "Award notice heading and contract number"
+  },
+  {
+    "baseContract": "CW2426592",
+    "heading": "W7719-268836 Stago Coagulation Analyzer Services and Consumables",
+    "source": {
+      "url": "https://canadabuys.canada.ca/en/tender-opportunities/award-notice/cw2426592",
+      "sha256": "3bb18388d46ca040ed5e079e24c38e5da98b6e519f3f98a2e0d60c7ae16bc6d3",
+      "bytes": 58065,
+      "capturesMatched": 2
+    },
+    "locator": "Award notice heading and contract number"
+  }
+]

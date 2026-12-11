@@ -1,0 +1,53 @@
+[
+  {
+    "contract": "CW2405418",
+    "revision": "000",
+    "awardDate": "2025-11-26",
+    "amendmentDate": null,
+    "expiryDate": "2026-11-25",
+    "labelAsPrinted": "Amendment value",
+    "heading": "W7702-256417 - Preventative Maintenance Services",
+    "recordAmount": "CAD 11,247.60",
+    "separateTotal": "CAD 22,495.20",
+    "source": {
+      "url": "https://canadabuys.canada.ca/en/tender-opportunities/contract-history/cw2405418-000",
+      "sha256": "8081b586b31df2986ccd3ff1bbcbea1b88a3826062ebb202af72facf487dcb83",
+      "bytes": 68788,
+      "capturesMatched": 2
+    }
+  },
+  {
+    "contract": "CW2405418",
+    "revision": "001",
+    "awardDate": "2025-11-26",
+    "amendmentDate": "2026-08-17",
+    "expiryDate": "2026-11-25",
+    "labelAsPrinted": "Amendment value",
+    "heading": "W7702-256417 - Preventative Maintenance Services",
+    "recordAmount": "CAD 11,247.60",
+    "separateTotal": "CAD 22,495.20",
+    "source": {
+      "url": "https://canadabuys.canada.ca/en/tender-opportunities/contract-history/cw2405418-001",
+      "sha256": "b9f6795374dc59d1cdb0ad7a3d91e3da1793fcba7daca5ea28e9589436f3bb21",
+      "bytes": 69699,
+      "capturesMatched": 2
+    }
+  },
+  {
+    "contract": "CW2426592",
+    "revision": "000",
+    "awardDate": "2026-06-01",
+    "amendmentDate": null,
+    "expiryDate": "2029-03-31",
+    "labelAsPrinted": "Amendment value",
+    "heading": "W7719-268836 Stago Coagulation Analyzer Services and Consumables",
+    "recordAmount": "CAD 53,374.42",
+    "separateTotal": "CAD 53,374.42",
+    "source": {
+      "url": "https://canadabuys.canada.ca/en/tender-opportunities/contract-history/cw2426592-000",
+      "sha256": "97e4c5f5c28347e38b73cc62274d26eedb6b0a4d5a7f2710cf66b5db033aaf21",
+      "bytes": 57773,
+      "capturesMatched": 2
+    }
+  }
+]
