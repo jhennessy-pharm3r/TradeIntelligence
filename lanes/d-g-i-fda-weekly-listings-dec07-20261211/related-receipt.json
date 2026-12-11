@@ -1,0 +1,97 @@
+{
+  "olderRegistryCatalogueWitnesses": [
+    {
+      "brandAsFiled": "STA® - Staclot® dRVV Screen 5",
+      "labelerCompanyAsFiled": "DIAGNOSTICA STAGO",
+      "primaryDi": "13607450003335",
+      "unitOfUseDi": "03607450003338",
+      "registryModelAsFiled": "00333",
+      "registryCatalogueNumberAsFiled": null,
+      "catalogueREFAsPublished": "00333",
+      "cataloguePagePrinted": 35,
+      "cataloguePdfPage": 36,
+      "registryPremarketAsFiled": "K061805",
+      "registrySupplementAsFiled": "000",
+      "recordPublishedDate": "2016-09-15",
+      "registryPublicVersionDate": "2021-04-08",
+      "source": {
+        "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=13607450003335",
+        "bytes": 2753,
+        "sha256": "0dd9e0db361fee3e190310c8c096735bedbded4f9ad883e5ec6351caca23f561",
+        "sameOriginalBodies": 2
+      }
+    },
+    {
+      "brandAsFiled": "STA® - Staclot® dRVV Confirm",
+      "labelerCompanyAsFiled": "DIAGNOSTICA STAGO",
+      "primaryDi": "13607450003342",
+      "unitOfUseDi": "03607450003345",
+      "registryModelAsFiled": "00334",
+      "registryCatalogueNumberAsFiled": null,
+      "catalogueREFAsPublished": "00334",
+      "cataloguePagePrinted": 35,
+      "cataloguePdfPage": 36,
+      "registryPremarketAsFiled": "K061805",
+      "registrySupplementAsFiled": "000",
+      "recordPublishedDate": "2016-09-15",
+      "registryPublicVersionDate": "2021-04-23",
+      "source": {
+        "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=13607450003342",
+        "bytes": 2752,
+        "sha256": "9b0a64a3a48098a968db2e9efed7f53d1f8e0f72051b7db4db3e7b1da71fd138",
+        "sameOriginalBodies": 2
+      }
+    },
+    {
+      "brandAsFiled": "STA® - Staclot® dRVV Screen 2",
+      "labelerCompanyAsFiled": "DIAGNOSTICA STAGO",
+      "primaryDi": "13607450003397",
+      "unitOfUseDi": "03607450003390",
+      "registryModelAsFiled": "00339",
+      "registryCatalogueNumberAsFiled": null,
+      "catalogueREFAsPublished": "00339",
+      "cataloguePagePrinted": 35,
+      "cataloguePdfPage": 36,
+      "registryPremarketAsFiled": "K061805",
+      "registrySupplementAsFiled": "000",
+      "recordPublishedDate": "2016-09-15",
+      "registryPublicVersionDate": "2021-04-12",
+      "source": {
+        "url": "https://accessgudid.nlm.nih.gov/api/v3/devices/lookup.json?di=13607450003397",
+        "bytes": 2753,
+        "sha256": "a851a535ccdb4f0953af254d4e53ca38c3c3fb40da08c72af11c51a65d3a98cd",
+        "sameOriginalBodies": 2
+      }
+    }
+  ],
+  "sourceEvidence": {
+    "FDA-K263879-review.pdf": {
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/reviews/K263879.pdf",
+      "bytes": 177582,
+      "sha256": "2498f5219d53bafaf876c8670dda8324803aa5c6f91b895fb846496cf27a977b",
+      "sameOriginalBodies": 2
+    },
+    "FDA-K061805.pdf": {
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf6/K061805.pdf",
+      "bytes": 139741,
+      "sha256": "69b478c5a154cfd1704bf6f93a00bbf2d09134061447f04e76cc2b772f5aaabd",
+      "sameOriginalBodies": 2
+    },
+    "Stago-2025-NA.pdf": {
+      "url": "https://www.stago-us.com/sites/stago_us/files/2025-03/2025%20DSI%20Product%20Catalog%20-%20NA_PROM_24_0112.pdf",
+      "bytes": 14511099,
+      "sha256": "6b434f5e9ada1a7a95243ae4ad00962a1ac7168a90a6a279c4d4416ff8d0478b",
+      "sameOriginalBodies": 2
+    }
+  },
+  "newerReview": {
+    "fdaDecision": "K263879",
+    "referencesSeparateAnalyzerDecision": "K212183",
+    "page": 1
+  },
+  "olderDecisionWitness": {
+    "fdaDecision": "K061805",
+    "sourceScope": "The older applicant PDF identifies the combined Screen/Confirm decision; the registry version/model records independently print its exact key."
+  },
+  "boundary": "All three checked NLM records still print K061805; no K263879 UDI or precise package variant is inferred. Historical catalogue REF and NLM model agree, but the NLM catalogue field is blank and must not be overwritten. Do not infer current inventory, materials, import or ownership."
+}
