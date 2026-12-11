@@ -27,6 +27,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 [BioCytex insert-page audit #616](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/616) is retained on main (ad065cac, [Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48254160787)). Fifteen original fingerprints and 117 candidate page locators passed offline replay. No product, material composition or regulatory claim was admitted to the demo.
 
+[Ontinyent Stago coagulation contract #702](docs/lanes/j-i-es-ontinyent-stago-release-2026-12-11.md) is verified live. One lot links to its award, formalization and signed contract; the two planned starts remain separate.
+
 [Ector County and Windom Stago records #700](docs/lanes/j-i-ector-windom-stago-release-2026-12-11.md) are verified live. Two separate historical cases link to five publisher documents without counting repeated Windom filings as additional purchases.
 
 [Federal agreement activity #698](docs/lanes/j-i-stago-bpa-child-activity-release-2026-12-11.md) is verified live. The existing VA call is linked once, and the separate agreement shows only the source’s dated empty order result.
