@@ -6,7 +6,7 @@ for(const width of [320,1440])test('Spain links exact contracts without fabricat
   await expect(country.locator('option[value=ES]')).toHaveCount(1);
   await country.selectOption('ES');
   const all=page.getByRole('region',{name:'Spanish hospital coagulation contracts'});
-  await expect(all.getByRole('article')).toHaveCount(2);
+  await expect(all.getByRole('article')).toHaveCount(3);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   await page.goto('/#/organization?q=A%2FSUM-044924%2F2025L07&country=ES');
   const reader=page.getByRole('region',{name:'Spanish hospital coagulation contracts'});
@@ -23,6 +23,14 @@ for(const width of [320,1440])test('Spain links exact contracts without fabricat
   await expect(reader).toContainText('€20,174.75');
   await expect(reader).toContainText('€3.13');
   await expect(reader).toContainText('28 February 2029');
+  await page.goto('/#/organization?q=CONTPASARA5832025L1DSXO&country=ES');
+  await expect(reader.getByRole('article')).toHaveCount(1);
+  await expect(reader).toContainText('Hospital General d’Ontinyent: lot 1');
+  for(const token of ['€260,308.80','€314,973.65','8 July 2025','1 August 2025','1 September 2025','1 October 2025','actual start was not verified','product-or-service origin field'])await expect(reader).toContainText(token);
+  await reader.getByText('Original procurement sources',{exact:true}).press('Enter');
+  await expect(reader.getByRole('link',{name:'Signed contract, clauses five and six on page 2'})).toHaveAttribute('href',/^https:\/\/contrataciondelestado\.es\/.*#page=2$/);
+  await page.goto('/#/products?q=CONTPASARA5832025L1DSXO&country=ES');
+  await expect(reader).toHaveCount(0);
   await page.goto('/#/organization?q=4610018054&country=CZ');
   await expect(reader).toHaveCount(0);
   await page.goto('/#/products?q=4610018054&country=ES');
