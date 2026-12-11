@@ -1,0 +1,367 @@
+{
+  "sourceInputs": [
+    {
+      "label": "scope",
+      "path": "docs/audits/data-consolidation-baseline-2026-12-03.json",
+      "sha256": "95400c1d6c168db1d784d3eaa57981179f8fc7a87aea41cd73d7f870c5c5ee89"
+    },
+    {
+      "label": "listing",
+      "path": "src/stago-listing-directory.runtime.json",
+      "sha256": "0e0deb26857099bcd4e7e497749d3aa6cc9ffc16becc352ef31295f811def811"
+    },
+    {
+      "label": "parity",
+      "path": "lanes/d-fda-listing-parity/receipt.json",
+      "sha256": "6b4793884c36f6f4f6aa6275dd51c06cc562d18831d1c46bf8da0c6548fa5ddc"
+    },
+    {
+      "label": "roles",
+      "path": "lanes/c03-fda-weekly-directional-boundary/receipt.json",
+      "sha256": "11f74f8469c04a87a666350ba8cb9ae11380657aa3454c890eedacb5d78102d3"
+    },
+    {
+      "label": "identity",
+      "path": "lanes/c-fda-identity/registration-identity-receipt.json",
+      "sha256": "4cfc1199efdb4e17220d8900397e969ce69adbf0396e25ce0708335af740ccfd"
+    }
+  ],
+  "newSnapshotSources": [
+    {
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Registration.zip",
+      "bytes": 2094906,
+      "sha256": "12559f7fac74c346d1df4c4890cb181d0fe78e152868f2bfdd2a807aaea52cd9",
+      "matchedOriginalCaptures": 2,
+      "member": "Registration.txt",
+      "memberSha256": "b5bfe36c23876fe9f434d270bbf23d4fe7bd50eaa05acd2b1d6cbf24435271f5",
+      "memberBytes": 5342271,
+      "memberCRC32": "c17b193a",
+      "packagingDateUnzoned": "2026-12-07",
+      "encoding": "cp1252",
+      "rowCounts": {
+        "nonblank": 45163,
+        "screened": 45162,
+        "extraEmptyFields": 1
+      },
+      "held": [
+        {
+          "record": 12835,
+          "actualFields": 16,
+          "expectedFields": 15
+        }
+      ]
+    },
+    {
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/registration_listing.zip",
+      "bytes": 3136774,
+      "sha256": "5ac5f5f9ed29171eb306443467111d9155ee09a71d498cab64f677dde5cf66b3",
+      "matchedOriginalCaptures": 2,
+      "member": "registration_listing.txt",
+      "memberSha256": "1b86f4fb75d61dc9b5e57bd9cb5e15ec9b9889c08362d9c7811b1b00f48d1220",
+      "memberBytes": 9951508,
+      "memberCRC32": "43748a54",
+      "packagingDateUnzoned": "2026-12-07",
+      "encoding": "utf-8-sig",
+      "rowCounts": {
+        "nonblank": 339276,
+        "screened": 339276
+      },
+      "held": []
+    },
+    {
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Listing_PCD.zip",
+      "bytes": 3724207,
+      "sha256": "499a98b7ce862079238b2ce8bfa48165fbe5a4112aa16a6125f1d4942b05d676",
+      "matchedOriginalCaptures": 2,
+      "member": "Listing_PCD.txt",
+      "memberSha256": "2155d0ef77bdbf9e7aa656afa58a9c022b623e3097652b6bbb0b8788c8b7fde7",
+      "memberBytes": 12099089,
+      "memberCRC32": "b642694d",
+      "packagingDateUnzoned": "2026-12-07",
+      "encoding": "utf-8-sig",
+      "rowCounts": {
+        "nonblank": 331120,
+        "screened": 331120
+      },
+      "held": []
+    },
+    {
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Listing_Proprietary_Name.zip",
+      "bytes": 10252859,
+      "sha256": "a50ba03ba33e063f11feccf4cc0ff242327e30afd79c478eca1c716066f097eb",
+      "matchedOriginalCaptures": 2,
+      "member": "Listing_Proprietary_Name.txt",
+      "memberSha256": "2d82e6f46f89319020a4efc0b3ae1d2d2f08ae52c188699378d0414218217268",
+      "memberBytes": 38515029,
+      "memberCRC32": "8ca95e7a",
+      "packagingDateUnzoned": "2026-12-07",
+      "encoding": "cp1252",
+      "rowCounts": {
+        "nonblank": 741382,
+        "screened": 741382
+      },
+      "held": []
+    },
+    {
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/listing_estabtypes.zip",
+      "bytes": 1034103,
+      "sha256": "e8fef7fd7b0e4cd4819654f363962563678b52b3da677d2db41eb1233701535d",
+      "matchedOriginalCaptures": 2,
+      "member": "listing_estabtypes.txt",
+      "memberSha256": "b63f73f090dc82b51dd28ef0c10d1ff44d75854c10d3c6131b2f7aca1a1e0c78",
+      "memberBytes": 6927575,
+      "memberCRC32": "13a5534d",
+      "packagingDateUnzoned": "2026-12-07",
+      "encoding": "utf-8-sig",
+      "rowCounts": {
+        "nonblank": 415553,
+        "screened": 415553
+      },
+      "held": []
+    },
+    {
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Reg_Imp_ID_by_Manu.zip",
+      "bytes": 1277048,
+      "sha256": "a2265bdbf93995a4b8a62940cfa8b69736864a58df8091994f4d12f104b62aec",
+      "matchedOriginalCaptures": 2,
+      "member": "Reg_Imp_ID_by_Manu.txt",
+      "memberSha256": "f9a2aa539e7af56326ff48bc44ee863a9e4be8e341579767d3da5b3c9830877d",
+      "memberBytes": 6475458,
+      "memberCRC32": "1cbf28aa",
+      "packagingDateUnzoned": "2026-12-07",
+      "encoding": "utf-8-sig",
+      "rowCounts": {
+        "nonblank": 262350,
+        "screened": 262350
+      },
+      "held": []
+    },
+    {
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Manu_ID_by_Imp.zip",
+      "bytes": 1118657,
+      "sha256": "a8e37971ab14d8c6bb3b59673f2f59f4f64eeb3eae1f9f2f1ffe2a93d34dba21",
+      "matchedOriginalCaptures": 2,
+      "member": "Manu_ID_by_Imp.txt",
+      "memberSha256": "6ef081d800c074cfcdfde06a6af3cc5603843a5c89330d44a5f9490d41409557",
+      "memberBytes": 4865892,
+      "memberCRC32": "f9f02848",
+      "packagingDateUnzoned": "2026-12-07",
+      "encoding": "utf-8-sig",
+      "rowCounts": {
+        "nonblank": 155173,
+        "screened": 155173
+      },
+      "held": []
+    }
+  ],
+  "registrationComparison": {
+    "selectedFeis": 10,
+    "candidateFeis": 30,
+    "formerCandidateStratum": 22,
+    "formerlyOmittedCandidateStratum": 8,
+    "selectedMatchedFacilityFeis": 7,
+    "candidateExactMatches": [],
+    "sameExactFiledFeiToKeySetAsPinnedNovember30": true,
+    "selectedReportedAddressRows": {
+      "2245451": {
+        "facilityAddressRows": 1,
+        "otherAddressRows": 0
+      },
+      "3001573851": {
+        "facilityAddressRows": 1,
+        "otherAddressRows": 1
+      },
+      "3003565434": {
+        "facilityAddressRows": 1,
+        "otherAddressRows": 1
+      },
+      "3003943960": {
+        "facilityAddressRows": 1,
+        "otherAddressRows": 1
+      },
+      "3004737529": {
+        "facilityAddressRows": 1,
+        "otherAddressRows": 0
+      },
+      "3008386529": {
+        "facilityAddressRows": 1,
+        "otherAddressRows": 1
+      },
+      "3014240198": {
+        "facilityAddressRows": 1,
+        "otherAddressRows": 0
+      }
+    }
+  },
+  "listingComparison": {
+    "distinctListingIds": 289,
+    "distinctFileIds": 287,
+    "sourceCodeRelations": 314,
+    "sourceProprietaryNameRows": 415,
+    "sourceRoleRelations": 416,
+    "rawTupleOccurrences": 467,
+    "distinctLiteralTuples": 388,
+    "exactTuplesAlsoInPublicIndex": 384,
+    "literalSourceOnlyTuplesHeld": [
+      {
+        "fei": "2245451",
+        "literalProprietaryName": "STA®-Staclot® dRVV Confirm",
+        "fdaProductCode": "GIR",
+        "applicationAsFiled": "K263879",
+        "sourceLocators": [
+          [
+            338716,
+            736839,
+            206734
+          ]
+        ]
+      },
+      {
+        "fei": "2245451",
+        "literalProprietaryName": "STA®-Staclot® dRVV Screen",
+        "fdaProductCode": "GIR",
+        "applicationAsFiled": "K263879",
+        "sourceLocators": [
+          [
+            338716,
+            736838,
+            206734
+          ]
+        ]
+      },
+      {
+        "fei": "2245451",
+        "literalProprietaryName": "TriniCLOT Calcium Chloride 0.025 M",
+        "fdaProductCode": "GFO",
+        "applicationAsFiled": "K895255",
+        "sourceLocators": [
+          [
+            154621,
+            270984,
+            311899
+          ]
+        ]
+      },
+      {
+        "fei": "3008386529",
+        "literalProprietaryName": "TriniCLOT Calcium Chloride (0.025M)",
+        "fdaProductCode": "GFO",
+        "applicationAsFiled": "K895255",
+        "sourceLocators": [
+          [
+            28518,
+            21299,
+            252893
+          ]
+        ]
+      }
+    ],
+    "publicIndexOnlyTuplesHeld": [
+      {
+        "fei": "2245451",
+        "literalProprietaryName": "TriniCLOT Calcium Chloride 025 M",
+        "fdaProductCode": "GFO",
+        "applicationAsFiled": "K895255",
+        "sourceLocators": []
+      },
+      {
+        "fei": "3008386529",
+        "literalProprietaryName": "TriniCLOT Calcium Chloride (025M)",
+        "fdaProductCode": "GFO",
+        "applicationAsFiled": "K895255",
+        "sourceLocators": []
+      }
+    ]
+  },
+  "exactK263879Listing": {
+    "establishmentFei": "2245451",
+    "filedRegistrationKey": "12815",
+    "registrationListingId": "1037823",
+    "fileId": "1151127414",
+    "registrationListingLogicalRecord": 338716,
+    "premarketNumberAsFiled": "K263879",
+    "productCodeAsFiled": "GIR",
+    "establishmentTypeIdsAsFiled": [
+      "11"
+    ],
+    "proprietaryNames": [
+      {
+        "fei": "2245451",
+        "literalProprietaryName": "STA®-Staclot® dRVV Confirm",
+        "fdaProductCode": "GIR",
+        "applicationAsFiled": "K263879",
+        "sourceLocators": [
+          [
+            338716,
+            736839,
+            206734
+          ]
+        ]
+      },
+      {
+        "fei": "2245451",
+        "literalProprietaryName": "STA®-Staclot® dRVV Screen",
+        "fdaProductCode": "GIR",
+        "applicationAsFiled": "K263879",
+        "sourceLocators": [
+          [
+            338716,
+            736838,
+            206734
+          ]
+        ]
+      }
+    ],
+    "granularity": "Two proprietary-name records on one exact listing. No variant-specific DIs, catalogue REFs, manufacturing inputs, or new shipments inferred."
+  },
+  "directionalReportingComparison": {
+    "matrixOrderedPairs": 49,
+    "positivePairs": [
+      {
+        "manufacturerFei": "3001573851",
+        "importerFei": "2245451",
+        "manufacturerReportRows": 11,
+        "importerReportRows": 11,
+        "bothDirectionsAtPairFileGrain": 10,
+        "distinctPairFileIds": 12
+      },
+      {
+        "manufacturerFei": "3003565434",
+        "importerFei": "2245451",
+        "manufacturerReportRows": 113,
+        "importerReportRows": 69,
+        "bothDirectionsAtPairFileGrain": 58,
+        "distinctPairFileIds": 124
+      },
+      {
+        "manufacturerFei": "3003943960",
+        "importerFei": "2245451",
+        "manufacturerReportRows": 4,
+        "importerReportRows": 11,
+        "bothDirectionsAtPairFileGrain": 4,
+        "distinctPairFileIds": 11
+      },
+      {
+        "manufacturerFei": "3008386529",
+        "importerFei": "2245451",
+        "manufacturerReportRows": 28,
+        "importerReportRows": 56,
+        "bothDirectionsAtPairFileGrain": 28,
+        "distinctPairFileIds": 56
+      }
+    ],
+    "samePositivePairCountsAsPrior": true,
+    "sourceRowPartitions": {
+      "manufacturerReport": {
+        "bothScopedKeys": 156,
+        "neitherScopedKey": 262194
+      },
+      "importerReport": {
+        "bothScopedKeys": 147,
+        "knownImporterKeyOnly": 57,
+        "neitherScopedKey": 154969
+      }
+    }
+  },
+  "scope": "FDA registration/listing and registered reporting directions only, not new portfolio admission, current authorization, a company identity determination, shipment data, delivery, importer of record, or regulatory applicability. No raw company/address/contact data."
+}
