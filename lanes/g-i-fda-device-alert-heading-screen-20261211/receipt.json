@@ -1,0 +1,82 @@
+{
+  "indexUrl": "https://www.accessdata.fda.gov/cms_IA/ialist.html",
+  "indexOriginalCaptures": 2,
+  "indexSha256": "21655ea3ac08c82ceec5aaaa7be73fac9c4a0f4f81520fc86637d4ca698c05e4",
+  "terms": [
+    "stago",
+    "tcoag",
+    "hemosonics",
+    "hemo sonics",
+    "biocytex",
+    "bio cytex",
+    "thrombinoscope",
+    "diagdev",
+    "arteion",
+    "agro bio",
+    "american bioproducts",
+    "dsrv",
+    "dsb hemostasis",
+    "gradipore",
+    "trinity biotech",
+    "synapse biomedical"
+  ],
+  "firmHeadingObservations": 1327,
+  "alerts": [
+    {
+      "alert": "89-04",
+      "url": "https://www.accessdata.fda.gov/cms_IA/importalert_241.html",
+      "indexRevisionDateAsPrinted": "11/20/2026",
+      "bytes": 582942,
+      "sha256": "1b65591c826b5be9c2d4b66d3590fd63929d9eecf793b9251a39d4328743d352",
+      "matchedOriginalCaptures": 2,
+      "redFirmHeadings": 180,
+      "uniqueNormalizedHeadings": 178,
+      "matchingHeadings": []
+    },
+    {
+      "alert": "89-08",
+      "url": "https://www.accessdata.fda.gov/cms_IA/importalert_244.html",
+      "indexRevisionDateAsPrinted": "11/10/2026",
+      "bytes": 1832557,
+      "sha256": "23c87f564163de804101a02c6d5ff95ec97c769767a969bb2e0a3953452261e6",
+      "matchedOriginalCaptures": 2,
+      "redFirmHeadings": 1055,
+      "uniqueNormalizedHeadings": 991,
+      "matchingHeadings": []
+    },
+    {
+      "alert": "89-16",
+      "url": "https://www.accessdata.fda.gov/cms_IA/importalert_601.html",
+      "indexRevisionDateAsPrinted": "12/07/2026",
+      "bytes": 58754,
+      "sha256": "6a9141e7cee24d32188a836c88cd2a3f4a56e064401154106d69c0cbebc45504",
+      "matchedOriginalCaptures": 2,
+      "redFirmHeadings": 6,
+      "uniqueNormalizedHeadings": 6,
+      "matchingHeadings": []
+    },
+    {
+      "alert": "89-17",
+      "url": "https://www.accessdata.fda.gov/cms_IA/importalert_1156.html",
+      "indexRevisionDateAsPrinted": "05/05/2026",
+      "bytes": 74820,
+      "sha256": "44163dc76666c37f1ea70ce543ddd1332d1de950e574f9872daeade6a5d1c546",
+      "matchedOriginalCaptures": 2,
+      "redFirmHeadings": 13,
+      "uniqueNormalizedHeadings": 11,
+      "matchingHeadings": []
+    },
+    {
+      "alert": "99-34",
+      "url": "https://www.accessdata.fda.gov/cms_IA/importalert_1125.html",
+      "indexRevisionDateAsPrinted": "12/01/2026",
+      "bytes": 602661,
+      "sha256": "5067e8ee6c913a8974db6b38496ded29f4c470d75cdd0c77d97642798d8453a8",
+      "matchedOriginalCaptures": 2,
+      "redFirmHeadings": 73,
+      "uniqueNormalizedHeadings": 66,
+      "matchingHeadings": []
+    }
+  ],
+  "scope": "Five selected FDA Red Lists; normalised name terms only. Some headings repeat across lists and are not distinct companies. No FEI, exact legal identity, historical coverage, shipment, unrestricted trade or regulatory applicability inference."
+}
