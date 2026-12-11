@@ -1,0 +1,33 @@
+import {expect,test} from '@playwright/test';
+
+for(const width of [320,1440])test('older Taiwan notice compares exact foreign lots without moving the quantity '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ await page.goto('/#/products?country=TW&q=Taiwan%20notice%2023666');
+ const tw=page.getByRole('region',{name:'Taiwan affected-import evidence by notice',exact:true});
+ await expect(tw.getByText('2 affected boxes reported imported',{exact:true})).toBeVisible();
+ const disclosure=tw.getByText('Compare the same lot in German and Colombian records',{exact:true});
+ await disclosure.press('Enter');
+ await expect(tw.getByRole('link',{name:'BfArM-hosted letter, page 1'})).toHaveAttribute('href',/04115_17.*#page=1$/);
+ const opener=tw.getByRole('link',{name:'Open Colombian notice RDR1705-6',exact:true});
+ await opener.press('Enter');
+ const co=page.getByRole('region',{name:/Colombia INVIMA RDR1705-6/});
+ await expect(co.getByRole('heading')).toBeFocused();
+ await expect(co).toContainText('ANNAR DIAGNOSTICA IMPORT S.A.S.');
+ await expect(co).toContainText('That is not the status of the registration');
+ await expect(co.getByText('2 affected boxes reported imported',{exact:true})).toHaveCount(0);
+ await expect(tw).toHaveCount(0);
+ await page.goBack();await expect(opener).toBeFocused();
+ await page.goto('/#/trade?country=TW&q=Taiwan%20notice%2049657');
+ const ddi=page.getByRole('region',{name:'Taiwan FDA affected imports: STA-LIATEST D-DI Plus',exact:true});
+ const older=ddi.getByText('Compare the 2025 lots in the German-hosted letter',{exact:true});
+ await older.press('Enter');
+ await expect(ddi.getByRole('link',{name:'BfArM-hosted original letter, page 1'})).toHaveAttribute('href',/42894-25.*#page=1$/);
+ await expect(ddi).toContainText('271330 and 271410');
+ await expect(ddi).toContainText('373 affected units are Taiwan’s count alone');
+ await expect(ddi.getByText(/Compare the matching lots in Switzerland and Denmark/)).toHaveCount(0);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ await page.goto('/#/regulation?country=CO&q=RDR1705-06');
+ await expect(co).toHaveCount(0);
+ await page.goto('/#/regulation?country=CA&q=RDR1705-6');
+ await expect(co).toHaveCount(0);
+});

@@ -1,5 +1,6 @@
 import {routeHref,type Route} from './model';
 import ddiComparison from './tw-europe-ddi-comparison.json' with {type:'json'};
+import {TwArchivedDdiCrossCheck} from './TwArchivedLotCrossCheck';
 import {selectTwDdiAffectedImports,twDdiJurisdiction,twDdiPermit,twDdiPermitCompanion as permit,twDdiRef,twDdiUdi} from './tw-ddi-affected-imports';
 
 const iso=(value:string)=>'20'+value.slice(0,2)+'-'+value.slice(2,4)+'-'+value.slice(4,6);
@@ -42,6 +43,7 @@ export function TwDdiAffectedImports({route}:{route:Route}){
     <p>{n.localAction} The notices name 成信新貿易股份有限公司 for the local action, not as the customs importer of record.</p>
     <p><a href={n.url} target="_blank" rel="noreferrer">Original Taiwan FDA notice {n.notice} (new tab)</a></p>
    </details>
+   <TwArchivedDdiCrossCheck noticeId={n.notice}/>
    {n.notice===ddiComparison.taiwanNotice&&<details data-restore-finding-disclosure><summary>Compare the matching lots in Switzerland and Denmark</summary>
     <p>Both regulators host Stago notice {ddiComparison.manufacturerReference}. Its nine listed lots share REF {ddiComparison.ref} and UDI-DI {ddiComparison.udiDi}. The two Taiwan lots match that list. The {n.units} units were reported by Taiwan only, for the two lots together.</p>
     <ul>{ddiComparison.lots.map(lot=><li key={lot.lot}>Lot {lot.lot} · expiry <time dateTime={iso(lot.expiry)}>{iso(lot.expiry)}</time>{lot.listedInTaiwan2026?' · matched in Taiwan notice '+n.notice:''}</li>)}</ul>
