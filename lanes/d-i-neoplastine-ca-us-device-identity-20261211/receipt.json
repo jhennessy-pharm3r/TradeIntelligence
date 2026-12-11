@@ -1,0 +1,252 @@
+{
+  "boundary": {
+    "currentLegalAuthorizationInferred": false,
+    "differentRecordGrains": true,
+    "noDirectUsDiInExactCanadianQuery": true,
+    "noSeparateRecallOrShipmentCount": true
+  },
+  "canada": {
+    "00666": {
+      "exactReferenceRows": 6,
+      "excludedExactReferenceRows": [
+        {
+          "reason": "exact_reference_collision_non_stago"
+        }
+      ],
+      "searchedUsDiResponseRows": 0,
+      "stagoRows": [
+        {
+          "device": 198718,
+          "deviceEndDate": "2010-03-15",
+          "deviceFirstIssueDate": "1999-11-10",
+          "deviceName": "STA SYSTEM - ANALYZERS - CLASS 2",
+          "identifierEndDate": "2010-03-15",
+          "identifierFirstIssueDate": "2004-12-02",
+          "licence": 14320,
+          "licenceName": "STAGO STA SYSTEM"
+        },
+        {
+          "device": 546853,
+          "deviceEndDate": "2019-01-04",
+          "deviceFirstIssueDate": "2010-03-15",
+          "deviceName": "STA SYSTEM - NEOPLASTINE CL (THROMBOPLASTIN)",
+          "identifierEndDate": "2019-01-04",
+          "identifierFirstIssueDate": "2010-03-15",
+          "licence": 14320,
+          "licenceName": "STAGO STA SYSTEM"
+        },
+        {
+          "device": 1007606,
+          "deviceEndDate": null,
+          "deviceFirstIssueDate": "2019-01-04",
+          "deviceName": "STA - NEOPLASTINE CI 10, STA - NEOPLASTINE CI PLUS 10",
+          "identifierEndDate": "2023-01-10",
+          "identifierFirstIssueDate": "2019-01-04",
+          "licence": 14320,
+          "licenceName": "STAGO STA SYSTEM"
+        },
+        {
+          "device": 543575,
+          "deviceEndDate": "2019-03-05",
+          "deviceFirstIssueDate": "2010-07-22",
+          "deviceName": "STA SATELLITE - NEOPLASTINE CI",
+          "identifierEndDate": "2019-03-05",
+          "identifierFirstIssueDate": "2010-07-22",
+          "licence": 83441,
+          "licenceName": "STAGO STA SATELLITE SYSTEM"
+        },
+        {
+          "device": 1009337,
+          "deviceEndDate": null,
+          "deviceFirstIssueDate": "2019-03-05",
+          "deviceName": "STA - NEOPLASTINE CI, STA - NEOPLASTINE CI PLUS",
+          "identifierEndDate": "2022-12-30",
+          "identifierFirstIssueDate": "2019-03-05",
+          "licence": 83441,
+          "licenceName": "STAGO STA SATELLITE SYSTEM"
+        }
+      ],
+      "substringSearchRows": 71
+    },
+    "00667": {
+      "exactReferenceRows": 9,
+      "excludedExactReferenceRows": [],
+      "searchedUsDiResponseRows": 0,
+      "stagoRows": [
+        {
+          "device": 198718,
+          "deviceEndDate": "2010-03-15",
+          "deviceFirstIssueDate": "1999-11-10",
+          "deviceName": "STA SYSTEM - ANALYZERS - CLASS 2",
+          "identifierEndDate": "2010-03-15",
+          "identifierFirstIssueDate": "2004-12-02",
+          "licence": 14320,
+          "licenceName": "STAGO STA SYSTEM"
+        },
+        {
+          "device": 546853,
+          "deviceEndDate": "2019-01-04",
+          "deviceFirstIssueDate": "2010-03-15",
+          "deviceName": "STA SYSTEM - NEOPLASTINE CL (THROMBOPLASTIN)",
+          "identifierEndDate": "2019-01-04",
+          "identifierFirstIssueDate": "2010-03-15",
+          "licence": 14320,
+          "licenceName": "STAGO STA SYSTEM"
+        },
+        {
+          "device": 1007606,
+          "deviceEndDate": null,
+          "deviceFirstIssueDate": "2019-01-04",
+          "deviceName": "STA - NEOPLASTINE CI 10, STA - NEOPLASTINE CI PLUS 10",
+          "identifierEndDate": null,
+          "identifierFirstIssueDate": "2019-01-04",
+          "licence": 14320,
+          "licenceName": "STAGO STA SYSTEM"
+        },
+        {
+          "device": 198748,
+          "deviceEndDate": "2019-04-04",
+          "deviceFirstIssueDate": "1999-11-10",
+          "deviceName": "STA COAGULATION SYSTEM - PROTHROMBIN TIME",
+          "identifierEndDate": "2019-04-04",
+          "identifierFirstIssueDate": "2004-12-03",
+          "licence": 14329,
+          "licenceName": "STA COAGULATION SYSTEM"
+        },
+        {
+          "device": 1010499,
+          "deviceEndDate": null,
+          "deviceFirstIssueDate": "2019-04-04",
+          "deviceName": "STA - NEOPLASTINE CI PLUS 10",
+          "identifierEndDate": null,
+          "identifierFirstIssueDate": "2019-04-04",
+          "licence": 14329,
+          "licenceName": "STA COAGULATION SYSTEM"
+        },
+        {
+          "device": 225748,
+          "deviceEndDate": "2019-08-08",
+          "deviceFirstIssueDate": "2006-09-26",
+          "deviceName": "STA-R EVOLUTION SYSTEM - COAGULATION SYSTEM PROTHROMBIN TIME",
+          "identifierEndDate": "2019-08-08",
+          "identifierFirstIssueDate": "2006-09-26",
+          "licence": 72389,
+          "licenceName": "STAGO STA-R EVOLUTION SYSTEM"
+        },
+        {
+          "device": 1014279,
+          "deviceEndDate": null,
+          "deviceFirstIssueDate": "2019-08-08",
+          "deviceName": "STA - NEOPLASTINE CI PLUS",
+          "identifierEndDate": null,
+          "identifierFirstIssueDate": "2019-08-08",
+          "licence": 72389,
+          "licenceName": "STAGO STA-R EVOLUTION SYSTEM"
+        },
+        {
+          "device": 543575,
+          "deviceEndDate": "2019-03-05",
+          "deviceFirstIssueDate": "2010-07-22",
+          "deviceName": "STA SATELLITE - NEOPLASTINE CI",
+          "identifierEndDate": "2019-03-05",
+          "identifierFirstIssueDate": "2010-07-22",
+          "licence": 83441,
+          "licenceName": "STAGO STA SATELLITE SYSTEM"
+        },
+        {
+          "device": 1009337,
+          "deviceEndDate": null,
+          "deviceFirstIssueDate": "2019-03-05",
+          "deviceName": "STA - NEOPLASTINE CI, STA - NEOPLASTINE CI PLUS",
+          "identifierEndDate": null,
+          "identifierFirstIssueDate": "2019-03-05",
+          "licence": 83441,
+          "licenceName": "STAGO STA SATELLITE SYSTEM"
+        }
+      ],
+      "substringSearchRows": 73
+    }
+  },
+  "canadianNoticeLookup": "RA-67412",
+  "captureDateUtc": "2026-12-11",
+  "comparedNoticeHeadingNames": [
+    "A. STA System - Analyzers - Class 2",
+    "B. STA Coagulation System - Prothrombin Time",
+    "C. STA-R Evolution System - Coagulation System Prothrombin Time",
+    "D. STA Satellite - Neoplastine CL",
+    "E. STA - System - Neoplastine CL (Thromboplastin)"
+  ],
+  "exactNormalizedNoticeHeadings": 4,
+  "laterRegisterIdentifierIntervalsSpanningNoticeStart": {
+    "00666": [
+      {
+        "device": 546853,
+        "licence": 14320
+      },
+      {
+        "device": 543575,
+        "licence": 83441
+      }
+    ],
+    "00667": [
+      {
+        "device": 546853,
+        "licence": 14320
+      },
+      {
+        "device": 198748,
+        "licence": 14329
+      },
+      {
+        "device": 225748,
+        "licence": 72389
+      },
+      {
+        "device": 543575,
+        "licence": 83441
+      }
+    ]
+  },
+  "noticeStartDateAsPrinted": "2018-07-18",
+  "qualifiedNoticeHeading": {
+    "matchClass": "qualified_not_exact_name",
+    "noticeAsPrinted": "STA Satellite - Neoplastine CL",
+    "registryAsPrinted": "STA SATELLITE - NEOPLASTINE CI",
+    "sameReference": "00667"
+  },
+  "reverseCheckedCanadianDeviceRows": 4,
+  "us": {
+    "00666": {
+      "brandAsFiled": "STA® - Néoplastine® CI 10",
+      "catalogueAsFiled": null,
+      "dI": "03607450006667",
+      "historicalSubmission": {
+        "decisionCode": "SESE",
+        "decisionDate": "1992-12-07",
+        "kNumber": "K922565",
+        "nameAsFiled": "NEOPLASTINE(R) CI KIT",
+        "originalApplicant": "American Bioproducts Co."
+      },
+      "labelerAsFiled": "DIAGNOSTICA STAGO",
+      "publicVersionDate": "2021-04-08",
+      "recordPublished": "2016-09-15",
+      "versionModelAsFiled": "00666"
+    },
+    "00667": {
+      "brandAsFiled": "STA® - Néoplastine® CI Plus 10",
+      "catalogueAsFiled": null,
+      "dI": "03607450006674",
+      "historicalSubmission": {
+        "decisionCode": "SESE",
+        "decisionDate": "1992-06-23",
+        "kNumber": "K922040",
+        "nameAsFiled": "NEOPLASTINE CI PLUS",
+        "originalApplicant": "American Bioproducts Co."
+      },
+      "labelerAsFiled": "DIAGNOSTICA STAGO",
+      "publicVersionDate": "2021-04-08",
+      "recordPublished": "2016-09-15",
+      "versionModelAsFiled": "00667"
+    }
+  }
+}
