@@ -60,3 +60,34 @@ for(const width of [320,1440])test('D-Di and older Anti-Xa preserve jurisdiction
  await expect(anti).toHaveCount(0);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
 });
+
+for(const width of [320,1440])test('same D-Di identifier does not merge later FDA and Canadian recall lots '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ const route=(s:string)=>page.goto('/#/'+s);
+ await route('products?q=RA-78085');
+ const earlier=page.getByRole('region',{name:'Historical recall comparison RA-78085',exact:true});
+ const link=earlier.getByRole('link',{name:'Compare the later FDA D-Di recall'});
+ await link.press('Enter');
+ const later=page.getByRole('region',{name:'Later FDA D-Di recall Z-1585-2026',exact:true});
+ await expect(later.getByRole('heading',{name:'Later FDA D-Di recall Z-1585-2026'})).toBeFocused();
+ for(const token of ['98362','03607450005158','34,000 units','5,554 outside','not a Canada count'])await expect(later).toContainText(token);
+ await expect(later).not.toContainText('12,740 units');
+ await expect(later.getByText('FDA lot numbers and a discrepancy',{exact:true})).toBeVisible();
+ await later.getByText('FDA lot numbers and a discrepancy',{exact:true}).press('Enter');
+ await expect(later.getByText(/Entry 7 differs:/)).toContainText('273808 with expiry 2026-12-31, but the separate list shows 273995');
+ await expect(later.getByText(/The FDA prints 12 UDI rows/)).toContainText('11 distinct lot numbers');
+ const lots=later.getByRole('list',{name:'Lot numbers in the FDA UDI rows'});
+ await expect(lots.getByRole('listitem')).toHaveCount(11);
+ const two=lots.getByRole('listitem').filter({hasText:'273808'});
+ await expect(two).toHaveCount(1);
+ await expect(two).toContainText('2026-10-31, 2026-12-31');
+ await expect(lots).not.toContainText('273995');
+ await expect(lots).not.toContainText('271382');
+ await expect(lots).not.toContainText('271411');
+ await page.goBack(); await expect(link).toBeFocused();
+ await route('regulation?country=US&q=Z-1585-2026');
+ await expect(later.getByRole('link',{name:'Compare the earlier D-Di recall'})).toHaveAttribute('href',/country=US/);
+ await route('products?country=CA&q=Z-1585-2026');await expect(later).toHaveCount(0);
+ await route('products?country=CA&q=RA-78085');await expect(link).toHaveCount(0);
+ await route('products?q=00515');await expect(later).toHaveCount(0);
+});

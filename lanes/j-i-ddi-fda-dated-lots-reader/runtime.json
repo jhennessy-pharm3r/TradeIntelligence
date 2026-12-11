@@ -1,0 +1,106 @@
+{
+  "id": "Z-1585-2026",
+  "event": "98362",
+  "reference": "00515",
+  "di": "03607450005158",
+  "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=218462",
+  "deviceUrl": "https://accessgudid.nlm.nih.gov/devices/03607450005158",
+  "initiated": "2026-02-05",
+  "posted": "2026-03-19",
+  "hazardClass": "Class II",
+  "quantity": {
+    "total": 34000,
+    "us": 28446,
+    "outsideUs": 5554
+  },
+  "lots": [
+    {
+      "id": "273015",
+      "expiryAsPrinted": [
+        "2025-09-30"
+      ]
+    },
+    {
+      "id": "273127",
+      "expiryAsPrinted": [
+        "2026-06-30"
+      ]
+    },
+    {
+      "id": "273275",
+      "expiryAsPrinted": [
+        "2026-07-31"
+      ]
+    },
+    {
+      "id": "273567",
+      "expiryAsPrinted": [
+        "2026-08-31"
+      ]
+    },
+    {
+      "id": "273681",
+      "expiryAsPrinted": [
+        "2026-09-30"
+      ]
+    },
+    {
+      "id": "273808",
+      "expiryAsPrinted": [
+        "2026-10-31",
+        "2026-12-31"
+      ]
+    },
+    {
+      "id": "274108",
+      "expiryAsPrinted": [
+        "2026-12-31"
+      ]
+    },
+    {
+      "id": "273128",
+      "expiryAsPrinted": [
+        "2026-06-30"
+      ]
+    },
+    {
+      "id": "273606",
+      "expiryAsPrinted": [
+        "2026-07-31"
+      ]
+    },
+    {
+      "id": "273805",
+      "expiryAsPrinted": [
+        "2026-10-31"
+      ]
+    },
+    {
+      "id": "274219",
+      "expiryAsPrinted": [
+        "2027-01-31"
+      ]
+    }
+  ],
+  "udiRowCount": 12,
+  "numberedLotList": [
+    "273015",
+    "273127",
+    "273275",
+    "273567",
+    "273681",
+    "273808",
+    "273995",
+    "274108",
+    "273128",
+    "273606",
+    "273805",
+    "274219"
+  ],
+  "lotConflict": {
+    "row": 7,
+    "udiLot": "273808",
+    "listedLot": "273995",
+    "udiExpiry": "2026-12-31"
+  }
+}

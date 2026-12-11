@@ -40,3 +40,24 @@ test('the supplemental cases retain two separate FDA quantity units and exact Ca
  assert.equal(more[1].fda[0].primaryDiAsPrinted,null);
  assert.equal(read('public/data/release.json').claims.length,122);
 });
+
+test('later FDA D-Di action shares the DI but no Canadian lots and preserves the FDA entry 7 discrepancy',()=>{
+ const x=read('lanes/j-i-ddi-fda-dated-lots-reader/runtime.json');
+ const earlier=read('lanes/j-i-ca-us-ddi-antixa-reader/runtime.json')[0];
+ assert.equal(x.id,'Z-1585-2026');
+ assert.equal(x.event,'98362');
+ assert.notEqual(x.event,earlier.fda[0].event);
+ assert.equal(x.di,earlier.fda[0].primaryDiAsPrinted);
+ assert.equal(x.reference,earlier.fda[0].reference);
+ assert.equal(new Set(x.lots.map(l=>l.id)).size,11);
+ assert.equal(x.lots.reduce((n,l)=>n+l.expiryAsPrinted.length,0),12);
+ assert.deepEqual(x.lots.find(l=>l.id==='273808').expiryAsPrinted,['2026-10-31','2026-12-31']);
+ assert.equal(x.udiRowCount,12);
+ assert.deepEqual(x.numberedLotList,['273015','273127','273275','273567','273681','273808','273995','274108','273128','273606','273805','274219']);
+ assert.deepEqual(x.lotConflict,{row:7,udiLot:'273808',listedLot:'273995',udiExpiry:'2026-12-31'});
+ assert.deepEqual(x.numberedLotList.filter(id=>!x.lots.some(l=>l.id===id)),['273995']);
+ const earlierLots=earlier.canada.sourceProductRows[0].lotTokensAsPrinted;
+ assert.ok([...x.lots.map(l=>l.id),...x.numberedLotList].every(id=>!earlierLots.includes(id)));
+ assert.equal(x.quantity.us+x.quantity.outsideUs,x.quantity.total);
+ assert.equal(read('public/data/release.json').claims.length,122);
+});
