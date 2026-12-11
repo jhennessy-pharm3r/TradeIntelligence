@@ -1,0 +1,26 @@
+import {expect,test} from '@playwright/test';
+for(const width of [320,1440])test('ExpertCor preserves the exact NLM model and separate catalogue editions '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ await page.goto('/#/products?q=00864608000226&country=US');
+ const region=page.getByRole('region',{name:'ExpertCor Routine: separate catalogue references'});
+ const us=region.getByRole('article',{name:'North American catalogue 01306 · matching NLM model'});
+ const global=region.getByRole('article',{name:'Global catalogue 01494 · Research Product'});
+ await expect(us).toContainText('DSRV Inc');
+ await expect(us).toContainText('Blank');
+ await expect(us.getByRole('link',{name:'Open the original NLM record'})).toHaveAttribute('href',/devices\/00864608000226$/);
+ await expect(us.getByRole('link',{name:/North American catalogue, page 45/})).toHaveAttribute('href',/#page=45$/);
+ await expect(global).toHaveCount(0);
+ const open=us.getByRole('link',{name:'Compare the separate global reference 01494'});
+ await open.press('Enter');
+ await expect(region.getByRole('heading',{name:'ExpertCor Routine: separate catalogue references'})).toBeFocused();
+ await expect(page).toHaveURL(/q=01494/);
+ await expect(global.getByText(/is not assigned to this catalogue entry/)).toBeVisible();
+ await expect(global.getByRole('link',{name:/global catalogue, PDF page 59/})).toHaveAttribute('href',/#page=59$/);
+ await expect(region.getByText('00864608000226',{exact:true})).toHaveCount(0);
+ await page.goBack();await expect(open).toBeFocused();
+ await page.goto('/#/products?q=ExpertCor%20Routine');
+ await expect(us).toBeVisible();await expect(global).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ await page.goto('/#/products?q=01306&country=CA');
+ await expect(region).toHaveCount(0);
+});
