@@ -1,0 +1,67 @@
+{
+  "officialDownload": {
+    "url": "https://www.accessdata.fda.gov/premarket/ftparea/Non_Reg_Imp_ID_by_Manu.zip",
+    "sha256": "c3b61a65cb5cf999aaa9ad3f2c852a17ad8cdbf63bd3873d1cd6c36a0feca9ae",
+    "bytes": 1015396,
+    "sameOriginalCaptures": 2,
+    "member": "Non_Reg_Imp_ID_by_Manu.txt",
+    "memberBytes": 7390010,
+    "memberSha256": "4ce33ec04d343430e7565c48b988f14e6209806e6a184f409b47b01027ec2328",
+    "crc32": "c2dd841b",
+    "encoding": "cp1252",
+    "packagingDateUnzoned": "2026-12-07"
+  },
+  "registrationComparator": {
+    "sha256": "12559f7fac74c346d1df4c4890cb181d0fe78e152868f2bfdd2a807aaea52cd9",
+    "member": "Registration.txt",
+    "memberBytes": 5342271,
+    "memberSha256": "b5bfe36c23876fe9f434d270bbf23d4fe7bd50eaa05acd2b1d6cbf24435271f5",
+    "crc32": "c17b193a",
+    "encoding": "cp1252",
+    "packagingDateUnzoned": "2026-12-07"
+  },
+  "screen": {
+    "nonblankPhysicalRecords": 59242,
+    "alignedRecords": 59141,
+    "extraEmptyFieldsAligned": 9,
+    "widthHeld": 101,
+    "heldScopedNumericTokenHits": 0,
+    "invalidLeadingKey": 13,
+    "invalidLeadingScopedNumericTokenHits": 0,
+    "scopedExactRows": 0
+  },
+  "scope": [
+    "Aligned printed registration keys for seven previously exact facility-address FEIs only. The other three historical manufacturer FEIs have no exact current weekly registration key; they were not assigned a reporting count.",
+    "Literal pipe columns, source announced as pipe-delimited. Physical records with a different width are held, never repaired. No archived contact, address, DUNS, company name, FILE key or unregistered entity identity is emitted. This supplements but does not combine with registered reporting or Shipment Details. Not a statement of shipping, active suppliers or current regulatory applicability."
+  ],
+  "exactScope": [
+    {
+      "fei": "2245451",
+      "alignedReportingRows": 0
+    },
+    {
+      "fei": "3001573851",
+      "alignedReportingRows": 0
+    },
+    {
+      "fei": "3003565434",
+      "alignedReportingRows": 0
+    },
+    {
+      "fei": "3003943960",
+      "alignedReportingRows": 0
+    },
+    {
+      "fei": "3004737529",
+      "alignedReportingRows": 0
+    },
+    {
+      "fei": "3008386529",
+      "alignedReportingRows": 0
+    },
+    {
+      "fei": "3014240198",
+      "alignedReportingRows": 0
+    }
+  ]
+}
