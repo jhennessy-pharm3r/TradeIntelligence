@@ -1,0 +1,107 @@
+{
+  "canada": {
+    "additionalListedLotsDisclosed": false,
+    "headingRowsWithSameRef": 5,
+    "narrativeLot": "252450",
+    "notice": "RA-67412",
+    "posted": "2018-08-17",
+    "ref": "00667",
+    "reportedCanadaQuantity": null,
+    "started": "2018-07-18",
+    "type": "II"
+  },
+  "copiesCapturedUtcDate": "2026-12-11",
+  "hosts": {
+    "denmark": {
+      "authorityCase": "2018073096",
+      "posted": "2018-07-23"
+    },
+    "singapore": {
+      "authorityCase": "600:41/01-137/18/01_59",
+      "indexDate": "2018-07-19",
+      "localContactAsListed": "All Eights (Singapore) Ptd Ltd"
+    }
+  },
+  "limitations": {
+    "changesCanonicalData": false,
+    "fiveCanadianHeadingsAreNotFiveRecallCases": true,
+    "legalOrCurrentRoleInferred": false,
+    "shipmentEvidenceAdmitted": false,
+    "worldwideAppendixDoesNotAllocateLocalLotsOrQuantities": true
+  },
+  "manufacturerNotice": {
+    "appendixPage": 2,
+    "ref": "RC-18-0040",
+    "sameAppendixAcrossHosts": true,
+    "templateExactLetterDate": null,
+    "worldwideCounts": {
+      "00666": 5,
+      "00667": 39
+    }
+  },
+  "pins": {
+    "ca": {
+      "bytes": 27862,
+      "sha256": "3d056aa406d4180a8032cbb0bb9c8286d1b7fdee11a4d0bc2155f4d0b7bef47d",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/sta-system-analyzers-class-2-sta-and-sta-r-evolution-system-coagulation-system"
+    },
+    "dk": {
+      "bytes": 238178,
+      "sha256": "29b82e08ff9cfca9646f6fde85940cbc1db65670fe01eefa003bb64302a0f072",
+      "url": "https://laegemiddelstyrelsen.dk/da/udstyr/sikkerhedsmeddelelser/2018/07/sta-neoplastine-ci-10-and-ci-plus-10/~/media/F8DBFB30DBEC471DB53C7A8D730DC22E.ashx"
+    },
+    "dk-index": {
+      "bytes": 130529,
+      "sha256": "9bf3a38019aed8f584167465b6426318cd6031456f8b685232460d6e611a01a8",
+      "url": "https://laegemiddelstyrelsen.dk/da/udstyr/sikkerhedsmeddelelser/2018/07/sta-neoplastine-ci-10-and-ci-plus-10/"
+    },
+    "sg": {
+      "bytes": 43363,
+      "sha256": "19dd630179f94b1a4648df83b6f83c6cb7abc248a96eaa837155353dcb4bf057",
+      "url": "https://isomer-user-content.by.gov.sg/409/65799b51-f1b3-49d8-b8c8-181ac6f8051a/hsa-6004101-137-18-01_59-fsn.pdf"
+    },
+    "sg-index": {
+      "bytes": 591137,
+      "sha256": "f4c75aafb4dd5d5247f4d87e8b83122f87992057843fe690e07d5cc950970faf",
+      "url": "https://www.hsa.gov.sg/announcements/field-safety-notice-jul-2018/"
+    },
+    "us-plus": {
+      "bytes": 42476,
+      "sha256": "14cd25a9e4e61cfde7c22e1ffbe7eb8fc634d8bcd16787e32f770486ad515ddd",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=166649"
+    }
+  },
+  "us": {
+    "canadianNarrativeLotNotListed": "252450",
+    "event": "80826",
+    "exactLotAndExpiryMatches": 13,
+    "exactLots": [
+      "250791",
+      "250792",
+      "250911",
+      "251311",
+      "251364",
+      "251427",
+      "251528",
+      "251707",
+      "251708",
+      "251767",
+      "251800",
+      "252534",
+      "252737"
+    ],
+    "firmInitiated": "2018-07-24",
+    "qualifiedLotHeld": [
+      "251231",
+      "251231(RX)"
+    ],
+    "record": "Z-2993-2018",
+    "recordCreated": "2018-09-07",
+    "recordQuantityInCommerceKits": 24043,
+    "ref": "00667",
+    "reportedDistribution": "Nationwide",
+    "udiDi": "03607450006674",
+    "usListedLotCount": 14,
+    "worldwideAppendixLotCount": 39
+  }
+}

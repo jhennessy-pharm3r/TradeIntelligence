@@ -1,0 +1,15 @@
+# July 2018 Néoplastine notices: one Canadian notice and separate recorded scopes
+
+[Health Canada RA-67412](https://recalls-rappels.canada.ca/en/alert-recall/sta-system-analyzers-class-2-sta-and-sta-r-evolution-system-coagulation-system) lists July 18, 2018 as the start and August 17 as the posting date, with Canadian Type II classification. One notice shows five analyzer/system/reagent headings; every heading prints the same catalogue number 00667. The reason names 252450. The details do not enumerate their other numbers or disclose a Canadian quantity. Do not count five recalls, infer five recalled instruments, or treat the one explicit lot as an exhaustive Canadian list.
+
+- The [Danish Medicines Agency index](https://laegemiddelstyrelsen.dk/da/udstyr/sikkerhedsmeddelelser/2018/07/sta-neoplastine-ci-10-and-ci-plus-10/) dates its entry July 23, 2018 and cites case 2018073096. The [Singapore HSA July index](https://www.hsa.gov.sg/announcements/field-safety-notice-jul-2018/) lists the Stago entry July 19, under 600:41/01-137/18/01_59, and names All Eights (Singapore) Ptd Ltd as the local contact on that entry, not as a verified customs importer or current partner.
+- Both hosted copies of manufacturer notice RC-18-0040 ([Danish copy, p. 2](https://laegemiddelstyrelsen.dk/da/udstyr/sikkerhedsmeddelelser/2018/07/sta-neoplastine-ci-10-and-ci-plus-10/~/media/F8DBFB30DBEC471DB53C7A8D730DC22E.ashx#page=2), [Singapore copy, p. 2](https://isomer-user-content.by.gov.sg/409/65799b51-f1b3-49d8-b8c8-181ac6f8051a/hsa-6004101-137-18-01_59-fsn.pdf#page=2)) have the same worldwide appendix: 39 listed lots for 00667 and 5 for the separate 00666 reference. The appendix shows 00667 / 252450; its counts are one worldwide list, not allocations to the two host markets. The letter template itself does not print an exact day.
+- [U.S. FDA Z-2993-2018](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=166649) is one FDA product record in event 80826 with REF 00667 and DI 03607450006674. It lists 14 lots, 13 with an exact lot and expiry match in the worldwide appendix. The FDA prints 251231; the appendix prints 251231(RX) with the same expiry. This is a qualified comparison, not an exact literal match. Canada's named lot 252450 is not listed in that FDA product record. The 24,043 kits are the quantity in commerce printed in the FDA record; do not transfer it to another record, attach it to individual lots, or read it as an import or shipment count. Its July 24 firm-initiation and September 7 record-creation dates are not Canada's date fields.
+
+Source-only. Original capture pairs are byte-identical within each source; only sourced factual IDs, dates, counts, roles and limits are retained. Source links do not establish current authorization or any trade route. The separate 00666 FDA sibling was not pinned here. There is no app or canonical data change. Replay from the repository root with:
+
+```sh
+lane=lanes/j-i-neoplastine-july-2018-20261211
+python -B "$lane/replay.py" "$CAPTURE_DIRECTORY" "$lane/receipt.json"
+python -B -m unittest discover -s "$lane" -v
+```
