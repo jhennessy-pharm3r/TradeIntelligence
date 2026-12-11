@@ -32,3 +32,31 @@ for(const width of [320,1440])test('historical Canadian and US recall records al
   await route(q);await expect(page.getByRole('region',{name:/Historical recall comparison RA-/})).toHaveCount(0);
  }
 });
+
+for(const width of [320,1440])test('D-Di and older Anti-Xa preserve jurisdiction-specific dates and FDA quantities '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ const route=(s:string)=>page.goto('/#/'+s);
+ await route('products?q=RA-78085');
+ const ddi=page.getByRole('region',{name:'Historical recall comparison RA-78085',exact:true});
+ await expect(ddi.getByRole('article')).toHaveCount(2);
+ for(const x of ['2 unique lot matches','Recall date','Originally published','2025-09-05','2025-09-12','271382','271411','12,740 units','03607450005158','not a Canada count'])await expect(ddi).toContainText(x);
+ await expect(ddi.getByRole('link',{name:'Open FDA recall record Z-0205-2026'})).toHaveAttribute('href',/216040$/);
+ await route('regulation?country=CA&q=RA-78085');
+ await expect(ddi.getByRole('article')).toHaveCount(1);
+ await expect(ddi).not.toContainText('12,740 units');
+ await expect(ddi).not.toContainText('03607450005158');
+ await route('regulation?country=US&q=Z-2650-2014');
+ const anti=page.getByRole('region',{name:'Historical recall comparison RA-41243',exact:true});
+ await expect(anti.getByRole('article')).toHaveCount(1);
+ for(const x of ['1 unique lot match','00311US','112366','514 kits','not the 2025 event'])await expect(anti).toContainText(x);
+ await expect(anti).not.toContainText('12,740 units');
+ await expect(anti.getByRole('link',{name:'Open FDA recall record Z-2650-2014'})).toHaveAttribute('href',/129551$/);
+ await route('products?country=CA&q=RA-41243');
+ await expect(anti.getByRole('article')).toHaveCount(1);
+ await expect(anti).toContainText('2014-07-28');
+ await expect(anti).toContainText('2014-09-03');
+ await expect(anti).not.toContainText('514 kits');
+ await route('products?country=GB&q=RA-41243');
+ await expect(anti).toHaveCount(0);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+});

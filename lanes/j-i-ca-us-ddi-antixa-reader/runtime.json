@@ -1,0 +1,90 @@
+[
+  {
+    "id": "RA-78085",
+    "canada": {
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/sta-liatest-di",
+      "hazardClass": "Type II",
+      "dateStarted": "2025-09-05",
+      "datePosted": "2025-09-17",
+      "dateStartedLabel": "Recall date",
+      "datePostedLabel": "Originally published",
+      "sourceProductRows": [
+        {
+          "reportedLabel": "STA-Liatest D-Di",
+          "catalogueAsPrinted": "00515",
+          "lotTokensAsPrinted": [
+            "271382",
+            "271411"
+          ],
+          "lotListing": "exact tokens"
+        }
+      ]
+    },
+    "fda": [
+      {
+        "id": "Z-0205-2026",
+        "event": "97596",
+        "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=216040",
+        "reference": "00515",
+        "hazardClass": "Class II",
+        "dates": {
+          "Date Initiated by Firm": "2025-09-12",
+          "Date Posted": "2025-10-16"
+        },
+        "lots": 2,
+        "lotTokensAsPrinted": [
+          "271382",
+          "271411"
+        ],
+        "quantity": {
+          "value": 12740,
+          "unit": "units"
+        },
+        "primaryDiAsPrinted": "03607450005158"
+      }
+    ]
+  },
+  {
+    "id": "RA-41243",
+    "canada": {
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/sta-liquid-anti-xa-2014-07-28",
+      "hazardClass": "Type III",
+      "dateStarted": "2014-07-28",
+      "datePosted": "2014-09-03",
+      "dateStartedLabel": "Starting date",
+      "datePostedLabel": "Posting date",
+      "sourceProductRows": [
+        {
+          "reportedLabel": "STA Liquid Anti-Xa",
+          "catalogueAsPrinted": "00311US",
+          "lotTokensAsPrinted": [
+            "112366"
+          ],
+          "lotListing": "exact tokens"
+        }
+      ]
+    },
+    "fda": [
+      {
+        "id": "Z-2650-2014",
+        "event": "69070",
+        "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRes/res.cfm?id=129551",
+        "reference": "00311US",
+        "hazardClass": "Class III",
+        "dates": {
+          "Date Initiated by Firm": "2014-07-18",
+          "Date Posted": "2014-09-16"
+        },
+        "lots": 1,
+        "lotTokensAsPrinted": [
+          "112366"
+        ],
+        "quantity": {
+          "value": 514,
+          "unit": "kits"
+        },
+        "primaryDiAsPrinted": null
+      }
+    ]
+  }
+]
