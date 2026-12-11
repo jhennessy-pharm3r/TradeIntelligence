@@ -1,0 +1,53 @@
+[
+  {
+    "file": "ector-agenda.pdf",
+    "url": "https://www.mchodessa.com/documents/content/ECHD-Board-Regular-Meeting-October-3-2017-From-BoardEffect.pdf",
+    "pages": [
+      93,
+      94
+    ],
+    "sha256": "1d3967bbee64173cd6123ef079df3754c21593072c67bca80bfcff8652365e83",
+    "bytes": 5314252,
+    "captured_utc": "2026-12-11T00:35:44Z"
+  },
+  {
+    "file": "ector-minutes.pdf",
+    "url": "https://www.mchodessa.com/documents/content/ECHD-Board-Regular-Meeting-November-7-2017-from-BoardEffect.pdf",
+    "pages": [
+      6
+    ],
+    "sha256": "8d4cfe5dd888da07ba8afbbc79e9ef88f481623656276d5c6cf44da9869f9494",
+    "bytes": 5622887,
+    "captured_utc": "2026-12-11T00:35:44Z"
+  },
+  {
+    "file": "windom-jan.pdf",
+    "url": "https://windomareahealth.org/wp-content/uploads/2026/01/January-26-2026-Governing-Board-Book.pdf",
+    "pages": [
+      19
+    ],
+    "sha256": "7ac58aa2ea849604246454a13d260284135e14e692bfc0792164200e9d95d191",
+    "bytes": 6342391,
+    "captured_utc": "2026-12-11T00:35:44Z"
+  },
+  {
+    "file": "windom-feb.pdf",
+    "url": "https://windomareahealth.org/wp-content/uploads/2026/02/February-23-2026-Governing-Board-Book.pdf",
+    "pages": [
+      23
+    ],
+    "sha256": "24ea2fceef824d8dc74bd3484bacf4daed04125efd6752324b82aa83de3f0021",
+    "bytes": 5727570,
+    "captured_utc": "2026-12-11T00:35:44Z"
+  },
+  {
+    "file": "windom-mar.pdf",
+    "url": "https://windomareahealth.org/wp-content/uploads/2026/03/March-23-2026-Governing-Board-Book.pdf",
+    "pages": [
+      21
+    ],
+    "sha256": "9a83e12890025bca72c14b8f9f502a6f0e7c51b76c1a73e24bc2b66bd55d4a49",
+    "bytes": 8281232,
+    "captured_utc": "2026-12-11T00:35:44Z"
+  }
+]
