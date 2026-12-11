@@ -16,3 +16,27 @@ test('historical bilateral recall reader projects only exact qualified source ke
  assert.ok(!JSON.stringify(shown).includes('Z-0611-2019'));
  assert.equal(read('public/data/release.json').claims.length,122);
 });
+
+test('the supplemental cases retain two separate FDA quantity units and exact Canadian identifiers',()=>{
+ const more=read('lanes/j-i-ca-us-ddi-antixa-reader/runtime.json');
+ assert.deepEqual(more.map(x=>x.id),['RA-78085','RA-41243']);
+ const combined=[...read('lanes/j-i-ca-us-historical-recall-reader/runtime.json'),...more];
+ assert.equal(new Set(combined.map(x=>x.id)).size,combined.length);
+ const fdaIds=combined.flatMap(x=>x.fda.map(f=>f.id));
+ assert.equal(new Set(fdaIds).size,fdaIds.length);
+ assert.equal(combined.flatMap(x=>x.fda).reduce((n,f)=>n+(f.lots??0),0),17);
+ assert.deepEqual(more.map(x=>x.fda[0].event),['97596','69070']);
+ assert.deepEqual(more.map(x=>x.fda[0].quantity),[{value:12740,unit:'units'},{value:514,unit:'kits'}]);
+ const lots=more.flatMap(x=>x.fda.flatMap(f=>{
+  const [ca]=x.canada.sourceProductRows;
+  assert.equal(f.reference,ca.catalogueAsPrinted);
+  assert.deepEqual(f.lotTokensAsPrinted,ca.lotTokensAsPrinted);
+  assert.equal(f.lots,ca.lotTokensAsPrinted.length);
+  return f.lotTokensAsPrinted.map(lot=>[f.reference,lot].join(' '));
+ }));
+ assert.deepEqual(lots,['00515 271382','00515 271411','00311US 112366']);
+ assert.equal(more[0].canada.dateStartedLabel,'Recall date');
+ assert.equal(more[0].fda[0].primaryDiAsPrinted,'03607450005158');
+ assert.equal(more[1].fda[0].primaryDiAsPrinted,null);
+ assert.equal(read('public/data/release.json').claims.length,122);
+});
