@@ -1,0 +1,9 @@
+{
+  "kitDecision": "K964728",
+  "filedSource": "https://www.accessdata.fda.gov/cdrh_docs/pdf/K964728.pdf#page=4",
+  "physicalPdfPage": 4,
+  "analyzers": [
+    {"id": "K942117", "nameInKitFiling": "STA full-size model", "decisionDate": "1995-02-01"},
+    {"id": "K961579", "nameInKitFiling": "STA Compact model", "decisionDate": "1996-07-10"}
+  ]
+}

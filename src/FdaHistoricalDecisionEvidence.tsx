@@ -1,3 +1,4 @@
+import {FdaHistoricalAnalyzerDecision,isFdaHistoricalAnalyzerKey} from './FdaDdiAnalyzerLineage';
 import {FdaDdiHistoricalApplicant,FdaDdiRecallsFromDecision,fdaDdiHistoricalKey} from './FdaDdiClearanceLinks';
 import legacy from '../lanes/d-i-fda-legacy-analyzer-reader/runtime.json';
 import {RecoveredFdaApplications} from './RecoveredFdaApplications';
@@ -32,7 +33,7 @@ function LegacyAnalyzerReferences({row}:{row:(typeof legacy)[number]}){
   const region='historical-legacy-reference-'+row.id;
   return <section className="ledger" aria-labelledby={region}>
     <p className="kicker">SUPPORTING SOURCE EVIDENCE · NOT IN PUBLISHED COUNTS</p>
-    <h2 id={region}>Historical FDA decision {row.id}</h2>
+    <h2 id={region} tabIndex={-1}>Historical FDA decision {row.id}</h2>
     <dl>
       <dt>Device name as filed</dt><dd>{row.device}</dd>
       <dt>Applicant as filed</dt><dd>{row.applicant}</dd>
@@ -50,6 +51,7 @@ export function FdaHistoricalDecisionEvidence({route}:{route:Route}){
   if(mode==='none')return null;
   const exactKey=route.q.trim().toUpperCase();
   if(mode==='support'&&exactKey===fdaDdiHistoricalKey)return <FdaDdiHistoricalApplicant/>;
+  if(mode==='support'&&isFdaHistoricalAnalyzerKey(exactKey))return <FdaHistoricalAnalyzerDecision id={exactKey}/>;
   const exactLegacy=legacy.find(x=>x.id===exactKey);
   if(exactLegacy)return <LegacyAnalyzerReferences row={exactLegacy}/>;
   const view=fdaHistoricalEvidence(route);

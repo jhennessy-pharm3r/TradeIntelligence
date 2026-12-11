@@ -1,5 +1,6 @@
 import lineage from '../lanes/j-i-ddi-510k-recall-lineage-reader/runtime.json';
 import {routeHref} from './model';
+import {FdaDdiKitAnalyzerLinks} from './FdaDdiAnalyzerLineage';
 
 const decisionsByRecall: Readonly<Record<string,readonly string[]>>=lineage.recallDecisionKeys;
 const labelRecords=lineage.labelDecisionKeys;
@@ -40,6 +41,7 @@ export function FdaDdiHistoricalApplicant(){
   </dl>
   <p><a href={row.source} target="_blank" rel="noreferrer">Open exact FDA decision {row.id}</a></p>
   <FdaDdiRecallsFromDecision decision={row.id}/>
+  <FdaDdiKitAnalyzerLinks/>
  </section>;
 }
 
