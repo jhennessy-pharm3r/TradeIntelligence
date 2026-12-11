@@ -1,0 +1,391 @@
+{
+  "jsonAwardExamples": [
+    {
+      "ocid": "ocds-ec9k95-1366789",
+      "awardId": "447526",
+      "observations": [
+        {
+          "meta": {
+            "resource": "62aaeb66-11ce-44c8-adb4-86a4a90d677e",
+            "row": 5745,
+            "ocid": "ocds-ec9k95-1366789",
+            "releaseId": "20250611152137",
+            "releaseDate": "2020-05-01T10:27:06-04:00",
+            "tags": [
+              "contractUpdate",
+              "tenderUpdate"
+            ],
+            "buyer": "Centre intégré de santé et de services sociaux de Laval",
+            "title": "Entretien de l'analyseur de coagulation Stago StaR",
+            "tenderId": "2019-0645-GG",
+            "portalUrls": [
+              "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=be67af8d-04a9-47e7-b5af-dc773a44b624"
+            ],
+            "method": "Contrat de gré à gré",
+            "tenderStart": "2020-05-01T10:27:06-04:00"
+          },
+          "award": {
+            "id": "447526",
+            "status": "active",
+            "date": "2020-03-24T00:00:00-04:00",
+            "value": {
+              "amount": 29000.0,
+              "currency": "CAD",
+              "totalAmount": 145000.0
+            },
+            "stagoSupplierNames": [
+              "Stago Canada Ltée"
+            ],
+            "supplierCount": 1
+          },
+          "linkedContracts": [
+            {
+              "id": "447526",
+              "awardID": "447526",
+              "status": "terminated",
+              "dateSigned": "2020-03-24T00:00:00-04:00",
+              "value": {
+                "amount": 130500,
+                "currency": "CAD"
+              },
+              "period": {
+                "endDate": "2025-03-31T00:00:00-04:00"
+              }
+            }
+          ],
+          "classifications": [
+            {
+              "scheme": "UNSPSC",
+              "id": "81141830",
+              "description": "Services d'entretien et de réparation pour fournitures et équipements de laboratoire"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ocid": "ocds-ec9k95-1433204",
+      "awardId": "483367",
+      "observations": [
+        {
+          "meta": {
+            "resource": "e023cdae-6ccf-4c21-b085-78011de234b7",
+            "row": 7960,
+            "ocid": "ocds-ec9k95-1433204",
+            "releaseId": "20260330192354",
+            "releaseDate": "2021-01-08T09:09:58-05:00",
+            "tags": [
+              "contractUpdate",
+              "tenderUpdate"
+            ],
+            "buyer": "Centre d'acquisitions gouvernementales",
+            "title": "FOURNITURES DE LABORATOIRE – OPTILAB",
+            "tenderId": "2020-6108-68-80",
+            "portalUrls": [
+              "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=c3441107-6f72-48a8-b0de-bc203a9d303b"
+            ],
+            "method": "Contrat de gré à gré",
+            "tenderStart": "2021-01-08T09:09:58-05:00"
+          },
+          "award": {
+            "id": "483367",
+            "status": "active",
+            "date": "2021-01-01T00:00:00-05:00",
+            "value": {
+              "amount": 1388199.0,
+              "currency": "CAD"
+            },
+            "stagoSupplierNames": [
+              "Stago Canada Ltée"
+            ],
+            "supplierCount": 1
+          },
+          "linkedContracts": [
+            {
+              "id": "483367",
+              "awardID": "483367",
+              "status": "terminated",
+              "dateSigned": "2021-01-01T00:00:00-05:00",
+              "value": {
+                "amount": 2288927.99,
+                "currency": "CAD"
+              },
+              "period": {
+                "endDate": "2025-12-31T00:00:00-05:00"
+              }
+            }
+          ],
+          "classifications": [
+            {
+              "scheme": "UNSPSC",
+              "id": "41116005",
+              "description": "Réactifs - analyseurs de la coagulation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ocid": "ocds-ec9k95-1647879",
+      "awardId": "592494",
+      "observations": [
+        {
+          "meta": {
+            "resource": "ad664e0a-d0b9-44e4-8599-44c9fb993190",
+            "row": 5628,
+            "ocid": "ocds-ec9k95-1647879",
+            "releaseId": "20251009144138",
+            "releaseDate": "2022-10-06T08:52:37-04:00",
+            "tags": [
+              "contractUpdate",
+              "tenderUpdate"
+            ],
+            "buyer": "CHU Ste-Justine",
+            "title": "Acquisition d'appareil de coagulation hemostase",
+            "tenderId": "6174",
+            "portalUrls": [
+              "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=64ee2de5-383a-49e5-9a0a-12a6fc7b45ba"
+            ],
+            "method": "Contrat de gré à gré",
+            "tenderStart": "2022-10-06T08:52:37-04:00"
+          },
+          "award": {
+            "id": "592494",
+            "status": "active",
+            "date": "2022-10-05T00:00:00-04:00",
+            "value": {
+              "amount": 74000.0,
+              "currency": "CAD"
+            },
+            "stagoSupplierNames": [
+              "STAGO CANADA LTÉE"
+            ],
+            "supplierCount": 1
+          },
+          "linkedContracts": [
+            {
+              "id": "592494",
+              "awardID": "592494",
+              "status": "terminated",
+              "dateSigned": "2022-10-05T00:00:00-04:00",
+              "value": {
+                "amount": 74000,
+                "currency": "CAD"
+              },
+              "period": {
+                "endDate": "2024-10-31T00:00:00-04:00"
+              }
+            }
+          ],
+          "classifications": [
+            {
+              "scheme": "UNSPSC",
+              "id": "41115809",
+              "description": "Analyseurs de la coagulation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ocid": "ocds-ec9k95-20100143",
+      "awardId": "20098646",
+      "observations": [
+        {
+          "meta": {
+            "resource": "4a5a3342-4d1b-47f1-a745-392df0b28445",
+            "row": 11674,
+            "ocid": "ocds-ec9k95-20100143",
+            "releaseId": "20261015053040",
+            "releaseDate": "2025-10-14T14:52:56-04:00",
+            "tags": [
+              "tenderUpdate"
+            ],
+            "buyer": "Santé Québec - CHU Sainte-Justine",
+            "title": "ACHAT DE PRODUITS DE LABORATOIRE",
+            "tenderId": "1404376",
+            "portalUrls": [
+              "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=de546c70-957f-4dde-8e79-fa641a68c48b"
+            ],
+            "method": "Contrat de gré à gré",
+            "tenderStart": "2025-10-14T14:52:56-04:00"
+          },
+          "award": {
+            "id": "20098646",
+            "status": "active",
+            "date": "2025-07-30T00:00:00-04:00",
+            "value": {
+              "amount": 27659.09,
+              "currency": "CAD"
+            },
+            "stagoSupplierNames": [
+              "STAGO CANADA LTÉE"
+            ],
+            "supplierCount": 1
+          },
+          "linkedContracts": [
+            {
+              "id": "20098646",
+              "awardID": "20098646",
+              "status": "active",
+              "dateSigned": "2025-07-30T00:00:00-04:00",
+              "value": {
+                "amount": 27659.09,
+                "currency": "CAD"
+              },
+              "period": null
+            }
+          ],
+          "classifications": [
+            {
+              "scheme": "UNSPSC",
+              "id": "42000000",
+              "description": "Matériel médical, fournitures et accessoires"
+            }
+          ]
+        },
+        {
+          "meta": {
+            "resource": "ad664e0a-d0b9-44e4-8599-44c9fb993190",
+            "row": 2355,
+            "ocid": "ocds-ec9k95-20100143",
+            "releaseId": "20251014185256",
+            "releaseDate": "2025-10-14T14:52:56-04:00",
+            "tags": [
+              "contract"
+            ],
+            "buyer": "CHU Ste-Justine",
+            "title": "ACHAT DE PRODUITS DE LABORATOIRE",
+            "tenderId": "1404376",
+            "portalUrls": [
+              "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=de546c70-957f-4dde-8e79-fa641a68c48b"
+            ],
+            "method": "Contrat de gré à gré",
+            "tenderStart": "2025-10-14T14:52:56-04:00"
+          },
+          "award": {
+            "id": "20098646",
+            "status": "active",
+            "date": "2025-07-30T00:00:00-04:00",
+            "value": {
+              "amount": 27659.09,
+              "currency": "CAD"
+            },
+            "stagoSupplierNames": [
+              "STAGO CANADA LTÉE"
+            ],
+            "supplierCount": 1
+          },
+          "linkedContracts": [
+            {
+              "id": "20098646",
+              "awardID": "20098646",
+              "status": "active",
+              "dateSigned": "2025-07-30T00:00:00-04:00",
+              "value": {
+                "amount": 27659.09,
+                "currency": "CAD"
+              },
+              "period": null
+            }
+          ],
+          "classifications": [
+            {
+              "scheme": "UNSPSC",
+              "id": "42000000",
+              "description": "Matériel médical, fournitures et accessoires"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ocid": "ocds-ec9k95-20150752",
+      "awardId": "20145749",
+      "observations": [
+        {
+          "meta": {
+            "resource": "eb34be05-2d89-4e75-a321-38642f0f9c53",
+            "row": 1408,
+            "ocid": "ocds-ec9k95-20150752",
+            "releaseId": "20260612185356",
+            "releaseDate": "2026-06-12T14:53:56-04:00",
+            "tags": [
+              "contract"
+            ],
+            "buyer": "CHU Ste-Justine",
+            "title": "CONTRAT DE SERVICE POUR 2 APPAREILS DE COAGULATION STAR MAX",
+            "tenderId": "9655",
+            "portalUrls": [
+              "https://seao.gouv.qc.ca/avis-resultat-recherche/consulter?ItemId=54f4f63f-a6a2-4cea-b5a2-dd0a65727a66"
+            ],
+            "method": "Contrat de gré à gré",
+            "tenderStart": "2026-06-12T14:53:56-04:00"
+          },
+          "award": {
+            "id": "20145749",
+            "status": "active",
+            "date": "2026-06-12T00:00:00-04:00",
+            "value": {
+              "amount": 115800.0,
+              "currency": "CAD"
+            },
+            "stagoSupplierNames": [
+              "STAGO CANADA LTÉE"
+            ],
+            "supplierCount": 1
+          },
+          "linkedContracts": [
+            {
+              "id": "20145749",
+              "awardID": "20145749",
+              "status": "active",
+              "dateSigned": "2026-06-12T00:00:00-04:00",
+              "value": {
+                "amount": 115800.0,
+                "currency": "CAD"
+              },
+              "period": null
+            }
+          ],
+          "classifications": [
+            {
+              "scheme": "UNSPSC",
+              "id": "85161501",
+              "description": "Entretien ou réparation de biens d'équipement médicaux"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacyOptilabExample": [
+    {
+      "resource": "d35c74e0-9ac9-4c19-84f7-c8cb0179f550",
+      "member": "Avis_20210101_20210131.xml",
+      "row": 943,
+      "kind": "notice-award",
+      "fields": {
+        "numeroseao": "1433204",
+        "numero": "2020-6108-68-80",
+        "organisme": "Centre d'acquisitions gouvernementales - Direction du service à la clientèle et de l'exécution des contrats",
+        "titre": "FOURNITURES DE LABORATOIRE – OPTILAB",
+        "type": "9",
+        "nature": "1",
+        "datepublication": "2021-01-08 09:09",
+        "datesaisieadjudication": "2021-01-08 09:09",
+        "dateadjudication": "2021-01-01",
+        "unspscprincipale": "41116005",
+        "disposition": "2",
+        "hyperlienseao": "https://www.seao.ca/OpportunityPublication/avisconsultes.aspx?ItemId=c3441107-6f72-48a8-b0de-bc203a9d303b",
+        "supplier": {
+          "nomorganisation": "Stago Canada Ltée",
+          "adjudicataire": "1",
+          "montantsoumis": "0.000000",
+          "montantcontrat": "1388199.000000",
+          "montanttotalcontrat": "0.000000"
+        }
+      }
+    }
+  ]
+}
