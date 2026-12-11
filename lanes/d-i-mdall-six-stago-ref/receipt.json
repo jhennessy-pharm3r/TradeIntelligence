@@ -1,0 +1,365 @@
+{
+  "asOf": "2026-12-11",
+  "limits": "Source record and parent class only. No standalone class, shipment, importer, or current formulation inferred.",
+  "pins": {
+    "00311US.json": "3b08e4924aec2b2b33c7091e02c9a8af728e2f4e137869c2a78c9d51f67bd648",
+    "00322US.json": "cc0d1791dfe90e30d19d993ed6dfae1a8957a6564283699f95f16c06112e7df1",
+    "00333.json": "4958eed66652f8ac0f9183a8f1783f89d0e90697349644fcbd61c0723c45a1a9",
+    "01163.json": "be7564577dd4546b50e5e85f998f508de73a60e17b65370ec366ed79b01604c3",
+    "39430.json": "9cda46eb74a836b90115cb312779c4d04dcba5929e3a514f13fa6649384241c2",
+    "T1103.json": "a489070119118f0ebb1b4ea4bd5d0658e8d275302d4431ffa579f1bb66b19f79",
+    "device-1001604.json": "a88c0657c09b4863870494b2e77de39f1090b90ca68036625e19632ae793823b",
+    "device-1007595.json": "635ea9d644066e6416da9a2dc4c91f9b858932eb93c2c08e95c01e058b8c6192",
+    "device-1007612.json": "e4a3166478a9a792881d4213f005d3be0b71f7c8494bc48b251aae8c83c4fe5b",
+    "device-1007613.json": "09846e51b381f94ca6bfd3d347172faf3c14a24173ad46377186e42478d132fa",
+    "device-248565.json": "eb55f7817359a7d5afbbab7cd8d746a4c8fa5a05545ed02aa5b8a6c786d8c834",
+    "device-255213.json": "b8cc03541cf9651520d8f36c37cdecd54bf05566ce9dd3c8d46e79477a3dd8c5",
+    "device-540435.json": "73f1fbef0bd84dcae709b8ff5b2ee81c339b3083a191da05d67c57cdce7ed6b0",
+    "device-543569.json": "c483b92088cd3d274e51db13e4c6f9382cd5b87df8b1362b7b61086324a2780d",
+    "licence-14320.json": "47b6b956ff80912b31afa79f98fa5de407e8cd3eeed7f63a26e1f8e89c470538",
+    "licence-14329.json": "79acdecc230a822184c36dbe0f55e48de822100ca832ab6aa970a4a3ed8c8730",
+    "licence-20715.json": "fa38585785ce0e0afba31c933f2dafa88c12411e85a05eeb31f513badd7dd1cc",
+    "licence-60110.json": "2563a3e164256ed146d7cd22b525f95d3ec29cafebc5156cf95b64daa5f82614",
+    "licence-69138.json": "e1d8b4883adc56d989545986005a666dbd6b8c58d45b3d2f7b2fc809277b2a7e",
+    "licence-72389.json": "6101e701a30776b04ebabad437db94f641a589e58e48c39281d7496e1bf68a58",
+    "licence-81122.json": "3c25de2fb275a118df8e6009cf83c0845dd6754e098a71798a67a6e150fcba23",
+    "licence-83441.json": "18ef3b598289d2a47bb8ca98a243edabbb62dd2dd9f9e82bcbefeb6df0ee63b4",
+    "licence-95833.json": "b7faedb2190253f8a1aa9708d45b275ed7bf14c4cd0e143e732db0565ed77209",
+    "licence-97027.json": "b05c44d538a17dde5f7fa7af6c1c890825b451132c77b749e2c75e4b3c945ba6"
+  },
+  "results": {
+    "00311US": {
+      "exactRows": 6,
+      "records": [
+        {
+          "device": 555792,
+          "identifierAdded": "2012-02-17",
+          "identifierEnd": "2019-01-04",
+          "licence": 14320,
+          "parentClassAsFiled": 2,
+          "parentEnd": null,
+          "parentStatusAsFiled": "I",
+          "parentTypeAsFiled": "System",
+          "result": "historical identifier"
+        },
+        {
+          "childEnd": null,
+          "childNameAsFiled": "STA - LIQUID ANTI-XA 4",
+          "device": 1007612,
+          "identifierAdded": "2019-01-04",
+          "identifierEnd": null,
+          "licence": 14320,
+          "parentClassAsFiled": 2,
+          "parentEnd": null,
+          "parentStatusAsFiled": "I",
+          "parentTypeAsFiled": "System",
+          "result": "under issued system"
+        },
+        {
+          "childEnd": null,
+          "childNameAsFiled": "STA - LIQUID ANTI-XA 4",
+          "device": 1007612,
+          "identifierAdded": "2019-01-10",
+          "identifierEnd": null,
+          "licence": 81122,
+          "parentClassAsFiled": 2,
+          "parentEnd": null,
+          "parentStatusAsFiled": "I",
+          "parentTypeAsFiled": "System",
+          "result": "under issued system"
+        },
+        {
+          "childEnd": null,
+          "childNameAsFiled": "STA - LIQUID ANTI-XA 4",
+          "device": 1007612,
+          "identifierAdded": "2019-01-11",
+          "identifierEnd": null,
+          "licence": 69138,
+          "parentClassAsFiled": 2,
+          "parentEnd": null,
+          "parentStatusAsFiled": "I",
+          "parentTypeAsFiled": "System",
+          "result": "under issued system"
+        },
+        {
+          "device": 555798,
+          "identifierAdded": "2012-02-17",
+          "identifierEnd": "2019-01-10",
+          "licence": 81122,
+          "parentClassAsFiled": 2,
+          "parentEnd": null,
+          "parentStatusAsFiled": "I",
+          "parentTypeAsFiled": "System",
+          "result": "historical identifier"
+        },
+        {
+          "device": 555802,
+          "identifierAdded": "2012-02-17",
+          "identifierEnd": "2019-01-11",
+          "licence": 69138,
+          "parentClassAsFiled": 2,
+          "parentEnd": null,
+          "parentStatusAsFiled": "I",
+          "parentTypeAsFiled": "System",
+          "result": "historical identifier"
+        }
+      ],
+      "returnedRows": 6,
+      "source": "https://health-products.canada.ca/api/medical-devices/deviceidentifier/?device_identifier=00311US&lang=en&type=json"
+    },
+    "00322US": {
+      "exactRows": 6,
+      "records": [
+        {
+          "device": 555794,
+          "identifierAdded": "2012-02-17",
+          "identifierEnd": "2019-01-04",
+          "licence": 14320,
+          "parentClassAsFiled": 2,
+          "parentEnd": null,
+          "parentStatusAsFiled": "I",
+          "parentTypeAsFiled": "System",
+          "result": "historical identifier"
+        },
+        {
+          "childEnd": null,
+          "childNameAsFiled": "STA - LIQUID ANTI-XA 8",
+          "device": 1007613,
+          "identifierAdded": "2019-01-04",
+          "identifierEnd": null,
+          "licence": 14320,
+          "parentClassAsFiled": 2,
+          "parentEnd": null,
+          "parentStatusAsFiled": "I",
+          "parentTypeAsFiled": "System",
+          "result": "under issued system"
+        },
+        {
+          "childEnd": null,
+          "childNameAsFiled": "STA - LIQUID ANTI-XA 8",
+          "device": 1007613,
+          "identifierAdded": "2019-01-10",
+          "identifierEnd": null,
+          "licence": 81122,
+          "parentClassAsFiled": 2,
+          "parentEnd": null,
+          "parentStatusAsFiled": "I",
+          "parentTypeAsFiled": "System",
+          "result": "under issued system"
+        },
+        {
+          "childEnd": null,
+          "childNameAsFiled": "STA - LIQUID ANTI-XA 8",
+          "device": 1007613,
+          "identifierAdded": "2019-01-11",
+          "identifierEnd": null,
+          "licence": 69138,
+          "parentClassAsFiled": 2,
+          "parentEnd": null,
+          "parentStatusAsFiled": "I",
+          "parentTypeAsFiled": "System",
+          "result": "under issued system"
+        },
+        {
+          "device": 555799,
+          "identifierAdded": "2012-02-17",
+          "identifierEnd": "2019-01-10",
+          "licence": 81122,
+          "parentClassAsFiled": 2,
+          "parentEnd": null,
+          "parentStatusAsFiled": "I",
+          "parentTypeAsFiled": "System",
+          "result": "historical identifier"
+        },
+        {
+          "device": 555803,
+          "identifierAdded": "2012-02-17",
+          "identifierEnd": "2019-01-11",
+          "licence": 69138,
+          "parentClassAsFiled": 2,
+          "parentEnd": null,
+          "parentStatusAsFiled": "I",
+          "parentTypeAsFiled": "System",
+          "result": "historical identifier"
+        }
+      ],
+      "returnedRows": 6,
+      "source": "https://health-products.canada.ca/api/medical-devices/deviceidentifier/?device_identifier=00322US&lang=en&type=json"
+    },
+    "00333": {
+      "exactRows": 5,
+      "records": [
+        {
+          "device": 228788,
+          "identifierAdded": "2006-07-19",
+          "identifierEnd": "2019-01-04",
+          "licence": 14320,
+          "parentClassAsFiled": 2,
+          "parentEnd": null,
+          "parentStatusAsFiled": "I",
+          "parentTypeAsFiled": "System",
+          "result": "historical identifier"
+        },
+        {
+          "childEnd": null,
+          "childNameAsFiled": "STA - CONTROL LA 1+2, STA - STACLOT DRVV SCREEN 5, STA - STACLOT DRVV CONFIRM, STA - STACLOT DRVV SCREEN 2",
+          "device": 1007595,
+          "identifierAdded": "2019-01-04",
+          "identifierEnd": null,
+          "licence": 14320,
+          "parentClassAsFiled": 2,
+          "parentEnd": null,
+          "parentStatusAsFiled": "I",
+          "parentTypeAsFiled": "System",
+          "result": "under issued system"
+        },
+        {
+          "device": 226851,
+          "identifierAdded": "2007-02-13",
+          "identifierEnd": "2019-01-11",
+          "licence": 69138,
+          "parentClassAsFiled": 2,
+          "parentEnd": null,
+          "parentStatusAsFiled": "I",
+          "parentTypeAsFiled": "System",
+          "result": "historical identifier"
+        },
+        {
+          "childEnd": null,
+          "childNameAsFiled": "STA - CONTROL LA 1+2, STA - STACLOT DRVV SCREEN 5, STA - STACLOT DRVV CONFIRM, STA - STACLOT DRVV SCREEN 2",
+          "device": 1007595,
+          "identifierAdded": "2019-01-11",
+          "identifierEnd": null,
+          "licence": 69138,
+          "parentClassAsFiled": 2,
+          "parentEnd": null,
+          "parentStatusAsFiled": "I",
+          "parentTypeAsFiled": "System",
+          "result": "under issued system"
+        },
+        {
+          "licence": 95833,
+          "result": "unrelated literal code excluded"
+        }
+      ],
+      "returnedRows": 126,
+      "source": "https://health-products.canada.ca/api/medical-devices/deviceidentifier/?device_identifier=00333&lang=en&type=json"
+    },
+    "01163": {
+      "exactRows": 5,
+      "records": [
+        {
+          "childEnd": null,
+          "childNameAsFiled": "STA - NEOPTIMAL 5",
+          "device": 1001604,
+          "identifierAdded": "2019-01-09",
+          "identifierEnd": null,
+          "licence": 14329,
+          "parentClassAsFiled": 3,
+          "parentEnd": null,
+          "parentStatusAsFiled": "I",
+          "parentTypeAsFiled": "System",
+          "result": "under issued system"
+        },
+        {
+          "childEnd": null,
+          "childNameAsFiled": "STA - NEOPTIMAL 5",
+          "device": 1001604,
+          "identifierAdded": "2019-01-09",
+          "identifierEnd": null,
+          "licence": 72389,
+          "parentClassAsFiled": 3,
+          "parentEnd": null,
+          "parentStatusAsFiled": "I",
+          "parentTypeAsFiled": "System",
+          "result": "under issued system"
+        },
+        {
+          "childEnd": null,
+          "childNameAsFiled": "STA - NEOPTIMAL 5",
+          "device": 1001604,
+          "identifierAdded": "2019-01-09",
+          "identifierEnd": null,
+          "licence": 83441,
+          "parentClassAsFiled": 3,
+          "parentEnd": null,
+          "parentStatusAsFiled": "I",
+          "parentTypeAsFiled": "System",
+          "result": "under issued system"
+        },
+        {
+          "licence": 60110,
+          "result": "unrelated literal code excluded"
+        },
+        {
+          "childEnd": null,
+          "childNameAsFiled": "STA - NEOPTIMAL 5",
+          "device": 1001604,
+          "identifierAdded": "2019-01-09",
+          "identifierEnd": null,
+          "licence": 97027,
+          "parentClassAsFiled": 3,
+          "parentEnd": null,
+          "parentStatusAsFiled": "I",
+          "parentTypeAsFiled": "System",
+          "result": "under issued system"
+        }
+      ],
+      "returnedRows": 69,
+      "source": "https://health-products.canada.ca/api/medical-devices/deviceidentifier/?device_identifier=01163&lang=en&type=json"
+    },
+    "39430": {
+      "exactRows": 2,
+      "records": [
+        {
+          "childEnd": null,
+          "childNameAsFiled": "STA SATELLITE - CUVETTES",
+          "device": 540435,
+          "identifierAdded": "2009-11-04",
+          "identifierEnd": null,
+          "licence": 81122,
+          "parentClassAsFiled": 2,
+          "parentEnd": null,
+          "parentStatusAsFiled": "I",
+          "parentTypeAsFiled": "System",
+          "result": "under issued system"
+        },
+        {
+          "childEnd": null,
+          "childNameAsFiled": "STA SATELLITE - CUVETTES",
+          "device": 543569,
+          "identifierAdded": "2010-07-22",
+          "identifierEnd": null,
+          "licence": 83441,
+          "parentClassAsFiled": 3,
+          "parentEnd": null,
+          "parentStatusAsFiled": "I",
+          "parentTypeAsFiled": "System",
+          "result": "under issued system"
+        }
+      ],
+      "returnedRows": 18,
+      "source": "https://health-products.canada.ca/api/medical-devices/deviceidentifier/?device_identifier=39430&lang=en&type=json"
+    },
+    "T1103": {
+      "exactRows": 1,
+      "records": [
+        {
+          "childEnd": "2021-10-06",
+          "childNameAsFiled": "TRINICLOT PT EXCEL REAGENT",
+          "device": 248565,
+          "identifierAdded": "2008-04-03",
+          "identifierEnd": "2021-10-06",
+          "licence": 20715,
+          "parentClassAsFiled": 3,
+          "parentEnd": "2021-10-06",
+          "parentStatusAsFiled": "O",
+          "parentTypeAsFiled": "System",
+          "result": "discontinued parent"
+        }
+      ],
+      "returnedRows": 19,
+      "source": "https://health-products.canada.ca/api/medical-devices/deviceidentifier/?device_identifier=T1103&lang=en&type=json"
+    }
+  }
+}
