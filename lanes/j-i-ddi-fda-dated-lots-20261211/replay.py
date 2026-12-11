@@ -41,7 +41,15 @@ def verify(directory):
         assert s in new, s
     code = new_parts[new_parts.index("Code Information")+1]
     assert "Model/Catalog Number: REF 00515" in code
-    tokens = re.findall(r"\(01\)(\d{14})\(11\)(\d{6})\(17\)(\d{6})\(10\)(\d{6})\(241\)(\d{5})", code)
+    udi_text, lot_text = code.split("Lot numbers:", 1)
+    tokens = re.findall(r"\(01\)(\d{14})\(11\)(\d{6})\(17\)(\d{6})\(10\)(\d{6})\(241\)(\d{5})", udi_text)
+    numbered_lots = [(int(n), lot) for n, lot in re.findall(r"\((\d+)\)\s*(\d{6})", lot_text)]
+    assert [n for n, _ in numbered_lots] == list(range(1, 13))
+    assert len({lot for _, lot in numbered_lots}) == 12
+    differences = [{"row":n,"udi_lot":t[3],"listed_lot":lot,"udi_expiry":t[2]}
+                   for (n, lot), t in zip(numbered_lots, tokens) if lot != t[3]]
+    assert differences == [{"row":7,"udi_lot":"273808","listed_lot":"273995","udi_expiry":"261231"}]
+    assert {lot for _, lot in numbered_lots}.isdisjoint({"271382","271411"})
     assert len(set(tokens)) == len(tokens) == 12
     assert {(t[0],t[4]) for t in tokens} == {("03607450005158", "00515")}
     lots = sorted({t[3] for t in tokens})
@@ -52,7 +60,8 @@ def verify(directory):
         assert s in di, s
     return {"shared_reference": "00515", "shared_fda_di": "03607450005158",
             "fda_record_ids": ["Z-0205-2026","Z-1585-2026"], "distinct_event_ids": ["97596","98362"],
-            "later_udi_rows":len(tokens), "later_unique_lots":lots, "overlap_with_RA-78085":[],
+            "later_udi_rows":len(tokens), "later_unique_udi_lots":lots,
+            "later_numbered_lots":dict(numbered_lots), "source_conflicts":differences, "overlap_with_RA-78085":[],
             "later_fda_qty":{"total":34000,"us":28446,"outside_us":5554},
             "canada_lot_counts_verified":False, "runtime_admissions":0}
 
