@@ -57,3 +57,16 @@ test('Parker order and VA parent/call keep separate source-specific dollars and 
   assert.equal(call.place,call.recipientCity);
   for(const r of rows)assert.equal(r.actions.reduce((n,x)=>n+x.cents,0),r.obligationCents);
 });
+
+test('BPA activity only links the already known VA child and does not convert an empty result into zero spend',()=>{
+  const x=file('../src/organization-procurement/us-stago-bpa-activity.json');
+  assert.equal(x.award.id,'HT942525A0004');
+  assert.equal(x.award.parent,null);
+  assert.equal(x.award.obligationCents,0);
+  assert.equal(x.award.allOptionsCents,130000000);
+  assert.deepEqual(x.activity.HT942525A0004,[]);
+  assert.deepEqual(x.activity['36C25726A0032'],['36C25726N0423']);
+  const existing=[...v.awards,...file('../src/organization-procurement/us-stago-federal-followon.json')];
+  assert.equal(existing.filter(r=>r.id==='36C25726N0423').length,1);
+  assert.equal(new Set([...existing,x.award].map(r=>r.id)).size,11);
+});
