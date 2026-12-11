@@ -2,6 +2,7 @@
 
 ## December 10–11 UTC — Current public demo and release queue
 
+- [ST Genesia research evidence #727](docs/lanes/d-i-st-genesia-research-reader-release-2026-12-11.md) is verified live. It distinguishes 12 named research centers in Spain and Portugal from separate French, UK and Swiss records.
 - [Federal Stago Canada contract numbers on phones #722](docs/lanes/g-j-ca-federal-mobile-ids-release-2026-12-11.md) is verified live. All eight complete identifiers stay readable on narrow and wider phones; evidence and desktop drill-through are unchanged.
 - [Irish and Romanian D-Di Plus notice comparison #723](docs/lanes/j-i-ddi-plus-eu-notice-copies-2026-12-11.md) confirms the existing nine lots; it adds no lots or country distribution.
 - [ST Genesia research witnesses #724](docs/lanes/d-i-st-genesia-research-witnesses-2026-12-11.md) and [named Iberian study centers #725](docs/lanes/d-i-st-genesia-iberia-study-2026-12-11.md) are on main, source only. This is evidence of study participation, not analyzer installations.
