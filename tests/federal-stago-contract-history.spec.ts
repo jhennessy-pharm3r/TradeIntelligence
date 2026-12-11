@@ -14,6 +14,12 @@ for(const width of [320,1440])test('federal procurement reader keeps a base cont
  await search.fill('CW2405418');
  const card=list.getByRole('link',{name:/CW2405418/});
  await expect(list.getByRole('status')).toHaveText('1 contract in view');
+ const idText=card.getByText('CW2405418',{exact:true});
+ await expect(idText).toBeVisible();
+ expect(await idText.evaluate(node=>{
+  const r=document.createRange();r.selectNodeContents(node);return r.getClientRects().length;
+ })).toBe(1);
+
  await card.press('Enter');
  const contract=page.getByRole('region',{name:'CanadaBuys contract CW2405418'});
  await expect(contract.getByRole('heading',{name:'CanadaBuys contract CW2405418'})).toBeFocused();
