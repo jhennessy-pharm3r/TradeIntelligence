@@ -2,6 +2,7 @@
 
 ## December 10–11 UTC — Current public demo and release queue
 
+- [Historical D-Di kit analyzer links #713](docs/lanes/d-i-ddi-kit-analyzer-lineage-release-2026-12-11.md) are verified live. The 1997 kit filing names two separately documented analyzer decisions.
 - [Historical recall search #711](docs/lanes/j-i-historical-recall-search-release-2026-12-11.md) is verified live. Exact catalogue searches open dated notices and preserve the chosen country.
 - [D-Di recall and FDA decision links #710](docs/lanes/j-i-ddi-fda-clearance-links-release-2026-12-11.md) are verified live. The earlier FDA notice links three decisions and the later notice links only K162227.
 - [Separate FDA D-Di recall dates and lots #708](docs/lanes/j-i-ddi-fda-dated-lots-release-2026-12-11.md) are verified live. Shared REF 00515 does not join the later FDA case to the two earlier Canadian lots.

@@ -27,6 +27,8 @@ Routine public research, code writing, branch/commit/PR creation, source parsing
 
 [BioCytex insert-page audit #616](https://github.com/jhennessy-pharm3r/TradeIntelligence/pull/616) is retained on main (ad065cac, [Quality](https://github.com/jhennessy-pharm3r/TradeIntelligence/actions/runs/48254160787)). Fifteen original fingerprints and 117 candidate page locators passed offline replay. No product, material composition or regulatory claim was admitted to the demo.
 
+[Historical D-Di kit analyzer links #713](docs/lanes/d-i-ddi-kit-analyzer-lineage-release-2026-12-11.md) are verified live. The 1997 kit filing names two separately documented analyzer decisions.
+
 [Historical recall search #711](docs/lanes/j-i-historical-recall-search-release-2026-12-11.md) is verified live. Exact catalogue searches open dated notices and preserve the chosen country.
 
 [D-Di recall and FDA decision links #710](docs/lanes/j-i-ddi-fda-clearance-links-release-2026-12-11.md) are verified live. The earlier FDA notice links three decisions and the later notice links only K162227.
