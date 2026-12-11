@@ -1,0 +1,37 @@
+{
+  "agreement": {
+    "awardResolutionDate": "2025-04-30",
+    "expenditureDependsOnSpecificOrders": true,
+    "scopeLotNumbers": [
+      2,
+      4
+    ]
+  },
+  "entity": {
+    "name": "Diagnostica Stago SLU",
+    "nif": "B86141009",
+    "role": "framework supplier"
+  },
+  "exactProductsVerified": false,
+  "expediente": "FFIS/AM/2024/2",
+  "frameworkCount": 1,
+  "notice": {
+    "formalizationDateShown": "2025-05-28",
+    "frameworkEstimateEUR": 2880000,
+    "lot2EstimateEUR": 1000000,
+    "publicationDate": "2025-10-13",
+    "scopeLotNumbers": [
+      2
+    ],
+    "supplierOfferedAmountEUR": 0
+  },
+  "pins": {
+    "a.pdf": "ebff15cc0d76ba087f7885c2445c4b9e9d8639321ec5379cadb78b94763d438f",
+    "b.pdf": "ebff15cc0d76ba087f7885c2445c4b9e9d8639321ec5379cadb78b94763d438f",
+    "signed-a.pdf": "31250aba24beec609b8b30afb9f5bc048d6779caa46014dc6d4de02b6671aa96",
+    "signed-b.pdf": "31250aba24beec609b8b30afb9f5bc048d6779caa46014dc6d4de02b6671aa96"
+  },
+  "shipmentOrDeliveryVerified": false,
+  "spendVerified": false,
+  "verifiedSpecificOrders": []
+}
